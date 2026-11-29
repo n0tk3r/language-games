@@ -308,8 +308,9 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .f-blurb { display: none; font-size: 14px; line-height: 1.28; color: #4a3626; }
 .f-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; margin-top: auto; padding-top: 5px; }
 .f-go { padding: 4px 8px; border-radius: 8px; background: rgba(90, 58, 18, .15); color: #5a3a12; font: 800 13px/1.2 var(--f-ui); white-space: nowrap; }
-/* a solved file keeps its stamp */
-.f-stamp { flex: none; width: 58px; margin: -6px 0 -3px; padding: 3px 0 2px; border: 3px double var(--stamp); border-radius: 6px; color: var(--stamp); font: 900 10.5px/1.05 var(--f-ui); letter-spacing: .8px; text-align: center; text-transform: uppercase; transform: rotate(-6deg); }
+/* a solved file keeps its stamp (12 px, as from 600 px wide; on a phone with less room between its letters, so that
+   CASE CLOSED keeps its 58 px beside the stars of a 146 px folder at 320 px) */
+.f-stamp { flex: none; width: 58px; margin: -6px 0 -3px; padding: 3px 0 2px; border: 3px double var(--stamp); border-radius: 6px; color: var(--stamp); font: 900 12px/1.05 var(--f-ui); letter-spacing: .2px; text-align: center; text-transform: uppercase; transform: rotate(-6deg); }
 .folder.next { box-shadow: 0 3px 0 #4a2f14, 0 0 0 3px rgba(255, 227, 154, .9); }
 .folder.next::after { content: ""; position: absolute; top: -2px; right: -2px; bottom: -2px; left: -2px; border-radius: 3px 12px 12px 12px; box-shadow: 0 0 20px 5px rgba(255, 206, 110, .75); pointer-events: none; animation: lamp-glow 2.6s ease-in-out infinite; }
 @keyframes lamp-glow { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
@@ -513,7 +514,7 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .scroll-wrap { position: relative; padding: 7px 0 4px; }
 .ev-tag {
   position: absolute; z-index: 2; left: 20px; top: -2px; padding: 1px 7px 1px 14px; border: 1.5px solid #8a6a30; border-radius: 3px 3px 3px 8px; background: var(--parch-2); color: var(--stamp);
-  font: 900 10.5px/1.45 var(--f-ui); letter-spacing: 1.2px; text-transform: uppercase; transform: rotate(-3deg); transform-origin: 0 50%; box-shadow: 0 2px 3px rgba(20, 10, 4, .35); pointer-events: none;
+  font: 900 12px/1.45 var(--f-ui); letter-spacing: 1.2px; text-transform: uppercase; transform: rotate(-3deg); transform-origin: 0 50%; box-shadow: 0 2px 3px rgba(20, 10, 4, .35); pointer-events: none;
 }
 .ev-tag::before { content: ""; position: absolute; left: 4px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #5c3a22; }
 .scroll {
@@ -1385,7 +1386,7 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .f-tab { font-size: 12px; height: 20px; top: -20px; line-height: 18px; }
   .f-ch { display: inline; }
   .f-flag { top: -16px; padding: 4px 10px 8px; font-size: 12px; }
-  .f-stamp { width: 70px; font-size: 12px; }
+  .f-stamp { width: 70px; font-size: 12px; letter-spacing: .8px; }
   .stars svg { width: 26px; height: 26px; }
   .rank { padding: 10px 16px 12px; column-gap: 14px; }
   .rank-title { font-size: 24px; }
@@ -2018,4 +2019,260 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .pl-list.mg-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .mg-acts { flex: 0 1 auto; }
   .ch-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+}
+/* Case Detective 2.3: the cases. Joined after css3-players.css by tests/build-css.sh. The pictures of js/rogues.js
+   draw and move themselves (their own rules are in the kit's style sheet, #rg-style); this part places them, and
+   draws the case headers on the casebook, the case screen, the street on the results page, the gallery in the
+   Notebook and the other speakers' name tags in the Inspector's bubble. */
+
+/* a picture fills the box the page gives it */
+.rg-view, .rg-strip, .rg-stage { display: block; width: 100%; overflow: hidden; }
+.rg-view { aspect-ratio: 4 / 1; border-radius: 10px; }
+.rg-strip { aspect-ratio: 36 / 5; border-radius: 6px; }
+.rg-stage { aspect-ratio: 16 / 9; border-radius: 12px; }
+.rg-stage.rg-narrow { aspect-ratio: 4 / 5; }
+
+/* getting closer: the large view, a button over each piece of evidence, the card a tap opens */
+.rg-closer { position: relative; display: block; }
+.rg-evb {
+  position: absolute; top: 0; margin: 22.2% 0 0; width: 44px; height: 44px; padding: 0; transform: translate(-50%, -50%);
+  border: 2px solid transparent; border-radius: 50%; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.rg-evb:hover, .rg-evb[aria-pressed="true"] { border-color: var(--brass-lt, #ffe39a); }
+.rg-card {
+  display: flex; align-items: center; gap: 12px; margin: 8px 0 0; padding: 8px 12px;
+  border: 2px solid var(--parch-edge, #b89a5e); border-radius: 10px;
+  background: var(--parch, #fbf3dc); color: var(--ink, #2b1d14); font: 600 1rem/1.35 var(--f-ui, sans-serif);
+}
+.rg-card:empty { display: none; }
+.rg-card svg { flex: none; width: 72px; height: 72px; }
+.rg-card p { margin: 0; }
+.rg-card i { font-family: var(--f-serif, serif); font-size: 1.08em; }
+
+/* the gallery set and a bust in a line of text */
+.rg-frame, .rg-bust { display: block; width: 100%; height: auto; }
+
+/* Nothing unsolved is red: in a case, the flag of the file to open next ("Next lead") and the Open label under it
+   are brass with dark ink. Files in no case keep their red flags. */
+.cs-files .f-flag, .cs-files .folder.next .f-go { background: var(--brass); color: var(--brass-ink); }
+/* a solved file in a case is stamped EVIDENCE FOUND, two words on two lines; where the stars leave no room for it
+   (a phone, or the larger stars from 600 px wide), it goes under them, on the right */
+.cs-files .f-foot { flex-wrap: wrap; row-gap: 6px; }
+.cs-files .f-stamp { width: min-content; min-width: 58px; margin-left: auto; padding: 3px 4px 2px; }
+
+/* ---- the casebook: a case's header (a button to the case screen), its folders, the chapter's extra files */
+.cs-list { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
+.cs-case { display: flex; flex-direction: column; min-width: 0; }
+.cs-head {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 7px 10px; width: 100%; min-height: 44px; margin: 0; padding: 8px 10px 10px;
+  border: 2px solid rgba(255, 220, 150, .5); border-radius: 14px; background: rgba(24, 12, 5, .5); color: var(--cream);
+  font: inherit; text-align: left; cursor: pointer; box-shadow: 0 3px 0 rgba(3, 8, 22, .45);
+}
+.cs-head:active { transform: translateY(2px); }
+.cs-case.due .cs-head { border-color: var(--brass); box-shadow: 0 3px 0 rgba(3, 8, 22, .45), 0 0 0 3px rgba(255, 227, 154, .55); }
+.cs-bust { display: block; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; background: var(--night-3); box-shadow: inset 0 0 0 2px var(--brass-dk); }
+.cs-bust .rg-bust { width: 100%; height: 100%; }
+.cs-bust .cs-badge { display: block; width: 30px; height: 30px; margin: 11px; color: var(--brass-lt); }
+.cs-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.cs-n { font: 800 12px/1.35 var(--f-ui); letter-spacing: .8px; text-transform: uppercase; color: var(--brass-lt); }
+.cs-title { font: 800 18px/1.15 var(--f-serif); color: #fff; overflow-wrap: break-word; }
+.cs-alias { font: 700 14px/1.25 var(--f-ui); color: var(--cream-2); }
+.cs-strip { grid-column: 1 / -1; display: block; min-width: 0; }
+.cs-state { grid-column: 1 / -1; font: 800 15px/1.25 var(--f-ui); color: var(--cream); }
+.cs-case.due .cs-state { color: var(--brass-lt); }
+/* CASE CLOSED: the arrest's stamp, on the header of a caught rogue and on the case screen */
+.cs-stamp { display: inline-block; justify-self: start; padding: 3px 9px 2px; border: 3px double var(--red-lt); border-radius: 7px; color: #ffd9d2; font: 900 13px/1.2 var(--f-ui); letter-spacing: 1.2px; text-transform: uppercase; white-space: nowrap; transform: rotate(-3deg); }
+.cs-head .cs-stamp { grid-column: 1 / -1; }
+/* a case that is not open yet: who to catch first */
+.cs-covered { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 12px; border: 2px dashed rgba(255, 220, 150, .4); border-radius: 14px; color: var(--cream-2); }
+.cs-seal { font-size: 15px; line-height: 1.35; }
+.cs-list .files { margin-top: 26px; }
+.cs-extra { margin: 4px 0 0; font: 800 13px/1.35 var(--f-ui); letter-spacing: .8px; text-transform: uppercase; color: var(--brass-lt); }
+/* (with the column's gap of 16 px: the 26 px a chapter's heading leaves above its folders, for the folders' tabs) */
+.cs-extra + .files { margin-top: 10px; }
+/* From 900 px wide (a laptop, a tablet on its side) the casebook fits a laptop screen as 2.2's did (2.3).
+   The case's header is one line: the bust, the case's name (its title, then its number and the rogue's
+   alias), its state, and the small street of a phone (drawn across the whole desk the street grew to more than 100
+   px tall). The Rogues' Gallery strip stands in the rank's row (.rank-line, game.js). A chapter of one case of four
+   files and one extra file (.cs-row, game.js) is one row of five folders, as the five folders of a chapter of 2.2:
+   the extra file beside the case's four, under its own label, which stands beside the case's header. Under 900 px
+   wide nothing of this: the box of the rank and the strip is no box there. */
+.rank-line { display: contents; }
+@media (min-width: 900px) {
+  .cs-head { grid-template-columns: 40px minmax(0, max-content) auto minmax(96px, 1fr); grid-template-rows: auto; column-gap: 12px; padding: 5px 12px 5px 8px; }
+  .cs-head .cs-bust { grid-row: 1; width: 40px; height: 40px; }
+  .cs-head .cs-bust .cs-badge { width: 26px; height: 26px; margin: 7px; }
+  .cs-head .cs-txt { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 8px; }
+  .cs-head .cs-title { grid-column: 1 / -1; grid-row: 1; }
+  .cs-head .cs-n { grid-column: 1; grid-row: 2; }
+  .cs-head .cs-alias { grid-column: 2; grid-row: 2; min-width: 0; }
+  .cs-head .cs-state, .cs-head .cs-stamp { grid-column: 3; grid-row: 1; }
+  .cs-head .cs-strip { grid-column: 4; grid-row: 1; justify-self: end; width: 100%; max-width: 230px; }
+  /* (without the art a header has no street: no empty column for it) */
+  .cs-head:not(:has(.cs-strip)) { grid-template-columns: 40px minmax(0, 1fr) auto; }
+  /* the rank and the strip: the strip's words on two lines where the rank needs the room */
+  .rank-line { display: flex; align-items: stretch; gap: 10px; min-width: 0; }
+  .rank-line > .rank { flex: 1 1 auto; min-width: 0; }
+  .rank-line > .gal-strip { flex: 0 1 auto; width: auto; min-width: 0; max-width: 34%; font-size: 14px; }
+  /* the row of five: three columns as 2.2's five here (the case's four folders in two of them, two and two; the
+     extra file in the third, its label above it), four and one from 1220 px wide. The folders stand 24 px under
+     what is above them, as 2.2's: the room of their tabs. */
+  .cs-list.cs-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; row-gap: 0; margin-top: 0; }
+  .cs-row > .cs-case { display: contents; }
+  .cs-row .cs-head { grid-column: 1 / -1; grid-row: 1; }
+  .cs-row > .cs-extra { grid-column: 3; grid-row: 2; margin: 4px 0 0; }
+  .cs-row .cs-files { grid-column: 1 / span 2; grid-row: 3; }
+  .cs-row > .cs-extra + .files { grid-column: 3; grid-row: 3; align-self: stretch; grid-template-columns: minmax(0, 1fr); }
+  .cs-row .cs-files, .cs-row > .cs-extra + .files { margin-top: 24px; }
+}
+@media (min-width: 900px) and (max-width: 1219.98px) {
+  /* (the titles of the five at the size of 2.2's five in three columns) */
+  .cs-row .f-title { font-size: 20px; }
+  /* (the extra file's folder as tall as the case's first row, as LB-03 asks: the two lists share the rows of the
+     chapter's grid where the browser has subgrid; elsewhere the extra folder keeps its own height) */
+  .cs-row .cs-files, .cs-row > .cs-extra + .files { grid-row: 3 / span 2; }
+  .cs-row > .cs-extra + .files { grid-template-rows: auto 1fr; }
+  .cs-row .cs-files, .cs-row > .cs-extra + .files { grid-template-rows: subgrid; }
+  /* (and a little closer together: 24 px between the two rows of the case's folders, the room of their tabs, as
+     above the first; the label a line of its own height) */
+  .cs-row .cs-files, .cs-row > .cs-extra + .files { row-gap: 24px; }
+  .cs-row > .cs-extra { margin-top: 2px; line-height: 1.2; }
+}
+@media (min-width: 1220px) {
+  .cs-list.cs-row { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 12px; }
+  .cs-row .cs-head { grid-column: 1 / span 4; }
+  .cs-row > .cs-extra { grid-column: 5; grid-row: 1; align-self: end; margin: 0; }
+  .cs-row .cs-files { grid-column: 1 / span 4; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .cs-row > .cs-extra + .files { grid-column: 5; grid-row: 2; }
+  /* (in a folder of 135 to 143 px the stars a size smaller, so that Open stays in one line beside them, where
+     2.2's five folders cut it off or a case's folder took it to a line of its own) */
+  .cs-row .folder { padding-left: 10px; padding-right: 10px; }
+  .cs-row .f-foot { gap: 4px; }
+  .cs-row .stars { gap: 1px; }
+  .cs-row .stars svg { width: 20px; height: 20px; }
+  .cs-row .f-go { padding: 4px 6px; }
+}
+/* Where the casebook with its cases is taller than the window (from 900 px wide, his place above the desk), its
+   main button stays on the screen, as on the case screen: the dock is sticky (.cs-stick, game.js), and while it
+   stands away from its own place a band of the desk's color lies under it (.stuck, game.js). */
+@media (min-width: 900px) and (min-height: 620px) {
+  .v-home .dock.cs-stick { position: -webkit-sticky; position: sticky; bottom: 14px; z-index: 4; }
+  .v-home .dock.cs-stick.stuck::before {
+    content: ""; position: absolute; z-index: -1; left: -22px; right: -22px; top: -14px; bottom: -14px; pointer-events: none;
+    background: linear-gradient(180deg, rgba(69, 37, 24, 0), #452518 30%);
+  }
+}
+
+/* the strip above the chapters: Rogues' Gallery: 1 of 2 caught, a small frame for each rogue */
+.gal-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; margin: 0; padding: 6px 12px;
+  border: 2px solid rgba(255, 220, 150, .45); border-radius: 14px; background: rgba(24, 12, 5, .4); color: var(--cream);
+  font: 800 15px/1.25 var(--f-ui); text-align: left; cursor: pointer;
+}
+.gal-strip:active { transform: translateY(2px); }
+.gs-t { flex: 1 1 auto; min-width: 0; }
+.gs-fr { display: flex; flex: none; gap: 4px; }
+.gs-f { display: block; width: 30px; }
+
+/* ---- the case screen: the case's cover, the large street, the opening's sign and calling card, its folders */
+.cs-cover {
+  position: relative; margin-top: 18px; padding: 10px 14px 12px; border: 2px solid #6b4a22; border-radius: 3px 14px 14px 14px;
+  background: linear-gradient(180deg, #f8e2ae 0%, #ecc983 100%); color: var(--ink); box-shadow: 0 3px 0 #4a2f14, 0 8px 14px rgba(20, 10, 4, .35);
+}
+.cs-cover .f-tab { height: 20px; top: -20px; font-size: 12px; line-height: 18px; }
+.cs-h1 { font: 800 24px/1.1 var(--f-serif); }
+.cs-who { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; }
+.cs-who .cs-bust { flex: none; }
+.cs-who .cs-alias { font: 800 16px/1.2 var(--f-ui); color: var(--ink-2); }
+.cs-who .cs-stamp { border-color: var(--stamp); color: var(--stamp); }
+/* (the evidence buttons of the street hang up to 14 px below its picture on a phone: the room is kept) */
+.cs-view, .rs-street { min-width: 0; margin-bottom: 14px; }
+.cs-card { min-width: 0; }
+.cs-sign { margin: 0 auto; max-width: 30em; padding: 10px 14px; border: 2px solid #6b4a22; border-radius: 6px; background: var(--parch-2); color: var(--ink); font: 700 20px/1.3 var(--f-serif); text-align: center; box-shadow: 0 3px 0 #4a2f14; }
+.cs-sign i { color: var(--ink); }
+.cs-calling { display: flex; align-items: center; gap: 12px; max-width: 30em; margin: 0 auto; padding: 10px 12px; border: 2px solid var(--ink-2); border-radius: 6px; background: #fffaf0; color: var(--ink); transform: rotate(-1.5deg); box-shadow: 0 3px 0 rgba(20, 10, 4, .4); }
+.cs-calling .cs-bust { flex: none; }
+.cs-calling p { margin: 0; line-height: 1.35; }
+.cs-say { font: 700 17px/1.3 var(--f-serif); }
+.cs-calling b { display: block; margin-top: 3px; font: 800 13px/1.2 var(--f-ui); letter-spacing: .8px; text-transform: uppercase; color: var(--ink-2); }
+.cs-line { font: 800 15px/1.3 var(--f-ui); color: var(--cream); }
+.v-case .cs-files { margin-top: 18px; }
+.cs-more { display: flex; flex-wrap: wrap; gap: 8px; }
+/* (2.3) On a short laptop window (from 900 px wide, under 800 px tall, his place above the desk)
+   the street of the case screen is lower: at most 480 px wide, in the middle of the desk (the same drawing, a size
+   smaller), so that the four folders stand whole above the main button of a 1280 x 720 or 1366 x 768 window */
+@media (min-width: 900px) and (min-height: 620px) and (max-height: 799.98px) {
+  .v-case .cs-view { width: 100%; max-width: 480px; margin-left: auto; margin-right: auto; }
+}
+/* (2.3) On a short laptop window (from 900 px wide, under 800 px tall) the case screen and a casebook that holds a
+   case show their folders as 2.2 shows every folder on a short window: without the blurb (the file's title, its
+   stars and its Open button stay) and no taller than their words ask, so that the casebook fits the window and the
+   case screen's folders stand above its main button. The screens of 2.2 are as they were. */
+@media (min-width: 900px) and (max-height: 799.98px) {
+  .v-case .f-blurb, .v-home:has(.cb-ch.has-cases) .f-blurb { display: none; }
+  .v-case .folder, .v-home:has(.cb-ch.has-cases) .folder { min-height: 104px; }
+}
+/* (2.3) Where the row of the main button stays on the screen while the page scrolls under it (the case screen, and
+   a casebook with its cases from 900 px wide), a control reached by Tab is brought into view clear of the row, not
+   under it: each control keeps that room below it when the browser scrolls to it, in rem so that it grows with the
+   text. The row's own buttons keep none: they are always on the screen, and the page does not move for them. */
+.v-case :where(a[href], button, input, select, textarea, [tabindex]) { scroll-margin-bottom: 7rem; }
+.v-case > .dock :where(a[href], button, [tabindex]) { scroll-margin-bottom: 0; }
+@media (min-width: 900px) and (min-height: 620px) {
+  .v-home:has(> .dock.cs-stick) :where(a[href], button, input, select, textarea, [tabindex]) { scroll-margin-bottom: 7rem; }
+  .v-home > .dock.cs-stick :where(a[href], button, [tabindex]) { scroll-margin-bottom: 0; }
+}
+
+/* ---- the Rogues' Gallery in the Notebook */
+.gal { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.gal-c { display: flex; align-items: flex-start; gap: 12px; padding: 10px; border-radius: 10px; background: rgba(255, 255, 255, .6); }
+.gal-p { display: block; flex: none; width: 84px; }
+.gal-t { display: flex; flex: 1; flex-direction: column; gap: 3px; min-width: 0; line-height: 1.35; }
+.gal-t p { margin: 2px 0 0; }
+.gal-name { font: 800 18px/1.15 var(--f-serif); color: var(--ink); }
+.gal-alias { font: 800 14px/1.25 var(--f-ui); color: var(--ink-2); }
+.gal-in { font: 800 13px/1.3 var(--f-ui); letter-spacing: .5px; text-transform: uppercase; color: var(--slate); }
+.gal-say { font-family: var(--f-serif); font-size: 17px; }
+.gal-files { display: grid; gap: 2px; margin: 4px 0; padding: 0; list-style: none; font-size: 15px; }
+.gal-files li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.gal-rb { width: 20px; height: 20px; }
+.gal-c .btn.ghost { align-self: flex-start; background: #fff; color: var(--ink); border-color: var(--ink-2); }
+
+/* ---- the arrest: the other speakers in his bubble have their own name tags (the rogue in wood brown, the
+   constables in navy; red stays the Inspector's), and the words for the pictures are captions */
+.b-name.who-rogue { background: var(--wood-2); }
+.b-name.who-constable { background: var(--night-3); }
+.b-text .cap { font-style: italic; }
+/* a name tag that does not fit on one line above the bubble (a long alias with the text made large) has a place
+   of its own at the top of the bubble, above the words (game.js, tagFit) */
+.bubble.tag-flow .b-name { position: static; display: inline-block; max-width: 100%; margin: -6px 0 6px -3px; white-space: normal; }
+/* with the text made large, a long line of the case screen or of the arrest scrolls inside his bubble, so that the
+   picture and the button under it stay in reach */
+.app[data-view="case"] .b-text { max-height: 34vh; overflow-y: auto; }
+/* (2.3) In the arrest on a short screen (game.js, finFit) his lines may be capped lower still
+   (--fn-words), so that the picture keeps its size; the picture, made smaller to stay above the buttons, stands in
+   the middle of the desk; and on the smallest phones held upright he is smaller for the arrest, his bubble closer,
+   as in a briefing that would not fit otherwise (brief-small). */
+.app[data-view="finale"] .b-text { max-height: var(--fn-words, 34vh); overflow-y: auto; }
+.v-finale .fn-box { margin-left: auto; margin-right: auto; }
+@media (max-width: 639.98px) {
+  .app.fn-small { --insp: 64px; }
+  .app.fn-small .bubble-wrap { padding: 9px 0 6px; }
+  .app.fn-small .bubble { padding: 10px 11px 7px; }
+  .app.fn-small .b-text { line-height: 20px; }
+}
+/* in his column (a phone on its side, a page zoomed in) Next and Skip share one row: Skip at its small size, Next
+   as wide as its word */
+@media (min-width: 640px) and (max-height: 520px), (min-width: 900px) and (max-height: 619.98px) {
+  .v-finale .fn-ctl.dock.stick { padding-left: 6px; padding-right: 6px; gap: 6px; }
+  .v-finale .fn-ctl .btn.fn-main { min-width: 44px; }
+  .v-finale .fn-ctl .btn.fn-skip { padding-left: 8px; padding-right: 8px; font-size: 15px; }
+}
+/* (2.3) Words taller than their capped box (the case screen, the arrest): a soft fade with a
+   small arrow at the lower edge of the box says that there is more, until the words are scrolled to their end
+   (game.js, wordsMore: the class "more" on the bubble). Inside the box, so that its ring of focus stays whole. */
+.bubble.more .b-text::after {
+  content: ""; position: -webkit-sticky; position: sticky; bottom: 0; display: block; height: 26px; margin-top: -26px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%235c4636' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 100% / 16px 10px no-repeat,
+    linear-gradient(180deg, rgba(255, 250, 240, 0), rgba(255, 250, 240, .92) 55%, #fffaf0);
 }

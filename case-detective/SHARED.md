@@ -1,4 +1,4 @@
-# Case Detective 2.2: the parts other games share
+# Case Detective 2.3: the parts other games share
 
 Every Latin game of the site can use the players of Case Detective: one list of players in the browser (name, grade, chapter, badge color), the device’s sound and music switches, the screens that choose and set up a player, the Inspector, and the music. A game loads these files from the `case-detective/` folder next to its own and keeps its own progress, by player id, under a key of its own.
 
@@ -22,6 +22,7 @@ The names of the draft of November 25 all work as written. What is different or 
 14. Case Detective itself no longer shows “Who’s on the case?” where the site’s home page is above it and the list can be stored: the players are chosen on the home page, and Case Detective opens for the current player (see “Where the players are chosen” below). Its own screens stay for other hosts and sandboxed frames. A save of 2.1 is no longer given to a new “Player 1” there: the first players who come are asked whether its stars are theirs.
 15. A class that is still on an earlier chapter can go back. A player’s `chapter` may be any chapter from 1 to the grade’s `last`: 1 to 27 for an 8th grader, 1 to 8 for a 6th grader (as before). `inGrade(g, ch)` is true for all of them (the name stays), and `add()`, `update()` and the stored list keep such a chapter; a chapter above the grade’s last, 0, 2.5 or `"x"` is still refused. A new player and a change of grade still start on `monthChapter(g)`, one of the grade’s own chapters (`first` to `last`). New: `courseOf(ch)`, the entry of `grades()` whose chapters hold `ch`, also for a grade still to come (chapter 15: 7th grade, Latin IB), and `gradeLine(p, true)` names the course of the player’s chapter (“8th grade · Latin IB · Chapter 15”; `gradeLine(p)` stays “8th grade · Chapter 15”). The chapter step shows the grade’s own chapters first, as before; the earlier ones, grouped by course, are one press away under “Earlier chapters” (“For a class that is still on an earlier chapter.”), open when the player’s chapter is one of them (6th grade has none: its step is unchanged). What it means for a game: give a player on an earlier chapter the content of that chapter’s course, `courseOf(p.chapter)`, as Case Detective does (an 8th grader on chapter 5 gets the case files of Latin IA up to chapter 5, as a 6th grader on chapter 5 does), or the nearest content you have; never take `p.chapter >= gradeInfo(p.grade).first` for granted; and expect `filesIn(grade)` to be asked for every chapter from 1 to the grade’s last.
 16. New on `LatinPlayers`: `met(id)`. The Inspector introduces himself once to a device’s first player: when `screens(host)` opened with `playersFirst` (his introduction, for a list with nobody in it) and that player was then added there, `met(id)` is `true` for that player once, in this page or the next one this tab opens (the mark is kept in `sessionStorage`, `latinGames.met`, and read only once). Case Detective uses it so that its welcome of a new player does not introduce him again (`CD_COURSES.lines.arrive.met`: “Welcome to the office, Sam! I am glad to have you on the case.”). A page that never calls it loses nothing.
+17. Since 2.3 the files of a chapter can make a case, with a comic rogue to catch at its end. The shared files are as they were in 2.2: nothing changed in `courses.js`, `players.js`, `players.css`, `detective.js` or `music.js`. The cases are Case Detective’s own (`js/cases.js`, `js/courses-cases.js`, `js/villains/`, `js/rogues.js` and the files of the rogues, `js/finale.js`, `js/sfx-cases.js`): another game loads none of them. What they keep is in Case Detective’s own key (see Storage).
 
 ## Files
 
@@ -72,10 +73,10 @@ A game in `my-game/`, next to `case-detective/`:
 - Change the list only through `LatinPlayers`. Before every change it reads the key again and then writes it whole (fields it does not know are kept), so two tabs never undo each other.
 - Names stay in the browser: nothing is sent anywhere. Keep your own progress free of names too.
 - Each game keeps its progress under its own key, by player id (for example `climbToConsul.v1`). When an id is no longer on the shared list, the game drops its progress: at start and in `onchange`.
-- Case Detective’s own key, `caseDetective.v1`: `{ v: 2, progress: { "p1": { stars, solo, seen } }, piece }` (`stars`: 0 to 3 for each case file, `solo`: the files solved without a clue, `seen`: the briefings already read, `piece`: the number of the calm piece the music was at). While the stars of a 2.1 save wait for their player (below) the key also has `old: { stars, solo, seen }` (those stars) and `asked: ["p2", ...]` (the players who said they are not theirs).
+- Case Detective’s own key, `caseDetective.v1`: `{ v: 2, progress: { "p1": { stars, solo, seen } }, piece }` (`stars`: 0 to 3 for each case file, `solo`: the files solved without a clue, `seen`: the briefings already read, `piece`: the number of the calm piece the music was at). Since 2.3 `seen` also holds three marks a case: `case:2a` (the case’s opening seen), `caught:2a` (all of its files solved: its rogue is caught) and `finale:2a` (the arrest watched, or skipped); a page of 2.2 keeps them when it saves, as it keeps every `seen` mark. “Reset progress” in Case Detective clears them with the stars. While the stars of a 2.1 save wait for their player (below) the key also has `old: { stars, solo, seen }` (those stars) and `asked: ["p2", ...]` (the players who said they are not theirs).
 - A save of Case Detective 2.1 is one player without a name: `{ stars, solo, seen, sound, music, piece }` under `caseDetective.v1`. Its stars are never dropped before someone takes them.
   - Where the players are chosen on the home page (below), its stars wait in `old`. The Inspector asks each player once, before the casebook, with the number of stars: were these yours? “Yes, it was me”: they join that player’s progress (the better stars of each file, its ribbon, the briefings seen), and `old` and `asked` go. “No, it wasn’t me”: they stay for another player, and the player’s id goes into `asked`, so that player is not asked again. A player removed from the list leaves `asked` too.
-  - Elsewhere (another host, a sandboxed frame), and when the address names a grade (`?grade=6&chapter=2`), the save becomes the player “Player 1” (or the next free “Player N”), 6th grade, chapter 2, with all its stars, ribbons and seen-flags, the first time Case Detective 2.2 opens; stars that wait in `old` do the same there.
+  - Elsewhere (another host, a sandboxed frame), and when the address names a grade (`?grade=6&chapter=2`), the save becomes the player “Player 1” (or the next free “Player N”), 6th grade, chapter 2, with all its stars, ribbons and seen-flags, the first time Case Detective 2.2 or later opens; stars that wait in `old` do the same there.
   - Its sound and music switches become the device’s (only while no game has saved the list yet, where the stars wait for their player). A save with the sound off and nothing about music keeps the music off too. (A 2.1 key that holds nothing but the sound switch makes no player.) Only Case Detective reads its own key: another game has nothing to do for 2.1.
 
 ## window.LatinPlayers
@@ -238,14 +239,16 @@ Elsewhere, on another host (a preview that serves the game alone, a school serve
 
 On the games site, `../case-detective/index.html` opens for the current player: to send a player on the case there, call `choose(id)` and link to it without parameters. With nobody chosen it goes on to the home page’s players (see above). Elsewhere it opens on “Who’s on the case?”, with the player who played last first (“Continue as ...”). `../case-detective/index.html?grade=6&chapter=3` works everywhere, for tests and for a link a class shares: it opens the case files of the first player of that grade, in the order they were added (or of a new one named “Player”), whoever played last: that player becomes the current one and moves to that chapter. The chapter may be any from 1 to the grade’s last (`?grade=8&chapter=5`: an 8th grader whose class is still on chapter 5, with the case files of Latin IA); a chapter above it is left out.
 
+Since 2.3, two more, for tests and for a look at a case: `?case=2a` opens the case screen of that case (2A, 3A, 18A or 20A for now) when it is open for the player, else the casebook; `?finale=2a` plays the arrest of that case once and writes nothing. Both go with the others: `?grade=6&chapter=3&case=3a`.
+
 ## A minimal working example
 
-The page below is a whole game in `another-game/index.html`, next to `case-detective/`: “Who’s on the case?” and the steps with the Inspector’s lines, a game screen that wins stars under its own key (and resets them), the two switches of the device in its bar, and the music with a link to its credits. It drops the progress of removed players, keeps the focus where the keyboard needs it, and fits a phone. The tests of Case Detective play this very page.
+The page below is a whole game in `another-game/index.html`, next to `case-detective/`: “Who’s on the case?” and the steps with the Inspector’s lines, a game screen that wins stars under its own key (and resets them, once the player says yes), the two switches of the device in its bar, and the music with a link to its credits. It drops the progress of removed players, keeps the focus where the keyboard needs it, and fits a phone. The tests of Case Detective play this very page.
 
 A child may have the game open in two tabs at once, so it keeps its key the way Case Detective keeps its own (`persist` and `onProgress` in `js/game.js`):
 
-- Every change reads the key again first, as another tab may have won stars since: each player keeps the more stars of the two. Then the change is made and the key is written whole, so a star won in one tab is never written over by the other.
-- “Reset stars” writes that player alone, fresh (no stars); the other players stay as stored.
+- Every change reads the key again first, as another tab may have won stars since: each player keeps the more stars of the two, and every other field of theirs as stored (one this page does not know, or one another tab wrote since). Then the change is made and the key is written whole, so a star won in one tab is never written over by the other, and a field this page does not know is never lost.
+- “Reset stars” asks first, on the page itself (not a browser dialog): “No, keep them” has the focus, and Esc keeps them too. “Yes, reset” writes that player alone, fresh (no stars); the other players stay as stored.
 - It follows the storage events of its key: stars won or reset in another tab show at once, and a reset made there stays when this tab saves next.
 - Each tab plays its own player: a player chosen in another tab does not move it. When its player is removed in another tab, it goes back to “Who’s on the case?”; a new name, grade or chapter shows at once.
 
@@ -265,6 +268,10 @@ A child may have the game open in two tabs at once, so it keeps its key the way 
   .og-top [aria-pressed="false"] .og-on, .og-top [aria-pressed="true"] .og-off { display: none; }
   .og-main { width: 100%; max-width: 760px; margin: 0 auto; }
   .og-reset { margin: 10px 0 14px; }
+  /* on the dark desk, the light text of the desk (players.css gives .pl-meta the dark ink of a card) */
+  .og-main .pl-meta, .og-ask { color: var(--cream); }
+  .og-ask { margin: 0 0 8px; font-weight: 700; line-height: 1.35; }
+  .og-row { display: flex; flex-wrap: wrap; gap: 8px; }
   .og-foot { padding: 4px 12px 8px; text-align: center; }
 </style>
 </head>
@@ -290,19 +297,24 @@ A child may have the game open in two tabs at once, so it keeps its key the way 
   var insp = window.Detective.create({ size: 72, variant: "bust", mood: "idle" });
   document.getElementById("insp").appendChild(insp);
   var playing = null;   /* the player on the case, or null while the players' screens are on show */
+  var asking = false;   /* "Reset stars" asks first: true while its question is on show */
 
   /* this game's own progress, by player id: { "p1": { stars: 2 } } */
   function stored() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   var mine = stored();   /* as this page has it (kept for the visit if the browser will not store it) */
   function starsOf(p) { return (mine[p.id] && mine[p.id].stars) || 0; }
   /* Every change reads the key again first, as another tab may have won stars since: each player on the list
-     keeps the more stars of the two (the progress of a player who is no longer on it goes). Then the change is
-     made, and the key is written whole. */
+     keeps the more stars of the two, and every other field of theirs as stored (one this page does not know, or
+     one another tab wrote since); the progress of a player who is no longer on it goes. Then the change is made,
+     and the key is written whole. */
   function change(fn) {
     var now = stored(), out = {};
     LP.list().forEach(function (p) {
-      var n = Math.max(starsOf(p), (now[p.id] && now[p.id].stars) || 0);
-      if (n > 0) { out[p.id] = { stars: n }; }
+      var a = mine[p.id] || {}, b = now[p.id] || {}, o = {};
+      Object.keys(a).forEach(function (k) { o[k] = a[k]; });
+      Object.keys(b).forEach(function (k) { o[k] = b[k]; });
+      o.stars = Math.max(a.stars || 0, b.stars || 0);
+      if (o.stars > 0 || Object.keys(o).length > 1) { out[p.id] = o; }
     });
     mine = out;
     if (fn) { fn(); }
@@ -323,19 +335,25 @@ A child may have the game open in two tabs at once, so it keeps its key the way 
   });
 
   /* the game itself: here only stars to win, and to reset */
-  function play(p) {
-    /* the focus, if it was on the screen before: on the same button again, or else on the heading */
-    var a = document.activeElement, was = !a || a === document.body || screen.contains(a), og = was && a && a.getAttribute ? a.getAttribute("data-og") : null;
+  function play(p, focusOn) {
+    /* the focus, if it was on the screen before: on the same button again (or on focusOn), or else on the heading */
+    var a = document.activeElement, was = !!focusOn || !a || a === document.body || screen.contains(a), og = focusOn || (was && a && a.getAttribute ? a.getAttribute("data-og") : null);
+    if (!playing || playing.id !== p.id) { asking = false; }
     playing = p;
     var v = document.createElement("div");
     v.className = "view lp";
     v.innerHTML = '<h1 class="pl-h" tabindex="-1"></h1><p class="pl-meta"></p>' +
-      '<div class="og-reset"><button type="button" class="btn ghost sm" data-og="reset">Reset stars</button></div><div class="dock">' +
+      '<div class="og-reset">' + (asking ?
+        '<div role="group" aria-labelledby="ogAsk"><p class="og-ask" id="ogAsk"></p><div class="og-row">' +
+        '<button type="button" class="btn primary sm" data-og="keep">No, keep them</button>' +
+        '<button type="button" class="btn ghost sm" data-og="wipe">Yes, reset</button></div></div>' :
+        '<button type="button" class="btn ghost sm" data-og="reset">Reset stars</button>') + '</div><div class="dock">' +
       '<button type="button" class="btn primary" data-og="star">Win a star</button>' +
       '<button type="button" class="btn ghost" data-og="chapter">Change chapter</button>' +
       '<button type="button" class="btn ghost" data-og="players">Switch player</button></div>';
     v.querySelector("h1").textContent = "On the case: " + p.name;
     v.querySelector("p").textContent = LP.gradeLine(p, true) + " · " + starsOf(p) + (starsOf(p) === 1 ? " star" : " stars");
+    if (asking) { v.querySelector(".og-ask").textContent = "Reset " + p.name + "’s stars in this game? The other players keep theirs."; }
     screen.textContent = "";
     screen.appendChild(v);
     sayEl.textContent = "Good luck, " + p.name + "!";
@@ -345,10 +363,17 @@ A child may have the game open in two tabs at once, so it keeps its key the way 
     var b = e.target.closest ? e.target.closest("[data-og]") : null;
     if (!b || !playing) { return; }
     var what = b.getAttribute("data-og"), id = playing.id;
-    if (what === "star") { change(function () { mine[id] = { stars: starsOf(playing) + 1 }; }); play(playing); }
-    else if (what === "reset") { change(function () { delete mine[id]; }); play(playing); }   /* that player alone, fresh */
+    if (what === "star") { change(function () { var o = mine[id] || (mine[id] = {}); o.stars = (o.stars || 0) + 1; }); play(playing); }
+    /* Reset stars asks first, here on the page; the answer that keeps them has the focus */
+    else if (what === "reset") { asking = true; play(playing, "keep"); }
+    else if (what === "keep") { asking = false; play(playing, "reset"); }
+    else if (what === "wipe") { asking = false; change(function () { delete mine[id]; }); play(playing, "reset"); }   /* that player alone, fresh */
     else if (what === "chapter") { ui.changeChapter(id); }
     else if (what === "players") { ui.players(); }
+  });
+  /* Esc keeps the stars */
+  screen.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && asking && playing) { e.preventDefault(); asking = false; play(playing, "reset"); }
   });
 
   /* the two switches of the device, shared by every game */

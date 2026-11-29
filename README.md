@@ -4,7 +4,7 @@ Small browser games for practicing languages. Each game is a folder of static fi
 
 | Game | Folder | What it practices |
 | --- | --- | --- |
-| Case Detective | [`case-detective/`](case-detective/) | Latin noun cases and their jobs, with Inspector Cāsus as the guide: case files for Wheelock's chapters 2 and 3 (6th grade) and 18 and 20 (8th grade), and an "Every noun" file in every chapter from 2 to 27 |
+| Case Detective | [`case-detective/`](case-detective/) | Latin noun cases and their jobs, with Inspector Cāsus as the guide: case files for Wheelock's chapters 2 and 3 (6th grade) and 18 and 20 (8th grade), each chapter a case with a comic rogue to catch, and an "Every noun" file in every chapter from 2 to 27 |
 | Climb to Consul | [`climb-to-consul/`](climb-to-consul/) | Latin vocabulary by chapter: each word climbs the Roman offices (Quaestor, Aedile, Praetor, Consul), with Erase Away before a quiz and a printable word list (6th grade chapters 1 to 3, 8th grade 18 to 22 so far) |
 | Row the Endings | [`row-the-endings/`](row-the-endings/) | Latin charts in Wheelock's layout: noun declensions and verb conjugations, one oar stroke per box (same chapters) |
 
@@ -19,6 +19,7 @@ The Latin games follow *Wheelock's Latin* (7th edition), one game for one chapte
 - The ablative comes in the way chapter 2 brings it in: as the "by, with, from" case, and after the preposition *sine*. Its named uses belong to later chapters and are not asked here.
 - There are four case files: the job each case does in a sentence, singular and plural endings, the three look-alike forms in *-ae* (told apart from the sentence), and a mixed final round.
 - Chapters 3, 18 and 20 have case files of their own, and every chapter from 2 to 27 has an "Every noun" file on the forms of every noun the class has met so far. `case-detective/sources.html` tells parents which book and plan the game follows.
+- Each of chapters 2, 3, 18 and 20 is a case: a comic rogue who leaves a calling card (Lily Limelight in chapter 2, Freddie Fairweather in chapter 3, Ambrose Byfield in chapter 18, Lettice Snaffle in chapter 20), with the chapter's files as the leads. Each file solved with 2 stars or more lights a lamp on the street to the rogue's door and turns up a piece of evidence; when every lamp is lit, the Inspector knocks, and the rogue goes into the Rogues' Gallery in the Notebook. The stars, ribbons and ranks are those of the files, as before.
 
 ## Music
 
@@ -34,6 +35,7 @@ The site is static files (HTML, CSS, JavaScript and fonts) with no build step an
 - `case-detective/`: the game (`index.html`, `css/`, `js/`, `fonts/`, `music/`).
 - `case-detective/js/data.js`: every text and question of the game, and nothing else. The Latin was checked line by line, so change wording there with care.
 - `case-detective/js/units/`: the case files of chapters 3, 18 and 20. `case-detective/js/nouns.js` and `js/noundrill.js`: every noun of the book's chapters and the "Every noun" files. `case-detective/js/courses.js` and `js/players.js`: the grades, the chapters and the school's plan, and the players' screens (`case-detective/SHARED.md` is the guide for other games).
+- `case-detective/js/courses-cases.js`, `js/cases.js` and `js/villains/`: the cases (which files make each case, the casebook's lines), the rules that work a case out from the stars, and the rogues' records, one file a grade. `case-detective/js/rogues.js`, with `js/rogues-g6.js` and `js/rogues-g8.js` for each grade's rogues: their pictures and the lamplit street, drawn in SVG. `case-detective/js/finale.js` and `js/sfx-cases.js`: the arrest at the end of a case and its sounds, loaded only when a case may end.
 - `case-detective/js/detective.js`: Inspector Cāsus, a self-contained animated guide that other games can reuse. `case-detective/detective-demo.html` shows his moods and sizes.
 - `case-detective/js/scenes.js`: the small pictures that show who does what in a sentence. `case-detective/scenes-demo.html` shows them all.
 - `case-detective/js/music.js`, `case-detective/js/sampler.js` and `case-detective/music/`: background music, played from note lists with recordings of a real violin, viola and cello (`music/violin/`, `music/viola/`, `music/cello/`). A page that loads only `music.js` (as Climb to Consul and Row the Endings do) gets the recordings too: `music.js` fetches `sampler.js` from its own folder. `case-detective/music/README.md` says which pieces are in the game and which passages play.

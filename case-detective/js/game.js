@@ -474,7 +474,7 @@
   function fileUnit(f) { return f && own(FILE_CH, f.id) ? UNITS[FILE_CH[f.id]] || null : null; }
   function fileChapter(f) { return f && own(FILE_CH, f.id) ? FILE_CH[f.id] : 2; }
   /* "File 2", or "Ch. 3 · File 2" where the casebook holds more than one chapter */
-  function fileName(f, always) { return (always || BOOK.units.length > 1 ? "Ch. " + fileChapter(f) + " · " : "") + "File " + f.n; }
+  function fileName(f, always) { return (always || BOOK.units.length > 1 ? "Ch. " + fileChapter(f) + " · " : "") + "File " + numOf(f); }
   /* ------------------------------------------------------- the "Every noun" drill
      Every chapter of the casebook's course, from the course's first chapter to the class's own, ends with a
      file "Every noun": ten questions a round on the forms of the nouns of the book up to that chapter, drawn anew
@@ -532,7 +532,7 @@
     return any ? last : 0;
   }
   /* the casebook of the player on the case: its files, its jobs, its charts, its Notebook */
-  function useCasebook(units, plan, failed, nouns) {
+  function useCasebook(units, plan, failed, nouns, p) {
     var ids = {};
     BOOK = { units: units, locked: plan.locked, ahead: plan.ahead, failed: failed, nouns: nouns || 0, course: plan.course || null };
     FILES = []; FILE_CH = {}; JOBS = {};
@@ -546,21 +546,34 @@
     units.forEach(function (u) { u.charts.forEach(function (c) { if (!own(byId, c.id)) { CHARTS.push(c.id); } byId[c.id] = c; }); });
     CHARTS = CHARTS.map(function (id) { return byId[id]; });
     LATIN = null;
+    useCases(p);
     buildNotebook();
   }
+  /* (2.3) the rogues of the casebook's grade (courses-cases.js: villains) and their pictures: the kit
+     (js/rogues.js) and the grade's own file; loaded with the units, in any order. A file that does not come
+     leaves its cases out (useCases), or their headers without pictures. */
+  function loadCaseArt(g, done) {
+    var V = C.villains, src = window.CaseLogic && V && own(V, String(g)) ? String(V[String(g)]) : "", waiting = 3;
+    if (!/^js\/[A-Za-z0-9\/_-]+\.js$/.test(src)) { done(); return; }
+    function one() { waiting--; if (!waiting) { done(); } }
+    loadScript(src, one);
+    loadScript("js/rogues.js", one);
+    loadScript("js/rogues-g" + Math.floor(+g) + ".js", one);
+  }
   function openCasebook(p, done) {
-    var plan = casebookPlan(p), waiting = 2;
+    var plan = casebookPlan(p), waiting = 3;
     function ready() {
       waiting--;
       if (waiting) { return; }
       var units = [], failed = [];
       plan.open.forEach(function (e) { var u = unitOf(e); if (u) { units.push(u); } else { failed.push(+e.chapter); } });
       var nouns = addDrill(units, plan, failed, p);
-      useCasebook(units, plan, failed, nouns);
+      useCasebook(units, plan, failed, nouns, p);
       done();
     }
     loadUnits(plan.open, ready);
     loadDrill(ready);
+    loadCaseArt(plan.course ? plan.course.grade : p.grade, ready);
   }
 
 
@@ -650,7 +663,7 @@
     app.classList.remove("low-side");
     var base = inspFig.clientHeight, br = bubble.getBoundingClientRect();
     var note = view === "play" ? desk.querySelector(".clue-note") : null;
-    var bar = desk.querySelector(".dock.stick, .v-home .dock, .v-players .dock, .res-actions > .btn.primary, .play-dock .clue-btn");
+    var bar = desk.querySelector(".dock.stick:not([hidden]), .v-home .dock, .v-players .dock, .res-actions > .btn.primary, .play-dock .clue-btn");
     /* (layout heights, not drawn ones: the clue is still growing into place when this runs) */
     var nh = note ? note.offsetHeight : 0, sh = 0, side = false;
     if (bar && bar.getClientRects().length && getComputedStyle(bar).position === "fixed") { sh = Math.ceil(window.innerHeight - bar.getBoundingClientRect().top) + (bar.tagName === "BUTTON" ? 7 : 0); }
@@ -876,7 +889,9 @@
     speech.box = box;
     box.textContent = "";
     box.appendChild(partsNode(parts, opts));
+    if (box === bText) { tagFit(); }
     if (lowOn) { fitInspector(); }
+    if (box === bText) { wordsMore(true); }
     var segs = [], spoken = [];
     parts.forEach(function (p) { if (p && p.html && p.type !== false) { spoken.push(plain(p.html)); } });
     if (spoken.length && opts.live !== false) { announce(spoken.join(" ")); }
@@ -897,7 +912,8 @@
     speech.t0 = now();
     speech.done = false;
     speech.onDone = opts.onDone || null;
-    talk(true);
+    /* (opts.quiet: someone else's line in his bubble, in the arrest: he does not talk) */
+    if (!opts.quiet) { talk(true); }
     speech.raf = requestAnimationFrame(typeTick);
     speech.safety = setTimeout(function () { finishTyping(true); }, speech.total * speech.per + 700);
   }
@@ -1002,7 +1018,7 @@
     if (size < 5 && gap > 2) { gap = 2; box.style.gap = "2px"; size = Math.floor((room - 4 - gap * (n - 1)) / n); }
     if (size < full) { box.style.setProperty("--pip", Math.max(5, size) + "px"); }
   }
-  function midFile(f, extra) { setMid('<span class="tb-file"><b>File ' + f.n + "</b>" + txt(extra || f.title) + "</span>"); }
+  function midFile(f, extra) { setMid('<span class="tb-file"><b>File ' + numOf(f) + "</b>" + txt(extra || f.title) + "</span>"); }
   function setStreak(n) {
     var wide = String(streakN.textContent).length !== String(n).length;
     streakN.textContent = n;
@@ -1051,11 +1067,14 @@
   }
 
   /* ----------------------------------------------------------- views */
-  var CAM = { players: 0, setup: 0, home: 0, claim: 0, briefing: 1, training: 2, play: 2, results: 3 };
+  var CAM = { players: 0, setup: 0, home: 0, claim: 0, briefing: 1, training: 2, play: 2, results: 3, "case": 1, finale: 3 };
   /* (the question about the stars of 2.1 comes before the casebook, and has its look: its top bar, his size) */
   var LOOK = { claim: "home" };
   function setView(name, node, opts) {
     violinOff();
+    /* (2.3) leaving the arrest destroys it (its figures, timers and keys), and the case screen lets go */
+    finStop();
+    if (name !== "case") { CV = null; }
     clearViewTimers();
     stopTyping();
     hideGloss();
@@ -1113,6 +1132,7 @@
       if (over <= 0 || h <= INSP_MIN) { return; }
       app.style.setProperty("--insp", Math.max(INSP_MIN, h - Math.max(over, 8)) + "px");
       fitInspector();
+      tagFit();
       applyReserve(whole);
     }
   }
@@ -2240,6 +2260,8 @@
       });
       h += "</section>";
     }
+    /* (2.3) the Rogues' Gallery, a frame for each case of the grade */
+    h += galleryHtml();
     /* every noun of the book so far, each with its whole table (the nouns of the drill) */
     h += nounsHtml();
     h += '<section class="nb-sec nb-notes' + (MUSIC ? "" : " span") + '"><h3>Field notes</h3><p>' + esc(D.inspector.nameNote) + '</p><ul class="nb-tips"><li>' + esc(L.glossHint) + "</li><li>Clues never cost stars. Ask as often as you like.</li>" +
@@ -2271,8 +2293,10 @@
       if (on) { app.setAttribute("aria-hidden", "true"); app.inert = true; } else { app.removeAttribute("aria-hidden"); app.inert = false; }
     } catch (e) { /* ignore */ }
   }
-  function openNotebook() {
+  /* to: "gallery" opens it at the Rogues' Gallery (the strip on the casebook, the end of an arrest) */
+  function openNotebook(to) {
     if (nbOpen || cfOpen || !player || nbBtn.hidden) { return; }
+    refreshGallery();
     nbOpen = true;
     violinOff();
     lastFocus = document.activeElement;
@@ -2287,6 +2311,8 @@
     nbPages.scrollTop = 0;
     /* in a round of the noun drill the Notebook opens at the noun on the desk (a keyboard starts there too) */
     if (noun) { nbPages.scrollTop = Math.max(0, Math.round(noun.getBoundingClientRect().top - nbPages.getBoundingClientRect().top) - 64); }
+    var gal = to === "gallery" ? $("nbGal") : null;
+    if (gal) { nbPages.scrollTop = Math.max(0, Math.round(gal.getBoundingClientRect().top - nbPages.getBoundingClientRect().top) - 12); }
     try { (noun && kb ? noun : nbClose).focus({ preventScroll: true }); } catch (e) { /* ignore */ }
   }
   function closeNotebook() {
@@ -2310,7 +2336,7 @@
     if (cfOpen || nbOpen) { if (done) { done(false); } return; }
     cfKind = kind === "remove" && words ? "remove" : "reset";
     cfDone = cfKind === "remove" && done ? done : null;
-    var w = cfKind === "remove" ? words : CF_RESET;
+    var w = cfKind === "remove" ? words : resetWords();
     if (cfTitle) { cfTitle.textContent = w.title; }
     if (cfText) { cfText.textContent = w.text; }
     cfNo.textContent = w.no;
@@ -2351,7 +2377,7 @@
     }
     if (player) { prog[player.id] = { stars: {}, solo: {}, seen: {} }; usePlayer(player); }
     persist(undefined, true);
-    paused = null; R = null; greeted = false;
+    paused = null; R = null; greeted = false; TRIES = {};
     closeConfirm();
     Sfx.play("ruleout");
     home();
@@ -2399,19 +2425,22 @@
     /* (the heading is a flex row: the spaces between its parts are for a screen reader) */
     return '<h3 class="ch-h" id="ch-' + u.chapter + '"><b>Chapter ' + u.chapter + "</b>" + (u.title ? ' <span class="ch-t">' + rich(u.title) + "</span>" : "") + (here ? ' <em class="ch-here">Your class is here</em>' : "") + "</h3>";
   }
-  function folderHtml(f, nf, first, done, left) {
-    var s = save.stars[f.id] || 0, solo = !!save.solo[f.id];
+  /* kind "lead" (2.3): a file in a case. Its flag is "Next lead" where 2.2 says "Start here" or "Next up", and a
+     solved file is stamped EVIDENCE FOUND: CASE CLOSED waits for the arrest. Extra files keep 2.2's folder. */
+  function folderHtml(f, nf, first, done, left, kind) {
+    var s = save.stars[f.id] || 0, solo = !!save.solo[f.id], inCase = kind === "lead" && !!LC;
     var isPaused = !!(paused && paused.file.id === f.id);
     var isNext = paused ? isPaused : (f === nf && (!done || left > 0));
     var closed = s >= 2;
     var go = isPaused ? "Resume" : (s ? "Replay" : "Open");
-    var flag = isNext ? (isPaused ? "In progress" : (first ? "Start here" : (done ? "Win the ribbon" : "Next up"))) : "";
-    var tab = fileName(f, true), label = tab + ": " + f.title + ". " + s + " of 3 stars." + (closed ? " Case closed." : "") + (solo ? " " + L.solo : "") + (isPaused ? " In progress." : (isNext ? " " + flag + "." : ""));
+    var flag = isNext ? (isPaused ? "In progress" : (inCase ? (done ? "Win the ribbon" : LC.ui.nextLead) : (first ? "Start here" : (done ? "Win the ribbon" : "Next up")))) : "";
+    var stampTxt = inCase ? LC.stamp.found : L.stamp.closed;
+    var tab = fileName(f, true), label = tab + ": " + f.title + (/[?!.]$/.test(f.title) ? " " : ". ") + s + " of 3 stars." + (closed ? " " + stampWords(stampTxt) : "") + (solo ? " " + L.solo : "") + (isPaused ? " In progress." : (isNext ? " " + flag + "." : ""));
     return '<li><button type="button" class="folder' + (isNext ? " next" : "") + (closed ? " closed" : "") + '" data-file="' + esc(f.id) + '" aria-label="' + esc(label) + '">' +
       /* (the tab's chapter gives way to the bookmark ribbon on a narrow folder: the chapter's heading, or the
          class line of a casebook of one chapter, says it there) */
-      '<span class="f-tab"><span class="f-ch">Ch. ' + fileChapter(f) + " · </span>File " + f.n + '</span><span class="f-title">' + txt(f.title) + '</span><span class="f-blurb">' + txt(f.blurb) + "</span>" +
-      '<span class="f-foot">' + starsHtml(s) + (closed && !isNext ? '<span class="f-stamp">' + esc(L.stamp.closed) + "</span>" : '<span class="f-go">' + go + "</span>") + "</span>" +
+      '<span class="f-tab"><span class="f-ch">Ch. ' + fileChapter(f) + " · </span>File " + numOf(f) + '</span><span class="f-title">' + txt(f.title) + '</span><span class="f-blurb">' + txt(f.blurb) + "</span>" +
+      '<span class="f-foot">' + starsHtml(s) + (closed && !isNext ? '<span class="f-stamp">' + esc(stampTxt) + "</span>" : '<span class="f-go">' + go + "</span>") + "</span>" +
       (solo ? '<svg class="f-ribbon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ribbon"></use></svg>' : "") +
       (flag ? '<span class="f-flag">' + flag + "</span>" : "") + "</button></li>";
   }
@@ -2424,6 +2453,15 @@
     var v = el("div", "view v-home"), h = "", any = FILES.length > 0;
     var total = totalStars(), max = maxStars(), won = allStars(), rank = rankFor(won), nf = any ? nextFile() : null, done = any && total >= max;
     var first = !hasProgress(), left = ribbonsLeft();
+    /* (2.3) a casebook with cases: the Inspector's suggestion (CaseLogic.suggest) gives the main button
+       and the flag: a round on hold, a knock that is due, the next lead of the first open case, a ribbon to win */
+    var cs = any && casesOn(), sug = null, knockC = null;
+    if (cs) {
+      try { sug = CASES.suggest(CB.plan, save, paused); } catch (e) { sug = null; }
+      if (sug && sug.kind === "knock") { knockC = caseById(sug["case"]); nf = null; }
+      else if (sug && sug.file && fileById(sug.file)) { nf = fileById(sug.file); }
+      else if (nf && !shownFile(nf)) { nf = null; FILES.forEach(function (f) { if (shownFile(f)) { nf = f; } }); }
+    }
     var toNext = rank.next ? rank.next.min - won : 0, many = rankWay(won).n > 15;
     /* (the line under the rank: the stars to the next rank; with every star of the casebook won, the no-clue
        ribbons still to win come first, as they are what can be won now; with every ribbon won as well, the line
@@ -2441,11 +2479,13 @@
       h += '<p class="cb-fail" role="status">The case files of ' + (BOOK.failed.length > 1 ? "chapters " : "chapter ") + BOOK.failed.join(" and ") + " could not be opened. Reload the page to try again.</p>";
     }
     if (any) {
+      if (cs) { h += '<div class="rank-line">'; }
       h += '<section class="rank' + (many ? " many" : "") + '" aria-label="Your rank">' + '<svg class="rank-badge" viewBox="0 0 48 52" aria-hidden="true" focusable="false"><use href="#i-badge"></use></svg>' +
         '<div class="rank-txt"><b class="rank-title">' + esc(rank.title) + '</b><span class="rank-next">' + nextLine + "</span></div>" +
         '<div class="rank-count" role="img" aria-label="' + total + " of " + max + ' stars"><b>' + total + "</b><span>/" + max + "</span></div>";
       h += rankRowHtml(won) + "</section>";
     }
+    if (cs) { h += galleryStripHtml() + "</div>"; }
     h += '<h2 class="sr">Case files</h2>';
     /* the files chapter by chapter: the class's own chapter first, then the earlier chapters of the course,
        the most recent first (chapter 5: 5, 4, 3, 2). Nothing is folded away, and the main button still opens
@@ -2473,9 +2513,12 @@
       }
     }
     groups.forEach(function (u) {
-      var list = FILES.filter(function (f) { return fileChapter(f) === u.chapter; });
-      h += '<section class="cb-ch' + (u.chapter === player.chapter ? " here" : "") + (solo ? " solo" : "") + '" aria-labelledby="ch-' + u.chapter + '">' + chapterHead(u) +
-        (BOOK.ahead === u.chapter ? '<p class="ch-note">Your class meets this in chapter ' + u.chapter + ".</p>" : "") + '<ul class="files' + (list.length === 5 ? " n5" : "") + '">';
+      var list = FILES.filter(function (f) { return fileChapter(f) === u.chapter; }), x = cs ? planChapter(u.chapter) : null;
+      h += '<section class="cb-ch' + (u.chapter === player.chapter ? " here" : "") + (solo ? " solo" : "") + (x && x.cases.some(shownCase) ? " has-cases" : "") + '" aria-labelledby="ch-' + u.chapter + '">' + chapterHead(u) +
+        (BOOK.ahead === u.chapter ? '<p class="ch-note">Your class meets this in chapter ' + u.chapter + ".</p>" : "");
+      /* (2.3) a chapter with cases: each case's header and its folders, then the chapter's extra files */
+      if (x && x.cases.some(shownCase)) { h += chapterCasesHtml(x, nf, first, done, left, "lead") + "</section>"; return; }
+      h += '<ul class="files' + (list.length === 5 ? " n5" : "") + '">';
       list.forEach(function (f) { h += folderHtml(f, nf, first, done, left); });
       h += "</ul></section>";
     });
@@ -2487,10 +2530,12 @@
       });
       h += "</ul></section>";
     }
-    if (any) {
-      var target = paused ? paused.file : nf;
+    var target = any ? (paused ? paused.file : nf) : null;
+    if (knockC && !paused) {
+      h += '<div class="dock' + (cs ? " cs-stick" : "") + '"><button type="button" class="btn primary" data-primary data-knock="' + esc(knockC.id) + '"><span>' + esc(LC.ui.knock) + "<small>" + txt(villain(knockC).caseTitle) + "</small></span>" + icon("next") + "</button></div>";
+    } else if (target) {
       var verb = paused ? "Resume" : (first ? "Open" : (done ? "Replay" : "Continue:"));
-      h += '<div class="dock"><button type="button" class="btn primary" data-primary data-open="' + esc(target.id) + '"><span>' + verb + " " + esc(fileName(target)) + "<small>" + txt(target.title) + "</small></span>" + icon("next") + "</button></div>";
+      h += '<div class="dock' + (cs ? " cs-stick" : "") + '"><button type="button" class="btn primary" data-primary data-open="' + esc(target.id) + '"><span>' + verb + " " + esc(fileName(target)) + "<small>" + txt(target.title) + "</small></span>" + icon("next") + "</button></div>";
     }
     /* the foot: the way to the other games (on the games site only) and the reset, with the sources page
        between them in the same row. Where the players are chosen on the home page, this is the link for
@@ -2501,14 +2546,16 @@
       (any ? '<button type="button" class="tlink" data-action="reset">Reset progress</button>' : "<span></span>") + "</p>" +
       '<p class="home-src"><a class="tlink" href="sources.html#from-game" target="_blank" rel="noopener">Sources for parents</a></p></div>';
     v.innerHTML = h;
+    if (cs) { fillStrips(v); }
     setView("home", v);
     setMid("");
 
-    var lines, moods;
+    var lines, moods, caseKind = "", hl = null;
     /* (a casebook of "Every noun" files alone counts them by their name: it has no case files, as its note says) */
     var kindOf = drillOnly ? "“" + esc(FILES[0].title) + "” file" : "case file";
-    var map = { stars: total, max: max, count: countWord(FILES.length), files: FILES.length === 1 ? kindOf + " is" : kindOf + "s are", theFirst: FILES.length === 1 ? "it" : "the first", nextN: nf ? nf.n : "", nextCh: nf ? fileChapter(nf) : "", nextTitle: nf ? nf.title : "", rank: rank.title };
+    var map = { stars: total, max: max, count: countWord(FILES.length), files: FILES.length === 1 ? kindOf + " is" : kindOf + "s are", theFirst: FILES.length === 1 ? "it" : "the first", nextN: nf ? numOf(nf) : "", nextCh: nf ? fileChapter(nf) : "", nextTitle: nf ? nf.title : "", rank: rank.title };
     if (!any) { var fl = CL.home && CL.home.failed; lines = [fill((Array.isArray(fl) ? fl[0] : fl) || "I cannot open these case files right now. Reload the page to try again.", { chapters: BOOK.failed.join(" and ") })]; moods = ["think"]; }
+    else if (cs && (hl = caseHomeLines(sug, first, rank))) { lines = hl.lines; moods = hl.moods; caseKind = hl.kind; }
     else if (first) { lines = homeLines("first", map); moods = ["!wave", "point"]; }
     else if (done) { lines = homeLines("done", map); moods = ["!cheer", "proud"]; }
     else { lines = homeLines("back", map); moods = ["!wave", "point"]; }
@@ -2517,15 +2564,19 @@
        he goes straight to what is next. */
     var said = lead ? leadLine(lead) : null;
     lead = "";
+    /* (2.3: of the lines of a casebook with cases, the first visit's begin with his hello, and the line of a case
+       still open with "Welcome back, detective.", which he says once a visit) */
+    if (caseKind === "back" && (said || greeted)) { lines = lines.map(noHello); moods = ["point", "point"]; }
     if (said) {
-      var hello = any && !done;
+      var hello = caseKind ? caseKind === "first" : any && !done;
       lines = [said.line].concat(hello ? lines.slice(1) : lines);
       moods = [said.mood].concat(hello ? moods.slice(1) : moods);
     } else if (greeted && lines.length > 1) { lines = lines.slice(-1); moods = moods.slice(-1); }
     greeted = true;
-    var nextEl = v.querySelector(".folder.next");
+    var nextEl = v.querySelector(".cs-case.due .cs-head") || v.querySelector(".folder.next");
     runSequence(lines, moods, function (n) { if (n === lines.length - 1 && nextEl) { lookAtNode(nextEl, 2000); } });
     reserveStage(lines.map(function (s) { return [{ html: s }]; }), lines.length > 1 ? { dots: [0, lines.length] } : null);
+    homeDock();
   }
   /* His first line on the casebook by the way the player came: back from the games' home page (added: a new
      player; chapter: the chapter changed; picked: a player chosen), or from the question about the stars of
@@ -2695,7 +2746,7 @@
       /* (another tab chose someone else meanwhile) */
       var cur = atHome ? LP.current() : null;
       if (atHome && cur && cur.id !== p.id) { startPlayer(cur); return; }
-      if (claimFor(p)) { claim(); } else { home(); }
+      if (claimFor(p)) { claim(); } else { home(); urlCase(); }
     });
   }
   /* his lines on those screens: courses.js (with the line of data.js where it has none) */
@@ -2728,7 +2779,7 @@
     filesIn: function (g) { var o = {}; arr(C.units).forEach(function (u) { if (u && inGrade(+g, +u.chapter)) { o[+u.chapter] = true; } }); return o; },
     sourcesHref: "sources.html#from-game",
     icon: function (name, cls) { return icon(name, cls); },
-    confirm: function (words, done) { openConfirm("remove", words, done); },
+    confirm: function (words, done) { openConfirm("remove", removeWords(words), done); },
     tap: function () { Sfx.play("tap"); },
     lines: playerLines()
   });
@@ -2795,6 +2846,7 @@
       prog[player.id] = cleanProgress(pr[player.id]);
       usePlayer(player);
       if (progKey(prog[player.id]) !== had && view === "home" && !busy && !cfOpen && !nbOpen) { home(); }
+      else if (progKey(prog[player.id]) !== had && view === "case" && CV && !CV.opening && !busy && !cfOpen && !nbOpen) { showCase(CV.c.id); }
     }
     /* the stars of 2.1 were settled in another tab while this one asks about them: the player's progress as it
        is stored now (with those stars, if this player took them there), and the casebook */
@@ -3074,7 +3126,7 @@
     if (!B.cards) {
       /* A briefing without cards looks as it always did. Only where its recap would still run under the
          screen after he has made himself small, the cover goes, and then he and his type get smaller. */
-      if (start) { v.classList.remove("bf-nocover"); v.classList.remove("bf-rc"); briefSmall(false); applyReserve(); }
+      if (start) { v.classList.remove("bf-nocover"); v.classList.remove("bf-rc"); briefSmall(false); applyReserve(!!B.lead); }
       squeezeInspector(v.lastElementChild);
       if (pageOver() > 0 && !v.classList.contains("bf-nocover")) { v.classList.add("bf-nocover"); applyReserve(); }
       rcStep();
@@ -3128,13 +3180,14 @@
     opts = opts || {};
     var seen = !!save.seen[file.id];
     T = null;
-    B = { file: file, lines: file.briefing, i: 0, last: file.briefing.length - 1, talk: !seen || !!opts.hear, willTrain: !!(file.training && !save.seen[file.training.id]) };
+    var bl = caseBriefing(file), bc = caseOfFile(file), inC = !!(bc && villain(bc));
+    B = { file: file, lines: bl, i: 0, last: bl.length - 1, talk: !seen || !!opts.hear, willTrain: !!(file.training && !save.seen[file.training.id]), lead: !!(bl[0] && bl[0].lead) };
     var s = save.stars[file.id] || 0, played = s > 0 || !!save.seen["round:" + file.id];
-    var stamp = s >= 2 ? L.stamp.closed : (played ? L.stamp.open : "");
+    var stamp = s >= 2 ? (inC ? LC.stamp.found : L.stamp.closed) : (played ? (inC ? LC.stamp.warm : L.stamp.open) : "");
     /* (cards only while he talks: the short form of a briefing heard before is the recap alone, as ever) */
     var cards = B.talk && file.briefing.some(function (ln) { return ln.show === "chart" || !!ln.lesson; });
     var v = el("div", "view v-brief" + (cards ? " has-cards" : ""));
-    var inCh = FILES.filter(function (f) { return fileChapter(f) === fileChapter(file); }).length, chartId = "";
+    var inCh = inC ? bc.files.filter(function (id) { return !!fileById(id); }).length : FILES.filter(function (f) { return fileChapter(f) === fileChapter(file); }).length, chartId = "";
     file.briefing.forEach(function (ln) { if (!chartId && ln.show === "chart" && typeof ln.chart === "string") { chartId = ln.chart; } });
     v.innerHTML = '<header class="bf-cover"><span class="f-tab">' + esc(fileName(file, true)) + " of " + inCh + '</span><h1 class="bf-title">' + txt(file.title) + '</h1><p class="bf-blurb">' + txt(file.blurb) + "</p>" +
       '<p class="bf-meta">' + (stamp ? '<span class="bf-stamp' + (s >= 2 ? "" : " still") + '">' + esc(stamp) + "</span>" : "<span>" + file.questions.length + " questions</span>") + starsHtml(s) + "</p></header>" +
@@ -3190,7 +3243,8 @@
     B.skip.hidden = true;
     B.plab.textContent = startLabel();
     mood("point");
-    sayLine(B.file.blurb);
+    /* (2.3) a file in a case: its lead-in, or "Back on the beat." once it is solved */
+    sayLine(caseFirstLine(B.file) || B.file.blurb);
     later(function () { mood("idle"); }, 4200);
   }
   function briefPrimary() {
@@ -3247,7 +3301,7 @@
     T.lines = [[{ html: tr.outro.say }]];
     tr.steps.forEach(function (s) {
       T.lines.push([{ html: s.say }]);
-      if (s.right) { T.lines.push([{ html: s.right }]); }
+      if (s.right) { T.lines.push([{ html: caseSafe(s.right, file) }]); }
       if (s.wrong) { T.lines.push([{ html: s.wrong }]); }
     });
     setView("training", v);
@@ -3400,7 +3454,7 @@
       mood("proud");
     }
     /* the suspect is ruled out when he says so, not before: he turns to the card, then the stamp lands */
-    say([{ html: s.right }], { onDone: function () { outKeys(s).forEach(function (key) { T.out[key] = true; stampOut(key, true, true); }); } });
+    say([{ html: caseSafe(s.right, T.file) }], { onDone: function () { outKeys(s).forEach(function (key) { T.out[key] = true; stampOut(key, true, true); }); } });
     trainFit();
     if (s.kind === "answer") { sceneTrain(); }
     flipGlide(marks);
@@ -3499,6 +3553,7 @@
     var played = !!save.seen["round:" + file.id];
     var qs = only ? shuffle(only) : (played ? shuffle(file.questions) : file.questions.slice());
     B = null; T = null; paused = null;
+    if (!only) { prefetchFinale(file); }
     R = {
       file: file, practice: !!only, order: qs, n: qs.length, pos: 0,
       queue: qs.map(function (q) { return { q: q, retry: false }; }),
@@ -4003,7 +4058,7 @@
     fitInspector();
     sceneAnswered(v, q);
 
-    c.line = pickLine(ok ? L.correct : L.wrong, ok ? "ok" : "no");
+    c.line = pickLine(ok ? praiseFor(R.file) : L.wrong, ok ? "ok" : "no");
     c.extra = ok && !c.retry && L.streak && L.streak[String(R.streak)] ? L.streak[String(R.streak)] : "";
     /* try the roomy layout first; fitAnswered folds the scene away if the lesson does not fit under it */
     say(reactionParts(false), { instant: true, live: false });
@@ -4058,15 +4113,21 @@
     var res = { stars: stars, best: false, keep: 0, solo: false, rankUp: "", practice: R.practice };
     R.done = true;
     paused = null;
+    var cc = caseOfFile(file);
+    if (cc && !villain(cc)) { cc = null; }
     if (!R.practice) {
-      var before = rankFor(allStars()), prev = save.stars[id] || 0;
+      var before = rankFor(allStars()), prev = save.stars[id] || 0, cWas = cc ? caseState(cc) : null, hadSolo = !!save.solo[id];
       if (stars > prev) { save.stars[id] = stars; res.best = prev > 0; } else if (stars < prev) { res.keep = prev; }
       if (stars === 3 && R.clues === 0) { res.solo = true; save.solo[id] = true; }
       save.seen["round:" + id] = true;
+      /* (2.3) a file in a case: its lamp, and caught: the moment its last file is solved (written with the stars) */
+      if (cc) { res.lead = caseRound(cc, cWas, id, prev, stars, hadSolo); }
       persist();
       var after = rankFor(allStars());
       if (after.index > before.index) { res.rankUp = after.title; }
     }
+    /* (a practice round lights no lamp: its page keeps 2.2's look, with the buttons of the case) */
+    if (cc && R.practice) { res.lead = { c: cc, st: caseState(cc), practice: true }; }
     showResults(res);
   }
   /* a word of one or two letters right before the bold name stays with the word before it (the name
@@ -4087,14 +4148,19 @@
   function showResults(res) {
     var file = R.file, n = R.n, missed = R.missed.slice(), stars = res.stars, i;
     var nextF = FILES[FILES.indexOf(file) + 1] || null;
-    var v = el("div", "view v-results"), h = "";
+    /* (2.3) K: a file in a case (caseRound). The street at the top, its lamp; EVIDENCE FOUND or TRAIL STILL WARM;
+       his lines of lines.cases; the main way on: the knock when it is due, else practice after a miss, the next
+       lead, or the case's own screen */
+    var K = res.lead || null, street = K && !K.practice;
+    var v = el("div", "view v-results" + (street ? " in-case" : "")), h = "";
+    if (street) { h += '<div class="rs-street"></div>'; }
     h += '<section class="verdict"><span class="chip-file">' + (res.practice ? "Practice round" : esc(fileName(file))) + '</span><h1 class="vd-title">' + txt(file.title) + "</h1>";
     if (res.practice) {
       h += '<div class="vd-big">' + icon(missed.length ? "glass" : "check", "") + "</div>";
     } else {
       h += '<div class="vd-stars" role="img" aria-label="' + stars + ' of 3 stars">';
       for (i = 0; i < 3; i++) { h += '<span class="vsw"><svg class="vs" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg></span>'; }
-      h += '</div><div class="stamp-row"><span class="stamp' + (stars >= 2 ? "" : " still") + '">' + esc(stars >= 2 ? L.stamp.closed : L.stamp.open) + "</span></div>";
+      h += '</div><div class="stamp-row"><span class="stamp' + (stars >= 2 ? "" : " still") + '">' + esc(stars >= 2 ? (K ? LC.stamp.found : L.stamp.closed) : (K ? LC.stamp.warm : L.stamp.open)) + "</span></div>";
     }
     h += '<ul class="vd-stats"><li><b>' + R.right + "/" + n + "</b><span>" + (res.practice ? "fixed" : "first try") + "</span></li><li><b>" + R.best + "</b><span>best streak</span></li><li><b>" + R.clues + "</b><span>" + (R.clues === 1 ? "clue used" : "clues used") + "</span></li></ul>";
     if (res.solo) { h += '<p class="vd-extra vd-solo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ribbon"></use></svg><span>' + esc(L.solo) + "</span></p>"; }
@@ -4109,15 +4175,20 @@
     h += "</section>";
 
     /* one main way on, and the others in a single row under it */
-    var main = missed.length ? "practice" : (nextF ? "next" : "home");
+    var nl = K ? leadAfter(K.c, file) : null;
+    var main = K ? (K.st.due ? "knock" : (missed.length ? "practice" : (nl ? "lead" : "thecase"))) : (missed.length ? "practice" : (nextF ? "next" : "home"));
     function btn(a, label, ic, small) {
-      var p = a === main;
-      return '<button type="button" class="btn ' + (p ? "primary" : "ghost") + '" data-action="' + a + '"' + (p ? " data-primary" : "") + ">" + (ic && !(p && a === "next") ? icon(ic) : "") +
-        "<span>" + label + (p && small ? "<small>" + txt(small) + "</small>" : "") + "</span>" + (p && a === "next" ? icon("next") : "") + "</button>";
+      var p = a === main, on = a === "next" || a === "lead" || a === "knock";
+      return '<button type="button" class="btn ' + (p ? "primary" : "ghost") + '" data-action="' + a + '"' + (p ? " data-primary" : "") + (a === "lead" && nl ? ' data-lead="' + esc(nl.id) + '"' : "") + ">" + (ic && !(p && on) ? icon(ic) : "") +
+        "<span>" + label + (p && small ? "<small>" + txt(small) + "</small>" : "") + "</span>" + (p && on ? icon("next") : "") + "</button>";
     }
     var acts = [];
+    if (K && K.st.due) { acts.push(["knock", esc(LC.ui.knock), "next", villain(K.c).caseTitle]); }
     if (missed.length) { acts.push(["practice", res.practice ? "Practice them again" : "Practice my " + (missed.length === 1 ? "miss" : missed.length + " misses"), "glass", ""]); }
-    if (nextF) { acts.push(["next", "Next file", "next", nextF.title]); }
+    if (K) {
+      if (nl) { acts.push(["lead", esc(LC.ui.nextLead), "next", nl.title]); }
+      if (main === "thecase") { acts.push(["thecase", esc(LC.ui.theCase), "files", villain(K.c).caseTitle]); }
+    } else if (nextF) { acts.push(["next", "Next file", "next", nextF.title]); }
     acts.push(["again", "Play again", "replay", ""]);
     acts.push(["home", "Case files", "files", ""]);
     var first = "", rest = "";
@@ -4139,6 +4210,10 @@
       h += "</section>";
     }
     v.innerHTML = h;
+    if (street) {
+      var sv = closerFor(K.c, K.st, "view", K.lit), slot = v.querySelector(".rs-street");
+      if (sv) { slot.appendChild(sv); } else { slot.parentNode.removeChild(slot); }
+    }
     setView("results", v);
     midFile(file);
 
@@ -4167,16 +4242,17 @@
         Sfx.play("rankup");
         burst(extras[idx].querySelector("svg"), 18);
         act("cheer", 2400);
-        if (sayRank) { say([{ html: line, type: false }, { html: rankLine, cls: "b-lead" }]); }
+        if (sayRank) { say(lineParts.map(function (p) { return { html: p.html, type: false }; }).concat([{ html: rankLine, cls: "b-lead" }])); }
       } else { Sfx.play("star"); }
     }
-    var line, t = 250;
+    var line, t = 250, lineParts;
     if (res.practice) {
       line = missed.length ? L.practiceDone.some : L.practiceDone.all;
       if (missed.length) { mood("point"); } else { act("cheer", 1800); mood("proud"); later(function () { burst(v.querySelector(".vd-big"), 16); }, 200); Sfx.play("fanfare"); }
       stats.classList.add("in");
     } else {
       line = L.results[String(stars)] || "";
+      if (K) { lineParts = caseResultParts(K, stars); line = lineParts[0].html; }
       if (stars === 3) { act("cheer", 2400); mood("proud"); }
       else if (stars === 2) { act("cheer", 1500); mood("proud"); }
       else if (stars === 1) { mood("point"); }
@@ -4199,10 +4275,14 @@
        leaves the page too long for that (a promotion on a short phone, a low laptop window), he first
        leaves the promotion to the gold box, which says it in the same words, and then the main button
        is pinned to the foot of the screen. */
-    var both = [{ html: line }, { html: rankLine, cls: "b-lead" }];
+    if (!lineParts) { lineParts = [{ html: line }]; }
+    var both = lineParts.concat([{ html: rankLine, cls: "b-lead" }]), caseLive = !!(K && !K.practice);
     function settle() {
       actions.classList.remove("pin");
-      if (sayRank && (res.practice || reduced())) { say(both); } else { sayLine(line); }
+      /* (a file in a case: the lamp that has just lit is said first to a screen reader, caseAnnounce) */
+      var said = sayRank && (res.practice || reduced()) ? both : lineParts;
+      say(said, { live: !caseLive });
+      if (caseLive) { caseAnnounce(K, said); }
       reserveStage(sayRank ? [both] : null, null);
       /* (with a promotion to come the stage keeps the room of both lines, also while he gives up
          height: the button must still be on the screen when he says the second one) */
@@ -4215,9 +4295,720 @@
       app.style.removeProperty("--insp");
       fitInspector();
       settle();
-      announce(plain(line) + " " + plain(rankLine));
+      if (caseLive) { caseAnnounce(K, both); } else { announce(plain(line) + " " + plain(rankLine)); }
     }
     resPin(actions);
+  }
+
+  /* ------------------------------------------------------------ the cases (2.3)
+     A case is one rogue and 3 to 6 files of one chapter (js/courses-cases.js: CD_COURSES.cases; the rogues are
+     data in js/villains/g<grade>.js). js/cases.js (CaseLogic) works the casebook out from the stars, each time:
+     which case is open, the lamps lit on its street, the next lead, the knock that is due. A player's seen keeps
+     three flags of a case, each with the value true like every other seen key, so that a page of 2.2 (another tab,
+     an old copy) keeps them when it saves, and persist() merges them like stars: "case:<id>" the opening seen,
+     "caught:<id>" every file solved (it stays, whatever happens to the stars after, but for Reset progress) and
+     "finale:<id>" the arrest watched. The rank is 2.2's: nothing here can lower it.
+     The art (js/rogues.js and the grade's js/rogues-g<grade>.js) loads with the casebook; the arrest (js/finale.js)
+     and its sounds (js/sfx-cases.js) when a round may light the last lamp, or at the knock. A case whose rogue did
+     not load is no case: its files are the files of 2.2. Without the art the headers have a plain badge; without
+     the arrest the Inspector tells it in his bubble. */
+  var CASES = window.CaseLogic && typeof window.CaseLogic.plan === "function" ? window.CaseLogic : null;
+  var LC = CL.cases && typeof CL.cases === "object" && CL.cases.ui && CL.cases.state && CL.cases.stamp ? CL.cases : null;
+  var CB = null;          /* the cases of the casebook: { plan (CaseLogic.plan), cases, grade } */
+  var FILE_N = {};        /* file id -> its number on the folder: its place in its case (extra files after them) */
+  var TRIES = {};         /* file id -> rounds played on this visit without 2 stars (after three: the stuck line) */
+  var CV = null;          /* the case screen */
+  var FIN = null;         /* the arrest on show (Finale.play) */
+  var fin = { id: "", replay: false, chose: false };
+  var STILL = own(URLQ, "still") && URLQ.still === "1";
+  function rogues() { var R = window.Rogues; return R && typeof R.closer === "function" ? R : null; }
+  function villain(c) { var V = window.CD_VILLAINS, v = c && V && own(V, c.villain) ? V[c.villain] : null; return v && typeof v === "object" && typeof v.alias === "string" ? v : null; }
+  function casesOn() { return !!(CB && CB.cases.length); }
+  function caseById(id) { var out = null; if (casesOn()) { CB.cases.forEach(function (c) { if (c.id === id) { out = c; } }); } return out; }
+  function caseOfFile(f) { return casesOn() && f && own(CB.plan.byFile, f.id) ? CB.plan.byFile[f.id] : null; }
+  function caseState(c) { return CASES.state(c, save); }
+  /* closed: the rogue is in the gallery (caught, and the knock made or none to make); a rogue caught but not yet
+     knocked on is still at large, and the case is due */
+  function closedCase(st) { return !!(st && st.caught && !st.due); }
+  function hasFlag(k) { return save.seen[k] === true; }
+  function setFlag(k) { if (save.seen[k] === true) { return false; } save.seen[k] = true; return true; }
+  function numOf(f) { return f && own(FILE_N, f.id) ? FILE_N[f.id] : f.n; }
+  function upFirst(s) { s = String(s || ""); return s.charAt(0).toUpperCase() + s.slice(1); }
+  /* "Case closed." from the stamp's words, for a screen reader */
+  function stampWords(s) { return upFirst(String(s || "").toLowerCase()) + "."; }
+  /* the words of a case's lines */
+  function caseMap(c, st, more) {
+    var r = villain(c) || {}, s = st || caseState(c), k;
+    var m = { alias: r.aliasMid || r.alias || "", Alias: r.alias || "", name: r.name || "", hook: r.hook || "", lit: s.lit, lamps: s.lamps, Count: countWord(s.lamps), chapter: c.chapter, n: c.n, title: r.caseTitle || "" };
+    for (k in more || {}) { if (own(more, k)) { m[k] = more[k]; } }
+    return m;
+  }
+  /* the casebook's cases, worked out when it opens (useCasebook): the plan, the files in case order, their
+     numbers, and the flag caught: of every case whose files are all solved already (old stars from 2.2) */
+  function useCases(p) {
+    CB = null; FILE_N = {};
+    if (!CASES || !LC || !p) { return; }
+    var g = BOOK.course && +BOOK.course.grade ? +BOOK.course.grade : +p.grade, pl = null;
+    var reg = { cases: arr(C.cases).filter(function (c) { return !!villain(c); }), units: C.units };
+    if (!reg.cases.length) { return; }
+    try { pl = CASES.plan(g, +p.chapter, reg, FILE_CH, save); } catch (e) { pl = null; }
+    if (!pl || !arr(pl.cases).length) { return; }
+    CB = { plan: pl, cases: pl.cases, grade: g };
+    var had = {}, list = [];
+    pl.files.forEach(function (id) { var f = fileById(id); if (f && !had[id]) { had[id] = true; list.push(f); } });
+    FILES.forEach(function (f) { if (!had[f.id]) { list.push(f); } });
+    FILES = list;
+    pl.chapters.forEach(function (x) {
+      var n = 0;
+      x.cases.filter(shownCase).forEach(function (c) { c.files.forEach(function (id, i) { FILE_N[id] = i + 1; }); n += c.files.length; });
+      x.extra.forEach(function (id, i) { FILE_N[id] = n + i + 1; });
+    });
+    var got = CASES.newlyCaught(pl.cases, save).filter(function (id) { return setFlag("caught:" + id); });
+    if (got.length) { persist(); }
+  }
+  function planChapter(n) { var out = null; if (casesOn()) { CB.plan.chapters.forEach(function (x) { if (x.chapter === n) { out = x; } }); } return out; }
+  /* a case on the casebook has a file of its own there. One none of whose files is there (its unit could not be
+     opened, or a test's unit stands in for its chapter) is left out of the chapter, of the files' numbers and of
+     his lines: its chapter is shown as in 2.2. The gallery keeps its rogue. */
+  function shownCase(c) { return !!c && arr(c.files).some(function (id) { return !!fileById(id); }); }
+  /* the evidence of the lamps lit, in the order the files were solved, for the kit */
+  function cluesOf(c, st) {
+    var r = villain(c), ls = r && r.leads ? r.leads : {};
+    return st.clueOrder.filter(function (id) { return own(ls, id) && ls[id]; }).map(function (id) { var x = ls[id]; return { icon: x.icon, alt: x.alt, clue: x.clue }; });
+  }
+  /* the street of a case (Rogues.closer): size "strip" (a header) or "view" (the case screen, the results) */
+  function closerFor(c, st, size, fresh) {
+    var R = rogues();
+    if (!R) { return null; }
+    try { return R.closer({ style: C.closer || "street", steps: st.lamps, lit: st.lit, bright: st.bright, ribbons: st.ribbons, clues: cluesOf(c, st).slice(0, st.lit), villain: c.villain, size: size, fresh: !!fresh }); } catch (e) { return null; }
+  }
+  function bustHtml(c, shadow) {
+    var R = rogues(), h = "";
+    if (R && typeof R.bust === "function") { try { h = String(R.bust(c.villain, !!shadow) || ""); } catch (e) { h = ""; } }
+    return h || icon("glass", "ic cs-badge");
+  }
+  function frameHtml(o) {
+    var R = rogues(), h = "";
+    if (R && typeof R.frame === "function") { try { h = String(R.frame(o) || ""); } catch (e) { h = ""; } }
+    return h;
+  }
+  /* the line under a case's header: New case!, Lamps lit: 2 of 4, Every lamp is lit, Chapter 4, case 1 */
+  function stateLine(c, st) {
+    var S = LC.state;
+    if (st.status !== "open") { return fill(S.covered, caseMap(c, st)); }
+    if (st.due) { return S.due; }
+    if (!st.caught && !st.lit && !hasFlag("case:" + c.id)) { return S.fresh; }
+    return fill(S.lamps, caseMap(c, st));
+  }
+  /* a case on the casebook: its header (a button to the case screen; a covered one while the case before it is
+     open), then its folders as in 2.2 */
+  function caseHtml(c, nf, first, done, left, kind) {
+    var r = villain(c), st = caseState(c), U = LC.ui, A = LC.a11y || {}, n = esc(fill(U.caseN, { n: c.n }));
+    var shut = closedCase(st), h = '<div class="cs-case' + (shut ? " caught" : "") + (st.due ? " due" : "") + (st.status !== "open" ? " sealed" : "") + '">';
+    if (st.status !== "open") {
+      var before = c.after ? caseById(c.after) : null;
+      return h + '<div class="cs-head cs-covered"><span class="cs-n">' + n + '</span><span class="cs-seal">' + rich(fill(LC.sealed, caseMap(before || c))) + "</span></div></div>";
+    }
+    var state = shut ? stampWords(LC.stamp.closed) : stateLine(c, st);
+    var label = fill(A.header || "{title}. {state}", caseMap(c, st, { state: /[.!?]$/.test(state) ? state : state + "." }));
+    h += '<button type="button" class="cs-head" data-case="' + esc(c.id) + '" aria-label="' + esc(plain(label)) + '"><span class="cs-bust">' + bustHtml(c, !shut) + "</span>" +
+      '<span class="cs-txt"><span class="cs-n">' + n + '</span><b class="cs-title">' + txt(r.caseTitle) + '</b><span class="cs-alias">' + txt(r.alias) + "</span></span>" +
+      '<span class="cs-strip"></span>' + (shut ? '<span class="cs-stamp">' + esc(LC.stamp.closed) + "</span>" : '<span class="cs-state">' + esc(state) + "</span>") + "</button>";
+    h += '<ul class="files cs-files">';
+    c.files.forEach(function (id) { var f = fileById(id); if (f) { h += folderHtml(f, nf, first, done, left, kind); } });
+    return h + "</ul></div>";
+  }
+  /* a chapter with cases: its cases, then its extra files. (2.3) A chapter of one open case of
+     four files and one extra file is a row of five folders from 900 px wide, as the five folders of a chapter of
+     2.2: the extra file beside the case's folders, under its own label (css4-cases.css, .cs-row) */
+  function chapterCasesHtml(x, nf, first, done, left, kind) {
+    var shown = x.cases.filter(shownCase), extra = x.extra.map(fileById).filter(Boolean);
+    var row = shown.length === 1 && extra.length === 1 && caseState(shown[0]).status === "open" && shown[0].files.filter(function (id) { return !!fileById(id); }).length === 4;
+    var h = '<div class="cs-list' + (row ? " cs-row" : "") + '">';
+    shown.forEach(function (c) { h += caseHtml(c, nf, first, done, left, kind); });
+    if (extra.length) {
+      h += '<h4 class="cs-extra">' + esc(LC.ui.extra) + '</h4><ul class="files">';
+      extra.forEach(function (f) { h += folderHtml(f, nf, first, done, left); });
+      h += "</ul>";
+    }
+    return h + "</div>";
+  }
+  /* the streets of the headers go in once the casebook is on the page (the kit gives elements) */
+  function fillStrips(v) {
+    Array.prototype.forEach.call(v.querySelectorAll(".cs-head .cs-strip"), function (slot) {
+      var c = caseById(slot.parentNode.getAttribute("data-case")), s = c ? closerFor(c, caseState(c), "strip") : null;
+      if (s) { slot.appendChild(s); } else { slot.parentNode.removeChild(slot); }
+    });
+  }
+  /* the strip above the chapters: Rogues' Gallery: 1 of 2 caught, with a small frame for each rogue of the grade */
+  function galleryStripHtml() {
+    var caught = 0, fr = "";
+    CB.cases.forEach(function (c) {
+      var st = caseState(c);
+      var shut = closedCase(st);
+      if (shut) { caught++; }
+      fr += '<span class="gs-f">' + frameHtml({ who: c.villain, shadow: !shut, covered: !shut && st.status !== "open" }) + "</span>";
+    });
+    return '<button type="button" class="gal-strip" data-action="gallery"><span class="gs-t">' + esc(fill(LC.ui.galleryCount, { caught: caught, total: CB.cases.length })) + '</span><span class="gs-fr" aria-hidden="true">' + fr + "</span></button>";
+  }
+  /* "Welcome back, detective." begins the line of a case still open: he says it once a visit, and a line that
+     says how the player came (the games' home page) takes its place, as his hello does in 2.2 */
+  function noHello(s) { return String(s).replace(/^Welcome back, detective[.!]\s+/, ""); }
+  /* what he says on the casebook (lines.cases.home), from the suggestion, with a mood for each bubble. A casebook
+     with no case open (its grade's cases all in the chapters ahead, or none of their files there) has no case to
+     talk of, and keeps the lines of 2.2 (null). A suggestion with no case of its own (a ribbon in an extra file),
+     or in a case already closed, leaves him the first open case still at large: the gallery's line is for every
+     open case closed. */
+  function caseHomeLines(sug, first, rank) {
+    var H = LC.home, open = CB.cases.filter(function (x) { return shownCase(x) && caseState(x).status === "open"; });
+    if (!open.length) { return null; }
+    var left = open.filter(function (x) { return !closedCase(caseState(x)); });
+    var c = sug && sug["case"] ? caseById(sug["case"]) : null;
+    if (!c || closedCase(caseState(c))) { c = left.length ? left[0] : null; }
+    var st = c ? caseState(c) : null;
+    function fl(list, cc) { return arr(list).map(function (s) { return fill(s, cc ? caseMap(cc) : { rank: esc(rank.title) }); }); }
+    if (first) { return { lines: fl(H.first), moods: ["!wave", "point", "point"], kind: "first" }; }
+    if (sug && sug.kind === "knock" && c) { return { lines: fl(H.due, c), moods: ["point", "point"], kind: "due" }; }
+    /* every rogue caught: "Replay any file to make its lamp burn brighter." (home.done) only while a lamp of these
+       cases is below its brightest; with every lamp at its brightest, home.doneBright, which asks for nothing */
+    if (!c) {
+      var dim = open.some(function (x) { return arr(caseState(x).bright).some(function (b) { return !b; }); });
+      return { lines: arr(dim || !H.doneBright ? H.done : H.doneBright).map(function (s) { return fill(s, { rank: esc(rank.title) }); }), moods: ["!cheer", "proud", "proud"], kind: "done" };
+    }
+    if (!st.lit && !hasFlag("case:" + c.id)) { return { lines: fl(H.fresh, c), moods: ["point", "point"], kind: "fresh" }; }
+    return { lines: fl(H.back, c), moods: ["!wave", "point", "point"], kind: "back" };
+  }
+  /* "Case closed!" waits for the arrest: until a file's case is closed, the praise lines leave it out */
+  function caseOpen(f) { var c = caseOfFile(f); return !!(c && villain(c) && !closedCase(caseState(c))); }
+  function praiseFor(f) {
+    var list = arr(L.correct);
+    if (!caseOpen(f)) { return list; }
+    var out = list.filter(function (s) { return !/^case closed[.!]?$/i.test(plain(s).trim()); });
+    return out.length ? out : list;
+  }
+  function caseSafe(html, f) { return caseOpen(f) ? String(html).replace(/^Case closed!\s+/i, "") : html; }
+  /* the arrest's two files load when a round may light a case's last lamp */
+  function prefetchFinale(f) {
+    var c = caseOfFile(f);
+    if (!c || !villain(c) || window.Finale) { return; }
+    var st = caseState(c);
+    if (!st.caught && st.lit === st.lamps - 1 && (save.stars[f.id] || 0) < 2) { loadFinale(null); }
+  }
+  function loadFinale(done) {
+    var waiting = 2;
+    function one() { waiting--; if (!waiting && done) { done(); } }
+    loadScript("js/finale.js", one);
+    loadScript("js/sfx-cases.js", one);
+  }
+
+  /* ---- the case screen: the large street, the opening the first time, the case's folders, one main button */
+  function showCase(id, opts) {
+    opts = opts || {};
+    var c = caseById(id), r = villain(c);
+    if (!c || !r || caseState(c).status !== "open") { home(); return; }
+    B = null; T = null;
+    var st = caseState(c), U = LC.ui, opening = !!opts.opening || !hasFlag("case:" + c.id);
+    var v = el("div", "view v-case"), nx = st.next ? fileById(st.next) : null, h;
+    h = '<header class="cs-cover"><span class="f-tab">Chapter ' + c.chapter + " · " + esc(fill(U.caseN, { n: c.n })) + '</span><h1 class="cs-h1">' + txt(r.caseTitle) + "</h1>" +
+      '<p class="cs-who"><span class="cs-bust">' + bustHtml(c, !closedCase(st)) + '</span><span class="cs-alias">' + txt(closedCase(st) ? r.name : r.alias) + "</span>" + (closedCase(st) ? '<span class="cs-stamp">' + esc(LC.stamp.closed) + "</span>" : "") + "</p></header>" +
+      '<div class="cs-view"></div><div class="cs-card" hidden></div><p class="cs-line"></p><ul class="files cs-files">';
+    c.files.forEach(function (fid) { var f = fileById(fid); if (f) { h += folderHtml(f, nx, false, false, 1, "lead"); } });
+    h += '</ul><p class="cs-more"><button type="button" class="btn ghost sm" data-action="opening">' + icon("replay") + "<span>" + esc(U.openingAgain) + "</span></button>" +
+      (st.watched ? '<button type="button" class="btn ghost sm" data-action="arrest">' + icon("replay") + "<span>" + esc(U.arrestAgain) + "</span></button>" : "") + "</p>" +
+      '<div class="dock stick"><button type="button" class="btn ghost" data-action="skip">' + icon("skip") + '<span class="sk-t">' + esc(U.skip) + '</span></button><button type="button" class="btn primary" data-primary><span class="p-lab"></span>' + icon("next") + "</button></div>";
+    v.innerHTML = h;
+    setView("case", v);
+    setMid('<span class="tb-file"><b>' + esc(fill(U.caseN, { n: c.n })) + "</b>" + txt(r.caseTitle) + "</span>");
+    CV = { c: c, v: v, slot: v.querySelector(".cs-view"), card: v.querySelector(".cs-card"), line: v.querySelector(".cs-line"), skip: v.querySelector('[data-action="skip"]'), lab: v.querySelector(".p-lab"), view: null, opening: false, beats: [], i: 0, kind: "", file: null };
+    drawCase(opening ? 0 : st.lit, false);
+    if (opening) { caseOpening(); } else { caseReady(false); }
+    squeezeInspector(v.lastElementChild);
+  }
+  /* the street of the case screen with lit lamps (during the opening every lamp is dark) */
+  function drawCase(lit, fresh) {
+    if (!CV) { return; }
+    var c = CV.c, st = caseState(c), n = Math.max(0, Math.min(lit, st.lit)), s = {}, k;
+    for (k in st) { if (own(st, k)) { s[k] = st[k]; } }
+    s.lit = n; s.clueOrder = st.clueOrder.slice(0, n);
+    CV.shown = n;
+    if (CV.view && typeof CV.view.update === "function") {
+      try { CV.view.update({ steps: s.lamps, lit: n, bright: s.bright, ribbons: s.ribbons, clues: cluesOf(c, s), villain: c.villain, size: "view", fresh: !!fresh }); } catch (e) { CV.view = null; }
+    }
+    if (!CV.view) {
+      CV.slot.textContent = "";
+      CV.view = closerFor(c, s, "view", fresh);
+      if (CV.view) { CV.slot.appendChild(CV.view); } else { CV.slot.hidden = true; }
+    }
+    CV.line.textContent = fill(LC.state.lamps, { lit: n, lamps: s.lamps });
+  }
+  /* the opening: five beats of the rogue's record and the plan, Next and Skip on each */
+  function caseOpening() {
+    var c = CV.c, r = villain(c), beats = arr(r.opening).filter(function (b) { return b && typeof b.say === "string" && b.say; }).slice(0, 5);
+    beats.push({ mood: "point", say: fill(LC.opening, caseMap(c)) });
+    clearViewTimers();
+    CV.beats = beats; CV.i = 0; CV.opening = true;
+    if (CV.shown) { drawCase(0, false); }
+    caseBeat();
+    reserveStage(beats.map(function (b) { return [{ html: b.say }]; }), { dots: [0, beats.length] });
+  }
+  function caseBeat() {
+    var b = CV.beats[CV.i], last = CV.i >= CV.beats.length - 1, m = b.mood || "idle";
+    if (m.charAt(0) === "!") { act(m.slice(1), 2200); mood("idle"); } else { mood(m); }
+    caseCard(b);
+    say([{ html: b.say }], { dots: [CV.i, CV.beats.length] });
+    if (last) { caseEnd(); } else { CV.skip.hidden = false; CV.lab.textContent = LC.ui.next; }
+  }
+  /* the sign with the Latin, or the rogue's calling card, under the street while he talks of it */
+  function caseCard(b) {
+    var box = CV.card, r = villain(CV.c), cd = r.card || {};
+    if (b && b.show === "sign" && b.sign) { box.innerHTML = '<p class="cs-sign" lang="la">' + rich(b.sign) + "</p>"; box.hidden = false; }
+    else if (b && b.show === "card") {
+      box.innerHTML = '<div class="cs-calling"><span class="cs-bust">' + bustHtml(CV.c, true) + '</span><p><span class="cs-say">“' + rich(cd.say || "") + "”</span>" + (cd.en ? ' <span class="cs-en">(' + rich(cd.en) + ")</span>" : "") + "<b>" + txt(r.alias) + "</b></p></div>";
+      box.hidden = false;
+    } else { box.hidden = true; box.textContent = ""; }
+  }
+  function caseSkip() {
+    if (!CV || !CV.opening) { return; }
+    CV.i = CV.beats.length - 1;
+    Sfx.play("tap");
+    caseBeat();
+  }
+  /* the end of the opening (its last beat, or Skip): the flag case:, then the lamps of files solved before
+     light one after another; with every file solved, the knock is due */
+  function caseEnd() {
+    var c = CV.c, was = hasFlag("case:" + c.id);
+    CV.opening = false;
+    if (setFlag("case:" + c.id)) { persist(); }
+    var st = caseState(c), k;
+    caseReady(true);
+    if (was || !st.lit) { return; }
+    for (k = 1; k <= st.lit; k++) { later(drawCase.bind(null, k, true), reduced() ? 0 : 2600 + (k - 1) * 1400); }
+    later(function () {
+      var s2 = caseState(c), ls = [LC.oldStars];
+      if (s2.due) { ls.push(fill(LC.oldCornered, caseMap(c, s2))); }
+      mood(s2.due ? "point" : "proud");
+      say(ls.map(function (x) { return { html: x }; }));
+    }, reduced() ? 0 : 2600 + st.lit * 1400);
+  }
+  /* the case's main button: Open File N, Knock on the door, or Watch the arrest again */
+  function caseReady(quiet) {
+    var c = CV.c, r = villain(c), st = caseState(c), U = LC.ui, nx = st.next ? fileById(st.next) : null;
+    CV.skip.hidden = true;
+    if (!CV.opening) { caseCard(null); }
+    CV.file = null;
+    if (st.due) { CV.kind = "knock"; CV.lab.textContent = U.knock; }
+    else if (nx) { CV.kind = "file"; CV.file = nx; CV.lab.innerHTML = esc(fill(U.openFile, { n: numOf(nx) })) + "<small>" + txt(nx.title) + "</small>"; }
+    else if (closedCase(st)) { CV.kind = "arrest"; CV.lab.textContent = U.arrestAgain; }
+    else { CV.kind = "home"; CV.lab.textContent = "Case files"; }
+    if (quiet) { return; }
+    var H = LC.home, line = st.due ? arr(H.due)[0] : (closedCase(st) ? (nx ? LC.bonus : r.after) : noHello(arr(H.back)[0] || ""));
+    mood(closedCase(st) && !nx ? "proud" : "point");
+    sayLine(fill(line || "", caseMap(c, st)));
+    reserveStage(null, null);
+  }
+  function casePrimary() {
+    if (!CV) { return; }
+    if (CV.opening) {
+      if (!speech.done) { finishTyping(); return; }
+      Sfx.play("tap");
+      CV.i++;
+      caseBeat();
+      return;
+    }
+    Sfx.play("tap");
+    var c = CV.c;
+    if (CV.kind === "knock") { knock(c.id); }
+    else if (CV.kind === "file" && CV.file) { openFile(CV.file.id); }
+    else if (CV.kind === "arrest") { knock(c.id, { replay: true }); }
+    else { home(); }
+  }
+
+  /* ---- the arrest (js/finale.js): in the finale view, the lines in his bubble with their speakers' name tags */
+  function finStop() {
+    if (FIN) { var f = FIN; FIN = null; try { f.destroy(); } catch (e) { /* ignore */ } }
+    if (finMO) { finMO.disconnect(); finMO = null; }
+    if (app.classList.contains("fn-small")) { app.classList.remove("fn-small"); app.style.removeProperty("--insp"); }
+    app.style.removeProperty("--fn-words");
+    /* (and the case screen's words: every screen starts with a bubble that says nothing of more) */
+    if (bubble.classList.contains("more") || bText.hasAttribute("tabindex")) { bubble.classList.remove("more"); wordsKeys(false); }
+    if (bName.className !== "b-name" || bName.textContent !== D.inspector.name) { bName.textContent = D.inspector.name; bName.className = "b-name"; }
+    bubble.classList.remove("tag-flow");
+  }
+  /* a name tag that does not fit on one line above the bubble (a long alias, or his own name, with the text made
+     large) takes a place of its own at the top of the bubble, above the words. (2.3) On every
+     screen: his own tag with the text at 200% made the page of 2.2 scroll sideways on a phone. Called when he
+     speaks, when the screen is fitted again and when his figure gives up height; with the text at its usual size
+     every tag fits, and nothing is written at all (no class taken off that is not there). */
+  function tagFit() {
+    var on = bubble.classList.contains("tag-flow");
+    if (on) { bubble.classList.remove("tag-flow"); }
+    if (bubble.getClientRects().length && bName.offsetWidth > bubble.clientWidth - 24) { bubble.classList.add("tag-flow"); }
+  }
+  /* (2.3) The arrest on a short screen: everyone the picture shows stays in sight, above the
+     buttons. The picture keeps its shape and grows smaller instead of running under them, down to FIN_MIN of the
+     desk's width; then, on the smallest phones held upright, he is smaller for the arrest (his bubble wider, so
+     lower); and only then do his words give way: capped, they scroll in his bubble. Fitted when the arrest starts,
+     at its end (the row of three buttons), when a name tag takes a line of the bubble, when the picture changes
+     its shape and when the window changes. The arrest told in lines has no picture, and nothing to fit. */
+  var FIN_MIN = 0.72, finMO = null, finH = 0;
+  function finFit() {
+    var v = view === "finale" ? desk.querySelector(".v-finale") : null, box = v ? v.querySelector(".fn-box") : null, pic = box ? box.querySelector(".rg-stage") : null;
+    if (!pic) { wordsMore(false); return; }
+    var undo = finLabel(v);
+    finSize(box, pic);
+    if (undo) { undo(); }
+    finH = stage.offsetHeight;
+    wordsMore(false);
+  }
+  /* while the arrest is fitted, its main button has the words that make its row the tallest ("Knock on the door"
+     on two lines at 320 px), so that no later beat's row covers the picture; where the row stands under it */
+  function finLabel(v) {
+    var row = v.querySelector(".fn-ctl"), m = row && !row.hidden ? row.querySelector(".fn-main") : null, U = LC.ui || {};
+    if (!m || getComputedStyle(row).position === "fixed") { return null; }
+    var was = m.textContent, best = was, h = row.offsetHeight;
+    [U.knock || "Knock on the door", U.whistle || "Blow the whistle", U.next || "Next"].forEach(function (t) {
+      if (t === was) { return; }
+      m.textContent = t;
+      if (row.offsetHeight > h) { h = row.offsetHeight; best = t; }
+    });
+    m.textContent = best;
+    return best === was ? null : function () { m.textContent = was; };
+  }
+  function finSize(box, pic) {
+    box.style.removeProperty("max-width");
+    app.style.removeProperty("--fn-words");
+    if (app.classList.contains("fn-small")) { app.classList.remove("fn-small"); app.style.removeProperty("--insp"); fitInspector(); }
+    applyReserve(true);
+    var over = pageOver(), r = pic.getBoundingClientRect(), k = r.height ? r.width / r.height : 0.8, min = box.clientWidth * FIN_MIN;
+    function cap(h) { box.style.maxWidth = Math.max(0, Math.floor(h * k)) + "px"; }
+    if (over <= 0) { return; }
+    if ((r.height - over) * k >= min) { cap(r.height - over); return; }
+    if (window.innerHeight < 700 && !lowLayout() && !wideLayout()) {
+      app.classList.add("fn-small"); app.style.removeProperty("--insp"); fitInspector(); applyReserve(true);
+      over = pageOver();
+      r = pic.getBoundingClientRect();
+      if (over <= 0) { return; }
+      if ((r.height - over) * k >= min) { cap(r.height - over); return; }
+    }
+    /* his words give: the picture at its smallest, his lines capped to the room that is left (three lines at the
+       least: should those leave too little, the picture gives the rest) */
+    cap(min / k);
+    over = pageOver();
+    if (over > 0) {
+      var cs = getComputedStyle(bText), lh = parseFloat(cs.lineHeight) || 22, most = parseFloat(cs.maxHeight);
+      var tall = Math.min(wordsTallest(), most > 0 ? most : Infinity);
+      app.style.setProperty("--fn-words", Math.max(Math.round(lh * 3), Math.floor(tall - over)) + "px");
+      applyReserve(true);
+      over = pageOver();
+      if (over > 0) { r = pic.getBoundingClientRect(); cap(r.height - over); }
+    }
+  }
+  /* the height of the tallest of the lines his place keeps room for, as his bubble would show it uncapped */
+  function wordsTallest() {
+    if (!reserve) { return bText.scrollHeight; }
+    var keep = document.createDocumentFragment(), max = 0;
+    while (bText.firstChild) { keep.appendChild(bText.firstChild); }
+    reserve.list.forEach(function (parts) { bText.textContent = ""; bText.appendChild(partsNode(parts, reserve.opts)); max = Math.max(max, bText.scrollHeight); });
+    bText.textContent = "";
+    bText.appendChild(keep);
+    return max;
+  }
+  /* the picture changes its shape (a phone turned: the finale picks the shape again at the end of a beat) */
+  function finWatch(v) {
+    if (finMO) { finMO.disconnect(); finMO = null; }
+    var w = v.querySelector(".fn");
+    if (!w || !window.MutationObserver) { return; }
+    finMO = new MutationObserver(function () { if (view === "finale" && FIN) { finFit(); } });
+    finMO.observe(w, { attributes: true, attributeFilter: ["class"] });
+  }
+  function finSay(html, info) {
+    info = info || {};
+    var who = info.who === "rogue" || info.who === "constable" ? info.who : "inspector";
+    bName.textContent = info.tag || D.inspector.name;
+    bName.className = "b-name" + (who === "inspector" ? "" : " who-" + who);
+    tagFit();
+    say([{ html: html, cls: info.kind === "caption" ? "cap" : "" }], { live: false, quiet: who !== "inspector" });
+    /* (a name tag on a line of its own may make his place taller than the room it was fitted for) */
+    if (FIN && finH && stage.offsetHeight > finH + 1) { finFit(); }
+  }
+  /* (2.3) On the case screen and in the arrest his words are capped and scroll inside his
+     bubble. When they are taller than the bubble, it says so (the class "more": a soft fade and a small arrow at
+     its lower edge, gone once the words are scrolled to their end), and the box of the words takes the keyboard
+     (Tab reaches it, with a name; the arrows and Space scroll it). Where everything fits, nothing of it; on the
+     screens of 2.2 nothing at all. A new line starts at its top (say). */
+  var WORDS_NAME = "Speech bubble";
+  function wordsMore(top) {
+    if (view !== "case" && view !== "finale") {
+      if (bubble.classList.contains("more") || bText.hasAttribute("tabindex")) { bubble.classList.remove("more"); wordsKeys(false); }
+      return;
+    }
+    if (top) { bText.scrollTop = 0; }
+    var more = bText.scrollHeight > bText.clientHeight + 1;
+    bubble.classList.toggle("more", more && bText.scrollTop + bText.clientHeight < bText.scrollHeight - 2);
+    /* (the box that has the focus keeps its place in the order of Tab until the focus leaves it) */
+    if (more || document.activeElement !== bText) { wordsKeys(more); }
+  }
+  function wordsKeys(on) {
+    if (on === bText.hasAttribute("tabindex")) { return; }
+    if (on) { bText.setAttribute("tabindex", "0"); bText.setAttribute("role", "region"); bText.setAttribute("aria-label", WORDS_NAME); }
+    else { bText.removeAttribute("tabindex"); bText.removeAttribute("role"); bText.removeAttribute("aria-label"); }
+  }
+  function wordsSeen() { if (bubble.classList.contains("more") || bText.hasAttribute("tabindex")) { wordsMore(false); } }
+  bText.addEventListener("scroll", wordsSeen, { passive: true });
+  bText.addEventListener("blur", wordsSeen);
+  /* (the bubble wider or narrower, the cap higher or lower: his figure squeezed, a name tag on a line of its own,
+     the window changed) */
+  if (window.ResizeObserver) { try { new ResizeObserver(function () { if (view === "case" || view === "finale") { wordsMore(false); } }).observe(bText); } catch (e) { /* refit() still fits */ } }
+  /* (2.3) The casebook with its cases, from 900 px wide: where it is taller than the window, its
+     main button stays on the screen, as on the case screen (a sticky dock: .cs-stick in css4-cases.css). While it
+     stands away from its own place a band of the desk's color lies under it (.stuck): its own place is as far above
+     the foot's links as the casebook's gap and the foot's margin say. */
+  function homeDock() {
+    if (view !== "home") { return; }
+    var d = desk.querySelector(".v-home > .dock.cs-stick"), end = d && d.nextElementSibling, on = false;
+    if (!d) { return; }
+    if (end && getComputedStyle(d).position !== "static") {
+      var gap = parseFloat(getComputedStyle(d.parentNode).rowGap) || 0, mt = parseFloat(getComputedStyle(end).marginTop) || 0;
+      on = end.getBoundingClientRect().top - d.getBoundingClientRect().bottom > gap + mt + 1;
+    }
+    d.classList.toggle("stuck", on);
+  }
+  window.addEventListener("scroll", homeDock, { passive: true });
+  /* Knock on the door: the finale view, and the arrest when its file is there ("The constables are on their way."
+     while it comes). A replay (the case screen, the gallery, ?finale=) writes nothing. */
+  function knock(id, opts) {
+    opts = opts || {};
+    var c = caseById(id), r = villain(c);
+    if (!c || !r || busy) { return; }
+    var st = caseState(c);
+    /* (a rogue already in the gallery: the arrest again, which writes nothing) */
+    if (!opts.replay && !st.due) { if (!closedCase(st)) { showCase(c.id); return; } opts.replay = true; }
+    fin = { id: c.id, replay: !!opts.replay, chose: false };
+    var v = el("div", "view v-finale");
+    setView("finale", v);
+    setMid('<span class="tb-file">' + txt(r.caseTitle) + "</span>");
+    if (window.Finale && typeof window.Finale.play === "function") { playFinale(c, v); return; }
+    mood("search");
+    sayLine(LC.loading);
+    loadFinale(function () { if (view === "finale" && desk.firstChild === v && fin.id === c.id) { playFinale(c, v); } });
+  }
+  function playFinale(c, v) {
+    var st = caseState(c), nx = null, h = null;
+    try { nx = CASES.nextCase(CB.plan, c.id, save); } catch (e) { nx = null; }
+    if (nx && !villain(nx)) { nx = null; }
+    try {
+      h = window.Finale && typeof window.Finale.play === "function" ? window.Finale.play({
+        el: v, villain: c.villain, caseId: c.id, state: { steps: st.lamps, secured: st.secured, bright: st.bright, ribbons: st.ribbons, clueOrder: st.clueOrder }, next: nx, lines: LC, inspector: D.inspector.name, still: STILL,
+        say: finSay,
+        mood: function (m) { mood(m || "idle"); },
+        violin: function (on) { try { insp.violin(!!on); } catch (e) { /* no violin */ } },
+        bow: function () { try { insp.bow(); } catch (e) { /* ignore */ } },
+        typing: function () { return !speech.done; },
+        finish: function () { finishTyping(); },
+        announce: announce,
+        onEnd: finEnd,
+        onChoice: finChoice
+      }) : null;
+    } catch (e) { h = null; }
+    if (!h) { finaleInLines(c, v, nx); return; }
+    FIN = h;
+    try { reserveStage(h.script().map(function (l) { return [{ html: l.html, cls: l.kind === "caption" ? "cap" : "" }]; }), null); } catch (e) { /* ignore */ }
+    finWatch(v);
+    finFit();
+  }
+  /* without js/finale.js (or the art of js/rogues.js): the Inspector tells the arrest, and the rogue still goes to the
+     gallery. (2.3) Every line that a later one answers is told as well: the rogue at the door
+     and when named, the constables called and come, the rogue's last words from the van (the Inspector's closing
+     line answers them), each with its speaker's name tag, as in the arrest; a screen reader hears who speaks. Steps
+     and captions, which need the pictures, are not told. The last line promises no music (finale.closedTold): here
+     there is none. */
+  function finaleInLines(c, v, nx) {
+    var r = villain(c), F = r.finale || {}, U = LC.ui, LF = LC.finale || {};
+    var me = function (s, m) { return { html: s, who: "inspector", mood: m }; };
+    var rogue = function (s, named) { return { html: s, who: "rogue", tag: named ? r.name : r.alias }; };
+    var cop = function (s) { return { html: s, who: "constable", tag: LF.constable || "Constable" }; };
+    var told = [me(F.knock, "point"), rogue(F.open), me(F.named, "point"), rogue(F.answer, true), me(F.clues, "think"), me(LF.whistle, "cheer"), cop(F.constable)]
+      .concat(arr(F.van).map(function (l) { return l && l.who === "rogue" ? rogue(l.say, true) : cop(l && l.say); }))
+      .concat([me(F.closing, "wave"), me(LF.closedTold || LF.closed, "proud")])
+      .filter(function (l) { return typeof l.html === "string" && l.html; });
+    v.innerHTML = '<div class="fn-end dock stick"><button type="button" class="btn primary" data-action="gallery" data-primary>' + esc(U.seeGallery) + "</button>" +
+      (nx && nx.status === "open" ? '<button type="button" class="btn ghost" data-action="nextcase" data-next="' + esc(nx.id) + '">' + esc(U.nextCase) + "</button>" : "") +
+      '<button type="button" class="btn ghost" data-action="home">' + esc(U.toCasebook) + "</button></div>";
+    var i = 0;
+    function show() {
+      var l = told[i], who = l.who;
+      mood(who === "inspector" ? l.mood || "idle" : "idle");
+      bName.textContent = l.tag || D.inspector.name;
+      bName.className = "b-name" + (who === "inspector" ? "" : " who-" + who);
+      tagFit();
+      say([{ html: l.html }], { dots: told.length > 1 ? [i, told.length] : null, live: false, quiet: who !== "inspector" });
+      announce((who === "inspector" ? "" : (l.tag || "") + ": ") + plain(l.html));
+      bNext.hidden = i >= told.length - 1;
+    }
+    seq = { next: function () { if (i < told.length - 1) { i++; show(); } } };
+    if (told.length) { show(); }
+    reserveStage(told.map(function (l) { return [{ html: l.html }]; }), told.length > 1 ? { dots: [0, told.length] } : null);
+    finEnd("end", c.id);
+  }
+  /* the end of the arrest, or Skip: the flags (once; never on a replay) */
+  function finEnd(how, id) {
+    /* (the row of three buttons at the end is taller than the row before it: where his column holds the buttons,
+       a phone on its side or a page zoomed in, he and his bubble are placed again above it) */
+    if (view === "finale") { fitInspector(); finFit(); }
+    if (fin.replay || fin.id !== id) { return; }
+    var a = setFlag("caught:" + id), b = setFlag("finale:" + id);
+    if (a || b) { persist(); }
+  }
+  /* the three buttons at the end: one tap is acted on, never two */
+  function finChoice(what, id, next, quiet) {
+    if (fin.chose || fin.id !== id) { return; }
+    fin.chose = true;
+    if (!quiet) { Sfx.play("tap"); }
+    var nc = next && next.id ? caseById(next.id) : null;
+    if (what === "next" && nc && caseState(nc).status === "open") { showCase(nc.id); }
+    else if (what === "gallery") { home(); openNotebook("gallery"); }
+    else { home(); }
+  }
+
+  /* ---- the Rogues' Gallery in the Notebook: a frame for every case of the grade */
+  function galleryHtml() {
+    if (!casesOn()) { return ""; }
+    var U = LC.ui, S = LC.state, h = '<section class="nb-sec nb-gal" id="nbGal"><h3>' + esc(U.gallery) + '</h3><ul class="gal">';
+    CB.cases.forEach(function (c) {
+      var r = villain(c), st = caseState(c), m = caseMap(c, st), cd = r.card || {};
+      if (closedCase(st)) {
+        var all = function (l) { return l.length > 0 && l.every(Boolean); };
+        h += '<li class="gal-c caught"><span class="gal-p">' + frameHtml({ who: c.villain, brass: all(st.bright), rosette: all(st.ribbons), plate: r.short || r.name }) + "</span>" +
+          '<div class="gal-t"><b class="gal-name">' + txt(r.name) + '</b><span class="gal-alias">' + txt(r.alias) + '</span><span class="gal-in">' + esc(fill(S.caughtIn, m)) + "</span>" +
+          "<p>" + rich(r.trick) + "</p><p>" + rich(r.rule) + '</p><p class="gal-say">“' + rich(cd.say || "") + "”" + (cd.en ? " (" + rich(cd.en) + ")" : "") + '</p><p class="gal-after">' + rich(r.after) + "</p>" +
+          '<ul class="gal-files">';
+        c.files.forEach(function (fid) { var f = fileById(fid); if (f) { h += "<li>" + esc(fileName(f)) + starsHtml(save.stars[f.id] || 0) + (save.solo[f.id] ? '<svg class="gal-rb" viewBox="0 0 24 24" aria-label="' + esc(L.solo) + '" role="img"><use href="#i-ribbon"></use></svg>' : "") + "</li>"; } });
+        h += '</ul><button type="button" class="btn ghost sm" data-arrest="' + esc(c.id) + '">' + icon("replay") + "<span>" + esc(U.arrestAgain) + "</span></button></div></li>";
+      } else if (st.status === "open") {
+        /* (at large: due, the knock is offered here too) */
+        h += '<li class="gal-c"><span class="gal-p">' + frameHtml({ who: c.villain, shadow: true }) + '</span><div class="gal-t"><b class="gal-name">' + txt(r.alias) + '</b><span class="gal-in">' + esc(S.atLarge) + "</span><span>" + esc(st.due ? S.due : fill(S.lamps, m)) + "</span>" +
+          (st.due ? '<button type="button" class="btn ghost sm" data-arrest="' + esc(c.id) + '">' + icon("next") + "<span>" + esc(U.knock) + "</span></button>" : "") + "</div></li>";
+      } else {
+        h += '<li class="gal-c covered"><span class="gal-p">' + frameHtml({ who: c.villain, covered: true }) + '</span><div class="gal-t"><span class="gal-in">' + esc(fill(S.covered, m)) + "</span></div></li>";
+      }
+    });
+    return h + "</ul></section>";
+  }
+  function refreshGallery() {
+    var g = $("nbGal");
+    if (!g) { return; }
+    var box = document.createElement("div");
+    box.innerHTML = galleryHtml();
+    if (box.firstChild) { g.parentNode.replaceChild(box.firstChild, g); }
+  }
+  /* the words of Reset progress: a casebook with cases also loses its caught rogues */
+  function resetWords() {
+    var w = { title: CF_RESET.title, text: CF_RESET.text, no: CF_RESET.no, yes: CF_RESET.yes };
+    if (casesOn() && typeof LC.confirm === "string" && LC.confirm) { w.text = LC.confirm; }
+    return w;
+  }
+  /* (2.3) Manage players: removing a player wipes their caught rogues too, and for a player who
+     has caught one the question says so (lines.cases.wiped). players.js hands the game's confirm only the words, so
+     the player is the one whose name they give ("Remove Sam?"); where two players share that name and either has
+     caught a rogue, the words say it. Every other question is players.js's own. */
+  function removeWords(w) {
+    if (!w || !LC || typeof LC.wiped !== "string" || !LC.wiped || typeof w.title !== "string") { return w; }
+    var who = LP.list().filter(function (p) { return w.title === "Remove " + p.name + "?"; });
+    if (!who.some(function (p) { return caughtAny(p.id); })) { return w; }
+    var o = {}, k;
+    for (k in w) { if (own(w, k)) { o[k] = w[k]; } }
+    o.text = fill(LC.wiped, { name: who[0].name });
+    return o;
+  }
+  /* a player (by id) with a rogue in the gallery: a case of the registry closed in that player's progress (caught
+     and knocked on, CaseLogic's state of it; case ids are never renamed or reused). A rogue whose lamps are all lit
+     but who has not been knocked on yet is still at large, as the gallery says, and is not named here. */
+  function caughtAny(id) {
+    var pr = own(prog, id) ? prog[id] : null;
+    if (!CASES || !pr || !pr.seen || typeof pr.seen !== "object") { return false; }
+    return arr(C.cases).some(function (c) { return !!c && typeof c.id === "string" && closedCase(CASES.state(c, pr)); });
+  }
+  /* ?case=2a: the case screen; ?finale=2a: the arrest, which writes nothing (both once, when the casebook opens) */
+  var urlOnce = true;
+  function urlCase() {
+    if (!urlOnce) { return; }
+    urlOnce = false;
+    var f = own(URLQ, "finale") ? String(URLQ.finale).toLowerCase() : "", k = own(URLQ, "case") ? String(URLQ["case"]).toLowerCase() : "";
+    if (f && caseById(f)) { knock(f, { replay: true }); }
+    else if (k && caseById(k)) { showCase(k); }
+  }
+
+
+  /* ---- the files of a case: the home's suggestion, the briefing, the round, the results */
+  /* a file on show on the casebook: in no case, or in a case that is open (a sealed case's files count toward
+     the stars of the casebook, but are not shown or suggested) */
+  function shownFile(f) { var c = caseOfFile(f); return !c || caseState(c).status === "open"; }
+  /* the line before a file's briefing: its lead-in; once it is solved, "Back on the beat." */
+  function caseFirstLine(f) {
+    var c = caseOfFile(f), r = c ? villain(c) : null, ld = r && r.leads && own(r.leads, f.id) ? r.leads[f.id] : null;
+    if (!r) { return ""; }
+    return (save.stars[f.id] || 0) >= 2 ? LC.replay : (ld && typeof ld.leadIn === "string" ? ld.leadIn : "");
+  }
+  /* the beats of a briefing in a case: the lead-in first; and while the case is open, no beat that says the case
+     is closed (data.js has one, the last of File 4, "Solve this one and the case is closed for good") */
+  function caseBriefing(f) {
+    var list = arr(f.briefing), c = caseOfFile(f), first = caseFirstLine(f);
+    if (!c || !villain(c)) { return list; }
+    if (!closedCase(caseState(c))) {
+      var kept = list.filter(function (ln) { return !/\bcase is closed\b/i.test(plain(ln.say)); });
+      if (kept.length) { list = kept; }
+    }
+    return first ? [{ mood: "point", say: first, lead: true }].concat(list) : list;
+  }
+  /* a round of a file in a case is over (finishRound, before the save): the tries, the flag caught: when the last
+     file is solved, and what the results page shows of the case */
+  function caseRound(c, was, id, prev, stars, hadSolo) {
+    if (stars >= 2) { delete TRIES[id]; } else { TRIES[id] = (TRIES[id] || 0) + 1; }
+    var got = CASES.newlyCaught([c], save).filter(function (x) { return setFlag("caught:" + x); }).length > 0;
+    var st = caseState(c), r = villain(c), ld = r.leads && own(r.leads, id) ? r.leads[id] : null, lit = prev < 2 && stars >= 2;
+    return {
+      c: c, st: st, lit: lit, caught: got, last: lit && !was.caught && st.lit === st.lamps,
+      clue: lit && ld ? ld.clue : "", alt: lit && ld ? ld.alt : "",
+      brighter: prev === 2 && stars === 3, ribbon: !hadSolo && !!save.solo[id], stuck: stars < 2 && TRIES[id] >= 3
+    };
+  }
+  /* what he says on the results page of a file in a case, one or two bubbles' worth: the evidence (and, at the last
+     lamp, the door line), a brighter lamp, a ribbon, the stuck line after three tries, or his line by the stars */
+  function caseResultParts(K, stars) {
+    var r = villain(K.c), m = caseMap(K.c, K.st);
+    if (K.stuck) { return [{ html: LC.stuck }]; }
+    if (K.lit && K.clue) { return K.last && r.door ? [{ html: K.clue }, { html: fill(r.door, m) }] : [{ html: K.clue }]; }
+    if (K.last && r.door) { return [{ html: fill(r.door, m) }]; }
+    if (K.brighter) { return [{ html: LC.brighter }]; }
+    if (K.ribbon) { return [{ html: LC.ribbon }]; }
+    return [{ html: LC.results[String(stars)] || L.results[String(stars)] || "" }];
+  }
+  /* for a screen reader, the lamp that has just lit comes first: "Lamp 3 is lit. Evidence: ..." */
+  function caseAnnounce(K, parts) {
+    var t = parts.map(function (p) { return plain(p.html); }).join(" ");
+    if (K && K.lit && K.alt && LC.a11y && LC.a11y.lampLit) { t = fill(LC.a11y.lampLit, { n: K.st.lit, what: K.alt }) + " " + t; }
+    announce(t);
+  }
+  /* the next lead after a round: the next file of the case without 2 stars, wrapping round */
+  function leadAfter(c, f) { var id = null; try { id = CASES.nextLead(c, f.id, save); } catch (e) { id = null; } return id ? fileById(id) : null; }
+  /* "Watch the arrest again" in the gallery: the Notebook closes, a round in play is kept, and the arrest plays (a
+     replay writes nothing; a rogue caught but not yet knocked on gets the real knock) */
+  function arrestFrom(id) {
+    var c = caseById(id);
+    if (!c || busy) { return; }
+    var st = caseState(c);
+    if (!st.caught && !st.due) { return; }
+    closeNotebook();
+    if (view === "play" && R && !R.done) { paused = R; }
+    knock(c.id, { replay: st.watched });
+  }
+  /* CD_TEST.cases(): the casebook's cases as the game has them now */
+  function casesForTest() {
+    if (!casesOn()) { return null; }
+    return { grade: CB.grade, cases: CB.cases.map(function (c) {
+      var st = caseState(c);
+      return { id: c.id, chapter: c.chapter, n: c.n, villain: c.villain, files: c.files.slice(), status: st.status, lamps: st.lamps, lit: st.lit, next: st.next, due: st.due, caught: st.caught, watched: st.watched, opened: hasFlag("case:" + c.id) };
+    }), view: view === "case" && CV ? CV.c.id : (view === "finale" ? fin.id : null), opening: !!(CV && CV.opening), numbers: (function () { var o = {}, k; for (k in FILE_N) { if (own(FILE_N, k)) { o[k] = FILE_N[k]; } } return o; })() };
   }
 
   /* ------------------------------------------------------------ actions */
@@ -4249,16 +5040,25 @@
     chapter: function () { if (!busy && view === "home" && player) { if (atHome) { toHomePage("chapter"); } else { ui.changeChapter(player.id); } } },
     "claim-yes": function () { if (view === "claim") { claimYes(); } },
     "claim-no": function () { if (view === "claim") { claimNo(); } },
-    skip: function () { if (view === "briefing" && B) { briefSkip(); } else if (view === "training" && T) { finishTraining(); } },
+    skip: function () { if (view === "briefing" && B) { briefSkip(); } else if (view === "training" && T) { finishTraining(); } else if (view === "case" && CV) { caseSkip(); } },
     practice: function () { if (view === "results" && R && R.missed.length) { startRound(R.file, R.missed.slice()); } },
     next: function () { var f = R ? FILES[FILES.indexOf(R.file) + 1] : null; if (view === "results" && f) { paused = null; briefing(f); } },
     again: function () { if (view === "results" && R) { startRound(R.file); } },
     hear: function () { if (view === "briefing" && B) { briefing(B.file, { hear: true }); } },
-    retrain: function () { if (view === "briefing" && B && B.file.training) { training(B.file); } }
+    retrain: function () { if (view === "briefing" && B && B.file.training) { training(B.file); } },
+    /* (2.3) the cases: the gallery strip and the arrest's end, the results' ways on, the case screen's replays */
+    gallery: function () { if (view === "finale" && fin.id) { finChoice("gallery", fin.id, null, true); } else if (player && casesOn() && !busy) { openNotebook("gallery"); } },
+    nextcase: function (t) { if (view === "finale" && fin.id) { finChoice("next", fin.id, { id: t.getAttribute("data-next") }, true); } },
+    knock: function () { var c = view === "results" && R ? caseOfFile(R.file) : null; if (c) { knock(c.id); } },
+    lead: function (t) { var f = fileById(t.getAttribute("data-lead")); if (view === "results" && f) { paused = null; briefing(f); } },
+    thecase: function () { var c = view === "results" && R ? caseOfFile(R.file) : null; if (c) { showCase(c.id); } },
+    opening: function () { if (view === "case" && CV && !CV.opening) { caseOpening(); } },
+    arrest: function () { if (view === "case" && CV) { knock(CV.c.id, { replay: true }); } }
   };
   var QUIET = { clue: 1, sound: 1, skip: 1, reset: 1 };
   function primary(btn) {
-    if (view === "home") { Sfx.play("tap"); openFile(btn.getAttribute("data-open")); }
+    if (view === "home") { Sfx.play("tap"); if (btn.hasAttribute("data-knock")) { knock(btn.getAttribute("data-knock")); } else { openFile(btn.getAttribute("data-open")); } }
+    else if (view === "case" && CV) { casePrimary(); }
     else if (view === "briefing" && B) { briefPrimary(); }
     else if (view === "training" && T) { trainPrimary(); }
     else if (view === "play") { nextQuestion(); }
@@ -4348,6 +5148,9 @@
     if (t.hasAttribute("data-box")) { if (!t.classList.contains("open")) { Sfx.play("tap"); declOpen(t); } return; }
     if (t.hasAttribute("data-clue-tab")) { Sfx.play("tap"); if (R && R.cur && !R.cur.answered) { showClue(+t.getAttribute("data-clue-tab"), false); } return; }
     if (t.hasAttribute("data-primary")) { primary(t); return; }
+    /* (2.3) a case header on the casebook: the case screen; "Watch the arrest again" in the gallery */
+    if (t.hasAttribute("data-case")) { Sfx.play("tap"); showCase(t.getAttribute("data-case")); return; }
+    if (t.hasAttribute("data-arrest")) { Sfx.play("tap"); arrestFrom(t.getAttribute("data-arrest")); return; }
     if (t.hasAttribute("data-file")) { Sfx.play("tap"); openFile(t.getAttribute("data-file")); return; }
     if (t.hasAttribute("data-k")) {
       if (view === "training" && T) { trainSuspect(t.getAttribute("data-k"), t); } else { answer(t.getAttribute("data-k")); }
@@ -4404,6 +5207,8 @@
     }
     if (k === "Enter" || k === " ") {
       if (onControl) { return; }
+      /* (2.3: the box of his words, capped and scrolled, has the focus: there Space scrolls it) */
+      if (k === " " && ae === bText) { return; }
       if (view === "play" && R && R.cur && R.cur.answered) { e.preventDefault(); nextQuestion(); return; }
       b = primaryBtn();
       if (b) { e.preventDefault(); b.click(); }
@@ -4421,6 +5226,7 @@
   /* when the window changes size (or the fonts arrive) every screen fits itself again */
   function refit() {
     hideGloss();
+    tagFit();
     declFit();
     fitNounTables();
     var c = view === "play" && R ? R.cur : null, pv = c && !c.answered ? desk.querySelector(".v-play") : null;
@@ -4449,6 +5255,7 @@
     }
     app.style.removeProperty("--insp");
     fitInspector();
+    tagFit();
     if (c) {
       var v = desk.querySelector(".v-play");
       if (v) { v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("cb-up"); v.classList.remove("bare"); }
@@ -4464,6 +5271,9 @@
     if (view === "training" && T) { trainFit(); }
     else if (view === "briefing" && B) { briefFit(true); squeezeInspector(B.view.lastElementChild); applyReserve(); }
     else if (view === "results") { var ra = desk.querySelector(".res-actions"); if (ra) { ra.classList.remove("pin"); squeezeInspector(ra); resPin(ra); } }
+    else if (view === "case" && CV) { squeezeInspector(CV.v.lastElementChild); wordsMore(false); }
+    else if (view === "finale") { tagFit(); finFit(); }
+    else if (view === "home") { homeDock(); }
   }
   var resizeRaf = 0;
   function onResize() { resizeRaf = 0; refit(); }
@@ -4539,9 +5349,12 @@
       else if ((view === "play" || view === "results") && R) { fileId = R.file.id; }
       return {
         view: view, fileId: fileId, questionId: c ? c.q.id : null, answered: !!(c && c.answered), retry: !!(c && c.retry),
-        cluesShown: c ? c.clues : 0, stars: starsCopy()
+        cluesShown: c ? c.clues : 0, stars: starsCopy(), caseId: view === "case" && CV ? CV.c.id : (view === "finale" ? fin.id || null : null)
       };
     },
+    /* (2.3) the cases of the casebook, and an arrest played as a replay (it writes nothing) */
+    cases: function () { return casesForTest(); },
+    finale: function (id) { var c = caseById(String(id || "").toLowerCase()); if (!c || !caseState(c).open) { return false; } knock(c.id, { replay: true }); return true; },
     hint: function () {
       if (view === "play" && R && R.cur && !R.cur.answered) { return '[data-k="' + selEsc(R.cur.q.answer) + '"]'; }
       if (view === "training" && T) { return trainHint(); }
