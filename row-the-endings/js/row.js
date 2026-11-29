@@ -215,17 +215,18 @@
     shell.compact(false);
     pips();
     var lst = list(), c = cur(), p = P;
-    var gi = null;
-    try { gi = window.LatinPlayers && LatinPlayers.gradeInfo ? LatinPlayers.gradeInfo(p.grade) : null; } catch (e) { gi = null; }
     if (!lst.length) {
-      /* an earlier chapter of a course with no charts yet (a class still on chapter 12) is named by its chapter */
-      var early = L.courseGrade(p, WD) !== +p.grade, what = early ? "chapter " + p.chapter : "the " + ord(p.grade) + " grade";
+      /* a chapter of a course with no charts yet (a class on chapter 12, Latin IB, or on chapter 30, Latin III), in any
+         grade, is named by its chapter; every grade may pick earlier and later chapters, so the way out is another one */
+      var co = null;
+      try { co = window.LatinPlayers && LatinPlayers.courseOf ? LatinPlayers.courseOf(p.chapter) : null; } catch (e) { co = null; }
+      var what = "chapter " + p.chapter + (co && co.course ? " (" + co.course + ")" : "");
       shell.desk.innerHTML = '<div class="view rh rh-none"><div class="rh-scene">' + A.scene() + "</div>" +
         '<section class="card"><h2>The charts for ' + esc(what) + " are on their way.</h2>" +
-        "<p>Row the Endings has Wheelock’s charts for the 6th grade (chapters 1 to 3) and the 8th grade (chapters 18 to 22) so far. Change the chapter or the player from the chip at the top.</p>" +
+        "<p>Row the Endings has Wheelock’s charts for chapters 1 to 3 (Latin IA, 6th grade) and chapters 18 to 22 (Latin II, 8th grade) so far, and any class may row them. Change the chapter or the player from the chip at the top.</p>" +
         '<div class="dock"><button type="button" class="btn primary" data-a="chapter" data-enter>Change chapter</button></div></section></div>';
       q('[data-a="chapter"]').addEventListener("click", function () { shell.changeChapter(); });
-      shell.say(["Ahoy, <b>" + esc(p.name) + "</b>!", (early ? "Chapter " + p.chapter + "’s" : "The " + ord(p.grade) + " grade’s") + " charts are still being drawn.", "They are on their way."], ["wave", "think", "idle"]);
+      shell.say(["Ahoy, <b>" + esc(p.name) + "</b>!", "Chapter " + p.chapter + "’s charts are still being drawn.", "They are on their way."], ["wave", "think", "idle"]);
       return;
     }
     var n = tonight(false);
@@ -429,7 +430,7 @@
   function startChart(chart, step, leg) {
     var voc = L.vocShown(chart, set.voc);
     /* the wrong tiles come from the charts in play first, then the rest of the grade, and only then other grades */
-    var plan = L.plan(chart, step, { voc: voc, typing: set.typing, seed: chart.id + ":" + step + ":" + Date.now(), charts: list(), wider: [L.gradeCharts(CH, L.courseGrade(P, WD), WD), CH] });
+    var plan = L.plan(chart, step, { voc: voc, typing: set.typing, seed: chart.id + ":" + step + ":" + Date.now(), charts: list(), wider: L.wider(CH, P, WD) });
     G = {
       kind: "chart", chart: chart, step: step, leg: leg, plan: plan, voc: voc, i: -1, got: 0, missed: [], streak: 0, best: 0, strokes: 0,
       beat: L.beatFor(set.beat, step), t0: now(), busy: false, waited: 0, ck: null, typer: null, done: false, timers: [],

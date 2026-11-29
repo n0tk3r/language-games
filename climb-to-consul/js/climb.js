@@ -182,16 +182,15 @@
   }
   function comingSoon(p) {
     var info = null;
-    /* the course of the player's chapter (a class still on chapter 12: Latin IB), else of the grade */
-    try { info = window.LatinPlayers ? (window.LatinPlayers.courseOf && window.LatinPlayers.courseOf(p.chapter)) || window.LatinPlayers.gradeInfo(p.grade) : null; } catch (e) { info = null; }
-    /* an earlier chapter of a course with no words yet (a class still on chapter 12): named by its chapter, and the
-       way out is another chapter, not another grade */
-    var early = L.courseGrade(W, p) !== +p.grade;
-    render('<div class="card cc-soon"><h2>Coming soon</h2><p>The words of ' + esc(early ? "chapter " + p.chapter + (info && info.course ? " (" + info.course + ")" : "") : info && info.course ? info.course : "grade " + p.grade) + " are on their way.</p>" +
-      '<p>For now, Climb to Consul has chapters 1 to 3 (6th grade) and chapters 18 to 22 (8th grade).</p>' +
-      '<div class="dock"><button type="button" class="btn primary" data-act="chapter">' + (early ? "Change chapter" : "Change grade or chapter") + "</button></div></div>", "cc-soonv");
-    act("chapter", function () { if (early) { shell.changeChapter(); } else { shell.managePlayers(); } });
-    shell.say(early ? ["Chapter " + p.chapter + "’s words are on their way.", "Pick another chapter for now."] : ["The words for this grade are on their way.", "Ask a grown-up to pick 6th or 8th grade for now."], ["think", "point"]);
+    /* the course of the player's chapter (a class on chapter 12: Latin IB, on chapter 30: Latin III) */
+    try { info = window.LatinPlayers && window.LatinPlayers.courseOf ? window.LatinPlayers.courseOf(p.chapter) : null; } catch (e) { info = null; }
+    /* a chapter of a course with no words yet, in any grade: named by its chapter, and the way out is another
+       chapter (every grade may pick earlier and later chapters) */
+    render('<div class="card cc-soon"><h2>Coming soon</h2><p>The words of ' + esc("chapter " + p.chapter + (info && info.course ? " (" + info.course + ")" : "")) + " are on their way.</p>" +
+      '<p>For now, Climb to Consul has chapters 1 to 3 (Latin IA, 6th grade) and chapters 18 to 22 (Latin II, 8th grade). Any class may climb them.</p>' +
+      '<div class="dock"><button type="button" class="btn primary" data-act="chapter">Change chapter</button></div></div>', "cc-soonv");
+    act("chapter", function () { shell.changeChapter(); });
+    shell.say(["Chapter " + p.chapter + "’s words are on their way.", "Pick another chapter for now."], ["think", "point"]);
   }
 
   /* --------------------------------------------------------- the assembly */

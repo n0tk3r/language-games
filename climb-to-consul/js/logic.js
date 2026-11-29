@@ -149,23 +149,30 @@
   function isReady(W, ch) { var c = W.chapters[String(ch)]; return !!(c && c.ready); }
   function readyChapters(W, g) { return gradeChapters(W, g).filter(function (c) { return isReady(W, c); }); }
   function lastReady(W, g) { var r = readyChapters(W, g); return r.length ? r[r.length - 1] : 0; }
-  /* the chapter tonight's words come from: the player's chapter, or the last ready one before it */
-  /* the grade whose course holds the player's chapter: their own, or, for a class that is still on an earlier
-     chapter, the course of that chapter (an 8th grader on chapter 5 climbs Latin IA's words, as a 6th grader on
-     chapter 5 does); 0 for an earlier chapter of a course with no words here (Latin IB, chapters 9 to 17) */
+  /* the grade whose course holds the player's chapter, whichever grade the player is in: a class still on an earlier
+     chapter, or one further on, climbs the words of that chapter's course (an 8th grader on chapter 5 climbs Latin
+     IA's words, as a 6th grader on chapter 5 does; a 6th grader on chapter 20 climbs Latin II's). Latin IB (chapters
+     9 to 17) and Latin III (28 to 40) give 7 and 9, courses with no words here yet, so nothing is in play; 0 for a
+     chapter no course holds. The courses' chapters come from the words' grades, else from Wheelock's split. */
+  var COURSES = { 6: [1, 8], 7: [9, 17], 8: [18, 27], 9: [28, 40] };
+  function courseSpan(W, g) {
+    var own = gradeChapters(W, g);
+    return own.length ? [Math.min.apply(null, own), Math.max.apply(null, own)] : COURSES[g] || null;
+  }
   function courseGrade(W, player) {
     if (!player) { return 0; }
-    var g = +player.grade, ch = +player.chapter || 0, own = gradeChapters(W, g), out = 0;
-    if (!own.length || !ch || ch >= own[0]) { return g; }
-    Object.keys((W && W.grades) || {}).forEach(function (k) { if (gradeChapters(W, k).indexOf(ch) >= 0) { out = +k; } });
+    var g = +player.grade, ch = +player.chapter || 0, out = 0;
+    if (!ch) { return g; }
+    Object.keys(COURSES).forEach(function (k) { var x = courseSpan(W, +k); if (x && ch >= x[0] && ch <= x[1]) { out = +k; } });
     return out;
   }
-  /* the ready chapters from 1 to the grade's last (the files mark on the chapter step, earlier chapters too) */
-  function readyUpTo(W, g) {
-    var own = gradeChapters(W, g), last = own.length ? own[own.length - 1] : 0, out = [];
-    Object.keys((W && W.grades) || {}).forEach(function (k) { readyChapters(W, k).forEach(function (c) { if (c <= last) { out.push(c); } }); });
+  /* every ready chapter of the book (the files mark on the chapter step: the grade's own, earlier and later chapters) */
+  function readyUpTo(W) {
+    var out = [];
+    Object.keys((W && W.grades) || {}).forEach(function (k) { readyChapters(W, k).forEach(function (c) { if (out.indexOf(c) < 0) { out.push(c); } }); });
     return out.sort(function (a, b) { return a - b; });
   }
+  /* the chapter tonight's words come from: the player's chapter, or the last ready one before it */
   function playChapter(W, player) {
     var cg = courseGrade(W, player), chs = gradeChapters(W, cg), ready = readyChapters(W, cg);
     if (!ready.length) { return 0; }

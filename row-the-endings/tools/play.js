@@ -33,6 +33,17 @@ const BEAT = ["off", "slow", "steady"].indexOf(process.env.ROW_BEAT) >= 0 ? proc
 const THINK = Math.max(0, +process.env.ROW_THINK || 0);
 const FITS = (+w === 390 && +h === 844) || (+w === 1366 && +h === 768);    /* the play screens must not scroll at these */
 
+/* a chapter outside the grade's own (an earlier or a later one): open the list that holds it ("Earlier chapters" or
+   "Later chapters", the opener whose aria-controls names the list around the chapter) */
+async function openListOf(p, chipSel, openSel) {
+  if (await p.locator(chipSel).isVisible()) { return; }
+  const id = await p.evaluate(([c, o]) => {
+    const x = document.querySelector(c);
+    const b = x && Array.prototype.find.call(document.querySelectorAll(o), (q) => { const l = document.getElementById(q.getAttribute("aria-controls")); return l && l.contains(x); });
+    return b ? b.getAttribute("aria-controls") : null;
+  }, [chipSel, openSel]);
+  if (id) { await p.click(`${openSel}[aria-controls="${id}"]`); await p.waitForTimeout(200); }
+}
 /* a new player, on the players screens: Case Detective's js/players.js (.pl-*, .st-*, .gr-*, .ch-*), or
    latin-common's players-fallback.js (.lpf-*) where players.js is not loaded */
 async function addPlayer(p, name, g, ch) {
@@ -43,8 +54,7 @@ async function addPlayer(p, name, g, ch) {
     await p.click(`.lpf-grade[data-g="${g}"]`);
     await p.waitForTimeout(150);
     if (ch) {
-      /* an earlier chapter (a class still on one): open "Earlier chapters" first */
-      if (!(await p.locator(`.lpf-ch[data-ch="${ch}"]`).isVisible()) && await p.locator(".lpf-ch-open").count()) { await p.click(".lpf-ch-open"); await p.waitForTimeout(150); }
+      await openListOf(p, `.lpf-ch[data-ch="${ch}"]`, ".lpf-ch-open");
       await p.click(`.lpf-ch[data-ch="${ch}"]`);
     }
     await p.click('[data-act="go"]');
@@ -58,10 +68,8 @@ async function addPlayer(p, name, g, ch) {
   await p.locator(`.gr-card[data-grade="${g}"]:visible`).click();
   await p.waitForTimeout(200);
   if (ch) {
-    const chip = p.locator(`.ch-chip[data-chapter="${ch}"]`);
-    /* an earlier chapter (a class still on one): open "Earlier chapters" first */
-    if (!(await chip.isVisible()) && await p.locator(".ch-open:visible").count()) { await p.locator(".ch-open:visible").click(); await p.waitForTimeout(200); }
-    await chip.click();
+    await openListOf(p, `.ch-chip[data-chapter="${ch}"]`, ".ch-open");
+    await p.locator(`.ch-chip[data-chapter="${ch}"]`).click();
   }
   await primary().click();
   await p.waitForTimeout(600);

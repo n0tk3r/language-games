@@ -50,21 +50,21 @@
     return gradeCharts(charts, grade, words).reduce(function (m, c) { return Math.max(m, c.ch); }, 0);
   }
   /* the chapter we row tonight: the player's chapter, or the last one with charts if the player is past it */
-  /* the grade whose course holds the player's chapter: their own, or, for a class that is still on an earlier
-     chapter, the course of that chapter (an 8th grader on chapter 5 rows Latin IA's charts, as a 6th grader on
-     chapter 5 does). Latin IB's chapters 9 to 17 give 7, a course with no charts yet, so nothing is in play; 0 for a
-     chapter no course holds */
+  /* the grade whose course holds the player's chapter, whichever grade the player is in: a class still on an earlier
+     chapter, or one further on, rows the charts of that chapter's course (an 8th grader on chapter 5 rows Latin IA's
+     charts, as a 6th grader on chapter 5 does; a 6th grader on chapter 20 rows Latin II's). Latin IB's chapters 9 to
+     17 give 7 and Latin III's 28 to 40 give 9, courses with no charts yet, so nothing is in play; 0 for a chapter no
+     course holds */
   function courseGrade(player, words) {
     if (!player) { return 0; }
-    var g = +player.grade, ch = +player.chapter || 0, r = range(g, words), out = 0;
-    if (!r || !ch || ch >= r[0]) { return g; }
+    var g = +player.grade, ch = +player.chapter || 0, out = 0;
+    if (!ch) { return g; }
     Object.keys(RANGES).forEach(function (k) { var x = range(+k, words); if (x && ch >= x[0] && ch <= x[1]) { out = +k; } });
     return out;
   }
-  /* the chapters with charts, from 1 to the grade's last (the files mark on the chapter step, earlier chapters too) */
-  function chartsUpTo(charts, grade, words) {
-    var r = range(+grade, words);
-    return chaptersWithCharts(r ? (charts || []).filter(function (c) { return c.ch <= r[1]; }) : []);
+  /* every chapter with charts (the files mark on the chapter step: the grade's own, earlier and later chapters) */
+  function chartsUpTo(charts) {
+    return chaptersWithCharts(charts);
   }
   function playChapter(charts, player, words) {
     if (!player) { return 0; }
@@ -81,6 +81,11 @@
     if (!cur) { return []; }
     var gc = gradeCharts(charts, courseGrade(player, words), words).filter(function (c) { return c.ch <= cur; });
     return gc.filter(function (c) { return c.ch === cur; }).concat(gc.filter(function (c) { return c.ch !== cur; }));
+  }
+  /* the lists of charts a tile bank falls back on (plan's o.wider): the course of the player's chapter, then every
+     chart (a 6th grader on chapter 20 gets Latin II's endings first, as an 8th grader does) */
+  function wider(charts, player, words) {
+    return [gradeCharts(charts, courseGrade(player, words), words), charts || []];
   }
   /* { 2: true, 3: true } for the players screens' "Ready" tags */
   function chaptersWithCharts(charts) {
@@ -229,7 +234,7 @@
   }
 
   /* one leg: the chart at a step. o: { voc, typing, seed, charts (the charts in play: the wrong tiles come from
-     them first), wider (more lists of charts to fall back on: the rest of the grade, then every chart) }
+     them first), wider (more lists of charts to fall back on: the rest of the course of the player's chapter, then every chart; see wider()) }
      -> { chart, step, mode "tap" | "type", boxes (each with .state "ask" | "pre" | "given"), ask, of, banks { ck: tiles }, hy { ck } } */
   function plan(chart, step, o) {
     o = o || {};
@@ -691,7 +696,7 @@
 
   var RowLogic = {
     STEPS: STEPS, BEATS: BEATS, BEAT_MS: BEAT_MS, DEFAULTS: DEFAULTS,
-    range: range, courseGrade: courseGrade, chartsUpTo: chartsUpTo, gradeCharts: gradeCharts, lastChartChapter: lastChartChapter, playChapter: playChapter, inPlay: inPlay, chaptersWithCharts: chaptersWithCharts,
+    range: range, courseGrade: courseGrade, chartsUpTo: chartsUpTo, wider: wider, gradeCharts: gradeCharts, lastChartChapter: lastChartChapter, playChapter: playChapter, inPlay: inPlay, chaptersWithCharts: chaptersWithCharts,
     hasVoc: hasVoc, vocShown: vocShown, sameCols: sameCols, naming: naming, colKind: colKind, colLabel: colLabel, GENDER: GENDER,
     boxes: boxes, answers: answers, tileText: tileText, MAX_TILES: MAX_TILES, MACRON_POINT: MACRON_POINT,
     prefill: prefill, endingPool: endingPool, bank: bank, plan: plan, judgeTile: judgeTile,

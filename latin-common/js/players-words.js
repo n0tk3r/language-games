@@ -30,6 +30,7 @@
       askName: ["What is your name? A first name or a nickname is plenty."],
       askGrade: ["Nice to meet you, <b>{name}</b>! Which grade are you in?"],
       askChapter: ["Which chapter is your class on? I picked this month’s chapter. Change it if your class is somewhere else."],
+      askChapterFirst: ["Which chapter is your class on? I picked the first chapter of the course. Change it if your class is somewhere else."],
       changeChapter: ["Which chapter is your class on now, <b>{name}</b>?"],
       changeGrade: ["Which grade is <b>{name}</b> in now?"]
     },

@@ -86,6 +86,10 @@ const players = [];
   const past = chs.filter((c) => c > ready[ready.length - 1])[0];
   if (past) { players.push({ id: "t" + g + "-" + past, grade: g, chapter: past }); }
 });
+/* players on a chapter outside their grade (any grade may pick any chapter): they climb the chapter's course */
+[[6, 20], [6, 25], [8, 2], [7, 3], [9, 21]].forEach(([g, ch]) => players.push({ id: "t" + g + "-" + ch, grade: g, chapter: ch }));
+/* the grade whose words a player climbs: the course of the chapter */
+const cg = (p) => L.courseGrade(W, p);
 
 /* ------------------------------------------------------------------ data */
 players.forEach((p) => {
@@ -140,14 +144,24 @@ ok(L.inPlay(W, { grade: 7, chapter: 9 }).length === 0, "grade 7 has nothing yet"
 /* a class still on an earlier chapter: the words follow the chapter's course */
 ok(L.courseGrade(W, { grade: 8, chapter: 20 }) === 8, "grade 8 on its own chapter keeps its course");
 ok(L.courseGrade(W, { grade: 8, chapter: 2 }) === 6, "grade 8 on chapter 2 climbs Latin IA");
-ok(L.courseGrade(W, { grade: 8, chapter: 12 }) === 0, "grade 8 on chapter 12 has no course with words");
-ok(L.courseGrade(W, { grade: 6, chapter: 5 }) === 6, "grade 6 is always its own course");
+ok(L.courseGrade(W, { grade: 8, chapter: 12 }) === 7, "grade 8 on chapter 12 follows Latin IB, which has no words yet");
+ok(L.courseGrade(W, { grade: 6, chapter: 5 }) === 6, "grade 6 on its own chapter keeps its course");
+/* any chapter of the book, for any grade: a class further on, or a harder chapter, climbs that chapter's course */
+ok(L.courseGrade(W, { grade: 6, chapter: 20 }) === 8, "grade 6 on chapter 20 climbs Latin II");
+ok(L.courseGrade(W, { grade: 6, chapter: 33 }) === 9, "grade 6 on chapter 33 follows Latin III, which has no words yet");
+ok(L.courseGrade(W, { grade: 7, chapter: 2 }) === 6 && L.courseGrade(W, { grade: 9, chapter: 19 }) === 8, "grades 7 and 9 climb the course of their chapter");
+ok(L.courseGrade(W, { grade: 6, chapter: 41 }) === 0 && L.courseGrade(W, { grade: 8, chapter: 0 }) === 8, "a chapter no course holds has no course; no chapter yet keeps the grade");
+ok(JSON.stringify(L.inPlay(W, { grade: 6, chapter: 20 }).map((w) => w.id)) === JSON.stringify(L.inPlay(W, { grade: 8, chapter: 20 }).map((w) => w.id)), "grade 6 on chapter 20 climbs what grade 8 on chapter 20 climbs");
+ok(L.inPlay(W, { grade: 6, chapter: 20 }).every((w) => w.ch >= 18 && w.ch <= 20), "grade 6 on chapter 20 never meets a Latin IA word");
+ok(L.playChapter(W, { grade: 6, chapter: 25 }) === 22 && L.behind(W, { grade: 6, chapter: 25 }) === true, "grade 6 on chapter 25 climbs up to chapter 22, and is told chapter 25 is on its way");
+ok(!L.canPlay(W, { grade: 6, chapter: 12 }) && !L.canPlay(W, { grade: 8, chapter: 33 }) && !L.canPlay(W, { grade: 7, chapter: 9 }) && !L.canPlay(W, { grade: 9, chapter: 28 }), "Latin IB and Latin III have nothing to climb yet, for any grade");
+ok(L.canPlay(W, { grade: 7, chapter: 3 }) && L.canPlay(W, { grade: 9, chapter: 21 }), "a 7th grader on chapter 3 and a 9th grader on chapter 21 can climb");
+ok(L.roll(W, { grade: 6, chapter: 20 }, L.fresh(), "grade").map((x) => x.ch).join() === "18,19,20,21,22,23,24,25,26,27", "the Senate roll of grade 6 on chapter 20 is Latin II's whole course");
 ok(JSON.stringify(L.inPlay(W, { grade: 8, chapter: 2 }).map((w) => w.id)) === JSON.stringify(L.inPlay(W, { grade: 6, chapter: 2 }).map((w) => w.id)), "grade 8 on chapter 2 climbs what grade 6 on chapter 2 climbs");
 ok(L.playChapter(W, { grade: 8, chapter: 5 }) === 3 && L.behind(W, { grade: 8, chapter: 5 }) === true, "grade 8 on chapter 5 climbs up to chapter 3, and is told chapter 5 is on its way");
 ok(!L.canPlay(W, { grade: 8, chapter: 12 }), "grade 8 on chapter 12 has nothing to climb yet");
 ok(L.inPlay(W, { grade: 8, chapter: 3 }).every((w) => w.ch <= 3), "grade 8 on chapter 3 never meets a Latin II word");
-ok(JSON.stringify(L.readyUpTo(W, 8)) === JSON.stringify([1, 2, 3, 18, 19, 20, 21, 22]), "the files marks for grade 8 hold 1 to 3 and 18 to 22");
-ok(JSON.stringify(L.readyUpTo(W, 6)) === JSON.stringify([1, 2, 3]), "the files marks for grade 6 stop at its last chapter");
+[6, 7, 8, 9].forEach((g) => ok(JSON.stringify(L.readyUpTo(W, g)) === JSON.stringify([1, 2, 3, 18, 19, 20, 21, 22]), `the files marks for grade ${g} hold every ready chapter, 1 to 3 and 18 to 22 (earlier and later chapters too)`));
 /* every ask is unique within its part of speech in the grade, so the typed Consul answer is one word */
 [6, 8].forEach((g) => {
   const seen = {};
@@ -175,7 +189,7 @@ function checkChoice(q, w, kind, p) {
     ok(!!x, `${w.id} ${kind}: unknown choice ${c.id}`);
     if (!x) { return; }
     ok(x.id !== w.id, `${w.id} ${kind}: the word against itself`);
-    ok(W.chapters[x.ch].grade === p.grade, `${w.id} ${kind}: ${x.id} from another grade`);
+    ok(W.chapters[x.ch].grade === cg(p), `${w.id} ${kind}: ${x.id} from another course`);
     ok(x.drill !== false, `${w.id} ${kind}: ${x.id} is not drilled`);
     ok(!(w.same || []).includes(x.id) && !(x.same || []).includes(w.id), `${w.id} ${kind}: ${x.id} is in "same"`);
     const sw = L.senses(w), sx = L.senses(x);
@@ -285,7 +299,7 @@ function checkConsul(q, w, p) {
   ok(q.prompt === L.ask(w), `${w.id} consul: the prompt is the ask`);
   checkTyped(q.answers, w, "consul");
   /* no other word of the grade with the same part of speech is accepted */
-  L.gradeWords(W, p.grade).filter((x) => x.pos === w.pos && x.id !== w.id && x.drill !== false && !(w.same || []).includes(x.id)).forEach((x) => {
+  L.gradeWords(W, cg(p)).filter((x) => x.pos === w.pos && x.id !== w.id && x.drill !== false && !(w.same || []).includes(x.id)).forEach((x) => {
     if (key(x.hw) !== key(w.hw) && !(w.alt || []).some((a) => key(a) === key(x.hw))) {
       ok(!L.judge(x.hw, q.answers, "ignored").ok, `${w.id} consul: "${x.hw}" (${x.id}) accepted`);
     }
@@ -598,7 +612,7 @@ players.forEach((p) => {
         const w = byId[d.from];
         ok(!!w && !slateIds.has(d.from), `${tag}: from a word on the slate`);
         if (!w) { return; }
-        ok(w.ch <= Math.max.apply(null, L.readyChapters(W, p.grade)) && L.gradeChapters(W, p.grade).includes(w.ch), `${tag}: not a word of grade ${p.grade}`);
+        ok(w.ch <= Math.max.apply(null, L.readyChapters(W, cg(p))) && L.gradeChapters(W, cg(p)).includes(w.ch), `${tag}: not a word of the course of chapter ${p.chapter}`);
         ok(L.eraseEntry(w).parts.some((pt) => pt.k === d.k && pt.text === d.text), `${tag}: not a real piece of ${w.id}`);
         if (d.k === "gender") { ok(sexesOf(d.text).every((g) => !slateSexes.has(g)), `${tag}: a gender the slate uses`); }
         if (d.k === "case") { ok(casesOf(d.text).every((c) => !slateCases.has(c)), `${tag}: a case the slate uses`); }

@@ -387,13 +387,31 @@ charts.forEach(function (chart) {
   eq(L.courseGrade(pl(8, 21), W), 8, "earlier chapters: grade 8 on its own chapter keeps its course");
   eq(L.courseGrade(pl(8, 2), W), 6, "earlier chapters: grade 8 on chapter 2 rows Latin IA");
   eq(L.courseGrade(pl(8, 12), W), 7, "earlier chapters: grade 8 on chapter 12 follows Latin IB, which has no charts yet");
-  eq(L.courseGrade(pl(6, 5), W), 6, "earlier chapters: grade 6 is always its own course");
+  eq(L.courseGrade(pl(6, 5), W), 6, "earlier chapters: grade 6 on its own chapter keeps its course");
+  /* any chapter of the book, for any grade: a class further on, or a harder chapter, rows that chapter's course */
+  eq(L.courseGrade(pl(6, 20), W), 8, "later chapters: grade 6 on chapter 20 rows Latin II");
+  eq(L.courseGrade(pl(6, 33), W), 9, "later chapters: grade 6 on chapter 33 follows Latin III, which has no charts yet");
+  eq(L.courseGrade(pl(7, 2), W), 6, "any chapter: grade 7 on chapter 2 rows Latin IA");
+  eq(L.courseGrade(pl(9, 19), W), 8, "any chapter: grade 9 on chapter 19 rows Latin II");
+  eq(L.courseGrade(pl(6, 41), W), 0, "any chapter: a chapter no course holds has no course");
+  eq(L.inPlay(C.charts, pl(6, 20), W).map(function (c) { return c.id; }), L.inPlay(C.charts, pl(8, 20), W).map(function (c) { return c.id; }), "later chapters: grade 6 on chapter 20 rows what grade 8 on chapter 20 rows");
+  ok(L.inPlay(C.charts, pl(6, 20), W).every(function (c) { return c.ch >= 18 && c.ch <= 20; }), "later chapters: grade 6 on chapter 20 never meets a Latin IA chart");
+  eq(L.playChapter(C.charts, pl(6, 25), W), 22, "later chapters: grade 6 on chapter 25 rows up to chapter 22");
+  eq([pl(6, 12), pl(8, 33), pl(7, 9), pl(9, 28)].map(function (p) { return L.inPlay(C.charts, p, W).length; }), [0, 0, 0, 0], "any chapter: Latin IB and Latin III have no charts yet, for any grade");
+  /* the tile bank's fallback lists follow the chapter's course too */
+  [[pl(6, 20), 18, 27], [pl(9, 21), 18, 27], [pl(8, 2), 1, 8], [pl(7, 3), 1, 8]].forEach(function (x) {
+    var wd = L.wider(C.charts, x[0], W);
+    ok(wd.length === 2 && wd[0].length > 0 && wd[0].every(function (c) { return c.ch >= x[1] && c.ch <= x[2]; }) && wd[1] === C.charts,
+      "any chapter: grade " + x[0].grade + " on chapter " + x[0].chapter + " falls back on the charts of chapters " + x[1] + " to " + x[2] + ", then every chart");
+  });
+  eq(L.wider(C.charts, pl(6, 20), W).map(function (l) { return l.length; }), L.wider(C.charts, pl(8, 20), W).map(function (l) { return l.length; }), "any chapter: grade 6 on chapter 20 has the tile pools grade 8 on chapter 20 has");
   eq(L.courseGrade(pl(8, 0), W), 8, "earlier chapters: no chapter yet keeps the grade");
   eq(L.inPlay(C.charts, pl(8, 2), W).map(function (c) { return c.id; }), L.inPlay(C.charts, pl(6, 2), W).map(function (c) { return c.id; }), "earlier chapters: grade 8 on chapter 2 rows what grade 6 on chapter 2 rows");
   eq(L.playChapter(C.charts, pl(8, 5), W), 3, "earlier chapters: grade 8 on chapter 5 rows up to chapter 3");
   eq(L.inPlay(C.charts, pl(8, 12), W).length, 0, "earlier chapters: grade 8 on chapter 12 has nothing to row yet");
-  eq(Object.keys(L.chartsUpTo(C.charts, 8, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 18, 19, 20, 21, 22], "earlier chapters: the files marks for grade 8 hold 1 to 3 and 18 to 22");
-  eq(Object.keys(L.chartsUpTo(C.charts, 6, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3], "earlier chapters: the files marks for grade 6 stop at its last chapter");
+  [6, 7, 8, 9].forEach(function (g) {
+    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 18, 19, 20, 21, 22], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
+  });
 
   var fresh = L.fresh();
   var v = L.voyage(fresh, g6, 2, "2026-11-25");

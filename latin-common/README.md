@@ -56,7 +56,7 @@ levels 2 and 3, under that `h1`.
     logo: '<svg viewBox="0 0 32 32">...</svg>',         // your own inline SVG, drawn in brass
     onHome: function () { home(); },                    // the logo becomes a "home" button
     onSettings: function () { openSettings(); },        // shows the gear (in the chip menu on phones)
-    filesIn: function (grade) { return { 1: true, 2: true, 3: true }; },  // chapters with content, marked with a check ("has games ready"); asked for every chapter from 1 to the grade's last
+    filesIn: function (grade) { return { 1: true, 2: true, 3: true }; },  // chapters with content, marked with a check ("has games ready"), in every list of the chapter step (the grade's own, earlier and later): give every such chapter of the book, whatever the grade
     starsOf: function (p) { return null; },             // optional number on each player card
     onPlayer: function (player, how) {                  // how: "continue" | "added" | "chapter" | "update" | "none"
       state = progress.load(player.id) || fresh();
@@ -170,25 +170,29 @@ Storage, shared by every game on the site: localStorage `latinGames.v1` =
 | `list()` | Copies of the players, the one who played last first |
 | `get(id)`, `current()` | A copy or `null`; `current()` = the player in `last` |
 | `choose(id)` | Makes them `last`, saves, fires change |
-| `add({ name, grade, chapter })` | The new player (`id` "p" + next number, the first free colour); `null` if the name is empty after cleaning. Does not choose them. Grade 7 or 9 (not open yet) becomes 6; a chapter the grade may not be on (see `inGrade`) becomes the month's chapter |
-| `update(id, { name?, grade?, chapter? })` | The updated copy. A chapter is kept if `inGrade` allows it. A new grade keeps the chapter only if it is one of the new grade's own (`first` to `last`), else it moves to that grade's month chapter; the same grade keeps any chapter it may be on |
+| `add({ name, grade, chapter })` | The new player (`id` "p" + next number, the first free colour); `null` if the name is empty after cleaning. Does not choose them. A grade that cannot play becomes the first that can; a chapter the grade may not be on (see `inGrade`) becomes the month's chapter |
+| `update(id, { name?, grade?, chapter? })` | The updated copy. A chapter is kept if `inGrade` allows it. A new grade with no chapter: the new grade's first chapter when it is the next one up (6th to 7th: chapter 9, also in June); else the chapter, if it is one of the new grade's own (`first` to `last`); else the new grade's month chapter. The same grade keeps any chapter it may be on. The player's id stays, so every game's progress (stars, offices, charts) stays with them |
 | `remove(id)` | `true` if removed. Each game's `store().prune()` then drops its progress |
 | `settings()`, `set("sound" \| "music", bool)` | |
 | `onchange(fn)` → unsubscribe | `fn()` after any change here or in another tab |
 | `cleanName(s)` | No `<`, `>` or control characters, spaces collapsed, at most 20 characters |
-| `grades()` | `[{ grade, course, first, last, soon, months, start }]`: 6 Latin IA 1-8, 7 Latin IB 9-17 (soon), 8 Latin II 18-27, 9 Latin III 28-40 (soon). In the fallback `months` is 12 chapters, January first; `start` is the month the school year starts (8). Do not depend on these two |
+| `grades()` | `[{ grade, course, first, last, soon, months, start }]`: 6 Latin IA 1-8, 7 Latin IB 9-17, 8 Latin II 18-27, 9 Latin III 28-40 (7 and 9 are `soon` before Case Detective 2.4). In the fallback `months` is 12 chapters, January first; `start` is the month the school year starts (8). Do not depend on these two |
 | `gradeInfo(g)`, `canPlay(g)` | |
-| `inGrade(g, ch)` | A chapter a player of the grade may be on: any whole chapter from 1 to the grade's `last`, so a class that is still on an earlier chapter can go back (1 to 27 for an 8th grader). Above the grade's last, 0, 2.5 or "x" is refused. Every write (a pick, add, update, a sound or music switch) keeps such a chapter |
-| `courseOf(ch)` | The entry of `grades()` whose chapters hold `ch`, also a grade still to come (chapter 15: grade 7, Latin IB); `null` for none. A game gives a player on an earlier chapter the content of that chapter's course: never take `p.chapter >= gradeInfo(p.grade).first` for granted |
-| `monthChapter(g, date?)` | Hillsdale's plan: grade 6 Aug-Oct 1, Nov 2, Dec 3, Jan 4, Feb 5, Mar 6, Apr 7, May-Jul 8; grade 8 Aug-Sep 18, Oct 20 (Hillsdale puts 19 and 20 in October), Nov 21, Dec 22, Jan 23, Feb 24, Mar 25, Apr 26, May-Jul 27 |
+| `inGrade(g, ch)` | A chapter a player of the grade may be on: any whole chapter of the book, 1 to 40, in a grade that can play, so a class that is still on an earlier chapter can go back and one that is further on (or a child who wants a harder chapter) can go ahead. 0, 41, 2.5 or "x" is refused. Every write (a pick, add, update, a sound or music switch) keeps such a chapter. Before Case Detective 2.4, players.js allowed 1 to the grade's `last` only |
+| `ownChapter(g, ch)` | One of the grade's own chapters (`first` to `last`). In players.js from Case Detective 2.4: check `typeof` before calling |
+| `courseOf(ch)` | The entry of `grades()` whose chapters hold `ch` (chapter 15: grade 7, Latin IB); `null` for none. A game gives a player on any chapter the content of that chapter's course, whatever the player's grade: a 6th grader on chapter 20 plays Latin II. Never take the chapter to be one of the grade's own |
+| `nextGrade(p)` | The entry of the grade after the player's, or `null` in 9th grade, when the next grade cannot play yet, or with no player: for an offer to move up (Case Detective's casebook makes one). In players.js from Case Detective 2.4: check `typeof` before calling |
+| `monthChapter(g, date?)` | Hillsdale's plan: grade 6 Aug-Oct 1, Nov 2, Dec 3, Jan 4, Feb 5, Mar 6, Apr 7, May-Jul 8; grade 8 Aug-Sep 18, Oct 20 (Hillsdale puts 19 and 20 in October), Nov 21, Dec 22, Jan 23, Feb 24, Mar 25, Apr 26, May-Jul 27; grade 7 Aug-Oct 9, Nov 10, Dec 11, Jan 12, Feb 13, Mar 14, Apr 15, May-Jul 17; grade 9 has no plan from Hillsdale: 28 |
 | `chapter(n)` | `{ title, short }`: Case Detective's names from `courses.js` (`short` may hold `<i>`: "First declension: <i>porta</i>"); the fallback without `courses.js` takes Wheelock's title from `LATIN_WORDS.chapters` |
 | `gradeLine(p, withCourse?)` | `"6th grade · Chapter 3"`, `"6th grade · Latin IA · Chapter 3"`; the course is that of the player's chapter: `"8th grade · Latin IB · Chapter 15"` |
-| `screens(host)` | `{ players(), add(), manage(), changeChapter(id) }`. The shell is the host; you do not call this yourself. It passes the site's words (`players-words.js`) as `host.text`, `host.lines` and `host.icon("files")`. The chapter step shows the grade's own chapters (this month's marked), then a button "Earlier chapters" ("For a class that is still on an earlier chapter.", `aria-expanded`, `aria-controls`) over the chapters 1 to `first - 1`, grouped by course; the list is open when the chosen chapter is one of them, and closed with one of them chosen the button says "Chapter 5 chosen". Every chapter is a button of its own (`aria-pressed`), one Tab stop each (the fallback's are a radio group: one Tab stop a group, arrow keys within). 6th grade has none, so its step has no button |
+| `screens(host)` | `{ players(), add(), manage(), changeChapter(id) }`. The shell is the host; you do not call this yourself. It passes the site's words (`players-words.js`) as `host.text`, `host.lines` and `host.icon("files")`. The chapter step shows the grade's own chapters (this month's marked), then a button "Earlier chapters" ("For a class that is still on an earlier chapter.", `aria-expanded`, `aria-controls`) over the chapters 1 to `first - 1`, and a button "Later chapters" ("For a class that is further on, or to try a harder chapter.") over the chapters `last + 1` to 40, each grouped by course; a list is open when the chosen chapter is one of its chapters, and closed with one of them chosen its button says "Chapter 20 chosen". 6th grade has no Earlier, 9th grade no Later. In players.js the buttons are `.ch-open` with `data-action="ch-more"` (Earlier) and `"ch-later"` (Later, from 2.4); in the fallback `.lpf-ch-open` with `data-more="early"` and `"later"`. Every chapter is a button of its own (`aria-pressed`), one Tab stop each (the fallback's are a radio group: one Tab stop a group, arrow keys within) |
 
 The fallback also has `fallback: true`; players.js does not. Both use `window.CD_COURSES` (grades, months,
 `playerColors`, `chapters`) from `courses.js`; players.js also its `lines`, the fallback its own. Case Detective's own
-game takes in a 2.1 save, neither of these. players.js reads a stored player of a grade that is not open yet (7th) as
-6th grade.
+game takes in a 2.1 save, neither of these. Before Case Detective 2.4, players.js read a stored player of a grade
+not open yet (7th or 9th) as 6th grade, on this month's chapter; from 2.4 all four grades can play and a stored grade
+is kept. A grade with no month plan (9th) starts on its first chapter, 28, with no "this month" mark in the fallback
+and the line `askChapterFirst` (in `players-words.js` too).
 
 ## CSS you can use
 

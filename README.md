@@ -5,7 +5,7 @@ Small browser games for practicing languages. Each game is a folder of static fi
 | Game | Folder | What it practices |
 | --- | --- | --- |
 | Case Detective | [`case-detective/`](case-detective/) | Latin noun cases and their jobs, with Inspector Cāsus as the guide: case files for Wheelock's chapters 2 and 3 (6th grade) and 18 and 20 (8th grade), each chapter a case with a comic rogue to catch, and an "Every noun" file in every chapter from 2 to 27 |
-| Climb to Consul | [`climb-to-consul/`](climb-to-consul/) | Latin vocabulary by chapter: each word climbs the Roman offices (Quaestor, Aedile, Praetor, Consul), with Erase Away before a quiz and a printable word list (6th grade chapters 1 to 3, 8th grade 18 to 22 so far) |
+| Climb to Consul | [`climb-to-consul/`](climb-to-consul/) | Latin vocabulary by chapter: each word climbs the Roman offices (Quaestor, Aedile, Praetor, Consul), with Erase Away before a quiz and a printable word list (Latin IA chapters 1 to 3 and Latin II chapters 18 to 22 so far, for any grade on those chapters) |
 | Row the Endings | [`row-the-endings/`](row-the-endings/) | Latin charts in Wheelock's layout: noun declensions and verb conjugations, one oar stroke per box (same chapters) |
 
 ## Curriculum
