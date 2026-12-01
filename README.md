@@ -4,7 +4,7 @@ Small browser games for practicing languages. Each game is a folder of static fi
 
 | Game | Folder | What it practices |
 | --- | --- | --- |
-| Case Detective | [`case-detective/`](case-detective/) | Latin noun cases and their jobs, with Inspector Cāsus as the guide: case files for Wheelock's chapters 2 and 3 (6th grade) and 18 and 20 (8th grade), each chapter a case with a comic rogue to catch, and an "Every noun" file in every chapter from 2 to 27 |
+| Case Detective | [`case-detective/`](case-detective/) | Latin noun cases and their jobs, with Inspector Cāsus as the guide: case files for Wheelock's chapters 2 and 3 (6th grade) and 18 and 20 (8th grade), each chapter a case with a comic rogue to catch, and an "Every noun" file in every chapter from 2 to 40, for 6th to 9th grade |
 | Climb to Consul | [`climb-to-consul/`](climb-to-consul/) | Latin vocabulary by chapter: each word climbs the Roman offices (Quaestor, Aedile, Praetor, Consul), with Erase Away before a quiz and a printable word list (Latin IA chapters 1 to 3 and Latin II chapters 18 to 22 so far, for any grade on those chapters) |
 | Row the Endings | [`row-the-endings/`](row-the-endings/) | Latin charts in Wheelock's layout: noun declensions and verb conjugations, one oar stroke per box (same chapters) |
 
@@ -12,13 +12,13 @@ Small browser games for practicing languages. Each game is a folder of static fi
 
 The Latin games follow *Wheelock's Latin* (7th edition), one game for one chapter, so that a class can play the game of the chapter it is on.
 
-**Case Detective follows the chapter a class is on**: 6th grade (Latin IA, chapters 1 to 8) and 8th grade (Latin II, chapters 18 to 27), and any earlier chapter for a class that is still on one. Chapter 2, the first declension and the jobs of the cases, comes first:
+**Case Detective follows the chapter a class is on**: 6th grade (Latin IA, chapters 1 to 8), 7th grade (Latin IB, chapters 9 to 17), 8th grade (Latin II, chapters 18 to 27) and 9th grade (Latin III, chapters 28 to 40), and any chapter from 1 to 40 for a class that is on another one. Chapter 2, the first declension and the jobs of the cases, comes first:
 
 - The chart is the book's own: the model noun *porta*, with the adjective *magna*, and the cases in the book's order (nominative, genitive, dative, accusative, ablative, vocative). Four more nouns of the chapter can be put into the same chart.
 - Every sentence uses only words from the vocabularies of chapters 1 and 2. The Notebook in the game lists each of them with its full dictionary entry.
 - The ablative comes in the way chapter 2 brings it in: as the "by, with, from" case, and after the preposition *sine*. Its named uses belong to later chapters and are not asked here.
 - There are four case files: the job each case does in a sentence, singular and plural endings, the three look-alike forms in *-ae* (told apart from the sentence), and a mixed final round.
-- Chapters 3, 18 and 20 have case files of their own, and every chapter from 2 to 27 has an "Every noun" file on the forms of every noun the class has met so far. `case-detective/sources.html` tells parents which book and plan the game follows.
+- Chapters 3, 18 and 20 have case files of their own, and every chapter from 2 to 40 has an "Every noun" file on the forms of the nouns the class has met so far (for now the only file of each chapter of 7th and 9th grade, whose case files come later). On a grade's last chapter, once every file of the casebook is solved, the casebook offers to move up a grade, and every star stays. `case-detective/sources.html` tells parents which book and plan the game follows.
 - Each of chapters 2, 3, 18 and 20 is a case: a comic rogue who leaves a calling card (Lily Limelight in chapter 2, Freddie Fairweather in chapter 3, Ambrose Byfield in chapter 18, Lettice Snaffle in chapter 20), with the chapter's files as the leads. Each file solved with 2 stars or more lights a lamp on the street to the rogue's door and turns up a piece of evidence; when every lamp is lit, the Inspector knocks, and the rogue goes into the Rogues' Gallery in the Notebook. The stars, ribbons and ranks are those of the files, as before.
 
 ## Music

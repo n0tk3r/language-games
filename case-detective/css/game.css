@@ -348,6 +348,21 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .cb-line { padding: 4px 0; }
 .cb-change { margin-left: 2px; padding: 0 10px; }
 .cb-fail { padding: 8px 12px; border-left: 6px solid var(--brass); border-radius: 10px; background: rgba(24, 12, 5, .4); color: var(--cream); font-weight: 700; line-height: 1.35; }
+/* (2.4) the offer to move up a grade (the last chapter of the grade, every file solved): a box like the line
+   above, with its button; pressed, the question in its place and the two answers, "Not yet" first */
+.mv-up { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px; border-left: 6px solid var(--brass); border-radius: 10px; background: rgba(24, 12, 5, .4); color: var(--cream); }
+.mv-up > .btn { flex: 1 1 auto; }
+.mv-ask { flex: 1 1 100%; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.mv-row { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
+.mv-row .btn { flex: 1 1 140px; }
+/* pressed where it stands at the foot of a small screen, the question (taller than the button) would open below
+   the edge: the page then moves up by just that much (game.js, upShow). The room the box keeps around itself as
+   it comes into view: the top bar above it, a little below it; and where the row of the main button stays on the
+   screen (a casebook with its cases, from 900 px wide), as much below it as the controls of that page keep */
+.mv-up { scroll-margin: var(--bar) 0 12px; }
+@media (min-width: 900px) and (min-height: 620px) {
+  .v-home:has(> .dock.cs-stick) .mv-up { scroll-margin-bottom: 7rem; }
+}
 .cb-ch, .cb-locked { position: relative; display: flex; flex-direction: column; min-width: 0; }
 .ch-h { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font: 800 13px/1.35 var(--f-ui); letter-spacing: .8px; text-transform: uppercase; color: var(--brass-lt); }
 .ch-h .ch-t { font: 700 16px/1.25 var(--f-serif); letter-spacing: 0; text-transform: none; color: var(--cream); }
@@ -1995,7 +2010,8 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 /* a class that is still on an earlier chapter: the chapters of the courses before the grade's, a press away
    under a dashed card (like "Add a player"): "Earlier chapters", its line, and closed, the earlier chapter that
    is chosen ("Chapter 5 chosen", under the line). Its arrow points down while they are hidden and up while
-   they show. */
+   they show. (2.4) "Later chapters", the courses after the grade's (.ch-more.ch-later, its list .ch-late), is
+   the same card with the same rules. */
 .ch-more { display: grid; gap: 10px; }
 .ch-open {
   display: flex; align-items: center; gap: 4px 10px; width: 100%; min-height: 54px; padding: 7px 12px 8px 14px;
@@ -2009,7 +2025,7 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .ch-open[aria-expanded="true"] .ch-open-on { display: none; }
 .ch-open .ch-chev { flex: none; width: 22px; height: 22px; transform: rotate(90deg); }
 .ch-open[aria-expanded="true"] .ch-chev { transform: rotate(-90deg); }
-.ch-early { display: grid; gap: 8px; }
+.ch-early, .ch-late { display: grid; gap: 8px; }
 .ch-course { max-width: none; margin: 4px 0 0; font: 800 15px/1.25 var(--f-ui); color: var(--brass-lt); }
 
 /* tablets and wider: two cards to a row */

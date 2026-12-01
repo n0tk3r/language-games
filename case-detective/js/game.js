@@ -345,10 +345,12 @@
   /* ------------------------------------------------------- units and the casebook
      A unit is the case files of one chapter: chapter 2 is CD_DATA, every other one a data file
      (js/units/chNN.js) that courses.js names. A player's casebook follows the course of the class's chapter
-     (LatinPlayers.courseOf), which is the grade's own course or, for a class still on an earlier chapter, an earlier one:
+     (LatinPlayers.courseOf), which is the grade's own course or, for a class still on an earlier chapter or one
+     that is further on (since 2.4 any chapter of the book, 1 to 40), another one:
      every unit of that course whose chapter is at or below the class's chapter (or, if there is none, the
      course's first unit, ahead of the class); the course's units above it are listed at the end, locked. So
-     an 8th grader on chapter 5 has the files of Latin IA up to chapter 5, as a 6th grader on chapter 5 has.
+     an 8th grader on chapter 5 has the files of Latin IA up to chapter 5, as a 6th grader on chapter 5 has,
+     and a 6th grader on chapter 20 those of Latin II up to chapter 20, as an 8th grader has them.
      A unit's file is loaded when a casebook opens it: a page never asks for files it does not show. */
   var UNITS = {};          /* chapter -> the unit as the game uses it */
   var FILE_CH = {};        /* file id -> the chapter of its unit */
@@ -2444,6 +2446,71 @@
       (solo ? '<svg class="f-ribbon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ribbon"></use></svg>' : "") +
       (flag ? '<span class="f-flag">' + flag + "</span>" : "") + "</button></li>";
   }
+  /* (2.4) The offer to move up a grade: on the casebook of the last chapter of the player's grade (8, 17, 27),
+     once every file of it is solved (2 stars or more), he says so, and a button offers the next grade
+     (LatinPlayers.nextGrade). It asks first, on the page: "Not yet" has the focus, and Esc is "Not yet"; "Yes,
+     move up" writes the next grade and its first chapter, and the casebook of that chapter opens with his
+     welcome (lines.arrive.up). The stars, ribbons, rank and rogues are kept by the player's id: nothing of them
+     changes. In the last grade (9th) there is no offer, only his line (lines.moveUp.last). The words are
+     courses.js's (lines.moveUp). */
+  var upAsk = false;   /* the question of the offer is on show */
+  function upOffer() {
+    var gi = player && typeof LP.gradeInfo === "function" ? LP.gradeInfo(player.grade) : null;
+    if (!gi || player.chapter !== +gi.last || !FILES.length || BOOK.failed.length) { return null; }
+    if (!FILES.every(function (f) { return (save.stars[f.id] || 0) >= 2; })) { return null; }
+    var ng = typeof LP.nextGrade === "function" ? LP.nextGrade(player) : null;
+    return { next: ng && canPlay(+ng.grade) && +ng.first >= 1 ? ng : null, course: BOOK.course && BOOK.course.course ? BOOK.course.course : String(gi.course || "") };
+  }
+  function upWords(up) { return { name: esc(player.name), course: esc(up.course), grade: up.next ? ordinal(+up.next.grade) : "" }; }
+  function upLine(up) {
+    var M = CL.moveUp || {}, src = up.next ? M.say : M.last, s = Array.isArray(src) ? src[0] : src;
+    return s ? fill(s, upWords(up)) : "";
+  }
+  function upHtml(up) {
+    var M = CL.moveUp || {}, w = upWords(up);
+    if (upAsk) {
+      return '<div class="mv-up" role="group" aria-labelledby="mvAsk"><p class="mv-ask" id="mvAsk">' + fill(M.ask || "Move {name} up to {grade} grade? Every star stays.", w) + '</p><div class="mv-row">' +
+        '<button type="button" class="btn primary sm" data-action="up-no">' + esc(M.no || "Not yet") + "</button>" +
+        '<button type="button" class="btn ghost sm" data-action="up-yes">' + esc(M.yes || "Yes, move up") + "</button></div></div>";
+    }
+    return '<div class="mv-up"><button type="button" class="btn ghost sm" data-action="up-ask">' + fill(M.button || "Move up to {grade} grade", w) + "</button></div>";
+  }
+  /* the question, or the button again (Not yet, Esc), in the box's place; the focus on "Not yet", or back on the button */
+  function upShow(asking, from) {
+    var up = player ? upOffer() : null, box = from && from.closest ? from.closest(".mv-up") : null;
+    box = box || desk.querySelector(".v-home .mv-up");
+    upAsk = !!asking && !!(up && up.next);
+    if (!up || !up.next || !box) { home(); return; }
+    var tmp = document.createElement("div");
+    tmp.innerHTML = upHtml(up);
+    var nb = tmp.firstChild;
+    box.parentNode.replaceChild(nb, box);
+    var f = nb.querySelector(upAsk ? '[data-action="up-no"]' : '[data-action="up-ask"]');
+    try { if (f) { f.focus({ preventScroll: true }); } } catch (e) { /* ignore */ }
+    /* the question is taller than the button it takes the place of: where its answers would lie below the
+       screen's edge, the page moves up by just that much (stylesheet: the room .mv-up keeps around itself).
+       A browser that does not know the options of scrollIntoView leaves the page where it is. */
+    if (upAsk && "scrollBehavior" in document.documentElement.style) { try { nb.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e2) { /* ignore */ } }
+  }
+  function upYes() {
+    var up = player ? upOffer() : null;
+    upAsk = false;
+    if (!up || !up.next) { home(); return; }
+    lead = "up";
+    var p = LP.update(player.id, { grade: +up.next.grade, chapter: +up.next.first });
+    /* (the change reaches onPlayers at once, which opens the casebook of the new chapter; should it not have
+       done so, it opens here) */
+    if (!p) { lead = ""; choosePlayers(); return; }
+    if (player && player.id === p.id && (player.grade !== p.grade || player.chapter !== p.chapter) && !busy) { startPlayer(p, true); }
+  }
+  /* his line on a casebook of "Every noun" files alone: the case files of its course are on their way */
+  function soonLine() {
+    var H = CL.home || {}, s = Array.isArray(H.soon) ? H.soon[0] : H.soon;
+    return s && BOOK.course && BOOK.course.course ? fill(s, { course: esc(BOOK.course.course) }) : "";
+  }
+  /* (2.4) chapters after the player's in the book: on its last one, 40, there are none, and the line under the rank
+     does not send the player on to "the chapters to come" */
+  function chaptersToCome() { return !player || typeof LP.courseOf !== "function" || !!LP.courseOf(+player.chapter + 1); }
   function home() {
     if (!player) { choosePlayers(); return; }
     /* (the grade or the chapter changed in another tab: the casebook opens again first) */
@@ -2453,6 +2520,10 @@
     var v = el("div", "view v-home"), h = "", any = FILES.length > 0;
     var total = totalStars(), max = maxStars(), won = allStars(), rank = rankFor(won), nf = any ? nextFile() : null, done = any && total >= max;
     var first = !hasProgress(), left = ribbonsLeft();
+    /* (2.4) the offer to move up a grade; its question stays on show while the home is drawn again */
+    if (view !== "home") { upAsk = false; }
+    var up = any ? upOffer() : null;
+    if (!up || !up.next) { upAsk = false; }
     /* (2.3) a casebook with cases: the Inspector's suggestion (CaseLogic.suggest) gives the main button
        and the flag: a round on hold, a knock that is due, the next lead of the first open case, a ribbon to win */
     var cs = any && casesOn(), sug = null, knockC = null;
@@ -2465,10 +2536,10 @@
     var toNext = rank.next ? rank.next.min - won : 0, many = rankWay(won).n > 15;
     /* (the line under the rank: the stars to the next rank; with every star of the casebook won, the no-clue
        ribbons still to win come first, as they are what can be won now; with every ribbon won as well, the line
-       says where the next stars come from: "9 more stars to Chief Inspector in the chapters to come"; at the top
-       rank, the ribbons) */
+       says where the next stars come from: "9 more stars to Chief Inspector in the chapters to come", but on the
+       book's last chapter, 40, where none come (2.4); at the top rank, the ribbons) */
     var ribbonsLine = left === 1 ? "One no-clue ribbon still to win." : left + " no-clue ribbons still to win.";
-    var nextLine = rank.next ? (done && left ? ribbonsLine : toNext + (toNext === 1 ? " more star" : " more stars") + " to " + esc(rank.next.title) + (done ? " in the chapters to come" : "")) : (left ? "Top rank. " + ribbonsLine : "Top rank. Every file solved without a clue.");
+    var nextLine = rank.next ? (done && left ? ribbonsLine : toNext + (toNext === 1 ? " more star" : " more stars") + " to " + esc(rank.next.title) + (done && chaptersToCome() ? " in the chapters to come" : "")) : (left ? "Top rank. " + ribbonsLine : "Top rank. Every file solved without a clue.");
     /* (on the games site "Switch player" and "Change" lead to the home page, where the players are chosen) */
     h += '<h1 class="sr">Case Detective</h1><div class="cb-head"><p class="cb-who">' + LP.badge(player, "sm") + '<span class="cb-name">' + esc(whose(player.name)) + " case files</span>" +
       (atHome ? '<a class="tlink cb-switch" href="' + esc(homeUrl("players")) + '" data-home="players">Switch player</a></p>' : '<button type="button" class="tlink cb-switch" data-action="players">Switch player</button></p>') +
@@ -2486,6 +2557,7 @@
       h += rankRowHtml(won) + "</section>";
     }
     if (cs) { h += galleryStripHtml() + "</div>"; }
+    if (up && up.next) { h += upHtml(up); }
     h += '<h2 class="sr">Case files</h2>';
     /* the files chapter by chapter: the class's own chapter first, then the earlier chapters of the course,
        the most recent first (chapter 5: 5, 4, 3, 2). Nothing is folded away, and the main button still opens
@@ -2559,6 +2631,14 @@
     else if (first) { lines = homeLines("first", map); moods = ["!wave", "point"]; }
     else if (done) { lines = homeLines("done", map); moods = ["!cheer", "proud"]; }
     else { lines = homeLines("back", map); moods = ["!wave", "point"]; }
+    /* (2.4) a casebook of "Every noun" files alone (Latin IB, Latin III): their case files are on their way, he
+       says before his last line; and on the last chapter of the grade with every file solved, the offer to
+       move up (or in the last grade his line alone) comes last */
+    if (any && !caseKind && drillOnly && !BOOK.ahead && !BOOK.failed.length) {
+      var soon = soonLine();
+      if (soon) { lines.splice(lines.length - 1, 0, soon); moods.splice(lines.length - 2, 0, "point"); }
+    }
+    if (up) { var upl = upLine(up); if (upl) { lines.push(upl); moods[lines.length - 1] = up.next ? "proud" : "!cheer"; } }
     /* his first line may come from the way here (the home page, or the stars of 2.1): it takes the place of
        his hello, where the lines begin with one. Otherwise he says hello once, and on later visits to his desk
        he goes straight to what is next. */
@@ -2573,14 +2653,15 @@
       moods = [said.mood].concat(hello ? moods.slice(1) : moods);
     } else if (greeted && lines.length > 1) { lines = lines.slice(-1); moods = moods.slice(-1); }
     greeted = true;
-    var nextEl = v.querySelector(".cs-case.due .cs-head") || v.querySelector(".folder.next");
+    var nextEl = (up && up.next ? v.querySelector(".mv-up") : null) || v.querySelector(".cs-case.due .cs-head") || v.querySelector(".folder.next");
     runSequence(lines, moods, function (n) { if (n === lines.length - 1 && nextEl) { lookAtNode(nextEl, 2000); } });
     reserveStage(lines.map(function (s) { return [{ html: s }]; }), lines.length > 1 ? { dots: [0, lines.length] } : null);
     homeDock();
   }
   /* His first line on the casebook by the way the player came: back from the games' home page (added: a new
-     player; chapter: the chapter changed; picked: a player chosen), or from the question about the stars of
-     2.1 (yes, no). The words are courses.js's (lines.arrive, lines.claim). A new player he has just met on
+     player; chapter: the chapter changed; picked: a player chosen; 2.4, up: the player moved up a grade on the
+     casebook), or from the question about the stars of 2.1 (yes, no). The words are courses.js's
+     (lines.arrive, lines.claim). A new player he has just met on
      “Who’s on the case?”, where he introduced himself (LatinPlayers.met), has the line “met”: he does not
      introduce himself twice in a row. */
   var claimedN = 0;
@@ -2591,7 +2672,7 @@
     var A = CL.arrive || {}, C = CL.claim || {}, src = kind === "yes" || kind === "no" ? C[kind] : A[kind];
     var s = Array.isArray(src) ? src[0] : src;
     if (!s || !player) { return null; }
-    return { line: fill(s, { name: esc(player.name), chapter: player.chapter, stars: starsWord(claimedN) }), mood: kind === "yes" ? "proud" : (kind === "no" ? "point" : "!wave") };
+    return { line: fill(s, { name: esc(player.name), chapter: player.chapter, grade: ordinal(player.grade), stars: starsWord(claimedN) }), mood: kind === "yes" ? "proud" : (kind === "no" ? "point" : (kind === "up" ? "!cheer" : "!wave")) };
   }
 
   /* ------------------------------------------------------ the stars of 2.1
@@ -2736,6 +2817,7 @@
     persist();
     paused = null; R = null;
     if (!keepGreeting) { greeted = false; }
+    upAsk = false;
     app.style.visibility = "";
     syncLogo();
     busy = true;
@@ -2774,8 +2856,8 @@
       startPlayer(p, how === "chapter");
     },
     starsOf: function (p) { return starsWon(p.id); },
-    /* (every chapter a player of the grade may choose that has case files: the grade's own, and those of the
-       courses before it, for a class still on an earlier chapter) */
+    /* (every chapter a player of the grade may choose that has case files: since 2.4 those of every course, the
+       grade's own, the earlier ones and the later ones) */
     filesIn: function (g) { var o = {}; arr(C.units).forEach(function (u) { if (u && inGrade(+g, +u.chapter)) { o[+u.chapter] = true; } }); return o; },
     sourcesHref: "sources.html#from-game",
     icon: function (name, cls) { return icon(name, cls); },
@@ -2857,8 +2939,9 @@
   }
   /* ?grade=G[&chapter=N] goes straight to a player's case files (tests, links): the first player of grade
      G (the chapter set to N, if given), or a new player "Player" of grade G when there is none. A grade
-     that cannot be played yet, or a chapter that is not one of the grade's (1 to its last chapter:
-     ?grade=8&chapter=5 is an 8th grader whose class is still on chapter 5), is left out. */
+     that cannot be played, or a chapter that is not one of the book's (1 to 40: ?grade=8&chapter=5 is an 8th
+     grader whose class is still on chapter 5, ?grade=6&chapter=20 a 6th grader on chapter 20 of Latin II), is
+     left out. */
   function urlParams() {
     var out = {};
     String(location.search || "").replace(/^\?/, "").split("&").forEach(function (kv) {
@@ -5040,6 +5123,10 @@
     chapter: function () { if (!busy && view === "home" && player) { if (atHome) { toHomePage("chapter"); } else { ui.changeChapter(player.id); } } },
     "claim-yes": function () { if (view === "claim") { claimYes(); } },
     "claim-no": function () { if (view === "claim") { claimNo(); } },
+    /* (2.4) the offer to move up a grade */
+    "up-ask": function (t) { if (view === "home" && !busy) { upShow(true, t); } },
+    "up-no": function (t) { if (view === "home" && !busy) { upShow(false, t); } },
+    "up-yes": function () { if (view === "home" && !busy) { upYes(); } },
     skip: function () { if (view === "briefing" && B) { briefSkip(); } else if (view === "training" && T) { finishTraining(); } else if (view === "case" && CV) { caseSkip(); } },
     practice: function () { if (view === "results" && R && R.missed.length) { startRound(R.file, R.missed.slice()); } },
     next: function () { var f = R ? FILES[FILES.indexOf(R.file) + 1] : null; if (view === "results" && f) { paused = null; briefing(f); } },
@@ -5095,7 +5182,10 @@
      a clue (the clue is still being written out); and only at that spot, only by pointer: a mouse that has
      not moved more than 4 px since the press (once it has moved, it aims anew and the guard is off), a
      finger within 24 px. The clue button itself stays pressable after a clue: a click for another clue
-     gets one. Keys always go through. */
+     gets one. Keys always go through.
+     The offer to move up a grade is guarded the same way: its question opens in the place of the button,
+     and on a small screen the page moves up to show it whole, so "Yes, move up" or "Not yet" may come to
+     lie where the button was pressed. For 1 s a press at that spot answers neither. */
   var shift = { t: 0, x: 0, y: 0, ms: 0, clue: false, near: 24 }, SHIFT_NEXT = 1000, SHIFT_CLUE = 2000;
   document.addEventListener("pointermove", function (e) {
     if (shift.ms && e.pointerType === "mouse" && (Math.abs(e.clientX - shift.x) > shift.near || Math.abs(e.clientY - shift.y) > shift.near)) { shift.ms = 0; }
@@ -5104,6 +5194,7 @@
     if (!byPointer || !shift.ms || now() - shift.t > shift.ms) { return false; }
     if (Math.abs(e.clientX - shift.x) > shift.near || Math.abs(e.clientY - shift.y) > shift.near) { return false; }
     if (t.hasAttribute("data-k") || t.hasAttribute("data-choice")) { return true; }
+    if (shift.up) { return /^up-(yes|no)$/.test(t.getAttribute("data-action") || ""); }
     return !shift.clue && t.getAttribute("data-action") === "clue";
   }
   /* (the guard listens first, in the capture phase: a tap it holds back is defaultPrevented, and neither the
@@ -5116,7 +5207,8 @@
     var byPointer = e.isTrusted !== false && (e.detail > 0 || now() - ptrAt < 700);
     if (shiftTap(e, t, byPointer)) { e.preventDefault(); return; }
     var isClue = t.getAttribute("data-action") === "clue" && view === "play" && !!(R && R.cur && !R.cur.answered);
-    shift = byPointer && (t.hasAttribute("data-primary") || isClue) ? { t: now(), x: e.clientX, y: e.clientY, ms: isClue ? SHIFT_CLUE : SHIFT_NEXT, clue: isClue, near: ptrKind === "mouse" ? 4 : 24 } : { t: 0, x: 0, y: 0, ms: 0, clue: false, near: 24 };
+    var isUp = t.getAttribute("data-action") === "up-ask" && view === "home";
+    shift = byPointer && (t.hasAttribute("data-primary") || isClue || isUp) ? { t: now(), x: e.clientX, y: e.clientY, ms: isClue ? SHIFT_CLUE : SHIFT_NEXT, clue: isClue, up: isUp, near: ptrKind === "mouse" ? 4 : 24 } : { t: 0, x: 0, y: 0, ms: 0, clue: false, near: 24 };
   }, true);
   document.addEventListener("click", function (e) {
     if (e.defaultPrevented) { return; }
@@ -5190,7 +5282,7 @@
       if (k === "Escape" || k === "n" || k === "N") { e.preventDefault(); closeNotebook(); } else if (k === "Tab") { trapTab(e, nb); }
       return;
     }
-    if (k === "Escape") { hideGloss(); return; }
+    if (k === "Escape") { if (upAsk && view === "home") { e.preventDefault(); upShow(false); return; } hideGloss(); return; }
     if (!speech.done && k.length === 1 && k !== " ") { finishTyping(); }
     var ae = document.activeElement;
     var onControl = !!(ae && ae !== document.body && ae.matches && ae.matches("button:not([disabled]), a[href], input, select, textarea"));

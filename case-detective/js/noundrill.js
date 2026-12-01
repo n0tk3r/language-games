@@ -575,6 +575,11 @@
     if (!pool.length) { return null; }
     var first = pool.reduce(function (m, x) { return Math.min(m, x.chapter); }, C), total = pool.length, plan = split(C, COUNT);
     var span = first === C ? "chapter " + C : (C === first + 1 ? "chapters " + first + " and " + C : "chapters " + first + " to " + C);
+    /* (2.4) every: the file can ask every noun of these chapters that declines. A noun is never asked when
+       cells() gives it no cell (vesper, chapter 28: every form of it that could be asked has a second form).
+       With such a noun among them the card and the first line give the count of the nouns the file asks and
+       do not say “all” or “every noun”, which would count that noun in. */
+    var every = total === nouns(C).filter(function (x) { return x.chapter >= first; }).length;
     var g = Math.floor(+grade), before = [];
     pool.forEach(function (x) { if (x.grade < g && own(GRADE_WORDS, x.grade) && before.indexOf(GRADE_WORDS[x.grade]) < 0) { before.push(GRADE_WORDS[x.grade]); } });
     var size = plan.fresh + plan.older, howMany;
@@ -595,9 +600,9 @@
       id: "c" + C + "-nouns",
       n: nn >= 1 ? nn : 1,
       title: "Every noun",
-      blurb: "All " + total + " nouns of " + span + ", " + numWord(size) + " at a time.",
+      blurb: (every ? "All " + total : total) + " nouns of " + span + ", " + numWord(size) + " at a time.",
       briefing: [
-        { mood: "search", say: "This is a lineup of <b>every noun</b> so far: all " + total + " of them, " + (first === C ? "in chapter " + C : C === first + 1 ? "in chapters " + first + " and " + C : "from chapter " + first + " to chapter " + C) + "." +
+        { mood: "search", say: "This is a lineup of " + (every ? "<b>every noun</b> so far: all " : "the nouns so far: ") + total + " of them, " + (first === C ? "in chapter " + C : C === first + 1 ? "in chapters " + first + " and " + C : "from chapter " + first + " to chapter " + C) + "." +
           (before.length ? " The nouns of " + joinWords(before, "and") + " grade are here too." : "") },
         { mood: "point", say: "Most nouns build their forms the same way. Drop the ending of the genitive to find the base. Then add the ending the case needs.", show: "recap" },
         { mood: "wave", say: cap(numWord(size)) + " nouns at a time" + howMany + " If one gets tricky, its whole table is in your <b>Notebook</b>.", point: "notebook" }
@@ -686,7 +691,7 @@
   }
 
   root.CD_NOUN_DRILL = {
-    version: 3,   /* 3: the prompt's gloss of auctor is “author” (2: the lead's seven decisions on the review) */
+    version: 4,   /* 4: a file that cannot ask every noun of its chapters gives its count without “all” and “every noun” (3: the prompt's gloss of auctor is “author”) */
     nouns: nouns,
     cells: cells,
     question: question,

@@ -58,10 +58,11 @@
   }
 
   /* ------------------------------------------------------------ the courses
-     A grade's own chapters are its course's, first to last. A player of the grade may be on any chapter from
-     the book's first (1) to the grade's last: a class that is still on an earlier course's chapter can choose it.
-     A new player and a new grade start on the grade's own chapter of this month (monthChapter). The course of
-     a chapter (courseOf) is the one whose chapters hold it, also for a grade still to come. */
+     A grade's own chapters are its course's, first to last. A player of any grade may be on any chapter of the
+     book, from its first (1) to its last (40): a class that is still on an earlier chapter, or one that is
+     further on, can choose it (2.4; until then 1 to the grade's last). A new player starts on the grade's own
+     chapter of this month (monthChapter); a player moved up one grade starts on the new grade's first chapter
+     (startIn). The course of a chapter (courseOf) is the one whose chapters hold it, whatever the grade. */
   function gradeInfo(g) { for (var i = 0; i < C.grades.length; i++) { if (C.grades[i] && +C.grades[i].grade === +g) { return C.grades[i]; } } return null; }
   function canPlay(g) { var gi = gradeInfo(g); return !!gi && !gi.soon; }
   function firstGrade() { for (var i = 0; i < C.grades.length; i++) { if (!C.grades[i].soon) { return +C.grades[i].grade; } } return 6; }
@@ -71,10 +72,16 @@
     C.grades.forEach(function (g) { var f = g ? +g.first : 0; if (f >= 1 && Math.floor(f) === f && (!lo || f < lo)) { lo = f; } });
     return lo || 1;
   }
+  /* the last chapter of the book: the highest last chapter of a course (40) */
+  function bookLast() {
+    var hi = 0;
+    C.grades.forEach(function (g) { var l = g ? +g.last : 0; if (l >= 1 && Math.floor(l) === l && l > hi) { hi = l; } });
+    return hi || bookFirst();
+  }
   function isChapter(ch) { return typeof ch === "number" && Math.floor(ch) === ch; }
-  /* a chapter the grade's players may be on: 1 to the grade's last (the name says "grade" for the API: it was
-     the grade's own chapters before an earlier one could be chosen) */
-  function inGrade(g, ch) { var gi = gradeInfo(g); return !!gi && isChapter(ch) && ch >= bookFirst() && ch <= +gi.last; }
+  /* a chapter the grade's players may be on: any chapter of the book (1 to 40) for a grade that can be played
+     (the name says "grade" for the API: it was the grade's own chapters before other ones could be chosen) */
+  function inGrade(g, ch) { return canPlay(g) && isChapter(ch) && ch >= bookFirst() && ch <= bookLast(); }
   /* one of the grade's own chapters, first to last */
   function ownChapter(g, ch) { var gi = gradeInfo(g); return !!gi && isChapter(ch) && ch >= +gi.first && ch <= +gi.last; }
   /* the course that holds a chapter: its grade's entry of grades[] (null for a number that is no chapter) */
@@ -83,16 +90,19 @@
     for (var i = 0; i < C.grades.length; i++) { var g = C.grades[i]; if (g && ch >= +g.first && ch <= +g.last) { return g; } }
     return null;
   }
-  /* the courses before a grade's own, with the chapters of each that its players may go back to (book order) */
-  function earlierCourses(g) {
-    var gi = gradeInfo(g), out = [], n, cur = null;
-    if (!gi) { return out; }
-    for (n = bookFirst(); n < +gi.first; n++) {
+  /* the chapters from..to, course by course: [{ co, first, last }] in book order */
+  function coursesIn(from, to) {
+    var out = [], n, cur = null;
+    for (n = from; n <= to; n++) {
       var co = courseOf(n);
       if (!cur || cur.co !== co) { cur = { co: co, first: n, last: n }; out.push(cur); } else { cur.last = n; }
     }
     return out;
   }
+  /* the courses before a grade's own, with the chapters of each that its players may go back to (book order) */
+  function earlierCourses(g) { var gi = gradeInfo(g); return gi ? coursesIn(bookFirst(), +gi.first - 1) : []; }
+  /* (2.4) the courses after a grade's own, with their chapters: for a class that is further on (book order) */
+  function laterCourses(g) { var gi = gradeInfo(g); return gi ? coursesIn(+gi.last + 1, bookLast()) : []; }
   /* the chapter of this month on the school's plan, one of the grade's own (June and July: the grade's last) */
   function monthChapter(g, date) {
     var gi = gradeInfo(g);
@@ -101,6 +111,25 @@
     var m = gi.months && gi.months.length === 12 ? +gi.months[d.getMonth()] : NaN;
     if (ownChapter(g, m)) { return m; }
     return ownChapter(g, +gi.start) ? +gi.start : gi.first;
+  }
+  /* (2.4) a grade with a month plan (courses.js months: a chapter for each month): only there is a chapter
+     "this month". 9th grade has none (Hillsdale gives none), so its chapter 28 is no plan's */
+  function planned(g) { var gi = gradeInfo(g); return !!(gi && gi.months && gi.months.length === 12); }
+  /* (2.4) the next grade up that can be played (null above the last one, 9th grade) */
+  function nextOf(g) {
+    var best = null;
+    if (!gradeInfo(g)) { return null; }
+    C.grades.forEach(function (x) { if (x && +x.grade > +g && canPlay(+x.grade) && (!best || +x.grade < +best.grade)) { best = x; } });
+    return best;
+  }
+  /* (2.4) the chapter of a player whose grade changes from g0 (on chapter ch) to g: the new grade's first chapter
+     when it is the next one up (a class that moves up begins its new course; in June and July this month's
+     chapter would be the new grade's last), else the chapter itself when it is one of the new grade's own, else
+     the new grade's chapter of this month */
+  function startIn(g, g0, ch) {
+    var up = nextOf(g0), gi = gradeInfo(g);
+    if (up && gi && +up.grade === +g) { return +gi.first; }
+    return ownChapter(g, ch) ? ch : monthChapter(g);
   }
   function chapter(n) {
     var c = C.chapters && C.chapters[String(n)];
@@ -147,8 +176,8 @@
     return list[s.players.length % list.length];
   }
   /* the stored list, cleaned: a bad or repeated id gets a new one, an empty name becomes "Player N", a grade
-     that cannot be played becomes the first grade, a chapter that is not one of the grade's (1 to its last,
-     inGrade) the chapter of this month */
+     that cannot be played becomes the first grade, a chapter that is not one of the book's (1 to 40, inGrade)
+     the chapter of this month */
   function parse(raw) {
     var o = parseObj(raw), s = { players: [], last: "", sound: true, music: true, next: 1 }, taken = {}, top = 0;
     arr(o.players).forEach(function (x, i) {
@@ -244,9 +273,9 @@
       return pub(p);
     });
   }
-  /* a chapter given that is not one of the grade's is left out; a new grade without a chapter given keeps the
-     chapter only if it is one of the new grade's own (a new grade starts on its chapter of this month, as a new
-     player does) */
+  /* a chapter given that is not one of the book's is left out; a new grade without a chapter given starts on
+     its first chapter when it is the next one up, else keeps the chapter if it is one of the new grade's own,
+     else starts on its chapter of this month, as a new player does (startIn) */
   function update(id, o) {
     o = o || {};
     return change(function (s) {
@@ -257,7 +286,8 @@
       if (own(o, "grade") && canPlay(+o.grade)) { p.grade = +o.grade; }
       var ch = own(o, "chapter") ? +o.chapter : NaN;
       if (inGrade(p.grade, ch)) { p.chapter = ch; }
-      else if (p.grade !== g0 ? !ownChapter(p.grade, p.chapter) : !inGrade(p.grade, p.chapter)) { p.chapter = monthChapter(p.grade); }
+      else if (p.grade !== g0) { p.chapter = startIn(p.grade, g0, p.chapter); }
+      else if (!inGrade(p.grade, p.chapter)) { p.chapter = monthChapter(p.grade); }
       return pub(p);
     });
   }
@@ -533,7 +563,8 @@
     }
     /* the chapter step: the grade's own chapters, then (for a class that is still on an earlier chapter) the
        chapters of the courses before, a press away under "Earlier chapters" and open when one of them is the
-       player's */
+       player's, and (2.4: for a class that is further on, or to try a harder chapter) those of the courses
+       after, under "Later chapters", open in the same way */
     /* a chapter's name: its words in one line, "Ch. 3 Second declension: masculine, has case files" (an
        aria-label, as the button "Earlier chapters" has: the title and the tags are boxes of their own, and the
        name a browser makes of the boxes would hold stray spaces, "masculine , has case files"; the tag "this
@@ -548,25 +579,27 @@
         '<b class="ch-n">Ch. ' + n + '</b><span class="ch-t">' + rich(chapter(n).short || "") + "</span>" +
         (n === month || has ? '<span class="ch-tags">' + (n === month ? '<span class="ch-month">this month</span>' : "") + (has ? '<span class="ch-files">' + icon("files") + '<span class="sr">, has ' + esc(T.files) + "</span></span>" : "") + "</span>" : "") + "</button>";
     }
-    /* on the closed button: which earlier chapter is chosen (hidden by the styles while the list is open) */
+    /* on the closed button: which earlier (or later) chapter is chosen (hidden by the styles while the list is open) */
     var EARLY = { name: "Earlier chapters", line: "For a class that is still on an earlier chapter." };
+    var LATER = { name: "Later chapters", line: "For a class that is further on, or to try a harder chapter." };
     function chosenHtml(n) { return '<span class="ch-open-on">Chapter ' + n + " chosen</span>"; }
     /* the button's name: its words, and the earlier chapter chosen while the list is closed (an aria-label:
        the tag is a box of its own, and the name a browser makes of the boxes would hold stray spaces). Its
        line is its description. */
     function earlyName(b, n, g) {
-      var closed = b.getAttribute("aria-expanded") !== "true";
-      b.setAttribute("aria-label", EARLY.name + (closed && n < +g.first ? ", chapter " + n + " chosen" : ""));
+      var closed = b.getAttribute("aria-expanded") !== "true", later = b.getAttribute("data-action") === "ch-later";
+      b.setAttribute("aria-label", (later ? LATER.name : EARLY.name) + (closed && (later ? n > +g.last : n < +g.first) ? ", chapter " + n + " chosen" : ""));
     }
     function stepChapter() {
       var st = ui.st;
       st.step = "chapter";
-      var g = gradeInfo(st.grade), month = monthChapter(st.grade), files = filesIn(st.grade), early = earlierCourses(st.grade), n;
+      /* (mark: the chapter tagged "this month"; none in a grade without a month plan) */
+      var g = gradeInfo(st.grade), month = monthChapter(st.grade), mark = planned(st.grade) ? month : 0, files = filesIn(st.grade), early = earlierCourses(st.grade), late = laterCourses(st.grade), n;
       if (!inGrade(st.grade, st.chapter)) { st.chapter = month; }
-      var onEarly = st.chapter < +g.first;
+      var onEarly = st.chapter < +g.first, onLate = st.chapter > +g.last;
       var v = el("div", "view v-setup st-chapter lp"), h = stepHead(3) + '<h1 class="st-h" id="stChH">' + (st.mode === "grade" ? "Which chapter is " + esc(whose(st.whoName)) + " class on?" : "Which chapter is your class on?") + "</h1>" +
         '<p class="st-sub">' + esc(ordinal(+g.grade) + " grade · " + g.course) + '</p><div class="ch-list" role="group" aria-labelledby="stChH">';
-      for (n = +g.first; n <= +g.last; n++) { h += chipHtml(n, st, month, files); }
+      for (n = +g.first; n <= +g.last; n++) { h += chipHtml(n, st, mark, files); }
       h += "</div>";
       if (early.length) {
         /* (open when the player's chapter is an earlier one: its tag "Chapter 5 chosen" shows after a close) */
@@ -576,7 +609,20 @@
         early.forEach(function (c, i) {
           h += '<h2 class="ch-course" id="stChC' + i + '">' + esc(c.co ? c.co.course + " · chapters " : "Chapters ") + c.first + " to " + c.last + "</h2>" +
             '<div class="ch-list" role="group" aria-labelledby="stChC' + i + '">';
-          for (n = c.first; n <= c.last; n++) { h += chipHtml(n, st, month, files); }
+          for (n = c.first; n <= c.last; n++) { h += chipHtml(n, st, mark, files); }
+          h += "</div>";
+        });
+        h += "</div></div>";
+      }
+      if (late.length) {
+        /* (2.4) the later chapters, as the earlier ones: open when the player's chapter is one of them */
+        h += '<div class="ch-more ch-later"><button type="button" class="ch-open" data-action="ch-later" aria-expanded="' + (onLate ? "true" : "false") + '" aria-controls="stChLater" aria-label="' + esc(LATER.name) + '" aria-describedby="stChLaterQ">' +
+          '<span class="ch-open-t"><b class="ch-open-b">' + esc(LATER.name) + '</b> <span class="ch-open-q" id="stChLaterQ">' + esc(LATER.line) + "</span>" + (onLate ? chosenHtml(st.chapter) : "") + "</span>" +
+          icon("next", "ic ch-chev") + '</button><div class="ch-late" id="stChLater"' + (onLate ? "" : " hidden") + ">";
+        late.forEach(function (c, i) {
+          h += '<h2 class="ch-course" id="stChL' + i + '">' + esc(c.co ? c.co.course + " · chapters " : "Chapters ") + c.first + " to " + c.last + "</h2>" +
+            '<div class="ch-list" role="group" aria-labelledby="stChL' + i + '">';
+          for (n = c.first; n <= c.last; n++) { h += chipHtml(n, st, mark, files); }
           h += "</div>";
         });
         h += "</div></div>";
@@ -585,12 +631,14 @@
         '<div class="dock stick"><button type="button" class="btn ghost" data-action="st-back">Back</button><button type="button" class="btn primary" data-primary><span>' + (st.mode === "add" ? esc(T.start) : "Save") + "</span>" + icon("next") + "</button></div>";
       v.innerHTML = h;
       show(v, "setup", "chapter");
-      stepSay(st.mode === "add" ? "askChapter" : "changeChapter", "point", { name: st.name });
+      /* (a new player in a grade without a month plan: "I picked the first chapter of the course", askChapterFirst) */
+      stepSay(st.mode === "add" ? (mark ? "askChapter" : "askChapterFirst") : "changeChapter", "point", { name: st.name });
     }
-    /* "Earlier chapters": open or close the list (no new screen: the focus stays on the button). A list that
-       opens under the dock or below the screen comes up just far enough to show its first chapter. */
+    /* "Earlier chapters" and "Later chapters": open or close the list (no new screen: the focus stays on the
+       button). A list that opens under the dock or below the screen comes up just far enough to show its first
+       chapter. */
     function toggleEarly(b) {
-      var box = ui.root.querySelector(".ch-early");
+      var id = b.getAttribute("aria-controls"), box = id ? ui.root.querySelector("#" + id) : null;
       if (!box) { return; }
       var open = b.getAttribute("aria-expanded") !== "true", st = ui.st, g = st ? gradeInfo(st.grade) : null;
       b.setAttribute("aria-expanded", open ? "true" : "false");
@@ -609,7 +657,8 @@
     function pickGrade(g) {
       var st = ui.st;
       if (!st || st.step !== "grade" || !canPlay(g)) { return; }
-      st.chapter = st.mode === "grade" && st.g0 === g ? st.ch0 : monthChapter(g);
+      /* (2.4: a change of grade starts where update() starts it: one grade up on the new grade's first chapter) */
+      st.chapter = st.mode !== "grade" ? monthChapter(g) : (st.g0 === g ? st.ch0 : startIn(g, st.g0, st.ch0));
       st.grade = g;
       stepChapter();
     }
@@ -623,12 +672,14 @@
         chips[i].setAttribute("aria-pressed", on ? "true" : "false");
         chips[i].classList[on ? "add" : "remove"]("on");
       }
-      var b = ui.root.querySelector(".ch-open"), g = gradeInfo(st.grade);
-      if (!b || !g) { return; }
-      var tag = b.querySelector(".ch-open-on");
-      if (tag) { tag.parentNode.removeChild(tag); }
-      if (n < +g.first) { b.querySelector(".ch-open-t").insertAdjacentHTML("beforeend", chosenHtml(n)); }
-      earlyName(b, n, g);
+      var bs = ui.root.querySelectorAll(".ch-open"), g = gradeInfo(st.grade);
+      if (!g) { return; }
+      for (i = 0; i < bs.length; i++) {
+        var b = bs[i], tag = b.querySelector(".ch-open-on");
+        if (tag) { tag.parentNode.removeChild(tag); }
+        if (b.getAttribute("data-action") === "ch-later" ? n > +g.last : n < +g.first) { b.querySelector(".ch-open-t").insertAdjacentHTML("beforeend", chosenHtml(n)); }
+        earlyName(b, n, g);
+      }
     }
     function stepPrimary() {
       var st = ui.st, p;
@@ -693,7 +744,7 @@
       if (a === "manage") { manage(); return; }
       if (a === "players") { players(); return; }
       if (a === "st-back") { stepBack(); return; }
-      if (a === "ch-more") { toggleEarly(t); return; }
+      if (a === "ch-more" || a === "ch-later") { toggleEarly(t); return; }
       if (t.hasAttribute("data-player")) {
         var p = choose(t.getAttribute("data-player"));
         if (p) { picked(p, "continue"); } else { players(); }
@@ -756,10 +807,13 @@
     gradeInfo: function (g) { var gi = gradeInfo(g); return gi ? copyOf(gi) : null; },
     canPlay: canPlay,
     inGrade: inGrade,
+    ownChapter: ownChapter,
     courseOf: function (ch) { var co = courseOf(ch); return co ? copyOf(co) : null; },
     monthChapter: monthChapter,
     chapter: chapter,
     gradeLine: gradeLine,
+    /* (2.4) the next grade's entry (a copy), for an offer to move up; null in the last grade (9th) */
+    nextGrade: function (p) { var n = nextOf(p && typeof p === "object" ? +p.grade : +p); return n ? copyOf(n) : null; },
     screens: screens,
     /* extras (see SHARED.md) */
     isNew: function () { return readRaw() === null; },

@@ -5,11 +5,12 @@
  * players' badges, and what the Inspector says while a player is set up.
  *
  * grades[]   { grade, course, first, last, soon, months, start }
- *            first..last: the chapters of the grade's course, its own. A player of the grade may also be on an
- *            earlier chapter (from chapter 1), for a class still on one of them: the casebook then follows the course
- *            whose chapters hold it (LatinPlayers.courseOf), which may be a grade still to come (chapter 15:
- *            Latin IB). New players and a new grade start on the grade's own chapter of the month.
- *            soon: shown on the grade step, not selectable yet.
+ *            first..last: the chapters of the grade's course, its own. A player of any grade may be on any chapter
+ *            of the book, 1 to 40 (since 2.4), for a class still on an earlier chapter or one that is further on:
+ *            the casebook then follows the course whose chapters hold it (LatinPlayers.courseOf; chapter 20:
+ *            Latin II, also for a 6th grader). New players start on the grade's own chapter of the month; a player
+ *            who moves up one grade starts on the new grade's first chapter.
+ *            soon: shown on the grade step, not selectable yet (no grade since 2.4).
  *            months: the chapter of each month on Hillsdale's year plan, January first (June and July hold
  *            the grade's last chapter). With no months, start is the chapter a new player begins on.
  * chapters   { "N": { title, short } }  title: Wheelock's own chapter title, as in the vocabulary file
@@ -36,18 +37,24 @@
  *            to ..."), in the gold box of a promotion (lines.rankUp) and in his line on a casebook with every
  *            file solved ("the rank of ...").
  * lines      what the Inspector says on the start screen and in the steps that set up a player
- *            ({name} is the player's name). home: his lines on a player's home when the casebook holds more
+ *            ({name} is the player's name; 2.4: askChapterFirst, a new player's chapter step in a grade with no
+ *            month plan, 9th grade, where no chapter is this month's). home: his lines on a player's home when the casebook holds more
  *            than the four files of chapter 2, as every casebook does with the noun drill ({count}, {files}:
  *            “case files are”, or “case file is” for one file, and for a casebook of “Every noun” files alone,
  *            from a course with no case files yet, “‘Every noun’ files are” or “‘Every noun’ file is”;
  *            {theFirst}: “the first”, or “it” for a casebook of one file; {stars}, {max}, {nextCh}, {nextN},
  *            {nextTitle}, {rank}); a casebook of the four files of chapter 2 alone
  *            (the game without the drill) keeps the lines of data.js. home.failed: when no file of the
- *            casebook could be opened ({chapters}).
+ *            casebook could be opened ({chapters}). home.soon: his line on a casebook of “Every noun” files
+ *            alone, before his last line ({course}: the course, whose case files are still to come).
  *            arrive: his first line on the casebook when the player comes back from the games' home page,
  *            where the players are chosen (added: a new player; met: a new player he has just met on the
  *            home page, where he introduced himself already; chapter: the chapter changed; picked: a player
- *            chosen; {name}, {chapter}). claim: the stars of a save of version 2.1, which has no player: ask,
+ *            chosen; up: the player has just moved up a grade on the casebook; {name}, {chapter}, {grade}: “7th”).
+ *            moveUp: the offer to move up a grade on the casebook, once the player is on the last chapter of the
+ *            grade's course and every file of the casebook is solved: say, his line then ({course}, {name},
+ *            {grade}: the next grade, “7th”); button, ask, no, yes: the offer and its question on the page;
+ *            last: his line in the last grade (9th), where there is no grade to move up to. claim: the stars of a save of version 2.1, which has no player: ask,
  *            and his answer to yes and to no ({name}, {stars}: “6 stars”, “1 star”). rankUp: the promotion
  *            ({a}: “a” or “an”, {rank}), in place of the line of data.js, which has “a” only.
  */
@@ -56,9 +63,9 @@ window.CD_COURSES = {
 
   grades: [
     { grade: 6, course: "Latin IA", first: 1, last: 8, soon: false, months: [4, 5, 6, 7, 8, 8, 8, 1, 1, 1, 2, 3] },
-    { grade: 7, course: "Latin IB", first: 9, last: 17, soon: true, months: [12, 13, 14, 15, 17, 17, 17, 9, 9, 9, 10, 11] },
+    { grade: 7, course: "Latin IB", first: 9, last: 17, soon: false, months: [12, 13, 14, 15, 17, 17, 17, 9, 9, 9, 10, 11] },
     { grade: 8, course: "Latin II", first: 18, last: 27, soon: false, months: [23, 24, 25, 26, 27, 27, 27, 18, 18, 20, 21, 22] },
-    { grade: 9, course: "Latin III", first: 28, last: 40, soon: true, months: null, start: 28 }
+    { grade: 9, course: "Latin III", first: 28, last: 40, soon: false, months: null, start: 28 }
   ],
 
   chapters: {
@@ -91,7 +98,7 @@ window.CD_COURSES = {
     "27": { title: "Irregular Comparison of Adjectives", short: "Irregular comparison" },
     "28": { title: "Subjunctive Mood; Present Subjunctive; Jussive and Purpose Clauses", short: "Present subjunctive; purpose clauses" },
     "29": { title: "Imperfect Subjunctive; Present and Imperfect Subjunctive of Sum and Possum; Result Clauses", short: "Imperfect subjunctive; result clauses" },
-    "30": { title: "Perfect and Pluperfect Subjunctive; Indirect Questions; Sequence of Tenses", short: "Indirect questions" },
+    "30": { title: "Perfect and Pluperfect Subjunctive; Indirect Questions; Sequence of Tenses", short: "Perfect subjunctive; indirect questions" },
     "31": { title: "Cum Clauses; Ferō", short: "<i>Cum</i> clauses; <i>ferō</i>" },
     "32": { title: "Formation and Comparison of Adverbs; Volō, Mālō, Nōlō; Proviso Clauses", short: "Adverbs; <i>volō</i>, <i>mālō</i>, <i>nōlō</i>" },
     "33": { title: "Conditions", short: "Conditions" },
@@ -101,7 +108,7 @@ window.CD_COURSES = {
     "37": { title: "Conjugation of Eō; Place and Time Constructions", short: "<i>Eō</i>; place and time" },
     "38": { title: "Relative Clauses of Characteristic; Dative of Reference; Supines", short: "Clauses of characteristic" },
     "39": { title: "Gerund and Gerundive", short: "Gerund and gerundive" },
-    "40": { title: "-Ne, Num, and Nōnne in Direct Questions; Fear Clauses; Genitive and Ablative of Description", short: "Questions; fear clauses" }
+    "40": { title: "-Ne, Num, and Nōnne in Direct Questions; Fear Clauses; Genitive and Ablative of Description", short: "Direct questions; fear clauses" }
   },
 
   units: [
@@ -142,6 +149,8 @@ window.CD_COURSES = {
     askName: ["A new detective! What should I call you? A first name or a nickname will do."],
     askGrade: ["Pleased to meet you, <b>{name}</b>! Which class are you in?"],
     askChapter: ["Which chapter is your class on? I marked this month’s chapter from the school’s plan."],
+    /* (2.4) the same step for a new player of a grade with no month plan (9th grade): the home page's words */
+    askChapterFirst: ["Which chapter is your class on? I picked the first chapter of the course. Change it if your class is somewhere else."],
     changeChapter: ["Which chapter is your class on now? Your stars stay with you."],
     changeGrade: ["Which class is <b>{name}</b> in now? Stars already won are kept."],
     home: {
@@ -157,13 +166,23 @@ window.CD_COURSES = {
         "Every file solved! You have earned the rank of <b>{rank}</b>.",
         "Replay any file to keep your skills sharp."
       ],
-      failed: ["I cannot open these case files right now. Reload the page to try again."]
+      failed: ["I cannot open these case files right now. Reload the page to try again."],
+      soon: ["The case files of {course} are on their way. Until they come, every chapter has its “Every noun” file."]
     },
     arrive: {
       added: ["Welcome to the office, <b>{name}</b>! I am <b>Inspector Cāsus</b>. My name is Latin for “case”, and cases are my specialty."],
       met: ["Welcome to the office, <b>{name}</b>! I am glad to have you on the case."],
       chapter: ["Chapter {chapter} it is, <b>{name}</b>. Your stars stay with you."],
-      picked: ["Welcome back, <b>{name}</b>!"]
+      picked: ["Welcome back, <b>{name}</b>!"],
+      up: ["Welcome to {grade} grade, <b>{name}</b>! Every star you won came along with you."]
+    },
+    moveUp: {
+      say: ["Every file of {course} is solved, <b>{name}</b>! When your class moves up to {grade} grade, you can move up too."],
+      button: "Move up to {grade} grade",
+      ask: "Move {name} up to {grade} grade? Every star stays.",
+      no: "Not yet",
+      yes: "Yes, move up",
+      last: ["Every file of {course} is solved, <b>{name}</b>, right up to the last chapter of the book. Splendid detective work!"]
     },
     rankUp: ["Promotion! You are now {a} <b>{rank}</b>."],
     claim: {

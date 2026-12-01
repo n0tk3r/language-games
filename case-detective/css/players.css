@@ -157,7 +157,7 @@
 .lp .ch-open[aria-expanded="true"] .ch-open-on { display: none; }
 .lp .ch-open .ch-chev { flex: none; width: 22px; height: 22px; transform: rotate(90deg); }
 .lp .ch-open[aria-expanded="true"] .ch-chev { transform: rotate(-90deg); }
-.lp .ch-early { display: grid; gap: 8px; }
+.lp .ch-early, .lp .ch-late { display: grid; gap: 8px; }
 .lp .ch-course { max-width: none; margin: 4px 0 0; font: 800 15px/1.25 var(--f-ui); color: var(--brass-lt); }
 @media (min-width: 600px) {
   .lp .pl-h, .lp .st-h { font-size: 27px; }
