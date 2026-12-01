@@ -531,7 +531,7 @@
   }
   function ordinal(n) { return n + (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th"); }
   /* Case Detective's line on Tonight, by the game's own rule (casebookPlan and addDrill in its game.js): the case
-     files of the course of the class's chapter up to it, or that course's first ones ahead of the class, and an
+     files of the course of the class's chapter up to it, or that course's first ones when they come later, and an
      "Every noun" file in each chapter of that course from its first (2 in Latin IA) up to the class's (Latin IB and
      Latin III have those alone), whichever grade the player is in. Without courses.js: the 6th grade's old line.
      "" for a grade that cannot play. */
@@ -543,7 +543,7 @@
     units = C.units.map(function (u) { return +(u && u.chapter); }).filter(function (c) { return c >= co.first && c <= co.last; }).sort(function (a, b) { return a - b; });
     before = units.filter(function (c) { return c < ch; });
     if (units.indexOf(ch) >= 0) { return "chapter " + ch + "’s case files on the jobs of the cases"; }
-    if (!before.length && units.length) { return "chapter " + units[0] + "’s case files, ahead of your class"; }
+    if (!before.length && units.length) { return "chapter " + units[0] + "’s case files on the jobs of the cases"; }
     return "chapter " + ch + "’s “Every noun” file" + (before.length ? ", and the case files before it" : "");
   }
   /* Case Detective's card line, from its courses.js and the players' rule: the chapters with case files, by course,
