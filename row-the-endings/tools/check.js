@@ -634,6 +634,58 @@ charts.forEach(function (chart) {
   ok(sl.ok && sl.slip && sl.answer === "portīs" && !L.judgeTyped(dat, "portis", "strict", pool).ok, "race: judgeTyped is unchanged (portis is a slip in light, wrong in strict)");
   ok(!L.raceRight(sl) && L.raceRight(rt) && L.boxCost(2000, B, L.raceRight(sl), 0) === R.MISS * B && L.boxCost(2000, B, L.raceRight(rt), 0) === 1750, "race: a slip costs a miss on the race clock");
 
+  /* the drum changed mid-race (the drum button): the Corvus keeps its strokes and rows on at the new beat; with no
+     drum it holds water, whatever a box costs, and rows again when the drum comes back */
+  var sd = L.race(12, 2, 1800, "tap");
+  L.raceBox(sd, 0, true, 0); L.raceBox(sd, 4000, true, 0);
+  var c0 = sd.c, d0 = sd.done;
+  L.raceBeat(sd, 1200);
+  eq([sd.B, sd.S, sd.c, sd.done], [1200, 1200, c0, d0], "race: a new beat mid-race keeps the strokes rowed");
+  L.raceBox(sd, 2000, true, 0);
+  ok(Math.abs(sd.c - (c0 + 1750 / 1200)) < 1e-9, "race: then the Corvus rows at the new beat (" + (sd.c - c0).toFixed(3) + " strokes)");
+  var c1 = sd.c;
+  L.raceBeat(sd, 0);
+  ok(sd.B === 0 && sd.S === Infinity && L.raceLive(sd, 60000, 0).p === c1 / sd.need && !L.raceLive(sd, 60000, 0).held, "race: with no drum the Corvus waits where it is");
+  L.raceBox(sd, 9000, true, 0); L.raceBox(sd, 300, false, 0);
+  ok(sd.c === c1 && sd.done === d0 + 3 && sd.dock === null && sd.costs.slice(-2).join() === "0,0", "race: with no drum no box moves it, right or wrong");
+  L.raceBeat(sd, 1800);
+  L.raceBox(sd, 2050, true, 0);
+  ok(Math.abs(sd.c - (c1 + 1)) < 1e-9 && sd.S === 1800, "race: the drum back, it rows on from where it waited");
+  var st0 = L.raceBeat(L.race(10, 0, 1200, "type"), 0);
+  L.raceBox(st0, 0, true, 0); L.raceBox(st0, 5000, false, 0);
+  ok(st0.c === 0 && L.raceBeat(st0, 1200).S === 2400, "race: a race begun with no drum waits at the start; typing, the stroke is two beats again");
+  ok(["won", "heat", "lost"].indexOf(L.raceEnd(sd).r) >= 0, "race: a race with a changed drum still ends with a result");
+  /* the strokes rowed while the box waited are kept at the old beat (the Corvus is not drawn back) */
+  var sk = L.race(12, 2, 1800, "tap");
+  L.raceBox(sk, 0, true, 0); L.raceBox(sk, 2000, true, 0);
+  var live = L.raceLive(sk, 6000, 1).p * sk.need;
+  L.raceBeat(sk, 1200, 6000, 1);
+  ok(Math.abs(sk.c - live) < 1e-9 && live > 0.97 + 1 && sk.B === 1200 && sk.dock === null, "race: a drum changed mid-box keeps the strokes rowed in that box (" + live.toFixed(3) + ")");
+  var sn = L.race(12, 2, 1800, "tap"); L.raceBox(sn, 0, true, 0); L.raceBox(sn, 2000, true, 0);
+  var cn = sn.c; L.raceBeat(sn, 1200, null, 0);
+  ok(sn.c === cn && sn.B === 1200, "race: with no box waiting nothing is added");
+  /* a Corvus that reached the far harbor while the box waited has docked: the race is decided, the beat stays */
+  var sm = L.race(8, 0, 1800, "tap"); L.raceBox(sm, 0, true, 0);
+  for (var g9 = 0; g9 < 8 && !L.raceLive(sm, 9000, 0).moored; g9++) { L.raceBox(sm, 2400, true, 0); }
+  var cm = sm.c, dm = sm.done;
+  L.raceBeat(sm, 0, 9000, 0);
+  ok(sm.dock !== null && sm.c === sm.need && sm.B === 1800 && cm < sm.need && sm.pend && sm.pend.ms === 9000,
+    "race: a Corvus moored while the box waited docks at the drum change, the race decided, its beat and the box's time kept");
+  /* ... and when the box is answered the dock is where it would have been with no tap, after one tap or two, right or wrong */
+  function moored8() { var x = L.race(8, 0, 1800, "tap"); L.raceBox(x, 0, true, 0); for (var g8 = 0; g8 < 8 && !L.raceLive(x, 9000, 0).moored; g8++) { L.raceBox(x, 2400, true, 0); } return x; }
+  [[9000, [], 3000, true], [5000, [1000], 2000, true], [4000, [], 0, false], [6000, [500, 700], 4000, true]].forEach(function (cs) {
+    var tapped = moored8(), plain = moored8(), total = cs[0] + cs[1].reduce(function (a, x) { return a + x; }, 0) + cs[2];
+    L.raceBeat(tapped, 1200, cs[0], 0);
+    cs[1].forEach(function (x, j) { L.raceBeat(tapped, j % 2 ? 1800 : 0, x, 0); });
+    L.raceBox(tapped, cs[2], cs[3], 0); L.raceBox(plain, total, cs[3], 0);
+    ok(Math.abs(tapped.dock - plain.dock) < 1e-9 && !tapped.pend && L.raceEnd(tapped).r === L.raceEnd(plain).r && tapped.B === 1800,
+      "race: a drum change after the Corvus moored does not move its dock (" + tapped.dock.toFixed(3) + " / " + plain.dock.toFixed(3) + ")");
+  });
+  /* a race with every box answered is decided: a drum change leaves it as it is */
+  var sa = L.race(3, 0, 1800, "tap"); L.raceBox(sa, 0, true, 0); L.raceBox(sa, 1000, true, 0); L.raceBox(sa, 1000, true, 0);
+  var ea = JSON.stringify(L.raceEnd(sa)); L.raceBeat(sa, 1200, null, 0);
+  ok(sa.B === 1800 && JSON.stringify(L.raceEnd(sa)) === ea, "race: a drum change after the last answer changes nothing");
+
   /* the usual pace, per chart and key */
   var rr0 = L.raceRec(null);
   eq([L.usual(rr0, "c02-porta-magna", "calm", 1800, "tap"), L.usual(rr0, "c22-res-dies", "type", 1800, "type")], [{ u: 4500, from: "first" }, { u: 5400, from: "first" }],

@@ -561,13 +561,13 @@
        or a stroke slower than the drum (typing in the Storm), the dare's cargo is the fair one: no pennant, no
        "sails light" line, no "Dare won" */
     dare = dare && H < 0;
-    G.race = { st: L.race(n, H, B, mode, dare), key: key, H: H, u: us.u, from: us.from, dare: dare, started: false, off: false, stretch: false, moored: false, p: 0 };
+    G.race = { st: L.race(n, H, B, mode, dare), key: key, H: H, u: us.u, from: us.from, dare: dare, started: false, friendly: false, stretch: false, moored: false, p: 0 };
     var wv = q(".sea .wv-far");
     if (wv) { wv.insertAdjacentHTML("beforebegin", rivalHTML(G.race)); }
     drawRival(0, true);
     startBeatLabel();
   }
-  function racing() { return !!(G && G.race && !G.race.off); }
+  function racing() { return !!(G && G.race); }
   /* the Corvus on its track: from 600 px up where the race clock says; on a phone it is drawn from our ship, wide of
      our sail as soon as the race is off level (38 px back in the first hundredth of a stroke behind, 10 px forward
      in the first hundredth ahead), 48 px back and 24 px forward at one stroke, then 24 px a stroke (RowLogic.rivalX,
@@ -595,7 +595,7 @@
     var tag = q(".legtag"), sea = q(".sea");
     if (!tag || tag.hidden || !tag.offsetParent || !sea) { return; }
     var l = sea.offsetLeft + sea.clientLeft + left;
-    tag.classList.toggle("dim", !!G.done || (!G.race.off && l < tag.offsetLeft + tag.offsetWidth && l + w > tag.offsetLeft));
+    tag.classList.toggle("dim", !!G.done || (l < tag.offsetLeft + tag.offsetWidth && l + w > tag.offsetLeft));
   }
   /* on resize: the Corvus at once (and a chip that shows, clear of it); the strip once the shell has fitted the
      Inspector again (it waits 80 ms) */
@@ -759,7 +759,7 @@
         });
       }
       var R = G.race;
-      if (R && !R.off && R.H === 0 && !R.dare && R.st.B === L.BEAT_MS.steady && !(prog.race && prog.race.dareOk) && set.race !== "dare") {
+      if (R && R.H === 0 && !R.dare && R.st.B === L.BEAT_MS.steady && !(prog.race && prog.race.dareOk) && set.race !== "dare") {
         cards.push({
           RL: { cls: "brass", card: "Level race won! You out-rowed the drum.", cut: " You out-rowed the drum." },
           newly: true, pass: true, head: plan.of + " of " + plan.of + " boxes", line: stepName(G.step) + " passed! Pennant raised.",
@@ -817,7 +817,7 @@
     if (!c) { return; }
     c.style.left = "";
     var sea = q(".sea"), s = rival(), lane = q(".rtrack"), tr = q(".track"), ship = q(".ship"), tag = q(".legtag");
-    if (c.hidden || !R || R.off || R.x == null || !sea || !s || !lane || !tr || !ship) { return; }
+    if (c.hidden || !R || R.x == null || !sea || !s || !lane || !tr || !ship) { return; }
     var x0 = sea.offsetLeft + sea.clientLeft, y0 = sea.offsetTop + sea.clientTop, w = c.offsetWidth, m0 = c.offsetLeft;
     var top = c.offsetTop, bot = top + c.offsetHeight;
     var lo = x0 + 4 + w / 2, hi = (tag && !tag.hidden && tag.offsetParent ? tag.offsetLeft - 5 : x0 + sea.clientWidth - 4) - w / 2;
@@ -860,28 +860,39 @@
       G.chipT.push(later(function () { if (c.classList.contains("out")) { c.hidden = true; } }, ms + (reduced() ? 0 : 320)));
     }
   }
-  /* the drum was changed after the race had started: the Corvus fades out, nothing is recorded */
-  function callOff() {
-    var R = G.race;
-    if (!R || R.off) { return; }
-    R.off = true;
-    var lane = q(".rtrack");
-    if (lane) { lane.classList.add("gone"); }
-    chipStop();
-    var c = q(".racechip"); if (c) { c.hidden = true; }
-    var tag = q(".legtag"); if (tag) { tag.classList.remove("dim"); }
-    startBeatLabel();
+  /* the drum was changed after the race had started (age: how long the waiting box had waited before the tap, on the
+     race clock). The Corvus stays in the race: it keeps the strokes it has rowed, also those of the waiting box, and
+     rows on from there at the new beat; with no drum it holds water until the drum beats again (RowLogic.raceBeat).
+     Its cargo was set for the old beat, so the race is rowed to the end as a friendly race: its result is shown,
+     nothing is recorded. A race already decided stands and is recorded, with only the boxes rowed before the change
+     in the usual (R.cut): the Corvus has docked first (or moored while the box waited), or every box is answered (a
+     tap between the last answer and the card). Returns the toast's second sentence */
+  function raceRedrum(age) {
+    var R = G.race, st = R.st, was = R.friendly, ms = L.beatMs(G.beat);
+    L.raceBeat(st, ms, G.busy ? null : age, G.free);
+    if (R.moored && st.dock === null) { st.c = st.need; st.dock = st.done; }
+    R.nb = 0;
+    if (st.dock !== null || st.done >= st.n) {
+      if (R.cut == null) { R.cut = st.costs.length; }
+      if (st.dock !== null) { moor(); }
+      return "";
+    }
+    R.friendly = true;
+    rivalPose("wait");
+    drawRival(st.c / st.need);
+    return was ? (ms ? " The Corvus rows to it." : " The Corvus waits for it.") : " Now it is a friendly race.";
   }
   /* the child answered a box: the race clock counts it (ok: right in the race; a macron slip is not).
      Returns true when the box was charged (the race had started and was still on). */
   function raceStroke(ms, ok) {
     var R = G.race;
-    if (!R || R.off) { return false; }
-    var st = R.st, charged = st.done > 0 && st.dock === null;
+    if (!R) { return false; }
+    var st = R.st, charged = st.done > 0 && st.dock === null && st.B > 0;
     if (!R.started) {
       R.started = true;
-      Snd.horn();
-      chip("Race on!", 1600);
+      /* the drum was turned off before the first answer: the Corvus waits for it, a friendly race */
+      if (!st.B) { R.friendly = true; }
+      else { Snd.horn(); chip("Race on!", 1600); }
     }
     var wasDock = st.dock;
     L.raceBox(st, ms, ok, G.free);
@@ -897,7 +908,7 @@
   /* a drum beat while a box waits: the Corvus rows to where the race clock says, or holds water */
   function rivalBeat(rt, rests) {
     var R = G.race;
-    if (!R || R.off || R.moored) { return; }
+    if (!R || R.moored) { return; }
     if (!R.started || G.busy || rests) { if (rests) { R.nb = 0; } rivalPose("wait"); return; }
     var lv = L.raceLive(R.st, rt, G.free);
     if (lv.moored) { drawRival(1); moor(); return; }
@@ -1006,7 +1017,7 @@
     /* the beats this box does not count, on the race clock and for the drum's rest: a new column (the Inspector says
        so), and one per line he said at the miss before it */
     G.free = L.freeBeats(turn, G.notes); G.notes = 0; G.carry = 0;
-    G.t0 = now(); G.waited = 0;
+    G.t0 = G.tb = now(); G.waited = 0;
     var s = q(".ship"); if (s) { s.classList.remove("wait"); }
     keepInView(t);
     if (plan.mode === "type") {
@@ -1213,9 +1224,10 @@
     msg(line, "bad");
     var comeback = G.missed.length === 1 && V && V.kind === "night" && G.leg && G.leg.why !== "again";
     var said = res ? line : "Oars clashed! That box is " + la(b.f) + ".";
-    /* a wrong tile tapped too soon: the first of the day gets a tip (the race was on, so it cost four beats) */
+    /* a wrong tile tapped too soon after its box appeared (G.tb: a drum tap restarts G.t0, not the box): the first of
+       the day gets a tip (the race was on, so it cost four beats) */
     var ms = now() - G.t0 + (G.carry || 0), tip = false;
-    if (racing() && G.race.started && G.race.st.dock === null && L.rushed(ms, G.plan.mode) && prog.race.told.rush !== S.today()) {
+    if (racing() && G.race.started && G.race.st.dock === null && G.race.st.B > 0 && L.rushed(now() - G.tb, G.plan.mode) && prog.race.told.rush !== S.today()) {
       prog.race.told.rush = S.today(); tip = true; save();
     }
     raceStroke(ms, false);
@@ -1245,7 +1257,7 @@
     var hd = q(".hud-drum");
     if (!hd || !G) { return; }
     hd.querySelector(".hd-t").textContent = beatLabel(G.beat);
-    hd.setAttribute("aria-label", "The drum: " + beatLabel(G.beat) + "." + (racing() ? " The Corvus rows to it." : "") + " Change the beat");
+    hd.setAttribute("aria-label", "The drum: " + beatLabel(G.beat) + "." + (racing() ? (L.beatMs(G.beat) ? " The Corvus rows to it." : " The Corvus waits for it.") : "") + " Change the beat");
     hd.classList.toggle("off", !L.beatMs(G.beat));
   }
   function stopBeat() { if (G && G.beatT) { clearInterval(G.beatT); G.beatT = 0; } S.duck(false); }
@@ -1273,11 +1285,14 @@
     G.beat = order[(i + 1) % order.length];
     if (G.step < 3) { set.beat = G.beat; save(); }
     S.sfx("tap");
+    var age = now() - G.t0 + (G.carry || 0);
     G.t0 = now(); G.waited = 0; G.carry = 0;
-    /* before the first answer the race is set up again at the new beat (or the Corvus goes home); after it there is
-       no race this leg: a race on is called off, and a drum turned on starts none (a race is rowed from box 1) */
-    var answered = G.got + G.missed.length > 0, later2 = "";
-    if (racing() && G.race.started) { callOff(); later2 = afterLine(); }
+    /* before the first answer the race is set up again at the new beat; with the drum turned off the Corvus stays at
+       the quay and waits for it. After the first answer a race on goes on, a friendly one (raceRedrum), and a drum
+       turned on starts none (a race is rowed from box 1) */
+    var answered = G.got + G.missed.length > 0, later2 = "", R = G.race;
+    if (R && R.started) { later2 = raceRedrum(age); }
+    else if (R && !answered && !L.beatMs(G.beat)) { L.raceBeat(R.st, 0); later2 = " The Corvus waits for it."; }
     else if (!answered) {
       raceSetup();
       /* the first typed race, also one started here from the drum as the Inspector asks: the Storm's stroke is told */
@@ -1290,13 +1305,15 @@
     else if (!G.race && L.raceOn(set, G.step, G.beat)) { later2 = afterLine(); }
     startBeat();
     streakBadge();
-    shell.toast((G.beat === "off" ? "The drum rests." : "The drum beats " + G.beat + ".") + later2, { ms: later2 ? 2400 : 1300 });
+    /* one drum toast at a time: going round the drum shows only the last */
+    if (G.drumToast && G.drumToast.parentNode) { G.drumToast.parentNode.removeChild(G.drumToast); }
+    G.drumToast = shell.toast((G.beat === "off" ? "The drum rests." : "The drum beats " + G.beat + ".") + later2, { ms: later2 ? 2400 : 1300 });
     /* a tap (not a key) during typing: the typing box keeps the focus, so a phone keeps its keyboard up */
     var inp = G.keepTyping && typingBox();
     G.keepTyping = false;
     if (inp) { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } }
   }
-  /* the toast after a race was called off (or a drum turned on too late for one): only a promise that is true */
+  /* the toast after a drum turned on too late for a race: only a promise that is true */
   function afterLine() {
     var nx = V && V.kind === "night" ? V.legs[V.at + 1] : null;
     return nx && !nx.called && L.raceOn(set, nx.step) ? " The Corvus races you next leg." : " No race this leg.";
@@ -1309,12 +1326,18 @@
     var chart = G.chart, step = G.step, got = G.got, of = G.plan.of, pass = L.passes(got, of);
     var before = L.rec(prog, chart.id), wasPassed = before.passed[step - 1];
     prog = L.record(prog, chart.id, step, got, of, S.today());
-    /* the race: its cost always goes into the usual; its result only on a passed chart (laurels come with a pass) */
-    var R = G.race, info = { r: "off" }, end = null, recd = null;
-    if (R && R.started && !R.off) {
+    /* the race: its cost always goes into the usual; its result only on a passed chart (laurels come with a pass).
+       A friendly race (the drum changed after the first answer) is shown and never recorded */
+    var R = G.race && G.race.started ? G.race : null, info = { r: "off" }, end = null, recd = null;
+    if (R) {
       end = L.raceEnd(R.st);
-      recd = L.recordRace(prog, { id: chart.id, step: step, key: R.key, cost: end.cost, u: R.u, from: R.from, pass: pass, r: end.r, m: end.m, H: R.H, B: R.st.B, dare: R.dare });
+      /* a race decided before a drum change (the Corvus docked first): only the boxes rowed before the change go into the usual */
+      var cost = end.cost, cut = R.cut != null ? R.st.costs.slice(0, R.cut) : null;
+      if (cut) { cost = cut.length ? cut.reduce(function (a, x) { return a + x; }, 0) / cut.length : null; }
+      recd = R.friendly ? { rec: false, dare: false, first: false, friendly: true } :
+        L.recordRace(prog, { id: chart.id, step: step, key: R.key, cost: cost, u: R.u, from: R.from, pass: pass, r: end.r, m: end.m, H: R.H, B: R.st.B, dare: R.dare });
       info = { r: end.r, m: Math.round(end.m * 100) / 100, kind: end.kind, by: end.by, H: R.H, B: R.st.B, dare: R.dare, rec: recd.rec };
+      if (R.friendly) { info.friendly = true; }
     }
     if (V) {
       V.played = V.played || [];
@@ -1450,8 +1473,13 @@
      else "parch"), say (the Inspector's pages, in words: each fits in two lines of the bubble on a phone), ribbon
      (the chip on the strip) } */
   function raceResult(R, end, recd, again, free) {
-    if (!end) { return { card: "No race this time: the drum changed.", cut: "", cls: "parch", say: [], ribbon: "" }; }
     var r = end.r, ribbon = r === "heat" ? "Prow to prow!" : r === "won" ? "First in " + byText(end).replace(/ strokes?$/, "") + "!" : "The Corvus " + byText(end).replace(/ strokes?$/, "");
+    if (recd.friendly) {
+      /* the drum changed mid-race: a friendly race, shown and never recorded (the Inspector says why) */
+      var fp = r === "won" ? "First in!" : r === "heat" ? "Prow to prow!" : "The Corvus was first in.", fr = r === "lost" ? "" : " A friendly race.";
+      var fm = again ? " The rematch is tonight." : free ? " Row it again!" : "";
+      return { card: fp + fr + fm, cut: fm, dup: !!again, lost: r === "lost", cls: "parch", say: [r === "lost" ? "The Corvus was first in: a friendly race." : fp + " The drum changed: no laurels."].concat(free && !again ? ["Row it again!"] : []), ribbon: ribbon };
+    }
     if (!recd.rec) {
       /* a chart not passed: the race was practice. The Inspector leaves "The rematch is tonight." to his next line
          ("This chart comes back once more at the end of tonight.") */

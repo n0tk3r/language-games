@@ -224,9 +224,7 @@
 .rtrack {
   position: absolute; z-index: 1; bottom: calc(var(--sw) * .205 + var(--lift)); height: calc(var(--rw) * .59);
   left: calc(var(--hw) - 14px + var(--sw) - var(--rw)); right: calc(var(--hw) + var(--rw) - 18px);
-  transition: opacity .5s ease;
 }
-.rtrack.gone { opacity: 0; }
 .rrun { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.3, .7, .3, 1); }
 .rship { position: absolute; left: 0; bottom: 0; width: var(--rw); height: 100%; transition: opacity .6s ease; }
 .rbob { width: 100%; height: 100%; transform-origin: 50% 78%; animation: bob 3.4s ease-in-out -1.3s infinite; }

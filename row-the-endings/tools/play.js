@@ -189,7 +189,7 @@ function sailCover(p, done, n) {
     const ship = document.querySelector(".ship"), runner = document.querySelector(".runner");
     const rs = document.querySelector(".rship"), sail = rs && rs.querySelector(".sail"), run = document.querySelector(".rrun"), lane = document.querySelector(".rtrack");
     const ours = [document.querySelector(".ship .sail"), document.querySelector(".ship .hull")];
-    if (!ship || !runner || !sail || !run || !lane || rs.classList.contains("moored") || lane.classList.contains("gone") || ours.some((e) => !e)) { return null; }
+    if (!ship || !runner || !sail || !run || !lane || rs.classList.contains("moored") || ours.some((e) => !e)) { return null; }
     const area = (r) => Math.max(0, r.right - r.left) * Math.max(0, r.bottom - r.top);
     const cut = (a, b) => ({ left: Math.max(a.left, b.left), right: Math.min(a.right, b.right), top: Math.max(a.top, b.top), bottom: Math.min(a.bottom, b.bottom) });
     const cover = () => {
@@ -244,7 +244,7 @@ function resultStrip(p) {
     const chip = document.querySelector(".racechip"), sail = document.querySelector(".rship .sail"), tag = document.querySelector(".legtag"), sea = document.querySelector(".sea");
     const shown = (e) => !!(e && !e.hidden && e.offsetParent);
     let cover = 0;
-    if (shown(chip) && sail && !document.querySelector(".rtrack.gone")) {
+    if (shown(chip) && sail) {
       const a = chip.getBoundingClientRect(), b = sail.getBoundingClientRect();
       const w = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)), h = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
       cover = b.width * b.height ? w * h / (b.width * b.height) : 0;
@@ -576,6 +576,61 @@ async function newPage(b, o) {
     if (race || races) { bad.push("drum turned on after the first answer: a race was rowed (" + (race || races) + ")"); }
     if (!/No race this leg|races you next leg/.test(toast)) { bad.push("drum turned on after the first answer: the toast does not say there is no race (" + toast + ")"); }
     d.errs.forEach((e) => bad.push("late drum console: " + e));
+  }
+
+  /* the drum changed during a race. "mid": after answers 1, 2 and 3 (Slow, Steady, No drum, Slow round the clock,
+     from the default Slow); "before": turned to No drum before the first answer. Either way the Corvus stays in sight
+     and in the race (it used to be called off and vanish), the drum's label says it rows to the drum or waits for it,
+     and the race is rowed to the end as a friendly one: a race line on the card, nothing recorded. Before the first
+     answer it waits at the quay, and the first answer starts no "Race on!" */
+  for (const kind of BEAT !== "off" ? ["mid", "before"] : []) {
+    const d = await newPage(b);
+    await d.goto(URL); await d.waitForTimeout(400);
+    await addPlayer(d, "Drum", grade, chapter);
+    await setBeat(d, BEAT);
+    await d.click('[data-a="sail"]'); await d.waitForTimeout(500);
+    const look = () => d.evaluate(() => {
+      const lane = document.querySelector(".rtrack"), s = document.querySelector(".rship .sail"), hd = document.querySelector(".hud-drum");
+      const r = s && s.getBoundingClientRect(), cs = lane && getComputedStyle(lane), chip = document.querySelector(".racechip");
+      return { seen: !!(r && r.width > 0 && r.right > 0 && r.left < innerWidth && cs.visibility !== "hidden" && +cs.opacity > 0.5), label: hd ? hd.getAttribute("aria-label") : "",
+        beat: hd ? hd.querySelector(".hd-t").textContent : "", chip: chip && !chip.hidden ? chip.textContent : "", toasts: document.querySelectorAll(".toasts .toast:not(.out)").length };
+    });
+    const tap = async (what) => {
+      await d.click('[data-a="drum"]'); await d.waitForTimeout(700);
+      const l = await look();
+      seen.push(l);
+      if (!l.seen) { bad.push("drum changed " + what + ": the Corvus is not in sight (" + l.label + ")"); }
+      if (!/The Corvus (rows to|waits for) it/.test(l.label)) { bad.push("drum changed " + what + ": the drum's label does not say the Corvus races (" + l.label + ")"); }
+      if (l.toasts > 1) { bad.push("drum changed " + what + ": " + l.toasts + " drum toasts at once"); }
+      return l;
+    };
+    const raced = (await d.locator(".rship").count()) > 0;
+    const seen = [];
+    let n = 0, taps = 0, chip1 = null;
+    if (raced && kind === "before") {
+      for (let t = 0; t < 3 && (await look()).beat !== "No drum"; t++) { await tap("before the first answer"); taps++; }
+    }
+    for (let guard = 0; guard < 200 && !(await d.locator(".rv-res").count()); guard++) {
+      const c = await cur(d);
+      if (!c || c.none) { await d.waitForTimeout(200); continue; }
+      if (raced && kind === "mid" && taps < 3 && n === taps + 1 && c.of > 4) { taps++; await tap("mid-race (tap " + taps + ")"); continue; }
+      if (c.mode === "type") { await d.fill(".ty-in", c.f); await d.press(".ty-in", "Enter"); }
+      else { const i = await tileFor(d, c.e, true); await d.locator(".tiles .tile").nth(i).click(); }
+      if (n === 0 && kind === "before") { await d.waitForTimeout(150); chip1 = (await look()).chip; }
+      await d.waitForTimeout(330); n++;
+    }
+    const what = kind === "mid" ? "drum changed after answers 1, 2 and 3" : "drum turned to No drum before the first answer";
+    if (raced && taps && (kind === "before" || taps === 3)) {
+      const race = await d.evaluate(() => { const x = document.querySelector(".rv-res .rr-race"); return x ? x.textContent : ""; });
+      const pr = await d.evaluate(() => { const pid = JSON.parse(localStorage.getItem("latinGames.v1")).last; return JSON.parse(localStorage.getItem("rowTheEndings.v1")).progress[pid].race; });
+      const kept = Object.keys(pr.usual || {}).length;
+      log.push(what + ": the Corvus " + (seen.every((x) => x.seen) ? "in sight each time" : "lost") + " · " + (race || "no race line") + " · races " + pr.races + ", usuals " + kept + (kind === "before" ? " · chip at the first answer \"" + chip1 + "\"" : ""));
+      if (!race) { bad.push(what + ": no race line on the card (the friendly race is shown)"); }
+      if (pr.races || kept) { bad.push(what + ": the friendly race was recorded (races " + pr.races + ", usuals " + kept + ")"); }
+      if (!seen.some((x) => /waits for it/.test(x.label))) { bad.push(what + ": with no drum the label does not say the Corvus waits"); }
+      if (kind === "before" && chip1 === "Race on!") { bad.push(what + ": the first answer with no drum says \"Race on!\""); }
+    } else if (raced) { log.push(what + ": not checked (a leg of 4 boxes or fewer)"); }
+    d.errs.forEach((e) => bad.push(what + " console: " + e));
   }
 
   /* 320x640: the race chip and the "Leg 1 of 3" tag never overlap, whatever the chip says */

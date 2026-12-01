@@ -571,13 +571,38 @@
   function race(n, H, beatMs, mode, dare) {
     return { n: n, H: H, B: beatMs, S: strokeMs(beatMs, mode), mode: mode, dare: !!dare, need: n + H, c: 0, done: 0, clock: 0, costs: [], dock: null, held: 0 };
   }
+  /* the drum changed during a race (the drum button). ms: how long the waiting box st.done has waited (with its free
+     beats), or null when no box waits (before the first answer, or between an answer and the next box). First the
+     strokes the Corvus has rowed while the box waited are kept, at the old beat (as raceLive draws them); if they
+     bring it to the far harbor it has docked, and the race is decided: the beat is left as it was, and the box keeps
+     the time it has waited (st.pend), so that raceBox, when the box is answered, puts the dock where it would have
+     been with no tap. A race whose boxes are all answered is decided too. Otherwise the Corvus rows on from there at
+     the new beat, the box counted from the change; with no drum (beatMs 0) it holds water where it is, whatever a box
+     costs, until the drum beats again. The cargo stays as it was set for the old beat, so row.js rows such a race to
+     the end as a friendly race and records nothing */
+  function raceBeat(st, beatMs, ms, free) {
+    if (st.done >= st.n) { return st; }
+    if (st.pend && ms != null) { st.pend.ms += ms; return st; }
+    if (ms != null && st.done > 0 && st.dock === null && st.B > 0) {
+      var c0 = st.c, lv = raceLive(st, ms, free);
+      st.c = Math.max(c0, lv.p * st.need);
+      if (lv.moored) { st.c = st.need; st.dock = st.done + 1; st.pend = { i: st.done, c0: c0, ms: ms }; }
+    }
+    if (st.dock !== null) { return st; }
+    var b = beatMs > 0 ? +beatMs : 0;
+    st.B = b;
+    st.S = b ? strokeMs(b, st.mode) : Infinity;
+    return st;
+  }
   /* the mercy rule: while the child is on box `done`, the Corvus has rowed at most (done + MERCY) / n of the course */
   function raceCap(st) { return (st.done + RACE.MERCY) * st.need / st.n; }
   /* the child answers the box st.done (ms since it appeared, right or not, its free beats). The first answer starts
      the race and its box is free. Strokes held back by the mercy rule are not made up. */
   function raceBox(st, ms, ok, free) {
-    var i = st.done, k = i === 0 ? 0 : boxCost(ms, st.B, ok, free);
+    var pend = st.pend && st.pend.i === st.done ? st.pend : null, i = st.done, k = i === 0 ? 0 : boxCost((+ms || 0) + (pend ? pend.ms : 0), st.B, ok, free);
     if (i > 0) { st.costs.push(k); st.clock += k; }
+    /* the Corvus docked while this box waited, before a drum change (raceBeat): where, from the box's whole time */
+    if (pend) { st.dock = i + clamp(k > 0 ? (st.need - pend.c0) / (k / st.S) : 1, 0, 1); st.pend = null; }
     if (st.dock === null && k > 0) {
       var gain = k / st.S, want = st.c + gain, cap = raceCap(st), nc = Math.min(want, cap);
       if (nc < want - 1e-9) { st.held++; }
@@ -665,7 +690,7 @@
       told: { first: t.first === true, mercy: t.mercy === true, rush: dayOf(t.rush), port: dayOf(t.port), rest: dayOf(t.rest), nudge: dayOf(t.nudge), alone: t.alone === true, type: t.type === true }
     };
   }
-  /* a race rowed to the end (never one called off). o: { id, step, key, cost, u, from, pass, r, m, H, B, dare }.
+  /* a race rowed to the end (never a friendly one: the drum changed mid-race). o: { id, step, key, cost, u, from, pass, r, m, H, B, dare }.
      The cost always goes into the chart's usual at the key (clipped to within CLIP of the usual it was raced against,
      when that came from this chart's own races); the result only on a passed chart: laurels come with a pass.
      -> { rec (the result was recorded), dare (Dare newly unlocked), first (the first race ever at this key) } */
@@ -707,7 +732,7 @@
     beatFor: beatFor, beatMs: beatMs, inStroke: inStroke,
     RACE: RACE, RACE_KEYS: RACE_KEYS, RACE_SET: RACE_SET, LEAD_PX: LEAD_PX, LEAD_BACK: LEAD_BACK, LEAD_NEAR: LEAD_NEAR, LEAD_FORE: LEAD_FORE, NEAR: NEAR,
     raceOn: raceOn, strokeMs: strokeMs, raceKey: raceKey, boxCost: boxCost, restMs: restMs, missNotes: missNotes, freeBeats: freeBeats,
-    rushed: rushed, raceRight: raceRight, usual: usual, cargo: cargo, amphorae: amphorae, race: race, raceCap: raceCap, raceBox: raceBox,
+    rushed: rushed, raceRight: raceRight, usual: usual, cargo: cargo, amphorae: amphorae, race: race, raceBeat: raceBeat, raceCap: raceCap, raceBox: raceBox,
     raceLive: raceLive, raceLead: raceLead, stretch: stretch, raceEnd: raceEnd, leadPx: leadPx, rivalX: rivalX, raceRec: raceRec, recordRace: recordRace
   };
   if (root) { root.RowLogic = RowLogic; }
