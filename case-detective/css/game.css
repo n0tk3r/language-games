@@ -2130,6 +2130,14 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .rank-line { display: flex; align-items: stretch; gap: 10px; min-width: 0; }
   .rank-line > .rank { flex: 1 1 auto; min-width: 0; }
   .rank-line > .gal-strip { flex: 0 1 auto; width: auto; min-width: 0; max-width: 34%; font-size: 14px; }
+  /* Beside the strip, the one row of a laptop (the rank, its stars, their count) has room for the three stars of a
+     first rank only. A longer row, the nine or twelve stars of the way to a higher rank (.long, game.js), keeps
+     its own row under the rank's words, as on a tablet: beside them it left the words a column too narrow for
+     them, a word to a line or no room at all. */
+  .rank-line > .rank.long { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .rank-line > .rank.long .rank-row { grid-column: 1 / -1; grid-row: auto; gap: 5px; }
+  .rank-line > .rank.long .rk-g { flex: var(--n, 1) 1 0; }
+  .rank-line > .rank.long .rank-count { grid-column: auto; grid-row: auto; }
   /* the row of five: three columns as 2.2's five here (the case's four folders in two of them, two and two; the
      extra file in the third, its label above it), four and one from 1220 px wide. The folders stand 24 px under
      what is above them, as 2.2's: the room of their tabs. */

@@ -2533,7 +2533,10 @@
       else if (sug && sug.file && fileById(sug.file)) { nf = fileById(sug.file); }
       else if (nf && !shownFile(nf)) { nf = null; FILES.forEach(function (f) { if (shownFile(f)) { nf = f; } }); }
     }
-    var toNext = rank.next ? rank.next.min - won : 0, many = rankWay(won).n > 15;
+    /* (the row of the way to the next rank: "many", more than 15 stars, wraps; "long", more than the three of a
+       first rank, keeps its own row beside the Rogues' Gallery strip on a laptop, where the rank's one row has
+       no room for it: game.css) */
+    var toNext = rank.next ? rank.next.min - won : 0, rowN = rankWay(won).n, many = rowN > 15;
     /* (the line under the rank: the stars to the next rank; with every star of the casebook won, the no-clue
        ribbons still to win come first, as they are what can be won now; with every ribbon won as well, the line
        says where the next stars come from: "9 more stars to Chief Inspector in the chapters to come", but on the
@@ -2551,7 +2554,7 @@
     }
     if (any) {
       if (cs) { h += '<div class="rank-line">'; }
-      h += '<section class="rank' + (many ? " many" : "") + '" aria-label="Your rank">' + '<svg class="rank-badge" viewBox="0 0 48 52" aria-hidden="true" focusable="false"><use href="#i-badge"></use></svg>' +
+      h += '<section class="rank' + (many ? " many" : rowN > 3 ? " long" : "") + '" aria-label="Your rank">' + '<svg class="rank-badge" viewBox="0 0 48 52" aria-hidden="true" focusable="false"><use href="#i-badge"></use></svg>' +
         '<div class="rank-txt"><b class="rank-title">' + esc(rank.title) + '</b><span class="rank-next">' + nextLine + "</span></div>" +
         '<div class="rank-count" role="img" aria-label="' + total + " of " + max + ' stars"><b>' + total + "</b><span>/" + max + "</span></div>";
       h += rankRowHtml(won) + "</section>";
