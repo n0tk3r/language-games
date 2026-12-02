@@ -503,6 +503,8 @@
     var wrong = S.shuffle(pool, r).slice(0, 3);
     return { key: "pos", label: "Part of speech", sub: "what kind of word?", tiles: tiles(w.pos, wrong, r) };
   }
+  /* a pronoun whose entry gives its feminine and neuter (hic, haec, hoc; ille, illa, illud): asked them like an adjective */
+  function hasForms(w) { return w.pos === "pronoun" && !!(w.forms && w.forms.length); }
   function adjRows(w, r) {
     var avoid = entryTokens(w), rows = [];
     /* quī? quae? quod?: its other forms would be tiled against real forms of quī (quārum, quās), so it is asked
@@ -512,10 +514,12 @@
       w.forms.forEach(function (right, i) {
         var label = w.forms.length >= 2 ? (i === 0 ? "Feminine" : "Neuter") : "Neuter";
         var ends, base;
-        if (/ae$/.test(right)) { base = right.slice(0, -2); ends = ["a", "ās", "ārum", "īs", "am"]; }
+        if (w.wrong && w.wrong["f" + i]) { base = ""; ends = w.wrong["f" + i]; }   /* hic, haec, hoc: its own look-alikes */
+        else if (/ae$/.test(right)) { base = right.slice(0, -2); ends = ["a", "ās", "ārum", "īs", "am"]; }
         else if (/a$/.test(right) && plural) { base = right.slice(0, -1); ends = ["um", "ōrum", "īs", "ōs"]; }
         else if (/a$/.test(right)) { base = right.slice(0, -1); ends = ["ae", "ī", "am", "ō"]; }
         else if (/um$/.test(right)) { base = right.slice(0, -2); ends = ["ī", "ō", "us"]; }
+        else if (/ud$/.test(right)) { base = right.slice(0, -2); ends = ["um", "ī", "us", "a"]; }   /* aliud, illud: not alium */
         else if (/e$/.test(right)) { base = right.slice(0, -1); ends = ["a", "um", "ī", "ia"]; }
         else { base = right; ends = ["a", "um", "ī"]; }
         var look = [];
@@ -524,7 +528,7 @@
           else { look.push(w.hw + right.slice(w.hw.length - 1)); }                                             /* dextra / dextera */
         }
         rows.push({ key: "form" + i, label: label, sub: i === 0 && w.forms.length >= 2 ? "the 2nd form" : "the " + (w.forms.length >= 2 ? "3rd" : "2nd") + " form",
-          tiles: tiles(right, pickForms(right, [look, ends.map(function (e) { return base + e; }), ["am", "e"].map(function (e) { return base + e; })], 3, r, avoid.filter(function (x) { return x !== right; })), r) });
+          tiles: tiles(right, pickForms(right, [look, ends.map(function (e) { return base + e; }), (base ? ["am", "e"] : []).map(function (e) { return base + e; })], 3, r, avoid.filter(function (x) { return x !== right; })), r) });
       });
       return rows;
     }
@@ -585,7 +589,7 @@
   function praetorRows(w, seed) {
     var r = rngOf(seed);
     if (w.pos === "noun") { var nr = nounRows(w, r); return nr.length ? nr : [posRow(w, r)]; }
-    if (w.pos === "adjective") { return adjRows(w, r); }
+    if (w.pos === "adjective" || hasForms(w)) { return adjRows(w, r); }
     if (w.pos === "verb") { return verbRows(w, r); }
     if (w.takes) { return [caseRow(w, r)]; }
     return [posRow(w, r)];
@@ -596,7 +600,7 @@
     out.push({ t: first, la: true });
     rows.forEach(function (row, i) {
       if (row.key === "gen" && w.pos === "adjective") { out.push({ t: ", (gen.) " }); }
-      else if (row.key === "case") { out.push({ t: " " }); }
+      else if (row.key === "case") { out.push({ t: " " }); if (w.caseHint) { out.push({ t: "(" + ask(w) + ")", en: true }, { t: " " }); } }   /* in (into, toward): in + abl. is another entry */
       else if (row.key === "pos") { out.push({ t: " — " }); }
       else { out.push({ t: ", " }); }
       out.push({ b: i });
@@ -636,7 +640,7 @@
       if (oks.length) { rows.push({ key: "gender", label: "Gender", tiles: ["m.", "f.", "n."].map(function (x) { return { text: x, ok: oks.indexOf(x) >= 0, sub: GENDER_NAME[x] }; }) }); }
       return rows;
     }
-    if (w.pos === "adjective" && w.forms && w.forms.length) {
+    if ((w.pos === "adjective" || hasForms(w)) && w.forms && w.forms.length) {
       return w.forms.map(function (f, i) { return { key: "form" + i, label: w.forms.length >= 2 ? (i === 0 ? "Feminine" : "Neuter") : "Neuter", type: true, answers: [f] }; });
     }
     if (w.pos === "adjective" && w.gen) { return [{ key: "gen", label: "Genitive", type: true, answers: [w.gen] }]; }
@@ -724,7 +728,7 @@
       } else if (w.g) {
         add("gender", String(w.g).split(/\s+and\s+/).map(function (x) { return GENDERS[x.trim()]; }).join(" and "), ", ", false, null, pl);
       }
-    } else if (w.pos === "adjective") {
+    } else if (w.pos === "adjective" || hasForms(w)) {
       var said = String(w.hw || "").split(/[\s,?!]+/).map(key).filter(Boolean);
       if (w.forms && w.forms.length && !w.forms.every(function (f) { return has(said, key(f)); })) { add("forms", w.forms.join(", "), ", "); }
       else if (w.gen) { add("gen", w.gen, ", (gen.) "); }

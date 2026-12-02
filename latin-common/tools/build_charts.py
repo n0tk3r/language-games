@@ -390,6 +390,26 @@ charts.append({"id": "c08-dic-duc-fac", "ch": 8, "kind": "verb", "title": "dīc,
                 "rows": [{"k": "inf", "label": "Inf.", "name": "present active infinitive", "cells": [cell(c, PAT, stem="") for w, e, g, a, b, c in DDF]}]}],
     "note": "The singular drops its final e: dīc, dūc, fac, fer. The plurals dīcite, dūcite, facite are regular; ferō is irregular (ferte, ferre), and the rest of it comes in chapter 31."})
 
+# ---- chapter 9: hic, ille, iste; sōlus and the other -īus adjectives
+thic = T("Demonstrative hic")
+tille = T("Demonstrative ille")
+tsolus = T("The nine adjectives")
+assert "iste, ista, istud declines the same way" in [k for k in tables if k.startswith("Demonstrative ille")][0]
+charts.append(gender_chart("c09-hic", 9, "pronoun", "hic, haec, hoc", "The demonstrative this: an adjective (hic locus, this place) or a pronoun (he, she, it)",
+    [("M.", "hic", "this"), ("F.", "haec", "this"), ("N.", "hoc", "this")], gcols(thic), {"M.": "", "F.": "", "N.": ""}, REF,
+    note="Learn hic as words. huius and huic serve all three genders. Mind the long marks: hōc and hāc are ablatives, hoc is the neuter nominative and accusative."))
+ille_f = gcols(tille)
+charts.append(gender_chart("c09-ille", 9, "pronoun", "ille, illa, illud", "The demonstrative that: an adjective (ille locus, that place) or a pronoun (he, she, it)",
+    [("M.", "ille", "that"), ("F.", "illa", "that"), ("N.", "illud", "that")], ille_f, {"M.": "ill", "F.": "ill", "N.": "ill"}, REF,
+    note="Like magnus, except the masculine ille, the neuter illud (nominative and accusative), and the genitive illīus and dative illī in all three genders."))
+iste_f = {g: {k: "ist" + v[len("ill"):] for k, v in fs.items()} for g, fs in ille_f.items()}
+charts.append(gender_chart("c09-iste", 9, "pronoun", "iste, ista, istud", "That of yours: declined exactly like ille",
+    [("M.", "iste", "that (of yours)"), ("F.", "ista", "that (of yours)"), ("N.", "istud", "that (of yours)")], iste_f, {"M.": "ist", "F.": "ist", "N.": "ist"}, PAT,
+    note="iste goes like ille: ista, istud, istīus, istī. It points to something near the person spoken to, and can sound scornful: iste homō, that fellow."))
+charts.append(gender_chart("c09-solus", 9, "noun", "sōlus, sōla, sōlum", "The -īus adjectives: genitive -īus and dative -ī in every gender",
+    [("M.", "sōlus", "alone, only"), ("F.", "sōla", "alone, only"), ("N.", "sōlum", "alone, only")], gcols(tsolus), {"M.": "sōl", "F.": "sōl", "N.": "sōl"}, REF,
+    note="Nine adjectives go this way, UNUS NAUTA: ūnus, nūllus, ūllus, sōlus, neuter, alius, uter, tōtus, alter. Only the genitive (-īus) and dative (-ī) singular are irregular; the rest is regular, like magnus. alter keeps its e (altera, like līber); neuter and uter drop it (neutra, utra, like pulcher); alius has aliud in the neuter, like illud."))
+
 # ---- chapter 18: laudō and moneō, present system passive
 pp = T("Present passive (Ch. 18, 21)")
 ip = T("Imperfect passive (Ch. 18, 21)")
@@ -596,7 +616,7 @@ charts.append(cmp_chart("c27-errimus", 27, "-errimus and -illimus", "Adjectives 
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 9)) | set(range(18, 23))
+PUBLISHED = set(range(1, 10)) | set(range(18, 23))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks
