@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -275,6 +275,7 @@ ASK = {
     ("13", "suī"): "himself, herself, themselves (reflexive)",
     ("13", "ipse"): "himself, herself (intensive); the very",
     ("13", "per-"): "(as a prefix) through, thoroughly, very",
+    ("24", "re-"): "(as a prefix) again, back",
     ("13", "per"): "through",
     ("15", "tempestās"): "season; weather, storm",
 }
@@ -303,7 +304,7 @@ FIX = {
     ("5", "heri"): {"lat": "herī", "hw": "herī"},
     ("4", "cōnsilium"): {"mean": "plan, purpose, counsel, advice, judgment, wisdom"},
     ("6", "-que"): {"lat": "-que (enclitic)"},
-    ("24", "re-/ red-"): {"drill": False},   # a prefix: met in its compounds (recipiō, redeō), not a word to translate
+    ("24", "re-/ red-"): {"lat": "re-, red- (prefix)", "hw": "re-", "alt": ["re-", "red-", "re", "red"], "der": "revert, receive, redeem"},   # drilled like per- (ch. 13): a test asks what it means
     # chapter 9
     ("9", "in"): {"takes": "acc"},   # in with the accusative (into, toward; against); chapter 3 had it with the ablative
     # Wheelock's sub-entries of alius and sōlus, drilled as their function words are (et... et is a conjunction)
@@ -368,7 +369,8 @@ SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"),
               ("et", "et... et"), ("sub", "sub"), ("ūnus", "ūnus"), ("locus", "loca"), ("locus", "locī"), ("loca", "locī"),
               ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod"),
               ("neque", "neque... neque"), ("ante", "ōlim"), ("nam", "quod"), ("nam", "quoniam"), ("per", "per-"), ("vīs", "vīrēs"), ("mīlle", "mīlia"), ("tempestās", "aetās"),
-              ("aut", "aut... aut"), ("coepī", "incipiō")]
+              ("aut", "aut... aut"), ("coepī", "incipiō"),
+              ("deinde", "posteā"), ("dehinc", "posteā")]
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")

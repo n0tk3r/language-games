@@ -986,11 +986,12 @@
       var longest = 0;
       if (!measureCtx) { try { measureCtx = doc.createElement("canvas").getContext("2d"); } catch (e) { measureCtx = null; } }
       var forms = [];
-      if (G && G.plan) { G.plan.boxes.forEach(function (b) { forms.push(b.f); }); }
+      if (G && G.plan) { G.plan.boxes.forEach(function (b) { forms.push(b); }); }
       if (!measureCtx || !forms.length || colW <= 0) { return; }
       measureCtx.font = "700 20px 'Alegreya Variable', Georgia, serif";
-      forms.forEach(function (f) { longest = Math.max(longest, measureCtx.measureText(f).width); });
-      var size = Math.max(cols >= 3 ? 11 : 12.5, Math.min(21, 20 * colW / Math.max(1, longest)));
+      /* a box to fill shows its stem and a blank 1.3em wide: "laudandus ___" can be wider than "laudandus es" */
+      forms.forEach(function (b) { longest = Math.max(longest, measureCtx.measureText(b.f).width, b.s ? measureCtx.measureText(b.s).width + 28 : 0); });
+      var size = Math.max(cols >= 3 ? 10.5 : 12.5, Math.min(21, 20 * colW / Math.max(1, longest)));   /* 10.5: laudandus ___ at 320 px */
       t.style.setProperty("--bxf", size.toFixed(1) + "px");
     });
   }

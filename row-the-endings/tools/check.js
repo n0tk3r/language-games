@@ -421,7 +421,8 @@ charts.forEach(function (chart) {
   eq(L.courseGrade(pl(6, 41), W), 0, "any chapter: a chapter no course holds has no course");
   eq(L.inPlay(C.charts, pl(6, 20), W).map(function (c) { return c.id; }), L.inPlay(C.charts, pl(8, 20), W).map(function (c) { return c.id; }), "later chapters: grade 6 on chapter 20 rows what grade 8 on chapter 20 rows");
   ok(L.inPlay(C.charts, pl(6, 20), W).every(function (c) { return c.ch >= 18 && c.ch <= 20; }), "later chapters: grade 6 on chapter 20 never meets a Latin IA chart");
-  eq(L.playChapter(C.charts, pl(6, 25), W), 23, "later chapters: grade 6 on chapter 25 rows up to chapter 23");
+  eq(L.playChapter(C.charts, pl(6, 25), W), 24, "later chapters: grade 6 on chapter 25 rows up to chapter 24");
+  eq(L.inPlay(C.charts, pl(8, 24), W)[0].id, "c24-periphrastic", "voyage: grade 8 on chapter 24 rows the passive periphrastic first");
   eq(L.inPlay(C.charts, pl(8, 23), W).slice(0, 3).map(function (c) { return c.id; }), ["c23-participles-1", "c23-participles-2", "c23-laudans"], "voyage: grade 8 on chapter 23 rows the participles and laudāns first");
   eq([pl(8, 33), pl(9, 28), pl(6, 33)].map(function (p) { return L.inPlay(C.charts, p, W).length; }), [0, 0, 0], "any chapter: Latin III has no charts yet, for any grade");
   eq([pl(6, 12), pl(7, 9), pl(9, 12)].map(function (p) { return L.inPlay(C.charts, p, W).length; }), [19, 4, 19], "any chapter: Latin IB rows its charts up to the chapter, for any grade");
@@ -437,7 +438,7 @@ charts.forEach(function (chart) {
   eq(L.playChapter(C.charts, pl(8, 5), W), 5, "earlier chapters: grade 8 on chapter 5 rows chapter 5");
   eq(L.inPlay(C.charts, pl(8, 12), W).map(function (c) { return c.ch; }), [12, 12, 12, 12, 12, 12, 12, 12, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11], "earlier chapters: grade 8 on chapter 12 rows chapter 12, then 9 to 11");
   [6, 7, 8, 9].forEach(function (g) {
-    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
+    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
   });
 
   var fresh = L.fresh();

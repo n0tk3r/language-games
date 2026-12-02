@@ -161,7 +161,8 @@ ok(/cuiusque; dat\. cuique/.test(L.helper(byId["13-quisque"]).entry), "quisque's
 for (let s = 0; s < 60; s++) { const rows = L.praetorRows(byId["13-ante-2"], "ante" + s); ok(rows.every((r) => r.key !== "pos" || r.tiles.every((t) => t.ok || t.text !== "preposition")), `ante (adv.) seed ${s}: "preposition" is never a wrong tile`); }
 ok(L.playChapter(W, { grade: 6, chapter: 5 }) === 5, "grade 6 chapter 5 plays chapter 5");
 ok(L.behind(W, { grade: 6, chapter: 5 }) === false, "grade 6 chapter 5 has its words");
-ok(L.playChapter(W, { grade: 8, chapter: 25 }) === 23 && L.behind(W, { grade: 8, chapter: 25 }) === true, "grade 8 chapter 25 plays up to chapter 23 and is told the words are on their way");
+ok(L.playChapter(W, { grade: 8, chapter: 25 }) === 24 && L.behind(W, { grade: 8, chapter: 25 }) === true, "grade 8 chapter 25 plays up to chapter 24 and is told the words are on their way");
+ok(L.playChapter(W, { grade: 8, chapter: 24 }) === 24 && L.behind(W, { grade: 8, chapter: 24 }) === false && L.inPlay(W, { grade: 8, chapter: 24 }).filter((w) => w.ch === 24).length === 20, "grade 8 on chapter 24 climbs all 20 entries of chapter 24, the prefix re- among them");
 ok(L.playChapter(W, { grade: 8, chapter: 23 }) === 23 && L.behind(W, { grade: 8, chapter: 23 }) === false && L.inPlay(W, { grade: 8, chapter: 23 }).filter((w) => w.ch === 23).length === 22, "grade 8 on chapter 23 climbs all 22 entries of chapter 23, āvertō and revertō among them");
 ok(L.playChapter(W, { grade: 7, chapter: 9 }) === 9 && L.inPlay(W, { grade: 7, chapter: 9 }).every((w) => w.ch === 9) && L.inPlay(W, { grade: 7, chapter: 9 }).length > 0, "grade 7 on chapter 9 climbs chapter 9's words, and no Latin IA word");
 ok(L.playChapter(W, { grade: 7, chapter: 17 }) === 17 && L.behind(W, { grade: 7, chapter: 17 }) === false, "grade 7 on chapter 17 climbs chapter 17 and is not told it is on its way");
@@ -186,7 +187,7 @@ ok(L.courseGrade(W, { grade: 7, chapter: 2 }) === 6 && L.courseGrade(W, { grade:
 ok(L.courseGrade(W, { grade: 6, chapter: 41 }) === 0 && L.courseGrade(W, { grade: 8, chapter: 0 }) === 8, "a chapter no course holds has no course; no chapter yet keeps the grade");
 ok(JSON.stringify(L.inPlay(W, { grade: 6, chapter: 20 }).map((w) => w.id)) === JSON.stringify(L.inPlay(W, { grade: 8, chapter: 20 }).map((w) => w.id)), "grade 6 on chapter 20 climbs what grade 8 on chapter 20 climbs");
 ok(L.inPlay(W, { grade: 6, chapter: 20 }).every((w) => w.ch >= 18 && w.ch <= 20), "grade 6 on chapter 20 never meets a Latin IA word");
-ok(L.playChapter(W, { grade: 6, chapter: 25 }) === 23 && L.behind(W, { grade: 6, chapter: 25 }) === true, "grade 6 on chapter 25 climbs up to chapter 23, and is told chapter 25 is on its way");
+ok(L.playChapter(W, { grade: 6, chapter: 25 }) === 24 && L.behind(W, { grade: 6, chapter: 25 }) === true, "grade 6 on chapter 25 climbs up to chapter 24, and is told chapter 25 is on its way");
 ok(!L.canPlay(W, { grade: 8, chapter: 33 }) && !L.canPlay(W, { grade: 9, chapter: 28 }) && !L.canPlay(W, { grade: 6, chapter: 33 }), "Latin III has nothing to climb yet, for any grade");
 ok(L.canPlay(W, { grade: 6, chapter: 12 }) && L.canPlay(W, { grade: 7, chapter: 9 }) && L.playChapter(W, { grade: 6, chapter: 13 }) === 13, "Latin IB can be climbed from chapter 9, for any grade");
 ok(L.canPlay(W, { grade: 7, chapter: 3 }) && L.canPlay(W, { grade: 9, chapter: 21 }), "a 7th grader on chapter 3 and a 9th grader on chapter 21 can climb");
@@ -195,7 +196,7 @@ ok(JSON.stringify(L.inPlay(W, { grade: 8, chapter: 2 }).map((w) => w.id)) === JS
 ok(L.playChapter(W, { grade: 8, chapter: 5 }) === 5 && L.behind(W, { grade: 8, chapter: 5 }) === false, "grade 8 on chapter 5 climbs Latin IA's words up to chapter 5");
 ok(L.playChapter(W, { grade: 8, chapter: 12 }) === 12 && L.inPlay(W, { grade: 8, chapter: 12 }).every((w) => w.ch >= 9 && w.ch <= 12), "grade 8 on chapter 12 climbs Latin IB's chapters 9 to 12");
 ok(L.inPlay(W, { grade: 8, chapter: 3 }).every((w) => w.ch <= 3), "grade 8 on chapter 3 never meets a Latin II word");
-[6, 7, 8, 9].forEach((g) => ok(JSON.stringify(L.readyUpTo(W, g)) === JSON.stringify([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]), `the files marks for grade ${g} hold every ready chapter, 1 to 23 (earlier and later chapters too)`));
+[6, 7, 8, 9].forEach((g) => ok(JSON.stringify(L.readyUpTo(W, g)) === JSON.stringify([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]), `the files marks for grade ${g} hold every ready chapter, 1 to 24 (earlier and later chapters too)`));
 /* every ask is unique within its part of speech in the grade, so the typed Consul answer is one word */
 [6, 7, 8].forEach((g) => {
   const seen = {};
@@ -327,9 +328,10 @@ function checkTyped(answers, w, label) {
 }
 function checkConsul(q, w, p) {
   counts.consul++;
-  ok(q.answers.includes(w.hw), `${w.id} consul: the headword is an answer`);
-  (w.alt || []).forEach((a) => ok(q.answers.includes(a), `${w.id} consul: alt "${a}" is an answer`));
-  printedHeads(w).forEach((h) => ok(L.judge(h, q.answers, "strict").ok, `${w.id} consul: "${h}", printed in the entry, is not accepted`));
+  const typable = (h) => String(h).replace(/([aeiouy])-$/i, "$1");   // "re-" is typed "re": the keys make "e-" into "ē"
+  ok(q.answers.includes(typable(w.hw)), `${w.id} consul: the headword is an answer`);
+  (w.alt || []).forEach((a) => ok(q.answers.includes(typable(a)), `${w.id} consul: alt "${a}" is an answer`));
+  printedHeads(w).forEach((h) => ok(L.judge(typable(h), q.answers, "strict").ok, `${w.id} consul: "${h}", printed in the entry, is not accepted`));
   ok(q.prompt === L.ask(w), `${w.id} consul: the prompt is the ask`);
   checkTyped(q.answers, w, "consul");
   /* no other word of the grade with the same part of speech is accepted */

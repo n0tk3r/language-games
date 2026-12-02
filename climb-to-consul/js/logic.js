@@ -635,6 +635,8 @@
     if (pieces.length > 1) { out = out.concat(pieces); }
     var pe = pairEntry(w);
     if (pe) { out.push(pe.hw); }
+    /* a prefix ending in a vowel (re-) is typed without its hyphen: the long-vowel keys turn "e-" into "ē" */
+    out = out.map(function (a) { return String(a).replace(/([aeiouy])-$/i, "$1"); });
     return uniq(out);
   }
   function consulQuestion(w) { return { kind: "consul", id: w.id, prompt: ask(w), tag: tagOf(w), answers: consulAnswers(w) }; }
