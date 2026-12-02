@@ -741,6 +741,9 @@
       var said = String(w.hw || "").split(/[\s,?!]+/).map(key).filter(Boolean);
       if (w.forms && w.forms.length && !w.forms.every(function (f) { return has(said, key(f)); })) { add("forms", w.forms.join(", "), ", "); }
       else if (w.gen) { add("gen", w.gen, ", (gen.) "); }
+      /* an adjective's case note, like a verb's: similis, simile (+ gen. or dat.) */
+      var anote = /\(\s*\+\s*(abl|acc|gen|dat)\.([^)]*)\)/.exec(lat);
+      if (anote) { add("case", "+ " + anote[1] + "." + anote[2].replace(/\s+/g, " ").replace(/\s+$/, ""), " ", false); }
     } else if (w.pos === "verb") {
       if (w.pp && w.pp.length > 1) { add("parts", w.pp.slice(1).join(", "), ", "); }
       var note = /\(\s*\+\s*(abl|acc|gen|dat)\.([^)]*)\)/.exec(lat);

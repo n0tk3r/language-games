@@ -316,6 +316,7 @@
 table.chart { --bxf: 18px; width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px 2px; }
 table.chart + table.chart { margin-top: 4px; }
 col.c-rl { width: 40px; }
+table.chart.rlw col.c-rl { width: 62px; }   /* difficilis, dissimilis: a one-word label does not wrap */
 .chh { padding: 0 4px 3px; text-align: left; vertical-align: bottom; font-weight: 400; }
 .chh-w { display: block; margin-bottom: 1px; color: var(--red-dk); font: 900 10.5px/1.25 var(--f-ui); letter-spacing: .8px; text-transform: uppercase; }
 .chh-w abbr { text-decoration: none; }
@@ -552,6 +553,7 @@ td.box {
   td.box { height: 32px; padding: 0 8px; }
   table.chart { border-spacing: 4px 3px; }
   col.c-rl { width: 48px; }
+  table.chart.rlw col.c-rl { width: 70px; }
   th.rl { font-size: 13px; }
   .chh-e { font-size: 16px; }
   .chh-g { font-size: 12.5px; }

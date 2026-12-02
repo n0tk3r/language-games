@@ -941,8 +941,11 @@
   }
 
   function tableHTML(plan) {
-    var chart = plan.chart, same = L.sameCols(chart), by = {}, html = "";
+    var chart = plan.chart, same = L.sameCols(chart), by = {}, html = "", longWord = 0;
     plan.boxes.forEach(function (b) { by[b.key] = b; });
+    /* a row label that is one long word (difficilis, dissimilis: the comparison charts) gets a wider label column */
+    chart.blocks.forEach(function (b) { b.rows.forEach(function (r) { String(r.label).split(/\s+/).forEach(function (w) { longWord = Math.max(longWord, w.length); }); }); });
+    var tcls = "chart" + (longWord >= 7 ? " rlw" : "");
     function head(cols) {
       return '<colgroup><col class="c-rl">' + cols.map(function () { return "<col>"; }).join("") + "</colgroup>" +
         '<thead><tr><td class="rl"></td>' + cols.map(function (c) {
@@ -954,7 +957,7 @@
         }).join("") + "</tr></thead>";
     }
     chart.blocks.forEach(function (b, bi) {
-      if (bi === 0 || !same) { html += (bi ? "</table>" : "") + '<table class="chart" data-cols="' + b.cols.length + '">' + head(b.cols); }
+      if (bi === 0 || !same) { html += (bi ? "</table>" : "") + '<table class="' + tcls + '" data-cols="' + b.cols.length + '">' + head(b.cols); }
       html += '<tbody><tr class="blk"><th colspan="' + (b.cols.length + 1) + '" scope="rowgroup">' + esc(b.label) + "</th></tr>";
       b.rows.forEach(function (r, ri) {
         if (r.voc && !plan.boxes.some(function (x) { return x.b === bi && x.r === ri; })) { return; }
@@ -1226,7 +1229,7 @@
     } else if (res && res.point) {
       line = "Only the macrons, but here they are the point: " + la(b.f) + ".";
     } else if (res && res.slip) {
-      line = "Only the macrons: " + la(b.f) + ".";
+      line = "Only the macrons: " + la(res.answer || b.f) + ".";
     } else {
       line = "Oars clashed! " + la(b.f) + " is the " + esc(b.name) + ".";
     }
@@ -1662,9 +1665,10 @@
       later(function () { fill(x.box, null, "miss"); callout(t, x.name); }, reduced() ? 0 : 160);
       var of = res && res.other && res.other.who !== x.who ? " of " + la(res.other.who) : "";
       var line = res && res.other ? la(res.other.f) + " is the " + esc(res.other.name) + of + ". " : res && res.point ? "Only the macrons, but here they are the point. " : res && res.slip ? "Only the macrons! " : "";
-      msg(line + "The " + esc(x.name) + " is " + la(x.answer) + ".", "bad");
+      var right = res && res.slip && !res.other && !res.point && res.answer ? res.answer : x.answer;
+      msg(line + "The " + esc(x.name) + " is " + la(right) + ".", "bad");
       setShip((G.i + 1) / G.qs.length);
-      shell.say(line ? [line.trim(), "This box is " + la(x.answer) + "."] : "Oars clashed! It is " + la(x.answer) + ".", "oops");
+      shell.say(line ? [line.trim(), "This box is " + la(right) + "."] : "Oars clashed! It is " + la(right) + ".", "oops");
       q(".rc-dock").hidden = false;
       var nb = q('[data-a="next"]');
       try { nb.focus({ preventScroll: true }); } catch (e) { /* ignore */ }

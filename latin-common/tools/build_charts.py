@@ -875,14 +875,16 @@ for cid, verbs, title in (("c25-infinitives-1", ["laudō", "moneō"], "laudō an
         verbs, [("Infinitive", forms_row(cid, ipi, verbs, INF))], note=INF_EN[cid]))
 
 # chapters 26 and 27: comparison (Wheelock's lists: "pattern", from general knowledge)
-def cmp_chart(cid, ch, title, sub, rows_spec, note):
+def cmp_chart(cid, ch, title, sub, rows_spec, note, sup_entry="-issimus, -a, -um", label="Nominative, masculine"):
     rows = []
-    for pos, comp, sup, gloss in rows_spec:
-        rows.append({"k": re.sub(r"[^a-z]", "", pos.lower().translate(str.maketrans("āēīōū", "aeiou"))), "label": pos, "name": pos + " (" + gloss + ")",
-                     "cells": [cell(comp, PAT, stem=""), cell(sup, PAT, stem="")]})
+    for spec in rows_spec:                     # (positive, comparative, superlative, gloss[, {form: other right answers}])
+        pos, comp, sup, gloss = spec[:4]
+        alts = spec[4] if len(spec) > 4 else {}
+        rows.append({"k": re.sub(r"[^a-z]", "", pos.lower().translate(str.maketrans("āēīōū", "aeiou"))), "label": pos, "name": pos.strip("()") + " (" + gloss + ")",
+                     "cells": [cell(comp, PAT, stem="", alts=alts.get(comp)), cell(sup, PAT, stem="", alts=alts.get(sup))]})
     return {"id": cid, "ch": ch, "kind": "adjective", "title": title, "sub": sub,
-            "blocks": [{"label": "Nominative, masculine", "cols": [{"w": "comparative", "entry": "-ior, -ius", "gloss": "more ..., -er"},
-                                                       {"w": "superlative", "entry": "-issimus, -a, -um", "gloss": "most ..., very ..."}],
+            "blocks": [{"label": label, "cols": [{"w": "comparative", "entry": "-ior, -ius", "gloss": "more ..., -er"},
+                                                {"w": "superlative", "entry": sup_entry, "gloss": "most ..., very ..."}],
                         "rows": rows}], "note": note}
 charts.append(cmp_chart("c26-comparison", 26, "Comparison of adjectives", "cārus, cārior, cārissimus and the others",
     [("cārus", "cārior", "cārissimus", "dear"), ("longus", "longior", "longissimus", "long"), ("fortis", "fortior", "fortissimus", "brave"),
@@ -915,18 +917,34 @@ charts.append(gender_chart("c26-quidam", 26, "pronoun", "quīdam, quaedam, quidd
 # chapter 27: irregular comparison
 charts.append(cmp_chart("c27-irregular", 27, "Irregular comparison", "bonus, melior, optimus and the others",
     [("bonus", "melior", "optimus", "good"), ("magnus", "maior", "maximus", "great"), ("malus", "peior", "pessimus", "bad"),
-     ("multus", "plūs", "plūrimus", "much"), ("parvus", "minor", "minimus", "small"), ("prō", "prior", "prīmus", "in front of, before"),
-     ("superus", "superior", "summus", "above")],
-    "The comparatives give the English: melior, ameliorate; maior, major; peior, pejorative; minor; prior; superior. plūs is a neuter noun in the singular: plūs pecūniae, more money."))
+     ("multus", "plūs", "plūrimus", "much"), ("parvus", "minor", "minimus", "small"), ("(prae, prō)", "prior", "prīmus", "in front of, before"),
+     ("superus", "superior", "summus", "above", {"summus": ["suprēmus"]})],
+    "Neuters: melius, maius, peius, minus, prius, superius. plūs is a neuter noun: plūs pecūniae, more money. prior (former) and prīmus have no adjective before them. summus or suprēmus.",
+    sup_entry="-us, -a, -um", label="Nominative, masculine (plūs: neuter)"))
 charts.append(cmp_chart("c27-errimus", 27, "-errimus and -illimus", "Adjectives in -er, and six in -lis",
     [("līber", "līberior", "līberrimus", "free"), ("pulcher", "pulchrior", "pulcherrimus", "beautiful"), ("ācer", "ācrior", "ācerrimus", "sharp"),
-     ("facilis", "facilior", "facillimus", "easy"), ("difficilis", "difficilior", "difficillimus", "difficult"), ("similis", "similior", "simillimus", "like")],
-    "Adjectives in -er add -rimus to the masculine nominative: pulcherrimus. facilis, difficilis, similis, dissimilis, gracilis and humilis add -limus to the base: facillimus. Their comparatives are regular."))
+     ("facilis", "facilior", "facillimus", "easy"), ("difficilis", "difficilior", "difficillimus", "difficult"), ("similis", "similior", "simillimus", "like"),
+     ("dissimilis", "dissimilior", "dissimillimus", "unlike"), ("gracilis", "gracilior", "gracillimus", "slender"), ("humilis", "humilior", "humillimus", "lowly")],
+    "Adjectives in -er add -rimus to the nominative: pulcherrimus. These six in -lis add -limus to the base: facillimus.",
+    sup_entry="-rimus, -limus"))
+# chapter 27: plūs, a neuter noun in the singular and an adjective in the plural (Wheelock's paradigm: "pattern")
+def case_row(key, block, vals):          # like qrow, without the module-level lab (a later loop reuses that name)
+    labs = {k: (l, n) for k, l, n in CASES}
+    return {"k": key + ("s" if block == "Singular" else "p"), "label": labs[key][0],
+            "name": labs[key][1] + (" singular" if block == "Singular" else " plural"), "cells": [cell(v, sr, stem="") for v, sr in vals]}
+charts.append({"id": "c27-plus", "ch": 27, "kind": "adjective", "title": "plūs", "sub": "more: a noun in the singular, an adjective in the plural",
+               "blocks": [{"label": "Singular", "cols": [{"w": "N.", "entry": "plūs", "gloss": "more"}],
+                           "rows": [case_row(k, "Singular", [(f, PAT)]) for k, f in (("nom", "plūs"), ("gen", "plūris"), ("acc", "plūs"), ("abl", "plūre"))]},
+                          {"label": "Plural", "cols": [{"w": "M. and F.", "entry": "plūrēs", "gloss": "more"}, {"w": "N.", "entry": "plūra", "gloss": "more"}],
+                           "rows": [case_row(k, "Plural", [(mf, PAT), (n, PAT)]) for k, mf, n in
+                                    (("nom", "plūrēs", "plūra"), ("gen", "plūrium", "plūrium"), ("dat", "plūribus", "plūribus"),
+                                     ("acc", "plūrēs", "plūra"), ("abl", "plūribus", "plūribus"))]}],
+               "note": "The singular has no dative and is a neuter noun with the genitive: plūs pecūniae, more money. The plural goes with a noun: plūrēs puellae, more girls. Genitive plural -ium."})
 
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 27))
+PUBLISHED = set(range(1, 28))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

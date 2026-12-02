@@ -339,7 +339,9 @@
     if (res.ok && res.slip && mode === "light" && at >= 0 && t.length === box.f.length && t.charAt(at) !== S.norm(box.f).charAt(at)) {
       res = { ok: false, slip: true, answer: box.f }; point = true;
     }
-    return { ok: res.ok, slip: res.slip, answer: res.ok ? res.answer : box.f, other: others[0] || null, others: others, point: point };
+    /* a macron slip on another right answer (suprēmus beside summus) names that answer, not the box's first form */
+    var ans = res.ok ? res.answer : res.slip && !point && !others.length && res.answer ? res.answer : box.f;
+    return { ok: res.ok, slip: res.slip, answer: ans, other: others[0] || null, others: others, point: point };
   }
 
   /* -------------------------------------------------------------- called boxes */

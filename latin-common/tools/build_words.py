@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -369,6 +369,11 @@ FIX = {
     # printed with their meanings in Wheelock's entry for prae, like āvertō and revertō in vertō's (chapter 23): drilled
     ("26", "praeclārus"): {"drill": True},
     ("26", "praepōnō"): {"drill": True},
+    ("27", "similis"): {"forms": ["simile"]},   # the case note stays in the entry, not in the neuter the Praetor asks
+    ("27", "maior"): {"wrong": {"f0": ["maium", "maiōre", "maiōrī"]}},   # its own look-alikes: the general rule would build "maiusa"
+    # printed with their meanings in Wheelock's entries for maior and superus: drilled, like praeclārus
+    ("27", "maiōrēs"): {"drill": True, "lat": "maiōrēs, maiōrum, m. (pl.)"},
+    ("27", "superī"): {"drill": True, "lat": "superī, superōrum, m. (pl.)", "wrong": {"gen": ["superārum", "superōs", "superīs"]}},   # not superum: a poetic genitive plural too
 }
 # Sub-entries Wheelock prints inside an entry that the source list leaves out: (chapter, the entry they follow) ->
 # entries in the source's own shape. prīmā lūce is a noun phrase, asked like mēnsa secunda (meaning both ways, gender).
