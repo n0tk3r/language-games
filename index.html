@@ -338,7 +338,7 @@
         <h2>Climb to Consul</h2>
         <p class="desc">Every word of your chapter is a citizen climbing to the top office of Rome: Quaestor, Aedile, Praetor, Consul. A few minutes a night, and Erase Away before a quiz.</p>
         <p class="play"><a class="btn cover" href="climb-to-consul/index.html">Play<span class="vh"> Climb to Consul</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        <p class="course">6th grade (Latin IA): Wheelock’s Latin, chapters 1 to 8 · 7th grade (Latin IB): chapters 9 to 17 · 8th grade (Latin II): chapters 18 to 27 · 9th grade (Latin III): chapters 28 and 29 so far</p>
+        <p class="course">6th grade (Latin IA): Wheelock’s Latin, chapters 1 to 8 · 7th grade (Latin IB): chapters 9 to 17 · 8th grade (Latin II): chapters 18 to 27 · 9th grade (Latin III): chapters 28 to 30 so far</p>
       </div>
     </li>
     <li class="game cd half" id="row-the-endings">
@@ -351,7 +351,7 @@
         <h2>Row the Endings</h2>
         <p class="desc">Row a Roman ship across the sea, one oar stroke for every box of the chart: the book’s nouns and verbs, in the book’s order.</p>
         <p class="play"><a class="btn cover" href="row-the-endings/index.html">Play<span class="vh"> Row the Endings</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        <p class="course">6th grade: porta to corpus, magnus, sum and possum, and laudō, moneō, agō in the present, imperfect and future · 7th grade: hic, ille, iste and sōlus, audiō and capiō beside agō, ego, tū, is and īdem, the perfect system of every verb, the reflexives suī and suus with ipse, the i-stems cīvis, urbs, mare, animal and vīs, the numbers ūnus, duo, trēs, mīlia, the adjectives fortis, ācer, potēns, and the relative pronoun quī, quae, quod · 8th grade: the passive, quis and quī?, the 4th and 5th declensions, the participles, the passive periphrastic, the infinitives and the comparison of adjectives · 9th grade: the present and imperfect subjunctive, active and passive, with sum and possum</p>
+        <p class="course">6th grade: porta to corpus, magnus, sum and possum, and laudō, moneō, agō in the present, imperfect and future · 7th grade: hic, ille, iste and sōlus, audiō and capiō beside agō, ego, tū, is and īdem, the perfect system of every verb, the reflexives suī and suus with ipse, the i-stems cīvis, urbs, mare, animal and vīs, the numbers ūnus, duo, trēs, mīlia, the adjectives fortis, ācer, potēns, and the relative pronoun quī, quae, quod · 8th grade: the passive, quis and quī?, the 4th and 5th declensions, the participles, the passive periphrastic, the infinitives and the comparison of adjectives · 9th grade: the present, imperfect, perfect and pluperfect subjunctive, active and passive, with sum and possum, and the sequence of tenses</p>
       </div>
     </li>
     <li class="game soon wide">
@@ -399,11 +399,11 @@
   var GAMES = { "case-detective": "Case Detective", "climb-to-consul": "Climb to Consul", "row-the-endings": "Row the Endings" };
   var SCREENS = { players: 1, chapter: 1, manage: 1, add: 1 };
   /* the chapters that have something to play (Climb to Consul and Row the Endings; Case Detective's case files of
-     chapters 1 to 5, 18, 20 and 22 are among them): Latin IA's 1 to 8, Latin IB's 9 to 17, Latin II's 18 to 27 and Latin III's 28 and 29. Any grade may pick an
+     chapters 1 to 5, 18, 20 and 22 are among them): Latin IA's 1 to 8, Latin IB's 9 to 17, Latin II's 18 to 27 and Latin III's 28 to 30. Any grade may pick an
      earlier or a later chapter (a class still on one, or one further on), so the chapter step marks every ready
      chapter, whichever grade asks. Case Detective's "Every noun" files are in every chapter, so they are not
      counted: the mark would then say nothing. */
-  var READY = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1, 19: 1, 20: 1, 21: 1, 22: 1, 23: 1, 24: 1, 25: 1, 26: 1, 27: 1, 28: 1, 29: 1 };
+  var READY = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1, 19: 1, 20: 1, 21: 1, 22: 1, 23: 1, 24: 1, 25: 1, 26: 1, 27: 1, 28: 1, 29: 1, 30: 1 };
   function $(id) { return document.getElementById(id); }
   var L = window.LatinPlayers || null, WORDS = window.LatinPlayersWords || null, ui = null, view = "";
   /* players.js missing: the fallback draws the screens, in its own look */

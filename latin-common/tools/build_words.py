@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8, 9)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -179,6 +179,13 @@ DER = {
     "sīc": "sic", "tam": "", "tamquam": "", "tam... quam": "", "vērō": "", "condō": "abscond, recondite",
     "contendō": "contend, contention, contentious", "molliō": "mollify, emollient", "pugnō": "pugnacious, impugn, repugnant",
     "respondeō": "respond, response, responsible, correspond", "surgō": "surge, resurgent, insurrection, source, resource",
+    # chapter 30
+    "honor": "honor, honorable, honorary, honorific", "cēterī": "et cetera, etc.", "quantus": "quantity, quantitative, quantum",
+    "tantus... quantus": "", "rīdiculus": "ridiculous, ridicule", "vīvus": "vivid, vivacious, vivify", "fūrtīvus": "furtive", "fūr": "",
+    "fūrtim": "", "mox": "", "prīmō": "", "repente": "", "unde": "", "utrum...an": "", "bibō": "imbibe, bib, bibulous",
+    "(cog)nōscō": "cognition, cognizant, recognize, incognito", "comprehendō": "comprehend, comprehension, comprehensive",
+    "cōnsūmō": "consume, consumer, consumption", "dubitō": "dubious, indubitable", "expōnō": "expose, exposition, exponent, expound",
+    "minuō": "diminish, diminution, minute, minuet", "rogō": "interrogate, interrogation, abrogate, arrogant, prerogative",
     # chapter 9
     "locus": "local, locate, location, dislocate, allocate", "loca": "local, locale", "locī": "",
     "morbus": "morbid, morbidity", "studium": "study, studio, studious", "hic": "ad hoc", "ille": "", "iste": "",
@@ -299,6 +306,7 @@ ASK = {
     ("29", "ita"): "so, thus (with adj., verbs, adv.)",
     ("29", "sīc"): "so, thus (mostly with verbs)",
     ("29", "tam"): "so, to such a degree (with adj., adv.)",
+    ("30", "(cog)nōscō"): "learn, recognize; (perf.) know",
     ("13", "per"): "through",
     ("15", "tempestās"): "season; weather, storm",
 }
@@ -408,6 +416,10 @@ FIX = {
     ("29", "tam"): {"lat": "tam (with adjectives and adverbs)"},
     ("29", "quidem"): {"lat": "quidem (postpositive)"},
     ("29", "tamquam"): {"drill": True},   # printed in Wheelock's entry for tam, like praeclārus in chapter 26
+    ("30", "utrum...an"): {"pos": "conjunction", "as": "conjunction"},   # Wheelock: "utrum . . . an, conj., whether . . . or"
+    ("30", "cēterī"): {"type": "1st/2nd declension, plural"},   # the card's "3rd declension" is a slip: cēterī, -ae, -a
+    # the card gives only the first part; cognōscō's supine is cognitum (nōscō's is nōtum), so the parts are cognōscō's
+    ("30", "(cog)nōscō"): {"pp": ["cognōscō", "cognōscere", "cognōvī", "cognitum"], "trick": True},
 }
 # Sub-entries Wheelock prints inside an entry that the source list leaves out: (chapter, the entry they follow) ->
 # entries in the source's own shape. prīmā lūce is a noun phrase, asked like mēnsa secunda (meaning both ways, gender).
@@ -422,7 +434,8 @@ ADD = {
 # Other spellings a typed answer may use.
 ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid?": ["quis"],
        "quī? quae? quod?": ["quī"], "nimis (or nimium)": ["nimis", "nimium"],
-       "neque, nec": ["neque", "nec"], "per- (prefix)": ["per-", "per"], "ā / ab (+abl.)": ["ā", "ab"], "neque... neque, (or) nec… nec": ["neque... neque", "nec... nec"]}
+       "neque, nec": ["neque", "nec"], "per- (prefix)": ["per-", "per"], "ā / ab (+abl.)": ["ā", "ab"], "neque... neque, (or) nec… nec": ["neque... neque", "nec... nec"],
+       "(cog)nōscō, (cog)nōscere, (cog)nōvī, (cog)nitum": ["cognōscō", "nōscō"]}
 # Words that are one word in two entries: never each other's wrong choice.
 SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"), ("vīcīnus", "vīcīna"),
               ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"),
@@ -432,7 +445,8 @@ SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"),
               ("aut", "aut... aut"), ("coepī", "incipiō"),
               ("deinde", "posteā"), ("dehinc", "posteā"), ("clārus", "praeclārus"), ("pōnō", "praepōnō"), ("ut", "ut"),
               ("stēlla", "vesper"), ("vesper", "sīdus"),   # vesper is the evening star (a planet): never a star's wrong choice
-              ("tam", "tam... quam"), ("tamquam", "tam... quam"), ("condō", "cōnferō"), ("condō", "cōgō"), ("molliō", "serēnō"), ("pugnō", "oppugnō")]
+              ("tam", "tam... quam"), ("tamquam", "tam... quam"), ("condō", "cōnferō"), ("condō", "cōgō"), ("molliō", "serēnō"), ("pugnō", "oppugnō"),
+              ("quantus", "tantus... quantus"), ("tantus", "tantus... quantus")]   # like tam and tam... quam
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")

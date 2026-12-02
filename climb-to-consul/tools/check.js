@@ -91,7 +91,14 @@ const REVIEWED = {
   "29-quidem|38-etsi": "indeed, at least / even if, although: different",
   "29-ne-quidem|31-usque": "not... even / all the way, up to: different",
   "29-ne-quidem|38-etsi": "not... even / even if: different",
-  "29-condo|35-antepono": "put together, store, found / put before, prefer: different"
+  "29-condo|35-antepono": "put together, store, found / put before, prefer: different",
+  "30-tantus-quantus|40-iustus": "just as much... as / just, right: different",
+  "30-utrum-an|40-num": "whether... or / (expects no), whether: a fair contrast",
+  "30-cog-nosco|36-fio": "become acquainted with, learn / happen, become: different",
+  "30-expono|31-occido": "set forth, explain / fall down, die, set (of the sun): different",
+  "30-expono|32-promitto": "set forth, explain / send forth, promise: different",
+  "30-expono|34-nascor": "set forth, explain / be born, spring forth: different",
+  "30-expono|34-proficiscor": "set forth, explain / set out, start: different"
 };
 function pairKey(a, b) { return [a, b].sort().join("|"); }
 /* attested Latin that must never be a wrong tile: the long forms of dexter, contracted genitives, -iī perfects */
@@ -231,9 +238,11 @@ ok(L.courseGrade(W, { grade: 6, chapter: 41 }) === 0 && L.courseGrade(W, { grade
 ok(JSON.stringify(L.inPlay(W, { grade: 6, chapter: 20 }).map((w) => w.id)) === JSON.stringify(L.inPlay(W, { grade: 8, chapter: 20 }).map((w) => w.id)), "grade 6 on chapter 20 climbs what grade 8 on chapter 20 climbs");
 ok(L.inPlay(W, { grade: 6, chapter: 20 }).every((w) => w.ch >= 18 && w.ch <= 20), "grade 6 on chapter 20 never meets a Latin IA word");
 ok(L.playChapter(W, { grade: 6, chapter: 27 }) === 27 && L.behind(W, { grade: 6, chapter: 27 }) === false, "grade 6 on chapter 27 climbs Latin II up to chapter 27, the end of its course");
-ok([[8, 33], [9, 29], [6, 33], [9, 40]].every(([g, ch]) => L.canPlay(W, { grade: g, chapter: ch }) && L.playChapter(W, { grade: g, chapter: ch }) === 29 && L.behind(W, { grade: g, chapter: ch }) === (ch > 29)) && L.playChapter(W, { grade: 9, chapter: 28 }) === 28, "Latin III climbs up to chapter 29 from any of its chapters, for any grade, and later chapters are told theirs are on their way");
+ok([[8, 33], [9, 30], [6, 33], [9, 40]].every(([g, ch]) => L.canPlay(W, { grade: g, chapter: ch }) && L.playChapter(W, { grade: g, chapter: ch }) === 30 && L.behind(W, { grade: g, chapter: ch }) === (ch > 30)) && L.playChapter(W, { grade: 9, chapter: 28 }) === 28 && L.playChapter(W, { grade: 9, chapter: 29 }) === 29, "Latin III climbs up to chapter 30 from any of its chapters, for any grade, and later chapters are told theirs are on their way");
 ok(L.inPlay(W, { grade: 9, chapter: 29 }).filter((w) => w.ch === 29).length === 24 && L.inPlay(W, { grade: 9, chapter: 29 }).some((w) => w.id === "29-tamquam"), "grade 9 on chapter 29 climbs all 24 entries of chapter 29, tamquam among them");
 ok(byId["29-dignus"].forms.join() === "digna,dignum" && byId["29-moenia"].plural === true, "dignus is asked digna and dignum without its case note; moenia is a plural");
+ok(L.inPlay(W, { grade: 9, chapter: 30 }).filter((w) => w.ch === 30).length === 20 && !L.inPlay(W, { grade: 9, chapter: 30 }).some((w) => w.id === "30-fur" || w.id === "30-furtivus"), "grade 9 on chapter 30 climbs its 20 words; fūr and fūrtīvus (printed under fūrtim) are not drilled");
+ok(byId["30-cog-nosco"].pp.join() === "cognōscō,cognōscere,cognōvī,cognitum" && byId["30-cog-nosco"].trick === true && byId["30-ceteri"].type === "1st/2nd declension, plural", "(cog)nōscō is asked with cognōscō's parts (cognitum); cēterī is a plural 2-1-2 adjective");
 ok(L.canPlay(W, { grade: 6, chapter: 12 }) && L.canPlay(W, { grade: 7, chapter: 9 }) && L.playChapter(W, { grade: 6, chapter: 13 }) === 13, "Latin IB can be climbed from chapter 9, for any grade");
 ok(L.canPlay(W, { grade: 7, chapter: 3 }) && L.canPlay(W, { grade: 9, chapter: 21 }), "a 7th grader on chapter 3 and a 9th grader on chapter 21 can climb");
 ok(L.roll(W, { grade: 6, chapter: 20 }, L.fresh(), "grade").map((x) => x.ch).join() === "18,19,20,21,22,23,24,25,26,27", "the Senate roll of grade 6 on chapter 20 is Latin II's whole course");
@@ -241,7 +250,7 @@ ok(JSON.stringify(L.inPlay(W, { grade: 8, chapter: 2 }).map((w) => w.id)) === JS
 ok(L.playChapter(W, { grade: 8, chapter: 5 }) === 5 && L.behind(W, { grade: 8, chapter: 5 }) === false, "grade 8 on chapter 5 climbs Latin IA's words up to chapter 5");
 ok(L.playChapter(W, { grade: 8, chapter: 12 }) === 12 && L.inPlay(W, { grade: 8, chapter: 12 }).every((w) => w.ch >= 9 && w.ch <= 12), "grade 8 on chapter 12 climbs Latin IB's chapters 9 to 12");
 ok(L.inPlay(W, { grade: 8, chapter: 3 }).every((w) => w.ch <= 3), "grade 8 on chapter 3 never meets a Latin II word");
-[6, 7, 8, 9].forEach((g) => ok(JSON.stringify(L.readyUpTo(W, g)) === JSON.stringify([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]), `the files marks for grade ${g} hold every ready chapter, 1 to 29 (earlier and later chapters too)`));
+[6, 7, 8, 9].forEach((g) => ok(JSON.stringify(L.readyUpTo(W, g)) === JSON.stringify([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]), `the files marks for grade ${g} hold every ready chapter, 1 to 30 (earlier and later chapters too)`));
 /* every ask is unique within its part of speech in the grade, so the typed Consul answer is one word */
 [6, 7, 8, 9].forEach((g) => {
   const seen = {};

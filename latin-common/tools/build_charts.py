@@ -984,10 +984,87 @@ for cid, t, verb, sub, (pres, impf), stems, be, note in (
         {"present subjunctive": vcol(t, "Pres. subj."), "imperfect subjunctive": vcol(t, "Impf. subj.")},
         {"present subjunctive": stems[0], "imperfect subjunctive": stems[1]}, note=note))
 
+# chapter 30: the perfect and pluperfect subjunctive, active and passive; indirect questions; sequence of tenses
+pfs = T("Perfect subjunctive active (Ch. 30)")
+pls = tables["Pluperfect subjunctive active (Ch. 30): perfect infinitive plus personal endings"]   # the imperatives table below takes the same title
+PERF = {"laudō": "laudāv", "moneō": "monu", "agō": "ēg", "audiō": "audīv", "capiō": "cēp"}
+charts.append(verb_chart("c30-perf-active-1", 30, "laudō and moneō: perfect subjunctive active", "The perfect stem + -erim, -erīs, -erit: laudāv-erim, monu-erim",
+                         ["laudō", "moneō"], [("Perfect subjunctive active", pfs, PERSONS)], stems=PERF,
+                         note="Like the future perfect, but -erim in the 1st singular and a long ī: laudāverīmus. Indirect question: rogant quid laudāverim, they ask what I praised."))
+charts.append(verb_chart("c30-perf-active-2", 30, "agō, audiō, capiō: perfect subjunctive active", "The perfect stem + the same endings: ēg-erim, audīv-erim, cēp-erim",
+                         ["agō", "audiō", "capiō"], [("Perfect subjunctive active", pfs, PERSONS)], stems=PERF,
+                         note="After a present or future main verb: present subjunctive for the same time (sciō quid agās), perfect for earlier (quid ēgerīs), āctūrus sīs for later."))
+charts.append(verb_chart("c30-plupf-active-1", 30, "laudō and moneō: pluperfect subjunctive active", "The perfect active infinitive + the endings: laudāvisse-m, laudāvissē-s",
+                         ["laudō", "moneō"], [("Pluperfect subjunctive active", pls, PERSONS)], stems=PERF,
+                         note="After a past main verb, an earlier time: rogāvērunt quid laudāvissem, they asked what I had praised."))
+charts.append(verb_chart("c30-plupf-active-2", 30, "agō, audiō, capiō: pluperfect subjunctive active", "The perfect active infinitive + the endings: ēgisse-m, audīvisse-m, cēpisse-m",
+                         ["agō", "audiō", "capiō"], [("Pluperfect subjunctive active", pls, PERSONS)], stems=PERF,
+                         note="After a past main verb: imperfect subjunctive for the same time (scīvī quid agerēs), pluperfect for earlier (quid ēgissēs), āctūrus essēs for later."))
+# the passive: the participle with sim and essem (section 7 gives the rule in a sentence; sim and essem from sum's table)
+line = [l for l in sec.split("\n") if l.startswith("Perfect and pluperfect subjunctive passive:")][0]
+assert "(laudātus sim)" in line and "(laudātus essem)" in line, line
+rows = []
+for key, lab, name, reflab in PERSONS:
+    cells = []
+    for aux in (vcol(tsum, "Pres. subj.")[reflab], vcol(tsum, "Impf. subj.")[reflab]):
+        part = "laudātus" if reflab.startswith("Sg.") else "laudātī"
+        fem, neu = ("laudāta", "laudātum") if part == "laudātus" else ("laudātae", "laudāta")
+        cells.append(cell(part + " " + aux, PAT, stem=part + " ", alts=[fem + " " + aux, neu + " " + aux]))
+    rows.append({"k": key, "label": lab, "name": name, "cells": cells})
+charts.append({"id": "c30-passive", "ch": 30, "kind": "verb", "title": "laudō: perfect and pluperfect subjunctive passive",
+               "sub": "The participle laudātus, -a, -um with sim and with essem",
+               "blocks": [{"label": "Subjunctive passive", "cols": [{"w": "perfect subjunctive passive", "entry": "laudātus sim", "gloss": "be praised"},
+                                                                  {"w": "pluperfect subjunctive passive", "entry": "laudātus essem", "gloss": "be praised"}],
+                           "rows": rows}],
+               "note": "The participle agrees with the subject: laudāta sit, laudātum sit. Indirect question: nescit cūr laudātus sīs, he does not know why you were praised."})
+# sum and possum: the perfect stem + -erim, the perfect infinitive + -m (the same endings as laudō's: read from its columns)
+def perf_endings(t, stem):
+    return {r: f[len(stem):] for r, f in vcol(t, L).items()}
+ERIM, ISSEM = perf_endings(pfs, "laudāv"), perf_endings(pls, "laudāv")
+for cid, verb, sub, stem, be, note in (
+        ("c30-sum", "sum", "sum, esse, fuī, futūrum, be", "fu", "be",
+         "The perfect stem fu- + -erim; the perfect infinitive fuisse + -m. Indirect question: rogat ubi fuerīs, he asks where you have been."),
+        ("c30-possum", "possum", "possum, posse, potuī, be able, can", "potu", "be able, can",
+         "The perfect stem potu- + -erim; the perfect infinitive potuisse + -m. rogāvit cūr nōn potuissent, he asked why they had not been able.")):
+    charts.append(tense_chart(cid, 30, verb + ": perfect and pluperfect subjunctive", sub, "Subjunctive",
+        [("perfect subjunctive", stem + "erim", be), ("pluperfect subjunctive", stem + "issem", be)],
+        {"perfect subjunctive": {r: stem + e for r, e in ERIM.items()}, "pluperfect subjunctive": {r: stem + e for r, e in ISSEM.items()}},
+        {"perfect subjunctive": stem, "pluperfect subjunctive": stem}, src=PAT, note=note))
+
+# the sequence of tenses in an indirect question, on agō: the tense of the subjunctive follows the main verb and the time
+fap_ago = [x for (b, r), x in col(ipi, A).items() if r.startswith("Future active participle")][0]   # "āctūrus, -a, -um"
+assert fap_ago == "āctūrus, -a, -um", fap_ago
+def after_cells(aux_col):
+    out = {}
+    for key, lab, name, reflab in PERSONS:
+        aux = vcol(tsum, aux_col)[reflab]
+        part = "āctūrus" if reflab.startswith("Sg.") else "āctūrī"
+        fem, neu = ("āctūra", "āctūrum") if part == "āctūrus" else ("āctūrae", "āctūra")
+        out[reflab] = cell(part + " " + aux, PAT, stem=part + " ", alts=[fem + " " + aux, neu + " " + aux])
+    return out
+for cid, title, sub, blabel, same, before, after, glosses, note in (
+        ("c30-sequence-primary", "agō: primary sequence", "After a present or future main verb: sciunt quid agam, ēgerim, āctūrus sim", "Primary sequence",
+         (psa, "ag"), (pfs, "ēg"), "Pres. subj.", ("am doing", "did", "will do"),
+         "sciunt quid agās, they know what you are doing; quid ēgerīs, what you did; quid āctūrus sīs, what you will do."),
+        ("c30-sequence-secondary", "agō: secondary sequence", "After a past main verb: scīvērunt quid agerem, ēgissem, āctūrus essem", "Secondary sequence",
+         (isa, "ag"), (pls, "ēg"), "Impf. subj.", ("was doing", "had done", "would do"),
+         "scīvērunt quid agerēs, they knew what you were doing; quid ēgissēs, what you had done; quid āctūrus essēs, what you would do.")):
+    aft = after_cells(after)
+    rows = []
+    for key, lab, name, reflab in PERSONS:
+        rows.append({"k": key, "label": lab, "name": name,
+                     "cells": [cell(vcol(same[0], A)[reflab], REF, stem=same[1]), cell(vcol(before[0], A)[reflab], REF, stem=before[1]), aft[reflab]]})
+    charts.append({"id": cid, "ch": 30, "kind": "verb", "title": title, "sub": sub,
+                   "blocks": [{"label": blabel, "cols": [{"w": "same time", "entry": rows[0]["cells"][0]["f"], "gloss": glosses[0]},
+                                                         {"w": "time before", "entry": rows[0]["cells"][1]["f"], "gloss": glosses[1]},
+                                                         {"w": "time after", "entry": rows[0]["cells"][2]["f"], "gloss": glosses[2]}],
+                               "rows": rows}],
+                   "note": note})
+
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 30))
+PUBLISHED = set(range(1, 31))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks
