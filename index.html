@@ -322,9 +322,9 @@
       <div class="info">
         <p class="tab">Latin · noun cases</p>
         <h2>Case Detective</h2>
-        <p class="desc">Every noun has a job. Help Inspector Cāsus figure out who does it, who gets it, and whose it is. Then crack the sneaky <span class="ae">-ae</span> ending.</p>
+        <p class="desc">Every noun has a job. Help Inspector Cāsus figure out who does it, who gets it, and whose it is. Then crack the sneaky <span class="ae">-ae</span> ending. Verbs leave clues too: who acts, and when.</p>
         <p class="play"><a class="btn cover" href="case-detective/index.html">Play<span class="vh"> Case Detective</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        <p class="course" id="cd-course">Wheelock’s Latin · case files for chapters 2 and 3 (Latin IA) and 18 and 20 (Latin II), and an “Every noun” file in each chapter from 2 to 27</p>
+        <p class="course" id="cd-course">Wheelock’s Latin · case files for chapters 1 to 5 (Latin IA) and 18, 20 and 22 (Latin II), an “Every noun” file in each chapter from 2 to 40, and an “Every verb” file in chapters 1, 4 and 5</p>
         <p class="src"><a href="case-detective/sources.html">Sources for parents</a></p>
       </div>
     </li>
@@ -338,7 +338,7 @@
         <h2>Climb to Consul</h2>
         <p class="desc">Every word of your chapter is a citizen climbing to the top office of Rome: Quaestor, Aedile, Praetor, Consul. A few minutes a night, and Erase Away before a quiz.</p>
         <p class="play"><a class="btn cover" href="climb-to-consul/index.html">Play<span class="vh"> Climb to Consul</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        <p class="course">6th grade (Latin IA): Wheelock’s Latin, chapters 1 to 8 · 7th grade (Latin IB): chapters 9 and 10 · 8th grade (Latin II): chapters 18 to 22</p>
+        <p class="course">6th grade (Latin IA): Wheelock’s Latin, chapters 1 to 8 · 7th grade (Latin IB): chapters 9 to 17 · 8th grade (Latin II): chapters 18 to 24</p>
       </div>
     </li>
     <li class="game cd half" id="row-the-endings">
@@ -351,7 +351,7 @@
         <h2>Row the Endings</h2>
         <p class="desc">Row a Roman ship across the sea, one oar stroke for every box of the chart: the book’s nouns and verbs, in the book’s order.</p>
         <p class="play"><a class="btn cover" href="row-the-endings/index.html">Play<span class="vh"> Row the Endings</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        <p class="course">6th grade: porta to corpus, magnus, sum and possum, and laudō, moneō, agō in the present, imperfect and future · 7th grade: hic, ille, iste and sōlus, and audiō and capiō beside agō · 8th grade: the passive, quis, the 4th and 5th declensions</p>
+        <p class="course">6th grade: porta to corpus, magnus, sum and possum, and laudō, moneō, agō in the present, imperfect and future · 7th grade: hic, ille, iste and sōlus, audiō and capiō beside agō, ego, tū, is and īdem, the perfect system of every verb, the reflexives suī and suus with ipse, the i-stems cīvis, urbs, mare, animal and vīs, the numbers ūnus, duo, trēs, mīlia, the adjectives fortis, ācer, potēns, and the relative pronoun quī, quae, quod · 8th grade: the passive, quis and quī?, the 4th and 5th declensions, the participles and the passive periphrastic</p>
       </div>
     </li>
     <li class="game soon wide">
@@ -399,11 +399,11 @@
   var GAMES = { "case-detective": "Case Detective", "climb-to-consul": "Climb to Consul", "row-the-endings": "Row the Endings" };
   var SCREENS = { players: 1, chapter: 1, manage: 1, add: 1 };
   /* the chapters that have something to play (Climb to Consul and Row the Endings; Case Detective's case files of
-     chapters 2, 3, 18 and 20 are among them): Latin IA's 1 to 8, Latin IB's 9 and 10 and Latin II's 18 to 22. Any grade may pick an
+     chapters 1 to 5, 18, 20 and 22 are among them): Latin IA's 1 to 8, Latin IB's 9 to 17 and Latin II's 18 to 24. Any grade may pick an
      earlier or a later chapter (a class still on one, or one further on), so the chapter step marks every ready
      chapter, whichever grade asks. Case Detective's "Every noun" files are in every chapter, so they are not
      counted: the mark would then say nothing. */
-  var READY = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 18: 1, 19: 1, 20: 1, 21: 1, 22: 1 };
+  var READY = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1, 19: 1, 20: 1, 21: 1, 22: 1, 23: 1, 24: 1 };
   function $(id) { return document.getElementById(id); }
   var L = window.LatinPlayers || null, WORDS = window.LatinPlayersWords || null, ui = null, view = "";
   /* players.js missing: the fallback draws the screens, in its own look */
@@ -555,21 +555,36 @@
      "Every noun" file in each chapter of that course from its first (2 in Latin IA) up to the class's (Latin IB and
      Latin III have those alone), whichever grade the player is in. Without courses.js: the 6th grade's old line.
      "" for a grade that cannot play. */
+  /* (2.6) what a chapter's case files are about, where it is not the jobs of the cases (the units of chapters 1, 4
+     and 5 are on verbs, sum and adjectives), and the chapters with an "Every verb" file (js/verbdrill.js, FILES) */
+  var CD_ABOUT = { 1: "on verbs", 4: "on sum, neuter nouns and adjectives", 5: "on verbs and nouns" }, CD_VERB_FILES = [1, 4, 5];
+  function cdAbout(c) { return CD_ABOUT[c] || "on the jobs of the cases"; }
+  function cdDrills(c) {
+    var n = c >= 2, v = CD_VERB_FILES.indexOf(c) >= 0;
+    return n && v ? "an “Every noun” and an “Every verb” file" : v ? "an “Every verb” file" : n ? "an “Every noun” file" : "";
+  }
   function cdWhat(p) {
-    var C = window.CD_COURSES, ch = +p.chapter, co = null, units, before;
+    var C = window.CD_COURSES, ch = +p.chapter, co = null, units, before, d;
     if (!gradeOk(p)) { return ""; }
     try { co = L && typeof L.courseOf === "function" ? L.courseOf(ch) : null; } catch (e) { co = null; }
     if (!C || !Array.isArray(C.units) || !co) { return courseGrade(p) === 6 ? "a case file on the jobs of the cases" : ""; }
     units = C.units.map(function (u) { return +(u && u.chapter); }).filter(function (c) { return c >= co.first && c <= co.last; }).sort(function (a, b) { return a - b; });
     before = units.filter(function (c) { return c < ch; });
-    if (units.indexOf(ch) >= 0) { return "chapter " + ch + "’s case files on the jobs of the cases"; }
-    if (!before.length && units.length) { return "chapter " + units[0] + "’s case files on the jobs of the cases"; }
-    return "chapter " + ch + "’s “Every noun” file" + (before.length ? ", and the case files before it" : "");
+    if (units.indexOf(ch) >= 0) { d = cdDrills(ch); return "chapter " + ch + "’s case files " + cdAbout(ch) + (d ? ", and its " + (d === "an “Every noun” and an “Every verb” file" ? "“Every noun” and “Every verb” files" : d.replace(/^an /, "")) : ""); }
+    if (!before.length && units.length) { return "chapter " + units[0] + "’s case files " + cdAbout(units[0]); }
+    d = cdDrills(ch);
+    return "chapter " + ch + "’s " + (d === "an “Every noun” and an “Every verb” file" ? "“Every noun” and “Every verb” files" : d.replace(/^an /, "")) + (before.length ? ", and the case files before it" : "");
   }
-  /* Case Detective's card line, from its courses.js and the players' rule: the chapters with case files, by course,
-     and the chapters with an "Every noun" file, from 2 to the last chapter a player may be on (27 while 7th and 9th
-     grade and the later chapters are still to come, 40 after). Without them, the line as written in the page. */
+  /* Case Detective's card line, from its courses.js and the players' rule: the chapters with case files, by course
+     (a run of three chapters or more as "1 to 5"), the chapters with an "Every noun" file, from 2 to the last
+     chapter a player may be on (27 while 7th and 9th grade and the later chapters are still to come, 40 after), and
+     (2.6) the chapters with an "Every verb" file. Without them, the line as written in the page. */
   function andList(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  function runs(a) {
+    var out = [], i = 0, j;
+    while (i < a.length) { j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) { j++; } if (j - i >= 2) { out.push(a[i] + " to " + a[j]); } else { for (var k = i; k <= j; k++) { out.push(String(a[k])); } } i = j + 1; }
+    return andList(out);
+  }
   (function cdCourse() {
     var el = $("cd-course"), C = window.CD_COURSES, by = {}, order = [], hi = 0;
     if (!el || !L || !C || !Array.isArray(C.units) || typeof L.courseOf !== "function") { return; }
@@ -585,8 +600,8 @@
         for (var c = 40; c > hi; c--) { if (L.inGrade(g.grade, c)) { hi = c; break; } }
       });
       if (!order.length || hi < 2) { return; }
-      el.textContent = "Wheelock’s Latin · case files for chapters " + andList(order.map(function (k) { return andList(by[k]) + " (" + k + ")"; })) +
-        ", and an “Every noun” file in each chapter from 2 to " + hi;
+      el.textContent = "Wheelock’s Latin · case files for chapters " + andList(order.map(function (k) { return runs(by[k]) + " (" + k + ")"; })) +
+        ", an “Every noun” file in each chapter from 2 to " + hi + ", and an “Every verb” file in chapters " + andList(CD_VERB_FILES.map(String));
     } catch (e) { /* the line as written */ }
   })();
   function plain(name) { return String(name == null ? "" : name).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, ""); }

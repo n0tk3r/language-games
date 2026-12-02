@@ -174,3 +174,79 @@ window.CD_VILLAINS.freddie = {
     }
   }
 };
+(window.CD_VILLAINS = window.CD_VILLAINS || {}).lavinia = {
+  name: "Lavinia Lancers",
+  short: "L. Lancers",
+  alias: "The Dance-Card Trickster",
+  aliasMid: "the Dance-Card Trickster",
+  trade: "dancing mistress of Islington",
+  caseTitle: "The Case of the Mixed-Up Dance",
+  place: "Islington",
+  hook: "Someone has mixed up the dance cards at the Christmas ball.",
+  card: { say: "Change partners!", en: "", drawn: "A little dance card" },
+  trick: "At the Christmas ball she swapped the names on every dance card, so the wrong partners met, and she put the dances out of order.",
+  rule: "A describing word and its noun are partners: they match in gender, case and number wherever they stand, and the ending, not the place, decides the job.",
+  after: "Lavinia Lancers now writes the dance cards for the Christmas ball. Every partner is the right one.",
+  opening: [
+    { mood: "wave", say: "Detective! Come quickly. There is trouble at the Christmas ball in Islington." },
+    { mood: "point", show: "sign", sign: "<i>agricola magnus</i>",
+      say: "A proper dance card pairs partners who belong together, like <i>agricola magnus</i>, “the great farmer”." },
+    { mood: "oops", say: "Tonight every card is mixed up! The wrong partners meet, and the dances are out of order." },
+    { mood: "think", say: "In Latin, a describing word and its noun are partners too. They match in gender, case and number, wherever they stand." },
+    { mood: "search", show: "card", say: "Our rogue left a card: “Change partners! The Dance-Card Trickster.”" }
+  ],
+  leads: {
+    "c3-agree": {
+      leadIn: "To put the dance cards right, we must know which words are partners. Let’s match them.",
+      clue: "Evidence! A dance card with every partner swapped. The new names are written in tiny, neat handwriting.",
+      icon: "dance-card", alt: "a dance card with the partners swapped"
+    },
+    "c3-nouns": {
+      leadIn: "To read every card at the ball, we need every noun of chapters 2 and 3. Let’s run through them.",
+      clue: "Evidence! A tiny pencil on a gray silk cord, under the musicians’ chairs. It came off a dance card.",
+      icon: "tiny-pencil", alt: "a tiny pencil on a gray silk cord"
+    },
+    "c3-order": {
+      leadIn: "Her sentences are as mixed up as her dances. The ending, not the place, decides the job.",
+      clue: "Evidence! The ball’s program, every dance out of order. On the back: “Change partners!”",
+      icon: "dance-program", alt: "the ball’s program, out of order"
+    },
+    "c3-test": {
+      leadIn: "One last paper: both declensions, every job. Keep the beat!",
+      clue: "Evidence! A handbill for a dancing school round the corner, with a little satin slipper on it.",
+      icon: "handbill", alt: "a handbill for a dancing school"
+    }
+  },
+  door: "That’s every lamp! The Trickster is at her dancing school, round the corner. Let’s knock.",
+  finale: {
+    door: "dancing-school", sign: "Dancing Lessons",
+    knock: "This is the dancing school, round the corner from the ball. Our trickster is inside. Ready, detective?",
+    open: "One, two, three, and turn! Oh. Good evening, Inspector.",
+    named: "The Dance-Card Trickster, I presume. You are Lavinia Lancers, dancing mistress of Islington!",
+    answer: "Guilty! But wasn’t it fun to change partners?",
+    clues: "Swapped dance cards. A tiny pencil. A program out of order. A handbill for this very school. All the evidence points to you.",
+    constable: "Evening, Inspector! Is this the lady with the dance card?",
+    step: [
+      { who: "rogue", say: "Clip, clop! Those horses keep perfect time." },
+      { who: "rogue", say: "May I have this dance?" },
+      { who: "bearded", say: "Just as far as the van, miss." }
+    ],
+    van: [{ who: "rogue", say: "Change partners!" }],
+    closing: "Every dancer gets the right partner back. The ball can go on, in order.",
+    gag: "clap",
+    see: {
+      open: "A lady in a gray silk dress with a red sash stands in the doorway, in the middle of a dance step.",
+      step: "She claps along to the horses’ hooves, then takes the constable’s arm as if for a dance."
+    }
+  },
+  art: {
+    build: "slim", head: "round", hair: "piled",
+    top: "silk-bodice", neck: "brooch", over: "flounce", legs: "skirt-bustle", boots: "slipper", prop: "dance-card",
+    face: { nose: "round", brows: "arch", mouth: "grin" },
+    accentOn: "top",
+    colors: {
+      coat: "#aeaaa6", dress: "#bcb8b3", cuff: "#f6eedc", ribbon: "#f3e6c8", card: "#fffaf0", stocking: "#f3ead6",
+      accent: "#c1272d", skin: "#d29a6b", hair: "#3b2216", boots: "#d9d3ca"
+    }
+  }
+};

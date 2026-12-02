@@ -958,7 +958,7 @@
       html += '<tbody><tr class="blk"><th colspan="' + (b.cols.length + 1) + '" scope="rowgroup">' + esc(b.label) + "</th></tr>";
       b.rows.forEach(function (r, ri) {
         if (r.voc && !plan.boxes.some(function (x) { return x.b === bi && x.r === ri; })) { return; }
-        html += '<tr><th scope="row" class="rl"><abbr title="' + esc(r.name) + '">' + esc(r.label) + "</abbr></th>" + r.cells.map(function (c, ci) { return boxTd(by[bi + "." + ri + "." + ci], plan.step); }).join("") + "</tr>";
+        html += '<tr><th scope="row" class="rl' + (r.label.length > 8 ? " rl2" : "") + '"><abbr title="' + esc(r.name) + '">' + esc(r.label) + "</abbr></th>" + r.cells.map(function (c, ci) { return boxTd(by[bi + "." + ri + "." + ci], plan.step); }).join("") + "</tr>";
       });
       html += "</tbody>";
     });
@@ -986,11 +986,12 @@
       var longest = 0;
       if (!measureCtx) { try { measureCtx = doc.createElement("canvas").getContext("2d"); } catch (e) { measureCtx = null; } }
       var forms = [];
-      if (G && G.plan) { G.plan.boxes.forEach(function (b) { forms.push(b.f); }); }
+      if (G && G.plan) { G.plan.boxes.forEach(function (b) { forms.push(b); }); }
       if (!measureCtx || !forms.length || colW <= 0) { return; }
       measureCtx.font = "700 20px 'Alegreya Variable', Georgia, serif";
-      forms.forEach(function (f) { longest = Math.max(longest, measureCtx.measureText(f).width); });
-      var size = Math.max(cols >= 3 ? 11 : 12.5, Math.min(21, 20 * colW / Math.max(1, longest)));
+      /* a box to fill shows its stem and a blank 1.3em wide: "laudandus ___" can be wider than "laudandus es" */
+      forms.forEach(function (b) { longest = Math.max(longest, measureCtx.measureText(b.f).width, b.s ? measureCtx.measureText(b.s).width + 28 : 0); });
+      var size = Math.max(cols >= 3 ? 10.5 : 12.5, Math.min(21, 20 * colW / Math.max(1, longest)));   /* 10.5: laudandus ___ at 320 px */
       t.style.setProperty("--bxf", size.toFixed(1) + "px");
     });
   }
@@ -1152,7 +1153,9 @@
     if (!G || G.kind !== "chart" || G.busy || G.done) { return; }
     var b = G.plan.ask[G.i], tiles = G.plan.banks[b.ck] || [], tile = tiles[i];
     if (!tile) { return; }
-    if (L.judgeTile(b, tile)) { right(b, btn, null); } else { wrong(b, btn, null); }
+    if (!L.judgeTile(b, tile)) { wrong(b, btn, null); return; }
+    if (tile.e === b.e) { right(b, btn, null); return; }
+    msg(""); right(b, btn, b.s + tile.e);                   /* another right answer (īdem for eīdem): the box shows it */
   }
   function onTyped() {
     if (!G || G.kind !== "chart" || G.busy || G.done) { return; }

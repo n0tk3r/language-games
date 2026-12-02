@@ -931,6 +931,10 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .vd-stats.in li:nth-child(3) { animation-delay: .16s; }
 .vd-stats b { display: block; font: 800 22px/1.15 var(--f-ui); }
 .vd-stats span { display: block; font-size: 14px; line-height: 1.15; color: var(--ink-2); }
+/* (2.5) a mock test's marks, under the stars: "On the paper: 18 of 20 (90%)" */
+.vd-paper { margin: 0 0 2px; font: 700 16px/1.25 var(--f-ui); color: var(--ink-2); opacity: 0; }
+.vd-paper b { color: var(--ink); font-weight: 800; }
+.vd-paper.in { opacity: 1; animation: lab-in .3s ease both; }
 .vd-extra { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 9px; padding: 6px 10px; border-radius: 11px; font: 800 16px/1.2 var(--f-ui); text-align: left; opacity: 0; }
 .vd-extra.in { opacity: 1; animation: pop-in .4s cubic-bezier(.2, 1.5, .4, 1) both; }
 .vd-extra svg { flex: none; width: 34px; height: 34px; }
@@ -1142,6 +1146,103 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .bit { position: absolute; width: 8px; height: 12px; margin: -6px 0 0 -4px; border-radius: 2px; opacity: 0; animation: bit .9s cubic-bezier(.15, .7, .3, 1) both; }
 @keyframes bit { 0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg); } 65% { opacity: 1; } 100% { opacity: 0; transform: translate3d(var(--dx, 0px), var(--dy, -60px), 0) rotate(var(--rot, 360deg)); } }
 
+/* 2.6: the "Every verb" drill in the game */
+/* the one-gap chart: the evidence of a chart question (buildChart in game.js), Wheelock's six rows with the
+   English pronoun, one row empty until the answer is in */
+.vchart-wrap { position: relative; padding: 7px 0 4px; }
+.vchart {
+  width: calc(100% - 20px); max-width: 420px; margin: 0 auto; border-collapse: separate; border-spacing: 0; padding: 4px 10px 6px;
+  background: linear-gradient(180deg, #fdf6e2 0%, #f4e6c1 100%); border-top: 2px solid #d6bd86; border-bottom: 2px solid #b89a5e; border-radius: 4px; box-shadow: 0 5px 10px rgba(20, 10, 4, .42);
+}
+.vchart caption { caption-side: top; padding: 2px 4px 4px; color: var(--cream); font: 700 16px/1.25 var(--f-ui); text-align: center; }
+.vchart caption i { font-family: var(--f-serif); font-size: 18px; }
+.vchart caption b { color: var(--brass-lt); }
+.vchart th, .vchart td { padding: 2px 6px; border-bottom: 1px solid rgba(138, 106, 48, .28); vertical-align: middle; }
+.vchart tr:last-child th, .vchart tr:last-child td { border-bottom: 0; }
+.vchart tr:nth-child(3) th, .vchart tr:nth-child(3) td { border-bottom: 2px solid rgba(138, 106, 48, .55); }
+.vchart th { width: 42%; color: var(--ink-2); font: 700 15px/1.2 var(--f-ui); text-align: left; white-space: nowrap; }
+.vc-lab { display: none; margin-left: 6px; color: var(--ink-2); font: 700 12.5px/1.2 var(--f-ui); opacity: .85; }
+.vchart td { color: var(--ink); font: 600 21px/1.25 var(--f-serif); white-space: nowrap; }
+.vc-gap th { color: var(--ink); }
+.vc-gap td, .vc-filled td { background: rgba(255, 224, 138, .5); }
+.vc-slot { position: relative; display: inline-block; min-width: 5.2em; height: 1.25em; border: 2px dashed #b9801c; border-radius: 8px; vertical-align: middle; }
+.vc-q { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: linear-gradient(180deg, #ffe596, #e2a93c); box-shadow: 0 0 0 1.5px #7a4e10; color: var(--brass-ink); font: 900 14px/22px var(--f-ui); text-align: center; }
+.vc-fill { display: inline-block; font-weight: 800; }
+.vc-fill.drop { animation: drop-in .5s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+.v-play.snug .vchart th, .v-play.snug .vchart td { padding-top: 1px; padding-bottom: 1px; }
+.v-play.vc-tight .vchart td { font-size: 19px; line-height: 1.15; }
+.v-play.vc-tight .vchart th { font-size: 14px; line-height: 1.1; }
+.v-play.vc-tight .vchart caption { padding-bottom: 2px; font-size: 15px; }
+.v-play.vc-tight .vchart-wrap { padding-top: 4px; padding-bottom: 2px; }
+/* the recap of the tense signs (kind "signs") */
+.rc-signs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.sg-card { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 8px 9px 9px; border-radius: 10px; background: rgba(255, 255, 255, .6); border-top: 7px solid var(--brass-dk); }
+.sg-big { font: 800 30px/1 var(--f-serif); color: var(--red-dk); }
+.sg-t { font: 800 14.5px/1.15 var(--f-ui); color: var(--ink-2); }
+.sg-ex { font-size: 15px; line-height: 1.25; }
+.sg-ex i { font-size: 19px; font-weight: 700; }
+.sg-end { font: 700 16px/1.3 var(--f-serif); }
+/* the Notebook: the charts of verbs and adjectives (Row the Endings' charts), and All verbs */
+.nb-rc .rc-sub { margin: -2px 0 4px; color: var(--ink-2); line-height: 1.35; }
+.nb-rc .rc-entry { margin-bottom: 8px; font: 500 19px/1.3 var(--f-serif); }
+.rc-e { display: block; }
+.rc-e i { font-weight: 700; }
+.rc-tables { display: grid; gap: 8px; }
+.rc-t caption { padding: 2px 6px 0; color: var(--ink-2); font: 800 13px/1.2 var(--f-ui); letter-spacing: 1px; text-transform: uppercase; text-align: left; }
+.rc-t thead th i { font: italic 700 17px/1.2 var(--f-serif); text-transform: none; letter-spacing: 0; }
+.rc-t .rc-p { --c: #8a6d3b; --ci: var(--ink); }
+.rc-t tbody th { white-space: nowrap; }
+.rc-who { display: block; color: var(--ink-2); font: 700 12.5px/1.15 var(--f-ui); }
+.rc-t td { white-space: nowrap; }
+.av-t td { white-space: normal; }
+.av-f { display: block; font-weight: 600; }
+.av-en { display: block; color: var(--ink-2); font: 500 14px/1.25 var(--f-ui); }
+.av-verb.av-only { cursor: default; }
+.av-chs { display: grid; gap: 6px; align-items: start; }
+.av-ch { min-width: 0; }
+.av-chh { margin: 0; }
+.av-chb { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; width: 100%; min-height: 44px; padding: 4px 8px 5px 12px; border: 2px solid var(--ink-2); border-radius: 12px; background: #fff; color: var(--ink); font: 700 15.5px/1.3 var(--f-ui); text-align: left; cursor: pointer; }
+.av-chb b { order: 1; flex: none; font: 800 18px/1.25 var(--f-serif); color: var(--red-dk); }
+.av-n { order: 2; flex: none; margin-left: auto; font: 800 13px/1.3 var(--f-ui); letter-spacing: .3px; color: var(--ink-2); white-space: nowrap; }
+.av-arrow { flex: none; width: 18px; height: 18px; color: var(--ink-2); transition: transform .15s ease; }
+.av-chb .av-arrow { order: 3; }
+.av-cht { order: 4; flex: 1 1 100%; min-width: 0; color: var(--ink-2); }
+.av-chb[aria-expanded="true"] { border-color: var(--ink); }
+.av-chb[aria-expanded="true"] .av-arrow, .av-verb[aria-expanded="true"] .av-arrow { transform: rotate(90deg); }
+.av-list { margin: 2px 0 8px; padding: 0 2px; list-style: none; }
+.av-item + .av-item { border-top: 1.5px solid #e2cf9f; }
+.av-verb { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 6px 4px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: inherit; line-height: 1.3; text-align: left; cursor: pointer; }
+.av-e { flex: 1 1 0; min-width: 0; }
+.av-e i { font-weight: 600; }
+.av-now { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 8px; background: var(--ink); color: #fff; font: 800 12px/1.5 var(--f-ui); letter-spacing: .4px; white-space: nowrap; vertical-align: 1px; }
+.av-item.now > .av-verb { background: rgba(255, 255, 255, .7); box-shadow: inset 4px 0 0 var(--brass-dk); padding-left: 10px; }
+.av-panel { padding: 2px 0 10px; }
+.av-panel.ab .d-cn { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.av-panel.ab .d-ca { display: inline; }
+.av-panel .decl td { font-size: var(--an-fs, 20px); }
+.av-panel .d-n { white-space: normal; }
+.av-panel.brk .d-n { overflow-wrap: anywhere; }
+.av-line { margin: 4px 2px 0; font-size: 16px; line-height: 1.35; color: var(--ink-2); }
+/* (2.6) the second, closer step of a chart question on the smallest phones (320 by 568): the rows close up
+   to the height of their forms; the Latin stays 17.5 px, the pronouns 13.5 px */
+.v-play.vc-tight2 .vchart th, .v-play.vc-tight2 .vchart td { padding-top: 0; padding-bottom: 0; }
+.v-play.vc-tight2 .vchart td { font-size: 17.5px; line-height: 1.12; }
+.v-play.vc-tight2 .vchart th { font-size: 13.5px; line-height: 1.05; }
+.v-play.vc-tight2 .vc-slot { height: 1.05em; }
+.v-play.vc-tight2 .vc-q { width: 18px; height: 18px; margin: -9px 0 0 -9px; font: 900 12px/18px var(--f-ui); }
+.v-play.vc-tight2 .vchart caption { padding-top: 0; padding-bottom: 1px; font-size: 14px; line-height: 1.15; }
+.v-play.vc-tight2 .vchart caption i { font-size: 16px; }
+.v-play.vc-tight2 .vchart-wrap { padding-top: 2px; padding-bottom: 0; }
+/* (2.6) the Evidence tag sits on the chart's top-left corner: the caption keeps clear of it */
+.vchart caption { padding-left: 96px; padding-right: 8px; }
+/* (2.6) a chart's table wider than the Notebook (fitRcTables in game.js): the cells close up, then the forms
+   step down (--rc-fs) */
+.rc-tables .rc-t td { font-size: var(--rc-fs, 20px); }
+.rc-tables.close .rc-t td, .rc-tables.close .rc-t thead th { padding-left: 3px; padding-right: 2px; }
+.rc-tables.close .rc-t tbody th { padding-left: 5px; padding-right: 3px; border-left-width: 6px; font-size: 13.5px; }
+/* (2.6) a chart's tab: its title is one line of words under the chapter, not one item per word */
+.rc-tt { display: block; text-align: left; }
+
 /* ------------------------------------------------- fitting a short screen */
 /* set by the game when a question would run off the bottom of the screen, in this order: .snug (the word
    tip goes, a written-out method folds to its strip), .snug2 (the strip goes), then the Inspector gives
@@ -1182,6 +1283,10 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .clue-note { padding-left: 10px; padding-right: 10px; }
   .sheet { padding-left: 11px; padding-right: 11px; }
   .res-more .btn { font-size: 14px; }
+  /* a sentence that would need a third row here closes up its words where that saves the row (.s-close, set by
+     layoutScroll in game.js): less room between the words, and beside the text of the labels under them */
+  .scroll.s-close .wu { margin: 0 2px; }
+  .scroll.s-close .w-lab, .scroll.s-close .wu.show .w-lab { padding-left: 4px; padding-right: 4px; }
 }
 @media (max-width: 374.98px) {
   .rc-list .c-pic { display: none; }
@@ -1637,6 +1742,15 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .files { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   /* (a chapter of five files, the four case files and "Every noun", keeps one row) */
   .files.n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  /* (2.6: chapter 1's five files, four case files and "Every verb" with no case, stand in such a row. In a folder
+     of 143 px the stars a size smaller and Open a little narrower, as in a case's row of five (.cs-row), so that
+     Open stays inside the folder beside them; a stamp that does not fit beside them takes a line of its own) */
+  .files.n5 .folder { padding-left: 10px; padding-right: 10px; }
+  .files.n5 .f-foot { gap: 4px; flex-wrap: wrap; row-gap: 6px; }
+  .files.n5 .stars { gap: 1px; }
+  .files.n5 .stars svg { width: 20px; height: 20px; }
+  .files.n5 .f-go { padding: 4px 6px; }
+  .files.n5 .f-stamp { width: min-content; min-width: 58px; margin-left: auto; padding: 3px 4px 2px; }
   .folder { min-height: 176px; }
   .f-ch { display: none; }
 }
@@ -1920,6 +2034,25 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
   .b-next::after, .clue-btn.nudge::after { display: none; }
   .folder.next::after { animation: none; opacity: .7; }
+}
+/* 2.6: the one-gap chart beside a wide screen's desk shows the persons' short names; a narrow Notebook keeps
+   three columns of forms in its width */
+@media (min-width: 600px) {
+  .vc-lab { display: inline; }
+}
+@media (max-width: 374.98px) {
+  .vchart th { font-size: 14px; }
+  .vchart td { font-size: 20px; }
+  .rc-t.n3 td, .rc-t.n3 thead th { padding-left: 3px; padding-right: 2px; }
+  .rc-t.n3 td { font-size: var(--rc-fs, 17px); }
+  .rc-t tbody th { padding-left: 5px; padding-right: 3px; border-left-width: 6px; font-size: 13.5px; }
+}
+@media (max-height: 659.98px) {
+  .vchart th, .vchart td { padding-top: 1px; padding-bottom: 1px; }
+  .vchart td { line-height: 1.2; }
+}
+@media (min-width: 900px) {
+  .av-chs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 28px; }
 }
 /* ---------------------------------------------------------------- players */
 /* The screens of js/players.js, which the games of the site share: the start screen (who is on the case),

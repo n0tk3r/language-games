@@ -332,9 +332,17 @@
     for (var k in save.seen) { if (save.seen[k]) { return true; } }
     return false;
   }
-  /* the file the Inspector suggests next */
+  /* the file the Inspector suggests next: (2.6) the first file of the class's own chapter without a star,
+     then the first without a star in book order, then the first under 3 stars, then the first without its ribbon.
+     So a class on chapter 5 is sent to chapter 5's files first, not to a new file of an earlier chapter. */
+  function ownFirst() {
+    var c = player ? +player.chapter : 0;
+    for (var i = 0; i < FILES.length; i++) { if (fileChapter(FILES[i]) === c && !save.stars[FILES[i].id]) { return FILES[i]; } }
+    return null;
+  }
   function nextFile() {
-    var i;
+    var i, o = ownFirst();
+    if (o) { return o; }
     for (i = 0; i < FILES.length; i++) { if (!save.stars[FILES[i].id]) { return FILES[i]; } }
     for (i = 0; i < FILES.length; i++) { if (save.stars[FILES[i].id] < 3) { return FILES[i]; } }
     for (i = 0; i < FILES.length; i++) { if (!save.solo[FILES[i].id]) { return FILES[i]; } }
@@ -355,7 +363,7 @@
   var UNITS = {};          /* chapter -> the unit as the game uses it */
   var FILE_CH = {};        /* file id -> the chapter of its unit */
   var CHARTS = [];         /* the charts of the casebook, merged by id (later chapters win) */
-  var BOOK = { units: [], locked: [], ahead: 0, failed: [], nouns: 0, course: null };
+  var BOOK = { units: [], locked: [], ahead: 0, failed: [], nouns: 0, verbs: 0, course: null };
   function chapterInfo(n) { var c = C.chapters && C.chapters[String(n)]; return c && typeof c === "object" ? c : { title: "", short: "" }; }
   /* the units of courses.js whose chapter is first to last, in book order */
   function unitsIn(first, last) {
@@ -416,8 +424,72 @@
   }
   function cleanFile(f) {
     if (!f || typeof f.id !== "string" || !ID_RE.test(f.id) || !Array.isArray(f.questions) || !f.questions.length || !Array.isArray(f.briefing) || !f.briefing.length) { return false; }
-    return f.questions.every(function (q) { return q && typeof q.id === "string" && Array.isArray(q.options) && q.options.length >= 2 && typeof q.answer === "string"; }) &&
+    return f.questions.every(cleanQuestion) &&
       f.briefing.every(function (b) { return b && typeof b.say === "string"; });
+  }
+  function cleanMethod(m) { return Array.isArray(m) && m.length && m.every(function (x) { return x && typeof x.title === "string" && typeof x.text === "string"; }) ? m : null; }
+  /* (2.5) Add-ons: more case files for a chapter whose unit is already written, in a file of their own
+     (js/units/ch03b.js) that sets CD_MORE["<chapter><letter>"] = { chapter, grade, files, wordList?, charts?,
+     jobs?, method? }. The chapter's entry in courses.js names it (more: ["js/units/ch03b.js"]), and it is loaded
+     with the unit (chapter 2 too, whose unit is CD_DATA). When the unit is built, every add-on of its chapter is
+     merged into it, in the order of their keys ("3b", then "3c"). An add-on adds and never replaces: its files
+     come after the unit's (one whose id is there already is left out), its jobs whose keys are new are added,
+     its charts whose ids are new are added, its word list is joined to the unit's (a group of the same title
+     gets the entries it lacks, in the order of the alphabet; an entry already in the list is not listed again),
+     and its method, where it has one, is the method of its own files. */
+  function moreOf(ch) {
+    var M = window.CD_MORE, out = [];
+    if (!M || typeof M !== "object") { return out; }
+    Object.keys(M).sort().forEach(function (k) { var a = M[k]; if (a && typeof a === "object" && +a.chapter === ch && Array.isArray(a.files)) { out.push(a); } });
+    return out;
+  }
+  function wordKey(it) { return String(it.la).replace(/\s+/g, " ").trim() + "|" + String(it.note || "").trim(); }
+  function abcKey(it) { var s = String(it.la).toLowerCase(); try { s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); } catch (e) { /* as it is */ } return s; }
+  function joinWords(a, b) {
+    if (!b || !Array.isArray(b.groups)) { return a; }
+    if (!a || !Array.isArray(a.groups)) { return b; }
+    var listed = {}, out = {}, k;
+    for (k in a) { if (own(a, k)) { out[k] = a[k]; } }
+    out.groups = a.groups.map(function (g) {
+      if (!g || typeof g !== "object") { return g; }
+      var c = {};
+      for (var x in g) { if (own(g, x)) { c[x] = g[x]; } }
+      c.items = arr(g.items).slice();
+      c.items.forEach(function (it) { if (it && typeof it.la === "string") { listed[wordKey(it)] = true; } });
+      return c;
+    });
+    b.groups.forEach(function (g) {
+      if (!g || typeof g !== "object") { return; }
+      var items = arr(g.items).filter(function (it) {
+        if (!it || typeof it.la !== "string" || own(listed, wordKey(it))) { return false; }
+        listed[wordKey(it)] = true;
+        return true;
+      });
+      if (!items.length) { return; }
+      var to = null;
+      out.groups.forEach(function (x) { if (!to && x && x.title === g.title) { to = x; } });
+      if (to) { to.items = to.items.concat(items).sort(function (p, q) { var s = abcKey(p), t = abcKey(q); return s < t ? -1 : (s > t ? 1 : 0); }); }
+      else { var c = {}; for (var y in g) { if (own(g, y)) { c[y] = g[y]; } } c.items = items; out.groups.push(c); }
+    });
+    return out;
+  }
+  function mergeMore(u) {
+    moreOf(u.chapter).forEach(function (a) {
+      var have = {}, ids = {}, k, method = cleanMethod(a.method);
+      u.files.forEach(function (f) { have[f.id] = true; });
+      arr(a.files).filter(cleanFile).forEach(function (f) {
+        if (own(have, f.id)) { return; }
+        have[f.id] = true;
+        u.files.push(f);
+        if (method) { u.methods[f.id] = method; }
+      });
+      if (a.jobs && typeof a.jobs === "object") {
+        for (k in a.jobs) { if (own(a.jobs, k) && !own(u.jobs, k)) { var j = cleanJob(k, a.jobs[k]); if (j) { u.jobs[k] = j; } } }
+      }
+      u.charts.forEach(function (c) { ids[c.id] = true; });
+      arr(a.charts).forEach(function (c) { var x = chartFrom(c, u.chapter); if (x && !own(ids, x.id)) { ids[x.id] = true; u.charts.push(x); } });
+      if (a.wordList && Array.isArray(a.wordList.groups)) { u.wordList = joinWords(u.wordList, a.wordList); }
+    });
   }
   /* the unit of a chapter as the game uses it (null: its data is missing or cannot be read) */
   function unitOf(entry) {
@@ -431,11 +503,13 @@
       if (!raw || typeof raw !== "object" || !Array.isArray(raw.files)) { return null; }
       u = { chapter: ch, grade: +entry.grade, title: cleanText(raw.title) || chapterInfo(ch).short || "", jobs: {}, method: null, charts: [], wordList: null, files: [], builtIn: false };
       if (raw.jobs && typeof raw.jobs === "object") { for (k in raw.jobs) { if (own(raw.jobs, k)) { var j = cleanJob(k, raw.jobs[k]); if (j) { u.jobs[k] = j; } } } }
-      if (Array.isArray(raw.method) && raw.method.length && raw.method.every(function (m) { return m && typeof m.title === "string" && typeof m.text === "string"; })) { u.method = raw.method; }
+      if (cleanMethod(raw.method)) { u.method = raw.method; }
       arr(raw.charts).forEach(function (c) { var x = chartFrom(c, ch); if (x) { u.charts.push(x); } });
       if (raw.wordList && Array.isArray(raw.wordList.groups)) { u.wordList = raw.wordList; }
       u.files = raw.files.filter(cleanFile);
     }
+    u.methods = {};
+    mergeMore(u);
     if (!u.files.length) { return null; }
     UNITS[ch] = u;
     return u;
@@ -463,13 +537,15 @@
     s.src = src;
     document.head.appendChild(s);
   }
+  /* (an entry's add-ons, more: ["js/units/ch03b.js"], load with its unit; chapter 2 has add-ons and no src) */
   function loadUnits(entries, done) {
     var waiting = 1;
     function one() { waiting--; if (waiting === 0) { done(); } }
     entries.forEach(function (e) {
-      if (!e.src || UNITS[+e.chapter] || (window.CD_UNITS && own(window.CD_UNITS, String(e.chapter)))) { return; }
-      waiting++;
-      loadScript(String(e.src), one);
+      if (UNITS[+e.chapter]) { return; }
+      var list = e.src && !(window.CD_UNITS && own(window.CD_UNITS, String(e.chapter))) ? [String(e.src)] : [];
+      arr(e.more).forEach(function (m) { if (typeof m === "string" && /^js\/units\/[A-Za-z0-9_-]+\.js$/.test(m)) { list.push(m); } });
+      list.forEach(function (src) { waiting++; loadScript(src, one); });
     });
     one();
   }
@@ -482,53 +558,109 @@
      file "Every noun": ten questions a round on the forms of the nouns of the book up to that chapter, drawn anew
      for every round (js/noundrill.js, CD_NOUN_DRILL, over the noun table js/nouns.js, CD_NOUNS). A chapter
      whose case files are not written yet has this file alone: a unit of its own, which is not kept in UNITS.
-     The two scripts are asked for when a casebook opens, with the unit files. Without them the game is the
+     (2.6) The "Every verb" drill (js/verbdrill.js, CD_VERB_DRILL, over the verb table js/verbs.js, CD_VERBS) is
+     added the same way, after "Every noun", in the chapters it has a file for (CD_VERB_DRILL.files: 1, 4 and 5
+     in 2.6); chapter 1, which has no noun to drill, has "Every verb" alone. Its file carries verbDrill where the
+     noun drill's carries nounDrill. And js/charts-cd.js (CD_ROW_CHARTS) holds the Notebook's charts of verbs,
+     neuters and adjectives, a copy of Row the Endings' own.
+     The five scripts are asked for when a casebook opens, with the unit files. Without them the game is the
      one it was: the case files alone, and no list of nouns in the Notebook. */
   function drill() {
     var nd = window.CD_NOUN_DRILL;
     return nd && window.CD_NOUNS && typeof nd.file === "function" && typeof nd.draw === "function" ? nd : null;
   }
+  function vdrill() {
+    var vd = window.CD_VERB_DRILL;
+    return vd && window.CD_VERBS && typeof vd.file === "function" && typeof vd.draw === "function" ? vd : null;
+  }
   function loadDrill(done) {
-    var waiting = 2;
+    var waiting = 5;
     function one() { waiting--; if (waiting === 0) { done(); } }
     loadScript("js/nouns.js", one);
     loadScript("js/noundrill.js", one);
+    loadScript("js/verbs.js", one);
+    loadScript("js/verbdrill.js", one);
+    loadScript("js/charts-cd.js", one);
   }
-  /* a round of a drill file: ten questions, drawn anew (null: the drill has none to give) */
+  /* (2.6) A question of a file is whole: an id, two answers or more, the answer's key; and where it has a chart
+     as its evidence (the one-gap chart of the verb drill), a chart the game can draw: six rows, each with its
+     person, its English pronoun and its form, exactly one row empty, and the empty row's form the label of the
+     right answer. */
+  var CHART_P = ["1s", "2s", "3s", "1p", "2p", "3p"];
+  function cleanChart(ch, q) {
+    if (!ch || typeof ch !== "object" || typeof ch.title !== "string" || !ch.title || !Array.isArray(ch.rows) || ch.rows.length !== 6) { return false; }
+    var gaps = 0, gapForm = "", ok = ch.rows.every(function (r, i) {
+      if (!r || r.p !== CHART_P[i] || typeof r.who !== "string" || !r.who || typeof r.form !== "string" || !r.form) { return false; }
+      if (r.gap === true) { gaps++; gapForm = r.form; }
+      return true;
+    });
+    if (!ok || gaps !== 1) { return false; }
+    var right = null;
+    q.options.forEach(function (o) { if (o && o.k === q.answer) { right = o; } });
+    return !!right && right.label === gapForm;
+  }
+  function cleanQuestion(q) {
+    return !!q && typeof q.id === "string" && Array.isArray(q.options) && q.options.length >= 2 && typeof q.answer === "string" && (q.chart === undefined || cleanChart(q.chart, q));
+  }
+  /* a round of a drill file: ten questions, drawn anew (null: the drill has none to give). A question that is
+     not whole is left out of the round, alone: the file and the rest of its round stay. */
   function drillRound(file) {
-    var nd = drill(), qs = null;
-    if (!nd || !file || !file.nounDrill) { return null; }
-    try { qs = nd.draw(file.nounDrill.chapter, file.nounDrill.count); } catch (e) { qs = null; }
-    return Array.isArray(qs) && qs.length && cleanFile({ id: file.id, questions: qs, briefing: file.briefing }) ? qs : null;
+    var spec = file ? (file.verbDrill || file.nounDrill) : null, d = file && file.verbDrill ? vdrill() : drill(), qs = null;
+    if (!d || !spec) { return null; }
+    try { qs = d.draw(spec.chapter, spec.count); } catch (e) { qs = null; }
+    if (!Array.isArray(qs)) { return null; }
+    qs = qs.filter(cleanQuestion);
+    return qs.length && cleanFile({ id: file.id, questions: qs, briefing: file.briefing }) ? qs : null;
   }
   /* the drill file of a chapter, with a first set of questions, so that it is a whole file like any other */
   function drillFile(nd, chapter, grade, n) {
     var f = null;
     try { f = nd.file(chapter, grade, n); } catch (e) { f = null; }
-    if (!f || !f.nounDrill || typeof f.id !== "string") { return null; }
+    if (!f || !(f.nounDrill || f.verbDrill) || typeof f.id !== "string") { return null; }
     f.questions = drillRound(f) || [];
     return cleanFile(f) ? f : null;
   }
+  /* (2.6) a class on chapter 1, the first of its course, whose units begin later (chapter 2): chapter 1 has its
+     "Every verb" file, so no unit is opened ahead of the class (casebookPlan does not know the drill: it is
+     asked here, once the scripts are in) */
+  function planOwn(plan, p) {
+    var vd = vdrill(), c = +p.chapter, f = null, co = plan.course || gradeChapters(p.grade);
+    if (!plan.ahead || !vd || !co || c < co.first || c > co.last) { return plan; }
+    try { f = vd.file(c, co.grade, 1); } catch (e) { f = null; }
+    if (!f || !f.verbDrill) { return plan; }
+    return { open: [], locked: plan.open.concat(plan.locked).sort(function (a, b) { return a.chapter - b.chapter; }), ahead: 0, course: plan.course };
+  }
   /* The units of a casebook with the drill files in them, for the chapters of its course (plan.course). A
      chapter whose case files could not be opened gets none: the home says that its files are missing.
-     Returns the last chapter whose nouns are in (0: no drill), for the list of nouns in the Notebook. The
-     files are those of the course's grade (an 8th grader on chapter 5 has the same file as a 6th grader:
-     its briefing names the grades before the course's, never the player's). */
+     Returns the last chapter whose nouns are in (0: no drill), for the list of nouns in the Notebook; the last
+     chapter whose verbs are in goes to plan.verbs (0: none). The files are those of the course's grade (an 8th
+     grader on chapter 5 has the same file as a 6th grader: its briefing names the grades before the course's,
+     never the player's). In a chapter, "Every noun" comes first, then "Every verb". */
   function addDrill(units, plan, failed, p) {
-    var nd = drill(), gc = plan.course || gradeChapters(p.grade);
-    if (!nd || !gc) { return 0; }
+    var nd = drill(), vd = vdrill(), gc = plan.course || gradeChapters(p.grade);
+    plan.verbs = 0;
+    if ((!nd && !vd) || !gc) { return 0; }
     var last = Math.min(Math.max(+p.chapter || 0, plan.ahead || 0), gc.last), c, any = false;
     for (c = gc.first; c <= last; c++) {
       if (failed.indexOf(c) >= 0) { continue; }
-      var u = null, i;
+      var u = null, i, add = [];
       for (i = 0; i < units.length; i++) { if (units[i].chapter === c) { u = units[i]; } }
-      /* (a unit is built once and kept: its drill file is added once) */
-      if (u && u.files.some(function (x) { return !!x.nounDrill; })) { any = true; continue; }
-      var f = drillFile(nd, c, gc.grade, (u ? u.files.length : 0) + 1);
-      if (!f) { continue; }   /* chapter 1 has no noun to drill */
-      any = true;
-      if (u) { u.files = u.files.concat([f]); }
-      else { units.push({ chapter: c, grade: gc.grade, title: chapterInfo(c).short || "", jobs: {}, method: null, charts: [], wordList: null, files: [f], builtIn: false, drill: true }); }
+      /* (a unit is built once and kept: its drill files are added once) */
+      var hasN = !!u && u.files.some(function (x) { return !!x.nounDrill; }), hasV = !!u && u.files.some(function (x) { return !!x.verbDrill; });
+      if (hasN) { any = true; }
+      if (hasV) { plan.verbs = c; }
+      var at = (u ? u.files.length : 0) + 1;
+      if (nd && !hasN) {
+        var f = drillFile(nd, c, gc.grade, at);
+        if (f) { any = true; add.push(f); at++; }   /* (chapter 1 has no noun to drill) */
+      }
+      if (vd && !hasV) {
+        var g = drillFile(vd, c, gc.grade, at);
+        if (g) { plan.verbs = c; add.push(g); }   /* (a chapter with no new verb grammar has none: 2 and 3) */
+      }
+      if (!add.length) { continue; }
+      if (u) { u.files = u.files.concat(add); }
+      else { units.push({ chapter: c, grade: gc.grade, title: chapterInfo(c).short || "", jobs: {}, method: null, charts: [], wordList: null, files: add, builtIn: false, drill: true }); }
     }
     units.sort(function (a, b) { return a.chapter - b.chapter; });
     return any ? last : 0;
@@ -536,7 +668,7 @@
   /* the casebook of the player on the case: its files, its jobs, its charts, its Notebook */
   function useCasebook(units, plan, failed, nouns, p) {
     var ids = {};
-    BOOK = { units: units, locked: plan.locked, ahead: plan.ahead, failed: failed, nouns: nouns || 0, course: plan.course || null };
+    BOOK = { units: units, locked: plan.locked, ahead: plan.ahead, failed: failed, nouns: nouns || 0, verbs: plan.verbs || 0, course: plan.course || null };
     FILES = []; FILE_CH = {}; JOBS = {};
     units.forEach(function (u) {
       u.files.forEach(function (f) { if (!ids[f.id]) { ids[f.id] = true; FILES.push(f); FILE_CH[f.id] = u.chapter; } });
@@ -552,15 +684,20 @@
     buildNotebook();
   }
   /* (2.3) the rogues of the casebook's grade (courses-cases.js: villains) and their pictures: the kit
-     (js/rogues.js) and the grade's own file; loaded with the units, in any order. A file that does not come
-     leaves its cases out (useCases), or their headers without pictures. */
+     (js/rogues.js) and the grade's files of pictures (courses-cases.js: art; without an entry, the grade's
+     js/rogues-g<grade>.js); loaded with the units, in any order. A file that does not come leaves its cases
+     out (useCases), or their headers without pictures. */
+  function artOf(g) {
+    var A = C.art, list = A && typeof A === "object" && own(A, String(g)) && Array.isArray(A[String(g)]) ? A[String(g)] : ["js/rogues-g" + Math.floor(+g) + ".js"];
+    return list.map(String).filter(function (src, i, all) { return /^js\/rogues-[A-Za-z0-9_-]+\.js$/.test(src) && all.indexOf(src) === i; });
+  }
   function loadCaseArt(g, done) {
-    var V = C.villains, src = window.CaseLogic && V && own(V, String(g)) ? String(V[String(g)]) : "", waiting = 3;
+    var V = C.villains, src = window.CaseLogic && V && own(V, String(g)) ? String(V[String(g)]) : "", art = artOf(g), waiting = art.length + 2;
     if (!/^js\/[A-Za-z0-9\/_-]+\.js$/.test(src)) { done(); return; }
     function one() { waiting--; if (!waiting) { done(); } }
     loadScript(src, one);
     loadScript("js/rogues.js", one);
-    loadScript("js/rogues-g" + Math.floor(+g) + ".js", one);
+    art.forEach(function (a) { loadScript(a, one); });
   }
   function openCasebook(p, done) {
     var plan = casebookPlan(p), waiting = 3;
@@ -568,6 +705,7 @@
       waiting--;
       if (waiting) { return; }
       var units = [], failed = [];
+      plan = planOwn(plan, p);
       plan.open.forEach(function (e) { var u = unitOf(e); if (u) { units.push(u); } else { failed.push(+e.chapter); } });
       var nouns = addDrill(units, plan, failed, p);
       useCasebook(units, plan, failed, nouns, p);
@@ -1018,6 +1156,11 @@
     /* still no room at the smallest size (ten pips, the streak and the music button on a 360 px phone):
        the gaps between the pips close up as well */
     if (size < 5 && gap > 2) { gap = 2; box.style.gap = "2px"; size = Math.floor((room - 4 - gap * (n - 1)) / n); }
+    /* (fifteen pips with the streak out on a 320 px phone: even that is not enough, and the gaps close to 1 px;
+       with the music button as well, 360 px wide, five pixels a pip and 1 px gaps are still wider than their
+       place, and there the pips stand side by side) */
+    if (size < 5 && gap > 1) { gap = 1; box.style.gap = "1px"; size = Math.floor((room - 4 - gap * (n - 1)) / n); }
+    if (size < 5 && gap > 0 && 5 * n + gap * (n - 1) > room) { gap = 0; box.style.gap = "0px"; size = Math.floor((room - 4) / n); }
     if (size < full) { box.style.setProperty("--pip", Math.max(5, size) + "px"); }
   }
   function midFile(f, extra) { setMid('<span class="tb-file"><b>File ' + numOf(f) + "</b>" + txt(extra || f.title) + "</span>"); }
@@ -1207,6 +1350,9 @@
      short for the screen (fitPlay: "opt-ab" on the cards; trimAnswered: "ask-ab" in the case note). A
      screen reader always gets the long one. */
   function shortOf(o) {
+    /* (2.6) an answer may carry its own short name (the verb drill's "3rd sg. imperfect" for "3rd person singular,
+       imperfect"): it is used the same way */
+    if (o && !o.latin && typeof o.short === "string" && o.short && o.short !== o.label) { return o.short; }
     var ki = o && !o.latin ? keyInfo(o.k) : null;
     return ki && ki.abbr && ki.abbr !== ki.name && o.label === ki.name && /\s/.test(String(ki.name)) ? String(ki.abbr) : "";
   }
@@ -1358,14 +1504,27 @@
   function layoutScroll() {
     var sc = desk.querySelector(".scroll");
     if (!sc || !sc.getClientRects().length) { return; }
-    sizeGap(sc);
-    var units = sc.querySelectorAll(".wu"), n = units.length, i, w = [];
+    var units = sc.querySelectorAll(".wu"), n = units.length, i;
+    function cutsNow() {
+      sizeGap(sc);
+      if (!n) { return []; }
+      var w = [], gap = parseFloat(getComputedStyle(units[0]).marginLeft) * 2 || 0;
+      for (var j = 0; j < n; j++) { w.push(Math.ceil(units[j].getBoundingClientRect().width + gap)); }
+      var cs = getComputedStyle(sc);
+      return rowCuts(w, sc.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0));
+    }
+    /* On the smallest phones a sentence that would need a third row closes up its words ("s-close": less room
+       between the words and beside their labels, css2-media.css), and keeps that only where it saves a row.
+       On a wider screen the class changes nothing, so it never stays there. */
+    sc.classList.remove("s-close");
+    var cuts = cutsNow();
     if (!n) { return; }
-    var gap = parseFloat(getComputedStyle(units[0]).marginLeft) * 2 || 0;
-    for (i = 0; i < n; i++) { w.push(Math.ceil(units[i].getBoundingClientRect().width + gap)); }
-    var cs = getComputedStyle(sc);
-    var avail = sc.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
-    var cuts = rowCuts(w, avail), key = "r" + cuts.join(",");
+    if (cuts.length >= 2) {
+      sc.classList.add("s-close");
+      var closer = cutsNow();
+      if (closer.length < cuts.length) { cuts = closer; } else { sc.classList.remove("s-close"); sizeGap(sc); }
+    }
+    var key = "r" + cuts.join(",");
     if (sc.getAttribute("data-rows") === key) { return; }
     var a = document.activeElement, hadFocus = !!(a && sc.contains(a));
     sc.setAttribute("data-rows", key);
@@ -1443,6 +1602,33 @@
       var wb = units[i].querySelector(".w"), hold = units[i].querySelector(".w-lab"), real = wb && q.words[+wb.getAttribute("data-word")] ? wordLabel(q.words[+wb.getAttribute("data-word")]) : null;
       if (hold && real) { hold.innerHTML = real.innerHTML; }
     }
+  }
+  /* (2.6) The one-gap chart of the verb drill (a question's chart: see cleanChart): the six forms of one verb in one
+     tense in Wheelock's layout (1st, 2nd, 3rd singular, then plural), each row headed by its English pronoun ("he /
+     she / it"; on a wide screen the short name too, "3rd sg."). One row is empty: its form is the answer, and the
+     row is nowhere in the page until the answer is in (fillChart drops it in). A real table with a caption and row
+     headers: a screen reader hears "I, 1st person singular" and the form, or "empty" in the row to fill. */
+  var VC_SHORT = { "1s": "1st sg.", "2s": "2nd sg.", "3s": "3rd sg.", "1p": "1st pl.", "2p": "2nd pl.", "3p": "3rd pl." };
+  function buildChart(ch) {
+    var wrap = el("div", "vchart-wrap"), tag = el("span", "ev-tag", "Evidence"), h = "";
+    tag.setAttribute("aria-hidden", "true");
+    wrap.appendChild(tag);
+    h += '<table class="vchart"><caption>' + rich(ch.title) + "</caption><tbody>";
+    ch.rows.forEach(function (r) {
+      var gap = r.gap === true;
+      h += "<tr" + (gap ? ' class="vc-gap"' : "") + '><th scope="row"><span class="vc-who">' + esc(r.who) + '</span><span class="vc-lab" aria-hidden="true">' + esc(VC_SHORT[r.p] || "") + '</span><span class="sr">, ' + esc(r.label || "") + "</span></th>" +
+        '<td lang="la">' + (gap ? '<span class="vc-slot"><span class="vc-q" aria-hidden="true">?</span><span class="sr" lang="en">empty: the form to find</span></span>' : '<span class="vc-f">' + esc(r.form) + "</span>") + "</td></tr>";
+    });
+    wrap.insertAdjacentHTML("beforeend", h + "</tbody></table>");
+    return wrap;
+  }
+  function fillChart(v, q) {
+    var td = v.querySelector(".vchart .vc-gap td"), row = null;
+    if (!td || !q.chart) { return; }
+    arr(q.chart.rows).forEach(function (r) { if (r && r.gap === true) { row = r; } });
+    if (!row) { return; }
+    td.innerHTML = '<span class="vc-f vc-fill drop">' + esc(row.form) + "</span>";
+    td.parentNode.classList.add("vc-filled");
   }
   /* His magnifying glass. When a clue talks about words of the sentence, the glass leaves his hand and
      visits them in the order he names them. It settles on the end of each word, because the ending is
@@ -2106,8 +2292,8 @@
   }
   /* the chart the Notebook opens with: the one of the class's chapter (the last of the casebook) */
   function homeChart() { return Math.max(0, CHARTS.length - 1); }
-  /* the method of a file: its unit's own, or the one of chapter 2 */
-  function methodOf(f) { var u = fileUnit(f); return u && u.method ? u.method : D.method; }
+  /* the method of a file: its add-on's own (2.5), its unit's, or the one of chapter 2 */
+  function methodOf(f) { var u = fileUnit(f); return u && u.methods && own(u.methods, f.id) ? u.methods[f.id] : (u && u.method ? u.method : D.method); }
   /* All nouns: every noun of the book up to the class's chapter (the nouns of the drill, js/noundrill.js),
      chapter by chapter, the latest first. A chapter's list opens and closes at its heading, a noun's whole
      table under its line; a table is built when it is first asked for, by the chart renderer above. Every
@@ -2210,6 +2396,208 @@
     }
     return row;
   }
+  /* (2.6) The charts of verbs, of the second declension's neuters and of the adjectives (chapters 1, 4 and 5):
+     Case Detective's own copy of Row the Endings' charts (js/charts-cd.js, CD_ROW_CHARTS), each in its chapter's
+     Notebook and in the later chapters' of the same course, as the noun charts are. A section of its own beside
+     the noun charts: tabs (the tenses in Wheelock's order: present, imperfect, future), each block of a chart a
+     table (Wheelock's six rows for a verb, the English pronoun under each row's name; the three genders side by
+     side for magnus), every form "stem|ending" with the ending in bold, and Test yourself as the noun chart has
+     it. It opens on the newest verb chart of the class's chapter (chapter 5: the imperfect). */
+  var nbRc = { i: 0, test: false, open: {} };
+  var RC_WHO = { "1s": "I", "2s": "you (sg.)", "3s": "he / she / it", "1p": "we", "2p": "you (pl.)", "3p": "they" };
+  function cleanRowChart(c) {
+    if (!c || typeof c.id !== "string" || !ID_RE.test(c.id) || !(+c.ch >= 1) || !Array.isArray(c.blocks) || !c.blocks.length) { return false; }
+    return c.blocks.every(function (b) {
+      return b && Array.isArray(b.cols) && b.cols.length && Array.isArray(b.rows) && b.rows.length && b.cols.every(function (x) { return x && typeof x.w === "string"; }) &&
+        b.rows.every(function (r) {
+          return r && typeof r.label === "string" && Array.isArray(r.cells) && r.cells.length === b.cols.length &&
+            r.cells.every(function (x) { return x && typeof x.f === "string" && typeof x.s === "string" && typeof x.e === "string" && x.s + x.e === x.f; });
+        });
+    });
+  }
+  /* the charts of the casebook's course from its first chapter to the last chapter on show, in the copy's order */
+  function rowCharts() {
+    var RC = window.CD_ROW_CHARTS, co = BOOK.course, hi = 0;
+    if (!RC || !Array.isArray(RC.charts) || !co) { return []; }
+    BOOK.units.forEach(function (u) { hi = Math.max(hi, u.chapter); });
+    return RC.charts.filter(function (c) { return cleanRowChart(c) && +c.ch >= co.first && +c.ch <= hi; });
+  }
+  var RCS = [];
+  function rcHome() {
+    var top = 0, at = 0;
+    RCS.forEach(function (c) { top = Math.max(top, +c.ch); });
+    for (var i = RCS.length - 1; i >= 0; i--) { if (+RCS[i].ch === top && (RCS[i].kind === "verb" || +RCS[at].ch !== top)) { at = i; } }
+    return at;
+  }
+  function rcWords(map, c, key) { var RC = window.CD_ROW_CHARTS, m = RC && RC[map]; return m && typeof m[c.id] === "string" ? rich(m[c.id]) : txt(c[key] || ""); }
+  /* the dictionary entries of a chart's columns, joined where they share a meaning (magnus, magna, magnum, large, great) */
+  function rcEntries(c) {
+    var by = [], b = c.blocks[0];
+    b.cols.forEach(function (x) {
+      var g = null;
+      by.forEach(function (y) { if (y.gloss === (x.gloss || "")) { g = y; } });
+      if (!g) { g = { gloss: x.gloss || "", list: [] }; by.push(g); }
+      if (x.entry && g.list.indexOf(x.entry) < 0) { g.list.push(x.entry); }
+    });
+    return by.map(function (g) { return '<span class="rc-e"><i lang="la">' + esc(g.list.join(", ")) + "</i>" + (g.gloss ? ", " + esc(g.gloss) : "") + "</span>"; }).join(" ");
+  }
+  function rowChartById(id) {
+    var RC = window.CD_ROW_CHARTS, out = null;
+    if (!id || !RC || !Array.isArray(RC.charts)) { return null; }
+    RC.charts.forEach(function (c) { if (c && c.id === id && cleanRowChart(c)) { out = c; } });
+    return out;
+  }
+  function rcSection() {
+    RCS = rowCharts();
+    if (!RCS.length) { return ""; }
+    var h = '<section class="nb-sec nb-rc"><h3 id="rcTitle"></h3>';
+    if (RCS.length > 1) {
+      h += '<div class="dc-tabs rc-tabs" role="group" aria-label="Charts of verbs and adjectives">';
+      RCS.forEach(function (c, i) { h += '<button type="button" class="dc-tab" data-rc="' + i + '" aria-pressed="false"><small>Ch. ' + (+c.ch) + "</small> <span class=\"rc-tt\">" + rcWords("titles", c, "title") + "</span></button>"; });
+      h += "</div>";
+    }
+    return h + '<p class="rc-sub" id="rcSub"></p><p class="rc-entry" id="rcEntry"></p>' +
+      '<div class="dc-opts"><button type="button" class="dc-switch" id="rcTest" data-rcsw="test" aria-pressed="false"><span class="dc-knob" aria-hidden="true"></span><span>Test yourself</span></button></div>' +
+      '<p class="dc-say" id="rcSay" hidden>' + esc(DC_TEST) + '</p><div class="rc-tables" id="rcTables"></div><p class="dc-note" id="rcNote"></p></section>';
+  }
+  function rcTable(c, b, bi) {
+    var verb = c.kind === "verb", latinCols = b.cols.every(function (x) { return x.entry && String(x.entry).split(/,\s*/)[0] === x.w; });
+    var rows = b.rows.filter(function (r) { return !r.voc || c.vocOn === true; });
+    var h = '<table class="decl rc-t' + (verb ? " rc-verb" : " rc-noun") + " n" + b.cols.length + (nbRc.test ? " is-test" : "") + '"><caption>' + txt(b.label) + "</caption>";
+    h += '<thead><tr><th scope="col"><span class="sr">' + (verb ? "Person" : "Case") + "</span></th>";
+    b.cols.forEach(function (x) { h += '<th scope="col"' + (latinCols ? ' lang="la"' : "") + ">" + (latinCols ? "<i>" + esc(x.w) + "</i>" : esc(x.w)) + "</th>"; });
+    h += "</tr></thead><tbody>";
+    rows.forEach(function (r) {
+      var who = verb && own(RC_WHO, r.k) ? RC_WHO[r.k] : "", ck = !verb && /^(nom|gen|dat|acc|abl|voc)[sp]$/.test(String(r.k)) ? String(r.k).slice(0, 3) : "";
+      h += '<tr class="' + (ck ? "c-" + ck : "rc-p") + '"><th scope="row"><span aria-hidden="true">' + esc(r.label) + (who ? '<small class="rc-who">' + esc(who) + "</small>" : "") + '</span><span class="sr">' + esc(r.name || r.label) + (who ? ", " + esc(who) : "") + "</span></th>";
+      r.cells.forEach(function (x, ci) {
+        var eye = '<span class="d-f" aria-hidden="true">' + declForm([x.s, x.e]) + "</span>", id = bi + "." + r.k + "." + ci, said = esc(x.f);
+        if (nbRc.test) {
+          var open = nbRc.open[id] === true, what = esc((r.name || r.label) + (b.cols.length > 1 ? ", " + x.w + (verb ? "" : "") : ""));
+          h += '<td lang="la"><button type="button" class="d-box' + (open ? " open" : "") + '" data-rcbox="' + esc(id) + '"' + (open ? ' aria-disabled="true"' : "") + ">" +
+            '<span class="sr" lang="en"' + (open ? " hidden" : "") + ">" + what + ', covered. Show the form.</span><span class="d-q" aria-hidden="true">?</span>' + eye +
+            '<span class="sr"' + (open ? "" : " hidden") + '><span lang="en">' + what + ": </span>" + said + "</span></button></td>";
+        } else { h += '<td lang="la">' + eye + '<span class="sr">' + said + "</span></td>"; }
+      });
+      h += "</tr>";
+    });
+    return h + "</tbody></table>";
+  }
+  function rcShow() {
+    var box = $("rcTables"), c = RCS[nbRc.i] || RCS[0], i;
+    if (!box || !c) { return; }
+    var tabs = nbPages.querySelectorAll("[data-rc]");
+    for (i = 0; i < tabs.length; i++) { tabs[i].setAttribute("aria-pressed", RCS[+tabs[i].getAttribute("data-rc")] === c ? "true" : "false"); }
+    $("rcTitle").innerHTML = rcWords("titles", c, "title");
+    $("rcSub").innerHTML = txt(c.sub || "");
+    $("rcEntry").innerHTML = rcEntries(c);
+    $("rcNote").innerHTML = rcWords("notes", c, "note");
+    var sw = $("rcTest"), say = $("rcSay");
+    if (sw) { sw.setAttribute("aria-pressed", nbRc.test ? "true" : "false"); }
+    if (say) { say.hidden = !nbRc.test; }
+    box.classList[nbRc.test ? "add" : "remove"]("test");
+    box.innerHTML = c.blocks.map(function (b, bi) { return rcTable(c, b, bi); }).join("");
+    fitRcTables();
+  }
+  /* (as a noun's table in All nouns: a chart's table is never wider than the Notebook; its cells close up,
+     then the forms step down in size, 18 to 14 px) */
+  function fitRcTables() {
+    var box = $("rcTables"), i = 0;
+    if (!box) { return; }
+    var ts = box.querySelectorAll("table");
+    function wide() { for (var k = 0; k < ts.length; k++) { if (ts[k].offsetWidth > box.clientWidth + 1) { return true; } } return false; }
+    box.style.removeProperty("--rc-fs");
+    box.classList.remove("close");
+    if (!box.clientWidth) { return; }
+    if (wide()) { box.classList.add("close"); }
+    while (wide() && i < AN_SIZES.length) { box.style.setProperty("--rc-fs", AN_SIZES[i++] + "px"); }
+  }
+  function rcChart(i) { if (!RCS[i] || i === nbRc.i) { return; } nbRc.i = i; nbRc.open = {}; rcShow(); }
+  function rcSwitch() { nbRc.test = !nbRc.test; nbRc.open = {}; rcShow(); }
+  function rcOpen(btn) {
+    var id = btn.getAttribute("data-rcbox"), sr = btn.querySelectorAll(".sr");
+    if (!nbRc.test || nbRc.open[id] === true) { return; }
+    nbRc.open[id] = true;
+    btn.classList.add("open");
+    btn.setAttribute("aria-disabled", "true");
+    if (sr.length === 2) { sr[0].hidden = true; sr[1].hidden = false; announce(sr[1].textContent); }
+  }
+  /* (2.6) All verbs: every verb of the "Every verb" drill up to the last chapter whose verbs are in (BOOK.verbs),
+     chapter by chapter, the latest first, built like All nouns: a chapter's list opens at its heading, a verb's
+     forms under its line (each tense the class knows, Wheelock's six rows, with the English; then the
+     imperative and the infinitive). A verb the drill does not ask (salveō) has its line without forms. */
+  function verbGroups() {
+    var vd = vdrill(), out = [];
+    if (!vd || !BOOK.verbs || typeof vd.groups !== "function" || typeof vd.table !== "function") { return out; }
+    try { out = arr(vd.groups(BOOK.verbs)).filter(function (g) { return g && Array.isArray(g.verbs) && g.verbs.length && +g.chapter >= 1; }); } catch (e) { out = []; }
+    return out;
+  }
+  function verbsHtml() {
+    var groups = verbGroups(), h = "";
+    if (!groups.length) { return ""; }
+    h += '<section class="nb-sec nb-verbs span"><h3>All verbs</h3><p>Every verb of Wheelock’s Latin up to chapter ' + BOOK.verbs + '. Tap a verb to see its forms.</p><div class="av-chs">';
+    groups.forEach(function (g) {
+      var ch = +g.chapter, short = chapterInfo(ch).short, list = g.verbs.filter(function (x) { return x && typeof x.id === "string" && ID_RE.test(x.id); }), n = list.length, id = "avCh" + ch;
+      h += '<div class="av-ch"><h4 class="av-chh"><button type="button" class="av-chb" data-avch="' + ch + '" aria-expanded="false" aria-controls="' + id + '"><b>Chapter ' + ch + "</b>" +
+        (short ? '<span class="av-cht">' + rich(short) + "</span>" : "") + '<span class="av-n">' + n + (n === 1 ? " verb" : " verbs") + "</span>" + icon("next", "ic av-arrow") + '</button></h4><ul class="av-list" id="' + id + '" hidden>';
+      list.forEach(function (x) {
+        var line = '<span class="av-e"><i lang="la">' + esc(x.entry) + "</i>, " + esc(x.meaning) + "</span>";
+        h += '<li class="av-item">' + (x.drill ? '<button type="button" class="av-verb" data-av="' + esc(x.id) + '" aria-expanded="false" aria-controls="avT-' + esc(x.id) + '">' + line + icon("next", "ic av-arrow") +
+          '</button><div class="av-panel" id="avT-' + esc(x.id) + '" role="group" aria-label="The forms of ' + esc(x.word) + '" hidden></div>' : '<p class="av-verb av-only">' + line + "</p>") + "</li>";
+      });
+      h += "</ul></div>";
+    });
+    return h + "</div></section>";
+  }
+  function verbTable(id) {
+    var vd = vdrill(), t = null, h = "";
+    try { t = vd ? vd.table(id, BOOK.verbs) : null; } catch (e) { t = null; }
+    if (!t || !Array.isArray(t.tenses)) { return ""; }
+    t.tenses.forEach(function (tn) {
+      if (!tn || !Array.isArray(tn.rows) || tn.rows.length !== 6) { return; }
+      h += '<table class="decl rc-t rc-verb av-t"><caption>' + esc(upFirst(tn.name)) + "</caption><tbody>";
+      tn.rows.forEach(function (r) {
+        h += '<tr class="rc-p"><th scope="row">' + esc(r.who) + '<span class="sr">, ' + esc(r.label) + '</span></th><td><span lang="la" class="av-f">' + esc(r.form) + '</span><small class="av-en">' + esc(r.en) + "</small></td></tr>";
+      });
+      h += "</tbody></table>";
+    });
+    if (t.imp && t.imp.sg) { h += '<p class="av-line">Imperative: <i lang="la">' + esc(t.imp.sg) + "</i>" + (t.imp.pl ? ', <i lang="la">' + esc(t.imp.pl) + "</i>" : "") + (t.imp.en ? ", “" + esc(t.imp.en) + "”" : "") + "</p>"; }
+    if (t.inf && t.inf.form) { h += '<p class="av-line">Infinitive: <i lang="la">' + esc(t.inf.form) + "</i>" + (t.inf.en ? ", “" + esc(t.inf.en) + "”" : "") + "</p>"; }
+    return h + arr(t.lines).map(function (s) { return '<p class="av-line">' + rich(s) + "</p>"; }).join("");
+  }
+  function verbOpen(btn, open) {
+    var panel = $(btn.getAttribute("aria-controls"));
+    if (!panel) { return; }
+    if (open && !panel.firstChild) { panel.innerHTML = verbTable(btn.getAttribute("data-av")); }
+    if (open && !panel.firstChild) { return; }
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    panel.hidden = !open;
+  }
+  /* the verb of the question on the desk, in a round of the verb drill (its questions are "v-<verb>-<kind>-<cell>") */
+  function deskVerb() {
+    var q = view === "play" && R && R.file && R.file.verbDrill && R.cur ? R.cur.q : null;
+    var m = q ? /^v-(ch\d\d-[a-z]+)-/.exec(String(q.id)) : null;
+    return m ? m[1] : "";
+  }
+  function verbsReset() {
+    var sec = nbPages.querySelector(".nb-verbs"), i;
+    if (!sec) { return null; }
+    var chs = sec.querySelectorAll(".av-chb"), open = sec.querySelectorAll('[data-av][aria-expanded="true"]'), was = sec.querySelectorAll(".av-item.now");
+    for (i = 0; i < open.length; i++) { verbOpen(open[i], false); }
+    for (i = 0; i < was.length; i++) {
+      was[i].classList.remove("now");
+      var tag = was[i].querySelector(".av-now");
+      if (tag) { tag.parentNode.removeChild(tag); }
+    }
+    var id = deskVerb(), row = id ? sec.querySelector('[data-av="' + selEsc(id) + '"]') : null;
+    var first = row ? row.closest(".av-ch").querySelector(".av-chb") : chs[0];
+    for (i = 0; i < chs.length; i++) { nounChapter(chs[i], chs[i] === first); }
+    if (row) {
+      row.parentNode.classList.add("now");
+      row.querySelector(".av-e").insertAdjacentHTML("beforeend", ' <span class="av-now">On the desk now</span>');
+    }
+    return row;
+  }
   function nbCard(c, ofCase) {
     var pk = ofCase || null;
     return '<li class="nb-case c-' + c.key + (pk ? "" : " no-pic") + '">' + (pk ? pic("c-" + pk, "c-pic") : "") + '<div class="nb-ct"><span class="chip c-' + c.key + '">' + esc(c.name) + "</span>" +
@@ -2239,6 +2627,8 @@
         '<p class="dc-masc" id="dcMasc" hidden></p><button type="button" class="dc-switch" id="dcTest" data-decl="test" aria-pressed="false"><span class="dc-knob" aria-hidden="true"></span><span>Test yourself</span></button></div>' +
         '<p class="dc-say" id="dcSay" hidden>' + esc(DC_TEST) + '</p><div class="dc-table" id="dcTable"></div><p class="dc-base" id="dcBase"></p><div class="dc-foot" id="dcFoot"></div></section>';
     }
+    /* (2.6) the charts of verbs and adjectives, beside the noun charts */
+    h += rcSection();
     h += '<section class="nb-sec nb-how"><h3>The detective method</h3><ol class="nb-method">';
     var meth = D.method;
     BOOK.units.forEach(function (u) { if (u.method) { meth = u.method; } });
@@ -2266,6 +2656,7 @@
     h += galleryHtml();
     /* every noun of the book so far, each with its whole table (the nouns of the drill) */
     h += nounsHtml();
+    h += verbsHtml();
     h += '<section class="nb-sec nb-notes' + (MUSIC ? "" : " span") + '"><h3>Field notes</h3><p>' + esc(D.inspector.nameNote) + '</p><ul class="nb-tips"><li>' + esc(L.glossHint) + "</li><li>Clues never cost stars. Ask as often as you like.</li>" +
       '<li class="kb-tip">On a keyboard: <kbd>1</kbd> to <kbd>4</kbd> answer, <kbd>Enter</kbd> continues, <kbd>C</kbd> asks for a clue, <kbd>N</kbd> opens this Notebook and <kbd>M</kbd> turns the sound effects on or off.</li></ul></section>';
     if (MUSIC) {
@@ -2288,6 +2679,8 @@
     nbPages.setAttribute("aria-label", "Notebook pages");
     nbDecl.chart = homeChart(); nbDecl.model = 0; nbDecl.shown = ""; nbDecl.chips = "";
     declShow();
+    nbRc.i = rcHome(); nbRc.test = false; nbRc.open = {};
+    rcShow();
     syncMusic();
   }
   function setInert(on) {
@@ -2305,11 +2698,15 @@
     hideGloss();
     nbDecl.chart = homeChart(); nbDecl.model = 0; nbDecl.adj = false; nbDecl.test = false; nbDecl.open = {};
     declShow();
-    var noun = nounsReset();
+    nbRc.i = rcHome(); nbRc.test = false; nbRc.open = {};
+    rcShow();
+    var noun = nounsReset(), verb = verbsReset();
+    noun = noun || verb;
     nb.classList.add("open");
     nb.setAttribute("aria-hidden", "false");
     nbScrim.hidden = false;
     setInert(true);
+    fitRcTables();
     nbPages.scrollTop = 0;
     /* in a round of the noun drill the Notebook opens at the noun on the desk (a keyboard starts there too) */
     if (noun) { nbPages.scrollTop = Math.max(0, Math.round(noun.getBoundingClientRect().top - nbPages.getBoundingClientRect().top) - 64); }
@@ -2503,6 +2900,18 @@
     if (!p) { lead = ""; choosePlayers(); return; }
     if (player && player.id === p.id && (player.grade !== p.grade || player.chapter !== p.chapter) && !busy) { startPlayer(p, true); }
   }
+  /* (2.6) his line, once for each player who has played before: the "Every verb" file of the class's chapter (or of
+     the last chapter before it that has one) is new. Not to a player who has won stars in an "Every verb" file. */
+  function newVerbLine() {
+    var H = CL.home || {}, s = Array.isArray(H.verbs) ? H.verbs[0] : H.verbs, f = null;
+    if (!s || !player || !BOOK.verbs || hasFlag("news:verbs")) { return ""; }
+    if (FILES.some(function (x) { return x.verbDrill && save.stars[x.id]; })) { return ""; }
+    FILES.forEach(function (x) { if (x.verbDrill && fileChapter(x) === BOOK.verbs) { f = x; } });
+    if (!f) { return ""; }
+    setFlag("news:verbs");
+    persist();
+    return fill(s, { chapter: BOOK.verbs });
+  }
   /* his line on a casebook of "Every noun" files alone: the case files of its course are on their way */
   function soonLine() {
     var H = CL.home || {}, s = Array.isArray(H.soon) ? H.soon[0] : H.soon;
@@ -2530,6 +2939,8 @@
     if (cs) {
       try { sug = CASES.suggest(CB.plan, save, paused); } catch (e) { sug = null; }
       if (sug && sug.kind === "knock") { knockC = caseById(sug["case"]); nf = null; }
+      /* (2.6: a ribbon to win is a file without a star of the class's own chapter first, then book order) */
+      else if (sug && sug.kind === "ribbon" && ownFirst() && shownFile(ownFirst())) { nf = ownFirst(); }
       else if (sug && sug.file && fileById(sug.file)) { nf = fileById(sug.file); }
       else if (nf && !shownFile(nf)) { nf = null; FILES.forEach(function (f) { if (shownFile(f)) { nf = f; } }); }
     }
@@ -2577,14 +2988,18 @@
        an earlier chapter, one of Latin IB) has the drill files alone, and the note says that. (A chapter whose
        files could not be opened has files: the line above says so. So has a course whose unit files could not
        be opened: its "Every noun" files alone are no sign that it has no case files.) */
-    var drillOnly = any && !FILES.some(function (f) { return !f.nounDrill; });
+    var drillOnly = any && !FILES.some(function (f) { return !f.nounDrill && !f.verbDrill; });
     if (!BOOK.ahead && any && BOOK.failed.indexOf(player.chapter) < 0) {
-      if (drillOnly && !BOOK.failed.length && BOOK.course && BOOK.course.course) {
+      if (drillOnly && !BOOK.failed.length && !BOOK.locked.length && BOOK.course && BOOK.course.course) {
         h += '<p class="ch-note cb-none">' + esc(BOOK.course.course) + " has no case files yet. For now, each of its chapters has an “" + txt(FILES[0].title) + "” file.</p>";
       }
       else if (!classUnit) { h += '<p class="ch-note cb-none">Chapter ' + player.chapter + " has no case files yet. These are the chapters before it.</p>"; }
       else if (classGroup.drill) {
-        h += '<p class="ch-note cb-none">Chapter ' + player.chapter + " has only its “" + txt(classGroup.files[0].title) + "” file so far." + (groups.length > 1 ? " The other files are from the chapters before it." : "") + "</p>";
+        /* (2.6) "only its “Every noun” file", or with "Every verb" beside it: "only its practice files so far: ..." */
+        /* (American style: the period of the sentence goes inside the closing quote) */
+        var dn = classGroup.files.map(function (f) { return "“" + txt(f.title) + "”"; });
+        h += '<p class="ch-note cb-none">Chapter ' + player.chapter + (dn.length > 1 ? " has only its practice files so far: " + dn.slice(0, -1).join(", ") + " and " + dn[dn.length - 1].replace(/”$/, ".”") : " has only its " + dn[0] + " file so far.") +
+          (groups.length > 1 ? " The other files are from the chapters before it." : "") + "</p>";
       }
     }
     groups.forEach(function (u) {
@@ -2627,7 +3042,7 @@
 
     var lines, moods, caseKind = "", hl = null;
     /* (a casebook of "Every noun" files alone counts them by their name: it has no case files, as its note says) */
-    var kindOf = drillOnly ? "“" + esc(FILES[0].title) + "” file" : "case file";
+    var kindOf = drillOnly ? (FILES.every(function (f) { return f.title === FILES[0].title; }) ? "“" + esc(FILES[0].title) + "” file" : "practice file") : "case file";
     var map = { stars: total, max: max, count: countWord(FILES.length), files: FILES.length === 1 ? kindOf + " is" : kindOf + "s are", theFirst: FILES.length === 1 ? "it" : "the first", nextN: nf ? numOf(nf) : "", nextCh: nf ? fileChapter(nf) : "", nextTitle: nf ? nf.title : "", rank: rank.title };
     if (!any) { var fl = CL.home && CL.home.failed; lines = [fill((Array.isArray(fl) ? fl[0] : fl) || "I cannot open these case files right now. Reload the page to try again.", { chapters: BOOK.failed.join(" and ") })]; moods = ["think"]; }
     else if (cs && (hl = caseHomeLines(sug, first, rank))) { lines = hl.lines; moods = hl.moods; caseKind = hl.kind; }
@@ -2637,7 +3052,7 @@
     /* (2.4) a casebook of "Every noun" files alone (Latin IB, Latin III): their case files are on their way, he
        says before his last line; and on the last chapter of the grade with every file solved, the offer to
        move up (or in the last grade his line alone) comes last */
-    if (any && !caseKind && drillOnly && !BOOK.ahead && !BOOK.failed.length) {
+    if (any && !caseKind && drillOnly && !BOOK.ahead && !BOOK.failed.length && !BOOK.locked.length) {
       var soon = soonLine();
       if (soon) { lines.splice(lines.length - 1, 0, soon); moods.splice(lines.length - 2, 0, "point"); }
     }
@@ -2655,6 +3070,9 @@
       lines = [said.line].concat(hello ? lines.slice(1) : lines);
       moods = [said.mood].concat(hello ? moods.slice(1) : moods);
     } else if (greeted && lines.length > 1) { lines = lines.slice(-1); moods = moods.slice(-1); }
+    /* (2.6) once for each player: a new "Every verb" file, before his last line */
+    var nv = any && !first && !done ? newVerbLine() : "";
+    if (nv) { lines.splice(lines.length - 1, 0, nv); moods.splice(lines.length - 2, 0, "point"); }
     greeted = true;
     var nextEl = (up && up.next ? v.querySelector(".mv-up") : null) || v.querySelector(".cs-case.due .cs-head") || v.querySelector(".folder.next");
     runSequence(lines, moods, function (n) { if (n === lines.length - 1 && nextEl) { lookAtNode(nextEl, 2000); } });
@@ -3043,6 +3461,17 @@
           '<span class="end-ex"><i lang="la">' + esc(it.example) + "</i>" + txt(it.meaning) + "</span>" + (oneHook ? "" : '<span class="end-hook">' + txt(it.hook) + "</span>") + "</div>";
       });
       h += "</div>" + (oneHook ? '<p class="rc-all">' + txt(first.hook) + "</p>" : "");
+    } else if (rc.kind === "signs") {
+      /* (2.6) the "Every verb" file: the tense signs of its chapter (chapter 5: -bā- and -bi-), each with its tense,
+         an example and its endings; a tense with no sign (the present, the present of sum) has none on its card,
+         and the heading names the tense */
+      var signed = rc.items.filter(function (it) { return it && it.sign; }).length;
+      h += '<h2 class="rc-h">' + (signed ? countWord(signed) + (signed === 1 ? " tense sign" : " tense signs") : "The " + esc(rc.items[0].tense)) + '</h2><div class="rc-signs">';
+      rc.items.forEach(function (it) {
+        h += '<div class="sg-card">' + (it.sign ? '<span class="sg-big nw" lang="la">' + esc(it.sign) + "</span>" : "") + (signed ? '<span class="sg-t">' + esc(upFirst(it.tense)) + "</span>" : "") +
+          '<span class="sg-ex"><i lang="la">' + esc(it.example) + "</i>, “" + txt(it.meaning) + '”</span><span class="sg-end" lang="la">' + txt(it.endings) + "</span></div>";
+      });
+      h += "</div>";
     } else {
       h += '<h2 class="rc-h"><i lang="la">' + esc(suspectWord(file)) + "</i>: " + countWord(rc.items.length).toLowerCase() + (rc.items.length === 1 ? " suspect" : " suspects") + "</h2>" + '<div class="sus-row">';
       rc.items.forEach(function (it) {
@@ -3055,6 +3484,17 @@
   /* A briefing may teach with cards (file 1): the chart first (request 6), then one mini lesson per case,
      all of one build (request 5), and the recap at the end. The cards lie on one spot of the desk. */
   function chartCardHtml(file, id) {
+    /* (2.6) a beat { show: "chart", chart: "<id>" } may name one of the Notebook's charts of verbs and adjectives
+       (js/charts-cd.js: c01-present, c04-sum, c05-imperfect, ...): the card shows it as the Notebook does, without
+       Test yourself */
+    var rc = rowChartById(id);
+    if (rc) {
+      var keep = nbRc.test;
+      nbRc.test = false;
+      var hr = '<h2 class="rc-h">' + rcWords("titles", rc, "title") + "<small>" + rcEntries(rc) + "</small></h2>" + '<div class="rc-tables">' + rc.blocks.map(function (b, bi) { return rcTable(rc, b, bi); }).join("") + "</div>";
+      nbRc.test = keep;
+      return hr;
+    }
     var chart = chartOfFile(file, id);
     if (!chart) { return ""; }
     return '<h2 class="rc-h">' + esc(chart.title) + "<small>" + declEntry(chart, chart.models[0]) + "</small></h2>" + chartTable(chart, {}).html;
@@ -3634,7 +4074,7 @@
   function startRound(file, only) {
     /* a round of the noun drill has ten questions of its own, drawn now (a practice round keeps the
        questions that were missed) */
-    if (file.nounDrill && !only) { var drawn = drillRound(file); if (drawn) { file.questions = drawn; } }
+    if ((file.nounDrill || file.verbDrill) && !only) { var drawn = drillRound(file); if (drawn) { file.questions = drawn; } }
     /* first visit: the author's order (it builds up on purpose). After that the questions are shuffled. */
     var played = !!save.seen["round:" + file.id];
     var qs = only ? shuffle(only) : (played ? shuffle(file.questions) : file.questions.slice());
@@ -3697,8 +4137,12 @@
        ("is-sentence"). The method strip belongs to the sentence type alone; a choice question with an
        example ("q-choice") has none, and its mystery word may be a gap ("q-gap"). */
     var hasWords = !!(q.words && q.words.length), sentence = hasWords && q.type === "sentence", gap = hasWords && !!q.gap;
-    var v = el("div", "view v-play " + (hasWords ? "is-sentence" : "is-choice") + (hasWords && !sentence ? " q-choice" : "") + (gap ? " q-gap" : ""));
+    /* (2.6) a choice question of the verb drill may have a chart as its evidence: the one-gap chart (buildChart).
+       It is the question itself, so it never makes way like an example sentence. */
+    var chart = !hasWords && q.chart && cleanChart(q.chart, q) ? q.chart : null;
+    var v = el("div", "view v-play " + (hasWords ? "is-sentence" : "is-choice") + (hasWords && !sentence ? " q-choice" : "") + (gap ? " q-gap" : "") + (chart ? " q-chart" : ""));
     if (hasWords) { v.appendChild(buildScroll(q.words, gap)); }
+    if (chart) { v.appendChild(buildChart(chart)); }
     if (sentence) { v.insertAdjacentHTML("beforeend", methodHtml("", R.file)); }
     v.appendChild(buildAnswers(c.opts));
     var dock = el("div", "dock play-dock");
@@ -3804,6 +4248,13 @@
        that is worth less than the prompt and the answers. So where even all of the above is not enough,
        the evidence makes way (it is back, with its labels, once the answer is in). */
     if (pageOver() > 0 && v.classList.contains("q-choice")) { v.classList.add("no-ev"); hideGloss(); dropLens(); applyReserve(); }
+    /* (2.6) A chart cannot make way: it is the question. Its rows close up instead. */
+    if (pageOver() > 0 && v.classList.contains("q-chart") && !v.classList.contains("vc-tight")) { v.classList.add("vc-tight"); applyReserve(); }
+    /* (on the smallest phones, 320 by 568, a second, closer step; then he gives what height he still can) */
+    if (pageOver() > 0 && v.classList.contains("q-chart") && !v.classList.contains("vc-tight2")) {
+      v.classList.add("vc-tight2"); applyReserve();
+      if (!wide && pageOver() > 0) { squeezeInspector(v.lastElementChild, true); }
+    }
     /* A phone on its side: with a clue at the foot of his column, the column can be too short for his
        bubble. There too the line about the second look goes first, and the question stays. */
     if (lowOn && !app.classList.contains("terse")) {
@@ -4120,7 +4571,7 @@
     var marks = flipMark(v), boxRect = box.getBoundingClientRect();
     var note = v.querySelector(".clue-note");
     if (note) { v.removeChild(note); }
-    v.classList.remove("has-clue"); v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("no-ev"); v.classList.remove("cb-up"); v.classList.remove("bare");
+    v.classList.remove("has-clue"); v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("no-ev"); v.classList.remove("cb-up"); v.classList.remove("bare"); v.classList.remove("vc-tight"); v.classList.remove("vc-tight2");
     app.classList.remove("terse");
     box.classList.add("locked");
     for (i = 0; i < list.length; i++) {
@@ -4131,6 +4582,7 @@
     }
     fitAnswers(true);
     fillGap(v, q);
+    fillChart(v, q);
     layoutScroll();
     revealWords(null);
     var wrap = v.querySelector(".scroll-wrap");
@@ -4231,6 +4683,19 @@
     actions.classList.remove("pin");
     if (mainOver(actions) > 0) { actions.classList.add("pin"); }
   }
+  /* (2.5) A mock test may carry marks: the points of each of its questions, in order, as the class's paper gives
+     them. A question earns its points when its first answer was right, as on a paper; the stars stay as they
+     are. null: no marks, or marks that do not fit the file's questions. */
+  function paperOf(file, missed) {
+    var m = file && file.marks, qs = file && file.questions, got = 0, all = 0, i;
+    if (!Array.isArray(m) || !Array.isArray(qs) || !qs.length || m.length !== qs.length) { return null; }
+    for (i = 0; i < m.length; i++) {
+      if (typeof m[i] !== "number" || m[i] < 1 || Math.floor(m[i]) !== m[i]) { return null; }
+      all += m[i];
+      if (missed.indexOf(qs[i]) < 0) { got += m[i]; }
+    }
+    return { got: got, all: all, pct: Math.round(got * 100 / all) };
+  }
   function showResults(res) {
     var file = R.file, n = R.n, missed = R.missed.slice(), stars = res.stars, i;
     var nextF = FILES[FILES.indexOf(file) + 1] || null;
@@ -4246,7 +4711,10 @@
     } else {
       h += '<div class="vd-stars" role="img" aria-label="' + stars + ' of 3 stars">';
       for (i = 0; i < 3; i++) { h += '<span class="vsw"><svg class="vs" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg></span>'; }
-      h += '</div><div class="stamp-row"><span class="stamp' + (stars >= 2 ? "" : " still") + '">' + esc(stars >= 2 ? (K ? LC.stamp.found : L.stamp.closed) : (K ? LC.stamp.warm : L.stamp.open)) + "</span></div>";
+      h += "</div>";
+      var paper = paperOf(file, missed);
+      if (paper) { h += '<p class="vd-paper">On the paper: <b>' + paper.got + " of " + paper.all + "</b> (" + paper.pct + "%)</p>"; }
+      h += '<div class="stamp-row"><span class="stamp' + (stars >= 2 ? "" : " still") + '">' + esc(stars >= 2 ? (K ? LC.stamp.found : L.stamp.closed) : (K ? LC.stamp.warm : L.stamp.open)) + "</span></div>";
     }
     h += '<ul class="vd-stats"><li><b>' + R.right + "/" + n + "</b><span>" + (res.practice ? "fixed" : "first try") + "</span></li><li><b>" + R.best + "</b><span>best streak</span></li><li><b>" + R.clues + "</b><span>" + (R.clues === 1 ? "clue used" : "clues used") + "</span></li></ul>";
     if (res.solo) { h += '<p class="vd-extra vd-solo"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ribbon"></use></svg><span>' + esc(L.solo) + "</span></p>"; }
@@ -4304,7 +4772,7 @@
     midFile(file);
 
     var card = v.querySelector(".verdict"), starEls = v.querySelectorAll(".vs"), stamp = v.querySelector(".stamp");
-    var stats = v.querySelector(".vd-stats"), extras = v.querySelectorAll(".vd-extra"), actions = v.querySelector(".res-actions");
+    var stats = v.querySelector(".vd-stats"), paperEl = v.querySelector(".vd-paper"), extras = v.querySelectorAll(".vd-extra"), actions = v.querySelector(".res-actions");
     function starOn(idx) { starEls[idx].classList.add("on"); Sfx.play("star"); sparks(starEls[idx], 7); lookAtNode(starEls[idx], 600); }
     function stampOn() {
       if (!stamp) { return; }
@@ -4347,13 +4815,14 @@
         for (i = 0; i < stars; i++) { starEls[i].classList.add("on"); }
         stamp.classList.add("in");
         stats.classList.add("in");
+        if (paperEl) { paperEl.classList.add("in"); }
         for (i = 0; i < extras.length; i++) { extras[i].classList.add("in"); }
         Sfx.play("stamp");
       } else {
         for (i = 0; i < stars; i++) { later(starOn.bind(null, i), t + i * 250); }
         t += stars * 250 + (stars ? 100 : 150);
         later(stampOn, t);
-        later(function () { stats.classList.add("in"); }, t + 250);
+        later(function () { stats.classList.add("in"); if (paperEl) { paperEl.classList.add("in"); } }, t + 250);
         for (i = 0; i < extras.length; i++) { later(extraOn.bind(null, i), t + 500 + i * 260); }
       }
     }
@@ -4394,8 +4863,8 @@
      an old copy) keeps them when it saves, and persist() merges them like stars: "case:<id>" the opening seen,
      "caught:<id>" every file solved (it stays, whatever happens to the stars after, but for Reset progress) and
      "finale:<id>" the arrest watched. The rank is 2.2's: nothing here can lower it.
-     The art (js/rogues.js and the grade's js/rogues-g<grade>.js) loads with the casebook; the arrest (js/finale.js)
-     and its sounds (js/sfx-cases.js) when a round may light the last lamp, or at the knock. A case whose rogue did
+     The art (js/rogues.js and the grade's files of pictures, courses-cases.js: art) loads with the casebook; the
+     arrest (js/finale.js) and its sounds (js/sfx-cases.js) when a round may light the last lamp, or at the knock. A case whose rogue did
      not load is no case: its files are the files of 2.2. Without the art the headers have a plain badge; without
      the arrest the Inspector tells it in his bubble. */
   var CASES = window.CaseLogic && typeof window.CaseLogic.plan === "function" ? window.CaseLogic : null;
@@ -5237,8 +5706,13 @@
     if (t.hasAttribute("data-chart")) { Sfx.play("tap"); declChart(+t.getAttribute("data-chart")); return; }
     if (t.hasAttribute("data-noun")) { Sfx.play("tap"); declPick(+t.getAttribute("data-noun")); return; }
     /* All nouns: a chapter's list, a noun's table (a second press closes it) */
-    if (t.hasAttribute("data-anch")) { Sfx.play("tap"); nounChapter(t, t.getAttribute("aria-expanded") !== "true"); return; }
+    if (t.hasAttribute("data-anch") || t.hasAttribute("data-avch")) { Sfx.play("tap"); nounChapter(t, t.getAttribute("aria-expanded") !== "true"); return; }
     if (t.hasAttribute("data-an")) { Sfx.play("tap"); nounOpen(t, t.getAttribute("aria-expanded") !== "true"); return; }
+    /* (2.6) the charts of verbs and adjectives, and All verbs */
+    if (t.hasAttribute("data-rc")) { Sfx.play("tap"); rcChart(+t.getAttribute("data-rc")); return; }
+    if (t.hasAttribute("data-rcsw")) { Sfx.play("tap"); rcSwitch(); return; }
+    if (t.hasAttribute("data-rcbox")) { if (!t.classList.contains("open")) { Sfx.play("tap"); rcOpen(t); } return; }
+    if (t.hasAttribute("data-av")) { Sfx.play("tap"); verbOpen(t, t.getAttribute("aria-expanded") !== "true"); return; }
     if (t.hasAttribute("data-decl")) { Sfx.play("tap"); declSwitch(t.getAttribute("data-decl")); return; }
     if (t.hasAttribute("data-box")) { if (!t.classList.contains("open")) { Sfx.play("tap"); declOpen(t); } return; }
     if (t.hasAttribute("data-clue-tab")) { Sfx.play("tap"); if (R && R.cur && !R.cur.answered) { showClue(+t.getAttribute("data-clue-tab"), false); } return; }
@@ -5324,6 +5798,7 @@
     tagFit();
     declFit();
     fitNounTables();
+    fitRcTables();
     var c = view === "play" && R ? R.cur : null, pv = c && !c.answered ? desk.querySelector(".v-play") : null;
     /* (the evidence may have made way for the old size: it has to be back before it is measured; and the
        short names of the jobs, under the words and on the cards, were for the old size too) */
@@ -5461,7 +5936,7 @@
       var c = view === "play" && R ? R.cur : null, q = null;
       if (!c) { return null; }
       try { q = JSON.parse(JSON.stringify(c.q)); } catch (e) { q = null; }
-      return q ? { q: q, of: R.file.questions.length, drill: !!R.file.nounDrill } : null;
+      return q ? { q: q, of: R.file.questions.length, drill: !!(R.file.nounDrill || R.file.verbDrill), verbs: !!R.file.verbDrill } : null;
     },
     wrong: function () {
       var c = view === "play" && R ? R.cur : null;

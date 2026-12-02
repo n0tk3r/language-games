@@ -16,12 +16,17 @@
  * chapters   { "N": { title, short } }  title: Wheelock's own chapter title, as in the vocabulary file
  *            (curriculum/wheelock-vocabulary-by-grade.json). short: the game's short name of the chapter
  *            (may hold <i> for Latin).
- * units[]    { chapter, grade, src }  the chapters that have case files, in book order. src: the unit's data
- *            file, which sets window.CD_UNITS["<chapter>"] (see js/units/). No src: built in (CD_DATA, chapter 2).
+ * units[]    { chapter, grade, src, more }  the chapters that have case files, in book order. src: the unit's
+ *            data file, which sets window.CD_UNITS["<chapter>"] (see js/units/). No src: built in (CD_DATA,
+ *            chapter 2). more: the chapter's add-ons, more case files for it, each a file js/units/<name>.js that
+ *            sets window.CD_MORE["<chapter><letter>"]; the game adds their files after the unit's own.
  *            A casebook holds the units of the course of the player's chapter (by their chapter), up to it.
  *            The “Every noun” file is not listed here: the game adds one to every chapter of that course, from
  *            its first chapter up to the player's chapter (js/noundrill.js with the nouns of js/nouns.js), as
  *            the last file of a chapter that has case files and as the only file of a chapter that has none yet.
+ *            (2.6) The “Every verb” file is added the same way, after “Every noun”, in the chapters the verb drill
+ *            has a file for (js/verbdrill.js with the verbs of js/verbs.js: chapters 1, 4 and 5); chapter 1, with
+ *            no noun to drill, has it alone.
  * jobColors  { key: { color, ink, tint } }  the colors of the job keys that units add to the six cases and the
  *            verb. color: stripes, borders and chips; ink: text on parchment and on the tint; tint: pale fill
  *            behind a label. White text on color and on ink is 4.5:1 or better, and so is the ink on parchment
@@ -43,7 +48,9 @@
  *            “case files are”, or “case file is” for one file, and for a casebook of “Every noun” files alone,
  *            from a course with no case files yet, “‘Every noun’ files are” or “‘Every noun’ file is”;
  *            {theFirst}: “the first”, or “it” for a casebook of one file; {stars}, {max}, {nextCh}, {nextN},
- *            {nextTitle}, {rank}); a casebook of the four files of chapter 2 alone
+ *            {nextTitle}, {rank}); verbs (2.6): his line, once for each player who has played before, on the new
+ *            “Every verb” file of the class's chapter or the last chapter before it that has one ({chapter});
+ *            a casebook of the four files of chapter 2 alone
  *            (the game without the drill) keeps the lines of data.js. home.failed: when no file of the
  *            casebook could be opened ({chapters}). home.soon: his line on a casebook of “Every noun” files
  *            alone, before his last line ({course}: the course, whose case files are still to come).
@@ -112,10 +119,14 @@ window.CD_COURSES = {
   },
 
   units: [
+    { chapter: 1, grade: 6, src: "js/units/ch01.js" },
     { chapter: 2, grade: 6 },
-    { chapter: 3, grade: 6, src: "js/units/ch03.js" },
+    { chapter: 3, grade: 6, src: "js/units/ch03.js", more: ["js/units/ch03b.js"] },
+    { chapter: 4, grade: 6, src: "js/units/ch04.js" },
+    { chapter: 5, grade: 6, src: "js/units/ch05.js" },
     { chapter: 18, grade: 8, src: "js/units/ch18.js" },
-    { chapter: 20, grade: 8, src: "js/units/ch20.js" }
+    { chapter: 20, grade: 8, src: "js/units/ch20.js" },
+    { chapter: 22, grade: 8, src: "js/units/ch22.js" }
   ],
 
   jobColors: {
@@ -126,7 +137,9 @@ window.CD_COURSES = {
     accomp: { color: "#485828", ink: "#485828", tint: "#dbd7bc" },   /* moss */
     time: { color: "#1e2f5c", ink: "#1e2f5c", tint: "#d3d0c5" },     /* midnight */
     from: { color: "#885040", ink: "#7d4a3b", tint: "#e6d6c0" },     /* clay */
-    sep: { color: "#b04858", ink: "#8d3a46", tint: "#eed4c4" }       /* rose */
+    sep: { color: "#b04858", ink: "#8d3a46", tint: "#eed4c4" },      /* rose */
+    where: { color: "#185a50", ink: "#185a50", tint: "#d5e0d2" },    /* spruce */
+    pred: { color: "#1060a0", ink: "#0d5690", tint: "#d4dde3" }      /* steel blue */
   },
   jobFallback: { ofCase: true, none: { color: "#5c4636", ink: "#5c4636", tint: "#e9dfcc" } },
 
@@ -167,7 +180,8 @@ window.CD_COURSES = {
         "Replay any file to keep your skills sharp."
       ],
       failed: ["I cannot open these case files right now. Reload the page to try again."],
-      soon: ["The case files of {course} are on their way. Until they come, every chapter has its “Every noun” file."]
+      soon: ["The case files of {course} are on their way. Until they come, every chapter has its “Every noun” file."],
+      verbs: ["Something new on my desk: an <b>Every verb</b> file for chapter {chapter}."]
     },
     arrive: {
       added: ["Welcome to the office, <b>{name}</b>! I am <b>Inspector Cāsus</b>. My name is Latin for “case”, and cases are my specialty."],

@@ -94,10 +94,15 @@ function cur(p) {
 }
 function tileFor(p, e, right) {
   return p.evaluate(([e, right]) => {
-    const want = e === "" ? "—" : e;
+    const want = e === "" ? "—" : e, also = [want];
+    /* a wrong tile is none of the box's right answers (the tile īdem is right for the nominative plural eīdem too) */
+    const v = document.querySelector(".view.rv"), td = document.querySelector("td.box.cur");
+    const chart = v && td && window.LATIN_CHARTS ? LATIN_CHARTS.charts.find((c) => c.id === v.dataset.chart) : null;
+    const bx = chart ? RowLogic.boxes(chart, { voc: true }).find((x) => x.key === td.dataset.k) : null;
+    if (bx) { RowLogic.answers(bx).forEach((a) => { if (a.indexOf(bx.s) === 0) { also.push(a.slice(bx.s.length) || "—"); } }); }
     return Array.from(document.querySelectorAll(".tiles .tile")).findIndex((t) => {
       const tx = t.querySelector(".t-t").textContent.replace(/^-/, "");
-      return right ? tx === want : tx !== want;
+      return right ? tx === want : also.indexOf(tx) < 0;
     });
   }, [e, right]);
 }

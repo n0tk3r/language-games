@@ -2,7 +2,7 @@
  *
  * Loaded by Case Detective’s index.html after js/courses.js. That file is shared with the site’s home page and
  * the other games and stays as it is: this one adds the fields below to window.CD_COURSES (cases, villains,
- * closer and lines.cases). The marks A, B and C keep three blocks as they would sit in js/courses.js (A after
+ * art, closer and lines.cases). The marks A, B and C keep three blocks as they would sit in js/courses.js (A after
  * the units list, B as the last entry of lines, C in its header comment).
  *
  * >>> C
@@ -15,6 +15,9 @@
  *            extra file of its chapter. js/cases.js (CaseLogic) works out the rest from the stars.
  * villains   { "<grade>": src }  the file with the rogues of a grade (it sets window.CD_VILLAINS.<key>),
  *            loaded with that grade's casebook.
+ * art        { "<grade>": [src] }  the files with the pictures of a grade's rogues (js/rogues-g<grade>.js, and
+ *            js/rogues-<case id>.js for a rogue drawn later), loaded with that grade's casebook beside the kit
+ *            (js/rogues.js), in any order. A grade with no entry loads js/rogues-g<grade>.js.
  * closer     how a case shows that the player is getting closer: "street" (the lamplit street).
  * lines.cases  what the Inspector says, and the words of the screens, where the casebook has cases (a casebook
  *            with none keeps lines.home). In these words a “clue” is always the Inspector's help, as in
@@ -49,10 +52,13 @@
   cases: [
     { id: "2a", grade: 6, chapter: 2, n: 1, villain: "lily", files: ["jobs", "endings", "ae", "final"] },
     { id: "3a", grade: 6, chapter: 3, n: 1, villain: "freddie", files: ["c3-endings", "c3-looks", "c3-calling", "c3-final"] },
+    { id: "3b", grade: 6, chapter: 3, n: 2, villain: "lavinia", files: ["c3-agree", "c3-nouns", "c3-order", "c3-test"] },
     { id: "18a", grade: 8, chapter: 18, n: 1, villain: "ambrose", files: ["c18-agent", "c18-uses", "c18-nouns", "c18-mixed"] },
-    { id: "20a", grade: 8, chapter: 20, n: 1, villain: "lettice", files: ["c20-fourth", "c20-nouns", "c20-from", "c20-final"] }
+    { id: "20a", grade: 8, chapter: 20, n: 1, villain: "lettice", files: ["c20-fourth", "c20-nouns", "c20-from", "c20-final"] },
+    { id: "22a", grade: 8, chapter: 22, n: 1, villain: "nettie", files: ["c22-fifth", "c22-nouns", "c22-where", "c22-final"] }
   ],
   villains: { "6": "js/villains/g6.js", "8": "js/villains/g8.js" },
+  art: { "6": ["js/rogues-g6.js", "js/rogues-3b.js"], "8": ["js/rogues-g8.js", "js/rogues-22a.js"] },
   closer: "street",
 /* <<< A */
   };
@@ -157,6 +163,7 @@
   var C = root.CD_COURSES = root.CD_COURSES || {};
   C.cases = FIELDS.cases;
   C.villains = FIELDS.villains;
+  C.art = FIELDS.art;
   C.closer = FIELDS.closer;
   C.lines = C.lines || {};
   C.lines.cases = LINES.cases;

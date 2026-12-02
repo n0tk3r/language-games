@@ -24,6 +24,8 @@
   var NEW_MIN = 5, NEW_MAX = 8, NEW_DEFAULT = 6;
   var MACRONS = ["ignored", "light", "strict"];
   var FUNC = ["adverb", "conjunction", "preposition", "pronoun", "interjection"];
+  /* the kinds a choice question may mix: a prefix (per-) has no other prefix to stand against */
+  var KIN = FUNC.concat(["prefix"]);
   var CASES = { abl: "+ ablative", acc: "+ accusative", gen: "+ genitive" };
   var CASE_SHORT = { abl: "+ abl.", acc: "+ acc.", gen: "+ gen." };
   var GENDERS = { m: "m.", f: "f.", n: "n." };
@@ -366,7 +368,7 @@
     var pc = player ? playChapter(W, player) : w.ch;
     var all = gradeWords(W, g).filter(function (x) { return drilled(x) && x.id !== w.id && x.pos !== "form" && x.pos !== "phrase"; });
     var same = function (x) { return x.pos === w.pos; };
-    var kin = function (x) { return x.pos !== w.pos && FUNC.indexOf(w.pos) >= 0 && FUNC.indexOf(x.pos) >= 0; };
+    var kin = function (x) { return x.pos !== w.pos && KIN.indexOf(w.pos) >= 0 && KIN.indexOf(x.pos) >= 0; };
     return [
       all.filter(function (x) { return same(x) && x.ch <= pc; }),
       all.filter(function (x) { return same(x) && x.ch > pc; }),
@@ -470,6 +472,8 @@
           late: []
         };
         avoid = avoid.filter(function (x) { return x !== w.hw; }).concat([right]);
+      } else if (w.wrong && w.wrong.gen) {
+        c = { look: w.wrong.gen.slice(), rest: [], late: [] };     /* nēmō, nūllīus: a genitive no ending pattern gives */
       } else {
         c = genCands(w.hw, right, w.plural, w.decl);
       }
@@ -499,7 +503,8 @@
       : w.pos === "adjective" ? ["adverb", "conjunction", "interjection"]
       : w.pos === "verb" ? ["adverb", "conjunction", "interjection"]
       : ["adverb", "conjunction", "pronoun", "interjection"].filter(function (x) { return x !== w.pos; });
-    pool = pool.filter(function (x) { return as.indexOf(x) < 0; });
+    /* nor the kind of another entry with the same headword: ante (adv.) is never told it is no preposition */
+    pool = pool.filter(function (x) { return as.indexOf(x) < 0 && (w.also || []).indexOf(x) < 0; });
     var wrong = S.shuffle(pool, r).slice(0, 3);
     return { key: "pos", label: "Part of speech", sub: "what kind of word?", tiles: tiles(w.pos, wrong, r) };
   }
@@ -515,6 +520,7 @@
         var label = w.forms.length >= 2 ? (i === 0 ? "Feminine" : "Neuter") : "Neuter";
         var ends, base;
         if (w.wrong && w.wrong["f" + i]) { base = ""; ends = w.wrong["f" + i]; }   /* hic, haec, hoc: its own look-alikes */
+        else if (/is$/.test(right)) { base = right.slice(0, -2); ends = ["a", "ī", "em", "ēs"]; }   /* ācris: ācra (like magna), ācrī, ācrem */
         else if (/ae$/.test(right)) { base = right.slice(0, -2); ends = ["a", "ās", "ārum", "īs", "am"]; }
         else if (/a$/.test(right) && plural) { base = right.slice(0, -1); ends = ["um", "ōrum", "īs", "ōs"]; }
         else if (/a$/.test(right)) { base = right.slice(0, -1); ends = ["ae", "ī", "am", "ō"]; }
@@ -629,6 +635,8 @@
     if (pieces.length > 1) { out = out.concat(pieces); }
     var pe = pairEntry(w);
     if (pe) { out.push(pe.hw); }
+    /* a prefix ending in a vowel (re-) is typed without its hyphen: the long-vowel keys turn "e-" into "ē" */
+    out = out.map(function (a) { return String(a).replace(/([aeiouy])-$/i, "$1"); });
     return uniq(out);
   }
   function consulQuestion(w) { return { kind: "consul", id: w.id, prompt: ask(w), tag: tagOf(w), answers: consulAnswers(w) }; }

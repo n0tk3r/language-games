@@ -267,7 +267,11 @@
     return { chart: chart, id: chart.id, step: step, mode: mode, boxes: all, ask: ask, of: ask.length, banks: banks, hy: hy };
   }
 
-  function judgeTile(box, tile) { return !!tile && tile.e === box.e; }
+  /* a tile is right when it gives the box's form, or another right answer of the box: in īdem's column the tile
+     īdem (its nominative singular) is right for the nominative plural eīdem too, which the book also gives as īdem */
+  function judgeTile(box, tile) {
+    return !!tile && (tile.e === box.e || answers(box).some(function (a) { return nfc(a) === box.s + tile.e; }));
+  }
 
   /* the charts that share a word with this one (a column with the same dictionary entry): the agō, audiō,
      capiō charts; the laudō, moneō charts; magnus with porta, amīcus and nauta */

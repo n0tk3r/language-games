@@ -113,8 +113,9 @@ def noun_chart(cid, ch, title, sub, words, vocab_default, note=None):
             if key == "voc":
                 row["voc"] = True
             rows.append(row)
-        blocks.append({"label": blabel, "cols": [{"w": wd["w"], "entry": wd["entry"], "gloss": wd["gloss"]} for wd in words],
-                       "rows": rows})
+        if rows:   # a plural-only word (mīlia) has no singular block
+            blocks.append({"label": blabel, "cols": [{"w": wd["w"], "entry": wd["entry"], "gloss": wd["gloss"]} for wd in words],
+                           "rows": rows})
     c = {"id": cid, "ch": ch, "kind": "noun", "title": title, "sub": sub, "blocks": blocks, "vocOn": vocab_default}
     if note:
         c["note"] = note
@@ -425,6 +426,271 @@ charts.append(verb_chart("c10-imperative", 10, "agō, audiō, capiō: imperative
                          AAC, [("Imperative", ipi, IMPV), ("Infinitive", ipi, INFA)],
                          note="audiō keeps its ī: audī, audīte, audīre. capiō goes like agō here: cape, capite, capere."))
 
+# ---- chapter 11: ego and tū; is, ea, id; īdem, eadem, idem
+tpers = T("Personal pronouns (Ch. 11)")
+tis = T("is, ea, id")
+CASE_LAB = {k: (l, n) for k, l, n in CASES}
+def word_rows(block, cols_forms, src):
+    """rows of whole words, one column per {(block, label): form}; "nostrum / nostrī": nostrum, with nostrī right too"""
+    rows = []
+    for key in ("nom", "gen", "dat", "acc", "abl"):
+        lab, name = CASE_LAB[key]
+        cells = []
+        for forms in cols_forms:
+            parts = [x.strip() for x in forms[(block, lab)].split("/")]
+            cells.append(cell(parts[0], src, stem="", alts=parts[1:] or None))
+        rows.append({"k": key + ("s" if block == "Singular" else "p"), "label": lab,
+                     "name": name + (" singular" if block == "Singular" else " plural"), "cells": cells})
+    return rows
+p1, p2 = col(tpers, "1st person"), col(tpers, "2nd person")
+charts.append({"id": "c11-ego-tu", "ch": 11, "kind": "pronoun", "title": "ego and tū", "sub": "The personal pronouns: I, we; you",
+               "blocks": [{"label": "Singular", "cols": [{"w": "ego", "entry": "ego, meī", "gloss": "I"}, {"w": "tū", "entry": "tū, tuī", "gloss": "you"}],
+                           "rows": word_rows("Singular", [p1, p2], REF)},
+                          {"label": "Plural", "cols": [{"w": "nōs", "entry": "nōs, nostrum", "gloss": "we"}, {"w": "vōs", "entry": "vōs, vestrum", "gloss": "you (pl.)"}],
+                           "rows": word_rows("Plural", [p1, p2], REF)}],
+               "note": "These genitives never mean my or your: for that, use meus, tuus, noster, vester. nostrum, vestrum: of us, of you (ūnus nostrum, one of us)."})
+def set_alts(c, block, k, ci, alts):
+    b = [x for x in c["blocks"] if x["label"] == block][0]
+    r = [x for x in b["rows"] if x["k"] == k][0]
+    r["cells"][ci]["alts"] = alts
+is_f = gcols(tis)
+assert is_f["M."][("Plural", "Nom.")] == "eī (iī)", is_f["M."][("Plural", "Nom.")]
+is_f["M."][("Plural", "Nom.")] = "eī"
+IS_COLS = [("M.", "is", "he; this, that"), ("F.", "ea", "she; this, that"), ("N.", "id", "it; this, that")]
+charts.append(gender_chart("c11-is-ea-id", 11, "pronoun", "is, ea, id", "He, she, it; as an adjective, this or that (ea fēmina, this woman)",
+    IS_COLS, is_f, {"M.": "", "F.": "", "N.": ""}, REF,
+    note="eius means his, her, its; eōrum, eārum their. They follow the owner, not the thing owned: eius vīta, his life."))
+set_alts(charts[-1], "Plural", "nomp", 0, ["iī"])
+line = [l for l in sec.split("\n") if l.startswith("īdem, eadem, idem")][0]
+assert "is, ea, id plus -dem" in line and "eundem, eandem, eōrundem, eārundem" in line, line
+def dem(f):
+    """is, ea, id + -dem: is becomes īdem, id idem, and m before d becomes n (eundem)"""
+    if f == "is":
+        return "īdem"
+    if f == "id":
+        return "idem"
+    return (f[:-1] + "n" if f.endswith("m") else f) + "dem"
+idem_f = {g: {k: dem(v) for k, v in fs.items()} for g, fs in is_f.items()}
+charts.append(gender_chart("c11-idem", 11, "pronoun", "īdem, eadem, idem", "The same: is, ea, id with -dem",
+    [("M.", "īdem", "the same"), ("F.", "eadem", "the same"), ("N.", "idem", "the same")], idem_f, {"M.": "", "F.": "", "N.": ""}, PAT,
+    note="Before -dem, m becomes n: eundem, eandem, eōrundem, eārundem. Mind the long marks: īdem is masculine, idem neuter."))
+set_alts(charts[-1], "Plural", "nomp", 0, ["īdem"])
+for _k in ("datp", "ablp"):
+    for _ci in range(3):
+        set_alts(charts[-1], "Plural", _k, _ci, ["īsdem"])
+
+# ---- chapter 12: the perfect active system of every verb, with sum and possum; a synopsis
+tperf = T("Perfect (Ch. 12)")
+tplpf = T("Pluperfect (Ch. 12)")
+tfpf = T("Future perfect (Ch. 12)")
+line12 = [l for l in sec.split("\n") if l.startswith("An alternative 3rd person plural ending -ēre")][0]
+assert "(laudāvēre)" in line12, line12
+PERF_STEM = {"laudō": "laudāv", "moneō": "monu", "agō": "ēg", "audiō": "audīv", "capiō": "cēp"}
+PERF_EN = {"laudō": ("praised", "praised"), "moneō": ("warned", "warned"), "agō": ("led", "led"), "audiō": ("heard", "heard"), "capiō": ("took", "taken")}
+PERF_NOTE = {
+    "laudō": "Stem: the 3rd principal part without -ī (laudāvī, laudāv-). Pluperfect: + eram, erās; future perfect: + erō, eris, but -erint.",
+    "moneō": "monuī gives the stem monu-: the u belongs to the stem. monuistī, monueram, monuerō.",
+    "agō": "agō's perfect stem is ēg- (ēgī). Learn the 3rd principal part; the endings are the same as laudō's.",
+    "audiō": "audīvī gives the stem audīv-, with its long ī: audīvistī, audīveram, audīverō.",
+    "capiō": "capiō's perfect stem is cēp- (cēpī): the i is gone and the a becomes ē. cēpit, he took; cēperat, he had taken.",
+}
+def perf_alt(c, stem):
+    """the perfect's other 3rd person plural, -ēre (laudāvēre), is right too"""
+    r = [x for x in c["blocks"][0]["rows"] if x["k"] == "3p"][0]
+    r["cells"][0]["alts"] = [stem + "ēre"]
+for v in ["laudō", "moneō", "agō", "audiō", "capiō"]:
+    st, (pt, pp) = PERF_STEM[v], PERF_EN[v]
+    f = {"perfect": vcol(tperf, VCOLS[v][0]), "pluperfect": vcol(tplpf, VCOLS[v][0]), "future perfect": vcol(tfpf, VCOLS[v][0])}
+    charts.append(tense_chart("c12-" + {"laudō": "laudo", "moneō": "moneo", "agō": "ago", "audiō": "audio", "capiō": "capio"}[v],
+        12, v + ": the perfect system", VCOLS[v][2] + ": perfect, pluperfect, future perfect", "Active",
+        [("perfect", f["perfect"]["Sg. 1"], "I " + pt + ", have " + pp), ("pluperfect", f["pluperfect"]["Sg. 1"], "I had " + pp),
+         ("future perfect", f["future perfect"]["Sg. 1"], "I shall have " + pp)],
+        f, {"perfect": st, "pluperfect": st, "future perfect": st}, note=PERF_NOTE[v]))
+    perf_alt(charts[-1], st)
+# sum and possum: the perfect is in the curriculum's tables; the pluperfect and future perfect are built from it
+SUM_PF = {"sum": (tsum, "fu", "sum, esse, fuī, futūrum", [("perfect", "fuī", "I was, have been"), ("pluperfect", "fueram", "I had been"), ("future perfect", "fuerō", "I shall have been")],
+                  "sum is regular in the perfect system: the stem fu- with the same endings. fuerat, he had been."),
+          "possum": (tpos, "potu", "possum, posse, potuī", [("perfect", "potuī", "I was able, could"), ("pluperfect", "potueram", "I had been able"), ("future perfect", "potuerō", "I shall have been able")],
+                     "possum's perfect stem is potu- (potuī), with the same endings: potuit, he could; potuerat, he had been able.")}
+lp = vcol(tperf, L)
+for v, (tt, st, entry, cols, note) in SUM_PF.items():
+    pf = vcol(tt, "Perfect")
+    assert pf["Sg. 1"] == st + "ī", pf
+    f = {"perfect": pf,
+         "pluperfect": {r: st + x[len("laudāv"):] for r, x in vcol(tplpf, L).items()},
+         "future perfect": {r: st + x[len("laudāv"):] for r, x in vcol(tfpf, L).items()}}
+    assert all(lp[r][len("laudāv"):] == pf[r][len(st):] for r in lp), (v, pf)
+    charts.append(tense_chart("c12-" + v, 12, v + ": the perfect system", entry + ": perfect, pluperfect, future perfect", "Active",
+        cols, f, {"perfect": st, "pluperfect": st, "future perfect": st}, note=note))
+    for c_i, src in ((0, REF), (1, PAT), (2, PAT)):
+        for r in charts[-1]["blocks"][0]["rows"]:
+            r["cells"][c_i]["src"] = src
+    perf_alt(charts[-1], st)
+# a synopsis: one person through the six tenses, in the order of the book's synopsis
+SYN = [("pres", "Pres.", "present", pres), ("fut", "Fut.", "future", fut), ("impf", "Impf.", "imperfect", impf),
+       ("perf", "Perf.", "perfect", tperf), ("fpf", "F. perf.", "future perfect", tfpf), ("plpf", "Plupf.", "pluperfect", tplpf)]
+SYNV = ["laudō", "agō", "audiō"]
+charts.append({"id": "c12-synopsis", "ch": 12, "kind": "verb", "title": "A synopsis: laudō, agō, audiō",
+               "sub": "One person, the 3rd singular, through all six tenses",
+               "blocks": [{"label": "Third person singular", "cols": [{"w": v, "entry": VCOLS[v][2], "gloss": VCOLS[v][3]} for v in SYNV],
+                           "rows": [{"k": k, "label": lab, "name": name, "cells": [cell(vcol(t, VCOLS[v][0])["Sg. 3"], REF, stem="") for v in SYNV]}
+                                    for k, lab, name, t in SYN]}],
+               "note": "The present system comes from the 2nd principal part (laudāre), the perfect system from the 3rd (laudāvī)."})
+
+# ---- chapter 13: the reflexive pronouns; ipse
+trefl = T("Reflexive pronoun of the 3rd person (Ch. 13)")
+line13 = [l for l in sec.split("\n") if l.startswith("First and second person reflexives are the ordinary personal pronouns")][0]
+assert "(meī, mihi, mē; tuī, tibi, tē)" in line13, line13
+s3 = col(trefl, "*himself")
+assert s3[("Singular", "Nom.")] == "—" and s3[("Plural", "Nom.")] == "—", s3
+def refl_forms(personal, plural_gen):
+    """a personal pronoun's forms as a reflexive: no nominative; the genitive plural nostrī, vestrī"""
+    f = {k: v for k, v in personal.items() if k[1] != "Nom."}
+    f[("Plural", "Gen.")] = plural_gen
+    return f
+assert p1[("Plural", "Gen.")] == "nostrum / nostrī" and p2[("Plural", "Gen.")] == "vestrum / vestrī"
+RCOLS = [{"w": "1st person", "entry": "meī; nostrī", "gloss": "myself; ourselves"},
+         {"w": "2nd person", "entry": "tuī; vestrī", "gloss": "yourself; yourselves"},
+         {"w": "3rd person", "entry": "suī", "gloss": "himself, herself, itself; themselves"}]
+rf = [refl_forms(p1, "nostrī"), refl_forms(p2, "vestrī"), {k: v for k, v in s3.items() if k[1] != "Nom."}]
+rblocks = []
+for bname in ("Singular", "Plural"):
+    rows = []
+    for key in ("gen", "dat", "acc", "abl"):
+        lab, name = CASE_LAB[key]
+        rows.append({"k": key + ("s" if bname == "Singular" else "p"), "label": lab, "name": name + (" singular" if bname == "Singular" else " plural"),
+                     "cells": [cell(f[(bname, lab)], REF, stem="", alts=(["sēsē"] if f[(bname, lab)] == "sē" else None)) for f in rf]})
+    rblocks.append({"label": bname, "cols": RCOLS, "rows": rows})
+charts.append({"id": "c13-reflexive", "ch": 13, "kind": "pronoun", "title": "Reflexive pronouns", "sub": "They point back to the subject: myself, yourself, himself. No nominative",
+               "blocks": rblocks,
+               "note": "suī, sibi, sē serve every gender and both numbers: sē laudat, he praises himself; sē laudant, they praise themselves."})
+assert "the reflexive suus, -a, -um; non-reflexive *his, her, its, their* is eius, eōrum, eārum" in sec, "suus line"
+suus_f = {g: {k: "su" + v[len("magn"):] for k, v in mg[g].items() if k[1] != "Voc."} for g in mg}
+assert suus_f["M."][("Singular", "Nom.")] == "suus" and suus_f["N."][("Plural", "Gen.")] == "suōrum", suus_f
+charts.append(gender_chart("c13-suus", 13, "noun", "suus, sua, suum", "The reflexive possessive: his own, her own, their own. It goes like magnus",
+    [("M.", "suus", "his, her, its, their own"), ("F.", "sua", "his, her, its, their own"), ("N.", "suum", "his, her, its, their own")],
+    suus_f, {"M.": "su", "F.": "su", "N.": "su"}, PAT,
+    note="suus points back to the subject: amīcum suum laudat, he praises his own friend. Someone else's is eius: amīcum eius laudat."))
+tipse = T("Intensive ipse")
+charts.append(gender_chart("c13-ipse", 13, "pronoun", "ipse, ipsa, ipsum", "The intensive: myself, himself, itself; the very",
+    [("M.", "ipse", "himself"), ("F.", "ipsa", "herself"), ("N.", "ipsum", "itself")], gcols(tipse), {"M.": "ips", "F.": "ips", "N.": "ips"}, REF,
+    note="Like ille, but the neuter is ipsum. It stresses a word, it is not reflexive: rēx ipse, the king himself; ipse sē laudat, he himself praises himself."))
+charts.append(gender_chart("c13-quisque", 13, "pronoun", "quisque, quidque", "Each one, each thing: the forms the chapter's word list gives",
+    [("M. and F.", "quisque", "each one, each person"), ("N.", "quidque", "each thing")],
+    {"M. and F.": {("Singular", "Nom."): "quisque", ("Singular", "Gen."): "cuiusque", ("Singular", "Dat."): "cuique"},
+     "N.": {("Singular", "Nom."): "quidque", ("Singular", "Gen."): "cuiusque", ("Singular", "Dat."): "cuique"}},
+    {"M. and F.": "", "N.": ""}, PAT,
+    note="The -que stays on every form: cuius-que, cui-que. The genitive and dative serve every gender, as huius and huic do."))
+
+# ---- chapter 14: third declension i-stems; vīs
+t3i = T("Third declension, i-stems (Ch. 14)")
+assert "neuters also have -ī in the ablative singular and -ia in the nominative and accusative plural" in sec
+charts.append(noun_chart("c14-civis-urbs", 14, "cīvis and urbs", "Third declension i-stems, masculine and feminine: -ium",
+    [{"w": "cīvis", "entry": "cīvis, cīvis, m. and f.", "gloss": "citizen", "forms": col(t3i, "cīvis"), "base": "cīv", "src": REF},
+     {"w": "urbs", "entry": "urbs, urbis, f.", "gloss": "city", "forms": col(t3i, "urbs"), "base": "urb", "src": REF}],
+    False, note="i-stems have -ium: cīvium, urbium. Nouns in -is or -ēs with as many syllables in the genitive are i-stems: cīvis, cīvis; nūbēs, nūbis."))
+def neut_i(nom, base):
+    """a neuter i-stem in -al (animal): mare's endings on the base, the nominative and accusative singular as printed"""
+    mf = col(t3i, "mare")
+    out = {k: base + v[len("mar"):] for k, v in mf.items()}
+    out[("Singular", "Nom.")] = nom
+    out[("Singular", "Acc.")] = nom
+    return out
+anim = neut_i("animal", "animāl")
+assert anim[("Singular", "Abl.")] == "animālī" and anim[("Plural", "Gen.")] == "animālium", anim
+charts.append(noun_chart("c14-mare-animal", 14, "mare and animal", "Third declension i-stems, neuter: -ī, -ia, -ium",
+    [{"w": "mare", "entry": "mare, maris, n.", "gloss": "sea", "forms": col(t3i, "mare"), "base": "mar", "src": REF},
+     {"w": "animal", "entry": "animal, animālis, n.", "gloss": "a living creature, animal", "forms": anim, "base": "animāl", "src": PAT}],
+    False, note="Neuters in -e, -al and -ar take -ī in the ablative singular and -ia in the plural: marī, maria; animālī, animālia."))
+def third(nom, base, gen_pl, neuter=False):
+    """a third declension noun from cīvis's (or mare's) endings, with its own genitive plural"""
+    model = col(t3i, "mare") if neuter else col(t3i, "cīvis")
+    cut = len("mar") if neuter else len("cīv")
+    f = {k: base + v[cut:] for k, v in model.items()}
+    f[("Singular", "Nom.")] = nom
+    if neuter:
+        f[("Singular", "Acc.")] = nom
+        f[("Singular", "Abl.")] = base + "e"
+        for lab in ("Nom.", "Acc."):
+            f[("Plural", lab)] = base + "a"
+    f[("Plural", "Gen.")] = gen_pl
+    return f
+nubes_f, pars_f, ius_f = third("nūbēs", "nūb", "nūbium"), third("pars", "part", "partium"), third("iūs", "iūr", "iūrum", neuter=True)
+assert ius_f[("Singular", "Abl.")] == "iūre" and ius_f[("Plural", "Nom.")] == "iūra" and pars_f[("Singular", "Abl.")] == "parte", (ius_f, pars_f)
+charts.append(noun_chart("c14-nubes-pars-ius", 14, "nūbēs, pars and iūs", "i-stem or not? The genitive plural tells",
+    [{"w": "nūbēs", "entry": "nūbēs, nūbis, f.", "gloss": "cloud", "forms": nubes_f, "base": "nūb", "src": PAT},
+     {"w": "pars", "entry": "pars, partis, f.", "gloss": "part, share; direction", "forms": pars_f, "base": "part", "src": PAT},
+     {"w": "iūs", "entry": "iūs, iūris, n.", "gloss": "right, justice, law", "forms": ius_f, "base": "iūr", "src": PAT}],
+    False, note="pars and urbs end in -s after a base of two consonants (part-, urb-), so they are i-stems. iūs is not (iūrum), nor are pater and frāter."))
+vis_f = {k: v.strip("()") for k, v in col(t3i, "vīs").items()}
+assert vis_f[("Singular", "Acc.")] == "vim" and vis_f[("Plural", "Nom.")] == "vīrēs", vis_f
+vir_f = {k: v for k, v in second_m("vir", "vir", "vir").items() if k[1] != "Voc."}
+charts.append(noun_chart("c14-vis-vir", 14, "vīs and vir", "vīs, an irregular i-stem, beside vir: two words not to mix up",
+    [{"w": "vīs", "entry": "vīs, vīs, f.; vīrēs, vīrium (pl.)", "gloss": "force, power; (pl.) strength", "forms": vis_f, "base": "", "src": REF},
+     {"w": "vir", "entry": "vir, virī, m.", "gloss": "man, hero", "forms": vir_f, "base": "", "src": PAT}],
+    False, note="vīrēs (strength) has a long ī, virī (men) a short i. Only the genitive vīs and dative vī are rare; the ablative vī, by force, is common."))
+
+# ---- chapter 15: ūnus, duo, trēs, mīlia
+unus_f = {g: {k: "ūn" + v[len("sōl"):] for k, v in fs.items() if k[0] == "Singular"} for g, fs in gcols(tsolus).items()}
+assert unus_f["F."][("Singular", "Gen.")] == "ūnīus" and unus_f["N."][("Singular", "Dat.")] == "ūnī", unus_f
+charts.append(gender_chart("c15-unus", 15, "noun", "ūnus, ūna, ūnum", "One: an -īus adjective, like sōlus",
+    [("M.", "ūnus", "one"), ("F.", "ūna", "one"), ("N.", "ūnum", "one")], unus_f, {"M.": "ūn", "F.": "ūn", "N.": "ūn"}, PAT,
+    note="ūnīus and ūnī in every gender. One of a group takes ex or dē with the ablative: ūnus ex amīcīs, one of the friends."))
+DUO = {"M.": ["duo", "duōrum", "duōbus", "duōs", "duōbus"], "F.": ["duae", "duārum", "duābus", "duās", "duābus"], "N.": ["duo", "duōrum", "duōbus", "duo", "duōbus"]}
+CASE5 = ["Nom.", "Gen.", "Dat.", "Acc.", "Abl."]
+duo_f = {g: {("Plural", lab): f for lab, f in zip(CASE5, fs)} for g, fs in DUO.items()}
+charts.append(gender_chart("c15-duo", 15, "noun", "duo, duae, duo", "Two: plural only, with -ōbus and -ābus",
+    [("M.", "duo", "two"), ("F.", "duae", "two"), ("N.", "duo", "two")], duo_f, {"M.": "du", "F.": "du", "N.": "du"}, PAT,
+    note="Dative and ablative duōbus, duābus; accusative duōs, duās, duo. From four (quattuor) to a hundred, the numbers never change."))
+civ, mar = col(t3i, "cīvis"), col(t3i, "mare")
+tres_f = {"M. and F.": {k: "tr" + v[len("cīv"):] for k, v in civ.items() if k[0] == "Plural"},
+          "N.": {k: "tr" + v[len("mar"):] for k, v in mar.items() if k[0] == "Plural"}}
+assert tres_f["M. and F."][("Plural", "Nom.")] == "trēs" and tres_f["N."][("Plural", "Gen.")] == "trium" and tres_f["N."][("Plural", "Acc.")] == "tria", tres_f
+charts.append(gender_chart("c15-tres", 15, "noun", "trēs, tria: and mīlia, thousands", "Three, and thousands: both plural, with i-stem endings",
+    [("M. and F.", "trēs", "three"), ("N.", "tria", "three")], tres_f, {"M. and F.": "tr", "N.": "tr"}, PAT,
+    note="trēs goes like cīvēs, tria like maria. mīlle (a thousand) never changes, but mīlia is a noun: tria mīlia virōrum, three thousand men."))
+milia_f = {k: "mīl" + v[len("mar"):] for k, v in mar.items() if k[0] == "Plural"}
+assert milia_f[("Plural", "Gen.")] == "mīlium" and milia_f[("Plural", "Dat.")] == "mīlibus", milia_f
+_b = charts[-1]["blocks"][0]
+assert _b["label"] == "Plural" and len(charts[-1]["blocks"]) == 1
+_b["cols"].append({"w": "mīlia", "entry": "mīlle; mīlia, mīlium, n. pl.", "gloss": "a thousand; thousands"})
+for _row in _b["rows"]:
+    _row["cells"].append(cell(milia_f[("Plural", _row["label"])], PAT, stem="mīl"))
+
+# ---- chapter 16: third declension adjectives
+t3adj = T("Third declension adjectives (Ch. 16)")
+assert "three (ācer, ācris, ācre, *sharp*), two (fortis, forte), one (potēns, gen. potentis, *powerful*)" in sec
+fortis_f = gcols(t3adj)
+assert fortis_f["M. and F."][("Singular", "Abl.")] == "fortī" and fortis_f["N."][("Plural", "Nom.")] == "fortia", fortis_f
+def adj3(base, nom_m, nom_f, nom_n):
+    """a third declension adjective from fortis's endings on its base, with its own nominatives"""
+    out = {g: {k: base + v[len("fort"):] for k, v in fs.items()} for g, fs in fortis_f.items()}
+    mf, n = out["M. and F."], out["N."]
+    m, f = dict(mf), dict(mf)
+    m[("Singular", "Nom.")], f[("Singular", "Nom.")] = nom_m, nom_f
+    n[("Singular", "Nom.")] = n[("Singular", "Acc.")] = nom_n
+    return m, f, n
+acer_m, acer_fem, acer_n = adj3("ācr", "ācer", "ācris", "ācre")
+assert acer_m[("Singular", "Gen.")] == "ācris" and acer_n[("Plural", "Nom.")] == "ācria" and acer_fem[("Plural", "Gen.")] == "ācrium"
+pot_m, _pot_f, pot_n = adj3("potent", "potēns", "potēns", "potēns")
+assert pot_m[("Singular", "Acc.")] == "potentem" and pot_n[("Singular", "Acc.")] == "potēns" and pot_n[("Plural", "Nom.")] == "potentia"
+charts.append(gender_chart("c16-fortis", 16, "noun", "fortis, forte", "Two endings: fortis for masculine and feminine, forte for neuter",
+    [("M. and F.", "fortis", "strong, brave"), ("N.", "forte", "strong, brave")], fortis_f, {"M. and F.": "fort", "N.": "fort"}, REF,
+    note="An i-stem, like cīvis and mare, but the ablative singular is -ī in every gender: fortī. Genitive plural -ium, neuter plural -ia."))
+charts.append(gender_chart("c16-acer", 16, "noun", "ācer, ācris, ācre", "Three endings in the nominative singular; after it, like fortis",
+    [("M.", "ācer", "sharp, keen, eager"), ("F.", "ācris", "sharp, keen, eager"), ("N.", "ācre", "sharp, keen, eager")],
+    {"M.": acer_m, "F.": acer_fem, "N.": acer_n}, {"M.": "ācr", "F.": "ācr", "N.": "ācr"}, PAT,
+    note="Only the nominative singular has three forms. ācer drops its e (ācris), but celer keeps it: celer, celeris, celere."))
+charts.append(gender_chart("c16-potens", 16, "noun", "potēns, (gen.) potentis", "One ending in the nominative: the genitive shows the base",
+    [("M. and F.", "potēns", "able, powerful"), ("N.", "potēns", "able, powerful")], {"M. and F.": pot_m, "N.": pot_n}, {"M. and F.": "potent", "N.": "potent"}, PAT,
+    note="potēns serves every gender in the nominative; the neuter accusative is potēns too. Learn the genitive: potentis, base potent-."))
+
+# ---- chapter 17: the relative pronoun
+rel17 = T("Relative pronoun quī, quae, quod")
+charts.append(gender_chart("c17-qui", 17, "pronoun", "quī, quae, quod", "The relative pronoun: who, which, that",
+    [("M.", "quī", "who, that"), ("F.", "quae", "who, that"), ("N.", "quod", "which, that")], gcols(rel17), {"M.": "", "F.": "", "N.": ""}, REF,
+    note="Gender and number from the word it refers to, case from its own clause: fēmina quam laudās, the woman whom you praise."))
+
 # ---- chapter 18: laudō and moneō, present system passive
 pp = T("Present passive (Ch. 18, 21)")
 ip = T("Imperfect passive (Ch. 18, 21)")
@@ -481,6 +747,10 @@ charts.append({"id": "c19-quis-quid", "ch": 19, "kind": "pronoun", "title": "qui
                "blocks": [{"label": "Singular", "cols": [{"w": "M. and F.", "entry": "quis", "gloss": "who?"}, {"w": "N.", "entry": "quid", "gloss": "what?"}], "rows": sg_rows},
                           {"label": "Plural", "cols": [{"w": "M.", "entry": "quī", "gloss": "who?"}, {"w": "F.", "entry": "quae", "gloss": "who?"}, {"w": "N.", "entry": "quae", "gloss": "what?"}], "rows": pl_rows}],
                "note": "The plural is the same as the relative pronoun quī, quae, quod."})
+# the interrogative adjective: chapter 19's own, so an 8th grader (whose course starts at chapter 18) declines it too
+charts.append(gender_chart("c19-qui-adj", 19, "pronoun", "quī? quae? quod?", "The interrogative adjective: which? what? what kind of?",
+    [("M.", "quī", "which? what?"), ("F.", "quae", "which? what?"), ("N.", "quod", "which? what?")], gcols(rel17), {"M.": "", "F.": "", "N.": ""}, REF,
+    note="The same forms as the relative pronoun, but it goes with a noun: quem librum legis? which book are you reading?"))
 
 # ---- chapter 20: frūctus, cornū
 t4 = T("Fourth declension (Ch. 20)")
@@ -555,11 +825,20 @@ PART = [("ppa", "Pres. act.", "present active participle", "Present active parti
         ("ppp", "Perf. pass.", "perfect passive participle", "Perfect passive participle"),
         ("fap", "Fut. act.", "future active participle", "Future active participle"),
         ("fpp", "Fut. pass.", "future passive participle", "Future passive participle")]
+PART_EN = {"c23-participles-1": "laudāns, praising; laudātus, praised, having been praised; laudātūrus, about to praise; laudandus (the gerundive), to be praised, deserving to be praised. Any gender is right here.",
+           "c23-participles-2": "agēns, leading; āctus, led, having been led; āctūrus, about to lead; agendus (the gerundive), to be led, deserving to be led. Any gender is right here."}
 for cid, verbs, title in (("c23-participles-1", ["laudō", "moneō"], "laudō and moneō: the participles"),
                           ("c23-participles-2", ["agō", "audiō", "capiō"], "agō, audiō, capiō: the participles")):
     charts.append(whole_chart(cid, 23, title, "Present active, perfect passive, future active, future passive",
-        verbs, [("Participle", forms_row(cid, ipi, verbs, PART))],
-        note="The present participle declines like a third declension adjective (laudāns, laudantis); the other three like magnus. Any gender of them is right here."))
+        verbs, [("Participle", forms_row(cid, ipi, verbs, PART))], note=PART_EN[cid]))
+# the present participle declined: like potēns, but the ablative singular of a participle is -e
+pres_m, _pres_f, pres_n = adj3("laudant", "laudāns", "laudāns", "laudāns")
+for _g in (pres_m, pres_n):
+    _g[("Singular", "Abl.")] = "laudante"
+assert pres_m[("Singular", "Gen.")] == "laudantis" and pres_n[("Plural", "Nom.")] == "laudantia" and pres_m[("Plural", "Gen.")] == "laudantium"
+charts.append(gender_chart("c23-laudans", 23, "noun", "laudāns, (gen.) laudantis", "The present participle declined: like potēns, but ablative singular -e",
+    [("M. and F.", "laudāns", "praising"), ("N.", "laudāns", "praising")], {"M. and F.": pres_m, "N.": pres_n}, {"M. and F.": "laudant", "N.": "laudant"}, PAT,
+    note="Like potēns, but as a participle the ablative singular is laudante (as a plain adjective, -ī). The other three participles decline like magnus."))
 
 # chapter 24: the passive periphrastic: the gerundive with sum (built from the gerundive and sum's forms: "pattern")
 ger = {r: x for (b, r), x in col(ipi, L).items() if r.startswith("Future passive participle")}
@@ -588,11 +867,12 @@ INF = [("ipa", "Pres. act.", "present active infinitive", "Present active infini
        ("ifa", "Perf. act.", "perfect active infinitive", "Perfect active infinitive"),
        ("ifp", "Perf. pass.", "perfect passive infinitive", "Perfect passive infinitive"),
        ("iua", "Fut. act.", "future active infinitive", "Future active infinitive")]
+INF_EN = {"c25-infinitives-1": "laudāre, to praise; laudārī, to be praised; laudāvisse, to have praised; laudātus esse, to have been praised; laudātūrus esse, to be about to praise. Any gender of the participle is right.",
+          "c25-infinitives-2": "agere, to lead; agī, to be led; ēgisse, to have led; āctus esse, to have been led; āctūrus esse, to be about to lead. Any gender of the participle is right."}
 for cid, verbs, title in (("c25-infinitives-1", ["laudō", "moneō"], "laudō and moneō: the infinitives"),
                           ("c25-infinitives-2", ["agō", "audiō", "capiō"], "agō, audiō, capiō: the infinitives")):
     charts.append(whole_chart(cid, 25, title, "Present, perfect and future infinitives, active and passive",
-        verbs, [("Infinitive", forms_row(cid, ipi, verbs, INF))],
-        note="The perfect passive and future active infinitives are participles with esse; the participle agrees, so laudāta esse and laudātum esse are right too."))
+        verbs, [("Infinitive", forms_row(cid, ipi, verbs, INF))], note=INF_EN[cid]))
 
 # chapter 26: the comparative fortior, fortius (third declension, not an i-stem: "pattern", from the rule)
 FORT = {"M. and F.": {}, "N.": {}}
@@ -631,7 +911,7 @@ charts.append(cmp_chart("c27-errimus", 27, "-errimus and -illimus", "Adjectives 
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 11)) | set(range(18, 23))
+PUBLISHED = set(range(1, 25))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

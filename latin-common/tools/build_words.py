@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -182,12 +182,61 @@ DER = {
     "faciō": "fact, factor, factory, manufacture", "fugiō": "fugitive, refuge, refugee, centrifugal",
     "veniō": "convene, convention, event, adventure, prevent, avenue", "inveniō": "invent, invention, inventory",
     "vīvō": "vivid, revive, survive, vivacious",
+    # chapter 11
+    "caput": "capital, captain, chapter", "cōnsul": "consul, consular, consulate", "nēmō": "",
+    "ego": "ego, egotism, egoist", "tū": "", "is": "", "īdem": "identity, identical, identify",
+    "cārus": "caress, charity, cherish", "quod": "", "neque": "", "neque... neque": "", "autem": "",
+    "bene": "benefit, benevolent, benediction", "etiam": "", "intellegō": "intellect, intelligent, intelligence",
+    "mittō": "missile, mission, admit, commit, permit, transmit", "sentiō": "sense, sentiment, consent, resent",
+    # chapter 12
+    "adulēscēns": "adolescent, adolescence", "annus": "annual, anniversary, perennial, millennium", "Asia": "",
+    "Caesar": "kaiser, czar", "māter": "maternal, maternity, matron", "medicus": "medic, medical, medicine",
+    "pater": "paternal, patron, patrician", "patientia": "patience, patient", "prīncipium": "principle",
+    "acerbus": "acerbity, exacerbate", "prō": "pro- (in words like provide, protect)", "diū": "", "nūper": "", "āmittō": "",
+    "cadō": "cadence, accident, casual, occasion", "creō": "create, creature, recreation, procreate",
+    # chapter 13
+    "dīvitiae": "", "factum": "fact, feat", "signum": "sign, signal, signature, design", "ipse": "", "quisque": "",
+    "suī": "per se", "doctus": "doctor, doctrine", "fortūnātus": "fortunate", "suus": "", "nam": "",
+    "ante": "antecedent, anterior, A.M. (ante merīdiem)", "per": "per capita, per se", "per-": "perfect, permanent, perennial",
+    "ōlim": "", "alō": "alimony, alimentary, coalesce", "dīligō": "diligent, diligence, predilection",
+    "iungō": "join, joint, junction, conjunction", "stō": "stable, state, station, statue, constant, obstacle",
+    # chapter 14
+    "animal": "animal, animate, animation", "aqua": "aquatic, aquarium, aqueduct", "ars": "art, artist, artisan, artifact",
+    "auris": "aural, auricle", "cīvis": "civic, civil, civilian", "iūs": "jury, just, justice, injury",
+    "mare": "marine, maritime, submarine", "mors": "mortal, mortality, immortal", "nūbēs": "",
+    "ōs": "oral, orifice", "pars": "part, partial, particle, partition", "Rōma": "Roman, romance",
+    "turba": "turbulent, disturb, perturb", "urbs": "urban, suburb, suburban", "vīs": "vim", "vīrēs": "",
+    "ā / ab": "abduct, absent", "trāns": "transport, transfer, transit", "appellō": "appeal, appellation",
+    "currō": "current, course, courier, excursion", "mūtō": "mutate, mutation, immutable, commute",
+    "teneō": "tenant, tenacious, tenure", "vītō": "inevitable",
+    # chapter 15
+    "Italia": "Italy, Italian, italics", "memoria": "memory, memorial, memorize, commemorate", "tempestās": "tempest, tempestuous",
+    "centum": "cent, century, centennial, centipede", "mīlle": "mile, millennium, million, millipede", "mīlia": "mile",
+    "miser": "miser, misery, miserable", "inter": "interstate, intermission, interval", "itaque": "",
+    "committō": "commit, committee, commission", "exspectō": "expect, expectation", "iaciō": "jet, project, reject",
+    "timeō": "timid, timidity", "ēiciō": "eject, ejection", "duo": "dual, duet, duo", "trēs": "trio, triple, trinity",
+    "quattuor": "quadruple, quadrilateral", "quīnque": "quinquennial", "sex": "semester", "septem": "September, septet",
+    "octō": "October, octave, octet", "novem": "November", "decem": "December, decimal", "vīgintī": "",
+    "tertius": "tertiary", "quārtus": "quart, quarter", "quīntus": "quintet, quintuplets", "sextus": "sextant, sextet",
+    "septimus": "", "octāvus": "octave", "nōnus": "noon", "decimus": "decimal, decimate", "vīcēsimus": "",
+    "centēsimus": "centesimal", "mīllēsimus": "millesimal",
+    # chapter 16
+    "aetās": "age", "audītor": "auditor, auditorium, audition", "clēmentia": "clemency, inclement", "mēns": "mental, mentality, mention",
+    "satura": "satire, satirical", "ācer": "acrid, acrimony", "brevis": "brief, brevity, abbreviate", "celer": "celerity, accelerate",
+    "difficilis": "difficult, difficulty", "dulcis": "dulcet", "facilis": "facile, facility, facilitate", "fortis": "fort, fortitude, fortify, fortress",
+    "ingēns": "", "iūcundus": "jocund", "longus": "long, longitude, elongate, prolong", "omnis": "omnibus, omnipotent, omniscient",
+    "potēns": "potent, potential, potentate", "senex": "senile, senior, senate", "regō": "regent, regime, region, correct, direct",
+    # chapter 17
+    "libellus": "libel", "quī": "", "caecus": "", "levis": "levity, alleviate, lever", "aut": "", "aut... aut": "", "cito": "",
+    "quoque": "", "admittō": "admit, admission", "coepī": "", "cupiō": "cupidity, Cupid, covet", "dēsīderō": "desire",
+    "dēleō": "delete, deletion", "incipiō": "incipient, inception", "nāvigō": "navigate, navigation", "neglegō": "neglect, negligent, negligence",
+    "recitō": "recite, recital, recitation",
 }
 
 # The case each preposition takes (Wheelock lists it in the vocabulary), and causā with its genitive.
 TAKES = {
     "sine": "abl", "dē": "abl", "in": "abl", "propter": "acc", "post": "acc", "ad": "acc", "ex": "abl",
-    "contrā": "acc", "ultrā": "acc", "prae": "abl", "causā": "gen", "cum": "abl",
+    "contrā": "acc", "ultrā": "acc", "prae": "abl", "causā": "gen", "cum": "abl", "prō": "abl",
 }
 # sub takes both, with a different meaning for each; the two source cards split it.
 SUB = {"sub (+abl., with verbs of rest)": "abl", "sub (+acc., with verbs of motion)": "acc"}
@@ -222,6 +271,13 @@ ASK = {
     ("9", "sōlus"): "alone, only; the only",
     ("9", "enim"): "for, in fact, truly",
     ("10", "beātus"): "happy, blessed",
+    ("11", "is"): "he, she, it; this, that",
+    ("13", "suī"): "himself, herself, themselves (reflexive)",
+    ("13", "ipse"): "himself, herself (intensive); the very",
+    ("13", "per-"): "(as a prefix) through, thoroughly, very",
+    ("24", "re-"): "(as a prefix) again, back",
+    ("13", "per"): "through",
+    ("15", "tempestās"): "season; weather, storm",
 }
 # Corrections to the source cards, from the independent Latin review of 2026-11-25 against Wheelock's
 # 7th edition (the curriculum's own vocabulary notes flag vulgus and ōdī as well).
@@ -248,13 +304,54 @@ FIX = {
     ("5", "heri"): {"lat": "herī", "hw": "herī"},
     ("4", "cōnsilium"): {"mean": "plan, purpose, counsel, advice, judgment, wisdom"},
     ("6", "-que"): {"lat": "-que (enclitic)"},
-    ("24", "re-/ red-"): {"drill": False},   # a prefix: met in its compounds (recipiō, redeō), not a word to translate
+    ("24", "re-/ red-"): {"lat": "re-, red- (prefix)", "hw": "re-", "alt": ["re-", "red-", "re", "red"], "der": "revert, receive, redeem"},   # drilled like per- (ch. 13): a test asks what it means
     # chapter 9
     ("9", "in"): {"takes": "acc"},   # in with the accusative (into, toward; against); chapter 3 had it with the ablative
     # Wheelock's sub-entries of alius and sōlus, drilled as their function words are (et... et is a conjunction)
     ("9", "aliī... aliī"): {"pos": "pronoun", "drill": True},
     ("9", "nōn sōlum… sed etiam"): {"pos": "conjunction", "as": "conjunction (correlative)", "drill": True},
-    ("11", "is"): {"mean": "this, that; he, she, it"},   # the source card lost its comma
+    ("11", "is"): {"mean": "this, that; he, she, it",   # the source card lost its comma
+                   "forms": ["ea", "id"], "wrong": {"f0": ["eam", "eae", "eā", "eius"], "f1": ["eum", "eō", "eī", "eōs"]}},
+    ("12", "adulēscēns"): {"lat": "adulēscēns, adulēscentis, m. and f.", "g": "m and f"},   # young man or woman
+    ("12", "creō"): {"mean": "create"},
+    ("13", "ipse"): {"forms": ["ipsa", "ipsum"]},   # asked its feminine and neuter, as ille is
+    # chapter 15: the numbers. Wheelock's table prints a Roman numeral beside each; centum and mīlle are also in the
+    # chapter's word list (kept there; the table's second copies are not drilled); ordinals go like magnus
+    ("17", "coepī"): {"as": "defective verb (present system from incipiō)"},
+    ("23", "āvertō"): {"drill": True},   # Wheelock's vertō entry: "so āvertō, turn away; revertō, turn back"
+    ("23", "revertō"): {"drill": True},
+    ("23", "aliquis"): {"lat": "aliquis, aliquid (gen. alicuius; dat. alicui; nom. pl. aliquī, aliquae, aliqua)", "forms": ["aliquid"], "wrong": {"f0": ["aliquem", "aliquam", "aliquibus"]}},   # Wheelock's entry; asked its neuter, as quisque is
+    ("23", "gaudeō"): {"trick": True},   # semi-deponent, like audeō
+    ("17", "quī"): {"lat": "quī, quae, quod", "forms": ["quae", "quod"], "wrong": {"f0": ["quam", "quā", "quārum"], "f1": ["quid", "quō", "quem"]}},
+    ("16", "senex"): {"lat": "senex, (gen.) senis", "forms": [], "gen": "senis", "mean": "old, aged; (as a noun) old man"},
+    ("16", "regō"): {"mean": "rule, guide, direct"},
+    ("15", "Italia"): {"lat": "Ītalia, Ītaliae, f.", "hw": "Ītalia", "gen": "Ītaliae"},   # Wheelock prints the long Ī
+    ("15", "ūnus"): {"mean": "one (I)"},
+    ("15", "duo"): {"mean": "two (II)", "wrong": {"f0": ["duās", "duārum", "duābus"], "f1": ["duōs", "duōrum", "duōbus"]}},
+    ("15", "trēs"): {"mean": "three (III)", "wrong": {"f0": ["trium", "tribus"]}},
+    ("15", "quattuor"): {"mean": "four (IV)"}, ("15", "quīnque"): {"mean": "five (V)"}, ("15", "sex"): {"mean": "six (VI)"},
+    ("15", "septem"): {"mean": "seven (VII)"}, ("15", "octō"): {"mean": "eight (VIII)"}, ("15", "novem"): {"mean": "nine (IX)"},
+    ("15", "decem"): {"mean": "ten (X)"}, ("15", "vīgintī"): {"mean": "twenty (XX)"},
+    ("15", "centum"): {"mean": "a hundred (C)"}, ("15", "mīlle"): {"mean": "a thousand (M)"},
+    ("15", "mīlia"): {"drill": True, "lat": "mīlia, mīlium, n. pl.", "plural": True},
+    ("15", "secundus"): {"lat": "secundus, secunda, secundum (or alter)", "forms": ["secunda", "secundum"], "alt": ["secundus", "alter"]},
+    ("15", "tertius"): {"lat": "tertius, tertia, tertium", "forms": ["tertia", "tertium"], "type": "number (ordinal), like magnus"},
+    ("15", "quārtus"): {"lat": "quārtus, quārta, quārtum", "forms": ["quārta", "quārtum"], "type": "number (ordinal), like magnus"},
+    ("15", "quīntus"): {"lat": "quīntus, quīnta, quīntum", "forms": ["quīnta", "quīntum"], "type": "number (ordinal), like magnus"},
+    ("15", "sextus"): {"lat": "sextus, sexta, sextum", "forms": ["sexta", "sextum"], "type": "number (ordinal), like magnus"},
+    ("15", "septimus"): {"lat": "septimus, septima, septimum", "forms": ["septima", "septimum"], "type": "number (ordinal), like magnus"},
+    ("15", "octāvus"): {"lat": "octāvus, octāva, octāvum", "forms": ["octāva", "octāvum"], "type": "number (ordinal), like magnus"},
+    ("15", "nōnus"): {"lat": "nōnus, nōna, nōnum", "forms": ["nōna", "nōnum"], "type": "number (ordinal), like magnus"},
+    ("15", "decimus"): {"lat": "decimus, decima, decimum", "forms": ["decima", "decimum"], "type": "number (ordinal), like magnus"},
+    ("15", "vīcēsimus"): {"lat": "vīcēsimus, vīcēsima, vīcēsimum", "forms": ["vīcēsima", "vīcēsimum"], "type": "number (ordinal), like magnus"},
+    ("14", "ars"): {"mean": "art, skill"},
+    ("14", "vīs"): {"wrong": {"gen": ["vīris", "virī", "vī"]}},   # the genitive is the nominative; virī (of vir) is the classic slip
+    ("13", "quisque"): {"lat": "quisque, quidque (gen. cuiusque; dat. cuique)", "forms": ["quidque"], "wrong": {"f0": ["quemque", "quamque", "quibusque"]}},   # asked its neuter
+    ("12", "medicus"): {"lat": "medicus, medicī (m.), and medica, medicae (f.)"},   # "; or medica" read as the headword "or medica"
+    ("11", "sentiō"): {"mean": "feel, perceive, think, experience"},   # Wheelock's four; "sense" is a derivative
+    ("11", "nēmō"): {"lat": "nēmō, nūllīus, nēminī, nēminem, nūllō or nūllā, m. or f.",   # "(or)" read as another headword
+                     "wrong": {"gen": ["nēminis", "nēmōnis", "nūllī"]}},
+    ("11", "īdem"): {"forms": ["eadem", "idem"], "wrong": {"f0": ["eandem", "eaedem", "eādem", "eiusdem"], "f1": ["eundem", "eōdem", "eīdem", "eōsdem"]}},
     ("10", "veniō"): {"mean": "come"},                    # Wheelock: to come (arrive at is perveniō, later)
     ("10", "inveniō"): {"mean": "come upon, find"},
     # the demonstratives are asked their feminine and neuter, as an adjective is; hic's are not ending patterns
@@ -264,12 +361,16 @@ FIX = {
 }
 # Other spellings a typed answer may use.
 ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid?": ["quis"],
-       "quī? quae? quod?": ["quī"], "nimis (or nimium)": ["nimis", "nimium"]}
+       "quī? quae? quod?": ["quī"], "nimis (or nimium)": ["nimis", "nimium"],
+       "neque, nec": ["neque", "nec"], "per- (prefix)": ["per-", "per"], "ā / ab (+abl.)": ["ā", "ab"], "neque... neque, (or) nec… nec": ["neque... neque", "nec... nec"]}
 # Words that are one word in two entries: never each other's wrong choice.
 SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"), ("vīcīnus", "vīcīna"),
               ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"),
               ("et", "et... et"), ("sub", "sub"), ("ūnus", "ūnus"), ("locus", "loca"), ("locus", "locī"), ("loca", "locī"),
-              ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod")]
+              ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod"),
+              ("neque", "neque... neque"), ("ante", "ōlim"), ("nam", "quod"), ("nam", "quoniam"), ("per", "per-"), ("vīs", "vīrēs"), ("mīlle", "mīlia"), ("tempestās", "aetās"),
+              ("aut", "aut... aut"), ("coepī", "incipiō"),
+              ("deinde", "posteā"), ("dehinc", "posteā")]
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
@@ -351,7 +452,7 @@ def main():
                 if rep:
                     w["repeats"] = int(rep[0][len("repeatsChapter"):])
                 if e["category"] == "noun":
-                    w["g"] = e.get("gender", "")
+                    w["g"] = e.get("gender", "").replace("m/f", "m and f")   # nēmō, cīvis: either gender
                     if e.get("genitive"):
                         w["gen"] = e["genitive"]
                     w["decl"] = e.get("declension", "")
@@ -366,6 +467,9 @@ def main():
                     if hw == "paucī":
                         w["type"] = "1st/2nd declension, plural"
                 t = SUB.get(lat) or TAKES.get(hw)
+                if not t and e["category"] == "preposition":   # "per (+acc.)": the entry prints the case
+                    m = re.search(r"\(\+\s*(acc|abl|gen|dat)\.\)", lat)
+                    t = m.group(1) if m else None
                 if t and (e["category"] == "preposition" or hw in ("ultrā", "causā")):
                     w["takes"] = t
                 if lat in ALT:
@@ -377,9 +481,21 @@ def main():
                     elif der:
                         w["der"] = der
                 w.update(FIX.get((str(c["chapter"]), hw), {}))
+                if w.get("repeats") == c["chapter"] and hw in ("centum", "mīlle"):   # a second copy in the numbers table
+                    w["drill"] = False   # (sub + acc. and causā + gen. are new meanings of the same chapter: still drilled)
                 if w.get("drill") is True:
                     del w["drill"]
                 gw.append(w)
+        # one headword in two entries of different kinds (ante, preposition and adverb): the Praetor's part of
+        # speech row never offers the other kind as a wrong tile, since its line prints only the headword
+        kinds = {}
+        for w in gw:
+            if w.get("drill", True):
+                kinds.setdefault(w["hw"], set()).add(w["pos"])
+        for w in gw:
+            other = sorted(kinds.get(w["hw"], set()) - {w["pos"]})
+            if other:
+                w["also"] = other
         # meanings shared inside the grade
         sens = {w["id"]: {norm_sense(s) for s in senses(w["mean"])} - {""} for w in gw}
         byhw = {}

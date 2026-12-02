@@ -117,11 +117,16 @@ charts.forEach(function (chart) {
             var es = tiles.map(function (t) { return t.e; });
             ok(es.length === new Set(es).size, "tiles: no duplicate tile " + id + " " + ck);
             ok(tiles.every(function (t) { return t.t && t.t.length; }), "tiles: every tile has a text " + id);
+            var colE = col.map(function (b) { return b.e; });
             col.forEach(function (b) {
               eq(tiles.filter(function (t) { return t.e === b.e; }).length, 1, "tiles: the right ending once " + id + " " + b.key + " step " + step);
-              ok(tiles.filter(function (t) { return L.judgeTile(b, t); }).length === 1, "tiles: exactly one tile is right for the box " + id + " " + b.key);
+              /* one tile is right for the box, and besides it only a right tile of another box that is also a right answer
+                 of this one (īdem, the nominative singular, for the nominative plural eīdem) */
+              var also = tiles.filter(function (t) { return t.e !== b.e && L.answers(b).map(S.norm).indexOf(S.norm(b.s + t.e)) >= 0; });
+              ok(also.every(function (t) { return t.right && colE.indexOf(t.e) >= 0; }), "tiles: another tile right for the box is another box's right tile " + id + " " + b.key);
+              ok(tiles.filter(function (t) { return L.judgeTile(b, t); }).length === 1 + also.length, "tiles: exactly one tile is right for the box, besides its other right answers " + id + " " + b.key);
             });
-            var colE = col.map(function (b) { return b.e; }), colS = colE.map(S.strip);
+            var colS = colE.map(S.strip);
             var extra = tiles.filter(function (t) { return colE.indexOf(t.e) < 0; });
             var nRight = uniq(colE).length, room = Math.max(0, Math.min(2, 10 - nRight));
             ok(tiles.length <= 10, "tiles: at most ten tiles, one per number key " + id + " " + ck + " (" + tiles.length + ")");
@@ -173,8 +178,9 @@ charts.forEach(function (chart) {
         /* another box's form that is not this one (this chart's or a kin chart's) */
         pool.forEach(function (o) {
           if (L.answers(b).some(function (a) { return S.norm(a) === S.norm(o.f); })) { return; }
-          if (S.strip(S.norm(o.f)) === S.strip(S.norm(b.f))) {
-            /* the same letters, other macrons: agēris (future) typed as ageris (present), and back; porta for portā */
+          if (L.answers(b).some(function (a) { return S.strip(S.norm(o.f)) === S.strip(S.norm(a)); })) {
+            /* the same letters, other macrons: agēris (future) typed as ageris (present), and back; porta for portā;
+               idem (neuter) for eīdem, whose other right answer is īdem */
             var rm = L.judgeTyped(b, o.f, m, pool);
             if (m === "ignored") { ok(rm.ok, "macrons: ignored accepts another form with the same letters " + id + " " + o.f + " for " + b.f); }
             else {
@@ -385,9 +391,23 @@ charts.forEach(function (chart) {
   eq(L.inPlay(C.charts, pl(6, 3), W)[0].ch, 3, "voyage: the current chapter's charts first");
   eq(L.inPlay(C.charts, pl(7, 9), W).map(function (c) { return c.id; }), ["c09-hic", "c09-ille", "c09-iste", "c09-solus"], "voyage: grade 7 chapter 9 rows hic, ille, iste, then sōlus, and no Latin IA chart");
   eq(L.inPlay(C.charts, pl(7, 10), W).map(function (c) { return c.id; }), ["c10-present", "c10-imperfect", "c10-future", "c10-imperative", "c09-hic", "c09-ille", "c09-iste", "c09-solus"], "voyage: grade 7 on chapter 10 rows chapter 10, then chapter 9");
-  eq(L.playChapter(C.charts, pl(7, 12), W), 10, "voyage: grade 7 on chapter 12 rows up to chapter 10");
+  eq(L.inPlay(C.charts, pl(7, 11), W).map(function (c) { return c.id; }).slice(0, 4), ["c11-ego-tu", "c11-is-ea-id", "c11-idem", "c09-hic"], "voyage: grade 7 on chapter 11 rows ego and tū, is, īdem, then chapters 9 and 10 in book order");
+  eq(L.inPlay(C.charts, pl(7, 11), W).length, 11, "voyage: grade 7 on chapter 11 rows chapters 9 to 11");
+  eq(L.playChapter(C.charts, pl(7, 17), W), 17, "voyage: grade 7 on chapter 17 rows chapter 17");
+  eq(L.inPlay(C.charts, pl(7, 17), W).slice(0, 2).map(function (c) { return c.id; }), ["c17-qui", "c09-hic"], "voyage: grade 7 on chapter 17 rows quī, quae, quod first, then chapter 9 on");
+  eq(L.inPlay(C.charts, pl(7, 17), W).length, 34, "voyage: grade 7 on chapter 17 rows chapters 9 to 17");
+  eq(L.inPlay(C.charts, pl(7, 16), W).slice(0, 4).map(function (c) { return c.id; }), ["c16-fortis", "c16-acer", "c16-potens", "c09-hic"], "voyage: grade 7 on chapter 16 rows fortis, ācer and potēns first, then chapter 9 on");
+  eq(L.inPlay(C.charts, pl(7, 16), W).length, 33, "voyage: grade 7 on chapter 16 rows chapters 9 to 16");
+  eq(L.inPlay(C.charts, pl(7, 15), W).slice(0, 4).map(function (c) { return c.id; }), ["c15-unus", "c15-duo", "c15-tres", "c09-hic"], "voyage: grade 7 on chapter 15 rows ūnus, duo, then trēs with mīlia first, then chapter 9 on");
+  eq(L.inPlay(C.charts, pl(7, 15), W).length, 30, "voyage: grade 7 on chapter 15 rows chapters 9 to 15");
+  eq(L.inPlay(C.charts, pl(7, 14), W).slice(0, 5).map(function (c) { return c.id; }), ["c14-civis-urbs", "c14-mare-animal", "c14-nubes-pars-ius", "c14-vis-vir", "c09-hic"], "voyage: grade 7 on chapter 14 rows the i-stems and vīs first, then chapter 9 on");
+  eq(L.inPlay(C.charts, pl(7, 14), W).length, 27, "voyage: grade 7 on chapter 14 rows chapters 9 to 14");
+  eq(L.inPlay(C.charts, pl(7, 13), W).slice(0, 5).map(function (c) { return c.id; }), ["c13-reflexive", "c13-suus", "c13-ipse", "c13-quisque", "c09-hic"], "voyage: grade 7 on chapter 13 rows the reflexive pronouns, suus, ipse and quisque first, then chapter 9 on");
+  eq(L.inPlay(C.charts, pl(7, 13), W).length, 23, "voyage: grade 7 on chapter 13 rows chapters 9 to 13");
+  eq(L.inPlay(C.charts, pl(7, 12), W).slice(0, 8).map(function (c) { return c.id; }), ["c12-laudo", "c12-moneo", "c12-ago", "c12-audio", "c12-capio", "c12-sum", "c12-possum", "c12-synopsis"], "voyage: grade 7 on chapter 12 rows the perfect system of every verb, then the synopsis, first");
   eq(L.inPlay(C.charts, pl(8, 21), W).map(function (c) { return c.ch; }).filter(function (ch) { return ch > 21; }).length, 0, "voyage: grade 8 chapter 21 rows nothing past 21");
   ok(L.inPlay(C.charts, pl(8, 21), W).every(function (c) { return c.ch >= 18; }), "voyage: grade 8 never rows grade 6 charts");
+  eq(L.inPlay(C.charts, pl(8, 19), W).slice(0, 3).map(function (c) { return c.id; }), ["c19-perfect-passive", "c19-quis-quid", "c19-qui-adj"], "voyage: grade 8 on chapter 19 rows the perfect passive, quis, quid and the interrogative adjective quī? quae? quod? first");
   /* a class still on an earlier chapter: the charts follow the chapter's course */
   eq(L.courseGrade(pl(8, 21), W), 8, "earlier chapters: grade 8 on its own chapter keeps its course");
   eq(L.courseGrade(pl(8, 2), W), 6, "earlier chapters: grade 8 on chapter 2 rows Latin IA");
@@ -401,9 +421,11 @@ charts.forEach(function (chart) {
   eq(L.courseGrade(pl(6, 41), W), 0, "any chapter: a chapter no course holds has no course");
   eq(L.inPlay(C.charts, pl(6, 20), W).map(function (c) { return c.id; }), L.inPlay(C.charts, pl(8, 20), W).map(function (c) { return c.id; }), "later chapters: grade 6 on chapter 20 rows what grade 8 on chapter 20 rows");
   ok(L.inPlay(C.charts, pl(6, 20), W).every(function (c) { return c.ch >= 18 && c.ch <= 20; }), "later chapters: grade 6 on chapter 20 never meets a Latin IA chart");
-  eq(L.playChapter(C.charts, pl(6, 25), W), 22, "later chapters: grade 6 on chapter 25 rows up to chapter 22");
+  eq(L.playChapter(C.charts, pl(6, 25), W), 24, "later chapters: grade 6 on chapter 25 rows up to chapter 24");
+  eq(L.inPlay(C.charts, pl(8, 24), W)[0].id, "c24-periphrastic", "voyage: grade 8 on chapter 24 rows the passive periphrastic first");
+  eq(L.inPlay(C.charts, pl(8, 23), W).slice(0, 3).map(function (c) { return c.id; }), ["c23-participles-1", "c23-participles-2", "c23-laudans"], "voyage: grade 8 on chapter 23 rows the participles and laudāns first");
   eq([pl(8, 33), pl(9, 28), pl(6, 33)].map(function (p) { return L.inPlay(C.charts, p, W).length; }), [0, 0, 0], "any chapter: Latin III has no charts yet, for any grade");
-  eq([pl(6, 12), pl(7, 9), pl(9, 12)].map(function (p) { return L.inPlay(C.charts, p, W).length; }), [8, 4, 8], "any chapter: Latin IB rows its charts up to the chapter, for any grade");
+  eq([pl(6, 12), pl(7, 9), pl(9, 12)].map(function (p) { return L.inPlay(C.charts, p, W).length; }), [19, 4, 19], "any chapter: Latin IB rows its charts up to the chapter, for any grade");
   /* the tile bank's fallback lists follow the chapter's course too */
   [[pl(6, 20), 18, 27], [pl(9, 21), 18, 27], [pl(8, 2), 1, 8], [pl(7, 3), 1, 8], [pl(6, 9), 9, 17]].forEach(function (x) {
     var wd = L.wider(C.charts, x[0], W);
@@ -414,9 +436,9 @@ charts.forEach(function (chart) {
   eq(L.courseGrade(pl(8, 0), W), 8, "earlier chapters: no chapter yet keeps the grade");
   eq(L.inPlay(C.charts, pl(8, 2), W).map(function (c) { return c.id; }), L.inPlay(C.charts, pl(6, 2), W).map(function (c) { return c.id; }), "earlier chapters: grade 8 on chapter 2 rows what grade 6 on chapter 2 rows");
   eq(L.playChapter(C.charts, pl(8, 5), W), 5, "earlier chapters: grade 8 on chapter 5 rows chapter 5");
-  eq(L.inPlay(C.charts, pl(8, 12), W).map(function (c) { return c.ch; }), [10, 10, 10, 10, 9, 9, 9, 9], "earlier chapters: grade 8 on chapter 12 rows chapters 10 and 9");
+  eq(L.inPlay(C.charts, pl(8, 12), W).map(function (c) { return c.ch; }), [12, 12, 12, 12, 12, 12, 12, 12, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11], "earlier chapters: grade 8 on chapter 12 rows chapter 12, then 9 to 11");
   [6, 7, 8, 9].forEach(function (g) {
-    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 18, 19, 20, 21, 22], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
+    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
   });
 
   var fresh = L.fresh();
