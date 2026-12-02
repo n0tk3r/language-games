@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -209,6 +209,17 @@ DER = {
     "ā / ab": "abduct, absent", "trāns": "transport, transfer, transit", "appellō": "appeal, appellation",
     "currō": "current, course, courier, excursion", "mūtō": "mutate, mutation, immutable, commute",
     "teneō": "tenant, tenacious, tenure", "vītō": "inevitable",
+    # chapter 15
+    "Italia": "Italy, Italian, italics", "memoria": "memory, memorial, memorize, commemorate", "tempestās": "tempest, tempestuous",
+    "centum": "cent, century, centennial, centipede", "mīlle": "mile, millennium, million, millipede", "mīlia": "mile",
+    "miser": "miser, misery, miserable", "inter": "interstate, intermission, interval", "itaque": "",
+    "committō": "commit, committee, commission", "exspectō": "expect, expectation", "iaciō": "jet, project, reject",
+    "timeō": "timid, timidity", "ēiciō": "eject, ejection", "duo": "dual, duet, duo", "trēs": "trio, triple, trinity",
+    "quattuor": "quadruple, quadrilateral", "quīnque": "quinquennial", "sex": "semester", "septem": "September, septet",
+    "octō": "October, octave, octet", "novem": "November", "decem": "December, decimal", "vīgintī": "",
+    "tertius": "tertiary", "quārtus": "quart, quarter", "quīntus": "quintet, quintuplets", "sextus": "sextant, sextet",
+    "septimus": "", "octāvus": "octave", "nōnus": "noon", "decimus": "decimal, decimate", "vīcēsimus": "",
+    "centēsimus": "centesimal", "mīllēsimus": "millesimal",
 }
 
 # The case each preposition takes (Wheelock lists it in the vocabulary), and causā with its genitive.
@@ -254,6 +265,7 @@ ASK = {
     ("13", "ipse"): "himself, herself (intensive); the very",
     ("13", "per-"): "(as a prefix) through, thoroughly, very",
     ("13", "per"): "through",
+    ("15", "tempestās"): "season; weather, storm",
 }
 # Corrections to the source cards, from the independent Latin review of 2026-11-25 against Wheelock's
 # 7th edition (the curriculum's own vocabulary notes flag vulgus and ōdī as well).
@@ -291,6 +303,27 @@ FIX = {
     ("12", "adulēscēns"): {"lat": "adulēscēns, adulēscentis, m. and f.", "g": "m and f"},   # young man or woman
     ("12", "creō"): {"mean": "create"},
     ("13", "ipse"): {"forms": ["ipsa", "ipsum"]},   # asked its feminine and neuter, as ille is
+    # chapter 15: the numbers. Wheelock's table prints a Roman numeral beside each; centum and mīlle are also in the
+    # chapter's word list (kept there; the table's second copies are not drilled); ordinals go like magnus
+    ("15", "Italia"): {"lat": "Ītalia, Ītaliae, f.", "hw": "Ītalia", "gen": "Ītaliae"},   # Wheelock prints the long Ī
+    ("15", "ūnus"): {"mean": "one (I)"},
+    ("15", "duo"): {"mean": "two (II)", "wrong": {"f0": ["duās", "duārum", "duābus"], "f1": ["duōs", "duōrum", "duōbus"]}},
+    ("15", "trēs"): {"mean": "three (III)", "wrong": {"f0": ["trium", "tribus"]}},
+    ("15", "quattuor"): {"mean": "four (IV)"}, ("15", "quīnque"): {"mean": "five (V)"}, ("15", "sex"): {"mean": "six (VI)"},
+    ("15", "septem"): {"mean": "seven (VII)"}, ("15", "octō"): {"mean": "eight (VIII)"}, ("15", "novem"): {"mean": "nine (IX)"},
+    ("15", "decem"): {"mean": "ten (X)"}, ("15", "vīgintī"): {"mean": "twenty (XX)"},
+    ("15", "centum"): {"mean": "a hundred (C)"}, ("15", "mīlle"): {"mean": "a thousand (M)"},
+    ("15", "mīlia"): {"drill": True, "lat": "mīlia, mīlium, n. pl.", "plural": True},
+    ("15", "secundus"): {"lat": "secundus, secunda, secundum (or alter)", "forms": ["secunda", "secundum"], "alt": ["secundus", "alter"]},
+    ("15", "tertius"): {"lat": "tertius, tertia, tertium", "forms": ["tertia", "tertium"], "type": "number (ordinal), like magnus"},
+    ("15", "quārtus"): {"lat": "quārtus, quārta, quārtum", "forms": ["quārta", "quārtum"], "type": "number (ordinal), like magnus"},
+    ("15", "quīntus"): {"lat": "quīntus, quīnta, quīntum", "forms": ["quīnta", "quīntum"], "type": "number (ordinal), like magnus"},
+    ("15", "sextus"): {"lat": "sextus, sexta, sextum", "forms": ["sexta", "sextum"], "type": "number (ordinal), like magnus"},
+    ("15", "septimus"): {"lat": "septimus, septima, septimum", "forms": ["septima", "septimum"], "type": "number (ordinal), like magnus"},
+    ("15", "octāvus"): {"lat": "octāvus, octāva, octāvum", "forms": ["octāva", "octāvum"], "type": "number (ordinal), like magnus"},
+    ("15", "nōnus"): {"lat": "nōnus, nōna, nōnum", "forms": ["nōna", "nōnum"], "type": "number (ordinal), like magnus"},
+    ("15", "decimus"): {"lat": "decimus, decima, decimum", "forms": ["decima", "decimum"], "type": "number (ordinal), like magnus"},
+    ("15", "vīcēsimus"): {"lat": "vīcēsimus, vīcēsima, vīcēsimum", "forms": ["vīcēsima", "vīcēsimum"], "type": "number (ordinal), like magnus"},
     ("14", "ars"): {"mean": "art, skill"},
     ("14", "vīs"): {"wrong": {"gen": ["vīris", "virī", "vī"]}},   # the genitive is the nominative; virī (of vir) is the classic slip
     ("13", "quisque"): {"lat": "quisque, quidque (gen. cuiusque; dat. cuique)", "forms": ["quidque"], "wrong": {"f0": ["quemque", "quamque", "quibusque"]}},   # asked its neuter
@@ -315,7 +348,7 @@ SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"),
               ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"),
               ("et", "et... et"), ("sub", "sub"), ("ūnus", "ūnus"), ("locus", "loca"), ("locus", "locī"), ("loca", "locī"),
               ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod"),
-              ("neque", "neque... neque"), ("ante", "ōlim"), ("nam", "quod"), ("nam", "quoniam"), ("per", "per-"), ("vīs", "vīrēs")]
+              ("neque", "neque... neque"), ("ante", "ōlim"), ("nam", "quod"), ("nam", "quoniam"), ("per", "per-"), ("vīs", "vīrēs"), ("mīlle", "mīlia"), ("tempestās", "aetās")]
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
@@ -426,6 +459,8 @@ def main():
                     elif der:
                         w["der"] = der
                 w.update(FIX.get((str(c["chapter"]), hw), {}))
+                if w.get("repeats") == c["chapter"]:   # a second copy in the same chapter (centum, mīlle in the numbers table)
+                    w["drill"] = False
                 if w.get("drill") is True:
                     del w["drill"]
                 gw.append(w)

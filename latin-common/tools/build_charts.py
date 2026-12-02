@@ -113,8 +113,9 @@ def noun_chart(cid, ch, title, sub, words, vocab_default, note=None):
             if key == "voc":
                 row["voc"] = True
             rows.append(row)
-        blocks.append({"label": blabel, "cols": [{"w": wd["w"], "entry": wd["entry"], "gloss": wd["gloss"]} for wd in words],
-                       "rows": rows})
+        if rows:   # a plural-only word (mīlia) has no singular block
+            blocks.append({"label": blabel, "cols": [{"w": wd["w"], "entry": wd["entry"], "gloss": wd["gloss"]} for wd in words],
+                           "rows": rows})
     c = {"id": cid, "ch": ch, "kind": "noun", "title": title, "sub": sub, "blocks": blocks, "vocOn": vocab_default}
     if note:
         c["note"] = note
@@ -629,6 +630,33 @@ charts.append(noun_chart("c14-vis-vir", 14, "vīs and vir", "vīs, an irregular 
      {"w": "vir", "entry": "vir, virī, m.", "gloss": "man, hero", "forms": vir_f, "base": "", "src": PAT}],
     False, note="vīrēs (strength) has a long ī, virī (men) a short i. Only the genitive vīs and dative vī are rare; the ablative vī, by force, is common."))
 
+# ---- chapter 15: ūnus, duo, trēs, mīlia
+unus_f = {g: {k: "ūn" + v[len("sōl"):] for k, v in fs.items() if k[0] == "Singular"} for g, fs in gcols(tsolus).items()}
+assert unus_f["F."][("Singular", "Gen.")] == "ūnīus" and unus_f["N."][("Singular", "Dat.")] == "ūnī", unus_f
+charts.append(gender_chart("c15-unus", 15, "noun", "ūnus, ūna, ūnum", "One: an -īus adjective, like sōlus",
+    [("M.", "ūnus", "one"), ("F.", "ūna", "one"), ("N.", "ūnum", "one")], unus_f, {"M.": "ūn", "F.": "ūn", "N.": "ūn"}, PAT,
+    note="ūnīus and ūnī in every gender. One of a group takes ex or dē with the ablative: ūnus ex amīcīs, one of the friends."))
+DUO = {"M.": ["duo", "duōrum", "duōbus", "duōs", "duōbus"], "F.": ["duae", "duārum", "duābus", "duās", "duābus"], "N.": ["duo", "duōrum", "duōbus", "duo", "duōbus"]}
+CASE5 = ["Nom.", "Gen.", "Dat.", "Acc.", "Abl."]
+duo_f = {g: {("Plural", lab): f for lab, f in zip(CASE5, fs)} for g, fs in DUO.items()}
+charts.append(gender_chart("c15-duo", 15, "noun", "duo, duae, duo", "Two: plural only, with -ōbus and -ābus",
+    [("M.", "duo", "two"), ("F.", "duae", "two"), ("N.", "duo", "two")], duo_f, {"M.": "du", "F.": "du", "N.": "du"}, PAT,
+    note="Dative and ablative duōbus, duābus; accusative duōs, duās, duo. From four (quattuor) to a hundred, the numbers never change."))
+civ, mar = col(t3i, "cīvis"), col(t3i, "mare")
+tres_f = {"M. and F.": {k: "tr" + v[len("cīv"):] for k, v in civ.items() if k[0] == "Plural"},
+          "N.": {k: "tr" + v[len("mar"):] for k, v in mar.items() if k[0] == "Plural"}}
+assert tres_f["M. and F."][("Plural", "Nom.")] == "trēs" and tres_f["N."][("Plural", "Gen.")] == "trium" and tres_f["N."][("Plural", "Acc.")] == "tria", tres_f
+charts.append(gender_chart("c15-tres", 15, "noun", "trēs, tria: and mīlia, thousands", "Three, and thousands: both plural, with i-stem endings",
+    [("M. and F.", "trēs", "three"), ("N.", "tria", "three")], tres_f, {"M. and F.": "tr", "N.": "tr"}, PAT,
+    note="trēs goes like cīvēs, tria like maria. mīlle (a thousand) never changes, but mīlia is a noun: tria mīlia virōrum, three thousand men."))
+milia_f = {k: "mīl" + v[len("mar"):] for k, v in mar.items() if k[0] == "Plural"}
+assert milia_f[("Plural", "Gen.")] == "mīlium" and milia_f[("Plural", "Dat.")] == "mīlibus", milia_f
+_b = charts[-1]["blocks"][0]
+assert _b["label"] == "Plural" and len(charts[-1]["blocks"]) == 1
+_b["cols"].append({"w": "mīlia", "entry": "mīlle; mīlia, mīlium, n. pl.", "gloss": "a thousand; thousands"})
+for _row in _b["rows"]:
+    _row["cells"].append(cell(milia_f[("Plural", _row["label"])], PAT, stem="mīl"))
+
 # ---- chapter 18: laudō and moneō, present system passive
 pp = T("Present passive (Ch. 18, 21)")
 ip = T("Imperfect passive (Ch. 18, 21)")
@@ -835,7 +863,7 @@ charts.append(cmp_chart("c27-errimus", 27, "-errimus and -illimus", "Adjectives 
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 15)) | set(range(18, 23))
+PUBLISHED = set(range(1, 16)) | set(range(18, 23))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks
