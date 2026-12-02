@@ -180,6 +180,12 @@
     }
     shell.say(lines, moods);
   }
+  /* [1,2,3,4,18,19] -> "chapters 1 to 4 and 18 to 19" */
+  function chSpans(chs) {
+    var a = (chs || []).map(Number).filter(function (x, i, l) { return x > 0 && l.indexOf(x) === i; }).sort(function (x, y) { return x - y; }), out = [], i = 0;
+    while (i < a.length) { var j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) { j++; } out.push(j > i ? a[i] + " to " + a[j] : String(a[i])); i = j + 1; }
+    return (a.length > 1 ? "chapters " : "chapter ") + (out.length > 1 ? out.slice(0, -1).join(", ") + " and " + out[out.length - 1] : out[0] || "");
+  }
   function comingSoon(p) {
     var info = null;
     /* the course of the player's chapter (a class on chapter 12: Latin IB, on chapter 30: Latin III) */
@@ -187,7 +193,7 @@
     /* a chapter of a course with no words yet, in any grade: named by its chapter, and the way out is another
        chapter (every grade may pick earlier and later chapters) */
     render('<div class="card cc-soon"><h2>Coming soon</h2><p>The words of ' + esc("chapter " + p.chapter + (info && info.course ? " (" + info.course + ")" : "")) + " are on their way.</p>" +
-      '<p>For now, Climb to Consul has chapters 1 to 3 (Latin IA, 6th grade) and chapters 18 to 22 (Latin II, 8th grade). Any class may climb them.</p>' +
+      "<p>For now, Climb to Consul has the words of " + chSpans(L.readyUpTo(W)) + ". Any class may climb them.</p>" +
       '<div class="dock"><button type="button" class="btn primary" data-act="chapter">Change chapter</button></div></div>', "cc-soonv");
     act("chapter", function () { shell.changeChapter(); });
     shell.say(["Chapter " + p.chapter + "’s words are on their way.", "Pick another chapter for now."], ["think", "point"]);

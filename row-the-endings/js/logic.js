@@ -196,12 +196,16 @@
     return keys;
   }
 
-  /* endings of every chart of a kind, for the wrong tiles from step 2 on */
-  function endingPool(charts, kind) {
+  /* endings of every chart of a kind, for the wrong tiles from step 2 on. hy (optional): only the cells whose tile
+     is an ending (true: -bam after laudā) or only those whose tile is a whole word (false: sum, eram; quis) */
+  function endingPool(charts, kind, hy) {
     var seen = {}, out = [];
     (charts || []).forEach(function (c) {
       if (c.kind !== kind) { return; }
-      c.blocks.forEach(function (b) { b.rows.forEach(function (row) { row.cells.forEach(function (cell) { var e = nfc(cell.e || ""); if (!seen[e]) { seen[e] = 1; out.push(e); } }); }); });
+      c.blocks.forEach(function (b) { b.rows.forEach(function (row) { row.cells.forEach(function (cell) {
+        if (hy != null && hyphened([{ s: nfc(cell.s || "") }]) !== hy) { return; }
+        var e = nfc(cell.e || ""); if (!seen[e]) { seen[e] = 1; out.push(e); }
+      }); }); });
     });
     return out;
   }
@@ -249,13 +253,15 @@
     if (mode === "tap") {
       var cks = [];
       fillable.forEach(function (b) { if (cks.indexOf(b.ck) < 0) { cks.push(b.ck); } });
-      var pools = [o.charts || [chart]].concat(o.wider || []).map(function (cs) { return endingPool(cs, chart.kind); });
+      /* a column of endings (-bam) gets wrong endings, a column of whole words (sum, eram) wrong words */
+      var lists = [o.charts || [chart]].concat(o.wider || []), pools = {};
       cks.forEach(function (ck) {
-        var col = fillable.filter(function (b) { return b.ck === ck; });
+        var col = fillable.filter(function (b) { return b.ck === ck; }), h = hyphened(col);
+        if (!pools[h]) { pools[h] = lists.map(function (cs) { return endingPool(cs, chart.kind, h); }); }
         var others = [];
-        fillable.forEach(function (b) { if (b.ck !== ck && others.indexOf(b.e) < 0) { others.push(b.e); } });
-        banks[ck] = bank(col, step, r, { others: others, pools: pools });
-        hy[ck] = hyphened(col);
+        fillable.forEach(function (b) { if (b.ck !== ck && hyphened([b]) === h && others.indexOf(b.e) < 0) { others.push(b.e); } });
+        banks[ck] = bank(col, step, r, { others: others, pools: pools[h] });
+        hy[ck] = h;
       });
     }
     return { chart: chart, id: chart.id, step: step, mode: mode, boxes: all, ask: ask, of: ask.length, banks: banks, hy: hy };
@@ -724,7 +730,7 @@
     range: range, courseGrade: courseGrade, chartsUpTo: chartsUpTo, wider: wider, gradeCharts: gradeCharts, lastChartChapter: lastChartChapter, playChapter: playChapter, inPlay: inPlay, chaptersWithCharts: chaptersWithCharts,
     hasVoc: hasVoc, vocShown: vocShown, sameCols: sameCols, naming: naming, colKind: colKind, colLabel: colLabel, GENDER: GENDER,
     boxes: boxes, answers: answers, tileText: tileText, MAX_TILES: MAX_TILES, MACRON_POINT: MACRON_POINT,
-    prefill: prefill, endingPool: endingPool, bank: bank, plan: plan, judgeTile: judgeTile,
+    prefill: prefill, endingPool: endingPool, hyphened: hyphened, bank: bank, plan: plan, judgeTile: judgeTile,
     kin: kin, kinBoxes: kinBoxes, typedPool: typedPool, judgeTyped: judgeTyped,
     wrongForms: wrongForms, giveaway: giveaway, called: called, judgeChoice: judgeChoice,
     fresh: fresh, settings: settings, rec: rec, passes: passes, record: record, unlocked: unlocked, highestPassed: highestPassed,

@@ -20,7 +20,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 8)
-READY = {1, 2, 3, 18, 19, 20, 21, 22}
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 18, 19, 20, 21, 22}
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -35,7 +35,7 @@ def us(s):
         s = re.sub(a.capitalize(), b.capitalize(), s)
     return s
 
-# English derivatives (helpers after a miss). Chapters 1-3 and 18-22.
+# English derivatives (helpers after a miss). Chapters 1-8 and 18-22.
 DER = {
     "mē": "", "quid": "quid pro quo", "nihil": "nihilism, annihilate", "saepe": "", "sī": "",
     "nōn": "nonsense, nonstop", "amō": "amateur, amiable", "dō": "data, date",
@@ -100,6 +100,43 @@ DER = {
     "Latīnus": "Latin", "medius": "medium, median, intermediate, Mediterranean",
     "quondam": "quondam", "ultrā": "ultraviolet, ultrasound", "prōtinus": "",
     "cernō": "discern, concern, discreet", "ēripiō": "", "inquit": "", "tollō": "extol",
+    # chapters 4 to 8
+    "bāsium": "", "bellum": "bellicose, belligerent, rebel", "cōnsilium": "counsel, counselor",
+    "cūra": "cure, curator, curious, accurate, secure", "dōnum": "donate, donation, donor", "exitium": "",
+    "magister": "master, magistrate, mister, mistress", "mora": "moratorium", "oculus": "ocular, binoculars, inoculate",
+    "officium": "office, officer, official", "ōtium": "otiose", "perīculum": "peril, perilous",
+    "remedium": "remedy, remedial", "stultus": "stultify", "bellus": "belle, embellish",
+    "bonus": "bonus, bounty, bona fide", "hūmānus": "human, humane, humanity, humanities",
+    "malus": "malice, malicious, malady, malpractice", "parvus": "", "vērus": "very, verify, verity, verdict",
+    "iuvō": "adjutant", "sum": "essence, essential, future",
+    "adulēscentia": "adolescence, adolescent", "animus": "animosity, magnanimous, unanimous, equanimity",
+    "animī": "", "caelum": "celestial, ceiling", "culpa": "culpable, culprit", "glōria": "glory, glorious, glorify",
+    "verbum": "verb, verbal, verbose, proverb", "tē": "", "līber": "liberal, liberty", "noster": "",
+    "pulcher": "pulchritude", "sānus": "sane, sanity, insane, sanitary", "igitur": "", "-ne": "", "propter": "",
+    "crās": "procrastinate", "heri": "", "quandō": "", "sī quandō": "", "satis": "satisfy, satisfaction, sate",
+    "tum": "", "cēnō": "", "culpō": "culpable, exculpate", "(re)maneō": "remain, remainder, mansion, permanent",
+    "superō": "insuperable", "deus": "deity, deify", "discipulus": "disciple, discipline",
+    "īnsidiae": "insidious", "liber": "library, librarian", "tyrannus": "tyrant, tyranny, tyrannical",
+    "vitium": "vice, vicious, vitiate", "Graecus": "Greek, Grecian", "perpetuus": "perpetual, perpetuate, perpetuity",
+    "plēnus": "plenty, plenary, plenitude, replenish", "salvus": "salvage, salvation, safe, save",
+    "secundus": "second, secondary", "vester": "", "-que": "", "ubi": "ubiquitous", "ibi": "ibid. (ibidem)",
+    "nunc": "", "quārē": "", "possum": "possible, potent, potential", "tolerō": "tolerate, tolerable, tolerance",
+    "amor": "amorous, enamored", "carmen": "charm", "cīvitās": "city", "corpus": "corps, corpse, corporal, corporation",
+    "homō": "homicide, homage, Homo sapiens", "labor": "labor, laborious, laboratory", "littera": "letter, literal, literate",
+    "litterae": "literature, literary", "mōs": "moral, morale, morality", "mōrēs": "mores, morals",
+    "nōmen": "noun, nominate, nominal, nominative", "pāx": "peace, pacify, pacific", "rēgīna": "Regina",
+    "rēx": "regal, regalia", "tempus": "temporal, temporary, contemporary, tempo", "terra": "terrain, terrestrial, territory, terrace",
+    "uxor": "uxorious", "virgō": "virgin, Virginia", "virtūs": "virtue, virtuous, virtuoso",
+    "novus": "novel, novelty, novice, innovate, renovate", "post": "postpone, postscript (P.S.), posterity",
+    "sub": "subway, submarine, subtract", "audeō": "audacious, audacity", "necō": "internecine",
+    "Cicerō": "Ciceronian", "cōpia": "copious, copy", "cōpiae": "", "frāter": "fraternal, fraternity, fratricide",
+    "laus": "laud, laudable, laudatory", "lībertās": "liberty", "ratiō": "ratio, ration, rational, reason",
+    "scrīptor": "scriptorium", "soror": "sorority", "victōria": "victory, victorious", "dum": "", "ad": "",
+    "ex": "", "numquam": "", "tamen": "", "agō": "agent, agenda, act, action, agile", "grātiās agere": "",
+    "dēmōnstrō": "demonstrate, demonstration", "discō": "", "doceō": "docile, doctor, doctrine, document",
+    "dūcō": "duct, conduct, induce, produce, reduce, educate", "gerō": "gesture, belligerent, digest, suggest",
+    "scrībō": "scribe, script, scripture, describe, inscribe, manuscript", "trahō": "tractor, attract, contract, distract, retract",
+    "vincō": "invincible, victor, convince",
 }
 
 # The case each preposition takes (Wheelock lists it in the vocabulary), and causā with its genitive.
@@ -129,6 +166,8 @@ ASK = {
     ("19", "quī? quae? quod?"): "what? which? what kind of?",
     ("19", "auctor"): "author, originator",
     ("22", "modus"): "measure, manner, method",
+    ("8", "dūcō"): "lead, consider",
+    ("7", "virtūs"): "courage, virtue",
 }
 # Corrections to the source cards, from the independent Latin review of 2026-11-25 against Wheelock's
 # 7th edition (the curriculum's own vocabulary notes flag vulgus and ōdī as well).
@@ -144,6 +183,17 @@ FIX = {
     ("2", "porta"): {"mean": "gate, entrance"},
     ("3", "in"): {"as": "preposition"},
     ("19", "contrā"): {"lat": "contrā (prep. + acc.)"},
+    # chapters 4 to 8
+    ("5", "-ne"): {"mean": "sign of a yes-or-no question", "drill": False},   # a question sign, not a word to translate
+    ("5", "(re)maneō"): {"lat": "maneō, manēre, mānsī, mānsum", "hw": "maneō", "pp": ["maneō", "manēre", "mānsī", "mānsum"], "alt": ["remaneō"], "trick": True},
+    ("7", "audeō"): {"trick": True},
+    ("8", "discō"): {"trick": True},
+    ("6", "possum"): {"trick": True, "wrong": {"1": ["possere", "possīre", "possāre"], "2": ["possuī", "potfuī", "possāvī"]}},
+    ("4", "sum"): {"wrong": {"1": ["sumīre", "essere", "sumāre"], "2": ["esuī", "sumuī", "sumāvī"], "3": ["essūrum", "sumātūrum", "fuitūrum"]}},
+    # the Latin review of 2026-12-02 (Wheelock 7th edition)
+    ("5", "heri"): {"lat": "herī", "hw": "herī"},
+    ("4", "cōnsilium"): {"mean": "plan, purpose, counsel, advice, judgment, wisdom"},
+    ("6", "-que"): {"lat": "-que (enclitic)"},
 }
 # Other spellings a typed answer may use.
 ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid?": ["quis"],
@@ -151,7 +201,7 @@ ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid
 # Words that are one word in two entries: never each other's wrong choice.
 SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"), ("vīcīnus", "vīcīna"),
               ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"),
-              ("et", "et... et")]
+              ("et", "et... et"), ("sub", "sub")]
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
@@ -269,6 +319,8 @@ def main():
         for a, b in SAME_EXTRA:
             for ia in byhw.get(a, []):
                 for ib in byhw.get(b, []):
+                    if ia == ib:
+                        continue
                     extra.setdefault(ia, set()).add(ib)
                     extra.setdefault(ib, set()).add(ia)
         for w in gw:

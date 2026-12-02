@@ -438,8 +438,11 @@
   }
   /* wrong genitives: the base with the other declensions' genitive endings (portae / portī / portis / portūs) */
   function genCands(hw, gen, plural, decl) {
-    var base = cut(gen, plural ? PL_ENDS : SG_ENDS), look = [], rest = [], late = [];
     var d = String(decl || "");
+    /* the declension says which ending to cut: deī is de-ī (not d-eī), mōrum is mōr-um (not m-ōrum) */
+    var ends = plural ? (/^3/.test(d) ? ["ium", "um"] : PL_ENDS) : (/^5/.test(d) ? SG_ENDS : ["ae", "is", "ūs", "ī"]);
+    var base = cut(gen, ends), look = [], rest = [], late = [];
+    if (base == null) { base = cut(gen, plural ? PL_ENDS : SG_ENDS); }
     if (base == null) { base = gen.slice(0, -1); }
     var add = function (list, ends) { ends.forEach(function (e) { if (base.length >= 2) { list.push(base + e); } }); };
     if (plural) { add(rest, ["ārum", "ōrum", "um", "ium", "uum", "ērum"]); }
@@ -549,6 +552,8 @@
   }
   /* wrong principal parts: the other conjugations' patterns (vidēre / vidāre / vidīre; vīdī / vidēvī / viduī; vīsum / vidētum / viditum) */
   function partCands(w, i) {
+    /* irregular verbs (sum, possum) carry their own look-alike parts: no pattern makes sumāre look like a guess */
+    if (w.wrong && w.wrong[i]) { return w.wrong[i].slice(); }
     var b = verbBase(w), right = w.pp[i], passive = /or$/.test(w.pp[0]), io = /iō$/.test(w.pp[0]) && /^(3 \(-iō\)|4)/.test(String(w.conj || ""));
     var map = function (ends) { return ends.map(function (e) { return b + e; }); };
     if (io) {

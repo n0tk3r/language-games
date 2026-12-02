@@ -47,7 +47,6 @@ charts.forEach(function (chart) {
   var id = chart.id;
   /* the charts of a player at this chart's chapter: in play, the rest of the grade, all */
   var gc = L.gradeCharts(C.charts, gradeOf(chart), W), inPlayHere = gc.filter(function (c) { return c.ch <= chart.ch; });
-  var gradeEndings = L.endingPool(gc, chart.kind);
   /* Wheelock's order of the rows */
   chart.blocks.forEach(function (b) {
     var labs = b.rows.map(function (r) { return r.label; }).filter(function (l) { return CASES.indexOf(l) >= 0; });
@@ -133,11 +132,13 @@ charts.forEach(function (chart) {
               ok(!t.right, "tiles: a wrong tile is marked wrong " + id);
               ok(colS.indexOf(S.strip(t.e)) < 0, "tiles: no wrong tile differs only by macrons " + id + " " + t.e);
               ok(wrongFor(t.e), "tiles: a wrong tile makes no right form of any box of the column " + id + " " + t.e);
+              ok(L.endingPool(C.charts, chart.kind, L.hyphened(col)).indexOf(t.e) >= 0, "tiles: a wrong tile is an ending for a column of endings, a word for a column of words " + id + " " + t.e);
             });
             /* the wrong tiles come from the player's grade (this chart's other columns or the grade's charts of the kind),
                unless the grade has too few */
             if (step >= 2) {
-              var others = fillable.filter(function (b) { return b.ck !== ck; }).map(function (b) { return b.e; });
+              var hyc = L.hyphened(col), gradeEndings = L.endingPool(gc, chart.kind, hyc);
+              var others = fillable.filter(function (b) { return b.ck !== ck && L.hyphened([b]) === hyc; }).map(function (b) { return b.e; });
               var fromGrade = uniq(others.concat(gradeEndings)).filter(function (e) { return colE.indexOf(e) < 0 && colS.indexOf(S.strip(e)) < 0 && wrongFor(e); });
               if (fromGrade.length >= room) {
                 extra.forEach(function (t) { ok(fromGrade.indexOf(t.e) >= 0, "tiles: a wrong ending comes from the player's grade " + id + " " + t.e); });
@@ -377,8 +378,10 @@ charts.forEach(function (chart) {
   function pl(grade, chapter) { return { id: "p1", name: "T", grade: grade, chapter: chapter }; }
   var g6 = L.inPlay(C.charts, pl(6, 2), W);
   eq(g6.map(function (c) { return c.id; }), ["c02-porta-magna", "c01-present"], "voyage: grade 6 chapter 2 rows porta first, then chapter 1");
-  eq(L.playChapter(C.charts, pl(6, 5), W), 3, "voyage: chapter 5 has no charts yet, so chapter 3");
-  ok(L.inPlay(C.charts, pl(6, 5), W).every(function (c) { return c.ch <= 3; }), "voyage: nothing past chapter 3");
+  eq(L.playChapter(C.charts, pl(6, 5), W), 5, "voyage: chapter 5 rows chapter 5");
+  eq(L.inPlay(C.charts, pl(6, 5), W).slice(0, 2).map(function (c) { return c.id; }), ["c05-imperfect", "c05-future"], "voyage: chapter 5 starts with the imperfect, then the future");
+  ok(L.inPlay(C.charts, pl(6, 5), W).every(function (c) { return c.ch <= 5; }), "voyage: nothing past chapter 5");
+  eq(L.inPlay(C.charts, pl(6, 8), W).length, C.charts.filter(function (c) { return c.ch <= 8; }).length, "voyage: chapter 8 rows every Latin IA chart");
   eq(L.inPlay(C.charts, pl(6, 3), W)[0].ch, 3, "voyage: the current chapter's charts first");
   eq(L.inPlay(C.charts, pl(7, 10), W).length, 0, "voyage: grade 7 has no charts yet");
   eq(L.inPlay(C.charts, pl(8, 21), W).map(function (c) { return c.ch; }).filter(function (ch) { return ch > 21; }).length, 0, "voyage: grade 8 chapter 21 rows nothing past 21");
@@ -407,10 +410,10 @@ charts.forEach(function (chart) {
   eq(L.wider(C.charts, pl(6, 20), W).map(function (l) { return l.length; }), L.wider(C.charts, pl(8, 20), W).map(function (l) { return l.length; }), "any chapter: grade 6 on chapter 20 has the tile pools grade 8 on chapter 20 has");
   eq(L.courseGrade(pl(8, 0), W), 8, "earlier chapters: no chapter yet keeps the grade");
   eq(L.inPlay(C.charts, pl(8, 2), W).map(function (c) { return c.id; }), L.inPlay(C.charts, pl(6, 2), W).map(function (c) { return c.id; }), "earlier chapters: grade 8 on chapter 2 rows what grade 6 on chapter 2 rows");
-  eq(L.playChapter(C.charts, pl(8, 5), W), 3, "earlier chapters: grade 8 on chapter 5 rows up to chapter 3");
+  eq(L.playChapter(C.charts, pl(8, 5), W), 5, "earlier chapters: grade 8 on chapter 5 rows chapter 5");
   eq(L.inPlay(C.charts, pl(8, 12), W).length, 0, "earlier chapters: grade 8 on chapter 12 has nothing to row yet");
   [6, 7, 8, 9].forEach(function (g) {
-    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 18, 19, 20, 21, 22], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
+    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 4, 5, 6, 7, 8, 18, 19, 20, 21, 22], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
   });
 
   var fresh = L.fresh();

@@ -145,7 +145,9 @@ VCOLS = {"laudō": (L, "laud", "laudō, laudāre, laudāvī, laudātum", "praise
          "audiō": (AU, "aud", "audiō, audīre, audīvī, audītum", "hear"),
          "capiō": (C, "cap", "capiō, capere, cēpī, captum", "take")}
 
-def verb_chart(cid, ch, title, sub, verbs, blocks_spec, note=None):
+def verb_chart(cid, ch, title, sub, verbs, blocks_spec, note=None, stems=None):
+    """stems: {verb: stem} where the chapter shows another base (laudā + bam in chapter 5)"""
+    stems = stems or {}
     cols = [{"w": v, "entry": VCOLS[v][2], "gloss": VCOLS[v][3]} for v in verbs]
     blocks = []
     for blabel, table, keys in blocks_spec:
@@ -154,7 +156,7 @@ def verb_chart(cid, ch, title, sub, verbs, blocks_spec, note=None):
             cells = []
             for v in verbs:
                 f = vcol(table, VCOLS[v][0])[reflab]
-                cells.append(cell(f, REF, stem=VCOLS[v][1]))
+                cells.append(cell(f, REF, stem=stems.get(v, VCOLS[v][1])))
             rows.append({"k": key, "label": lab, "name": name, "cells": cells})
         blocks.append({"label": blabel, "cols": cols, "rows": rows})
     c = {"id": cid, "ch": ch, "kind": "verb", "title": title, "sub": sub, "blocks": blocks}
@@ -197,6 +199,142 @@ charts.append(noun_chart("c03-nauta-magnus", 3, "nauta magnus", "A first declens
     [{"w": "nauta", "entry": "nauta, nautae, m.", "gloss": "sailor", "forms": nauta, "base": "naut", "src": PAT},
      {"w": "magnus", "entry": "magnus, magna, magnum", "gloss": "large, great", "forms": magnus_m, "base": "magn", "src": REF}],
     True, note="An adjective agrees with its noun in gender, number and case, but not always in its ending: nauta is masculine, so nauta magnus."))
+
+# ---------------------------------------------------------------- charts with gender or tense columns
+GENDER_W = {"Masculine": "M.", "Feminine": "F.", "Neuter": "N.", "Masc. and Fem.": "M. and F."}
+
+def gender_chart(cid, ch, kind, title, sub, cols, forms, stems, src, voc_on=False, note=None, alts=None):
+    """cols: [(w, entry, gloss)] with w M. / F. / N. / M. and F.; forms: {w: {(block, label): form}};
+    stems: {w: stem} ("" = the whole word is the tile); alts: {form: [other right answers]}"""
+    alts = alts or {}
+    blocks = []
+    for bname in ("Singular", "Plural"):
+        rows = []
+        for key, lab, name in CASES:
+            if any((bname, lab) not in forms[w] for w, e, g in cols):
+                continue
+            cells = []
+            for w, e, g in cols:
+                f = forms[w][(bname, lab)]
+                st = stems[w]
+                given = not f.startswith(st)
+                cells.append(cell(f, src if isinstance(src, str) else src[w], stem=(f if given else st), given=given, alts=alts.get(f)))
+            row = {"k": key + ("s" if bname == "Singular" else "p"), "label": lab,
+                   "name": name + (" singular" if bname == "Singular" else " plural"), "cells": cells}
+            if key == "voc":
+                row["voc"] = True
+            rows.append(row)
+        if rows:
+            blocks.append({"label": bname, "cols": [{"w": w, "entry": e, "gloss": g} for w, e, g in cols], "rows": rows})
+    c = {"id": cid, "ch": ch, "kind": kind, "title": title, "sub": sub, "blocks": blocks}
+    if kind == "noun":
+        c["vocOn"] = voc_on
+    if note:
+        c["note"] = note
+    return c
+
+def gcols(t, block=None):
+    """{M.: forms, F.: forms, N.: forms} from a table with Masculine | Feminine | Neuter columns"""
+    out = {}
+    for h in t["head"]:
+        if h in GENDER_W:
+            out[GENDER_W[h]] = col(t, h)
+    return out
+
+def tense_chart(cid, ch, title, sub, block_label, cols, forms, stems, src=None, note=None):
+    """one block of person rows, a column per tense. cols: [(w, entry, gloss)]; forms: {w: {"Sg. 1": form}};
+    stems: {w: stem or {reflab: stem}}"""
+    rows = []
+    for key, lab, name, reflab in PERSONS:
+        cells = []
+        for w, e, g in cols:
+            st = stems[w]
+            st = st[reflab] if isinstance(st, dict) else st
+            cells.append(cell(forms[w][reflab], src or REF, stem=st))
+        rows.append({"k": key, "label": lab, "name": name, "cells": cells})
+    c = {"id": cid, "ch": ch, "kind": "verb", "title": title, "sub": sub,
+         "blocks": [{"label": block_label, "cols": [{"w": w, "entry": e, "gloss": g} for w, e, g in cols], "rows": rows}]}
+    if note:
+        c["note"] = note
+    return c
+
+# ---- chapter 4: dōnum and cōnsilium; magnus, magna, magnum; the present of sum
+t2n = T("Second declension, neuter (Ch. 4)")
+charts.append(noun_chart("c04-donum-consilium", 4, "dōnum and cōnsilium", "Second declension neuters",
+    [{"w": "dōnum", "entry": "dōnum, dōnī, n.", "gloss": "gift, present", "forms": col(t2n, "dōnum"), "base": "dōn", "src": REF},
+     {"w": "cōnsilium", "entry": "cōnsilium, cōnsiliī, n.", "gloss": "plan, purpose, counsel", "forms": col(t2n, "cōnsilium"), "base": "cōnsili", "src": PAT}],
+    False, note="Neuters: the nominative and the accusative are always alike, and in the plural both end in -a."))
+mg = gcols(tadj)
+charts.append(gender_chart("c04-magnus", 4, "noun", "magnus, magna, magnum", "The whole adjective: masculine, feminine, neuter",
+    [("M.", "magnus", "large, great"), ("F.", "magna", "large, great"), ("N.", "magnum", "large, great")],
+    mg, {"M.": "magn", "F.": "magn", "N.": "magn"}, REF,
+    note="The masculine and neuter go like amīcus and dōnum, the feminine like porta."))
+tsum = T("sum, esse")
+sum_pres = vcol(tsum, "Present")
+charts.append(tense_chart("c04-sum", 4, "sum: the present", "The present of sum, esse, be", "Indicative",
+    [("present", "sum, esse, fuī, futūrum", "be")], {"present": sum_pres}, {"present": ""},
+    note="sum is irregular: learn its six forms as words. It takes a nominative after it: puella est bona."))
+
+# ---- chapter 5: laudō and moneō, imperfect and future; līber and pulcher
+impf = T("Imperfect (Ch. 5, 8, 10)")
+fut = T("Future (Ch. 5, 8, 10)")
+PRES_STEM = {"laudō": "laudā", "moneō": "monē"}
+charts.append(verb_chart("c05-imperfect", 5, "laudō and moneō: the imperfect", "Imperfect active: the present stem, the tense sign -bā- and the personal endings",
+                         ["laudō", "moneō"], [("Imperfect active", impf, PERSONS)], stems=PRES_STEM,
+                         note="Imperfect endings: -bam, -bās, -bat, -bāmus, -bātis, -bant. laudābam: I was praising, I used to praise."))
+charts.append(verb_chart("c05-future", 5, "laudō and moneō: the future", "Future active: the present stem, the tense sign -bi- and the personal endings",
+                         ["laudō", "moneō"], [("Future active", fut, PERSONS)], stems=PRES_STEM,
+                         note="Future endings: -bō, -bis, -bit, -bimus, -bitis, -bunt. -bi- is the future, -bā- the imperfect."))
+def er_adj(nom, base):
+    """masculine forms of an adjective in -er, from magnus's endings on its base (section 7: "Otherwise they decline like magnus")"""
+    f = {k: base + v[len("magn"):] for k, v in mg["M."].items()}
+    f[("Singular", "Nom.")] = nom
+    f[("Singular", "Voc.")] = nom
+    return f
+assert "līber, lībera, līberum" in sec and "pulcher, pulchra, pulchrum" in sec
+charts.append(noun_chart("c05-liber-pulcher", 5, "līber and pulcher", "Adjectives in -er, masculine",
+    [{"w": "līber", "entry": "līber, lībera, līberum", "gloss": "free", "forms": er_adj("līber", "līber"), "base": "līber", "src": PAT},
+     {"w": "pulcher", "entry": "pulcher, pulchra, pulchrum", "gloss": "beautiful, handsome; fine", "forms": er_adj("pulcher", "pulchr"), "base": "pulchr", "src": PAT}],
+    False, note="The feminine shows the base: lībera keeps the e (līberī), pulchra drops it (pulchrī). The rest goes like magnus."))
+
+# ---- chapter 6: sum and possum, present, imperfect, future
+SUMC = [("present", "sum", "I am"), ("imperfect", "eram", "I was"), ("future", "erō", "I shall be")]
+charts.append(tense_chart("c06-sum", 6, "sum: present, imperfect, future", "The irregular verb sum, esse, be", "Indicative",
+    SUMC, {"present": sum_pres, "imperfect": vcol(tsum, "Imperfect"), "future": vcol(tsum, "Future")},
+    {"present": "", "imperfect": "er", "future": "er"},
+    note="Imperfect er- + -am, -ās, -at; future er- + -ō, -is, -it. Watch the third plural: erant (imperfect), erunt (future)."))
+tpos = T("possum, posse")
+pos_pres = vcol(tpos, "Present")
+POS_STEM = {r: ("pos" if f.startswith("poss") else "pot") for r, f in pos_pres.items()}
+charts.append(tense_chart("c06-possum", 6, "possum: present, imperfect, future", "possum, posse, potuī, be able, can: pot- with the forms of sum", "Indicative",
+    [("present", "possum", "I can"), ("imperfect", "poteram", "I could, I was able"), ("future", "poterō", "I shall be able")],
+    {"present": pos_pres, "imperfect": vcol(tpos, "Imperfect"), "future": vcol(tpos, "Future")},
+    {"present": POS_STEM, "imperfect": "pot", "future": "pot"},
+    note="possum is pot- + sum. Before an s the t becomes s: pos-sum, pos-sumus, pos-sunt; before a vowel it stays: pot-es, pot-eram, pot-erō."))
+
+# ---- chapter 7: third declension consonant stems
+t3 = T("Third declension, consonant stems (Ch. 7)")
+charts.append(noun_chart("c07-rex-virtus", 7, "rēx and virtūs", "Third declension, masculine and feminine",
+    [{"w": "rēx", "entry": "rēx, rēgis, m.", "gloss": "king", "forms": col(t3, "rēx"), "base": "rēg", "src": REF},
+     {"w": "virtūs", "entry": "virtūs, virtūtis, f.", "gloss": "courage, manliness, excellence", "forms": col(t3, "virtūs"), "base": "virtūt", "src": REF}],
+    False, note="The nominative does not show the base: take the genitive and drop -is. rēgis, rēg-; virtūtis, virtūt-."))
+charts.append(noun_chart("c07-homo-corpus", 7, "homō and corpus", "Third declension, with a neuter",
+    [{"w": "homō", "entry": "homō, hominis, m.", "gloss": "human being, man", "forms": col(t3, "homō"), "base": "homin", "src": PAT},
+     {"w": "corpus", "entry": "corpus, corporis, n.", "gloss": "body", "forms": col(t3, "corpus"), "base": "corpor", "src": PAT}],
+    False, note="A neuter's accusative is its nominative, and its plural nominative and accusative end in -a: corpus, corpora."))
+
+# ---- chapter 8: agō, the present system
+ago = {"present": vcol(pres, A), "imperfect": vcol(impf, A), "future": vcol(fut, A)}
+charts.append(tense_chart("c08-ago", 8, "agō: present, imperfect, future", "The third conjugation: the present system of agō", "Active",
+    [("present", "agō", "I lead"), ("imperfect", "agēbam", "I was leading"), ("future", "agam", "I shall lead")],
+    ago, {"present": "ag", "imperfect": "ag", "future": "ag"},
+    note="agis, agit are the present; agēs, aget the future. The third conjugation's future has no -bi-: agam, agēs, aget."))
+charts.append(verb_chart("c08-future", 8, "laudō, moneō, agō: the future", "The future of the first three conjugations",
+                         ["laudō", "moneō", "agō"], [("Future active", fut, PERSONS)], stems={"laudō": "laudā", "moneō": "monē", "agō": "ag"},
+                         note="laudō and moneō: -bō, -bis, -bit. agō: -am, -ēs, -et."))
+charts.append(verb_chart("c08-imperative", 8, "laudō, moneō, agō: imperative and infinitive", "Commands and the infinitive of the first three conjugations",
+                         ["laudō", "moneō", "agō"], [("Imperative", ipi, IMPV), ("Infinitive", ipi, INFA)],
+                         note="The singular imperative is the infinitive without -re: laudā, monē, age. Four third conjugation verbs drop the e: dīc, dūc, fac, fer."))
 
 # ---- chapter 18: laudō and moneō, present system passive
 pp = T("Present passive (Ch. 18, 21)")
@@ -312,7 +450,8 @@ for c in charts:
         if "voc" in rows:
             for k, (n, v) in enumerate(zip(rows["nom"]["cells"], rows["voc"]["cells"])):
                 nf, vf = n["f"], v["f"]
-                second = b["cols"][k]["w"] in ("amīcus", "magnus")   # second declension in -us
+                cw = b["cols"][k]
+                second = cw["w"] in ("amīcus", "magnus") or (cw["w"] == "M." and cw["entry"].endswith("us"))   # second declension in -us
                 want = nf[:-2] + "e" if (b["label"] == "Singular" and second) else nf
                 if vf != want:
                     print("vocative", c["id"], b["label"], nf, vf); problems += 1

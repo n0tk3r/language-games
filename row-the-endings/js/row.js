@@ -33,6 +33,12 @@
   function numWord(n) { return n < 20 ? ONES[n] : n < 100 ? TENS[Math.floor(n / 10)] + (n % 10 ? "-" + ONES[n % 10] : "") : String(n); }
   function Cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
+  /* [1,2,3,4,18,19] -> "chapters 1 to 4 and 18 to 19" */
+  function chSpans(chs) {
+    var a = (chs || []).map(Number).filter(function (x, i, l) { return x > 0 && l.indexOf(x) === i; }).sort(function (x, y) { return x - y; }), out = [], i = 0;
+    while (i < a.length) { var j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) { j++; } out.push(j > i ? a[i] + " to " + a[j] : String(a[i])); i = j + 1; }
+    return (a.length > 1 ? "chapters " : "chapter ") + (out.length > 1 ? out.slice(0, -1).join(", ") + " and " + out[out.length - 1] : out[0] || "");
+  }
   /* how the Inspector names a column: "the porta column", "the perfect column", "the neuter plural column" */
   function colRef(b) {
     if (b.colKind === "gender") { return "the " + L.GENDER[b.w] + " " + esc(String(b.block || "").toLowerCase()) + " column"; }
@@ -223,7 +229,7 @@
       var what = "chapter " + p.chapter + (co && co.course ? " (" + co.course + ")" : "");
       shell.desk.innerHTML = '<div class="view rh rh-none"><div class="rh-scene">' + A.scene() + "</div>" +
         '<section class="card"><h2>The charts for ' + esc(what) + " are on their way.</h2>" +
-        "<p>Row the Endings has Wheelock’s charts for chapters 1 to 3 (Latin IA, 6th grade) and chapters 18 to 22 (Latin II, 8th grade) so far, and any class may row them. Change the chapter or the player from the chip at the top.</p>" +
+        "<p>Row the Endings has Wheelock’s charts for " + chSpans(Object.keys(L.chaptersWithCharts(CH))) + " so far, and any class may row them. Change the chapter or the player from the chip at the top.</p>" +
         '<div class="dock"><button type="button" class="btn primary" data-a="chapter" data-enter>Change chapter</button></div></section></div>';
       q('[data-a="chapter"]').addEventListener("click", function () { shell.changeChapter(); });
       shell.say(["Ahoy, <b>" + esc(p.name) + "</b>!", "Chapter " + p.chapter + "’s charts are still being drawn.", "They are on their way."], ["wave", "think", "idle"]);
