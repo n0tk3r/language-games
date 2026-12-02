@@ -20,7 +20,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 18, 19, 20, 21, 22}
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -35,7 +35,7 @@ def us(s):
         s = re.sub(a.capitalize(), b.capitalize(), s)
     return s
 
-# English derivatives (helpers after a miss). Chapters 1-8 and 18-22.
+# English derivatives (helpers after a miss). Chapters 1-8 and 18-27.
 DER = {
     "mē": "", "quid": "quid pro quo", "nihil": "nihilism, annihilate", "saepe": "", "sī": "",
     "nōn": "nonsense, nonstop", "amō": "amateur, amiable", "dō": "data, date",
@@ -137,6 +137,34 @@ DER = {
     "dūcō": "duct, conduct, induce, produce, reduce, educate", "gerō": "gesture, belligerent, digest, suggest",
     "scrībō": "scribe, script, scripture, describe, inscribe, manuscript", "trahō": "tractor, attract, contract, distract, retract",
     "vincō": "invincible, victor, convince",
+    # chapters 23 to 27
+    "arx": "", "dux": "duke, ducal", "equus": "equine, equestrian", "hasta": "", "īnsula": "insulate, insulation, peninsula",
+    "lītus": "littoral", "mīles": "military, militia, militant", "ōrātor": "orator, oratory", "sacerdōs": "sacerdotal",
+    "aliquis": "", "quisquis": "", "magnanimus": "magnanimous, magnanimity", "umquam": "", "ēducō": "educate, education",
+    "gaudeō": "gaudy, joy", "ostendō": "ostentatious, ostensible", "petō": "petition, appetite, compete, competent",
+    "premō": "press, pressure, impress, express", "opprimō": "oppress, oppression, oppressive",
+    "vertō": "verse, version, convert, divert, invert", "āvertō": "avert, averse, aversion", "revertō": "revert, reverse",
+    "Carthāgō": "Carthaginian", "fābula": "fable, fabulous", "imperātor": "emperor", "imperium": "imperial, empire, imperious",
+    "perfugium": "", "servus": "servant, servile, servitude", "serva": "servant", "sōlācium": "solace",
+    "vulnus": "vulnerable, invulnerable", "re-/ red-": "", "ut": "", "posteā": "", "accipiō": "accept, acceptable",
+    "excipiō": "except, exception", "recipiō": "receive, recipient, reception, recipe", "pellō": "repel, compel, propel, pulse",
+    "expellō": "expel, expulsion", "nārrō": "narrate, narrative, narrator", "quaerō": "query, question, inquire, quest, request",
+    "rīdeō": "ridiculous, ridicule, deride",
+    "lingua": "language, linguistics, bilingual", "ferōx": "ferocious, ferocity", "fidēlis": "fidelity, infidel",
+    "geminus": "Gemini", "sapiēns": "Homo sapiens, sapient", "ultimus": "ultimate, ultimatum", "dehinc": "", "hīc": "", "ait": "",
+    "crēdō": "credit, credible, creed, incredible", "iaceō": "adjacent", "negō": "negative, negate, deny", "nesciō": "",
+    "nūntiō": "announce, pronounce, denounce", "patefaciō": "", "putō": "compute, reputation, dispute",
+    "spērō": "despair, desperate", "suscipiō": "susceptible",
+    "cēna": "", "forum": "forum, forensic", "lēx": "legal, legislator, legitimate", "līmen": "subliminal, preliminary",
+    "lūx": "lucid, elucidate", "mēnsa": "mesa", "mēnsa secunda": "", "nox": "nocturnal, equinox", "quoddam": "",
+    "somnus": "insomnia, somnolent", "quīdam": "", "pudīcus": "", "superbus": "superb", "trīstis": "", "turpis": "turpitude",
+    "urbānus": "urban, urbane, suburban", "prae": "", "praeclārus": "", "quam": "", "tantum": "", "invītō": "invite, invitation",
+    "praepōnō": "preposition",
+    "dēlectātiō": "delectation", "nepōs": "nepotism", "sōl": "solar, solstice, parasol", "dīligēns": "diligent, diligence",
+    "dissimilis": "dissimilar", "gracilis": "", "humilis": "humble, humility, humiliate", "maior": "major, majority, mayor",
+    "maiōrēs": "", "prīmus": "prime, primary, primitive, premier", "quot": "quota, quotient",
+    "similis": "similar, similarity, simile", "superus": "", "superī": "", "ūtilis": "utility, utilize",
+    "pōnō": "position, postpone, compose, component, deposit, opponent", "probō": "probe, probation, approve, prove",
 }
 
 # The case each preposition takes (Wheelock lists it in the vocabulary), and causā with its genitive.
@@ -168,6 +196,7 @@ ASK = {
     ("22", "modus"): "measure, manner, method",
     ("8", "dūcō"): "lead, consider",
     ("7", "virtūs"): "courage, virtue",
+    ("26", "quam"): "than; as… as possible",
 }
 # Corrections to the source cards, from the independent Latin review of 2026-11-25 against Wheelock's
 # 7th edition (the curriculum's own vocabulary notes flag vulgus and ōdī as well).
@@ -194,6 +223,7 @@ FIX = {
     ("5", "heri"): {"lat": "herī", "hw": "herī"},
     ("4", "cōnsilium"): {"mean": "plan, purpose, counsel, advice, judgment, wisdom"},
     ("6", "-que"): {"lat": "-que (enclitic)"},
+    ("24", "re-/ red-"): {"drill": False},   # a prefix: met in its compounds (recipiō, redeō), not a word to translate
 }
 # Other spellings a typed answer may use.
 ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid?": ["quis"],

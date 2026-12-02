@@ -193,6 +193,16 @@ charts.append(noun_chart("c03-puer-ager", 3, "puer and ager", "Second declension
     [{"w": "puer", "entry": "puer, puerī, m.", "gloss": "boy", "forms": col(t2, "puer"), "base": "puer", "src": REF},
      {"w": "ager", "entry": "ager, agrī, m.", "gloss": "field, farm", "forms": col(t2, "ager"), "base": "agr", "src": REF}],
     True, note="puer keeps its e (puerī), ager drops it (agrī). The genitive shows which."))
+def second_m(nom, base, voc):
+    """a second declension masculine from amīcus's endings (section 7): nom and vocative singular given"""
+    f = {k: base + v[len("amīc"):] for k, v in col(t2, "amīcus").items()}
+    f[("Singular", "Nom.")] = nom
+    f[("Singular", "Voc.")] = voc
+    return f
+charts.append(noun_chart("c03-filius-vir", 3, "fīlius and vir", "Two more second declension masculines",
+    [{"w": "fīlius", "entry": "fīlius, fīliī, m.", "gloss": "son", "forms": second_m("fīlius", "fīli", "fīlī"), "base": "fīl", "src": PAT},
+     {"w": "vir", "entry": "vir, virī, m.", "gloss": "man, hero", "forms": second_m("vir", "vir", "vir"), "base": "vir", "src": PAT}],
+    True, note="Nouns in -ius have a vocative singular in -ī: fīlī (not fīlie). vir has no ending in the nominative and vocative singular, like puer."))
 porta_end = col(t1, "endings")
 nauta = {k: "naut" + v.lstrip("-") for k, v in porta_end.items()}
 charts.append(noun_chart("c03-nauta-magnus", 3, "nauta magnus", "A first declension noun that is masculine",
@@ -271,9 +281,14 @@ charts.append(gender_chart("c04-magnus", 4, "noun", "magnus, magna, magnum", "Th
     note="The masculine and neuter go like amīcus and dōnum, the feminine like porta."))
 tsum = T("sum, esse")
 sum_pres = vcol(tsum, "Present")
-charts.append(tense_chart("c04-sum", 4, "sum: the present", "The present of sum, esse, be", "Indicative",
-    [("present", "sum, esse, fuī, futūrum", "be")], {"present": sum_pres}, {"present": ""},
-    note="sum is irregular: learn its six forms as words. It takes a nominative after it: puella est bona."))
+assert [k for k in tables if k.startswith("sum, esse, fuī, futūrum")]   # esse: printed in the table's title
+SUMCOL = [{"w": "sum", "entry": "sum, esse, fuī, futūrum", "gloss": "be"}]
+charts.append({"id": "c04-sum", "ch": 4, "kind": "verb", "title": "sum: the present", "sub": "The present of sum, with its infinitive esse",
+    "blocks": [{"label": "Present", "cols": SUMCOL,
+                "rows": [{"k": key, "label": lab, "name": name, "cells": [cell(sum_pres[reflab], REF, stem="")]} for key, lab, name, reflab in PERSONS]},
+               {"label": "Infinitive", "cols": SUMCOL,
+                "rows": [{"k": "inf", "label": "Inf.", "name": "present infinitive", "cells": [cell("esse", REF, stem="")]}]}],
+    "note": "sum is irregular: learn its forms as words. It takes a nominative after it: puella est bona."})
 
 # ---- chapter 5: laudō and moneō, imperfect and future; līber and pulcher
 impf = T("Imperfect (Ch. 5, 8, 10)")
@@ -292,17 +307,35 @@ def er_adj(nom, base):
     f[("Singular", "Voc.")] = nom
     return f
 assert "līber, lībera, līberum" in sec and "pulcher, pulchra, pulchrum" in sec
-charts.append(noun_chart("c05-liber-pulcher", 5, "līber and pulcher", "Adjectives in -er, masculine",
-    [{"w": "līber", "entry": "līber, lībera, līberum", "gloss": "free", "forms": er_adj("līber", "līber"), "base": "līber", "src": PAT},
-     {"w": "pulcher", "entry": "pulcher, pulchra, pulchrum", "gloss": "beautiful, handsome; fine", "forms": er_adj("pulcher", "pulchr"), "base": "pulchr", "src": PAT}],
-    False, note="The feminine shows the base: lībera keeps the e (līberī), pulchra drops it (pulchrī). The rest goes like magnus."))
+def er_adj3(m_nom, base):
+    """an adjective in -er in all three genders: magnus's endings on its base, the masculine nominative and vocative its own
+    (section 7: "keep or drop the e exactly as the feminine shows ... Otherwise they decline like magnus")"""
+    out = {}
+    for g in ("M.", "F.", "N."):
+        out[g] = {k: base + v[len("magn"):] for k, v in mg[g].items()}
+    out["M."][("Singular", "Nom.")] = m_nom
+    out["M."][("Singular", "Voc.")] = m_nom
+    return out
+for cid, (m, f, n), base, gloss, note in (
+        ("c05-liber", ("līber", "lībera", "līberum"), "līber", "free",
+         "līber keeps its e: lībera, līberum, līberī. Apart from the masculine nominative and vocative singular (both līber), it goes like magnus."),
+        ("c05-pulcher", ("pulcher", "pulchra", "pulchrum"), "pulchr", "beautiful, handsome; fine",
+         "pulcher drops its e: the feminine pulchra shows the base pulchr-. Apart from the masculine nominative and vocative singular (both pulcher), it goes like magnus.")):
+    charts.append(gender_chart(cid, 5, "noun", m + ", " + f + ", " + n, "An adjective in -er, all three genders",
+        [("M.", m, gloss), ("F.", f, gloss), ("N.", n, gloss)], er_adj3(m, base), {"M.": base, "F.": base, "N.": base}, PAT, note=note))
 
 # ---- chapter 6: sum and possum, present, imperfect, future
 SUMC = [("present", "sum", "I am"), ("imperfect", "eram", "I was"), ("future", "erō", "I shall be")]
+def with_inf(c, w, entry, gloss, inf):
+    """an Infinitive block under a chart of tense columns: one column, the verb's own"""
+    c["blocks"].append({"label": "Infinitive", "cols": [{"w": w, "entry": entry, "gloss": gloss}],
+                        "rows": [{"k": "inf", "label": "Inf.", "name": "present infinitive", "cells": [cell(inf, REF, stem="")]}]})
+    return c
 charts.append(tense_chart("c06-sum", 6, "sum: present, imperfect, future", "The irregular verb sum, esse, be", "Indicative",
     SUMC, {"present": sum_pres, "imperfect": vcol(tsum, "Imperfect"), "future": vcol(tsum, "Future")},
     {"present": "", "imperfect": "er", "future": "er"},
     note="Imperfect er- + -am, -ās, -at; future er- + -ō, -is, -it. Watch the third plural: erant (imperfect), erunt (future)."))
+with_inf(charts[-1], "sum", "sum, esse, fuī, futūrum", "be", "esse")
 tpos = T("possum, posse")
 pos_pres = vcol(tpos, "Present")
 POS_STEM = {r: ("pos" if f.startswith("poss") else "pot") for r, f in pos_pres.items()}
@@ -310,7 +343,9 @@ charts.append(tense_chart("c06-possum", 6, "possum: present, imperfect, future",
     [("present", "possum", "I can"), ("imperfect", "poteram", "I could, I was able"), ("future", "poterō", "I shall be able")],
     {"present": pos_pres, "imperfect": vcol(tpos, "Imperfect"), "future": vcol(tpos, "Future")},
     {"present": POS_STEM, "imperfect": "pot", "future": "pot"},
-    note="possum is pot- + sum. Before an s the t becomes s: pos-sum, pos-sumus, pos-sunt; before a vowel it stays: pot-es, pot-eram, pot-erō."))
+    note="possum is pot- + sum. Before an s the t becomes s: pos-sum, pos-sumus, pos-sunt; before a vowel it stays: pot-es, pot-eram, pot-erō. The infinitive is posse."))
+assert "possum, posse, potuī" in [k for k in tables if k.startswith("possum, posse")][0]   # posse: printed in the table's title
+with_inf(charts[-1], "possum", "possum, posse, potuī", "be able, can", "posse")
 
 # ---- chapter 7: third declension consonant stems
 t3 = T("Third declension, consonant stems (Ch. 7)")
@@ -322,6 +357,11 @@ charts.append(noun_chart("c07-homo-corpus", 7, "homō and corpus", "Third declen
     [{"w": "homō", "entry": "homō, hominis, m.", "gloss": "human being, man", "forms": col(t3, "homō"), "base": "homin", "src": PAT},
      {"w": "corpus", "entry": "corpus, corporis, n.", "gloss": "body", "forms": col(t3, "corpus"), "base": "corpor", "src": PAT}],
     False, note="A neuter's accusative is its nominative, and its plural nominative and accusative end in -a: corpus, corpora."))
+
+charts.append(noun_chart("c07-rex-magnus", 7, "rēx magnus", "A third declension noun with a first and second declension adjective",
+    [{"w": "rēx", "entry": "rēx, rēgis, m.", "gloss": "king", "forms": col(t3, "rēx"), "base": "rēg", "src": REF},
+     {"w": "magnus", "entry": "magnus, magna, magnum", "gloss": "large, great", "forms": {k: v for k, v in magnus_m.items() if k[1] != "Voc."}, "base": "magn", "src": REF}],
+    False, note="The adjective agrees in gender, number and case, but its endings are its own: rēgem magnum, rēge magnō, rēgibus magnīs."))
 
 # ---- chapter 8: agō, the present system
 ago = {"present": vcol(pres, A), "imperfect": vcol(impf, A), "future": vcol(fut, A)}
@@ -335,6 +375,20 @@ charts.append(verb_chart("c08-future", 8, "laudō, moneō, agō: the future", "T
 charts.append(verb_chart("c08-imperative", 8, "laudō, moneō, agō: imperative and infinitive", "Commands and the infinitive of the first three conjugations",
                          ["laudō", "moneō", "agō"], [("Imperative", ipi, IMPV), ("Infinitive", ipi, INFA)],
                          note="The singular imperative is the infinitive without -re: laudā, monē, age. Four third conjugation verbs drop the e: dīc, dūc, fac, fer."))
+
+line8 = [l for l in sec.split("\n") if l.startswith("Irregular singular imperatives")][0]
+assert "dīc, dūc, fac, fer (from dīcō, dūcō, faciō, ferō)" in line8, line8
+DDF = [("dīcō", "dīcō, dīcere, dīxī, dictum", "say, tell", "dīc", "dīcite", "dīcere"),
+       ("dūcō", "dūcō, dūcere, dūxī, ductum", "lead", "dūc", "dūcite", "dūcere"),
+       ("faciō", "faciō, facere, fēcī, factum", "make, do", "fac", "facite", "facere"),
+       ("ferō", "ferō, ferre, tulī, lātum", "carry, bear", "fer", "ferte", "ferre")]
+charts.append({"id": "c08-dic-duc-fac", "ch": 8, "kind": "verb", "title": "dīc, dūc, fac, fer: short commands", "sub": "Four verbs with a short singular imperative",
+    "blocks": [{"label": "Imperative", "cols": [{"w": w, "entry": e, "gloss": g} for w, e, g, a, b, c in DDF],
+                "rows": [{"k": "imps", "label": "Sg.", "name": "imperative singular", "cells": [cell(a, PAT, stem="") for w, e, g, a, b, c in DDF]},
+                         {"k": "impp", "label": "Pl.", "name": "imperative plural", "cells": [cell(b, PAT, stem="") for w, e, g, a, b, c in DDF]}]},
+               {"label": "Infinitive", "cols": [{"w": w, "entry": e, "gloss": g} for w, e, g, a, b, c in DDF],
+                "rows": [{"k": "inf", "label": "Inf.", "name": "present active infinitive", "cells": [cell(c, PAT, stem="") for w, e, g, a, b, c in DDF]}]}],
+    "note": "The singular drops its final e: dīc, dūc, fac, fer. The plurals dīcite, dūcite, facite are regular; ferō is irregular (ferte, ferre), and the rest of it comes in chapter 31."})
 
 # ---- chapter 18: laudō and moneō, present system passive
 pp = T("Present passive (Ch. 18, 21)")
@@ -427,6 +481,124 @@ charts.append(noun_chart("c22-res-dies", 22, "rēs and diēs", "Fifth declension
      {"w": "diēs", "entry": "diēs, diēī, m.", "gloss": "day", "forms": add_voc(col(t5, "diēs")), "base": "di", "src": REF}],
     False, note="The e of the genitive and dative singular is long after a vowel (diēī) and short after a consonant (reī)."))
 
+# ---------------------------------------------------------------- chapters 23 to 27
+def forms_row(cid, t, verbs, spec, src=REF):
+    """rows of whole forms read from the imperatives/infinitives/participles table: spec [(k, label, name, row title prefix)];
+    "laudātus, -a, -um esse" becomes laudātus esse, with laudāta esse, laudātum esse and the printed text as other answers"""
+    rows = []
+    for key, lab, name, reflab in spec:
+        cells = []
+        for v in verbs:
+            got = [ (r, x) for (b, r), x in col(t, VCOLS[v][0]).items() if r.startswith(reflab) ]
+            if len(got) != 1:
+                raise SystemExit("row %r for %s: %r" % (reflab, v, got))
+            txt = got[0][1]
+            alts = None
+            m = re.match(r"^(\S+?)(us|ī), -(a|ae), -(um|a)( esse)?$", txt)
+            if m:
+                stem, end, rest = m.group(1), m.group(2), m.group(5) or ""
+                f = stem + end + rest
+                alts = [stem + "a" + rest, stem + "um" + rest, txt]
+            elif ", " in txt:                               # laudāns, laudantis
+                f = txt.split(", ")[0]
+                alts = [txt]
+            else:
+                f = txt
+            cells.append(cell(f, src, stem="", alts=alts))
+        rows.append({"k": key, "label": lab, "name": name, "cells": cells})
+    return rows
+
+def whole_chart(cid, ch, title, sub, verbs, blocks, note=None):
+    cols = [{"w": v, "entry": VCOLS[v][2], "gloss": VCOLS[v][3]} for v in verbs]
+    c = {"id": cid, "ch": ch, "kind": "verb", "title": title, "sub": sub,
+         "blocks": [{"label": bl, "cols": cols, "rows": rows} for bl, rows in blocks]}
+    if note:
+        c["note"] = note
+    return c
+
+PART = [("ppa", "Pres. act.", "present active participle", "Present active participle"),
+        ("ppp", "Perf. pass.", "perfect passive participle", "Perfect passive participle"),
+        ("fap", "Fut. act.", "future active participle", "Future active participle"),
+        ("fpp", "Fut. pass.", "future passive participle", "Future passive participle")]
+for cid, verbs, title in (("c23-participles-1", ["laudō", "moneō"], "laudō and moneō: the participles"),
+                          ("c23-participles-2", ["agō", "audiō", "capiō"], "agō, audiō, capiō: the participles")):
+    charts.append(whole_chart(cid, 23, title, "Present active, perfect passive, future active, future passive",
+        verbs, [("Participle", forms_row(cid, ipi, verbs, PART))],
+        note="The present participle declines like a third declension adjective (laudāns, laudantis); the other three like magnus. Any gender of them is right here."))
+
+# chapter 24: the passive periphrastic: the gerundive with sum (built from the gerundive and sum's forms: "pattern")
+ger = {r: x for (b, r), x in col(ipi, L).items() if r.startswith("Future passive participle")}
+assert list(ger.values()) == ["laudandus, -a, -um"], ger
+SUMF = {"present": vcol(tsum, "Present"), "imperfect": vcol(tsum, "Imperfect"), "future": vcol(tsum, "Future")}
+prow = []
+for key, lab, name, reflab in PERSONS:
+    pl = reflab.startswith("Pl.")
+    part = "laudandī" if pl else "laudandus"
+    fem, neu = ("laudandae", "laudanda") if pl else ("laudanda", "laudandum")
+    cells = []
+    for tn in ("present", "imperfect", "future"):
+        aux = SUMF[tn][reflab]
+        cells.append(cell(part + " " + aux, PAT, stem=part + " ", alts=[fem + " " + aux, neu + " " + aux]))
+    prow.append({"k": key, "label": lab, "name": name, "cells": cells})
+charts.append({"id": "c24-periphrastic", "ch": 24, "kind": "verb", "title": "laudandus sum: the passive periphrastic",
+               "sub": "The gerundive with sum: what has to be done",
+               "blocks": [{"label": "Passive periphrastic", "cols": [{"w": "present", "entry": "laudandus sum", "gloss": "I must be praised"},
+                                                                    {"w": "imperfect", "entry": "laudandus eram", "gloss": "I had to be praised"},
+                                                                    {"w": "future", "entry": "laudandus erō", "gloss": "I shall have to be praised"}],
+                           "rows": prow}],
+               "note": "The gerundive agrees with the subject, like an adjective: laudanda (a woman), laudandum (a thing). The person by whom it must be done goes in the dative: mihi laudandus est."})
+
+INF = [("ipa", "Pres. act.", "present active infinitive", "Present active infinitive"),
+       ("ipp", "Pres. pass.", "present passive infinitive", "Present passive infinitive"),
+       ("ifa", "Perf. act.", "perfect active infinitive", "Perfect active infinitive"),
+       ("ifp", "Perf. pass.", "perfect passive infinitive", "Perfect passive infinitive"),
+       ("iua", "Fut. act.", "future active infinitive", "Future active infinitive")]
+for cid, verbs, title in (("c25-infinitives-1", ["laudō", "moneō"], "laudō and moneō: the infinitives"),
+                          ("c25-infinitives-2", ["agō", "audiō", "capiō"], "agō, audiō, capiō: the infinitives")):
+    charts.append(whole_chart(cid, 25, title, "Present, perfect and future infinitives, active and passive",
+        verbs, [("Infinitive", forms_row(cid, ipi, verbs, INF))],
+        note="The perfect passive and future active infinitives are participles with esse; the participle agrees, so laudāta esse and laudātum esse are right too."))
+
+# chapter 26: the comparative fortior, fortius (third declension, not an i-stem: "pattern", from the rule)
+FORT = {"M. and F.": {}, "N.": {}}
+for bl, cases in (("Singular", [("Nom.", "fortior", "fortius"), ("Gen.", "fortiōris", "fortiōris"), ("Dat.", "fortiōrī", "fortiōrī"),
+                                ("Acc.", "fortiōrem", "fortius"), ("Abl.", "fortiōre", "fortiōre")]),
+                  ("Plural", [("Nom.", "fortiōrēs", "fortiōra"), ("Gen.", "fortiōrum", "fortiōrum"), ("Dat.", "fortiōribus", "fortiōribus"),
+                              ("Acc.", "fortiōrēs", "fortiōra"), ("Abl.", "fortiōribus", "fortiōribus")])):
+    for lab, mf, n in cases:
+        FORT["M. and F."][(bl, lab)] = mf
+        FORT["N."][(bl, lab)] = n
+charts.append(gender_chart("c26-fortior", 26, "noun", "fortior, fortius", "The comparative: third declension, but not an i-stem",
+    [("M. and F.", "fortior", "braver, stronger"), ("N.", "fortius", "braver, stronger")], FORT,
+    {"M. and F.": "forti", "N.": "forti"}, PAT,
+    note="Comparatives have -e in the ablative singular, -um in the genitive plural and -a in the neuter plural: fortiōre, fortiōrum, fortiōra. The superlative fortissimus, -a, -um goes like magnus."))
+
+# chapter 27: irregular comparison (Wheelock's list: "pattern", from general knowledge)
+def cmp_chart(cid, ch, title, sub, rows_spec, note):
+    rows = []
+    for pos, comp, sup, gloss in rows_spec:
+        rows.append({"k": re.sub(r"[^a-z]", "", pos.lower().translate(str.maketrans("āēīōū", "aeiou"))), "label": pos, "name": pos + " (" + gloss + ")",
+                     "cells": [cell(comp, PAT, stem=""), cell(sup, PAT, stem="")]})
+    return {"id": cid, "ch": ch, "kind": "adjective", "title": title, "sub": sub,
+            "blocks": [{"label": "Nominative, masculine", "cols": [{"w": "comparative", "entry": "-ior, -ius", "gloss": "more ..., -er"},
+                                                       {"w": "superlative", "entry": "-issimus, -a, -um", "gloss": "most ..., very ..."}],
+                        "rows": rows}], "note": note}
+charts.append(cmp_chart("c27-irregular", 27, "Irregular comparison", "bonus, melior, optimus and the others",
+    [("bonus", "melior", "optimus", "good"), ("magnus", "maior", "maximus", "great"), ("malus", "peior", "pessimus", "bad"),
+     ("multus", "plūs", "plūrimus", "much"), ("parvus", "minor", "minimus", "small"), ("prō", "prior", "prīmus", "in front of, before"),
+     ("superus", "superior", "summus", "above")],
+    "The comparatives give the English: melior, ameliorate; maior, major; peior, pejorative; minor; prior; superior. plūs is a neuter noun in the singular: plūs pecūniae, more money."))
+charts.append(cmp_chart("c27-errimus", 27, "-errimus and -illimus", "Adjectives in -er, and six in -lis",
+    [("līber", "līberior", "līberrimus", "free"), ("pulcher", "pulchrior", "pulcherrimus", "beautiful"), ("ācer", "ācrior", "ācerrimus", "sharp"),
+     ("facilis", "facilior", "facillimus", "easy"), ("difficilis", "difficilior", "difficillimus", "difficult"), ("similis", "similior", "simillimus", "like")],
+    "Adjectives in -er add -rimus to the masculine nominative: pulcherrimus. facilis, difficilis, similis, dissimilis, gracilis and humilis add -limus to the base: facillimus. Their comparatives are regular."))
+
+# ---------------------------------------------------------------- the chapters published
+# The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
+# next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
+PUBLISHED = set(range(1, 9)) | set(range(18, 23))
+charts = [c for c in charts if c["ch"] in PUBLISHED]
+
 # ---------------------------------------------------------------- checks
 problems = 0
 count = 0
@@ -452,7 +624,8 @@ for c in charts:
                 nf, vf = n["f"], v["f"]
                 cw = b["cols"][k]
                 second = cw["w"] in ("amīcus", "magnus") or (cw["w"] == "M." and cw["entry"].endswith("us"))   # second declension in -us
-                want = nf[:-2] + "e" if (b["label"] == "Singular" and second) else nf
+                ius = cw["w"].endswith("ius")                                                   # fīlius, fīlī
+                want = (nf[:-3] + "ī" if ius else nf[:-2] + "e") if (b["label"] == "Singular" and (second or ius)) else nf
                 if vf != want:
                     print("vocative", c["id"], b["label"], nf, vf); problems += 1
 print("charts:", len(charts), "cells:", count, "problems:", problems, file=sys.stderr)
