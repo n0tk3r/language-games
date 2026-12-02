@@ -407,6 +407,7 @@ charts.forEach(function (chart) {
   eq(L.inPlay(C.charts, pl(7, 12), W).slice(0, 8).map(function (c) { return c.id; }), ["c12-laudo", "c12-moneo", "c12-ago", "c12-audio", "c12-capio", "c12-sum", "c12-possum", "c12-synopsis"], "voyage: grade 7 on chapter 12 rows the perfect system of every verb, then the synopsis, first");
   eq(L.inPlay(C.charts, pl(8, 21), W).map(function (c) { return c.ch; }).filter(function (ch) { return ch > 21; }).length, 0, "voyage: grade 8 chapter 21 rows nothing past 21");
   ok(L.inPlay(C.charts, pl(8, 21), W).every(function (c) { return c.ch >= 18; }), "voyage: grade 8 never rows grade 6 charts");
+  eq(L.inPlay(C.charts, pl(8, 19), W).slice(0, 3).map(function (c) { return c.id; }), ["c19-perfect-passive", "c19-quis-quid", "c19-qui-adj"], "voyage: grade 8 on chapter 19 rows the perfect passive, quis, quid and the interrogative adjective quī? quae? quod? first");
   /* a class still on an earlier chapter: the charts follow the chapter's course */
   eq(L.courseGrade(pl(8, 21), W), 8, "earlier chapters: grade 8 on its own chapter keeps its course");
   eq(L.courseGrade(pl(8, 2), W), 6, "earlier chapters: grade 8 on chapter 2 rows Latin IA");

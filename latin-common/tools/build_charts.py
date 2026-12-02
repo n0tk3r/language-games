@@ -747,6 +747,10 @@ charts.append({"id": "c19-quis-quid", "ch": 19, "kind": "pronoun", "title": "qui
                "blocks": [{"label": "Singular", "cols": [{"w": "M. and F.", "entry": "quis", "gloss": "who?"}, {"w": "N.", "entry": "quid", "gloss": "what?"}], "rows": sg_rows},
                           {"label": "Plural", "cols": [{"w": "M.", "entry": "quī", "gloss": "who?"}, {"w": "F.", "entry": "quae", "gloss": "who?"}, {"w": "N.", "entry": "quae", "gloss": "what?"}], "rows": pl_rows}],
                "note": "The plural is the same as the relative pronoun quī, quae, quod."})
+# the interrogative adjective: chapter 19's own, so an 8th grader (whose course starts at chapter 18) declines it too
+charts.append(gender_chart("c19-qui-adj", 19, "pronoun", "quī? quae? quod?", "The interrogative adjective: which? what? what kind of?",
+    [("M.", "quī", "which? what?"), ("F.", "quae", "which? what?"), ("N.", "quod", "which? what?")], gcols(rel17), {"M.": "", "F.": "", "N.": ""}, REF,
+    note="The same forms as the relative pronoun, but it goes with a noun: quem librum legis? which book are you reading?"))
 
 # ---- chapter 20: frūctus, cornū
 t4 = T("Fourth declension (Ch. 20)")
