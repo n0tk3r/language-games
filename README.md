@@ -8,6 +8,20 @@ Small browser games for practicing languages. Each game is a folder of static fi
 | Climb to Consul | [`climb-to-consul/`](climb-to-consul/) | Latin vocabulary by chapter: each word climbs the Roman offices (Quaestor, Aedile, Praetor, Consul), with Erase Away before a quiz and a printable word list (Latin IA chapters 1 to 3 and Latin II chapters 18 to 22 so far, for any grade on those chapters) |
 | Row the Endings | [`row-the-endings/`](row-the-endings/) | Latin charts in Wheelock's layout: noun declensions and verb conjugations, one oar stroke per box (same chapters) |
 
+## License and credit
+
+Language Games was created by Ilya Petushkov. You are free to use, copy, change and share the games, in a classroom, at home or in a project of your own, as long as you give credit.
+
+- **Code** is under the [MIT License](LICENSE).
+- **Content** made for the games (lessons, questions, drawings, characters and texts) is under [Creative Commons Attribution 4.0](LICENSE-CONTENT) (CC BY 4.0).
+- **Material made by other people** (the fonts, the recorded notes, the editions of the music) keeps its own license, and the textbook the games follow is not ours to license. [NOTICE.md](NOTICE.md) lists all of it and says which file is which.
+
+To give credit, show this line where you use the games or a part of them, and say so if you changed anything:
+
+> Language Games by Ilya Petushkov (https://github.com/n0tk3r/language-games), code under the MIT License, content under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+For a paper or a list of references, GitHub's "Cite this repository" button gives a citation. To suggest a fix, see [CONTRIBUTING.md](CONTRIBUTING.md); to report a security problem, see [SECURITY.md](SECURITY.md).
+
 ## Curriculum
 
 The Latin games follow *Wheelock's Latin* (7th edition), one game for one chapter, so that a class can play the game of the chapter it is on.
@@ -31,6 +45,7 @@ The site is static files (HTML, CSS, JavaScript and fonts) with no build step an
 
 ## Layout
 
+- `LICENSE`, `LICENSE-CONTENT`, `NOTICE.md` and `CITATION.cff`: the licenses, the credits and how to cite the games. They go with every copy of the site.
 - `index.html`: the landing page. It takes its fonts and the Inspector from `case-detective/`, so do not rename that folder.
 - `case-detective/`: the game (`index.html`, `css/`, `js/`, `fonts/`, `music/`).
 - `case-detective/js/data.js`: every text and question of the game, and nothing else. The Latin was checked line by line, so change wording there with care.
@@ -49,4 +64,4 @@ The site is static files (HTML, CSS, JavaScript and fonts) with no build step an
 
 ## Adding a game
 
-Put the game in a new folder with its own `index.html`, using relative paths only, then add a card for it to the root `index.html` and a row to the table above. File names are case-sensitive on GitHub Pages.
+Put the game in a new folder with its own `index.html`, using relative paths only, then add a card for it to the root `index.html` and a row to the table above. File names are case-sensitive on GitHub Pages. Anything in it that someone else made (a font, a recording, a score, a picture) is listed in `NOTICE.md` with its author, source and license before it is published.
