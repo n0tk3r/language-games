@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8, 9)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -172,6 +172,13 @@ DER = {
     "mortuus": "mortuary", "prīnceps": "prince, principal, principality", "nē": "",
     "cēdō": "cede, concede, precede, recede, succeed, access", "dēdicō": "dedicate, dedication", "egeō": "indigent, indigence",
     "expleō": "expletive", "praestō": "", "taceō": "tacit, taciturn, reticent", "ūniversus": "universal, universe, university",
+    # chapter 29
+    "fātum": "fate, fatal, fateful", "ingenium": "ingenious, ingenuity, engine, engineer", "moenia": "munitions, ammunition",
+    "nāta": "prenatal, postnatal", "ōsculum": "osculate", "sīdus": "sidereal", "dignus": "dignity, dignify, indignant, disdain",
+    "dūrus": "durable, duration, endure, obdurate", "tantus": "tantamount", "dēnique": "", "ita": "", "quidem": "", "nē... quidem": "",
+    "sīc": "sic", "tam": "", "tamquam": "", "tam... quam": "", "vērō": "", "condō": "abscond, recondite",
+    "contendō": "contend, contention, contentious", "molliō": "mollify, emollient", "pugnō": "pugnacious, impugn, repugnant",
+    "respondeō": "respond, response, responsible, correspond", "surgō": "surge, resurgent, insurrection, source, resource",
     # chapter 9
     "locus": "local, locate, location, dislocate, allocate", "loca": "local, locale", "locī": "",
     "morbus": "morbid, morbidity", "studium": "study, studio, studious", "hic": "ad hoc", "ille": "", "iste": "",
@@ -288,6 +295,10 @@ ASK = {
     ("28", "prīnceps"): "chief, foremost; leader",   # without the source's "(adj.)" label
     ("28", "ūniversus"): "all together, entire",
     ("28", "praestō"): "excel, exhibit",   # the meaning prints "(+ dat.)" before excel
+    ("29", "dignus"): "worthy (of)",
+    ("29", "ita"): "so, thus (with adj., verbs, adv.)",
+    ("29", "sīc"): "so, thus (mostly with verbs)",
+    ("29", "tam"): "so, to such a degree (with adj., adv.)",
     ("13", "per"): "through",
     ("15", "tempestās"): "season; weather, storm",
 }
@@ -389,6 +400,14 @@ FIX = {
     ("28", "vesper"): {"genAlt": ["vesperī"]},   # "vesperis (or vesperī)": either is right when typed
     # Wheelock: "excel (+ dat.)"; the other senses take an accusative. Not praestātum as a wrong 4th part: a rare supine too
     ("28", "praestō"): {"mean": "(+ dat.) excel; exhibit, show, offer, supply, furnish", "wrong": {"3": ["praestētum", "praestum", "praestūtum"]}},
+    ("29", "moenia"): {"lat": "moenia, moenium, n. (pl.)", "mean": "walls of a city", "plural": True},   # Wheelock: "n. pl."
+    ("29", "dignus"): {"forms": ["digna", "dignum"], "mean": "worthy, worthy of"},   # the case note stays in the entry
+    # Wheelock prints how each "so" is used; the Consul's English says it too, so the typed answer is one word
+    ("29", "ita"): {"lat": "ita (with adjectives, verbs and adverbs)"},
+    ("29", "sīc"): {"lat": "sīc (most commonly with verbs)"},
+    ("29", "tam"): {"lat": "tam (with adjectives and adverbs)"},
+    ("29", "quidem"): {"lat": "quidem (postpositive)"},
+    ("29", "tamquam"): {"drill": True},   # printed in Wheelock's entry for tam, like praeclārus in chapter 26
 }
 # Sub-entries Wheelock prints inside an entry that the source list leaves out: (chapter, the entry they follow) ->
 # entries in the source's own shape. prīmā lūce is a noun phrase, asked like mēnsa secunda (meaning both ways, gender).
@@ -412,7 +431,8 @@ SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"),
               ("neque", "neque... neque"), ("ante", "ōlim"), ("nam", "quod"), ("nam", "quoniam"), ("per", "per-"), ("vīs", "vīrēs"), ("mīlle", "mīlia"), ("tempestās", "aetās"),
               ("aut", "aut... aut"), ("coepī", "incipiō"),
               ("deinde", "posteā"), ("dehinc", "posteā"), ("clārus", "praeclārus"), ("pōnō", "praepōnō"), ("ut", "ut"),
-              ("stēlla", "vesper"), ("vesper", "sīdus")]   # vesper is the evening star (a planet): never a star's wrong choice
+              ("stēlla", "vesper"), ("vesper", "sīdus"),   # vesper is the evening star (a planet): never a star's wrong choice
+              ("tam", "tam... quam"), ("tamquam", "tam... quam"), ("condō", "cōnferō"), ("condō", "cōgō"), ("molliō", "serēnō"), ("pugnō", "oppugnō")]
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")

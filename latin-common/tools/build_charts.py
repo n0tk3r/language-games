@@ -959,10 +959,35 @@ charts.append(verb_chart("c28-subj-passive-2", 28, "agō, audiō, capiō: presen
                          ["agō", "audiō", "capiō"], [("Present subjunctive passive", psp, PERSONS)],
                          note="The 1st singular looks like the future passive: agar, audiar, capiar."))
 
+# chapter 29: the imperfect subjunctive (the present infinitive + the endings), and sum and possum in the subjunctive
+isa = T("Imperfect subjunctive active (Ch. 29)")
+isp = T("Imperfect subjunctive passive (Ch. 29)")
+charts.append(verb_chart("c29-impf-active-1", 29, "laudō and moneō: imperfect subjunctive active", "The present infinitive + -m, -s, -t: laudāre-m, monēre-m",
+                         ["laudō", "moneō"], [("Imperfect subjunctive active", isa, PERSONS)],
+                         note="Result: tam fortis erat ut omnēs eum laudārent, he was so brave that all praised him. Negative result: ut ... nōn."))
+charts.append(verb_chart("c29-impf-active-2", 29, "agō, audiō, capiō: imperfect subjunctive active", "The present infinitive + the endings: agere-m, audīre-m, capere-m",
+                         ["agō", "audiō", "capiō"], [("Imperfect subjunctive active", isa, PERSONS)],
+                         note="After a past verb: vēnērunt ut audīrent, they came (in order) to hear. Purpose has nē, result ut ... nōn."))
+charts.append(verb_chart("c29-impf-passive-1", 29, "laudō and moneō: imperfect subjunctive passive", "The present active infinitive + the passive endings: laudāre-r, monēre-r",
+                         ["laudō", "moneō"], [("Imperfect subjunctive passive", isp, PERSONS)],
+                         note="The e is long, except before final -r and before -ntur: laudārer, laudārēris, laudārentur."))
+charts.append(verb_chart("c29-impf-passive-2", 29, "agō, audiō, capiō: imperfect subjunctive passive", "The present active infinitive + the passive endings: agere-r, audīre-r, capere-r",
+                         ["agō", "audiō", "capiō"], [("Imperfect subjunctive passive", isp, PERSONS)],
+                         note="Result signals ita, sīc, tam, tantus: tanta erat turba ut nōn audīrētur, the crowd was so great that he was not heard."))
+for cid, t, verb, sub, (pres, impf), stems, be, note in (
+        ("c29-sum", tsum, "sum", "sum, esse, fuī, futūrum, be", ("sim", "essem"), ("", "ess"), "be",
+         "Present: sim, sīs, sit, with i all through. Imperfect: the infinitive esse + -m, -s, -t: essem, essēs, esset."),
+        ("c29-possum", tpos, "possum", "possum, posse, potuī, be able, can", ("possim", "possem"), ("poss", "poss"), "be able, can",
+         "possim is pot- + sim (t becomes s before s). possem is the infinitive posse + -m, like essem.")):
+    charts.append(tense_chart(cid, 29, verb + ": present and imperfect subjunctive", sub, "Subjunctive",
+        [("present subjunctive", pres, be), ("imperfect subjunctive", impf, be)],   # the verb's meaning: the English depends on the clause
+        {"present subjunctive": vcol(t, "Pres. subj."), "imperfect subjunctive": vcol(t, "Impf. subj.")},
+        {"present subjunctive": stems[0], "imperfect subjunctive": stems[1]}, note=note))
+
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 29))
+PUBLISHED = set(range(1, 30))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks
