@@ -581,6 +581,54 @@ charts.append(gender_chart("c13-quisque", 13, "pronoun", "quisque, quidque", "Ea
     {"M. and F.": "", "N.": ""}, PAT,
     note="The -que stays on every form: cuius-que, cui-que. The genitive and dative serve every gender, as huius and huic do."))
 
+# ---- chapter 14: third declension i-stems; vīs
+t3i = T("Third declension, i-stems (Ch. 14)")
+assert "neuters also have -ī in the ablative singular and -ia in the nominative and accusative plural" in sec
+charts.append(noun_chart("c14-civis-urbs", 14, "cīvis and urbs", "Third declension i-stems, masculine and feminine: -ium",
+    [{"w": "cīvis", "entry": "cīvis, cīvis, m. and f.", "gloss": "citizen", "forms": col(t3i, "cīvis"), "base": "cīv", "src": REF},
+     {"w": "urbs", "entry": "urbs, urbis, f.", "gloss": "city", "forms": col(t3i, "urbs"), "base": "urb", "src": REF}],
+    False, note="i-stems have -ium: cīvium, urbium. Nouns in -is or -ēs with as many syllables in the genitive are i-stems: cīvis, cīvis; nūbēs, nūbis."))
+def neut_i(nom, base):
+    """a neuter i-stem in -al (animal): mare's endings on the base, the nominative and accusative singular as printed"""
+    mf = col(t3i, "mare")
+    out = {k: base + v[len("mar"):] for k, v in mf.items()}
+    out[("Singular", "Nom.")] = nom
+    out[("Singular", "Acc.")] = nom
+    return out
+anim = neut_i("animal", "animāl")
+assert anim[("Singular", "Abl.")] == "animālī" and anim[("Plural", "Gen.")] == "animālium", anim
+charts.append(noun_chart("c14-mare-animal", 14, "mare and animal", "Third declension i-stems, neuter: -ī, -ia, -ium",
+    [{"w": "mare", "entry": "mare, maris, n.", "gloss": "sea", "forms": col(t3i, "mare"), "base": "mar", "src": REF},
+     {"w": "animal", "entry": "animal, animālis, n.", "gloss": "a living creature, animal", "forms": anim, "base": "animāl", "src": PAT}],
+    False, note="Neuters in -e, -al and -ar take -ī in the ablative singular and -ia in the plural: marī, maria; animālī, animālia."))
+def third(nom, base, gen_pl, neuter=False):
+    """a third declension noun from cīvis's (or mare's) endings, with its own genitive plural"""
+    model = col(t3i, "mare") if neuter else col(t3i, "cīvis")
+    cut = len("mar") if neuter else len("cīv")
+    f = {k: base + v[cut:] for k, v in model.items()}
+    f[("Singular", "Nom.")] = nom
+    if neuter:
+        f[("Singular", "Acc.")] = nom
+        f[("Singular", "Abl.")] = base + "e"
+        for lab in ("Nom.", "Acc."):
+            f[("Plural", lab)] = base + "a"
+    f[("Plural", "Gen.")] = gen_pl
+    return f
+nubes_f, pars_f, ius_f = third("nūbēs", "nūb", "nūbium"), third("pars", "part", "partium"), third("iūs", "iūr", "iūrum", neuter=True)
+assert ius_f[("Singular", "Abl.")] == "iūre" and ius_f[("Plural", "Nom.")] == "iūra" and pars_f[("Singular", "Abl.")] == "parte", (ius_f, pars_f)
+charts.append(noun_chart("c14-nubes-pars-ius", 14, "nūbēs, pars and iūs", "i-stem or not? The genitive plural tells",
+    [{"w": "nūbēs", "entry": "nūbēs, nūbis, f.", "gloss": "cloud", "forms": nubes_f, "base": "nūb", "src": PAT},
+     {"w": "pars", "entry": "pars, partis, f.", "gloss": "part, share; direction", "forms": pars_f, "base": "part", "src": PAT},
+     {"w": "iūs", "entry": "iūs, iūris, n.", "gloss": "right, justice, law", "forms": ius_f, "base": "iūr", "src": PAT}],
+    False, note="pars and urbs end in -s after a base of two consonants (part-, urb-), so they are i-stems. iūs is not (iūrum), nor are pater and frāter."))
+vis_f = {k: v.strip("()") for k, v in col(t3i, "vīs").items()}
+assert vis_f[("Singular", "Acc.")] == "vim" and vis_f[("Plural", "Nom.")] == "vīrēs", vis_f
+vir_f = {k: v for k, v in second_m("vir", "vir", "vir").items() if k[1] != "Voc."}
+charts.append(noun_chart("c14-vis-vir", 14, "vīs and vir", "vīs, an irregular i-stem, beside vir: two words not to mix up",
+    [{"w": "vīs", "entry": "vīs, vīs, f.; vīrēs, vīrium (pl.)", "gloss": "force, power; (pl.) strength", "forms": vis_f, "base": "", "src": REF},
+     {"w": "vir", "entry": "vir, virī, m.", "gloss": "man, hero", "forms": vir_f, "base": "", "src": PAT}],
+    False, note="vīrēs (strength) has a long ī, virī (men) a short i. Only the genitive vīs and dative vī are rare; the ablative vī, by force, is common."))
+
 # ---- chapter 18: laudō and moneō, present system passive
 pp = T("Present passive (Ch. 18, 21)")
 ip = T("Imperfect passive (Ch. 18, 21)")
@@ -787,7 +835,7 @@ charts.append(cmp_chart("c27-errimus", 27, "-errimus and -illimus", "Adjectives 
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 14)) | set(range(18, 23))
+PUBLISHED = set(range(1, 15)) | set(range(18, 23))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

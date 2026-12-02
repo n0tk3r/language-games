@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -196,10 +196,19 @@ DER = {
     "cadō": "cadence, accident, casual, occasion", "creō": "create, creature, recreation, procreate",
     # chapter 13
     "dīvitiae": "", "factum": "fact, feat", "signum": "sign, signal, signature, design", "ipse": "", "quisque": "",
-    "suī": "suicide", "doctus": "doctor, doctrine", "fortūnātus": "fortunate", "suus": "", "nam": "",
+    "suī": "per se", "doctus": "doctor, doctrine", "fortūnātus": "fortunate", "suus": "", "nam": "",
     "ante": "antecedent, anterior, A.M. (ante merīdiem)", "per": "per capita, per se", "per-": "perfect, permanent, perennial",
     "ōlim": "", "alō": "alimony, alimentary, coalesce", "dīligō": "diligent, diligence, predilection",
     "iungō": "join, joint, junction, conjunction", "stō": "stable, state, station, statue, constant, obstacle",
+    # chapter 14
+    "animal": "animal, animate, animation", "aqua": "aquatic, aquarium, aqueduct", "ars": "art, artist, artisan, artifact",
+    "auris": "aural, auricle", "cīvis": "civic, civil, civilian", "iūs": "jury, just, justice, injury",
+    "mare": "marine, maritime, submarine", "mors": "mortal, mortality, immortal", "nūbēs": "",
+    "ōs": "oral, orifice", "pars": "part, partial, particle, partition", "Rōma": "Roman, romance",
+    "turba": "turbulent, disturb, perturb", "urbs": "urban, suburb, suburban", "vīs": "vim", "vīrēs": "",
+    "ā / ab": "abduct, absent", "trāns": "transport, transfer, transit", "appellō": "appeal, appellation",
+    "currō": "current, course, courier, excursion", "mūtō": "mutate, mutation, immutable, commute",
+    "teneō": "tenant, tenacious, tenure", "vītō": "inevitable",
 }
 
 # The case each preposition takes (Wheelock lists it in the vocabulary), and causā with its genitive.
@@ -282,6 +291,8 @@ FIX = {
     ("12", "adulēscēns"): {"lat": "adulēscēns, adulēscentis, m. and f.", "g": "m and f"},   # young man or woman
     ("12", "creō"): {"mean": "create"},
     ("13", "ipse"): {"forms": ["ipsa", "ipsum"]},   # asked its feminine and neuter, as ille is
+    ("14", "ars"): {"mean": "art, skill"},
+    ("14", "vīs"): {"wrong": {"gen": ["vīris", "virī", "vī"]}},   # the genitive is the nominative; virī (of vir) is the classic slip
     ("13", "quisque"): {"lat": "quisque, quidque (gen. cuiusque; dat. cuique)", "forms": ["quidque"], "wrong": {"f0": ["quemque", "quamque", "quibusque"]}},   # asked its neuter
     ("12", "medicus"): {"lat": "medicus, medicī (m.), and medica, medicae (f.)"},   # "; or medica" read as the headword "or medica"
     ("11", "sentiō"): {"mean": "feel, perceive, think, experience"},   # Wheelock's four; "sense" is a derivative
@@ -298,13 +309,13 @@ FIX = {
 # Other spellings a typed answer may use.
 ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid?": ["quis"],
        "quī? quae? quod?": ["quī"], "nimis (or nimium)": ["nimis", "nimium"],
-       "neque, nec": ["neque", "nec"], "per- (prefix)": ["per-", "per"], "neque... neque, (or) nec… nec": ["neque... neque", "nec... nec"]}
+       "neque, nec": ["neque", "nec"], "per- (prefix)": ["per-", "per"], "ā / ab (+abl.)": ["ā", "ab"], "neque... neque, (or) nec… nec": ["neque... neque", "nec... nec"]}
 # Words that are one word in two entries: never each other's wrong choice.
 SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"), ("vīcīnus", "vīcīna"),
               ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"),
               ("et", "et... et"), ("sub", "sub"), ("ūnus", "ūnus"), ("locus", "loca"), ("locus", "locī"), ("loca", "locī"),
               ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod"),
-              ("neque", "neque... neque"), ("ante", "ōlim"), ("nam", "quod"), ("nam", "quoniam"), ("per", "per-")]
+              ("neque", "neque... neque"), ("ante", "ōlim"), ("nam", "quod"), ("nam", "quoniam"), ("per", "per-"), ("vīs", "vīrēs")]
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
