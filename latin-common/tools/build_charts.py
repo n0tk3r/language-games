@@ -536,6 +536,51 @@ charts.append({"id": "c12-synopsis", "ch": 12, "kind": "verb", "title": "A synop
                                     for k, lab, name, t in SYN]}],
                "note": "The present system comes from the 2nd principal part (laudāre), the perfect system from the 3rd (laudāvī)."})
 
+# ---- chapter 13: the reflexive pronouns; ipse
+trefl = T("Reflexive pronoun of the 3rd person (Ch. 13)")
+line13 = [l for l in sec.split("\n") if l.startswith("First and second person reflexives are the ordinary personal pronouns")][0]
+assert "(meī, mihi, mē; tuī, tibi, tē)" in line13, line13
+s3 = col(trefl, "*himself")
+assert s3[("Singular", "Nom.")] == "—" and s3[("Plural", "Nom.")] == "—", s3
+def refl_forms(personal, plural_gen):
+    """a personal pronoun's forms as a reflexive: no nominative; the genitive plural nostrī, vestrī"""
+    f = {k: v for k, v in personal.items() if k[1] != "Nom."}
+    f[("Plural", "Gen.")] = plural_gen
+    return f
+assert p1[("Plural", "Gen.")] == "nostrum / nostrī" and p2[("Plural", "Gen.")] == "vestrum / vestrī"
+RCOLS = [{"w": "1st person", "entry": "meī; nostrī", "gloss": "myself; ourselves"},
+         {"w": "2nd person", "entry": "tuī; vestrī", "gloss": "yourself; yourselves"},
+         {"w": "3rd person", "entry": "suī", "gloss": "himself, herself, itself; themselves"}]
+rf = [refl_forms(p1, "nostrī"), refl_forms(p2, "vestrī"), {k: v for k, v in s3.items() if k[1] != "Nom."}]
+rblocks = []
+for bname in ("Singular", "Plural"):
+    rows = []
+    for key in ("gen", "dat", "acc", "abl"):
+        lab, name = CASE_LAB[key]
+        rows.append({"k": key + ("s" if bname == "Singular" else "p"), "label": lab, "name": name + (" singular" if bname == "Singular" else " plural"),
+                     "cells": [cell(f[(bname, lab)], REF, stem="", alts=(["sēsē"] if f[(bname, lab)] == "sē" else None)) for f in rf]})
+    rblocks.append({"label": bname, "cols": RCOLS, "rows": rows})
+charts.append({"id": "c13-reflexive", "ch": 13, "kind": "pronoun", "title": "Reflexive pronouns", "sub": "They point back to the subject: myself, yourself, himself. No nominative",
+               "blocks": rblocks,
+               "note": "suī, sibi, sē serve every gender and both numbers: sē laudat, he praises himself; sē laudant, they praise themselves."})
+assert "the reflexive suus, -a, -um; non-reflexive *his, her, its, their* is eius, eōrum, eārum" in sec, "suus line"
+suus_f = {g: {k: "su" + v[len("magn"):] for k, v in mg[g].items() if k[1] != "Voc."} for g in mg}
+assert suus_f["M."][("Singular", "Nom.")] == "suus" and suus_f["N."][("Plural", "Gen.")] == "suōrum", suus_f
+charts.append(gender_chart("c13-suus", 13, "noun", "suus, sua, suum", "The reflexive possessive: his own, her own, their own. It goes like magnus",
+    [("M.", "suus", "his, her, its, their own"), ("F.", "sua", "his, her, its, their own"), ("N.", "suum", "his, her, its, their own")],
+    suus_f, {"M.": "su", "F.": "su", "N.": "su"}, PAT,
+    note="suus points back to the subject: amīcum suum laudat, he praises his own friend. Someone else's is eius: amīcum eius laudat."))
+tipse = T("Intensive ipse")
+charts.append(gender_chart("c13-ipse", 13, "pronoun", "ipse, ipsa, ipsum", "The intensive: myself, himself, itself; the very",
+    [("M.", "ipse", "himself"), ("F.", "ipsa", "herself"), ("N.", "ipsum", "itself")], gcols(tipse), {"M.": "ips", "F.": "ips", "N.": "ips"}, REF,
+    note="Like ille, but the neuter is ipsum. It stresses a word, it is not reflexive: rēx ipse, the king himself; ipse sē laudat, he himself praises himself."))
+charts.append(gender_chart("c13-quisque", 13, "pronoun", "quisque, quidque", "Each one, each thing: the forms the chapter's word list gives",
+    [("M. and F.", "quisque", "each one, each person"), ("N.", "quidque", "each thing")],
+    {"M. and F.": {("Singular", "Nom."): "quisque", ("Singular", "Gen."): "cuiusque", ("Singular", "Dat."): "cuique"},
+     "N.": {("Singular", "Nom."): "quidque", ("Singular", "Gen."): "cuiusque", ("Singular", "Dat."): "cuique"}},
+    {"M. and F.": "", "N.": ""}, PAT,
+    note="The -que stays on every form: cuius-que, cui-que. The genitive and dative serve every gender, as huius and huic do."))
+
 # ---- chapter 18: laudō and moneō, present system passive
 pp = T("Present passive (Ch. 18, 21)")
 ip = T("Imperfect passive (Ch. 18, 21)")
@@ -742,7 +787,7 @@ charts.append(cmp_chart("c27-errimus", 27, "-errimus and -illimus", "Adjectives 
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 13)) | set(range(18, 23))
+PUBLISHED = set(range(1, 14)) | set(range(18, 23))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

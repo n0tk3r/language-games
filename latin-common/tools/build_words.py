@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -194,6 +194,12 @@ DER = {
     "pater": "paternal, patron, patrician", "patientia": "patience, patient", "prīncipium": "principle",
     "acerbus": "acerbity, exacerbate", "prō": "pro- (in words like provide, protect)", "diū": "", "nūper": "", "āmittō": "",
     "cadō": "cadence, accident, casual, occasion", "creō": "create, creature, recreation, procreate",
+    # chapter 13
+    "dīvitiae": "", "factum": "fact, feat", "signum": "sign, signal, signature, design", "ipse": "", "quisque": "",
+    "suī": "suicide", "doctus": "doctor, doctrine", "fortūnātus": "fortunate", "suus": "", "nam": "",
+    "ante": "antecedent, anterior, A.M. (ante merīdiem)", "per": "per capita, per se", "per-": "perfect, permanent, perennial",
+    "ōlim": "", "alō": "alimony, alimentary, coalesce", "dīligō": "diligent, diligence, predilection",
+    "iungō": "join, joint, junction, conjunction", "stō": "stable, state, station, statue, constant, obstacle",
 }
 
 # The case each preposition takes (Wheelock lists it in the vocabulary), and causā with its genitive.
@@ -235,6 +241,10 @@ ASK = {
     ("9", "enim"): "for, in fact, truly",
     ("10", "beātus"): "happy, blessed",
     ("11", "is"): "he, she, it; this, that",
+    ("13", "suī"): "himself, herself, themselves (reflexive)",
+    ("13", "ipse"): "himself, herself (intensive); the very",
+    ("13", "per-"): "(as a prefix) through, thoroughly, very",
+    ("13", "per"): "through",
 }
 # Corrections to the source cards, from the independent Latin review of 2026-11-25 against Wheelock's
 # 7th edition (the curriculum's own vocabulary notes flag vulgus and ōdī as well).
@@ -271,6 +281,8 @@ FIX = {
                    "forms": ["ea", "id"], "wrong": {"f0": ["eam", "eae", "eā", "eius"], "f1": ["eum", "eō", "eī", "eōs"]}},
     ("12", "adulēscēns"): {"lat": "adulēscēns, adulēscentis, m. and f.", "g": "m and f"},   # young man or woman
     ("12", "creō"): {"mean": "create"},
+    ("13", "ipse"): {"forms": ["ipsa", "ipsum"]},   # asked its feminine and neuter, as ille is
+    ("13", "quisque"): {"lat": "quisque, quidque (gen. cuiusque; dat. cuique)", "forms": ["quidque"], "wrong": {"f0": ["quemque", "quamque", "quibusque"]}},   # asked its neuter
     ("12", "medicus"): {"lat": "medicus, medicī (m.), and medica, medicae (f.)"},   # "; or medica" read as the headword "or medica"
     ("11", "sentiō"): {"mean": "feel, perceive, think, experience"},   # Wheelock's four; "sense" is a derivative
     ("11", "nēmō"): {"lat": "nēmō, nūllīus, nēminī, nēminem, nūllō or nūllā, m. or f.",   # "(or)" read as another headword
@@ -286,13 +298,13 @@ FIX = {
 # Other spellings a typed answer may use.
 ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid?": ["quis"],
        "quī? quae? quod?": ["quī"], "nimis (or nimium)": ["nimis", "nimium"],
-       "neque, nec": ["neque", "nec"], "neque... neque, (or) nec… nec": ["neque... neque", "nec... nec"]}
+       "neque, nec": ["neque", "nec"], "per- (prefix)": ["per-", "per"], "neque... neque, (or) nec… nec": ["neque... neque", "nec... nec"]}
 # Words that are one word in two entries: never each other's wrong choice.
 SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"), ("vīcīnus", "vīcīna"),
               ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"),
               ("et", "et... et"), ("sub", "sub"), ("ūnus", "ūnus"), ("locus", "loca"), ("locus", "locī"), ("loca", "locī"),
               ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod"),
-              ("neque", "neque... neque")]
+              ("neque", "neque... neque"), ("ante", "ōlim"), ("nam", "quod"), ("nam", "quoniam"), ("per", "per-")]
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
@@ -406,6 +418,16 @@ def main():
                 if w.get("drill") is True:
                     del w["drill"]
                 gw.append(w)
+        # one headword in two entries of different kinds (ante, preposition and adverb): the Praetor's part of
+        # speech row never offers the other kind as a wrong tile, since its line prints only the headword
+        kinds = {}
+        for w in gw:
+            if w.get("drill", True):
+                kinds.setdefault(w["hw"], set()).add(w["pos"])
+        for w in gw:
+            other = sorted(kinds.get(w["hw"], set()) - {w["pos"]})
+            if other:
+                w["also"] = other
         # meanings shared inside the grade
         sens = {w["id"]: {norm_sense(s) for s in senses(w["mean"])} - {""} for w in gw}
         byhw = {}
