@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -220,6 +220,17 @@ DER = {
     "tertius": "tertiary", "quārtus": "quart, quarter", "quīntus": "quintet, quintuplets", "sextus": "sextant, sextet",
     "septimus": "", "octāvus": "octave", "nōnus": "noon", "decimus": "decimal, decimate", "vīcēsimus": "",
     "centēsimus": "centesimal", "mīllēsimus": "millesimal",
+    # chapter 16
+    "aetās": "age", "audītor": "auditor, auditorium, audition", "clēmentia": "clemency, inclement", "mēns": "mental, mentality, mention",
+    "satura": "satire, satirical", "ācer": "acrid, acrimony", "brevis": "brief, brevity, abbreviate", "celer": "celerity, accelerate",
+    "difficilis": "difficult, difficulty", "dulcis": "dulcet", "facilis": "facile, facility, facilitate", "fortis": "fort, fortitude, fortify, fortress",
+    "ingēns": "", "iūcundus": "jocund", "longus": "long, longitude, elongate, prolong", "omnis": "omnibus, omnipotent, omniscient",
+    "potēns": "potent, potential, potentate", "senex": "senile, senior, senate", "regō": "regent, regime, region, correct, direct",
+    # chapter 17
+    "libellus": "libel", "quī": "", "caecus": "", "levis": "levity, alleviate, lever", "aut": "", "aut... aut": "", "cito": "",
+    "quoque": "", "admittō": "admit, admission", "coepī": "", "cupiō": "cupidity, Cupid, covet", "dēsīderō": "desire",
+    "dēleō": "delete, deletion", "incipiō": "incipient, inception", "nāvigō": "navigate, navigation", "neglegō": "neglect, negligent, negligence",
+    "recitō": "recite, recital, recitation",
 }
 
 # The case each preposition takes (Wheelock lists it in the vocabulary), and causā with its genitive.
@@ -305,6 +316,9 @@ FIX = {
     ("13", "ipse"): {"forms": ["ipsa", "ipsum"]},   # asked its feminine and neuter, as ille is
     # chapter 15: the numbers. Wheelock's table prints a Roman numeral beside each; centum and mīlle are also in the
     # chapter's word list (kept there; the table's second copies are not drilled); ordinals go like magnus
+    ("17", "quī"): {"lat": "quī, quae, quod", "forms": ["quae", "quod"], "wrong": {"f0": ["quam", "quā", "quārum"], "f1": ["quid", "quō", "quem"]}},
+    ("16", "senex"): {"lat": "senex, (gen.) senis", "forms": [], "gen": "senis", "mean": "old, aged; (as a noun) old man"},
+    ("16", "regō"): {"mean": "rule, guide, direct"},
     ("15", "Italia"): {"lat": "Ītalia, Ītaliae, f.", "hw": "Ītalia", "gen": "Ītaliae"},   # Wheelock prints the long Ī
     ("15", "ūnus"): {"mean": "one (I)"},
     ("15", "duo"): {"mean": "two (II)", "wrong": {"f0": ["duās", "duārum", "duābus"], "f1": ["duōs", "duōrum", "duōbus"]}},

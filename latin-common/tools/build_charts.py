@@ -657,6 +657,40 @@ _b["cols"].append({"w": "mīlia", "entry": "mīlle; mīlia, mīlium, n. pl.", "g
 for _row in _b["rows"]:
     _row["cells"].append(cell(milia_f[("Plural", _row["label"])], PAT, stem="mīl"))
 
+# ---- chapter 16: third declension adjectives
+t3adj = T("Third declension adjectives (Ch. 16)")
+assert "three (ācer, ācris, ācre, *sharp*), two (fortis, forte), one (potēns, gen. potentis, *powerful*)" in sec
+fortis_f = gcols(t3adj)
+assert fortis_f["M. and F."][("Singular", "Abl.")] == "fortī" and fortis_f["N."][("Plural", "Nom.")] == "fortia", fortis_f
+def adj3(base, nom_m, nom_f, nom_n):
+    """a third declension adjective from fortis's endings on its base, with its own nominatives"""
+    out = {g: {k: base + v[len("fort"):] for k, v in fs.items()} for g, fs in fortis_f.items()}
+    mf, n = out["M. and F."], out["N."]
+    m, f = dict(mf), dict(mf)
+    m[("Singular", "Nom.")], f[("Singular", "Nom.")] = nom_m, nom_f
+    n[("Singular", "Nom.")] = n[("Singular", "Acc.")] = nom_n
+    return m, f, n
+acer_m, acer_fem, acer_n = adj3("ācr", "ācer", "ācris", "ācre")
+assert acer_m[("Singular", "Gen.")] == "ācris" and acer_n[("Plural", "Nom.")] == "ācria" and acer_fem[("Plural", "Gen.")] == "ācrium"
+pot_m, _pot_f, pot_n = adj3("potent", "potēns", "potēns", "potēns")
+assert pot_m[("Singular", "Acc.")] == "potentem" and pot_n[("Singular", "Acc.")] == "potēns" and pot_n[("Plural", "Nom.")] == "potentia"
+charts.append(gender_chart("c16-fortis", 16, "noun", "fortis, forte", "Two endings: fortis for masculine and feminine, forte for neuter",
+    [("M. and F.", "fortis", "strong, brave"), ("N.", "forte", "strong, brave")], fortis_f, {"M. and F.": "fort", "N.": "fort"}, REF,
+    note="An i-stem, like cīvis and mare, but the ablative singular is -ī in every gender: fortī. Genitive plural -ium, neuter plural -ia."))
+charts.append(gender_chart("c16-acer", 16, "noun", "ācer, ācris, ācre", "Three endings in the nominative singular; after it, like fortis",
+    [("M.", "ācer", "sharp, keen, eager"), ("F.", "ācris", "sharp, keen, eager"), ("N.", "ācre", "sharp, keen, eager")],
+    {"M.": acer_m, "F.": acer_fem, "N.": acer_n}, {"M.": "ācr", "F.": "ācr", "N.": "ācr"}, PAT,
+    note="Only the nominative singular has three forms. ācer drops its e (ācris), but celer keeps it: celer, celeris, celere."))
+charts.append(gender_chart("c16-potens", 16, "noun", "potēns, (gen.) potentis", "One ending in the nominative: the genitive shows the base",
+    [("M. and F.", "potēns", "able, powerful"), ("N.", "potēns", "able, powerful")], {"M. and F.": pot_m, "N.": pot_n}, {"M. and F.": "potent", "N.": "potent"}, PAT,
+    note="potēns serves every gender in the nominative; the neuter accusative is potēns too. Learn the genitive: potentis, base potent-."))
+
+# ---- chapter 17: the relative pronoun
+rel17 = T("Relative pronoun quī, quae, quod")
+charts.append(gender_chart("c17-qui", 17, "pronoun", "quī, quae, quod", "The relative pronoun: who, which, that",
+    [("M.", "quī", "who, that"), ("F.", "quae", "who, that"), ("N.", "quod", "which, that")], gcols(rel17), {"M.": "", "F.": "", "N.": ""}, REF,
+    note="Gender and number from the word it refers to, case from its own clause: fēmina quam laudās, the woman whom you praise."))
+
 # ---- chapter 18: laudō and moneō, present system passive
 pp = T("Present passive (Ch. 18, 21)")
 ip = T("Imperfect passive (Ch. 18, 21)")
@@ -863,7 +897,7 @@ charts.append(cmp_chart("c27-errimus", 27, "-errimus and -illimus", "Adjectives 
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 16)) | set(range(18, 23))
+PUBLISHED = set(range(1, 17)) | set(range(18, 23))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

@@ -520,6 +520,7 @@
         var label = w.forms.length >= 2 ? (i === 0 ? "Feminine" : "Neuter") : "Neuter";
         var ends, base;
         if (w.wrong && w.wrong["f" + i]) { base = ""; ends = w.wrong["f" + i]; }   /* hic, haec, hoc: its own look-alikes */
+        else if (/is$/.test(right)) { base = right.slice(0, -2); ends = ["a", "ī", "em", "ēs"]; }   /* ācris: ācra (like magna), ācrī, ācrem */
         else if (/ae$/.test(right)) { base = right.slice(0, -2); ends = ["a", "ās", "ārum", "īs", "am"]; }
         else if (/a$/.test(right) && plural) { base = right.slice(0, -1); ends = ["um", "ōrum", "īs", "ōs"]; }
         else if (/a$/.test(right)) { base = right.slice(0, -1); ends = ["ae", "ī", "am", "ō"]; }
