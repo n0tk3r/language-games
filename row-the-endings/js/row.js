@@ -958,7 +958,7 @@
       html += '<tbody><tr class="blk"><th colspan="' + (b.cols.length + 1) + '" scope="rowgroup">' + esc(b.label) + "</th></tr>";
       b.rows.forEach(function (r, ri) {
         if (r.voc && !plan.boxes.some(function (x) { return x.b === bi && x.r === ri; })) { return; }
-        html += '<tr><th scope="row" class="rl"><abbr title="' + esc(r.name) + '">' + esc(r.label) + "</abbr></th>" + r.cells.map(function (c, ci) { return boxTd(by[bi + "." + ri + "." + ci], plan.step); }).join("") + "</tr>";
+        html += '<tr><th scope="row" class="rl' + (r.label.length > 8 ? " rl2" : "") + '"><abbr title="' + esc(r.name) + '">' + esc(r.label) + "</abbr></th>" + r.cells.map(function (c, ci) { return boxTd(by[bi + "." + ri + "." + ci], plan.step); }).join("") + "</tr>";
       });
       html += "</tbody>";
     });

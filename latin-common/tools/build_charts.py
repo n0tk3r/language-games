@@ -825,11 +825,20 @@ PART = [("ppa", "Pres. act.", "present active participle", "Present active parti
         ("ppp", "Perf. pass.", "perfect passive participle", "Perfect passive participle"),
         ("fap", "Fut. act.", "future active participle", "Future active participle"),
         ("fpp", "Fut. pass.", "future passive participle", "Future passive participle")]
+PART_EN = {"c23-participles-1": "laudāns, praising; laudātus, praised, having been praised; laudātūrus, about to praise; laudandus (the gerundive), to be praised, deserving to be praised. Any gender is right here.",
+           "c23-participles-2": "agēns, leading; āctus, led, having been led; āctūrus, about to lead; agendus (the gerundive), to be led, deserving to be led. Any gender is right here."}
 for cid, verbs, title in (("c23-participles-1", ["laudō", "moneō"], "laudō and moneō: the participles"),
                           ("c23-participles-2", ["agō", "audiō", "capiō"], "agō, audiō, capiō: the participles")):
     charts.append(whole_chart(cid, 23, title, "Present active, perfect passive, future active, future passive",
-        verbs, [("Participle", forms_row(cid, ipi, verbs, PART))],
-        note="The present participle declines like a third declension adjective (laudāns, laudantis); the other three like magnus. Any gender of them is right here."))
+        verbs, [("Participle", forms_row(cid, ipi, verbs, PART))], note=PART_EN[cid]))
+# the present participle declined: like potēns, but the ablative singular of a participle is -e
+pres_m, _pres_f, pres_n = adj3("laudant", "laudāns", "laudāns", "laudāns")
+for _g in (pres_m, pres_n):
+    _g[("Singular", "Abl.")] = "laudante"
+assert pres_m[("Singular", "Gen.")] == "laudantis" and pres_n[("Plural", "Nom.")] == "laudantia" and pres_m[("Plural", "Gen.")] == "laudantium"
+charts.append(gender_chart("c23-laudans", 23, "noun", "laudāns, (gen.) laudantis", "The present participle declined: like potēns, but ablative singular -e",
+    [("M. and F.", "laudāns", "praising"), ("N.", "laudāns", "praising")], {"M. and F.": pres_m, "N.": pres_n}, {"M. and F.": "laudant", "N.": "laudant"}, PAT,
+    note="Like potēns, but as a participle the ablative singular is laudante (as a plain adjective, -ī). The other three participles decline like magnus."))
 
 # chapter 24: the passive periphrastic: the gerundive with sum (built from the gerundive and sum's forms: "pattern")
 ger = {r: x for (b, r), x in col(ipi, L).items() if r.startswith("Future passive participle")}
@@ -901,7 +910,7 @@ charts.append(cmp_chart("c27-errimus", 27, "-errimus and -illimus", "Adjectives 
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 23))
+PUBLISHED = set(range(1, 24))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -317,6 +317,10 @@ FIX = {
     # chapter 15: the numbers. Wheelock's table prints a Roman numeral beside each; centum and mīlle are also in the
     # chapter's word list (kept there; the table's second copies are not drilled); ordinals go like magnus
     ("17", "coepī"): {"as": "defective verb (present system from incipiō)"},
+    ("23", "āvertō"): {"drill": True},   # Wheelock's vertō entry: "so āvertō, turn away; revertō, turn back"
+    ("23", "revertō"): {"drill": True},
+    ("23", "aliquis"): {"lat": "aliquis, aliquid (gen. alicuius; dat. alicui; nom. pl. aliquī, aliquae, aliqua)", "forms": ["aliquid"], "wrong": {"f0": ["aliquem", "aliquam", "aliquibus"]}},   # Wheelock's entry; asked its neuter, as quisque is
+    ("23", "gaudeō"): {"trick": True},   # semi-deponent, like audeō
     ("17", "quī"): {"lat": "quī, quae, quod", "forms": ["quae", "quod"], "wrong": {"f0": ["quam", "quā", "quārum"], "f1": ["quid", "quō", "quem"]}},
     ("16", "senex"): {"lat": "senex, (gen.) senis", "forms": [], "gen": "senis", "mean": "old, aged; (as a noun) old man"},
     ("16", "regō"): {"mean": "rule, guide, direct"},
