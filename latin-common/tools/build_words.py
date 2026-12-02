@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -157,7 +157,7 @@ DER = {
     "nūntiō": "announce, pronounce, denounce", "patefaciō": "", "putō": "compute, reputation, dispute",
     "spērō": "despair, desperate", "suscipiō": "susceptible",
     "cēna": "", "forum": "forum, forensic", "lēx": "legal, legislator, legitimate", "līmen": "subliminal, preliminary",
-    "lūx": "lucid, elucidate", "mēnsa": "mesa", "mēnsa secunda": "", "nox": "nocturnal, equinox", "quoddam": "",
+    "lūx": "lucid, elucidate", "prīmā lūce": "", "mēnsa": "mesa", "mēnsa secunda": "", "nox": "nocturnal, equinox", "quoddam": "",
     "somnus": "insomnia, somnolent", "quīdam": "", "pudīcus": "", "superbus": "superb", "trīstis": "", "turpis": "turpitude",
     "urbānus": "urban, urbane, suburban", "prae": "", "praeclārus": "", "quam": "", "tantum": "", "invītō": "invite, invitation",
     "praepōnō": "preposition",
@@ -277,6 +277,7 @@ ASK = {
     ("13", "per-"): "(as a prefix) through, thoroughly, very",
     ("24", "re-"): "(as a prefix) again, back",
     ("25", "nūntiō"): "announce, report",   # its own sense "relate" alone reads as "connect"; typing prōnūntiō or nārrō is a near miss
+    ("26", "prīmā lūce"): "at dawn",   # Wheelock's gloss in the lūx entry
     ("13", "per"): "through",
     ("15", "tempestās"): "season; weather, storm",
 }
@@ -361,6 +362,19 @@ FIX = {
     ("9", "iste"): {"forms": ["ista", "istud"]},
     ("25", "sapiēns"): {"lat": "sapiēns, (gen.) sapientis", "forms": [], "gen": "sapientis"},   # one ending: the Praetor asks its genitive, like potēns
     ("25", "putō"): {"mean": "reckon, suppose, judge, think, imagine"},   # Wheelock's gloss: the source card drops "judge"
+    # quīdam is asked its feminine and its pronoun's neuter, like aliquis; the adjective's neuter quoddam is right too when typed.
+    # Wheelock prints "or quoddam" without a semicolon: a form of quīdam, not a second headword, so the Consul asks only quīdam
+    ("26", "quīdam"): {"lat": "quīdam, quaedam, quiddam (pron.) or quoddam (adj.) (gen. cuiusdam, dat. cuidam)", "forms": ["quaedam", "quiddam"],
+                       "formAlt": {"1": ["quoddam"]}, "wrong": {"f0": ["quandam", "quādam", "quārundam"], "f1": ["quendam", "quōdam", "quōrundam"]}},
+    # printed with their meanings in Wheelock's entry for prae, like āvertō and revertō in vertō's (chapter 23): drilled
+    ("26", "praeclārus"): {"drill": True},
+    ("26", "praepōnō"): {"drill": True},
+}
+# Sub-entries Wheelock prints inside an entry that the source list leaves out: (chapter, the entry they follow) ->
+# entries in the source's own shape. prīmā lūce is a noun phrase, asked like mēnsa secunda (meaning both ways, gender).
+ADD = {
+    ("26", "lūx"): [{"chapter": 26, "latin": "prīmā lūce", "headword": "prīmā lūce", "category": "noun",
+                     "partOfSpeechAsListed": "phrase (ablative of lūx)", "declension": "3", "gender": "f", "meanings": "at dawn, at daybreak"}],
 }
 # Other spellings a typed answer may use.
 ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid?": ["quis"],
@@ -373,7 +387,7 @@ SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"),
               ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod"),
               ("neque", "neque... neque"), ("ante", "ōlim"), ("nam", "quod"), ("nam", "quoniam"), ("per", "per-"), ("vīs", "vīrēs"), ("mīlle", "mīlia"), ("tempestās", "aetās"),
               ("aut", "aut... aut"), ("coepī", "incipiō"),
-              ("deinde", "posteā"), ("dehinc", "posteā")]
+              ("deinde", "posteā"), ("dehinc", "posteā"), ("clārus", "praeclārus"), ("pōnō", "praepōnō")]
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
@@ -435,7 +449,11 @@ def main():
                                                   "month": c.get("monthOnHillsdalePlan"),
                                                   "ready": c["chapter"] in READY}
             seen = set()
+            entries = []
             for e in c["entries"]:
+                entries.append(e)
+                entries.extend(ADD.get((str(c["chapter"]), e["headword"]), []))
+            for e in entries:
                 hw = e["headword"]
                 lat = e["latin"]
                 key = lat if lat in SUB else hw

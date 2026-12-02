@@ -649,7 +649,8 @@
       return rows;
     }
     if ((w.pos === "adjective" || hasForms(w)) && w.forms && w.forms.length) {
-      return w.forms.map(function (f, i) { return { key: "form" + i, label: w.forms.length >= 2 ? (i === 0 ? "Feminine" : "Neuter") : "Neuter", type: true, answers: [f] }; });
+      /* formAlt: another form that is right too when typed (quīdam: the pronoun's quiddam, or the adjective's quoddam) */
+      return w.forms.map(function (f, i) { return { key: "form" + i, label: w.forms.length >= 2 ? (i === 0 ? "Feminine" : "Neuter") : "Neuter", type: true, answers: [f].concat((w.formAlt || {})[String(i)] || []) }; });
     }
     if (w.pos === "adjective" && w.gen) { return [{ key: "gen", label: "Genitive", type: true, answers: [w.gen] }]; }
     if (w.pos === "verb" && w.pp && w.pp.length >= 2) {

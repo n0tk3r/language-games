@@ -874,6 +874,21 @@ for cid, verbs, title in (("c25-infinitives-1", ["laudō", "moneō"], "laudō an
     charts.append(whole_chart(cid, 25, title, "Active: present, perfect, future. Passive: present, perfect",
         verbs, [("Infinitive", forms_row(cid, ipi, verbs, INF))], note=INF_EN[cid]))
 
+# chapters 26 and 27: comparison (Wheelock's lists: "pattern", from general knowledge)
+def cmp_chart(cid, ch, title, sub, rows_spec, note):
+    rows = []
+    for pos, comp, sup, gloss in rows_spec:
+        rows.append({"k": re.sub(r"[^a-z]", "", pos.lower().translate(str.maketrans("āēīōū", "aeiou"))), "label": pos, "name": pos + " (" + gloss + ")",
+                     "cells": [cell(comp, PAT, stem=""), cell(sup, PAT, stem="")]})
+    return {"id": cid, "ch": ch, "kind": "adjective", "title": title, "sub": sub,
+            "blocks": [{"label": "Nominative, masculine", "cols": [{"w": "comparative", "entry": "-ior, -ius", "gloss": "more ..., -er"},
+                                                       {"w": "superlative", "entry": "-issimus, -a, -um", "gloss": "most ..., very ..."}],
+                        "rows": rows}], "note": note}
+charts.append(cmp_chart("c26-comparison", 26, "Comparison of adjectives", "cārus, cārior, cārissimus and the others",
+    [("cārus", "cārior", "cārissimus", "dear"), ("longus", "longior", "longissimus", "long"), ("fortis", "fortior", "fortissimus", "brave"),
+     ("fēlīx", "fēlīcior", "fēlīcissimus", "lucky"), ("potēns", "potentior", "potentissimus", "powerful"), ("sapiēns", "sapientior", "sapientissimus", "wise")],
+    "fortior, braver, rather brave, too brave; fortissimus, bravest, very brave. Than: quam (fortior quam ego) or the ablative alone (fortior mē). quam fortissimus: as brave as possible."))
+
 # chapter 26: the comparative fortior, fortius (third declension, not an i-stem: "pattern", from the rule)
 FORT = {"M. and F.": {}, "N.": {}}
 for bl, cases in (("Singular", [("Nom.", "fortior", "fortius"), ("Gen.", "fortiōris", "fortiōris"), ("Dat.", "fortiōrī", "fortiōrī"),
@@ -886,18 +901,18 @@ for bl, cases in (("Singular", [("Nom.", "fortior", "fortius"), ("Gen.", "forti�
 charts.append(gender_chart("c26-fortior", 26, "noun", "fortior, fortius", "The comparative: third declension, but not an i-stem",
     [("M. and F.", "fortior", "braver, stronger"), ("N.", "fortius", "braver, stronger")], FORT,
     {"M. and F.": "forti", "N.": "forti"}, PAT,
-    note="Comparatives have -e in the ablative singular, -um in the genitive plural and -a in the neuter plural: fortiōre, fortiōrum, fortiōra. The superlative fortissimus, -a, -um goes like magnus."))
+    note="Not an i-stem: fortiōre, fortiōrum, fortiōra. The superlative fortissimus goes like magnus."))
 
-# chapter 27: irregular comparison (Wheelock's list: "pattern", from general knowledge)
-def cmp_chart(cid, ch, title, sub, rows_spec, note):
-    rows = []
-    for pos, comp, sup, gloss in rows_spec:
-        rows.append({"k": re.sub(r"[^a-z]", "", pos.lower().translate(str.maketrans("āēīōū", "aeiou"))), "label": pos, "name": pos + " (" + gloss + ")",
-                     "cells": [cell(comp, PAT, stem=""), cell(sup, PAT, stem="")]})
-    return {"id": cid, "ch": ch, "kind": "adjective", "title": title, "sub": sub,
-            "blocks": [{"label": "Nominative, masculine", "cols": [{"w": "comparative", "entry": "-ior, -ius", "gloss": "more ..., -er"},
-                                                       {"w": "superlative", "entry": "-issimus, -a, -um", "gloss": "most ..., very ..."}],
-                        "rows": rows}], "note": note}
+# chapter 26: quīdam, with the genitive and dative its vocabulary entry prints (like c13-quisque)
+charts.append(gender_chart("c26-quidam", 26, "pronoun", "quīdam, quaedam, quiddam", "A certain one, someone: the forms the chapter's word list gives",
+    [("M.", "quīdam", "a certain one, someone"), ("F.", "quaedam", "a certain one, someone"), ("N.", "quiddam", "a certain thing, something")],
+    {"M.": {("Singular", "Nom."): "quīdam", ("Singular", "Gen."): "cuiusdam", ("Singular", "Dat."): "cuidam"},
+     "F.": {("Singular", "Nom."): "quaedam", ("Singular", "Gen."): "cuiusdam", ("Singular", "Dat."): "cuidam"},
+     "N.": {("Singular", "Nom."): "quiddam", ("Singular", "Gen."): "cuiusdam", ("Singular", "Dat."): "cuidam"}},
+    {"M.": "", "F.": "", "N.": ""}, PAT, alts={"quiddam": ["quoddam"]},
+    note="quī, quae, quod with -dam on every form; m becomes n before d: quendam, quandam. The neuter is quiddam as a pronoun, quoddam as an adjective: quoddam dōnum, a certain gift."))
+
+# chapter 27: irregular comparison
 charts.append(cmp_chart("c27-irregular", 27, "Irregular comparison", "bonus, melior, optimus and the others",
     [("bonus", "melior", "optimus", "good"), ("magnus", "maior", "maximus", "great"), ("malus", "peior", "pessimus", "bad"),
      ("multus", "plūs", "plūrimus", "much"), ("parvus", "minor", "minimus", "small"), ("prō", "prior", "prīmus", "in front of, before"),
@@ -911,7 +926,7 @@ charts.append(cmp_chart("c27-errimus", 27, "-errimus and -illimus", "Adjectives 
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 26))
+PUBLISHED = set(range(1, 27))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks
