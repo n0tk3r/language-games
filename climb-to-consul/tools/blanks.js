@@ -2,7 +2,7 @@
 /* Climb to Consul: Erase Away in a real browser.  Run: node tools/blanks.js  (needs Playwright with Chromium)
  * A blank must tell nothing about the length of what was erased, and that is a CSS matter, so it is checked here
  * and not in check.js. For a grade 6 (chapter 2) and a grade 8 (chapter 21) player, a few seeds, at 390x844 and
- * 1366x768 (SIZES="320x640,1366x768" for others), it plays Erase Away to the end, with one wrong chip a round
+ * 1366x768 (SIZES="320x640,1366x768" for others; PLAYERS="7:9" for other grade:chapter players), it plays Erase Away to the end, with one wrong chip a round
  * (three seeds, 2 stars), every chip right (3 stars), every second chip wrong (1 star) and every chip wrong
  * (0 stars), and asserts that:
  *   - in every round, every unfilled blank (.cc-smudge) has the same width and height (within 1 px), while the
@@ -23,7 +23,7 @@ const { chromium } = require("playwright");
 
 const ROOT = "file://" + path.join(__dirname, "..", "..") + "/";
 const SIZES = (process.env.SIZES || "390x844,1366x768").split(",").map((s) => s.split("x").map(Number));
-const PLAYERS = [{ grade: 6, chapter: 2 }, { grade: 8, chapter: 21 }];
+const PLAYERS = (process.env.PLAYERS || "6:2,8:21").split(",").map((x) => { const [grade, chapter] = x.split(":").map(Number); return { grade, chapter }; });
 const SEEDS = (process.env.SEEDS || "1700000000,1700000777,1700012345").split(",").map(Number);
 /* how each game is played: "one" misses the second piece of every round (2 stars here); "all" gets every piece right
    (3 stars); "half" misses every second piece (1 star); "none" gets every piece wrong (0 stars) */

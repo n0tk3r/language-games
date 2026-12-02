@@ -313,6 +313,7 @@
   function rowsView(w, it, qn, head, typed) {
     var line = '<div class="cc-line" lang="la">' + qn.show.map(function (s) {
       if (s.b != null) { return '<span class="cc-blank" data-b="' + s.b + '"><span class="cc-bt">?</span></span>'; }
+      if (s.en) { return '<span class="cc-gloss" lang="en">' + esc(s.t) + "</span>"; }   /* the meaning of in or sub, whose case is asked */
       return s.la ? '<span class="cc-first">' + esc(s.t) + "</span>" : '<span class="cc-sep">' + esc(s.t) + "</span>";
     }).join("") + "</div>";
     render(head + line + "</div>" + '<div class="cc-rowbox"></div><div class="cc-after"></div>', "cc-q");

@@ -14,13 +14,14 @@ What it adds to the source entries:
 - der: English derivatives, shown as a helper after a miss (only for the chapters marked ready).
 - takes: the case a preposition (or causā) is used with.
 - trick: principal parts that do not follow their conjugation's regular pattern.
-- drill: false for entries the rounds leave out (category "form", entries added from general knowledge).
+- drill: false for entries the rounds leave out (category "form", entries added from general knowledge, unless FIX drills them).
+- caseHint: a preposition whose headword takes another case in another entry (in, sub).
 """
 import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
-GRADES = (6, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
+GRADES = (6, 7, 8)
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -35,7 +36,7 @@ def us(s):
         s = re.sub(a.capitalize(), b.capitalize(), s)
     return s
 
-# English derivatives (helpers after a miss). Chapters 1-8 and 18-27.
+# English derivatives (helpers after a miss). Chapters 1-10 and 18-27.
 DER = {
     "mē": "", "quid": "quid pro quo", "nihil": "nihilism, annihilate", "saepe": "", "sī": "",
     "nōn": "nonsense, nonstop", "amō": "amateur, amiable", "dō": "data, date",
@@ -165,12 +166,28 @@ DER = {
     "maiōrēs": "", "prīmus": "prime, primary, primitive, premier", "quot": "quota, quotient",
     "similis": "similar, similarity, simile", "superus": "", "superī": "", "ūtilis": "utility, utilize",
     "pōnō": "position, postpone, compose, component, deposit, opponent", "probō": "probe, probation, approve, prove",
+    # chapter 9
+    "locus": "local, locate, location, dislocate, allocate", "loca": "local, locale", "locī": "",
+    "morbus": "morbid, morbidity", "studium": "study, studio, studious", "hic": "ad hoc", "ille": "", "iste": "",
+    "alius": "alias, alibi, alien", "aliī... aliī": "", "alter": "alter, alternate, alternative, altercation",
+    "neuter": "neuter, neutral, neutrality", "nūllus": "null, nullify, annul", "sōlus": "sole, solo, solitary, solitude, desolate",
+    "nōn sōlum… sed etiam": "", "tōtus": "total, totality", "ūllus": "", "ūnus": "unit, unite, unity, union, unanimous, unique",
+    "uter": "", "enim": "", "nimis": "",
+    # chapter 10
+    "amīcitia": "", "cupiditās": "cupidity", "hōra": "hour, horoscope", "nātūra": "nature, natural, supernatural",
+    "senectūs": "senescent", "timor": "timorous", "vēritās": "verity, verify, veritable",
+    "via": "via, viaduct, deviate, trivial, obvious", "voluptās": "", "beātus": "beatitude, beatify",
+    "quoniam": "", "cum": "combine, connect, collect, cooperate (com-, con-, col-, co-)", "audiō": "audio, audience, audible, audition, auditorium",
+    "capiō": "capture, captive, capable, capacity, captivate", "dīcō": "diction, dictionary, dictate, predict, contradict, verdict",
+    "faciō": "fact, factor, factory, manufacture", "fugiō": "fugitive, refuge, refugee, centrifugal",
+    "veniō": "convene, convention, event, adventure, prevent, avenue", "inveniō": "invent, invention, inventory",
+    "vīvō": "vivid, revive, survive, vivacious",
 }
 
 # The case each preposition takes (Wheelock lists it in the vocabulary), and causā with its genitive.
 TAKES = {
     "sine": "abl", "dē": "abl", "in": "abl", "propter": "acc", "post": "acc", "ad": "acc", "ex": "abl",
-    "contrā": "acc", "ultrā": "acc", "prae": "abl", "causā": "gen",
+    "contrā": "acc", "ultrā": "acc", "prae": "abl", "causā": "gen", "cum": "abl",
 }
 # sub takes both, with a different meaning for each; the two source cards split it.
 SUB = {"sub (+abl., with verbs of rest)": "abl", "sub (+acc., with verbs of motion)": "acc"}
@@ -197,6 +214,14 @@ ASK = {
     ("8", "dūcō"): "lead, consider",
     ("7", "virtūs"): "courage, virtue",
     ("26", "quam"): "than; as… as possible",
+    ("9", "hic"): "this; the latter",
+    ("9", "ille"): "that; the former; the famous",
+    ("9", "iste"): "that of yours; that despicable",
+    ("9", "alius"): "other, another",
+    ("9", "alter"): "the other (of two), second",
+    ("9", "sōlus"): "alone, only; the only",
+    ("9", "enim"): "for, in fact, truly",
+    ("10", "beātus"): "happy, blessed",
 }
 # Corrections to the source cards, from the independent Latin review of 2026-11-25 against Wheelock's
 # 7th edition (the curriculum's own vocabulary notes flag vulgus and ōdī as well).
@@ -224,14 +249,27 @@ FIX = {
     ("4", "cōnsilium"): {"mean": "plan, purpose, counsel, advice, judgment, wisdom"},
     ("6", "-que"): {"lat": "-que (enclitic)"},
     ("24", "re-/ red-"): {"drill": False},   # a prefix: met in its compounds (recipiō, redeō), not a word to translate
+    # chapter 9
+    ("9", "in"): {"takes": "acc"},   # in with the accusative (into, toward; against); chapter 3 had it with the ablative
+    # Wheelock's sub-entries of alius and sōlus, drilled as their function words are (et... et is a conjunction)
+    ("9", "aliī... aliī"): {"pos": "pronoun", "drill": True},
+    ("9", "nōn sōlum… sed etiam"): {"pos": "conjunction", "as": "conjunction (correlative)", "drill": True},
+    ("11", "is"): {"mean": "this, that; he, she, it"},   # the source card lost its comma
+    ("10", "veniō"): {"mean": "come"},                    # Wheelock: to come (arrive at is perveniō, later)
+    ("10", "inveniō"): {"mean": "come upon, find"},
+    # the demonstratives are asked their feminine and neuter, as an adjective is; hic's are not ending patterns
+    ("9", "hic"): {"forms": ["haec", "hoc"], "wrong": {"f0": ["hanc", "hae", "hāc", "huius"], "f1": ["hunc", "huic", "hī", "hōs"]}},
+    ("9", "ille"): {"forms": ["illa", "illud"]},
+    ("9", "iste"): {"forms": ["ista", "istud"]},
 }
 # Other spellings a typed answer may use.
 ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid?": ["quis"],
-       "quī? quae? quod?": ["quī"]}
+       "quī? quae? quod?": ["quī"], "nimis (or nimium)": ["nimis", "nimium"]}
 # Words that are one word in two entries: never each other's wrong choice.
 SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"), ("vīcīnus", "vīcīna"),
               ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"),
-              ("et", "et... et"), ("sub", "sub")]
+              ("et", "et... et"), ("sub", "sub"), ("ūnus", "ūnus"), ("locus", "loca"), ("locus", "locī"), ("loca", "locī"),
+              ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod")]
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
@@ -339,6 +377,8 @@ def main():
                     elif der:
                         w["der"] = der
                 w.update(FIX.get((str(c["chapter"]), hw), {}))
+                if w.get("drill") is True:
+                    del w["drill"]
                 gw.append(w)
         # meanings shared inside the grade
         sens = {w["id"]: {norm_sense(s) for s in senses(w["mean"])} - {""} for w in gw}
@@ -374,6 +414,15 @@ def main():
             if w["ch"] in READY and w.get("drill", True) and same:
                 print("same", w["ch"], w["hw"], "->", same, "| ask:", w["ask"], file=sys.stderr)
         out["words"].extend(gw)
+    # a preposition whose headword takes another case in another entry (in + abl. in chapter 3, in + acc. in
+    # chapter 9; the two sub): the Praetor shows its meaning beside it, so the case asked is not a guess
+    cases = {}
+    for w in out["words"]:
+        if w["pos"] == "preposition" and w.get("takes"):
+            cases.setdefault(w["hw"], set()).add(w["takes"])
+    for w in out["words"]:
+        if w["pos"] == "preposition" and w.get("takes") and len(cases[w["hw"]]) > 1:
+            w["caseHint"] = True
     js = ("/* The words of Wheelock's Latin (7th edition) for the grades the games cover, as Hillsdale K-12\n"
           " * schools split them. Built by latin-common/tools/build_words.py from the project's\n"
           " * wheelock-vocabulary-by-grade.json. Do not edit by hand: change the script and build again. */\n"
