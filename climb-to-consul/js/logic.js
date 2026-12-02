@@ -557,7 +557,7 @@
   }
   function partName(right, i, passive) {
     if (/ sum$/.test(right)) { return "perfect"; }
-    if (/(re|isse)$/.test(right) || (i === 1 && passive && /ī$/.test(right))) { return "infinitive"; }
+    if (/(re|sse|lle)$/.test(right) || (i === 1 && passive && /ī$/.test(right))) { return "infinitive"; }   /* esse, posse, velle, nōlle, mālle too */
     if (/ī$/.test(right)) { return "perfect"; }
     return "participle";
   }

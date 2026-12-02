@@ -1164,10 +1164,92 @@ charts.append({"id": "c31-fero-participles", "ch": 31, "kind": "verb", "title": 
                               {"k": "fpp", "label": "Fut. pass.", "name": "future passive participle", "cells": [fw("ferendus", ["ferenda", "ferendum"])]}]}],
                "note": "ferēns, carrying (gen. ferentis); lātus, carried, having been carried; lātūrus, about to carry; ferendus (the gerundive), to be carried. Any gender is right here."})
 
+# chapter 32: adverbs, formed and compared (Wheelock's lists, which the second source gives: "pattern"); volō, nōlō, mālō
+def adv_chart(cid, title, sub, rows_spec, note, entries=("-ē, -iter", "-ius", "-issimē"), glosses=("...-ly", "more ...-ly", "most ...-ly")):
+    rows = []
+    for adj, adv, comp, sup, gloss, *more in rows_spec:      # more: [{form: other right answers}]
+        alts = more[0] if more else {}
+        rows.append({"k": re.sub(r"[^a-z]", "", adj.lower().translate(str.maketrans("āēīōū", "aeiou"))) or "pro", "label": adj,
+                     "name": adj.strip("()") + " (" + gloss + ")",
+                     "cells": [cell(f.strip("()"), PAT, stem="", alts=alts.get(f), given=f.startswith("(")) for f in (adv, comp, sup)]})   # (prō): shown, not asked
+    return {"id": cid, "ch": 32, "kind": "adjective", "title": title, "sub": sub,
+            "blocks": [{"label": "Adverb from the adjective", "cols": [{"w": "adverb", "entry": entries[0], "gloss": glosses[0]},
+                                                                     {"w": "comparative", "entry": entries[1], "gloss": glosses[1]},
+                                                                     {"w": "superlative", "entry": entries[2], "gloss": glosses[2]}],
+                        "rows": rows}], "note": note}
+charts.append(adv_chart("c32-adverbs", "Adverbs: formed and compared", "1st and 2nd declension -ē; 3rd declension -iter, -ter",
+    [("longus", "longē", "longius", "longissimē", "long"), ("līber", "līberē", "līberius", "līberrimē", "free"),
+     ("pulcher", "pulchrē", "pulchrius", "pulcherrimē", "beautiful"), ("fortis", "fortiter", "fortius", "fortissimē", "brave"),
+     ("celer", "celeriter", "celerius", "celerrimē", "swift"), ("ācer", "ācriter", "ācrius", "ācerrimē", "sharp"),
+     ("fēlīx", "fēlīciter", "fēlīcius", "fēlīcissimē", "lucky"), ("sapiēns", "sapienter", "sapientius", "sapientissimē", "wise"),
+     ("facilis", "facile", "facilius", "facillimē", "easy")],
+    "Comparative: the neuter of the comparative adjective, fortius. Superlative in -ē: fortissimē. Note sapienter and facile."))
+charts.append(adv_chart("c32-adverbs-irregular", "Adverbs: irregular comparison", "From the adjectives with irregular comparison (chapter 27)",
+    [("bonus", "bene", "melius", "optimē", "good"), ("malus", "male", "peius", "pessimē", "bad"),
+     ("magnus", "magnopere", "magis", "maximē", "great"), ("parvus", "parum", "minus", "minimē", "small"),
+     ("multus", "multum", "plūs", "plūrimum", "much"), ("(prō)", "(prō)", "prius", "prīmō", "before", {"prīmō": ["prīmum"]}),
+     ("(diū)", "diū", "diūtius", "diūtissimē", "for a long time")],
+    "multum, much; plūs, more; plūrimum, most. prīmō, at first; prīmum, first, in the first place: either is right here. quam with a superlative: quam celerrimē, as quickly as possible.",
+    entries=("bene", "melius", "optimē"), glosses=("well", "better", "best")))   # the head's gloss is its entry's meaning
+# volō, nōlō, mālō: the present indicative is a section 7 table; the rest from Wheelock's rules (pattern)
+VNM = [("volō", "volō, velle, voluī", "wish, want"), ("nōlō", "nōlō, nōlle, nōluī", "be unwilling"), ("mālō", "mālō, mālle, māluī", "prefer")]
+pres_vnm = {v: vcol(tirr, v + ",") for v, e, g in VNM}
+assert list(pres_vnm["nōlō"].values()) == ["nōlō", "nōn vīs", "nōn vult", "nōlumus", "nōn vultis", "nōlunt"], pres_vnm["nōlō"]
+def vnm_chart(cid, title, sub, block, forms, stems, src, note):
+    return tense_chart(cid, 32, title, sub, block, [(v, e, g) for v, e, g in VNM], forms, stems, src=src, note=note)
+SUBJ = ["im", "īs", "it", "īmus", "ītis", "int"]
+REFS = [r for k, l, n, r in PERSONS]
+charts.append(vnm_chart("c32-volo-present", "volō, nōlō, mālō: the present", "Irregular: learn the forms as words", "Present",
+    pres_vnm, {"volō": "", "nōlō": "", "mālō": ""}, REF,
+    "nōlō is nōn + volō: nōn vīs, nōn vult, nōn vultis are two words. mālō is magis + volō: māvīs, māvult."))
+IMPF_END = [f[len("ag"):] for f in vcol(IMA, A).values()]               # agēbam: ēbam, ēbās, ēbat, ēbāmus, ēbātis, ēbant
+FUT_END = [f[len("ag"):] for f in vcol(FUA, A).values()]                # agam: am, ēs, et, ēmus, ētis, ent
+charts.append(vnm_chart("c32-volo-imperfect", "volō, nōlō, mālō: the imperfect", "Regular, like agēbam: volēbam, nōlēbam, mālēbam", "Imperfect",
+    {v: dict(zip(REFS, [st + e for e in IMPF_END])) for v, st in (("volō", "vol"), ("nōlō", "nōl"), ("mālō", "māl"))},
+    {"volō": "vol", "nōlō": "nōl", "mālō": "māl"}, PAT,
+    "Only the present is irregular in the indicative: the imperfect and the future go like agō's. volēbat, he was wishing; nōlēbant, they were unwilling."))
+charts.append(vnm_chart("c32-volo-future", "volō, nōlō, mālō: the future", "Like agam, agēs: volam, nōlam, mālam", "Future",
+    {v: dict(zip(REFS, [st + e for e in FUT_END])) for v, st in (("volō", "vol"), ("nōlō", "nōl"), ("mālō", "māl"))},
+    {"volō": "vol", "nōlō": "nōl", "mālō": "māl"}, PAT,
+    "volam, I shall wish; nōlēs, you will be unwilling; mālet, he will prefer. The 1st singular ends in -am, like agam."))
+# the perfect system: the perfect stem volu-, nōlu-, mālu- + the regular endings, in Wheelock's synopsis (1st sg.) and the 3rd sg.
+PF_SYN = [("pf", "Perf.", "perfect", "ī", "it"), ("plpf", "Plupf.", "pluperfect", "eram", "erat"), ("fpf", "Fut. perf.", "future perfect", "erō", "erit"),
+          ("pfs", "Perf. subj.", "perfect subjunctive", "erim", "erit"), ("plpfs", "Plupf. subj.", "pluperfect subjunctive", "issem", "isset")]
+PF_STEM = (("volō", "volu"), ("nōlō", "nōlu"), ("mālō", "mālu"))
+charts.append({"id": "c32-volo-perfect", "ch": 32, "kind": "verb", "title": "volō, nōlō, mālō: the perfect system", "sub": "volu-, nōlu-, mālu- + the regular endings",
+               "blocks": [{"label": blab, "cols": [{"w": v, "entry": e, "gloss": g} for v, e, g in VNM],
+                           "rows": [{"k": k + sfx, "label": lab, "name": name, "cells": [cell(st + (e1 if sfx == "1" else e3), PAT, stem=st) for v, st in PF_STEM]}
+                                    for k, lab, name, e1, e3 in PF_SYN]}
+                          for blab, sfx in (("1st person singular", "1"), ("3rd person singular", "3"))],
+               "note": "Regular: voluī, I wished; voluerat, he had wished. The perfect subjunctive has a long ī: voluerīs, voluerīmus, voluerītis."})
+charts.append(vnm_chart("c32-volo-subj", "volō, nōlō, mālō: present subjunctive", "vel-, nōl-, māl- + -im, -īs, -it, like sim, sīs, sit", "Present subjunctive",
+    {v: dict(zip(REFS, [st + e for e in SUBJ])) for v, st in (("volō", "vel"), ("nōlō", "nōl"), ("mālō", "māl"))},
+    {"volō": "vel", "nōlō": "nōl", "mālō": "māl"}, PAT,
+    "Proviso: dum, modo or dummodo + subjunctive, provided that: ōderint dum metuant, let them hate, provided that they fear. dummodo nē, provided that ... not."))
+IMPF_SUBJ_END = [f[len("ager"):] for f in vcol(isa, A).values()]     # agerem: em, ēs, et, ēmus, ētis, ent
+charts.append(vnm_chart("c32-volo-impf-subj", "volō, nōlō, mālō: imperfect subjunctive", "The infinitive + -m, -s, -t: velle-m, nōlle-m, mālle-m", "Imperfect subjunctive",
+    {v: dict(zip(REFS, [st + e for e in IMPF_SUBJ_END])) for v, st in (("volō", "vell"), ("nōlō", "nōll"), ("mālō", "māll"))},
+    {"volō": "vel", "nōlō": "nōl", "mālō": "māl"}, PAT,
+    "The ē is long before -s, -mus, -tis: vellēs, vellēmus, vellētis. cum hoc vellet, since he wanted this."))
+VCOLS3 = [{"w": v, "entry": e, "gloss": g} for v, e, g in VNM]
+def ww(f):
+    return cell(f, PAT, stem="")
+charts.append({"id": "c32-volo-infinitives", "ch": 32, "kind": "verb", "title": "volō, nōlō, mālō: infinitives, participle, nōlī", "sub": "velle, nōlle, mālle; volēns, nōlēns; nōlī, nōlīte: don't!",
+               "blocks": [{"label": "Infinitive", "cols": VCOLS3, "rows": [
+                              {"k": "ipa", "label": "Pres.", "name": "present infinitive", "cells": [ww("velle"), ww("nōlle"), ww("mālle")]},
+                              {"k": "ifa", "label": "Perf.", "name": "perfect infinitive", "cells": [ww("voluisse"), ww("nōluisse"), ww("māluisse")]}]},
+                          {"label": "Participle", "cols": VCOLS3[:2], "rows": [
+                              {"k": "ppa", "label": "Pres.", "name": "present participle", "cells": [cell("volēns", PAT, stem="", alts=["volēns, volentis"]),
+                                                                                                     cell("nōlēns", PAT, stem="", alts=["nōlēns, nōlentis"])]}]},
+                          {"label": "Imperative", "cols": [VCOLS3[1]], "rows": [
+                              {"k": "imps", "label": "Sg.", "name": "imperative singular", "cells": [ww("nōlī")]},
+                              {"k": "impp", "label": "Pl.", "name": "imperative plural", "cells": [ww("nōlīte")]}]}],
+               "note": "A negative command: nōlī (to one person) or nōlīte (to more) with an infinitive. nōlī discēdere, don't leave! nōlīte timēre, don't be afraid! volō and mālō have no imperative. volēns, willing (gen. volentis); nōlēns, unwilling (gen. nōlentis); mālō has no participle."})
+
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 32))
+PUBLISHED = set(range(1, 33))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks
