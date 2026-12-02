@@ -154,8 +154,8 @@
   /* the grade whose course holds the player's chapter, whichever grade the player is in: a class still on an earlier
      chapter, or one further on, climbs the words of that chapter's course (an 8th grader on chapter 5 climbs Latin
      IA's words, as a 6th grader on chapter 5 does; a 6th grader on chapter 20 climbs Latin II's). Latin IB (chapters
-     9 to 17) and Latin III (28 to 40) give 7 and 9, courses with no words here yet, so nothing is in play; 0 for a
-     chapter no course holds. The courses' chapters come from the words' grades, else from Wheelock's split. */
+     9 to 17) and Latin III (28 to 40) give 7 and 9; a course with no ready chapter has nothing in play (none since
+     chapter 28 went up); 0 for a chapter no course holds. The courses' chapters come from the words' grades, else from Wheelock's split. */
   var COURSES = { 6: [1, 8], 7: [9, 17], 8: [18, 27], 9: [28, 40] };
   function courseSpan(W, g) {
     var own = gradeChapters(W, g);
@@ -189,7 +189,8 @@
     if (!pc) { return []; }
     return gradeWords(W, courseGrade(W, player)).filter(function (w) { return drilled(w) && w.ch <= pc && isReady(W, w.ch); });
   }
-  /* "repeats" entries teach a new meaning of a word already met: counted once */
+  /* "repeats" entries teach a new meaning of a word already met in the course: counted once ("met": a word of an
+     earlier course, new to this one, counts) */
   function countable(w) { return !w.repeats; }
   function canPlay(W, player) { return !!(player && playChapter(W, player)); }
   /* "Chapter 4's words are on their way" */
@@ -430,7 +431,7 @@
   /* every Latin word printed in the entry: never offered as a wrong form (amīcae is right for amīca) */
   function entryTokens(w) {
     var t = String(w.lat || "").replace(/\([^)]*\)/g, " ").split(/[\s,;?]+/).filter(function (x) { return /[a-zāēīōū]/i.test(x) && x.length > 1; });
-    return t.concat(w.pp || [], w.forms || [], w.gen ? [w.gen] : [], [w.hw]);
+    return t.concat(w.pp || [], w.forms || [], w.gen ? [w.gen] : [], w.genAlt || [], [w.hw]);
   }
   var SG_ENDS = ["ēī", "eī", "ae", "is", "ūs", "ī"];
   var PL_ENDS = ["ārum", "ōrum", "ium", "uum", "ērum", "um"];
@@ -644,7 +645,8 @@
   function typedRows(w) {
     if (w.pos === "noun" && w.gen && w.gen.indexOf(" ") < 0) {
       var oks = String(w.g || "").split(/\s+and\s+/).map(function (x) { return GENDERS[x.trim()]; }).filter(Boolean);
-      var rows = [{ key: "gen", label: w.plural ? "Genitive plural" : "Genitive", type: true, answers: [w.gen] }];
+      /* genAlt: another genitive the entry prints (vesper, vesperis or vesperī) */
+      var rows = [{ key: "gen", label: w.plural ? "Genitive plural" : "Genitive", type: true, answers: [w.gen].concat(w.genAlt || []) }];
       if (oks.length) { rows.push({ key: "gender", label: "Gender", tiles: ["m.", "f.", "n."].map(function (x) { return { text: x, ok: oks.indexOf(x) >= 0, sub: GENDER_NAME[x] }; }) }); }
       return rows;
     }

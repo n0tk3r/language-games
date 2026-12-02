@@ -53,8 +53,8 @@
   /* the grade whose course holds the player's chapter, whichever grade the player is in: a class still on an earlier
      chapter, or one further on, rows the charts of that chapter's course (an 8th grader on chapter 5 rows Latin IA's
      charts, as a 6th grader on chapter 5 does; a 6th grader on chapter 20 rows Latin II's). Latin IB's chapters 9 to
-     17 give 7 and Latin III's 28 to 40 give 9, courses with no charts yet, so nothing is in play; 0 for a chapter no
-     course holds */
+     17 give 7 and Latin III's 28 to 40 give 9; a course with no charts has nothing in play (none since chapter 28
+     went up); 0 for a chapter no course holds */
   function courseGrade(player, words) {
     if (!player) { return 0; }
     var g = +player.grade, ch = +player.chapter || 0, out = 0;

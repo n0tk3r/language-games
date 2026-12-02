@@ -222,7 +222,7 @@
     pips();
     var lst = list(), c = cur(), p = P;
     if (!lst.length) {
-      /* a chapter of a course with no charts yet (a class on chapter 12, Latin IB, or on chapter 30, Latin III), in any
+      /* a chapter of a course with no charts yet (none since chapter 28 went up), in any
          grade, is named by its chapter; every grade may pick earlier and later chapters, so the way out is another one */
       var co = null;
       try { co = window.LatinPlayers && LatinPlayers.courseOf ? LatinPlayers.courseOf(p.chapter) : null; } catch (e) { co = null; }

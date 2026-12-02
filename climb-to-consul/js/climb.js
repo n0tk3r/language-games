@@ -163,7 +163,7 @@
       moods.push("wave");
     }
     if (L.behind(W, p)) {
-      lines.push("Chapter " + p.chapter + "’s words are on their way; tonight we practice chapters " + first + " to " + pc + ".");
+      lines.push("Chapter " + p.chapter + "’s words are on their way; tonight we practice " + (first === pc ? "chapter " + pc : "chapters " + first + " to " + pc) + ".");
       moods.push("think");
     }
     if (qday) { lines.push("Quiz today! You know these words. Good luck!"); moods.push("cheer"); }
@@ -235,7 +235,8 @@
   function meetCard(w, it) {
     view = "meet";
     shell.compact(true);
-    var rep = w.repeats ? W.words.filter(function (x) { return x.id !== w.id && x.ch === w.repeats && L.key(x.hw) === L.key(w.hw); })[0] : null;
+    /* a new meaning of a word met before: in this course (repeats) or in an earlier one (met: ut in chapters 24 and 28) */
+    var was = w.repeats || w.met, rep = was ? W.words.filter(function (x) { return x.id !== w.id && x.ch === was && L.key(x.hw) === L.key(w.hw); })[0] : null;
     render(progressBar() +
       '<div class="card cc-meet"><div class="cc-meet-top"><span class="stamp">New word</span><span class="cc-meet-ch">' + chName(w.ch) + "</span></div>" +
       '<div class="cc-hw" lang="la">' + esc(w.hw) + "</div>" +

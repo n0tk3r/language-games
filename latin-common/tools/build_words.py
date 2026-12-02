@@ -20,8 +20,8 @@ What it adds to the source entries:
 import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
-GRADES = (6, 7, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27}   # chapters 23 to 27 are drafted below: they go up in book order
+GRADES = (6, 7, 8, 9)
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -166,6 +166,12 @@ DER = {
     "maiōrēs": "", "prīmus": "prime, primary, primitive, premier", "quot": "quota, quotient",
     "similis": "similar, similarity, simile", "superus": "", "superī": "", "ūtilis": "utility, utilize",
     "pōnō": "position, postpone, compose, component, deposit, opponent", "probō": "probe, probation, approve, prove",
+    # chapter 28
+    "arma": "arms, army, armament, alarm", "cursus": "course, cursor, cursive, excursion", "lūna": "lunar, lunatic",
+    "occāsiō": "occasion, occasional", "parēns": "parent, parental", "stēlla": "stellar, constellation", "vesper": "vespers",
+    "mortuus": "mortuary", "prīnceps": "prince, principal, principality", "nē": "",
+    "cēdō": "cede, concede, precede, recede, succeed, access", "dēdicō": "dedicate, dedication", "egeō": "indigent, indigence",
+    "expleō": "expletive", "praestō": "", "taceō": "tacit, taciturn, reticent", "ūniversus": "universal, universe, university",
     # chapter 9
     "locus": "local, locate, location, dislocate, allocate", "loca": "local, locale", "locī": "",
     "morbus": "morbid, morbidity", "studium": "study, studio, studious", "hic": "ad hoc", "ille": "", "iste": "",
@@ -278,6 +284,10 @@ ASK = {
     ("24", "re-"): "(as a prefix) again, back",
     ("25", "nūntiō"): "announce, report",   # its own sense "relate" alone reads as "connect"; typing prōnūntiō or nārrō is a near miss
     ("26", "prīmā lūce"): "at dawn",   # Wheelock's gloss in the lūx entry
+    ("28", "stēlla"): "star, planet",   # sīdus (chapter 29) shares "star": the two are never each other's wrong choice
+    ("28", "prīnceps"): "chief, foremost; leader",   # without the source's "(adj.)" label
+    ("28", "ūniversus"): "all together, entire",
+    ("28", "praestō"): "excel, exhibit",   # the meaning prints "(+ dat.)" before excel
     ("13", "per"): "through",
     ("15", "tempestās"): "season; weather, storm",
 }
@@ -374,10 +384,19 @@ FIX = {
     # printed with their meanings in Wheelock's entries for maior and superus: drilled, like praeclārus
     ("27", "maiōrēs"): {"drill": True, "lat": "maiōrēs, maiōrum, m. (pl.)"},
     ("27", "superī"): {"drill": True, "lat": "superī, superōrum, m. (pl.)", "wrong": {"gen": ["superārum", "superōs", "superīs"]}},   # not superum: a poetic genitive plural too
+    ("28", "arma"): {"lat": "arma, armōrum, n. (pl.)", "plural": True,   # Wheelock: "n. pl."
+                     "wrong": {"gen": ["armārum", "armium", "armīs"]}},   # not armum: an old genitive plural too
+    ("28", "vesper"): {"genAlt": ["vesperī"]},   # "vesperis (or vesperī)": either is right when typed
+    # Wheelock: "excel (+ dat.)"; the other senses take an accusative. Not praestātum as a wrong 4th part: a rare supine too
+    ("28", "praestō"): {"mean": "(+ dat.) excel; exhibit, show, offer, supply, furnish", "wrong": {"3": ["praestētum", "praestum", "praestūtum"]}},
 }
 # Sub-entries Wheelock prints inside an entry that the source list leaves out: (chapter, the entry they follow) ->
 # entries in the source's own shape. prīmā lūce is a noun phrase, asked like mēnsa secunda (meaning both ways, gender).
 ADD = {
+    # ūniversus is in Wheelock's chapter 28 list (after prīnceps); both source lists leave it out
+    ("28", "prīnceps"): [{"chapter": 28, "latin": "ūniversus, ūniversa, ūniversum", "headword": "ūniversus", "category": "adjective",
+                          "partOfSpeechAsListed": "adjective", "adjectiveType": "1st/2nd declension (2-1-2)",
+                          "meanings": "all together, all, entire, whole, universal"}],
     ("26", "lūx"): [{"chapter": 26, "latin": "prīmā lūce", "headword": "prīmā lūce", "category": "noun",
                      "partOfSpeechAsListed": "phrase (ablative of lūx)", "declension": "3", "gender": "f", "meanings": "at dawn, at daybreak"}],
 }
@@ -392,7 +411,8 @@ SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"),
               ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod"),
               ("neque", "neque... neque"), ("ante", "ōlim"), ("nam", "quod"), ("nam", "quoniam"), ("per", "per-"), ("vīs", "vīrēs"), ("mīlle", "mīlia"), ("tempestās", "aetās"),
               ("aut", "aut... aut"), ("coepī", "incipiō"),
-              ("deinde", "posteā"), ("dehinc", "posteā"), ("clārus", "praeclārus"), ("pōnō", "praepōnō")]
+              ("deinde", "posteā"), ("dehinc", "posteā"), ("clārus", "praeclārus"), ("pōnō", "praepōnō"), ("ut", "ut"),
+              ("stēlla", "vesper"), ("vesper", "sīdus")]   # vesper is the evening star (a planet): never a star's wrong choice
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
@@ -512,6 +532,18 @@ def main():
                 if w.get("drill") is True:
                     del w["drill"]
                 gw.append(w)
+        # a new meaning of a word met in an earlier course (ut + subj. in chapter 28, met in chapter 24): new to this
+        # grade, so it counts on the hill and in Erase Away; "met" keeps the earlier chapter for the meet card. A
+        # second entry of that word in the same chapter (ut + indic.) repeats the first one, so it is counted once.
+        own_chs = {c["chapter"] for c in g["chapterDetail"]}
+        first_ch = {}
+        for w in gw:
+            if w.get("repeats") and w["repeats"] not in own_chs:
+                if w["hw"] in first_ch:
+                    w["repeats"] = first_ch[w["hw"]]
+                else:
+                    first_ch[w["hw"]] = w["ch"]
+                    w["met"] = w.pop("repeats")
         # one headword in two entries of different kinds (ante, preposition and adverb): the Praetor's part of
         # speech row never offers the other kind as a wrong tile, since its line prints only the headword
         kinds = {}

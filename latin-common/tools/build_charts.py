@@ -941,10 +941,28 @@ charts.append({"id": "c27-plus", "ch": 27, "kind": "adjective", "title": "plūs"
                                      ("acc", "plūrēs", "plūra"), ("abl", "plūribus", "plūribus"))]}],
                "note": "The singular has no dative and is a neuter noun with the genitive: plūs pecūniae, more money. The plural goes with a noun: plūrēs puellae, more girls. Genitive plural -ium."})
 
+# ---------------------------------------------------------------- chapters 28 to 40 (Latin III)
+# chapter 28: the present subjunctive, active and passive, of the five model verbs ("We fear a liar")
+psa = T("Present subjunctive active (Ch. 28)")
+psp = T("Present subjunctive passive (Ch. 28)")
+# one chart per voice: a column of twelve different endings would need more tiles than the number keys hold
+charts.append(verb_chart("c28-subj-active-1", 28, "laudō and moneō: present subjunctive active", "We fear a liar: e in the 1st, ea in the 2nd",
+                         ["laudō", "moneō"], [("Present subjunctive active", psa, PERSONS)],
+                         note="Jussive: laudēmus, let us praise; laudet, let him praise. Purpose: ut laudet, so that he may praise; nē, so that ... not."))
+charts.append(verb_chart("c28-subj-active-2", 28, "agō, audiō, capiō: present subjunctive active", "We fear a liar: a in the 3rd, ia in the 4th and -iō",
+                         ["agō", "audiō", "capiō"], [("Present subjunctive active", psa, PERSONS)],
+                         note="The 1st singular looks like the future: agam, audiam, capiam. Purpose: veniunt ut audiant, they come (in order) to hear."))
+charts.append(verb_chart("c28-subj-passive-1", 28, "laudō and moneō: present subjunctive passive", "The passive endings on the same vowels: e and ea",
+                         ["laudō", "moneō"], [("Present subjunctive passive", psp, PERSONS)],
+                         note="Purpose: ut laudētur, so that he may be praised. Jussive: nē moneantur, let them not be warned."))
+charts.append(verb_chart("c28-subj-passive-2", 28, "agō, audiō, capiō: present subjunctive passive", "The passive endings on the same vowels: a and ia",
+                         ["agō", "audiō", "capiō"], [("Present subjunctive passive", psp, PERSONS)],
+                         note="The 1st singular looks like the future passive: agar, audiar, capiar."))
+
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 28))
+PUBLISHED = set(range(1, 29))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

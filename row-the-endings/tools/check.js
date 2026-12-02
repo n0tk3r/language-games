@@ -32,8 +32,8 @@ var SEEDS = 120;
 
 /* ------------------------------------------------------------------ the charts in play */
 var ready = Object.keys(W.chapters).filter(function (k) { return W.chapters[k].ready; }).map(Number);
-var charts = C.charts.filter(function (c) { return c.ch >= 1 && c.ch <= 27 && ready.indexOf(c.ch) >= 0; });
-ok(charts.length === C.charts.length, "data: every chart is in a ready chapter of grade 6, 7 or 8");
+var charts = C.charts.filter(function (c) { return c.ch >= 1 && c.ch <= 40 && ready.indexOf(c.ch) >= 0; });
+ok(charts.length === C.charts.length, "data: every chart is in a ready chapter of the book");
 ok(charts.length >= 10, "data: at least ten charts");
 var ids = {};
 charts.forEach(function (c) { ok(!ids[c.id], "data: chart id unique " + c.id); ids[c.id] = 1; });
@@ -415,7 +415,7 @@ charts.forEach(function (chart) {
   eq(L.courseGrade(pl(6, 5), W), 6, "earlier chapters: grade 6 on its own chapter keeps its course");
   /* any chapter of the book, for any grade: a class further on, or a harder chapter, rows that chapter's course */
   eq(L.courseGrade(pl(6, 20), W), 8, "later chapters: grade 6 on chapter 20 rows Latin II");
-  eq(L.courseGrade(pl(6, 33), W), 9, "later chapters: grade 6 on chapter 33 follows Latin III, which has no charts yet");
+  eq(L.courseGrade(pl(6, 33), W), 9, "later chapters: grade 6 on chapter 33 follows Latin III");
   eq(L.courseGrade(pl(7, 2), W), 6, "any chapter: grade 7 on chapter 2 rows Latin IA");
   eq(L.courseGrade(pl(9, 19), W), 8, "any chapter: grade 9 on chapter 19 rows Latin II");
   eq(L.courseGrade(pl(6, 41), W), 0, "any chapter: a chapter no course holds has no course");
@@ -427,7 +427,13 @@ charts.forEach(function (chart) {
   eq(L.inPlay(C.charts, pl(8, 26), W).slice(0, 3).map(function (c) { return c.id; }), ["c26-comparison", "c26-fortior", "c26-quidam"], "voyage: grade 8 on chapter 26 rows the comparison chart, fortior declined and quīdam");
   eq(L.inPlay(C.charts, pl(8, 27), W).slice(0, 3).map(function (c) { return c.id; }), ["c27-irregular", "c27-errimus", "c27-plus"], "voyage: grade 8 on chapter 27 rows irregular comparison, -errimus and -illimus, and plūs");
   eq(L.inPlay(C.charts, pl(8, 23), W).slice(0, 3).map(function (c) { return c.id; }), ["c23-participles-1", "c23-participles-2", "c23-laudans"], "voyage: grade 8 on chapter 23 rows the participles and laudāns first");
-  eq([pl(8, 33), pl(9, 28), pl(6, 33)].map(function (p) { return L.inPlay(C.charts, p, W).length; }), [0, 0, 0], "any chapter: Latin III has no charts yet, for any grade");
+  eq([pl(8, 33), pl(9, 28), pl(6, 33), pl(9, 40)].map(function (p) { return L.inPlay(C.charts, p, W).map(function (c) { return c.id; }).join(); }), ["c28-subj-active-1,c28-subj-active-2,c28-subj-passive-1,c28-subj-passive-2", "c28-subj-active-1,c28-subj-active-2,c28-subj-passive-1,c28-subj-passive-2", "c28-subj-active-1,c28-subj-active-2,c28-subj-passive-1,c28-subj-passive-2", "c28-subj-active-1,c28-subj-active-2,c28-subj-passive-1,c28-subj-passive-2"], "any chapter: Latin III rows chapter 28's present subjunctive, for any grade, and no Latin II chart");
+  eq(L.playChapter(C.charts, pl(9, 33), W), 28, "later chapters: grade 9 on chapter 33 rows chapter 28, the last with charts");
+  [[pl(9, 28), 28, 40], [pl(6, 33), 28, 40]].forEach(function (x) {
+    var wd = L.wider(C.charts, x[0], W);
+    ok(wd.length === 2 && wd[0].length > 0 && wd[0].every(function (c) { return c.ch >= x[1] && c.ch <= x[2]; }) && wd[1] === C.charts,
+      "any chapter: grade " + x[0].grade + " on chapter " + x[0].chapter + " falls back on the charts of chapters " + x[1] + " to " + x[2] + ", then every chart");
+  });
   eq([pl(6, 12), pl(7, 9), pl(9, 12)].map(function (p) { return L.inPlay(C.charts, p, W).length; }), [19, 4, 19], "any chapter: Latin IB rows its charts up to the chapter, for any grade");
   /* the tile bank's fallback lists follow the chapter's course too */
   [[pl(6, 20), 18, 27], [pl(9, 21), 18, 27], [pl(8, 2), 1, 8], [pl(7, 3), 1, 8], [pl(6, 9), 9, 17]].forEach(function (x) {
@@ -441,7 +447,7 @@ charts.forEach(function (chart) {
   eq(L.playChapter(C.charts, pl(8, 5), W), 5, "earlier chapters: grade 8 on chapter 5 rows chapter 5");
   eq(L.inPlay(C.charts, pl(8, 12), W).map(function (c) { return c.ch; }), [12, 12, 12, 12, 12, 12, 12, 12, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11], "earlier chapters: grade 8 on chapter 12 rows chapter 12, then 9 to 11");
   [6, 7, 8, 9].forEach(function (g) {
-    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
+    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
   });
 
   var fresh = L.fresh();
