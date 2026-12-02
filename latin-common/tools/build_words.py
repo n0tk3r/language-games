@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8, 9)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -186,6 +186,13 @@ DER = {
     "(cog)nōscō": "cognition, cognizant, recognize, incognito", "comprehendō": "comprehend, comprehension, comprehensive",
     "cōnsūmō": "consume, consumer, consumption", "dubitō": "dubious, indubitable", "expōnō": "expose, exposition, exponent, expound",
     "minuō": "diminish, diminution, minute, minuet", "rogō": "interrogate, interrogation, abrogate, arrogant, prerogative",
+    # chapter 31
+    "as": "ace", "auxilium": "auxiliary", "digitus": "digit, digital, digitalis", "elephantus": "elephant, elephantine",
+    "exsilium": "exile", "invidia": "invidious", "rūmor": "rumor", "vīnum": "wine, vine, vinegar, viniculture",
+    "mediocris": "mediocre, mediocrity", "apud": "", "semel": "", "usque": "", "doleō": "doleful, dolor, condole, condolences, indolent",
+    "dormiō": "dormant, dormitory, dormer", "ferō": "fertile, circumference, infer, prefer, suffer, transfer", "adferō": "afferent",
+    "cōnferō": "confer, conference, collation", "sē cōnferre": "", "offerō": "offer, offertory, oblation", "referō": "refer, reference, referral, relate, relation",
+    "invideō": "envy, invidious", "occidō": "occident, occidental, occasion",
     # chapter 9
     "locus": "local, locate, location, dislocate, allocate", "loca": "local, locale", "locī": "",
     "morbus": "morbid, morbidity", "studium": "study, studio, studious", "hic": "ad hoc", "ille": "", "iste": "",
@@ -307,6 +314,11 @@ ASK = {
     ("29", "sīc"): "so, thus (mostly with verbs)",
     ("29", "tam"): "so, to such a degree (with adj., adv.)",
     ("30", "(cog)nōscō"): "learn, recognize; (perf.) know",
+    ("31", "cum"): "(+ subj.) when, since, although",
+    ("31", "invideō"): "envy, be jealous of (+ dat.)",
+    ("31", "ās"): "an as (a small Roman copper coin)",   # keyed by the corrected headword
+    ("31", "cōnferō"): "bring together, compare; (with sē) go",
+    ("31", "occidō"): "fall down, set (of the sun)",
     ("13", "per"): "through",
     ("15", "tempestās"): "season; weather, storm",
 }
@@ -420,6 +432,16 @@ FIX = {
     ("30", "cēterī"): {"type": "1st/2nd declension, plural"},   # the card's "3rd declension" is a slip: cēterī, -ae, -a
     # the card gives only the first part; cognōscō's supine is cognitum (nōscō's is nōtum), so the parts are cognōscō's
     ("30", "(cog)nōscō"): {"pp": ["cognōscō", "cognōscere", "cognōvī", "cognitum"], "trick": True},
+    # the conjunction cum has none of the preposition's derivatives; the Praetor never offers "preposition" as a
+    # wrong kind, since a 9th grader knows cum + abl. (chapter 10) and the line prints only the headword
+    ("31", "cum"): {"der": "", "also": ["preposition"]},
+    ("31", "as"): {"lat": "ās, assis, m.", "hw": "ās", "mean": "an as (a small Roman copper coin)"},   # Wheelock: ās, a small copper coin, about a penny
+    ("31", "elephantus"): {"lat": "elephantus, elephantī, m. and f.", "g": "m and f"},   # Wheelock: m. and f.
+    ("31", "apud"): {"takes": "acc"},   # the card prints "(prep.+ acc.)", which the case reader does not catch
+    ("31", "cōnferō"): {"mean": "bring together, compare; confer, bestow; (with sē) betake oneself, go", "as": "verb (irregular, like 3rd conj.)"},   # sē cōnferre
+    ("31", "occidō"): {"mean": "fall down; die; set (of the sun)"},
+    # Wheelock teaches ferō as an irregular verb (fers, fert, ferre, fer); its conjugation stays 3 for the look-alike parts
+    ("31", "ferō"): {"as": "verb (irregular, like 3rd conj.)"}, ("31", "adferō"): {"as": "verb (irregular, like 3rd conj.)"}, ("31", "offerō"): {"as": "verb (irregular, like 3rd conj.)"}, ("31", "referō"): {"as": "verb (irregular, like 3rd conj.)"},
 }
 # Sub-entries Wheelock prints inside an entry that the source list leaves out: (chapter, the entry they follow) ->
 # entries in the source's own shape. prīmā lūce is a noun phrase, asked like mēnsa secunda (meaning both ways, gender).
@@ -446,7 +468,9 @@ SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"),
               ("deinde", "posteā"), ("dehinc", "posteā"), ("clārus", "praeclārus"), ("pōnō", "praepōnō"), ("ut", "ut"),
               ("stēlla", "vesper"), ("vesper", "sīdus"),   # vesper is the evening star (a planet): never a star's wrong choice
               ("tam", "tam... quam"), ("tamquam", "tam... quam"), ("condō", "cōnferō"), ("condō", "cōgō"), ("molliō", "serēnō"), ("pugnō", "oppugnō"),
-              ("quantus", "tantus... quantus"), ("tantus", "tantus... quantus")]   # like tam and tam... quam
+              ("quantus", "tantus... quantus"), ("tantus", "tantus... quantus"),   # like tam and tam... quam
+              ("cōnferō", "cōgō"),   # both "bring together"
+              ("occidō", "pereō"), ("morior", "pereō"), ("obeō", "pereō")]   # die, pass away, perish
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
@@ -561,6 +585,8 @@ def main():
                     elif der:
                         w["der"] = der
                 w.update(FIX.get((str(c["chapter"]), hw), {}))
+                if w.get("der") == "":   # the conjunction cum (chapter 31) has none of the preposition's derivatives
+                    del w["der"]
                 if w.get("repeats") == c["chapter"] and hw in ("centum", "mīlle"):   # a second copy in the numbers table
                     w["drill"] = False   # (sub + acc. and causā + gen. are new meanings of the same chapter: still drilled)
                 if w.get("drill") is True:

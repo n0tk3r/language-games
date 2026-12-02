@@ -1061,10 +1061,113 @@ for cid, title, sub, blabel, same, before, after, glosses, note in (
                                "rows": rows}],
                    "note": note})
 
+# chapter 31: ferō, ferre, tulī, lātum, the whole verb (Wheelock gives every form); cum clauses in the notes. Only the
+# present indicative is a section 7 table; the rest is agō's (its 3rd conjugation model) on fer-, tul- and lāt-, with
+# the forms Wheelock marks irregular: fers, fert, fertis, ferris, fertur, fer, ferte, ferre, ferrī, ferrem, ferrer
+PRA, IMA, FUA = T("Present (Ch. 1, 8, 10)"), T("Imperfect (Ch. 5, 8, 10)"), T("Future (Ch. 5, 8, 10)")
+PRP, IMP, FUP = T("Present passive (Ch. 18, 21)"), T("Imperfect passive (Ch. 18, 21)"), T("Future passive (Ch. 18, 21)")
+tirr = [t for k, t in tables.items() if t["head"] and t["head"][0].startswith("ferō, ferre, tulī, lātum")][0]
+FERO = "ferō, ferre, tulī, lātum, carry"
+def fer_col(t, old, new, fix=None):
+    """agō's column with old (ag, ēg, ager) turned into new (fer, tul, ferr); fix: {"Sg. 2": form} for the irregulars"""
+    out = {}
+    for r, f in vcol(t, A).items():
+        if not f.startswith(old):
+            raise SystemExit("ferō from %r: %r" % (old, f))
+        out[r] = new + f[len(old):]
+    out.update(fix or {})
+    return out
+def fero_chart(cid, title, sub, blabel, cols, note):
+    """cols: [(w, gloss, {reflab: form}, stem or {"sg": stem, "pl": stem}, src, alts(reflab, form) or None)]"""
+    rows = []
+    for key, lab, name, reflab in PERSONS:
+        cells = []
+        for w, g, forms, stem, src, alts in cols:
+            st = stem if isinstance(stem, str) else stem["sg" if reflab.startswith("Sg.") else "pl"]
+            cells.append(cell(forms[reflab], src, stem=st, alts=alts(reflab, forms[reflab]) if alts else None))
+        rows.append({"k": key, "label": lab, "name": name, "cells": cells})
+    c = {"id": cid, "ch": 31, "kind": "verb", "title": title, "sub": sub,
+         "blocks": [{"label": blabel, "cols": [{"w": w, "entry": forms["Sg. 1"], "gloss": g} for w, g, forms, stem, src, alts in cols],
+                     "rows": rows}]}
+    if note:
+        c["note"] = note
+    return c
+pres_act = vcol(tirr, "ferō, ferre, tulī, lātum")
+assert list(pres_act.values()) == ["ferō", "fers", "fert", "ferimus", "fertis", "ferunt"], pres_act
+pres_pas = fer_col(PRP, "ag", "fer", {"Sg. 2": "ferris", "Sg. 3": "fertur"})
+def lat(aux_t, aux_col):
+    forms = {}
+    for r, aux in vcol(aux_t, aux_col).items():
+        forms[r] = ("lātus " if r.startswith("Sg.") else "lātī ") + aux
+    return forms
+def lat_alts(reflab, f):
+    part, aux = f.split(" ")
+    return ["lāta " + aux, "lātum " + aux] if part == "lātus" else ["lātae " + aux, "lāta " + aux]
+def ere(reflab, f):
+    return ["tulēre"] if reflab == "Pl. 3" else None
+charts.append(fero_chart("c31-fero-active", "ferō: present, imperfect, future active", "Like agō, but fers, fert, fertis: no i before s and t", "Active",
+    [("present", "carry", pres_act, "fer", REF, None),
+     ("imperfect", "was carrying", fer_col(IMA, "ag", "fer"), "fer", PAT, None),
+     ("future", "will carry", fer_col(FUA, "ag", "fer"), "fer", PAT, None)],
+    "Only the present has short forms: fers, fert, fertis, beside agis, agit, agitis. ferēbam and feram, ferēs go like agēbam and agam, agēs."))
+charts.append(fero_chart("c31-fero-passive", "ferō: present, imperfect, future passive", "Like agor, but ferris, fertur: no i or e before r and t", "Passive",
+    [("present", "am carried", pres_pas, "fer", PAT, None),
+     ("imperfect", "was carried", fer_col(IMP, "ag", "fer"), "fer", PAT, None),
+     ("future", "will be carried", fer_col(FUP, "ag", "fer"), "fer", PAT, None)],
+    "Beside ageris, agitur: ferris, fertur. The rest is regular: ferimur, feriminī, feruntur; ferēbar; ferar, ferēris."))
+charts.append(fero_chart("c31-fero-perfect", "ferō: perfect, pluperfect, future perfect active", "The 3rd principal part tulī gives the stem tul-", "Active",
+    [("perfect", "carried", fer_col(tperf, "ēg", "tul"), "tul", PAT, ere),
+     ("pluperfect", "had carried", fer_col(tplpf, "ēg", "tul"), "tul", PAT, None),
+     ("future perfect", "will have carried", fer_col(tfpf, "ēg", "tul"), "tul", PAT, None)],
+    "The perfect system is regular: tulī, tulistī; tuleram; tulerō, tuleris, but tulerint. tulēre is right for tulērunt too."))
+charts.append(fero_chart("c31-fero-perfect-passive", "ferō: perfect, pluperfect, future perfect passive", "The participle lātus, -a, -um with sum, eram, erō", "Passive",
+    [("perfect", "was carried", lat(tsum, "Present"), {"sg": "lātus ", "pl": "lātī "}, PAT, lat_alts),
+     ("pluperfect", "had been carried", lat(tsum, "Imperfect"), {"sg": "lātus ", "pl": "lātī "}, PAT, lat_alts),
+     ("future perfect", "will have been carried", lat(tsum, "Future"), {"sg": "lātus ", "pl": "lātī "}, PAT, lat_alts)],
+    "lātus comes from the 4th principal part lātum, and agrees with the subject: lāta est (a woman), lātum est (a thing). Any of them is right here."))
+charts.append(fero_chart("c31-fero-subj-1", "ferō: present and imperfect subjunctive", "Present feram, ferās (like agam, agās); imperfect ferre + -m", "Subjunctive active",
+    [("present subjunctive", "carry", fer_col(psa, "ag", "fer"), "fer", PAT, None),
+     ("imperfect subjunctive", "carry", fer_col(isa, "ager", "ferr"), "fer", PAT, None)],
+    "Time: cum haec ferret, when he was carrying these things. Cause: cum haec ferat, since he carries these things. Concession: cum haec ferret, tamen ..., although he carried these things, still ..."))
+charts.append(fero_chart("c31-fero-subj-2", "ferō: perfect and pluperfect subjunctive", "tul- + -erim; the perfect infinitive tulisse + -m", "Subjunctive active",
+    [("perfect subjunctive", "carry", fer_col(pfs, "ēg", "tul"), "tul", PAT, None),
+     ("pluperfect subjunctive", "carry", fer_col(pls, "ēg", "tul"), "tul", PAT, None)],
+    "cum + subjunctive: when (circumstance), since, although. cum + indicative: when (the very time): cum vēnit, tulit, when he came, he brought it."))
+charts.append(fero_chart("c31-fero-subj-passive-1", "ferō: present and imperfect subjunctive passive", "Present ferar, ferāris; imperfect ferre + -r: ferrer", "Subjunctive passive",
+    [("present subjunctive", "be carried", fer_col(psp, "ag", "fer"), "fer", PAT, None),
+     ("imperfect subjunctive", "be carried", fer_col(isp, "ager", "ferr"), "fer", PAT, None)],
+    "cum auxilium ferrētur, when help was being brought. The imperfect is built on the active infinitive ferre, not on ferrī."))
+charts.append(fero_chart("c31-fero-subj-passive-2", "ferō: perfect and pluperfect subjunctive passive", "The participle lātus, -a, -um with sim and with essem", "Subjunctive passive",
+    [("perfect subjunctive", "be carried", lat(tsum, "Pres. subj."), {"sg": "lātus ", "pl": "lātī "}, PAT, lat_alts),
+     ("pluperfect subjunctive", "be carried", lat(tsum, "Impf. subj."), {"sg": "lātus ", "pl": "lātī "}, PAT, lat_alts)],
+    "cum auxilium lātum esset, when help had been brought. Any gender of lātus is right here."))
+# the imperative, the infinitives and the participles: whole words (two charts: at most ten tiles a column)
+def fw(f, alts=None):
+    return cell(f, PAT, stem="", alts=alts)
+FCOL = [{"w": "ferō", "entry": FERO.rsplit(", ", 1)[0], "gloss": "carry"}]
+charts.append({"id": "c31-fero-infinitives", "ch": 31, "kind": "verb", "title": "ferō: the imperative and infinitives", "sub": "fer, ferte, ferre, ferrī: shorter than age, agite, agere, agī",
+               "blocks": [{"label": "Imperative", "cols": FCOL, "rows": [
+                              {"k": "imps", "label": "Sg.", "name": "imperative singular", "cells": [fw("fer")]},
+                              {"k": "impp", "label": "Pl.", "name": "imperative plural", "cells": [fw("ferte")]}]},
+                          {"label": "Infinitive", "cols": FCOL, "rows": [
+                              {"k": "ipa", "label": "Pres. act.", "name": "present active infinitive", "cells": [fw("ferre")]},
+                              {"k": "ipp", "label": "Pres. pass.", "name": "present passive infinitive", "cells": [fw("ferrī")]},
+                              {"k": "ifa", "label": "Perf. act.", "name": "perfect active infinitive", "cells": [fw("tulisse")]},
+                              {"k": "ifp", "label": "Perf. pass.", "name": "perfect passive infinitive", "cells": [fw("lātus esse", ["lāta esse", "lātum esse"])]},
+                              {"k": "iua", "label": "Fut. act.", "name": "future active infinitive", "cells": [fw("lātūrus esse", ["lātūra esse", "lātūrum esse"])]}]}],
+               "note": "fer, carry! ferte, carry! (like dīc, dūc, fac). ferre, to carry; ferrī, to be carried; tulisse, to have carried; lātus esse, to have been carried; lātūrus esse, to be about to carry."})
+charts.append({"id": "c31-fero-participles", "ch": 31, "kind": "verb", "title": "ferō: the participles", "sub": "ferēns, lātus, lātūrus, ferendus",
+               "blocks": [{"label": "Participle", "cols": FCOL, "rows": [
+                              {"k": "ppa", "label": "Pres. act.", "name": "present active participle", "cells": [fw("ferēns", ["ferēns, ferentis"])]},
+                              {"k": "ppp", "label": "Perf. pass.", "name": "perfect passive participle", "cells": [fw("lātus", ["lāta", "lātum"])]},
+                              {"k": "fap", "label": "Fut. act.", "name": "future active participle", "cells": [fw("lātūrus", ["lātūra", "lātūrum"])]},
+                              {"k": "fpp", "label": "Fut. pass.", "name": "future passive participle", "cells": [fw("ferendus", ["ferenda", "ferendum"])]}]}],
+               "note": "ferēns, carrying (gen. ferentis); lātus, carried, having been carried; lātūrus, about to carry; ferendus (the gerundive), to be carried. Any gender is right here."})
+
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 31))
+PUBLISHED = set(range(1, 32))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks
