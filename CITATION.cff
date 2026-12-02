@@ -1,0 +1,57 @@
+# How to cite Language Games. GitHub reads this file for its "Cite this repository" button.
+# The code is under the MIT License and the content under CC BY 4.0; NOTICE.md says which is which.
+cff-version: 1.2.0
+message: "To cite these games in a paper, use the reference below. To use, share or adapt them, give the credit line in NOTICE.md."
+title: "Language Games"
+abstract: "Small browser games for practicing Latin, chapter by chapter with Wheelock's Latin: Case Detective, Climb to Consul and Row the Endings."
+type: software
+authors:
+  - given-names: Ilya
+    family-names: Petushkov
+    alias: n0tk3r
+repository-code: "https://github.com/n0tk3r/language-games"
+url: "https://n0tk3r.github.io/language-games/"
+license-url: "https://github.com/n0tk3r/language-games/blob/main/NOTICE.md"
+date-released: "2026-11-24"
+keywords:
+  - Latin
+  - language learning
+  - educational games
+  - Wheelock's Latin
+  - browser games
+references:
+  - type: data
+    title: "TinySOL: an audio dataset of isolated musical notes"
+    version: "6.0"
+    year: 2020
+    doi: 10.5281/zenodo.3685367
+    license: CC-BY-4.0
+    notes: "The recorded violin, viola and cello notes that play the music of the games."
+    authors:
+      - given-names: Carmine-Emanuele
+        family-names: Cella
+      - given-names: Daniele
+        family-names: Ghisi
+      - given-names: Vincent
+        family-names: Lostanlen
+      - given-names: Fabien
+        family-names: Lévy
+      - given-names: Joshua
+        family-names: Fineberg
+      - given-names: Yan
+        family-names: Maresz
+  - type: data
+    title: "PDMX: A Large-Scale Public Domain MusicXML Dataset for Symbolic Music Processing"
+    year: 2025
+    doi: 10.5281/zenodo.14648209
+    license: CC-BY-4.0
+    notes: "Where 24 public-domain scores of the music of the games were found."
+    authors:
+      - given-names: Phillip
+        family-names: Long
+      - given-names: Zachary
+        family-names: Novack
+      - given-names: Julian
+        family-names: McAuley
+      - given-names: Taylor
+        family-names: Berg-Kirkpatrick

@@ -226,7 +226,7 @@ Music.onnote = fn         fn({ n, pitch, dur }) near the start of the notes, at 
 
 - The music begins only at the first tap or key press after it is switched on (browsers allow sound only after one). No audio context exists before.
 - It pauses while the page is hidden, never throws and never logs. A piece that cannot be fetched is skipped and asked for again later.
-- The notes are under Creative Commons licenses that ask for credit: link to `../case-detective/music/credits.html` (as the example does), or show `Music.credit()` near the music switch once it is there (read it again in `Music.onchange`: it is empty until the list has come, and the list comes only once the music is on).
+- Six of the note lists (CC BY-SA) and the recordings of the instruments (CC BY 4.0) are under Creative Commons licenses that ask for credit (see `NOTICE.md` at the root of the repository): link to `../case-detective/music/credits.html` (as the example does), or show `Music.credit()` near the music switch once it is there (read it again in `Music.onchange`: it is empty until the list has come, and the list comes only once the music is on).
 - The shared `sound` switch is for your own sound effects (Case Detective’s are its own, in `js/sfx.js`).
 
 ## Where the players are chosen
