@@ -867,11 +867,11 @@ INF = [("ipa", "Pres. act.", "present active infinitive", "Present active infini
        ("ifa", "Perf. act.", "perfect active infinitive", "Perfect active infinitive"),
        ("ifp", "Perf. pass.", "perfect passive infinitive", "Perfect passive infinitive"),
        ("iua", "Fut. act.", "future active infinitive", "Future active infinitive")]
-INF_EN = {"c25-infinitives-1": "laudāre, to praise; laudārī, to be praised; laudāvisse, to have praised; laudātus esse, to have been praised; laudātūrus esse, to be about to praise. Any gender of the participle is right.",
-          "c25-infinitives-2": "agere, to lead; agī, to be led; ēgisse, to have led; āctus esse, to have been led; āctūrus esse, to be about to lead. Any gender of the participle is right."}
+INF_EN = {"c25-infinitives-1": "laudāre, to praise; laudārī, to be praised; laudāvisse, to have praised; laudātus esse, to have been praised; laudātūrus esse, to be about to praise. Rare: laudātum īrī, to be about to be praised.",
+          "c25-infinitives-2": "Any gender of the participle is right. In indirect statement the present infinitive is the same time as the main verb, the perfect earlier, the future later: dīcit eum agere, ēgisse, āctūrum esse."}
 for cid, verbs, title in (("c25-infinitives-1", ["laudō", "moneō"], "laudō and moneō: the infinitives"),
                           ("c25-infinitives-2", ["agō", "audiō", "capiō"], "agō, audiō, capiō: the infinitives")):
-    charts.append(whole_chart(cid, 25, title, "Present, perfect and future infinitives, active and passive",
+    charts.append(whole_chart(cid, 25, title, "Active: present, perfect, future. Passive: present, perfect",
         verbs, [("Infinitive", forms_row(cid, ipi, verbs, INF))], note=INF_EN[cid]))
 
 # chapter 26: the comparative fortior, fortius (third declension, not an i-stem: "pattern", from the rule)
@@ -911,7 +911,7 @@ charts.append(cmp_chart("c27-errimus", 27, "-errimus and -illimus", "Adjectives 
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 25))
+PUBLISHED = set(range(1, 26))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

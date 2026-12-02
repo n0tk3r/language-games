@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -276,6 +276,7 @@ ASK = {
     ("13", "ipse"): "himself, herself (intensive); the very",
     ("13", "per-"): "(as a prefix) through, thoroughly, very",
     ("24", "re-"): "(as a prefix) again, back",
+    ("25", "nūntiō"): "announce, report",   # its own sense "relate" alone reads as "connect"; typing prōnūntiō or nārrō is a near miss
     ("13", "per"): "through",
     ("15", "tempestās"): "season; weather, storm",
 }
@@ -358,6 +359,8 @@ FIX = {
     ("9", "hic"): {"forms": ["haec", "hoc"], "wrong": {"f0": ["hanc", "hae", "hāc", "huius"], "f1": ["hunc", "huic", "hī", "hōs"]}},
     ("9", "ille"): {"forms": ["illa", "illud"]},
     ("9", "iste"): {"forms": ["ista", "istud"]},
+    ("25", "sapiēns"): {"lat": "sapiēns, (gen.) sapientis", "forms": [], "gen": "sapientis"},   # one ending: the Praetor asks its genitive, like potēns
+    ("25", "putō"): {"mean": "reckon, suppose, judge, think, imagine"},   # Wheelock's gloss: the source card drops "judge"
 }
 # Other spellings a typed answer may use.
 ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid?": ["quis"],
