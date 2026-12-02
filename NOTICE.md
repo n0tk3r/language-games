@@ -92,8 +92,8 @@ These 24 scores were found and taken from **PDMX: A Large-Scale Public Domain Mu
 **The textbook.** The games follow *Wheelock's Latin*, 7th edition, by Frederic M. Wheelock, revised by Richard A. LaFleur (HarperCollins), chapter by chapter. Taken from the book or made to match it, and not ours to license:
 
 - the chapter titles (in `case-detective/js/courses.js`, `latin-common/js/words.js` and `case-detective/js/units/`);
-- which words belong to which chapter, and the English meanings of the words, in `latin-common/js/words.js`, `case-detective/js/nouns.js`, `latin-common/js/charts.js` and the Notebook word lists of `case-detective/js/data.js` and `case-detective/js/units/`. The word lists were taken from the University of Victoria's "Wheelock Latin Exercises" flashcards (https://hcmc.uvic.ca/project/latin/wheelock/) and cross-checked with the lists at https://www.warmenhoven.org/vocab/;
-- the layout of the charts of endings and their model words, in `latin-common/js/charts.js` and in the tables of `latin-common/tools/build_charts.py`.
+- which words belong to which chapter, and the English meanings of the words, in `latin-common/js/words.js`, `case-detective/js/nouns.js`, `case-detective/js/verbs.js`, `latin-common/js/charts.js` and the Notebook word lists of `case-detective/js/data.js` and `case-detective/js/units/`. The word lists were taken from the University of Victoria's "Wheelock Latin Exercises" flashcards (https://hcmc.uvic.ca/project/latin/wheelock/) and cross-checked with the lists at https://www.warmenhoven.org/vocab/;
+- the layout of the charts of endings and their model words, in `latin-common/js/charts.js`, its copy `case-detective/js/charts-cd.js` and the tables of `latin-common/tools/build_charts.py`.
 
 The forms of Latin words are facts of the language and belong to nobody. Our licenses cover what was added for the games (the questions, the hints, the wrong answers, the notes) and give no rights in *Wheelock's Latin* or in those lists. If you reuse these parts, check for yourself what you may do with them.
 

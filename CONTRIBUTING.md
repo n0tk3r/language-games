@@ -20,7 +20,7 @@ What a change has to keep:
 
 - The site is plain HTML, CSS and JavaScript, with no build step, no dependencies and no requests to other sites. Use relative paths; file names are case-sensitive.
 - The Latin follows *Wheelock's Latin*, 7th edition, chapter by chapter. A question uses only words and forms the class has met by that chapter.
-- Files that say "Do not edit by hand" at the top (`latin-common/js/words.js`, `latin-common/js/charts.js`, `case-detective/js/nouns.js`) are written by scripts. Describe what should change rather than editing them.
+- Files that say "Do not edit by hand" at the top (for example `latin-common/js/words.js`, `latin-common/js/charts.js`, `case-detective/js/nouns.js` and `case-detective/js/verbs.js`) are written by scripts. Describe what should change rather than editing them.
 - Run the checks before you send a change: `node climb-to-consul/tools/check.js` and `node row-the-endings/tools/check.js` must both pass.
 - Do not add text, pictures, music or code made by someone else unless its license allows it, and then list it in [NOTICE.md](NOTICE.md) with its author, source, license and what you changed.
 - Do not copy exercises, sentences, readings or explanations from the textbook or its workbook. Only the chapter titles, the chapter word lists and the layout of the charts follow the book, as [NOTICE.md](NOTICE.md) explains, and those are not ours to license.
