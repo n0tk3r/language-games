@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -316,6 +316,7 @@ FIX = {
     ("13", "ipse"): {"forms": ["ipsa", "ipsum"]},   # asked its feminine and neuter, as ille is
     # chapter 15: the numbers. Wheelock's table prints a Roman numeral beside each; centum and mīlle are also in the
     # chapter's word list (kept there; the table's second copies are not drilled); ordinals go like magnus
+    ("17", "coepī"): {"as": "defective verb (present system from incipiō)"},
     ("17", "quī"): {"lat": "quī, quae, quod", "forms": ["quae", "quod"], "wrong": {"f0": ["quam", "quā", "quārum"], "f1": ["quid", "quō", "quem"]}},
     ("16", "senex"): {"lat": "senex, (gen.) senis", "forms": [], "gen": "senis", "mean": "old, aged; (as a noun) old man"},
     ("16", "regō"): {"mean": "rule, guide, direct"},
@@ -362,7 +363,8 @@ SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"),
               ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"),
               ("et", "et... et"), ("sub", "sub"), ("ūnus", "ūnus"), ("locus", "loca"), ("locus", "locī"), ("loca", "locī"),
               ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod"),
-              ("neque", "neque... neque"), ("ante", "ōlim"), ("nam", "quod"), ("nam", "quoniam"), ("per", "per-"), ("vīs", "vīrēs"), ("mīlle", "mīlia"), ("tempestās", "aetās")]
+              ("neque", "neque... neque"), ("ante", "ōlim"), ("nam", "quod"), ("nam", "quoniam"), ("per", "per-"), ("vīs", "vīrēs"), ("mīlle", "mīlia"), ("tempestās", "aetās"),
+              ("aut", "aut... aut"), ("coepī", "incipiō")]
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
@@ -473,8 +475,8 @@ def main():
                     elif der:
                         w["der"] = der
                 w.update(FIX.get((str(c["chapter"]), hw), {}))
-                if w.get("repeats") == c["chapter"]:   # a second copy in the same chapter (centum, mīlle in the numbers table)
-                    w["drill"] = False
+                if w.get("repeats") == c["chapter"] and hw in ("centum", "mīlle"):   # a second copy in the numbers table
+                    w["drill"] = False   # (sub + acc. and causā + gen. are new meanings of the same chapter: still drilled)
                 if w.get("drill") is True:
                     del w["drill"]
                 gw.append(w)

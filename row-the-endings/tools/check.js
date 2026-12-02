@@ -393,7 +393,9 @@ charts.forEach(function (chart) {
   eq(L.inPlay(C.charts, pl(7, 10), W).map(function (c) { return c.id; }), ["c10-present", "c10-imperfect", "c10-future", "c10-imperative", "c09-hic", "c09-ille", "c09-iste", "c09-solus"], "voyage: grade 7 on chapter 10 rows chapter 10, then chapter 9");
   eq(L.inPlay(C.charts, pl(7, 11), W).map(function (c) { return c.id; }).slice(0, 4), ["c11-ego-tu", "c11-is-ea-id", "c11-idem", "c09-hic"], "voyage: grade 7 on chapter 11 rows ego and tū, is, īdem, then chapters 9 and 10 in book order");
   eq(L.inPlay(C.charts, pl(7, 11), W).length, 11, "voyage: grade 7 on chapter 11 rows chapters 9 to 11");
-  eq(L.playChapter(C.charts, pl(7, 17), W), 16, "voyage: grade 7 on chapter 17 rows up to chapter 16");
+  eq(L.playChapter(C.charts, pl(7, 17), W), 17, "voyage: grade 7 on chapter 17 rows chapter 17");
+  eq(L.inPlay(C.charts, pl(7, 17), W).slice(0, 2).map(function (c) { return c.id; }), ["c17-qui", "c09-hic"], "voyage: grade 7 on chapter 17 rows quī, quae, quod first, then chapter 9 on");
+  eq(L.inPlay(C.charts, pl(7, 17), W).length, 34, "voyage: grade 7 on chapter 17 rows chapters 9 to 17");
   eq(L.inPlay(C.charts, pl(7, 16), W).slice(0, 4).map(function (c) { return c.id; }), ["c16-fortis", "c16-acer", "c16-potens", "c09-hic"], "voyage: grade 7 on chapter 16 rows fortis, ācer and potēns first, then chapter 9 on");
   eq(L.inPlay(C.charts, pl(7, 16), W).length, 33, "voyage: grade 7 on chapter 16 rows chapters 9 to 16");
   eq(L.inPlay(C.charts, pl(7, 15), W).slice(0, 4).map(function (c) { return c.id; }), ["c15-unus", "c15-duo", "c15-tres", "c09-hic"], "voyage: grade 7 on chapter 15 rows ūnus, duo, then trēs with mīlia first, then chapter 9 on");
@@ -433,7 +435,7 @@ charts.forEach(function (chart) {
   eq(L.playChapter(C.charts, pl(8, 5), W), 5, "earlier chapters: grade 8 on chapter 5 rows chapter 5");
   eq(L.inPlay(C.charts, pl(8, 12), W).map(function (c) { return c.ch; }), [12, 12, 12, 12, 12, 12, 12, 12, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11], "earlier chapters: grade 8 on chapter 12 rows chapter 12, then 9 to 11");
   [6, 7, 8, 9].forEach(function (g) {
-    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
+    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
   });
 
   var fresh = L.fresh();

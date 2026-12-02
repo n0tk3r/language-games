@@ -163,9 +163,11 @@ ok(L.playChapter(W, { grade: 6, chapter: 5 }) === 5, "grade 6 chapter 5 plays ch
 ok(L.behind(W, { grade: 6, chapter: 5 }) === false, "grade 6 chapter 5 has its words");
 ok(L.playChapter(W, { grade: 8, chapter: 25 }) === 22 && L.behind(W, { grade: 8, chapter: 25 }) === true, "grade 8 chapter 25 plays up to chapter 22 and is told the words are on their way");
 ok(L.playChapter(W, { grade: 7, chapter: 9 }) === 9 && L.inPlay(W, { grade: 7, chapter: 9 }).every((w) => w.ch === 9) && L.inPlay(W, { grade: 7, chapter: 9 }).length > 0, "grade 7 on chapter 9 climbs chapter 9's words, and no Latin IA word");
-ok(L.playChapter(W, { grade: 7, chapter: 17 }) === 16 && L.behind(W, { grade: 7, chapter: 17 }) === true, "grade 7 on chapter 17 climbs up to chapter 16 and is told chapter 17 is on its way");
+ok(L.playChapter(W, { grade: 7, chapter: 17 }) === 17 && L.behind(W, { grade: 7, chapter: 17 }) === false, "grade 7 on chapter 17 climbs chapter 17 and is not told it is on its way");
+ok(L.inPlay(W, { grade: 7, chapter: 17 }).filter((w) => w.ch === 17).length === 17, "grade 7 on chapter 17 climbs all 17 words of chapter 17");
 ok(L.inPlay(W, { grade: 7, chapter: 16 }).filter((w) => w.ch === 16).length === 20, "grade 7 on chapter 16 climbs all 20 words of chapter 16");
 ok(L.inPlay(W, { grade: 7, chapter: 15 }).filter((w) => w.ch === 15).length === 36 && !L.inPlay(W, { grade: 7, chapter: 15 }).some((w) => w.id === "15-centum-2" || w.id === "15-mille-2"), "grade 7 on chapter 15 climbs its 36 entries, each number once");
+ok(L.inPlay(W, { grade: 6, chapter: 8 }).some((w) => w.id === "07-sub-acc-with-verbs-of-motion") && L.inPlay(W, { grade: 8, chapter: 22 }).some((w) => w.id === "21-causa-2"), "a new meaning in its own chapter is still drilled: sub + acc. of motion (ch. 7), causā + gen. (ch. 21)");
 ok(L.playChapter(W, { grade: 7, chapter: 14 }) === 14 && L.behind(W, { grade: 7, chapter: 14 }) === false && L.inPlay(W, { grade: 7, chapter: 14 }).filter((w) => w.ch === 14).length === 23, "grade 7 on chapter 14 climbs all 23 entries of chapter 14");
 ok(L.consulQuestion(byId["14-a-ab"]).answers.includes("ab") && L.consulQuestion(byId["14-a-ab"]).answers.includes("ā"), "ā / ab: either word typed is right");
 ok(L.playChapter(W, { grade: 7, chapter: 12 }) === 12 && L.behind(W, { grade: 7, chapter: 12 }) === false && L.inPlay(W, { grade: 7, chapter: 12 }).some((w) => w.ch === 12), "grade 7 on chapter 12 climbs chapter 12");
@@ -192,7 +194,7 @@ ok(JSON.stringify(L.inPlay(W, { grade: 8, chapter: 2 }).map((w) => w.id)) === JS
 ok(L.playChapter(W, { grade: 8, chapter: 5 }) === 5 && L.behind(W, { grade: 8, chapter: 5 }) === false, "grade 8 on chapter 5 climbs Latin IA's words up to chapter 5");
 ok(L.playChapter(W, { grade: 8, chapter: 12 }) === 12 && L.inPlay(W, { grade: 8, chapter: 12 }).every((w) => w.ch >= 9 && w.ch <= 12), "grade 8 on chapter 12 climbs Latin IB's chapters 9 to 12");
 ok(L.inPlay(W, { grade: 8, chapter: 3 }).every((w) => w.ch <= 3), "grade 8 on chapter 3 never meets a Latin II word");
-[6, 7, 8, 9].forEach((g) => ok(JSON.stringify(L.readyUpTo(W, g)) === JSON.stringify([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 22]), `the files marks for grade ${g} hold every ready chapter, 1 to 16 and 18 to 22 (earlier and later chapters too)`));
+[6, 7, 8, 9].forEach((g) => ok(JSON.stringify(L.readyUpTo(W, g)) === JSON.stringify([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]), `the files marks for grade ${g} hold every ready chapter, 1 to 22 (earlier and later chapters too)`));
 /* every ask is unique within its part of speech in the grade, so the typed Consul answer is one word */
 [6, 7, 8].forEach((g) => {
   const seen = {};
