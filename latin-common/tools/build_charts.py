@@ -397,7 +397,7 @@ tsolus = T("The nine adjectives")
 assert "iste, ista, istud declines the same way" in [k for k in tables if k.startswith("Demonstrative ille")][0]
 charts.append(gender_chart("c09-hic", 9, "pronoun", "hic, haec, hoc", "The demonstrative this: an adjective (hic locus, this place) or a pronoun (he, she, it)",
     [("M.", "hic", "this"), ("F.", "haec", "this"), ("N.", "hoc", "this")], gcols(thic), {"M.": "", "F.": "", "N.": ""}, REF,
-    note="Learn hic as words. huius and huic serve all three genders. Mind the long marks: hōc and hāc are ablatives, hoc is the neuter nominative and accusative."))
+    note="huius and huic serve all three genders. Mind the long marks: hōc and hāc are ablatives; hoc is the neuter nominative and accusative."))
 ille_f = gcols(tille)
 charts.append(gender_chart("c09-ille", 9, "pronoun", "ille, illa, illud", "The demonstrative that: an adjective (ille locus, that place) or a pronoun (he, she, it)",
     [("M.", "ille", "that"), ("F.", "illa", "that"), ("N.", "illud", "that")], ille_f, {"M.": "ill", "F.": "ill", "N.": "ill"}, REF,
@@ -408,7 +408,22 @@ charts.append(gender_chart("c09-iste", 9, "pronoun", "iste, ista, istud", "That 
     note="iste goes like ille: ista, istud, istīus, istī. It points to something near the person spoken to, and can sound scornful: iste homō, that fellow."))
 charts.append(gender_chart("c09-solus", 9, "noun", "sōlus, sōla, sōlum", "The -īus adjectives: genitive -īus and dative -ī in every gender",
     [("M.", "sōlus", "alone, only"), ("F.", "sōla", "alone, only"), ("N.", "sōlum", "alone, only")], gcols(tsolus), {"M.": "sōl", "F.": "sōl", "N.": "sōl"}, REF,
-    note="Nine adjectives go this way, UNUS NAUTA: ūnus, nūllus, ūllus, sōlus, neuter, alius, uter, tōtus, alter. Only the genitive (-īus) and dative (-ī) singular are irregular; the rest is regular, like magnus. alter keeps its e (altera, like līber); neuter and uter drop it (neutra, utra, like pulcher); alius has aliud in the neuter, like illud."))
+    note="UNUS NAUTA: ūnus, nūllus, ūllus, sōlus, neuter, alius, uter, tōtus, alter. Apart from -īus and -ī, they go like magnus (alius has aliud)."))
+
+# ---- chapter 10: audiō and capiō beside agō, the present system
+AAC = ["agō", "audiō", "capiō"]
+charts.append(verb_chart("c10-present", 10, "agō, audiō, capiō: the present", "The fourth conjugation and the -iō verbs of the third, beside agō",
+                         AAC, [("Present active", pres, PERSONS)],
+                         note="audiō keeps a long ī: audīs, audīmus, audītis. capiō is third conjugation, with a short i: capis, capimus, capitis. Both keep the i in -iō and -iunt."))
+charts.append(verb_chart("c10-imperfect", 10, "agō, audiō, capiō: the imperfect", "audiō and capiō put -iē- before the -bam endings",
+                         AAC, [("Imperfect active", impf, PERSONS)],
+                         note="agēbam, but audiēbam and capiēbam: the i stays, then -ēbam, -ēbās, -ēbat."))
+charts.append(verb_chart("c10-future", 10, "agō, audiō, capiō: the future", "Like agō: -am, -ēs, -et, with no -bi-",
+                         AAC, [("Future active", fut, PERSONS)],
+                         note="audiam, audiēs, audiet and capiam, capiēs, capiet go like agam, agēs, aget, with the i kept. audiēs is the future; audīs is the present."))
+charts.append(verb_chart("c10-imperative", 10, "agō, audiō, capiō: imperative and infinitive", "Commands and the infinitive",
+                         AAC, [("Imperative", ipi, IMPV), ("Infinitive", ipi, INFA)],
+                         note="audiō keeps its ī: audī, audīte, audīre. capiō goes like agō here: cape, capite, capere."))
 
 # ---- chapter 18: laudō and moneō, present system passive
 pp = T("Present passive (Ch. 18, 21)")
@@ -616,7 +631,7 @@ charts.append(cmp_chart("c27-errimus", 27, "-errimus and -illimus", "Adjectives 
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 10)) | set(range(18, 23))
+PUBLISHED = set(range(1, 11)) | set(range(18, 23))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

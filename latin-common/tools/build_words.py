@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -36,7 +36,7 @@ def us(s):
         s = re.sub(a.capitalize(), b.capitalize(), s)
     return s
 
-# English derivatives (helpers after a miss). Chapters 1-9 and 18-27.
+# English derivatives (helpers after a miss). Chapters 1-10 and 18-27.
 DER = {
     "mē": "", "quid": "quid pro quo", "nihil": "nihilism, annihilate", "saepe": "", "sī": "",
     "nōn": "nonsense, nonstop", "amō": "amateur, amiable", "dō": "data, date",
@@ -173,12 +173,21 @@ DER = {
     "neuter": "neuter, neutral, neutrality", "nūllus": "null, nullify, annul", "sōlus": "sole, solo, solitary, solitude, desolate",
     "nōn sōlum… sed etiam": "", "tōtus": "total, totality", "ūllus": "", "ūnus": "unit, unite, unity, union, unanimous, unique",
     "uter": "", "enim": "", "nimis": "",
+    # chapter 10
+    "amīcitia": "", "cupiditās": "cupidity", "hōra": "hour, horoscope", "nātūra": "nature, natural, supernatural",
+    "senectūs": "senescent", "timor": "timorous", "vēritās": "verity, verify, veritable",
+    "via": "via, viaduct, deviate, trivial, obvious", "voluptās": "", "beātus": "beatitude, beatify",
+    "quoniam": "", "cum": "combine, connect, collect, cooperate (com-, con-, col-, co-)", "audiō": "audio, audience, audible, audition, auditorium",
+    "capiō": "capture, captive, capable, capacity, captivate", "dīcō": "diction, dictionary, dictate, predict, contradict, verdict",
+    "faciō": "fact, factor, factory, manufacture", "fugiō": "fugitive, refuge, refugee, centrifugal",
+    "veniō": "convene, convention, event, adventure, prevent, avenue", "inveniō": "invent, invention, inventory",
+    "vīvō": "vivid, revive, survive, vivacious",
 }
 
 # The case each preposition takes (Wheelock lists it in the vocabulary), and causā with its genitive.
 TAKES = {
     "sine": "abl", "dē": "abl", "in": "abl", "propter": "acc", "post": "acc", "ad": "acc", "ex": "abl",
-    "contrā": "acc", "ultrā": "acc", "prae": "abl", "causā": "gen",
+    "contrā": "acc", "ultrā": "acc", "prae": "abl", "causā": "gen", "cum": "abl",
 }
 # sub takes both, with a different meaning for each; the two source cards split it.
 SUB = {"sub (+abl., with verbs of rest)": "abl", "sub (+acc., with verbs of motion)": "acc"}
@@ -212,6 +221,7 @@ ASK = {
     ("9", "alter"): "the other (of two), second",
     ("9", "sōlus"): "alone, only; the only",
     ("9", "enim"): "for, in fact, truly",
+    ("10", "beātus"): "happy, blessed",
 }
 # Corrections to the source cards, from the independent Latin review of 2026-11-25 against Wheelock's
 # 7th edition (the curriculum's own vocabulary notes flag vulgus and ōdī as well).
@@ -245,6 +255,8 @@ FIX = {
     ("9", "aliī... aliī"): {"pos": "pronoun", "drill": True},
     ("9", "nōn sōlum… sed etiam"): {"pos": "conjunction", "as": "conjunction (correlative)", "drill": True},
     ("11", "is"): {"mean": "this, that; he, she, it"},   # the source card lost its comma
+    ("10", "veniō"): {"mean": "come"},                    # Wheelock: to come (arrive at is perveniō, later)
+    ("10", "inveniō"): {"mean": "come upon, find"},
     # the demonstratives are asked their feminine and neuter, as an adjective is; hic's are not ending patterns
     ("9", "hic"): {"forms": ["haec", "hoc"], "wrong": {"f0": ["hanc", "hae", "hāc", "huius"], "f1": ["hunc", "huic", "hī", "hōs"]}},
     ("9", "ille"): {"forms": ["illa", "illud"]},
@@ -257,7 +269,7 @@ ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid
 SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"), ("vīcīnus", "vīcīna"),
               ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"),
               ("et", "et... et"), ("sub", "sub"), ("ūnus", "ūnus"), ("locus", "loca"), ("locus", "locī"), ("loca", "locī"),
-              ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque")]
+              ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod")]
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
