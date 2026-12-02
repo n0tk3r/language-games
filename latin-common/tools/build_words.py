@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -182,6 +182,12 @@ DER = {
     "faciō": "fact, factor, factory, manufacture", "fugiō": "fugitive, refuge, refugee, centrifugal",
     "veniō": "convene, convention, event, adventure, prevent, avenue", "inveniō": "invent, invention, inventory",
     "vīvō": "vivid, revive, survive, vivacious",
+    # chapter 11
+    "caput": "capital, captain, chapter", "cōnsul": "consul, consular, consulate", "nēmō": "",
+    "ego": "ego, egotism, egoist", "tū": "", "is": "", "īdem": "identity, identical, identify",
+    "cārus": "caress, charity, cherish", "quod": "", "neque": "", "neque... neque": "", "autem": "",
+    "bene": "benefit, benevolent, benediction", "etiam": "", "intellegō": "intellect, intelligent, intelligence",
+    "mittō": "missile, mission, admit, commit, permit, transmit", "sentiō": "sense, sentiment, consent, resent",
 }
 
 # The case each preposition takes (Wheelock lists it in the vocabulary), and causā with its genitive.
@@ -222,6 +228,7 @@ ASK = {
     ("9", "sōlus"): "alone, only; the only",
     ("9", "enim"): "for, in fact, truly",
     ("10", "beātus"): "happy, blessed",
+    ("11", "is"): "he, she, it; this, that",
 }
 # Corrections to the source cards, from the independent Latin review of 2026-11-25 against Wheelock's
 # 7th edition (the curriculum's own vocabulary notes flag vulgus and ōdī as well).
@@ -254,7 +261,12 @@ FIX = {
     # Wheelock's sub-entries of alius and sōlus, drilled as their function words are (et... et is a conjunction)
     ("9", "aliī... aliī"): {"pos": "pronoun", "drill": True},
     ("9", "nōn sōlum… sed etiam"): {"pos": "conjunction", "as": "conjunction (correlative)", "drill": True},
-    ("11", "is"): {"mean": "this, that; he, she, it"},   # the source card lost its comma
+    ("11", "is"): {"mean": "this, that; he, she, it",   # the source card lost its comma
+                   "forms": ["ea", "id"], "wrong": {"f0": ["eam", "eae", "eā", "eius"], "f1": ["eum", "eō", "eī", "eōs"]}},
+    ("11", "sentiō"): {"mean": "feel, perceive, think, experience"},   # Wheelock's four; "sense" is a derivative
+    ("11", "nēmō"): {"lat": "nēmō, nūllīus, nēminī, nēminem, nūllō or nūllā, m. or f.",   # "(or)" read as another headword
+                     "wrong": {"gen": ["nēminis", "nēmōnis", "nūllī"]}},
+    ("11", "īdem"): {"forms": ["eadem", "idem"], "wrong": {"f0": ["eandem", "eaedem", "eādem", "eiusdem"], "f1": ["eundem", "eōdem", "eīdem", "eōsdem"]}},
     ("10", "veniō"): {"mean": "come"},                    # Wheelock: to come (arrive at is perveniō, later)
     ("10", "inveniō"): {"mean": "come upon, find"},
     # the demonstratives are asked their feminine and neuter, as an adjective is; hic's are not ending patterns
@@ -264,12 +276,14 @@ FIX = {
 }
 # Other spellings a typed answer may use.
 ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid?": ["quis"],
-       "quī? quae? quod?": ["quī"], "nimis (or nimium)": ["nimis", "nimium"]}
+       "quī? quae? quod?": ["quī"], "nimis (or nimium)": ["nimis", "nimium"],
+       "neque, nec": ["neque", "nec"], "neque... neque, (or) nec… nec": ["neque... neque", "nec... nec"]}
 # Words that are one word in two entries: never each other's wrong choice.
 SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"), ("vīcīnus", "vīcīna"),
               ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"),
               ("et", "et... et"), ("sub", "sub"), ("ūnus", "ūnus"), ("locus", "loca"), ("locus", "locī"), ("loca", "locī"),
-              ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod")]
+              ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod"),
+              ("neque", "neque... neque")]
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
@@ -351,7 +365,7 @@ def main():
                 if rep:
                     w["repeats"] = int(rep[0][len("repeatsChapter"):])
                 if e["category"] == "noun":
-                    w["g"] = e.get("gender", "")
+                    w["g"] = e.get("gender", "").replace("m/f", "m and f")   # nēmō, cīvis: either gender
                     if e.get("genitive"):
                         w["gen"] = e["genitive"]
                     w["decl"] = e.get("declension", "")

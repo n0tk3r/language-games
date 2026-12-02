@@ -425,6 +425,59 @@ charts.append(verb_chart("c10-imperative", 10, "agō, audiō, capiō: imperative
                          AAC, [("Imperative", ipi, IMPV), ("Infinitive", ipi, INFA)],
                          note="audiō keeps its ī: audī, audīte, audīre. capiō goes like agō here: cape, capite, capere."))
 
+# ---- chapter 11: ego and tū; is, ea, id; īdem, eadem, idem
+tpers = T("Personal pronouns (Ch. 11)")
+tis = T("is, ea, id")
+CASE_LAB = {k: (l, n) for k, l, n in CASES}
+def word_rows(block, cols_forms, src):
+    """rows of whole words, one column per {(block, label): form}; "nostrum / nostrī": nostrum, with nostrī right too"""
+    rows = []
+    for key in ("nom", "gen", "dat", "acc", "abl"):
+        lab, name = CASE_LAB[key]
+        cells = []
+        for forms in cols_forms:
+            parts = [x.strip() for x in forms[(block, lab)].split("/")]
+            cells.append(cell(parts[0], src, stem="", alts=parts[1:] or None))
+        rows.append({"k": key + ("s" if block == "Singular" else "p"), "label": lab,
+                     "name": name + (" singular" if block == "Singular" else " plural"), "cells": cells})
+    return rows
+p1, p2 = col(tpers, "1st person"), col(tpers, "2nd person")
+charts.append({"id": "c11-ego-tu", "ch": 11, "kind": "pronoun", "title": "ego and tū", "sub": "The personal pronouns: I, we; you",
+               "blocks": [{"label": "Singular", "cols": [{"w": "ego", "entry": "ego, meī", "gloss": "I"}, {"w": "tū", "entry": "tū, tuī", "gloss": "you"}],
+                           "rows": word_rows("Singular", [p1, p2], REF)},
+                          {"label": "Plural", "cols": [{"w": "nōs", "entry": "nōs, nostrum", "gloss": "we"}, {"w": "vōs", "entry": "vōs, vestrum", "gloss": "you (pl.)"}],
+                           "rows": word_rows("Plural", [p1, p2], REF)}],
+               "note": "These genitives never mean my or your: for that, use meus, tuus, noster, vester. nostrum, vestrum: of us, of you (ūnus nostrum, one of us)."})
+def set_alts(c, block, k, ci, alts):
+    b = [x for x in c["blocks"] if x["label"] == block][0]
+    r = [x for x in b["rows"] if x["k"] == k][0]
+    r["cells"][ci]["alts"] = alts
+is_f = gcols(tis)
+assert is_f["M."][("Plural", "Nom.")] == "eī (iī)", is_f["M."][("Plural", "Nom.")]
+is_f["M."][("Plural", "Nom.")] = "eī"
+IS_COLS = [("M.", "is", "he; this, that"), ("F.", "ea", "she; this, that"), ("N.", "id", "it; this, that")]
+charts.append(gender_chart("c11-is-ea-id", 11, "pronoun", "is, ea, id", "He, she, it; as an adjective, this or that (ea fēmina, this woman)",
+    IS_COLS, is_f, {"M.": "", "F.": "", "N.": ""}, REF,
+    note="eius means his, her, its; eōrum, eārum their. They follow the owner, not the thing owned: eius vīta, his life."))
+set_alts(charts[-1], "Plural", "nomp", 0, ["iī"])
+line = [l for l in sec.split("\n") if l.startswith("īdem, eadem, idem")][0]
+assert "is, ea, id plus -dem" in line and "eundem, eandem, eōrundem, eārundem" in line, line
+def dem(f):
+    """is, ea, id + -dem: is becomes īdem, id idem, and m before d becomes n (eundem)"""
+    if f == "is":
+        return "īdem"
+    if f == "id":
+        return "idem"
+    return (f[:-1] + "n" if f.endswith("m") else f) + "dem"
+idem_f = {g: {k: dem(v) for k, v in fs.items()} for g, fs in is_f.items()}
+charts.append(gender_chart("c11-idem", 11, "pronoun", "īdem, eadem, idem", "The same: is, ea, id with -dem",
+    [("M.", "īdem", "the same"), ("F.", "eadem", "the same"), ("N.", "idem", "the same")], idem_f, {"M.": "", "F.": "", "N.": ""}, PAT,
+    note="Before -dem, m becomes n: eundem, eandem, eōrundem, eārundem. Mind the long marks: īdem is masculine, idem neuter."))
+set_alts(charts[-1], "Plural", "nomp", 0, ["īdem"])
+for _k in ("datp", "ablp"):
+    for _ci in range(3):
+        set_alts(charts[-1], "Plural", _k, _ci, ["īsdem"])
+
 # ---- chapter 18: laudō and moneō, present system passive
 pp = T("Present passive (Ch. 18, 21)")
 ip = T("Imperfect passive (Ch. 18, 21)")
@@ -631,7 +684,7 @@ charts.append(cmp_chart("c27-errimus", 27, "-errimus and -illimus", "Adjectives 
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 11)) | set(range(18, 23))
+PUBLISHED = set(range(1, 12)) | set(range(18, 23))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

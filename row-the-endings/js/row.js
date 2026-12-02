@@ -1152,7 +1152,9 @@
     if (!G || G.kind !== "chart" || G.busy || G.done) { return; }
     var b = G.plan.ask[G.i], tiles = G.plan.banks[b.ck] || [], tile = tiles[i];
     if (!tile) { return; }
-    if (L.judgeTile(b, tile)) { right(b, btn, null); } else { wrong(b, btn, null); }
+    if (!L.judgeTile(b, tile)) { wrong(b, btn, null); return; }
+    if (tile.e === b.e) { right(b, btn, null); return; }
+    msg(""); right(b, btn, b.s + tile.e);                   /* another right answer (īdem for eīdem): the box shows it */
   }
   function onTyped() {
     if (!G || G.kind !== "chart" || G.busy || G.done) { return; }

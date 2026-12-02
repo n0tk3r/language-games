@@ -503,6 +503,7 @@ td.box {
   td.box { height: 27px; }
   .chh-e { font-size: 13.5px; }
   .rv-side .tiles { gap: 6px; }
+  .rv-side .tiles:not(.four) .tile { padding: 4px 8px 5px; font-size: 20px; }   /* īdem's bank of ten whole words in 3 rows */
   .rc td.box { height: 22px; }                     /* the called box's chart: blank boxes, a little lower */
   .rc .rv-side { gap: 6px; }
   .rc-q { font-size: 17.5px; }

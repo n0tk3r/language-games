@@ -470,6 +470,8 @@
           late: []
         };
         avoid = avoid.filter(function (x) { return x !== w.hw; }).concat([right]);
+      } else if (w.wrong && w.wrong.gen) {
+        c = { look: w.wrong.gen.slice(), rest: [], late: [] };     /* nēmō, nūllīus: a genitive no ending pattern gives */
       } else {
         c = genCands(w.hw, right, w.plural, w.decl);
       }
