@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 18, 19, 20, 21, 22}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -188,12 +188,18 @@ DER = {
     "cārus": "caress, charity, cherish", "quod": "", "neque": "", "neque... neque": "", "autem": "",
     "bene": "benefit, benevolent, benediction", "etiam": "", "intellegō": "intellect, intelligent, intelligence",
     "mittō": "missile, mission, admit, commit, permit, transmit", "sentiō": "sense, sentiment, consent, resent",
+    # chapter 12
+    "adulēscēns": "adolescent, adolescence", "annus": "annual, anniversary, perennial, millennium", "Asia": "",
+    "Caesar": "kaiser, czar", "māter": "maternal, maternity, matron", "medicus": "medic, medical, medicine",
+    "pater": "paternal, patron, patrician", "patientia": "patience, patient", "prīncipium": "principle",
+    "acerbus": "acerbity, exacerbate", "prō": "pro- (in words like provide, protect)", "diū": "", "nūper": "", "āmittō": "",
+    "cadō": "cadence, accident, casual, occasion", "creō": "create, creature, recreation, procreate",
 }
 
 # The case each preposition takes (Wheelock lists it in the vocabulary), and causā with its genitive.
 TAKES = {
     "sine": "abl", "dē": "abl", "in": "abl", "propter": "acc", "post": "acc", "ad": "acc", "ex": "abl",
-    "contrā": "acc", "ultrā": "acc", "prae": "abl", "causā": "gen", "cum": "abl",
+    "contrā": "acc", "ultrā": "acc", "prae": "abl", "causā": "gen", "cum": "abl", "prō": "abl",
 }
 # sub takes both, with a different meaning for each; the two source cards split it.
 SUB = {"sub (+abl., with verbs of rest)": "abl", "sub (+acc., with verbs of motion)": "acc"}
@@ -263,6 +269,9 @@ FIX = {
     ("9", "nōn sōlum… sed etiam"): {"pos": "conjunction", "as": "conjunction (correlative)", "drill": True},
     ("11", "is"): {"mean": "this, that; he, she, it",   # the source card lost its comma
                    "forms": ["ea", "id"], "wrong": {"f0": ["eam", "eae", "eā", "eius"], "f1": ["eum", "eō", "eī", "eōs"]}},
+    ("12", "adulēscēns"): {"lat": "adulēscēns, adulēscentis, m. and f.", "g": "m and f"},   # young man or woman
+    ("12", "creō"): {"mean": "create"},
+    ("12", "medicus"): {"lat": "medicus, medicī (m.), and medica, medicae (f.)"},   # "; or medica" read as the headword "or medica"
     ("11", "sentiō"): {"mean": "feel, perceive, think, experience"},   # Wheelock's four; "sense" is a derivative
     ("11", "nēmō"): {"lat": "nēmō, nūllīus, nēminī, nēminem, nūllō or nūllā, m. or f.",   # "(or)" read as another headword
                      "wrong": {"gen": ["nēminis", "nēmōnis", "nūllī"]}},
@@ -380,6 +389,9 @@ def main():
                     if hw == "paucī":
                         w["type"] = "1st/2nd declension, plural"
                 t = SUB.get(lat) or TAKES.get(hw)
+                if not t and e["category"] == "preposition":   # "per (+acc.)": the entry prints the case
+                    m = re.search(r"\(\+\s*(acc|abl|gen|dat)\.\)", lat)
+                    t = m.group(1) if m else None
                 if t and (e["category"] == "preposition" or hw in ("ultrā", "causā")):
                     w["takes"] = t
                 if lat in ALT:

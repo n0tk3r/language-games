@@ -478,6 +478,64 @@ for _k in ("datp", "ablp"):
     for _ci in range(3):
         set_alts(charts[-1], "Plural", _k, _ci, ["īsdem"])
 
+# ---- chapter 12: the perfect active system of every verb, with sum and possum; a synopsis
+tperf = T("Perfect (Ch. 12)")
+tplpf = T("Pluperfect (Ch. 12)")
+tfpf = T("Future perfect (Ch. 12)")
+line12 = [l for l in sec.split("\n") if l.startswith("An alternative 3rd person plural ending -ēre")][0]
+assert "(laudāvēre)" in line12, line12
+PERF_STEM = {"laudō": "laudāv", "moneō": "monu", "agō": "ēg", "audiō": "audīv", "capiō": "cēp"}
+PERF_EN = {"laudō": ("praised", "praised"), "moneō": ("warned", "warned"), "agō": ("led", "led"), "audiō": ("heard", "heard"), "capiō": ("took", "taken")}
+PERF_NOTE = {
+    "laudō": "Stem: the 3rd principal part without -ī (laudāvī, laudāv-). Pluperfect: + eram, erās; future perfect: + erō, eris, but -erint.",
+    "moneō": "monuī gives the stem monu-: the u belongs to the stem. monuistī, monueram, monuerō.",
+    "agō": "agō's perfect stem is ēg- (ēgī). Learn the 3rd principal part; the endings are the same as laudō's.",
+    "audiō": "audīvī gives the stem audīv-, with its long ī: audīvistī, audīveram, audīverō.",
+    "capiō": "capiō's perfect stem is cēp- (cēpī): the i is gone and the a becomes ē. cēpit, he took; cēperat, he had taken.",
+}
+def perf_alt(c, stem):
+    """the perfect's other 3rd person plural, -ēre (laudāvēre), is right too"""
+    r = [x for x in c["blocks"][0]["rows"] if x["k"] == "3p"][0]
+    r["cells"][0]["alts"] = [stem + "ēre"]
+for v in ["laudō", "moneō", "agō", "audiō", "capiō"]:
+    st, (pt, pp) = PERF_STEM[v], PERF_EN[v]
+    f = {"perfect": vcol(tperf, VCOLS[v][0]), "pluperfect": vcol(tplpf, VCOLS[v][0]), "future perfect": vcol(tfpf, VCOLS[v][0])}
+    charts.append(tense_chart("c12-" + {"laudō": "laudo", "moneō": "moneo", "agō": "ago", "audiō": "audio", "capiō": "capio"}[v],
+        12, v + ": the perfect system", VCOLS[v][2] + ": perfect, pluperfect, future perfect", "Active",
+        [("perfect", f["perfect"]["Sg. 1"], "I " + pt + ", have " + pp), ("pluperfect", f["pluperfect"]["Sg. 1"], "I had " + pp),
+         ("future perfect", f["future perfect"]["Sg. 1"], "I shall have " + pp)],
+        f, {"perfect": st, "pluperfect": st, "future perfect": st}, note=PERF_NOTE[v]))
+    perf_alt(charts[-1], st)
+# sum and possum: the perfect is in the curriculum's tables; the pluperfect and future perfect are built from it
+SUM_PF = {"sum": (tsum, "fu", "sum, esse, fuī, futūrum", [("perfect", "fuī", "I was, have been"), ("pluperfect", "fueram", "I had been"), ("future perfect", "fuerō", "I shall have been")],
+                  "sum is regular in the perfect system: the stem fu- with the same endings. fuerat, he had been."),
+          "possum": (tpos, "potu", "possum, posse, potuī", [("perfect", "potuī", "I was able, could"), ("pluperfect", "potueram", "I had been able"), ("future perfect", "potuerō", "I shall have been able")],
+                     "possum's perfect stem is potu- (potuī), with the same endings: potuit, he could; potuerat, he had been able.")}
+lp = vcol(tperf, L)
+for v, (tt, st, entry, cols, note) in SUM_PF.items():
+    pf = vcol(tt, "Perfect")
+    assert pf["Sg. 1"] == st + "ī", pf
+    f = {"perfect": pf,
+         "pluperfect": {r: st + x[len("laudāv"):] for r, x in vcol(tplpf, L).items()},
+         "future perfect": {r: st + x[len("laudāv"):] for r, x in vcol(tfpf, L).items()}}
+    assert all(lp[r][len("laudāv"):] == pf[r][len(st):] for r in lp), (v, pf)
+    charts.append(tense_chart("c12-" + v, 12, v + ": the perfect system", entry + ": perfect, pluperfect, future perfect", "Active",
+        cols, f, {"perfect": st, "pluperfect": st, "future perfect": st}, note=note))
+    for c_i, src in ((0, REF), (1, PAT), (2, PAT)):
+        for r in charts[-1]["blocks"][0]["rows"]:
+            r["cells"][c_i]["src"] = src
+    perf_alt(charts[-1], st)
+# a synopsis: one person through the six tenses, in the order of the book's synopsis
+SYN = [("pres", "Pres.", "present", pres), ("fut", "Fut.", "future", fut), ("impf", "Impf.", "imperfect", impf),
+       ("perf", "Perf.", "perfect", tperf), ("fpf", "F. perf.", "future perfect", tfpf), ("plpf", "Plupf.", "pluperfect", tplpf)]
+SYNV = ["laudō", "agō", "audiō"]
+charts.append({"id": "c12-synopsis", "ch": 12, "kind": "verb", "title": "A synopsis: laudō, agō, audiō",
+               "sub": "One person, the 3rd singular, through all six tenses",
+               "blocks": [{"label": "Third person singular", "cols": [{"w": v, "entry": VCOLS[v][2], "gloss": VCOLS[v][3]} for v in SYNV],
+                           "rows": [{"k": k, "label": lab, "name": name, "cells": [cell(vcol(t, VCOLS[v][0])["Sg. 3"], REF, stem="") for v in SYNV]}
+                                    for k, lab, name, t in SYN]}],
+               "note": "The present system comes from the 2nd principal part (laudāre), the perfect system from the 3rd (laudāvī)."})
+
 # ---- chapter 18: laudō and moneō, present system passive
 pp = T("Present passive (Ch. 18, 21)")
 ip = T("Imperfect passive (Ch. 18, 21)")
@@ -684,7 +742,7 @@ charts.append(cmp_chart("c27-errimus", 27, "-errimus and -illimus", "Adjectives 
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 12)) | set(range(18, 23))
+PUBLISHED = set(range(1, 13)) | set(range(18, 23))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

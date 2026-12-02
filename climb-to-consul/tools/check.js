@@ -55,6 +55,8 @@ const REVIEWED = {
   "09-alii-alii|13-olim": "some… others / once, some day: different",
   "10-fugio|11-mitto": "go into exile / send, let go: different",
   "11-mitto|17-admitto": "send, let go / admit, let in: different",
+  "12-amitto|17-admitto": "lose, let go / admit, let in: different",
+  "12-diu|13-olim": "for a long time / long ago: different",
   "10-fugio|12-amitto": "go into exile / lose, let go: different"
 };
 function pairKey(a, b) { return [a, b].sort().join("|"); }
@@ -151,7 +153,8 @@ ok(L.playChapter(W, { grade: 6, chapter: 5 }) === 5, "grade 6 chapter 5 plays ch
 ok(L.behind(W, { grade: 6, chapter: 5 }) === false, "grade 6 chapter 5 has its words");
 ok(L.playChapter(W, { grade: 8, chapter: 25 }) === 22 && L.behind(W, { grade: 8, chapter: 25 }) === true, "grade 8 chapter 25 plays up to chapter 22 and is told the words are on their way");
 ok(L.playChapter(W, { grade: 7, chapter: 9 }) === 9 && L.inPlay(W, { grade: 7, chapter: 9 }).every((w) => w.ch === 9) && L.inPlay(W, { grade: 7, chapter: 9 }).length > 0, "grade 7 on chapter 9 climbs chapter 9's words, and no Latin IA word");
-ok(L.playChapter(W, { grade: 7, chapter: 12 }) === 11 && L.behind(W, { grade: 7, chapter: 12 }) === true, "grade 7 on chapter 12 climbs up to chapter 11 and is told chapter 12 is on its way");
+ok(L.playChapter(W, { grade: 7, chapter: 13 }) === 12 && L.behind(W, { grade: 7, chapter: 13 }) === true, "grade 7 on chapter 13 climbs up to chapter 12 and is told chapter 13 is on its way");
+ok(L.playChapter(W, { grade: 7, chapter: 12 }) === 12 && L.behind(W, { grade: 7, chapter: 12 }) === false && L.inPlay(W, { grade: 7, chapter: 12 }).some((w) => w.ch === 12), "grade 7 on chapter 12 climbs chapter 12");
 ok(L.inPlay(W, { grade: 7, chapter: 11 }).every((w) => w.ch >= 9 && w.ch <= 11) && [9, 10, 11].every((c) => L.inPlay(W, { grade: 7, chapter: 11 }).some((w) => w.ch === c)), "grade 7 on chapter 11 climbs chapters 9, 10 and 11");
 ok(L.inPlay(W, { grade: 7, chapter: 10 }).every((w) => w.ch === 9 || w.ch === 10) && L.inPlay(W, { grade: 7, chapter: 10 }).some((w) => w.ch === 9), "grade 7 on chapter 10 climbs chapters 9 and 10");
 /* a class still on an earlier chapter: the words follow the chapter's course */
@@ -168,14 +171,14 @@ ok(JSON.stringify(L.inPlay(W, { grade: 6, chapter: 20 }).map((w) => w.id)) === J
 ok(L.inPlay(W, { grade: 6, chapter: 20 }).every((w) => w.ch >= 18 && w.ch <= 20), "grade 6 on chapter 20 never meets a Latin IA word");
 ok(L.playChapter(W, { grade: 6, chapter: 25 }) === 22 && L.behind(W, { grade: 6, chapter: 25 }) === true, "grade 6 on chapter 25 climbs up to chapter 22, and is told chapter 25 is on its way");
 ok(!L.canPlay(W, { grade: 8, chapter: 33 }) && !L.canPlay(W, { grade: 9, chapter: 28 }) && !L.canPlay(W, { grade: 6, chapter: 33 }), "Latin III has nothing to climb yet, for any grade");
-ok(L.canPlay(W, { grade: 6, chapter: 12 }) && L.canPlay(W, { grade: 7, chapter: 9 }) && L.playChapter(W, { grade: 6, chapter: 12 }) === 11, "Latin IB can be climbed from chapter 9, for any grade");
+ok(L.canPlay(W, { grade: 6, chapter: 12 }) && L.canPlay(W, { grade: 7, chapter: 9 }) && L.playChapter(W, { grade: 6, chapter: 12 }) === 12, "Latin IB can be climbed from chapter 9, for any grade");
 ok(L.canPlay(W, { grade: 7, chapter: 3 }) && L.canPlay(W, { grade: 9, chapter: 21 }), "a 7th grader on chapter 3 and a 9th grader on chapter 21 can climb");
 ok(L.roll(W, { grade: 6, chapter: 20 }, L.fresh(), "grade").map((x) => x.ch).join() === "18,19,20,21,22,23,24,25,26,27", "the Senate roll of grade 6 on chapter 20 is Latin II's whole course");
 ok(JSON.stringify(L.inPlay(W, { grade: 8, chapter: 2 }).map((w) => w.id)) === JSON.stringify(L.inPlay(W, { grade: 6, chapter: 2 }).map((w) => w.id)), "grade 8 on chapter 2 climbs what grade 6 on chapter 2 climbs");
 ok(L.playChapter(W, { grade: 8, chapter: 5 }) === 5 && L.behind(W, { grade: 8, chapter: 5 }) === false, "grade 8 on chapter 5 climbs Latin IA's words up to chapter 5");
-ok(L.playChapter(W, { grade: 8, chapter: 12 }) === 11 && L.inPlay(W, { grade: 8, chapter: 12 }).every((w) => w.ch >= 9 && w.ch <= 11), "grade 8 on chapter 12 climbs Latin IB's chapters 9 to 11");
+ok(L.playChapter(W, { grade: 8, chapter: 12 }) === 12 && L.inPlay(W, { grade: 8, chapter: 12 }).every((w) => w.ch >= 9 && w.ch <= 12), "grade 8 on chapter 12 climbs Latin IB's chapters 9 to 12");
 ok(L.inPlay(W, { grade: 8, chapter: 3 }).every((w) => w.ch <= 3), "grade 8 on chapter 3 never meets a Latin II word");
-[6, 7, 8, 9].forEach((g) => ok(JSON.stringify(L.readyUpTo(W, g)) === JSON.stringify([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 18, 19, 20, 21, 22]), `the files marks for grade ${g} hold every ready chapter, 1 to 11 and 18 to 22 (earlier and later chapters too)`));
+[6, 7, 8, 9].forEach((g) => ok(JSON.stringify(L.readyUpTo(W, g)) === JSON.stringify([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 18, 19, 20, 21, 22]), `the files marks for grade ${g} hold every ready chapter, 1 to 12 and 18 to 22 (earlier and later chapters too)`));
 /* every ask is unique within its part of speech in the grade, so the typed Consul answer is one word */
 [6, 7, 8].forEach((g) => {
   const seen = {};
