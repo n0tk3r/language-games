@@ -317,9 +317,9 @@
       <div class="info">
         <p class="tab">Latin · noun cases</p>
         <h2>Case Detective</h2>
-        <p class="desc">Every noun has a job. Help Inspector Cāsus figure out who does it, who gets it, and whose it is. Then crack the sneaky <span class="ae">-ae</span> ending.</p>
+        <p class="desc">Every noun has a job. Help Inspector Cāsus figure out who does it, who gets it, and whose it is. Then crack the sneaky <span class="ae">-ae</span> ending. Verbs leave clues too: who acts, and when.</p>
         <p class="play"><a class="btn cover" href="case-detective/index.html">Play<span class="vh"> Case Detective</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        <p class="course" id="cd-course">Wheelock’s Latin · case files for chapters 2 and 3 (Latin IA) and 18 and 20 (Latin II), and an “Every noun” file in each chapter from 2 to 27</p>
+        <p class="course" id="cd-course">Wheelock’s Latin · case files for chapters 1 to 5 (Latin IA) and 18, 20 and 22 (Latin II), an “Every noun” file in each chapter from 2 to 40, and an “Every verb” file in chapters 1, 4 and 5</p>
         <p class="src"><a href="case-detective/sources.html">Sources for parents</a></p>
       </div>
     </li>
@@ -550,21 +550,36 @@
      "Every noun" file in each chapter of that course from its first (2 in Latin IA) up to the class's (Latin IB and
      Latin III have those alone), whichever grade the player is in. Without courses.js: the 6th grade's old line.
      "" for a grade that cannot play. */
+  /* (2.6) what a chapter's case files are about, where it is not the jobs of the cases (the units of chapters 1, 4
+     and 5 are on verbs, sum and adjectives), and the chapters with an "Every verb" file (js/verbdrill.js, FILES) */
+  var CD_ABOUT = { 1: "on verbs", 4: "on sum, neuter nouns and adjectives", 5: "on verbs and nouns" }, CD_VERB_FILES = [1, 4, 5];
+  function cdAbout(c) { return CD_ABOUT[c] || "on the jobs of the cases"; }
+  function cdDrills(c) {
+    var n = c >= 2, v = CD_VERB_FILES.indexOf(c) >= 0;
+    return n && v ? "an “Every noun” and an “Every verb” file" : v ? "an “Every verb” file" : n ? "an “Every noun” file" : "";
+  }
   function cdWhat(p) {
-    var C = window.CD_COURSES, ch = +p.chapter, co = null, units, before;
+    var C = window.CD_COURSES, ch = +p.chapter, co = null, units, before, d;
     if (!gradeOk(p)) { return ""; }
     try { co = L && typeof L.courseOf === "function" ? L.courseOf(ch) : null; } catch (e) { co = null; }
     if (!C || !Array.isArray(C.units) || !co) { return courseGrade(p) === 6 ? "a case file on the jobs of the cases" : ""; }
     units = C.units.map(function (u) { return +(u && u.chapter); }).filter(function (c) { return c >= co.first && c <= co.last; }).sort(function (a, b) { return a - b; });
     before = units.filter(function (c) { return c < ch; });
-    if (units.indexOf(ch) >= 0) { return "chapter " + ch + "’s case files on the jobs of the cases"; }
-    if (!before.length && units.length) { return "chapter " + units[0] + "’s case files on the jobs of the cases"; }
-    return "chapter " + ch + "’s “Every noun” file" + (before.length ? ", and the case files before it" : "");
+    if (units.indexOf(ch) >= 0) { d = cdDrills(ch); return "chapter " + ch + "’s case files " + cdAbout(ch) + (d ? ", and its " + (d === "an “Every noun” and an “Every verb” file" ? "“Every noun” and “Every verb” files" : d.replace(/^an /, "")) : ""); }
+    if (!before.length && units.length) { return "chapter " + units[0] + "’s case files " + cdAbout(units[0]); }
+    d = cdDrills(ch);
+    return "chapter " + ch + "’s " + (d === "an “Every noun” and an “Every verb” file" ? "“Every noun” and “Every verb” files" : d.replace(/^an /, "")) + (before.length ? ", and the case files before it" : "");
   }
-  /* Case Detective's card line, from its courses.js and the players' rule: the chapters with case files, by course,
-     and the chapters with an "Every noun" file, from 2 to the last chapter a player may be on (27 while 7th and 9th
-     grade and the later chapters are still to come, 40 after). Without them, the line as written in the page. */
+  /* Case Detective's card line, from its courses.js and the players' rule: the chapters with case files, by course
+     (a run of three chapters or more as "1 to 5"), the chapters with an "Every noun" file, from 2 to the last
+     chapter a player may be on (27 while 7th and 9th grade and the later chapters are still to come, 40 after), and
+     (2.6) the chapters with an "Every verb" file. Without them, the line as written in the page. */
   function andList(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+  function runs(a) {
+    var out = [], i = 0, j;
+    while (i < a.length) { j = i; while (j + 1 < a.length && a[j + 1] === a[j] + 1) { j++; } if (j - i >= 2) { out.push(a[i] + " to " + a[j]); } else { for (var k = i; k <= j; k++) { out.push(String(a[k])); } } i = j + 1; }
+    return andList(out);
+  }
   (function cdCourse() {
     var el = $("cd-course"), C = window.CD_COURSES, by = {}, order = [], hi = 0;
     if (!el || !L || !C || !Array.isArray(C.units) || typeof L.courseOf !== "function") { return; }
@@ -580,8 +595,8 @@
         for (var c = 40; c > hi; c--) { if (L.inGrade(g.grade, c)) { hi = c; break; } }
       });
       if (!order.length || hi < 2) { return; }
-      el.textContent = "Wheelock’s Latin · case files for chapters " + andList(order.map(function (k) { return andList(by[k]) + " (" + k + ")"; })) +
-        ", and an “Every noun” file in each chapter from 2 to " + hi;
+      el.textContent = "Wheelock’s Latin · case files for chapters " + andList(order.map(function (k) { return runs(by[k]) + " (" + k + ")"; })) +
+        ", an “Every noun” file in each chapter from 2 to " + hi + ", and an “Every verb” file in chapters " + andList(CD_VERB_FILES.map(String));
     } catch (e) { /* the line as written */ }
   })();
   function plain(name) { return String(name == null ? "" : name).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, ""); }

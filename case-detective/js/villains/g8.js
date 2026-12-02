@@ -154,3 +154,82 @@ window.CD_VILLAINS.lettice = {
     }
   }
 };
+(window.CD_VILLAINS = window.CD_VILLAINS || {}).nettie = {
+  name: "Nettie Purlwise",
+  short: "N. Purlwise",
+  alias: "The Midday Knitter",
+  aliasMid: "the Midday Knitter",
+  trade: "knitter of St Martin’s Lane",
+  caseTitle: "The Case of the Knitted Lions",
+  place: "Trafalgar Square",
+  hook: "Someone is knitting scarves for the statues of London.",
+  card: { say: "<i>Mediō diē!</i>", en: "At midday!", drawn: "A little ball of wool" },
+  trick: "She bought up all the wool in the shops and knitted scarves for the statues, even the lions, one every day at noon.",
+  rule: "Fifth-declension nouns like <i>rēs</i> and <i>diēs</i> wear an <b>e</b> in every ending, and <i>in</i> with the ablative tells where.",
+  after: "Nettie Purlwise now runs a knitting circle above the wool shop. Its scarves go to people who are cold.",
+  opening: [
+    { mood: "wave", say: "Detective! Come quickly. Something odd is happening in Trafalgar Square." },
+    { mood: "point", show: "sign", sign: "<i>Mediō diē!</i>",
+      say: "Every day at noon, a statue turns up in a knitted scarf, even the lions! Each scarf has a tag: <i>Mediō diē!</i> “At midday!”" },
+    { mood: "oops", say: "And all over London, the wool shops have run out of wool." },
+    { mood: "think", say: "<i>Diē</i> is a form of <i>diēs</i>, “day”. It is a noun of the fifth declension. Her tags will lead us to her." },
+    { mood: "search", show: "card", say: "Our rogue left a card: “<i>Mediō diē!</i> The Midday Knitter.”" }
+  ],
+  leads: {
+    "c22-fifth": {
+      leadIn: "Every tag says <i>Mediō diē!</i> <i>Diēs</i> is a fifth-declension noun. Let’s learn its endings.",
+      clue: "Evidence! A tag on a lion’s scarf: <i>Mediō diē</i>, “at midday”. It is tied on with cream wool.",
+      icon: "scarf-tag", alt: "a knitted scarf with a tag"
+    },
+    "c22-nouns": {
+      leadIn: "A knitter counts every stitch. Let’s count every noun, ten at a time.",
+      clue: "Evidence! A wooden knitting needle by Nelson’s Column, with three stitches still on it.",
+      icon: "knitting-needle", alt: "a knitting needle with three stitches on it"
+    },
+    "c22-where": {
+      leadIn: "Where does each scarf turn up, and where does the knitter come from? Let’s follow the little words.",
+      clue: "Evidence! A trail of cream wool, from the lions all the way to St Martin’s Lane.",
+      icon: "wool-trail", alt: "a trail of cream wool"
+    },
+    "c22-final": {
+      leadIn: "Her last tags hold all eight ablative jobs, each with a fifth-declension noun. Read each sentence whole.",
+      clue: "Evidence! A slip from the wool shop in St Martin’s Lane. All its wool was sold to the lady upstairs.",
+      icon: "wool-slip", alt: "a slip from the wool shop"
+    }
+  },
+  door: "That’s every lamp! The Midday Knitter lives above the wool shop in St Martin’s Lane. Let’s knock.",
+  finale: {
+    door: "wool-shop", sign: "Wool Shop",
+    knock: "Her rooms are above the wool shop. The Midday Knitter is at home, knitting. Ready, detective?",
+    open: "Good evening, Inspector! Do come in. Mind the wool.",
+    named: "The Midday Knitter, I presume. You are Nettie Purlwise, knitter of St Martin’s Lane!",
+    answer: "Guilty, dear. But the lions looked so cold.",
+    clues: "A midday tag. A knitting needle. A trail of cream wool. A slip from the wool shop. All the evidence points to you.",
+    constable: "Evening, Inspector! Is this the lady with the knitting?",
+    step: [
+      { who: "rogue", say: "Oh, the poor horses look cold! I knitted them a scarf." },
+      { who: "bearded", say: "They say thank you, ma’am." }
+    ],
+    van: [
+      { who: "rogue", say: "Same time tomorrow? <i>Mediō diē!</i>" },
+      { who: "tall", say: "Not tomorrow, ma’am." }
+    ],
+    closing: "The wool shops will fill up again. And the lions will have to keep warm in their own manes.",
+    gag: "scarf",
+    see: {
+      open: "A silver-haired lady in a little bonnet and a cream shawl stands in the doorway, a knitting bag on her arm.",
+      step: "She holds up a long green scarf for the van’s two horses. They look pleased."
+    }
+  },
+  art: {
+    build: "slim", head: "round", hair: "coil", hat: "bonnet",
+    top: "shawl-dress", neck: "band", legs: "skirt-bustle", boots: "ankle", prop: "knit-bag", wave: "scarf",
+    face: { nose: "button", brows: "flat", mouth: "smile" },
+    accentOn: "prop",
+    colors: {
+      coat: "#6e4a33", dress: "#7a5439", shawl: "#efe3c6", cuff: "#efe3c6", glove: "#efe3c6", tips: "#f3caa5",
+      hat: "#5a3b2a", band: "#7b5a3e", frill: "#f6eedc", bag: "#6f8f6a", scarf: "#5f8a3a",
+      accent: "#c1272d", skin: "#f3caa5", hair: "#d8d5ce", boots: "#3d2a1f"
+    }
+  }
+};
