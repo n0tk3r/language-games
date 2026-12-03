@@ -1246,10 +1246,53 @@ charts.append({"id": "c32-volo-infinitives", "ch": 32, "kind": "verb", "title": 
                               {"k": "impp", "label": "Pl.", "name": "imperative plural", "cells": [ww("nōlīte")]}]}],
                "note": "A negative command: nōlī (to one person) or nōlīte (to more) with an infinitive. nōlī discēdere, don't leave! nōlīte timēre, don't be afraid! volō and mālō have no imperative. volēns, willing (gen. volentis); nōlēns, unwilling (gen. nōlentis); mālō has no participle."})
 
+# chapter 33: conditions. Wheelock gives no new forms: the six kinds of conditional sentence, a verb in the protasis (the
+# sī clause) and one in the apodosis (the conclusion). Each form is read from the tense tables of laudō, agō, capiō and
+# sum, on the stems of the sentence's own verbs (agō's ag-/ēg- become dīc-/dīx-), so every ending is the table's.
+tfpf_ = tfpf
+def cond_forms(model, reflab, pres, perf):
+    st, pst = {L: ("laud", "laudāv"), A: ("ag", "ēg"), C: ("cap", "cēp")}[model]
+    def sw(t, old, new):
+        f = vcol(t, model)[reflab]
+        assert f.startswith(old), (f, old)
+        return new + f[len(old):]
+    return {"pres": sw(PRA, st, pres), "impf": sw(IMA, st, pres), "fut": sw(FUA, st, pres), "perf": sw(tperf, pst, perf),
+            "fpf": sw(tfpf_, pst, perf), "psubj": sw(psa, st, pres), "isubj": sw(isa, st, pres), "plsubj": sw(pls, pst, perf)}
+SUM3 = dict(zip(["pres", "impf", "fut", "perf", "psubj", "isubj"], [c for b, r, c in tsum["rows"] if r == "Sg. 3"][0]))
+SUM3["plsubj"] = "fu" + vcol(pls, L)["Sg. 3"][len("laudāv"):]
+SUM3["fpf"] = "fu" + vcol(tfpf, L)["Sg. 3"][len("laudāv"):]
+assert [SUM3[k] for k in ("pres", "impf", "fut", "perf", "psubj", "isubj", "plsubj", "fpf")] == ["est", "erat", "erit", "fuit", "sit", "esset", "fuisset", "fuerit"], SUM3
+# (key, label, name, tense, other right answers in the protasis, in the apodosis)
+CONDS = [("sp", "Simple, pres.", "simple fact, present", "pres", [], []),
+         ("spa", "Simple, past", "simple fact, past", "perf", ["impf"], ["impf"]),
+         ("fmv", "Fut. more vivid", "future more vivid", "fut", ["fpf"], []),
+         ("flv", "Fut. less vivid", "future less vivid", "psubj", [], []),
+         ("ctp", "Contrary, pres.", "contrary to fact, present", "isubj", [], []),
+         ("ctpa", "Contrary, past", "contrary to fact, past", "plsubj", [], [])]
+def cond_chart(cid, title, sub, prot, apod, cols, note):
+    """the title's head (before the colon) is the sentence: a called box names it ("sī id facit, prūdēns est: Simple,
+    past protasis?"), so the three charts' boxes are never alike. prot, apod: the forms of the two verbs, {tense: form}; cols: ((entry, gloss), (entry, gloss))"""
+    rows = [{"k": k, "label": lab, "name": name,
+             "cells": [cell(prot[t], PAT, stem="", alts=[prot[a] for a in pa] or None), cell(apod[t], PAT, stem="", alts=[apod[a] for a in aa] or None)]}
+            for k, lab, name, t, pa, aa in CONDS]
+    return {"id": cid, "ch": 33, "kind": "verb", "title": title, "sub": sub,
+            "blocks": [{"label": "Conditions", "cols": [{"w": "protasis", "entry": cols[0][0], "gloss": cols[0][1]},
+                                                        {"w": "apodosis", "entry": cols[1][0], "gloss": cols[1][1]}], "rows": rows}],
+            "note": note}
+charts.append(cond_chart("c33-conditions-1", "sī id facit, prūdēns est: the six conditions", "Protasis: the sī clause; apodosis: the conclusion",
+    cond_forms(C, "Sg. 3", "fac", "fēc"), SUM3, (("sī id facit", "if he does this"), ("prūdēns est", "he is wise")),
+    "Indicative: what is, was or will be (sī id faciet, prūdēns erit). Subjunctive: sī id faciat, prūdēns sit, if he should do this, he would be wise."))
+charts.append(cond_chart("c33-conditions-2", "sī hoc dīcit, errat: the six conditions", "If he says this, he is mistaken",
+    cond_forms(A, "Sg. 3", "dīc", "dīx"), cond_forms(L, "Sg. 3", "err", "errāv"), (("sī hoc dīcit", "if he says this"), ("errat", "he is mistaken")),
+    "sī hoc dīcet, errābit: if he says this, he will be mistaken (English: a present; Latin: the future). nisi, if ... not, unless."))
+charts.append(cond_chart("c33-conditions-3", "sī hoc legis, discis: the six conditions", "If you read this, you learn: the 2nd person",
+    cond_forms(A, "Sg. 2", "leg", "lēg"), cond_forms(A, "Sg. 2", "disc", "didic"), (("sī hoc legis", "if you read this"), ("discis", "you learn")),
+    "Contrary to fact: the imperfect subjunctive is now (sī hoc legerēs, discerēs: if you were reading this, you would learn), the pluperfect is past."))
+
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 33))
+PUBLISHED = set(range(1, 34))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

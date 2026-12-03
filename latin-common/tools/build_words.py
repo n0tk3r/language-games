@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8, 9)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -199,6 +199,12 @@ DER = {
     "pār": "par, pair, peer, parity, disparity, compare", "pauper": "pauper, poor, poverty, impoverish", "dummodo": "",
     "mālō": "", "nōlō": "nolo contendere", "pateō": "patent, patently", "praebeō": "", "prōmittō": "promise, promissory, compromise",
     "volō": "volition, voluntary, volunteer, benevolent, malevolent",
+    # chapter 33
+    "initium": "initial, initiate, initiative", "ops": "", "opēs": "opulent, opulence", "philosophus": "philosopher",
+    "philosopha": "", "plēbs": "plebeian, plebiscite", "sāl": "salary, saline, salad, sauce, sausage",
+    "speculum": "speculum, speculate, speculation", "quis": "", "candidus": "candid, candidate, candor, incandescent",
+    "merus": "mere, merely", "suāvis": "suave, suavity", "-ve": "", "heu": "", "subitō": "sudden",
+    "recūsō": "recuse, recusant", "trādō": "tradition, traditional, traitor, treason",
     # chapter 9
     "locus": "local, locate, location, dislocate, allocate", "loca": "local, locale", "locī": "",
     "morbus": "morbid, morbidity", "studium": "study, studio, studious", "hic": "ad hoc", "ille": "", "iste": "",
@@ -326,6 +332,8 @@ ASK = {
     ("31", "cōnferō"): "bring together, compare; (with sē) go",
     ("31", "occidō"): "fall down, set (of the sun)",
     ("32", "dummodo"): "provided that, so long as",
+    ("33", "quis"): "anyone, anything (after sī, nisi)",
+    ("33", "-ve"): "or (an enclitic)",   # aut is "or" too: the enclitic is the one joined to a word
     ("32", "mālō"): "prefer, want (something) more",
     ("32", "nōlō"): "be unwilling, not wish",
     ("13", "per"): "through",
@@ -460,6 +468,9 @@ FIX = {
     ("32", "nōlō"): {"trick": True, "wrong": {"1": ["nōlēre", "nōlīre", "nōlāre"], "2": ["nōlāvī", "nōlēvī", "nōlīvī"]}},
     ("32", "mālō"): {"trick": True, "wrong": {"1": ["mālēre", "mālīre", "mālāre"], "2": ["mālāvī", "mālēvī", "mālīvī"]}},
     ("32", "pateō"): {"wrong": {"2": ["patāvī", "patēvī", "patīvī"]}},
+    ("33", "plēbs"): {"wrong": {"gen": ["plēbae", "plēbūs", "plēbōrum"]}},   # not plēbī or plēbeī: genitives of plēbēs (tribūnus plēbī)
+    ("33", "-ve"): {"lat": "-ve (enclitic)", "pos": "conjunction", "as": "conjunction, enclitic"},   # asked among the conjunctions, like -que
+    ("33", "quis"): {"mean": "(after sī, nisi, nē, num) anyone, anything; someone, something"},   # the card drops the macrons
 }
 # Sub-entries Wheelock prints inside an entry that the source list leaves out: (chapter, the entry they follow) ->
 # entries in the source's own shape. prīmā lūce is a noun phrase, asked like mēnsa secunda (meaning both ways, gender).
@@ -478,11 +489,12 @@ ADD = {
 # Other spellings a typed answer may use.
 ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid?": ["quis"],
        "quī? quae? quod?": ["quī"], "nimis (or nimium)": ["nimis", "nimium"],
-       "neque, nec": ["neque", "nec"], "per- (prefix)": ["per-", "per"], "ā / ab (+abl.)": ["ā", "ab"], "neque... neque, (or) nec… nec": ["neque... neque", "nec... nec"],
+       "neque, nec": ["neque", "nec"], "per- (prefix)": ["per-", "per"], "-que (suffix)": ["-que", "que"], "-ve": ["-ve", "ve"],   # the enclitics typed without the hyphen too
+       "ā / ab (+abl.)": ["ā", "ab"], "neque... neque, (or) nec… nec": ["neque... neque", "nec... nec"],
        "(cog)nōscō, (cog)nōscere, (cog)nōvī, (cog)nitum": ["cognōscō", "nōscō"]}
 # Words that are one word in two entries: never each other's wrong choice.
 SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"), ("vīcīnus", "vīcīna"),
-              ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"), ("custōdia", "custōdiae"), ("nōlō", "recūsō"),
+              ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"), ("custōdia", "custōdiae"), ("nōlō", "recūsō"), ("-ve", "aut"), ("ops", "opēs"), ("auxilium", "opēs"), ("cēdō", "trādō"),
               ("et", "et... et"), ("sub", "sub"), ("ūnus", "ūnus"), ("locus", "loca"), ("locus", "locī"), ("loca", "locī"),
               ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod"),
               ("neque", "neque... neque"), ("ante", "ōlim"), ("nam", "quod"), ("nam", "quoniam"), ("per", "per-"), ("vīs", "vīrēs"), ("mīlle", "mīlia"), ("tempestās", "aetās"),
