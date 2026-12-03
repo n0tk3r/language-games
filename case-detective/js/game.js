@@ -329,7 +329,8 @@
   }
   function hasProgress() {
     if (totalStars() > 0) { return true; }
-    for (var k in save.seen) { if (save.seen[k]) { return true; } }
+    /* (2.6.1) a flag of news he has given ("news:verbs") is not progress */
+    for (var k in save.seen) { if (save.seen[k] && k.indexOf("news:") !== 0) { return true; } }
     return false;
   }
   /* the file the Inspector suggests next: (2.6) the first file of the class's own chapter without a star,
@@ -1622,6 +1623,34 @@
     wrap.insertAdjacentHTML("beforeend", h + "</tbody></table>");
     return wrap;
   }
+  /* (2.6.1) A chart question with a clue out on the smallest phones (320 by 568, 360 by 640): where the clue note leaves
+     too little room for the cards, the chart folds (fitPlay). Level 1 folds the filled rows away from the empty row
+     (the empty row and its neighbours stay), level 2 the neighbours as well. A folded row is hidden from the eye
+     only (stylesheet: .vc-far), so a screen reader still has the whole chart; a dotted line marks where rows are
+     folded; the answer unfolds it (unfoldChart), and the filled chart is whole again, unless the answered page is
+     too tall for it (2.6.1: trimAnswered folds it once more, to the filled row). */
+  function foldChart(v, level) {
+    var rows = v.querySelectorAll(".vchart tbody tr"), gap = -1, i, far;
+    for (i = 0; i < rows.length; i++) { if (rows[i].classList.contains("vc-gap")) { gap = i; } }
+    if (gap < 0) { return false; }
+    v.classList.add(level > 1 ? "vc-fold2" : "vc-fold");
+    for (i = 0; i < rows.length; i++) {
+      far = Math.abs(i - gap) > (level > 1 ? 0 : 1);
+      if (far) { rows[i].classList.add("vc-far"); } else { rows[i].classList.remove("vc-far"); }
+    }
+    for (i = 0; i < rows.length; i++) {
+      rows[i].classList.remove("vc-cut-t"); rows[i].classList.remove("vc-cut-b");
+      if (rows[i].classList.contains("vc-far")) { continue; }
+      if (i > 0 && rows[i - 1].classList.contains("vc-far")) { rows[i].classList.add("vc-cut-t"); }
+      if (i < rows.length - 1 && rows[i + 1].classList.contains("vc-far")) { rows[i].classList.add("vc-cut-b"); }
+    }
+    return true;
+  }
+  function unfoldChart(v) {
+    var rows = v.querySelectorAll(".vchart tbody tr");
+    v.classList.remove("vc-fold"); v.classList.remove("vc-fold2"); v.classList.remove("vc-nostamp");
+    for (var i = 0; i < rows.length; i++) { rows[i].classList.remove("vc-far"); rows[i].classList.remove("vc-cut-t"); rows[i].classList.remove("vc-cut-b"); }
+  }
   function fillChart(v, q) {
     var td = v.querySelector(".vchart .vc-gap td"), row = null;
     if (!td || !q.chart) { return; }
@@ -2901,7 +2930,8 @@
     if (player && player.id === p.id && (player.grade !== p.grade || player.chapter !== p.chapter) && !busy) { startPlayer(p, true); }
   }
   /* (2.6) his line, once for each player who has played before: the "Every verb" file of the class's chapter (or of
-     the last chapter before it that has one) is new. Not to a player who has won stars in an "Every verb" file. */
+     the last chapter before it that has one) is new. Not to a player who has won stars in an "Every verb" file,
+     nor (2.6.1) to one whose first visit to the casebook came after it (home sets the flag on that visit). */
   function newVerbLine() {
     var H = CL.home || {}, s = Array.isArray(H.verbs) ? H.verbs[0] : H.verbs, f = null;
     if (!s || !player || !BOOK.verbs || hasFlag("news:verbs")) { return ""; }
@@ -2941,6 +2971,11 @@
       if (sug && sug.kind === "knock") { knockC = caseById(sug["case"]); nf = null; }
       /* (2.6: a ribbon to win is a file without a star of the class's own chapter first, then book order) */
       else if (sug && sug.kind === "ribbon" && ownFirst() && shownFile(ownFirst())) { nf = ownFirst(); }
+      /* (2.6.1) a class whose own chapter has no case of its own (chapters 4 and 5, say) goes to that chapter's
+         first file without a star before an open case's next lead: the class works on its own chapter first.
+         A chapter with a case of its own keeps the case's order, and once every file of the class's chapter
+         has a star the lead comes back. A round on hold and a knock that is due keep their place before it. */
+      else if (sug && sug.kind === "lead" && ownFirst() && shownFile(ownFirst()) && !ownCase()) { nf = ownFirst(); }
       else if (sug && sug.file && fileById(sug.file)) { nf = fileById(sug.file); }
       else if (nf && !shownFile(nf)) { nf = null; FILES.forEach(function (f) { if (shownFile(f)) { nf = f; } }); }
     }
@@ -3072,6 +3107,9 @@
     } else if (greeted && lines.length > 1) { lines = lines.slice(-1); moods = moods.slice(-1); }
     /* (2.6) once for each player: a new "Every verb" file, before his last line */
     var nv = any && !first && !done ? newVerbLine() : "";
+    /* (2.6.1) a player whose first visit to the casebook is in 2.6 or later has nothing to hear about: the file is
+       not new to them. The flag goes with the save at its next write (a first visit alone writes nothing). */
+    if (first && BOOK.verbs) { setFlag("news:verbs"); }
     if (nv) { lines.splice(lines.length - 1, 0, nv); moods.splice(lines.length - 2, 0, "point"); }
     greeted = true;
     var nextEl = (up && up.next ? v.querySelector(".mv-up") : null) || v.querySelector(".cs-case.due .cs-head") || v.querySelector(".folder.next");
@@ -3464,11 +3502,11 @@
     } else if (rc.kind === "signs") {
       /* (2.6) the "Every verb" file: the tense signs of its chapter (chapter 5: -bā- and -bi-), each with its tense,
          an example and its endings; a tense with no sign (the present, the present of sum) has none on its card,
-         and the heading names the tense */
+         and the heading names the tense (2.6: its Latin in italics, "The present of <i>sum</i>") */
       var signed = rc.items.filter(function (it) { return it && it.sign; }).length;
-      h += '<h2 class="rc-h">' + (signed ? countWord(signed) + (signed === 1 ? " tense sign" : " tense signs") : "The " + esc(rc.items[0].tense)) + '</h2><div class="rc-signs">';
+      h += '<h2 class="rc-h">' + (signed ? countWord(signed) + (signed === 1 ? " tense sign" : " tense signs") : "The " + rich(rc.items[0].tense)) + '</h2><div class="rc-signs">';
       rc.items.forEach(function (it) {
-        h += '<div class="sg-card">' + (it.sign ? '<span class="sg-big nw" lang="la">' + esc(it.sign) + "</span>" : "") + (signed ? '<span class="sg-t">' + esc(upFirst(it.tense)) + "</span>" : "") +
+        h += '<div class="sg-card">' + (it.sign ? '<span class="sg-big nw" lang="la">' + esc(it.sign) + "</span>" : "") + (signed ? '<span class="sg-t">' + rich(upFirst(it.tense)) + "</span>" : "") +
           '<span class="sg-ex"><i lang="la">' + esc(it.example) + "</i>, “" + txt(it.meaning) + '”</span><span class="sg-end" lang="la">' + txt(it.endings) + "</span></div>";
       });
       h += "</div>";
@@ -4264,6 +4302,24 @@
     /* And last of all, with a clue on the desk: the cards keep their names and let go of their faces
        and of the questions under the names ("bare"). */
     lastStep("bare");
+    /* (2.6.1) With a clue out, the clue note takes its own room above the chart: where the cards would still go below
+       the screen, the chart folds to the empty row and its neighbours, and then, if need be, to the empty row
+       alone (foldChart). Before a clue nothing folds. */
+    if (pageOver() > 0 && v.classList.contains("q-chart") && v.classList.contains("has-clue") && !v.classList.contains("vc-fold") && foldChart(v, 1)) {
+      applyReserve();
+      if (!wide && pageOver() > 0) { squeezeInspector(v.lastElementChild, true); }
+    }
+    if (pageOver() > 0 && v.classList.contains("q-chart") && v.classList.contains("has-clue") && !v.classList.contains("vc-fold2") && foldChart(v, 2)) {
+      applyReserve();
+      if (!wide && pageOver() > 0) { squeezeInspector(v.lastElementChild, true); }
+    }
+    /* (2.6.1) and if the cards still go below the screen, a ruled-out card lets go of its stamp, as a card does on a
+       crowded desk ("vc-nostamp"): its dashed edge and struck-through form still say it is out, and it keeps the
+       height of a card that is in play */
+    if (pageOver() > 0 && v.classList.contains("vc-fold2") && !v.classList.contains("vc-nostamp") && v.querySelector(".answers .opt.out:not(.has-pic)")) {
+      v.classList.add("vc-nostamp"); applyReserve();
+      if (!wide && pageOver() > 0) { squeezeInspector(v.lastElementChild, true); }
+    }
     fitKeys();
   }
   /* after a quiet while he gets thoughtful and the clue button glints */
@@ -4521,9 +4577,13 @@
     if (!sheet || !v) { return; }
     sheet.classList.remove("terse");
     sheet.classList.remove("ask-ab");
+    sheet.classList.remove("no-q");
+    unfoldChart(v);
     v.classList.remove("dense");
     v.classList.remove("dense2");
-    if (v.classList.contains("dense3")) { v.classList.remove("dense3"); fitAnswers(true); }
+    var few = v.classList.contains("ans-few");
+    v.classList.remove("ans-few");
+    if (v.classList.contains("dense3")) { v.classList.remove("dense3"); fitAnswers(true); } else if (few) { fitAnswers(true); }
     if (v.classList.contains("lean")) { v.classList.remove("lean"); layoutScroll(); }
     /* Beside the Inspector, on a tall laptop screen or a tablet on its side, the words of the sentence
        are large. There they first take the size they have on a lower laptop screen ("lean"), which
@@ -4547,6 +4607,19 @@
        close ranks too ("dense3"). The "Ruled out" stamps go (such a card is still struck through, dashed
        and pale), and each row of cards is as tall as its own words need. The marks are placed again. */
     if (pageOver() > 0 && v.classList.contains("is-choice") && v.querySelector(".answers:not(.ghost) .opt")) { v.classList.add("dense3"); fitAnswers(true); }
+    /* (2.6.1) And if the note still runs under the Next bar, a chart question's chart folds as it does with a
+       clue out (foldChart): to the filled row and its neighbours, then to the filled row alone. The right form
+       stays in sight, and a screen reader still has every row. */
+    if (pageOver() > 0 && v.classList.contains("q-chart") && foldChart(v, 1) && pageOver() > 0) { foldChart(v, 2); }
+    /* (2.6.1) The notes of the "Every verb" file are the longest in the game (they name the stem, the sign and
+       the ending, and say what the form means). If one still runs under the Next bar, two last steps there:
+       the question goes from the note ("no-q"; the note's first line and its reason answer it), and then the
+       cards that were neither picked nor right leave the desk ("ans-few"); the picked card and the right one
+       stay, with their marks. The other files fit without these steps, and they are left as they were. */
+    if (pageOver() > 0 && R && R.file && R.file.verbDrill) {
+      sheet.classList.add("no-q");
+      if (pageOver() > 0 && v.classList.contains("is-choice") && v.querySelector(".answers:not(.ghost) .opt:not(.right):not(.wrong)")) { v.classList.add("ans-few"); fitAnswers(true); }
+    }
   }
   function answer(k) {
     var c = R && R.cur;
@@ -4572,6 +4645,7 @@
     var note = v.querySelector(".clue-note");
     if (note) { v.removeChild(note); }
     v.classList.remove("has-clue"); v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("no-ev"); v.classList.remove("cb-up"); v.classList.remove("bare"); v.classList.remove("vc-tight"); v.classList.remove("vc-tight2");
+    unfoldChart(v);
     app.classList.remove("terse");
     box.classList.add("locked");
     for (i = 0; i < list.length; i++) {
@@ -4881,6 +4955,8 @@
   function casesOn() { return !!(CB && CB.cases.length); }
   function caseById(id) { var out = null; if (casesOn()) { CB.cases.forEach(function (c) { if (c.id === id) { out = c; } }); } return out; }
   function caseOfFile(f) { return casesOn() && f && own(CB.plan.byFile, f.id) ? CB.plan.byFile[f.id] : null; }
+  /* (2.6.1) the class's own chapter has a case of its own: a file of that chapter belongs to a case of the plan */
+  function ownCase() { var c = player ? +player.chapter : 0; return FILES.some(function (f) { return fileChapter(f) === c && !!caseOfFile(f); }); }
   function caseState(c) { return CASES.state(c, save); }
   /* closed: the rogue is in the gallery (caught, and the knock made or none to make); a rogue caught but not yet
      knocked on is still at large, and the case is due */
