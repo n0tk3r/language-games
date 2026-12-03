@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8, 9)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -205,6 +205,17 @@ DER = {
     "speculum": "speculum, speculate, speculation", "quis": "", "candidus": "candid, candidate, candor, incandescent",
     "merus": "mere, merely", "suāvis": "suave, suavity", "-ve": "", "heu": "", "subitō": "sudden",
     "recūsō": "recuse, recusant", "trādō": "tradition, traditional, traitor, treason",
+    # chapter 34
+    "anima": "animal, animate, inanimate, animation", "remissiō": "remission", "vōx": "vocal, vocalize, vociferous, vowel",
+    "adversus": "adverse, adversary, adversity", "tālis": "", "vae": "", "arbitror": "arbiter, arbitrary, arbitrate, arbitration",
+    "cōnor": "conation, conative", "crēscō": "crescent, crescendo, increase, decrease, accrue", "ēgredior": "egress, aggression, digress, progress",
+    "fateor": "confess, confession, profess, professor", "hortor": "exhort, exhortation, hortatory",
+    "loquor": "loquacious, eloquent, colloquial, soliloquy, ventriloquist", "mōlior": "demolish, demolition",
+    "morior": "mortal, immortal, mortify, moribund", "nāscor": "nascent, native, nation, nature, innate, renaissance",
+    "patior": "patient, passion, passive, compatible", "proficīscor": "", "rūsticor": "rustic, rusticate",
+    "sedeō": "sediment, sedentary, session, preside, reside, subside", "sequor": "sequel, sequence, consequence, consecutive, persecute, prosecute, pursue",
+    "spectō": "spectator, spectacle, inspect, prospect, respect", "ūtor": "use, usage, utensil, utility, utilize, abuse",
+    "fruor": "fruition", "fungor": "function, functional, defunct, perfunctory", "potior": "", "vēscor": "",
     # chapter 9
     "locus": "local, locate, location, dislocate, allocate", "loca": "local, locale", "locī": "",
     "morbus": "morbid, morbidity", "studium": "study, studio, studious", "hic": "ad hoc", "ille": "", "iste": "",
@@ -344,6 +355,10 @@ ASK = {
     ("32", "nōlō"): "be unwilling, not wish",
     ("13", "per"): "through",
     ("15", "tempestās"): "season; weather, storm",
+    ("34", "loquor"): "say, speak, tell",          # the grade's ferō, ōrō, for say and speak too: "tell" alone would ask for dīcō or nārrō
+    ("34", "patior"): "suffer, endure; permit",    # doleō and ferō suffer too, but "permit" alone hides the word's first sense
+    ("34", "anima"): "breath; soul, spirit",
+    ("34", "fruor"): "enjoy, have the benefit of",   # ūtor enjoys too: the two are never each other's wrong choice
 }
 # Corrections to the source cards, from the independent Latin review of 2026-11-25 against Wheelock's
 # 7th edition (the curriculum's own vocabulary notes flag vulgus and ōdī as well).
@@ -488,6 +503,20 @@ FIX = {
 # Sub-entries Wheelock prints inside an entry that the source list leaves out: (chapter, the entry they follow) ->
 # entries in the source's own shape. prīmā lūce is a noun phrase, asked like mēnsa secunda (meaning both ways, gender).
 ADD = {
+    # the ablative with special deponents (Wheelock 34): ūtor is in the word list; fruor, fungor, potior and vēscor are
+    # taught beside it in the chapter's grammar with their parts and meanings, so a chapter test can ask them
+    ("34", "ūtor"): [{"chapter": 34, "latin": "fruor, fruī, frūctus sum (+ abl.)", "headword": "fruor", "category": "verb",
+                      "partOfSpeechAsListed": "verb (3rd conj., deponent): in the chapter's grammar, with ūtor", "conjugation": "3",
+                      "principalParts": ["fruor", "fruī", "frūctus sum"], "meanings": "enjoy, have the benefit of"},
+                     {"chapter": 34, "latin": "fungor, fungī, fūnctus sum (+ abl.)", "headword": "fungor", "category": "verb",
+                      "partOfSpeechAsListed": "verb (3rd conj., deponent): in the chapter's grammar, with ūtor", "conjugation": "3",
+                      "principalParts": ["fungor", "fungī", "fūnctus sum"], "meanings": "perform, fulfill, do"},
+                     {"chapter": 34, "latin": "potior, potīrī, potītus sum (+ abl. or gen.)", "headword": "potior", "category": "verb",
+                      "partOfSpeechAsListed": "verb (4th conj., deponent): in the chapter's grammar, with ūtor", "conjugation": "4",
+                      "principalParts": ["potior", "potīrī", "potītus sum"], "meanings": "get possession of, possess, hold"},
+                     {"chapter": 34, "latin": "vēscor, vēscī (+ abl.)", "headword": "vēscor", "category": "verb",
+                      "partOfSpeechAsListed": "verb (3rd conj., deponent): in the chapter's grammar, with ūtor", "conjugation": "3",
+                      "principalParts": ["vēscor", "vēscī"], "meanings": "eat, feed on"}],
     # Wheelock: "custōdia, -ae, f., protection, custody; pl., guards": the plural sense is its own entry, like cōpiae (chapter 8)
     ("32", "custōdia"): [{"chapter": 32, "latin": "custōdiae, custōdiārum, f. (pl.)", "headword": "custōdiae", "category": "noun",
                           "partOfSpeechAsListed": "noun (1st decl.) (plural use)", "declension": "1", "gender": "f", "genitive": "custōdiārum",
@@ -507,7 +536,7 @@ ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid
        "(cog)nōscō, (cog)nōscere, (cog)nōvī, (cog)nitum": ["cognōscō", "nōscō"]}
 # Words that are one word in two entries: never each other's wrong choice.
 SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"), ("vīcīnus", "vīcīna"),
-              ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"), ("custōdia", "custōdiae"), ("nōlō", "recūsō"), ("-ve", "aut"), ("ops", "opēs"), ("auxilium", "opēs"), ("cēdō", "trādō"),
+              ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"), ("custōdia", "custōdiae"), ("nōlō", "recūsō"), ("-ve", "aut"), ("ops", "opēs"), ("auxilium", "opēs"), ("cēdō", "trādō"), ("vēscor", "cōnsūmō"),
               ("et", "et... et"), ("sub", "sub"), ("ūnus", "ūnus"), ("locus", "loca"), ("locus", "locī"), ("loca", "locī"),
               ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod"),
               ("neque", "neque... neque"), ("ante", "ōlim"), ("nam", "quod"), ("nam", "quoniam"), ("per", "per-"), ("vīs", "vīrēs"), ("mīlle", "mīlia"), ("tempestās", "aetās"),
@@ -541,8 +570,17 @@ REGULAR = {
     "4": ("iō", ["īre", "īvī", "ītum"]),
 }
 
+DEPONENT = {"1": ("or", ["ārī", "ātus sum"]), "4": ("ior", ["īrī", "ītus sum"])}
+
 def is_trick(e):
     pp = e.get("principalParts") or []
+    if len(pp) == 3 and pp[0].endswith("or") and pp[2].endswith(" sum"):
+        # a deponent (hortor, hortārī, hortātus sum): a trick verb unless its parts are hortor's or mōlior's pattern
+        conj = e.get("conjugation", "")
+        if conj in DEPONENT and pp[0].endswith(DEPONENT[conj][0]):
+            base = pp[0][: -len(DEPONENT[conj][0])]
+            return [base + r for r in DEPONENT[conj][1]] != pp[1:]
+        return True
     if len(pp) != 4:
         return False
     conj = e.get("conjugation", "")
@@ -593,7 +631,7 @@ def main():
                 seen.add(ident)
                 flags = e.get("flags", [])
                 w = {"id": ident, "ch": c["chapter"], "lat": us(lat), "hw": hw, "pos": e["category"],
-                     "as": e["partOfSpeechAsListed"], "mean": us(e["meanings"])}
+                     "as": re.sub(r"; deponent, judged from the form\)$", ", deponent)", e["partOfSpeechAsListed"]), "mean": us(e["meanings"])}
                 drill = e["category"] != "form" and "addedFromGeneralKnowledge" not in flags
                 if not drill:
                     w["drill"] = False

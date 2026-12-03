@@ -204,7 +204,10 @@
       if (c.kind !== kind) { return; }
       c.blocks.forEach(function (b) { b.rows.forEach(function (row) { row.cells.forEach(function (cell) {
         if (hy != null && hyphened([{ s: nfc(cell.s || "") }]) !== hy) { return; }
-        var e = nfc(cell.e || ""); if (!seen[e]) { seen[e] = 1; out.push(e); }
+        var e = nfc(cell.e || "");
+        /* an ending tile with a space (-us sum after aus-: the semi-deponents) is no wrong tile for another chart's endings */
+        if (hy === true && e.indexOf(" ") >= 0) { return; }
+        if (!seen[e]) { seen[e] = 1; out.push(e); }
       }); }); });
     });
     return out;
@@ -372,7 +375,8 @@
   /* a called box whose prompt word is its own answer ("porta: nominative singular?", "quis, quid: ... quis") */
   function giveaway(b) {
     var f = S.norm(b.f);
-    return words(b.who).concat([b.w]).some(function (w) { return S.norm(w) === f; });
+    /* the column's word, a word of the title's head, or the whole head (hortātus sum: 1st sg. perfect?) */
+    return S.norm(b.who) === f || words(b.who).concat([b.w]).some(function (w) { return S.norm(w) === f; });
   }
   function called(items, o) {
     o = o || {};

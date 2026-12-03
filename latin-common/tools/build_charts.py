@@ -1338,10 +1338,204 @@ charts.append(cond_chart("c33-conditions-3", "sī hoc legis, discis: the six con
     cond_forms(A, "Sg. 2", "leg", "lēg"), cond_forms(A, "Sg. 2", "disc", "didic"), (("sī hoc legis", "if you read this"), ("discis", "you learn")),
     "Contrary to fact: the imperfect subjunctive is now (sī hoc legerēs, discerēs: if you were reading this, you would learn), the pluperfect is past."))
 
+# chapter 34: deponent verbs (passive in form, active in meaning) and semi-deponents; the ablative with ūtor, fruor,
+# fungor, potior, vēscor. Section 7 has no deponent table: each form is the passive of the model verb of its conjugation
+# on the deponent's stem (laudor -> hortor, moneor -> fateor, agor -> sequor, audior -> mōlior, capior -> patior), so
+# "pattern"; the perfect system is the participle with sum (chapter 19), the imperative singular is the active infinitive's
+# shape (hortāre), the plural the present's 2nd plural (hortāminī)
+VCOLS["hortor"] = (L, "hort", "hortor, hortārī, hortātus sum", "encourage, urge")
+VCOLS["fateor"] = (M, "fat", "fateor, fatērī, fassus sum", "confess, admit")
+VCOLS["sequor"] = (A, "sequ", "sequor, sequī, secūtus sum", "follow")
+VCOLS["mōlior"] = (AU, "mōl", "mōlior, mōlīrī, mōlītus sum", "work at, build, undertake, plan")
+VCOLS["patior"] = (C, "pat", "patior, patī, passus sum", "suffer, endure; permit")
+DEP = {"hortor": "laudō", "fateor": "moneō", "sequor": "agō", "mōlior": "audiō", "patior": "capiō"}
+DEP_PPP = {"hortor": "hortāt", "fateor": "fass", "sequor": "secūt", "mōlior": "mōlīt", "patior": "pass"}
+DEP_G1, DEP_G2 = ["hortor", "fateor"], ["sequor", "mōlior", "patior"]
+def dep_form(t, dep, reflab):
+    m = DEP[dep]
+    f = vcol(t, VCOLS[m][0])[reflab]
+    assert f.startswith(VCOLS[m][1]), (f, m)
+    return VCOLS[dep][1] + f[len(VCOLS[m][1]):]
+def dep_cols(deps):
+    return [{"w": d, "entry": VCOLS[d][2], "gloss": VCOLS[d][3]} for d in deps]
+def dep_chart(cid, title, sub, deps, blocks_spec, note):
+    """blocks_spec: [(label, [(key, lab, name, table, reflab)])]: each cell the model verb's form on the deponent's stem"""
+    blocks = []
+    for blabel, spec in blocks_spec:
+        rows = [{"k": k, "label": lab, "name": name, "cells": [cell(dep_form(t, d, reflab), PAT, stem=VCOLS[d][1]) for d in deps]}
+                for k, lab, name, t, reflab in spec]
+        blocks.append({"label": blabel, "cols": dep_cols(deps), "rows": rows})
+    return {"id": cid, "ch": 34, "kind": "verb", "title": title, "sub": sub, "blocks": blocks, "note": note}
+def persons(t):
+    return [(k, lab, name, t, reflab) for k, lab, name, reflab in PERSONS]
+DEP_IMPV = [("imps", "Sg.", "imperative singular", ipi, "Present active infinitive"),     # hortāre: the shape of laudāre
+            ("impp", "Pl.", "imperative plural", pp, "Pl. 2")]                          # hortāminī: the present's 2nd plural
+DEP_INF = [("inf", "Inf.", "present infinitive", ipi, "Present passive infinitive (Ch. 18, 21)")]
+for g, deps, title, sub, note in (
+        ("1", DEP_G1, "hortor and fateor: the present", "Deponents: passive forms, active meanings. hortor, I urge",
+         "The imperative singular looks like an active infinitive: hortāre, urge! fatēre, confess! The infinitive: hortārī, to urge."),
+        ("2", DEP_G2, "sequor, mōlior, patior: the present", "Passive forms, active meanings: sequor, I follow",
+         "sequere, follow! is the imperative; the infinitive is sequī, to follow. ūtor, fruor, fungor, potior, vēscor take the ablative.")):
+    charts.append(dep_chart("c34-present-" + g, title, sub, deps,
+                            [("Present", persons(pp)), ("Imperative", DEP_IMPV), ("Infinitive", DEP_INF)], note))
+for g, deps, title, sub, note in (
+        ("1", DEP_G1, "hortor and fateor: the imperfect", "The passive endings after -bā-: hortābar, I was urging",
+         "hortābātur, he was urging; fatēbāmur, we were admitting. A deponent has no passive meaning."),
+        ("2", DEP_G2, "sequor, mōlior, patior: the imperfect", "-ēbā- and the passive endings: sequēbar, mōliēbar, patiēbar",
+         "sequēbātur, he was following; patiēbantur, they were suffering.")):
+    charts.append(dep_chart("c34-imperfect-" + g, title, sub, deps, [("Imperfect", persons(ip))], note))
+for g, deps, title, sub, note in (
+        ("1", DEP_G1, "hortor and fateor: the future", "-bor, -beris, -bitur: hortābor, I shall urge",
+         "Watch the second singular: hortāberis, you will urge; fatēberis, you will admit."),
+        ("2", DEP_G2, "sequor, mōlior, patior: the future", "-ar, -ēris, -ētur: sequar, I shall follow",
+         "Future sequēris, you will follow; present sequeris, you follow: only the long ē tells them apart.")):
+    charts.append(dep_chart("c34-future-" + g, title, sub, deps, [("Future", persons(fp))], note))
+for g, deps, title, sub, note in (
+        ("1", DEP_G1, "hortor and fateor: present subjunctive", "e in the 1st, ea in the 2nd: horter, fatear",
+         "Jussive: hortēmur, let us urge. Purpose: ut fateātur, so that he may confess."),
+        ("2", DEP_G2, "sequor, mōlior, patior: present subjunctive", "a in the 3rd, ia in the 4th and -iō: sequar, mōliar, patiar",
+         "sequar is both present subjunctive and future. Purpose: veniunt ut sequantur, they come (in order) to follow.")):
+    charts.append(dep_chart("c34-subj-" + g, title, sub, deps, [("Present subjunctive", persons(psp))], note))
+for g, deps, title, sub, note in (
+        ("1", DEP_G1, "hortor and fateor: imperfect subjunctive", "On hortāre-, fatēre- (the active infinitive's shape) + the passive endings",
+         "ut hortārētur, so that he might urge; nē fatērēmur, so that we might not confess."),
+        ("2", DEP_G2, "sequor, mōlior, patior: imperfect subjunctive", "On sequere-, mōlīre-, patere- + the passive endings",
+         "Result: tam celeriter fūgērunt ut nēmō eōs sequerētur, they fled so fast that no one followed them.")):
+    charts.append(dep_chart("c34-impf-subj-" + g, title, sub, deps, [("Imperfect subjunctive", persons(isp))], note))
+
+# the perfect system: the participle with sum, eram, erō (hortor), with sim, essem (sequor); any gender is right
+def part_cells(ppp, aux_of):
+    out = []
+    for key, lab, name, reflab in PERSONS:
+        cells = []
+        for aux in aux_of(reflab):
+            sg = reflab.startswith("Sg.")
+            part = ppp + ("us" if sg else "ī")
+            fem, neu = (ppp + "a", ppp + "um") if sg else (ppp + "ae", ppp + "a")
+            cells.append(cell(part + " " + aux, PAT, stem=part + " ", alts=[fem + " " + aux, neu + " " + aux]))
+        out.append({"k": key, "label": lab, "name": name, "cells": cells})
+    return out
+charts.append({"id": "c34-hortor-perfect", "ch": 34, "kind": "verb", "title": "hortātus sum: the perfect system",
+               "sub": "hortor's participle hortātus, -a, -um with sum, eram, erō",
+               "blocks": [{"label": "Perfect system", "cols": [{"w": "perfect", "entry": "hortātus sum", "gloss": "I urged, I have urged"},
+                                                             {"w": "pluperfect", "entry": "hortātus eram", "gloss": "I had urged"},
+                                                             {"w": "future perfect", "entry": "hortātus erō", "gloss": "I shall have urged"}],
+                           "rows": part_cells("hortāt", lambda r: [vcol(tsum, "Present")[r], vcol(tsum, "Imperfect")[r], vcol(tsum, "Future")[r]])}],
+               "note": "Passive in form, active in meaning: hortātus sum, I urged (not I was urged). hortāta sum (a woman); plural hortātī, -ae, -a sumus."})
+charts.append({"id": "c34-sequor-perfect-subj", "ch": 34, "kind": "verb", "title": "secūtus sim: perfect and pluperfect subjunctive",
+               "sub": "sequor's participle secūtus, -a, -um with sim and with essem",
+               "blocks": [{"label": "Subjunctive", "cols": [{"w": "perfect subjunctive", "entry": "secūtus sim", "gloss": "have followed"},
+                                                          {"w": "pluperfect subjunctive", "entry": "secūtus essem", "gloss": "had followed"}],
+                           "rows": part_cells("secūt", lambda r: [vcol(tsum, "Pres. subj.")[r], vcol(tsum, "Impf. subj.")[r]])}],
+               "note": "Indirect question: rogat quem secūtus sīs, he asks whom you followed; rogāvit quem secūtus essēs, he asked whom you had followed."})
+
+# participles and infinitives: active in meaning, except the gerundive (to be urged). Whole forms, any gender right
+def dep_whole(dep, kind):
+    st, ppp = VCOLS[dep][1], DEP_PPP[dep]
+    def from_model(reflab):
+        f = vcol(ipi, VCOLS[DEP[dep]][0])[reflab].split(",")[0]          # "laudāns, laudantis" -> laudāns
+        return st + f[len(VCOLS[DEP[dep]][1]):]
+    if kind == "ppa":
+        return from_model("Present active participle (Ch. 23)"), None
+    if kind == "ger":
+        f = from_model("Future passive participle, the gerundive (Ch. 23, 24, 39)")
+        return f, [f[:-2] + "a", f[:-2] + "um"]
+    if kind == "ipr":
+        return dep_form(ipi, dep, "Present passive infinitive (Ch. 18, 21)"), None
+    base, rest = {"ppp": (ppp, ""), "fap": (ppp + "ūr", ""), "ipf": (ppp, " esse"), "ifu": (ppp + "ūr", " esse")}[kind]
+    return base + "us" + rest, [base + "a" + rest, base + "um" + rest]
+DEP_PART = [("ppa", "Present", "present participle"), ("ppp", "Perfect", "perfect participle"),
+            ("fap", "Future", "future participle"), ("ger", "Gerundive", "gerundive (future passive participle)")]
+DEP_INFS = [("ipr", "Present", "present infinitive"), ("ipf", "Perfect", "perfect infinitive"), ("ifu", "Future", "future infinitive")]
+def dep_whole_rows(deps, spec):
+    rows = []
+    for k, lab, name in spec:
+        cells = []
+        for d in deps:
+            f, alts = dep_whole(d, k)
+            cells.append(cell(f, PAT, stem="", alts=alts))
+        rows.append({"k": k, "label": lab, "name": name, "cells": cells})
+    return rows
+for g, deps, title, note in (
+        ("1", DEP_G1, "hortor and fateor: participles and infinitives",
+         "hortāns, urging; hortātus, having urged; hortātūrus, about to urge; hortandus, to be urged. hortārī, hortātus esse, hortātūrus esse."),
+        ("2", DEP_G2, "sequor, mōlior, patior: participles and infinitives",
+         "secūtus, having followed: a deponent's perfect participle is active. sequī, to follow; secūtus esse, to have followed.")):
+    charts.append({"id": "c34-participles-" + g, "ch": 34, "kind": "verb", "title": title,
+                   "sub": "All active in meaning, except the gerundive", "note": note,
+                   "blocks": [{"label": "Participle", "cols": dep_cols(deps), "rows": dep_whole_rows(deps, DEP_PART)},
+                              {"label": "Infinitive", "cols": dep_cols(deps), "rows": dep_whole_rows(deps, DEP_INFS)}]})
+
+# loquor and morior (vocabulary of the chapter): morior's future participle is moritūrus, not mortūrus (Wheelock prints it in
+# the entry). No gerundive row: both are intransitive (loquendum est, moriendum est)
+LM = {"loquor": ("loqu", "locūt", "locūtūr", "loquor, loquī, locūtus sum", "say, speak, tell", A),
+      "morior": ("mor", "mortu", "moritūr", "morior, morī, mortuus sum", "die", C)}
+def lm_cells(k):
+    out = []
+    for v, (st, ppp, fut, entry, gloss, model) in LM.items():
+        base_m = "ag" if model == A else "cap"
+        if k == "ppa":
+            f = vcol(ipi, model)["Present active participle (Ch. 23)"].split(",")[0]
+            out.append(cell(st + f[len(base_m):], PAT, stem=""))
+        elif k == "ipr":
+            f = vcol(ipi, model)["Present passive infinitive (Ch. 18, 21)"]
+            out.append(cell(st + f[len(base_m):], PAT, stem=""))
+        else:
+            base, rest = {"ppp": (ppp, ""), "fap": (fut, ""), "ipf": (ppp, " esse"), "ifu": (fut, " esse")}[k]
+            out.append(cell(base + "us" + rest, PAT, stem="", alts=[base + "a" + rest, base + "um" + rest]))
+    return out
+LM_COLS = [{"w": v, "entry": e[3], "gloss": e[4]} for v, e in LM.items()]
+charts.append({"id": "c34-loquor-morior", "ch": 34, "kind": "verb", "title": "loquor and morior: participles and infinitives",
+               "sub": "locūtus, having spoken; mortuus, dead; moritūrus, about to die",
+               "note": "morior's future participle is moritūrus (not mortūrus): avē, Imperātor, moritūrī tē salūtant. loquī, to speak; locūtus esse, to have spoken.",
+               "blocks": [{"label": "Participle", "cols": LM_COLS, "rows": [{"k": k, "label": lab, "name": name, "cells": lm_cells(k)} for k, lab, name in DEP_PART if k != "ger"]},
+                          {"label": "Infinitive", "cols": LM_COLS, "rows": [{"k": k, "label": lab, "name": name, "cells": lm_cells(k)} for k, lab, name in DEP_INFS]}]})
+for _r in charts[-1]["blocks"][0]["rows"] + charts[-1]["blocks"][1]["rows"]:
+    assert [c["f"] for c in _r["cells"]][1] in ("moriēns", "mortuus", "moritūrus", "morī", "mortuus esse", "moritūrus esse"), _r
+
+# semi-deponents: active in the present system (moneō's endings), passive in form in the perfect system
+SEMI = [("audeō", "aud", "aus", "audeō, audēre, ausus sum", "dare", M), ("gaudeō", "gaud", "gāvīs", "gaudeō, gaudēre, gāvīsus sum", "be glad, rejoice", M),
+        ("fīdō", "fīd", "fīs", "fīdō, fīdere, fīsus sum", "trust", A)]
+SEMI_ROWS = [("pr", "Present", "present, first person singular", PRA), ("im", "Imperfect", "imperfect, first person singular", IMA),
+             ("fu", "Future", "future, first person singular", FUA), ("pf", "Perfect", "perfect, first person singular", "Present"),
+             ("pl", "Pluperfect", "pluperfect, first person singular", "Imperfect"), ("fpf", "Fut. perf.", "future perfect, first person singular", "Future")]
+rows = []
+for k, lab, name, src in SEMI_ROWS:
+    cells = []
+    for w, st, ppp, entry, gloss, model in SEMI:
+        if isinstance(src, str):
+            aux = vcol(tsum, src)["Sg. 1"]
+            cells.append(cell(ppp + "us " + aux, PAT, stem=ppp, alts=[ppp + "a " + aux]))
+        else:
+            f, base_m = vcol(src, model)["Sg. 1"], {M: "mon", A: "ag"}[model]
+            assert f.startswith(base_m), f
+            cells.append(cell(st + f[len(base_m):], PAT, stem=st))
+    rows.append({"k": k, "label": lab, "name": name, "cells": cells})
+charts.append({"id": "c34-semi-deponents", "ch": 34, "kind": "verb", "title": "audeō, gaudeō, fīdō: semi-deponents",
+               "sub": "Active forms in the present system, passive forms in the perfect system",
+               "blocks": [{"label": "First person singular", "cols": [{"w": w, "entry": e, "gloss": gl} for w, st, ppp, e, gl, model in SEMI], "rows": rows}],
+               "note": "audeō, I dare; ausus sum, I dared. gaudeō, I rejoice; gāvīsus sum, I rejoiced. fīdō, I trust; fīsus sum, I trusted (+ dative)."})
+
+# the ablative with ūtor, fruor, fungor, potior, vēscor: a column per verb with its noun in the head ("fruor (vīta)": the
+# gloss is cut to one line on a phone, the entry wraps), the noun's
+# ablative after the deponent against its accusative after habet (the endings from the declension tables: "pattern").
+# The two rows of a column are each other's wrong choice, so a called box asks ablative or accusative of one noun
+ABL = [("ūtor", "use", "liber", "libr", "ō", "um"), ("fruor", "enjoy", "vīta", "vīt", "ā", "am"),
+       ("fungor", "perform", "officium", "offici", "ō", "um"), ("potior", "possess", "urbs", "urb", "e", "em"),
+       ("vēscor", "eat", "cibus", "cib", "ō", "um")]
+def abl_block(part):
+    return {"label": "Singular", "cols": [{"w": v, "entry": v + " (" + n + ")", "gloss": gl} for v, gl, n, st, ab, ac in part],
+            "rows": [{"k": "acc", "label": "Acc.", "name": "accusative, after habet", "cells": [cell(st + ac, PAT, stem=st) for v, gl, n, st, ab, ac in part]},
+                     {"k": "abl", "label": "Abl.", "name": "ablative, after the verb", "cells": [cell(st + ab, PAT, stem=st) for v, gl, n, st, ab, ac in part]}]}
+charts.append({"id": "c34-ablative", "ch": 34, "kind": "noun", "title": "ūtor, fruor, fungor, potior, vēscor: the ablative",
+               "sub": "These five deponents take the ablative; most verbs, like habet, the accusative",
+               "blocks": [abl_block(ABL[:3]), abl_block(ABL[3:])],   # two tables: five columns are too narrow for "fungor (officium)" on a phone
+               "note": "ūtitur librō, he uses a book (but habet librum); fruitur vītā, he enjoys life; fungitur officiō, he does his duty; potītur urbe; vēscitur cibō."})
+
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 34))
+PUBLISHED = set(range(1, 35))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

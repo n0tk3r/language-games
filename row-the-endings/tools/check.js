@@ -2,7 +2,7 @@
 /* Row the Endings: checks before publishing. Run: node tools/check.js (from row-the-endings/ or anywhere).
  *
  * Loads latin-common/js/words.js, charts.js and shell.js and this game's js/logic.js in a vm context, then for
- * every chart of grades 6 and 8 in the ready chapters, every step, both vocative settings and many seeds:
+ * every chart of the ready chapters (each with the charts of its own course), every step, both vocative settings and many seeds:
  *   - the boxes: base + ending = the form, Wheelock's order down each column, one name per box;
  *   - step 2 fills a third of the boxes, spread out, never the first; given boxes are shown at the tap steps;
  *   - every tile bank holds the right ending of each of its boxes exactly once, no duplicate tiles, and the
@@ -40,7 +40,7 @@ charts.forEach(function (c) { ok(!ids[c.id], "data: chart id unique " + c.id); i
 
 var CASES = ["Nom.", "Gen.", "Dat.", "Acc.", "Abl.", "Voc."], PERS = ["1s", "2s", "3s", "1p", "2p", "3p"];
 
-function gradeOf(chart) { return chart.ch <= 8 ? 6 : chart.ch <= 17 ? 7 : 8; }
+function gradeOf(chart) { return chart.ch <= 8 ? 6 : chart.ch <= 17 ? 7 : chart.ch <= 27 ? 8 : 9; }
 function uniq(list) { return list.filter(function (x, i) { return list.indexOf(x) === i; }); }
 
 charts.forEach(function (chart) {
@@ -248,7 +248,7 @@ charts.forEach(function (chart) {
         var distinct = new Set(bx.map(function (b) { return S.norm(b.f); })).size;
         eq(qs.length, Math.min(6, distinct), "called: six boxes from one chart " + id);
         /* independent: a prompt word that is its own answer ("porta: nominative singular?") */
-        var gives = function (b) { return b.who.split(/[\s,]+/).concat([b.w]).some(function (w) { return S.norm(w) === S.norm(b.f); }); };
+        var gives = function (b) { return S.norm(b.who) === S.norm(b.f) || b.who.split(/[\s,]+/).concat([b.w]).some(function (w) { return S.norm(w) === S.norm(b.f); }); };
         var fairForms = new Set(bx.filter(function (b) { return !gives(b); }).map(function (b) { return S.norm(b.f); })).size;
         var asked = {};
         qs.forEach(function (q) {
@@ -315,6 +315,10 @@ charts.forEach(function (chart) {
   ok(!L.judgeTyped(db, "dieī", "light", rd).ok && L.judgeTyped(db, "diēi", "light", rd).ok, "known: dieī for diēī is wrong, diēi a slip (light)");
   var pq = box("c02-porta-magna", "0.0.0");
   ok(L.giveaway(pq.b) && !L.giveaway(abl.b), "known: porta: nominative singular? gives its answer away; portā does not");
+  ok(L.giveaway(box("c34-hortor-perfect", "0.0.0").b) && L.giveaway(box("c24-periphrastic", "0.0.0").b) && !L.giveaway(box("c34-hortor-perfect", "0.1.0").b), "known: hortātus sum: 1st sg. perfect? gives its answer away (the whole title head), hortātus es does not");
+  ok(L.endingPool(C.charts, "verb", true).every(function (e) { return e.indexOf(" ") < 0; }) && L.endingPool([C.charts.find(function (c) { return c.id === "c34-semi-deponents"; })], "verb", false).length === 0, "known: the semi-deponents' -us sum is never a wrong ending tile in another chart");
+  var abx = box("c34-ablative", "0.0.1").bx;
+  ok(abx.length === 10 && abx.every(function (x) { return x.colKind === "lemma" && x.who === x.w; }) && abx.filter(function (x) { return x.w === "fruor"; }).map(function (x) { return x.f; }).join() === "vītam,vītā", "known: the ablative chart: one column per deponent, vītam after habet against vītā after fruor");
   var pp = box("c19-perfect-passive", "0.0.0");
   ok(L.judgeTyped(pp.b, "laudāta sum", "strict", pp.bx).ok, "known: laudāta sum is right for the perfect 1st sg.");
   ok(L.judgeTyped(pp.b, "laudatus, -a, -um sum", "light", pp.bx).ok, "known: laudatus, -a, -um sum is right (light)");
@@ -435,9 +439,10 @@ charts.forEach(function (chart) {
       C30 = "c30-perf-active-1,c30-perf-active-2,c30-plupf-active-1,c30-plupf-active-2,c30-passive,c30-sum,c30-possum,c30-sequence-primary,c30-sequence-secondary",
       C31 = "c31-fero-active,c31-fero-passive,c31-fero-perfect,c31-fero-perfect-passive,c31-fero-subj-1,c31-fero-subj-2,c31-fero-subj-passive-1,c31-fero-subj-passive-2,c31-fero-infinitives,c31-fero-participles",
       C32 = "c32-adverbs,c32-adverbs-irregular,c32-volo-present,c32-volo-imperfect,c32-volo-future,c32-volo-perfect,c32-volo-subj,c32-volo-impf-subj,c32-volo-infinitives",
-      C33 = "c33-conditions-1,c33-conditions-2,c33-conditions-3";
-  eq([pl(8, 33), pl(9, 28), pl(6, 33), pl(9, 40), pl(9, 31)].map(function (p) { return L.inPlay(C.charts, p, W).map(function (c) { return c.id; }).join(); }), ["C33,C28,C29,C30,C31,C32", "C28", "C33,C28,C29,C30,C31,C32", "C33,C28,C29,C30,C31,C32", "C31,C28,C29,C30"].map(function (x) { return x.replace("C33", C33).replace("C32", C32).replace("C31", C31).replace("C30", C30).replace("C29", C29).replace("C28", C28); }), "any chapter: Latin III rows its charts up to the chapter (chapter 33 first, then book order), for any grade, and no Latin II chart");
-  eq(L.playChapter(C.charts, pl(9, 34), W), 33, "later chapters: grade 9 on chapter 34 rows chapter 33, the last with charts");
+      C33 = "c33-conditions-1,c33-conditions-2,c33-conditions-3",
+      C34 = "c34-present-1,c34-present-2,c34-imperfect-1,c34-imperfect-2,c34-future-1,c34-future-2,c34-subj-1,c34-subj-2,c34-impf-subj-1,c34-impf-subj-2,c34-hortor-perfect,c34-sequor-perfect-subj,c34-participles-1,c34-participles-2,c34-loquor-morior,c34-semi-deponents,c34-ablative";
+  eq([pl(8, 33), pl(9, 28), pl(6, 33), pl(9, 40), pl(9, 31), pl(9, 34)].map(function (p) { return L.inPlay(C.charts, p, W).map(function (c) { return c.id; }).join(); }), ["C33,C28,C29,C30,C31,C32", "C28", "C33,C28,C29,C30,C31,C32", "C34,C28,C29,C30,C31,C32,C33", "C31,C28,C29,C30", "C34,C28,C29,C30,C31,C32,C33"].map(function (x) { return x.replace("C34", C34).replace("C33", C33).replace("C32", C32).replace("C31", C31).replace("C30", C30).replace("C29", C29).replace("C28", C28); }), "any chapter: Latin III rows its charts up to the chapter (its own chapter first, then book order), for any grade, and no Latin II chart");
+  eq(L.playChapter(C.charts, pl(9, 35), W), 34, "later chapters: grade 9 on chapter 35 rows chapter 34, the last with charts");
   [[pl(9, 28), 28, 40], [pl(6, 33), 28, 40]].forEach(function (x) {
     var wd = L.wider(C.charts, x[0], W);
     ok(wd.length === 2 && wd[0].length > 0 && wd[0].every(function (c) { return c.ch >= x[1] && c.ch <= x[2]; }) && wd[1] === C.charts,
@@ -456,7 +461,7 @@ charts.forEach(function (chart) {
   eq(L.playChapter(C.charts, pl(8, 5), W), 5, "earlier chapters: grade 8 on chapter 5 rows chapter 5");
   eq(L.inPlay(C.charts, pl(8, 12), W).map(function (c) { return c.ch; }), [12, 12, 12, 12, 12, 12, 12, 12, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11], "earlier chapters: grade 8 on chapter 12 rows chapter 12, then 9 to 11");
   [6, 7, 8, 9].forEach(function (g) {
-    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
+    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
   });
 
   var fresh = L.fresh();
