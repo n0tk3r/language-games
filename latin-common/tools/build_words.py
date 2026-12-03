@@ -282,6 +282,12 @@ SUB = {"sub (+abl., with verbs of rest)": "abl", "sub (+acc., with verbs of moti
 
 # English asked for when no single meaning of the word is its own (two words share every meaning).
 ASK = {
+    ("5", "superō"): "be above, surpass, overcome",   # the class's quiz: superāre, "to overcome"
+    # the class's sheets: "country" -> patria, "fame" -> fāma (glōria is then asked "glory"), quārē "therefore, wherefore, why"
+    ("2", "patria"): "fatherland, (one's) country",
+    ("2", "fāma"): "rumor, report; fame",
+    ("5", "glōria"): "glory",
+    ("6", "quārē"): "therefore, wherefore, why",
     ("18", "hostis"): "an enemy (one person)",
     ("18", "hostēs"): "the enemy (as a group)",
     ("21", "vīcīnus"): "neighbor (a man)",
@@ -342,6 +348,12 @@ ASK = {
 # Corrections to the source cards, from the independent Latin review of 2026-11-25 against Wheelock's
 # 7th edition (the curriculum's own vocabulary notes flag vulgus and ōdī as well).
 FIX = {
+    # (ad)iuvō as Wheelock and the class's sheet print it, like (re)maneō: iuvō or adiuvō is right typed
+    ("4", "iuvō"): {"lat": "(ad)iuvō, (ad)iuvāre, (ad)iūvī, (ad)iūtum", "hw": "(ad)iuvō", "alt": ["iuvō", "adiuvō"]},
+    # indeclinables, marked as Wheelock and the class do (satis: indecl. noun, adj., and adv.; nihil: indecl. noun)
+    ("5", "satis"): {"lat": "satis, indecl.", "as": "indeclinable noun, adjective, adverb"},
+    ("1", "nihil"): {"lat": "nihil, indecl., n.", "as": "indeclinable noun"},
+    ("4", "nihil"): {"lat": "nihil, indecl., n.", "as": "indeclinable noun"},
     ("21", "vulgus"): {"lat": "vulgus, vulgī, n. (sometimes m.)", "g": "n"},
     ("20", "ōdī"): {"lat": "ōdī, ōdisse, ōsūrum (defective verb)", "pp": ["ōdī", "ōdisse", "ōsūrum"], "trick": True},
     ("20", "frūctus"): {"mean": "fruit; profit, benefit, enjoyment"},
@@ -355,7 +367,8 @@ FIX = {
     ("19", "contrā"): {"lat": "contrā (prep. + acc.)"},
     # chapters 4 to 8
     ("5", "-ne"): {"mean": "sign of a yes-or-no question", "drill": False},   # a question sign, not a word to translate
-    ("5", "(re)maneō"): {"lat": "maneō, manēre, mānsī, mānsum", "hw": "maneō", "pp": ["maneō", "manēre", "mānsī", "mānsum"], "alt": ["remaneō"], "trick": True},
+    # (re)maneō: shown as Wheelock prints it, like (cog)nōscō; the class's sheet gives "maneō OR remaneō" and its quiz takes either
+    ("5", "(re)maneō"): {"pp": ["maneō", "manēre", "mānsī", "mānsum"], "alt": ["maneō", "remaneō"], "trick": True},
     ("7", "audeō"): {"trick": True},
     ("8", "discō"): {"trick": True},
     ("6", "possum"): {"trick": True, "wrong": {"1": ["possere", "possīre", "possāre"], "2": ["possuī", "potfuī", "possāvī"]}},

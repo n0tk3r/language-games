@@ -90,6 +90,10 @@ def cell(form, src, stem=None, given=False, alts=None):
         c["alts"] = alts
     return c
 
+def set_alts(c, block, k, ci, alts):
+    b = [x for x in c["blocks"] if x["label"] == block][0]
+    r = [x for x in b["rows"] if x["k"] == k][0]
+    r["cells"][ci]["alts"] = alts
 def noun_chart(cid, ch, title, sub, words, vocab_default, note=None):
     """words: list of dicts {w, entry, gloss, forms: {(block,label): form}, base, src, given_labels}"""
     blocks = []
@@ -174,6 +178,25 @@ charts.append(verb_chart("c01-present", 1, "laudō and moneō: the present", "Pr
                          ["laudō", "moneō"],
                          [("Present active", pres, PERSONS), ("Imperative", ipi, IMPV), ("Infinitive", ipi, INFA)],
                          note="Present ending tiles are the stem vowel plus a personal ending: laud + ās, mon + ēs. In laudō the ā drops out. Endings: -ō, -s, -t, -mus, -tis, -nt."))
+# errō and valeō: the class's own paradigm verbs, on laudō's and moneō's endings (pattern: an independent review)
+VCOLS["errō"] = (L, "err", "errō, errāre, errāvī, errātum", "wander, err")
+VCOLS["valeō"] = (M, "val", "valeō, valēre, valuī, valitūrum", "be well, be strong")
+def swap_stem(chart, old_new):
+    """the same chart with each column's stem swapped (laud -> err): every cell becomes a pattern cell"""
+    for bl in chart["blocks"]:
+        for r in bl["rows"]:
+            for k, ce in enumerate(r["cells"]):
+                o, n = old_new[k]
+                assert ce["f"].startswith(o) and ce["s"].startswith(o), (ce, o)
+                ce["f"], ce["s"], ce["src"] = n + ce["f"][len(o):], n + ce["s"][len(o):], PAT
+    return chart
+charts.append(swap_stem(verb_chart("c01-erro-valeo", 1, "errō and valeō: the present", "Two more verbs on the same endings, with the imperative and the infinitive",
+                         ["laudō", "moneō"],
+                         [("Present active", pres, PERSONS), ("Imperative", ipi, IMPV), ("Infinitive", ipi, INFA)],
+                         note="errō, I wander; errās, you wander; errat, he, she, it wanders; errātis, you all wander. valē, valēte: goodbye (be well)."),
+                      [("laud", "err"), ("mon", "val")]))
+for _b in charts[-1]["blocks"]:
+    _b["cols"] = [{"w": v, "entry": VCOLS[v][2], "gloss": VCOLS[v][3]} for v in ("errō", "valeō")]
 
 # ---- chapter 2: porta with magna
 t1 = T("First declension (Ch. 2)")
@@ -181,6 +204,13 @@ charts.append(noun_chart("c02-porta-magna", 2, "porta with magna", "First declen
     [{"w": "porta", "entry": "porta, portae, f.", "gloss": "gate", "forms": col(t1, "porta"), "base": "port", "src": REF},
      {"w": "magna", "entry": "magnus, magna, magnum", "gloss": "large, great", "forms": col(t1, "magna"), "base": "magn", "src": REF}],
     True, note="The base is the genitive singular without its ending: portae, port-."))
+def swap_forms(forms, old, new):
+    return {k: new + v[len(old):] for k, v in forms.items() if v.startswith(old)}
+charts.append(noun_chart("c02-patria-antiqua", 2, "patria antīqua", "The old country, in all six cases: the noun and its adjective together",
+    [{"w": "patria", "entry": "patria, patriae, f.", "gloss": "fatherland, native land, (one's) country", "forms": swap_forms(col(t1, "porta"), "port", "patri"), "base": "patri", "src": PAT},
+     {"w": "antīqua", "entry": "antīquus, antīqua, antīquum", "gloss": "ancient, old-time", "forms": swap_forms(col(t1, "magna"), "magn", "antīqu"), "base": "antīqu", "src": PAT}],
+    True, note="The adjective agrees with its noun in gender, number and case: patriae antīquae, of the old country. The ablative singular has a long ā: patriā antīquā."))
+assert len(charts[-1]["blocks"]) == 2 and all(len(b["rows"]) == 6 for b in charts[-1]["blocks"])
 
 # ---- chapter 3: amīcus magnus; puer, ager; nauta magnus
 t2 = T("Second declension, masculine (Ch. 3)")
@@ -204,6 +234,12 @@ charts.append(noun_chart("c03-filius-vir", 3, "fīlius and vir", "Two more secon
     [{"w": "fīlius", "entry": "fīlius, fīliī, m.", "gloss": "son", "forms": second_m("fīlius", "fīli", "fīlī"), "base": "fīl", "src": PAT},
      {"w": "vir", "entry": "vir, virī, m.", "gloss": "man, hero", "forms": second_m("vir", "vir", "vir"), "base": "vir", "src": PAT}],
     True, note="Nouns in -ius have a vocative singular in -ī: fīlī (not fīlie). vir has no ending in the nominative and vocative singular, like puer."))
+meus_f = {k: "me" + v[len("magn"):] for k, v in magnus_m.items()}
+meus_f[("Singular", "Voc.")] = "mī"
+charts.append(noun_chart("c03-amicus-meus", 3, "amīcus meus", "my friend: meus, with its vocative mī",
+    [{"w": "amīcus", "entry": "amīcus, amīcī, m.", "gloss": "friend", "forms": col(t2, "amīcus"), "base": "amīc", "src": PAT},
+     {"w": "meus", "entry": "meus, mea, meum", "gloss": "my", "forms": meus_f, "base": "me", "src": PAT}],
+    True, note="meus declines like magnus, but its vocative singular is mī: valē, mī amīce, goodbye, my friend."))
 porta_end = col(t1, "endings")
 nauta = {k: "naut" + v.lstrip("-") for k, v in porta_end.items()}
 charts.append(noun_chart("c03-nauta-magnus", 3, "nauta magnus", "A first declension noun that is masculine",
@@ -300,7 +336,7 @@ charts.append(verb_chart("c05-imperfect", 5, "laudō and moneō: the imperfect",
                          note="Imperfect endings: -bam, -bās, -bat, -bāmus, -bātis, -bant. laudābam: I was praising, I used to praise."))
 charts.append(verb_chart("c05-future", 5, "laudō and moneō: the future", "Future active: the present stem, the tense sign -bi- and the personal endings",
                          ["laudō", "moneō"], [("Future active", fut, PERSONS)], stems=PRES_STEM,
-                         note="Future endings: -bō, -bis, -bit, -bimus, -bitis, -bunt. -bi- is the future, -bā- the imperfect."))
+                         note="Future endings: -bō, -bis, -bit, -bimus, -bitis, -bunt. -bi- is the future, -bā- the imperfect. laudābō: I will praise."))
 def er_adj(nom, base):
     """masculine forms of an adjective in -er, from magnus's endings on its base (section 7: "Otherwise they decline like magnus")"""
     f = {k: base + v[len("magn"):] for k, v in mg["M."].items()}
@@ -347,6 +383,23 @@ charts.append(tense_chart("c06-possum", 6, "possum: present, imperfect, future",
     note="possum is pot- + sum. Before an s the t becomes s: pos-sum, pos-sumus, pos-sunt; before a vowel it stays: pot-es, pot-eram, pot-erō. The infinitive is posse."))
 assert "possum, posse, potuī" in [k for k in tables if k.startswith("possum, posse")][0]   # posse: printed in the table's title
 with_inf(charts[-1], "possum", "possum, posse, potuī", "be able, can", "posse")
+# deus and dea: the forms Wheelock's chapter 6 vocabulary prints (voc. deus; pl. dī, dīs; dea, deābus), the rest on
+# amīcus's and porta's endings (pattern: an independent review). deī and deīs are found for dī and dīs (alts).
+deus_f = {k: "de" + v[len("amīc"):] for k, v in col(t2, "amīcus").items()}
+deus_f[("Singular", "Voc.")] = "deus"
+for _lab, _f in (("Nom.", "dī"), ("Dat.", "dīs"), ("Abl.", "dīs"), ("Voc.", "dī")):
+    deus_f[("Plural", _lab)] = _f
+dea_f = swap_forms(col(t1, "porta"), "port", "de")
+assert dea_f[("Plural", "Dat.")] == "deīs"
+dea_f[("Plural", "Dat.")] = dea_f[("Plural", "Abl.")] = "deābus"
+charts.append(noun_chart("c06-deus-dea", 6, "deus and dea", "god and goddess: a few forms of their own",
+    [{"w": "deus", "entry": "deus, deī, m.", "gloss": "god", "forms": deus_f, "base": "de", "src": PAT},   # dī, dīs: shown whole
+     {"w": "dea", "entry": "dea, deae, f.", "gloss": "goddess", "forms": dea_f, "base": "de", "src": PAT}],
+    True, note="deus: vocative deus; plural dī and dīs (deī, deīs are found too). dea has deābus, so goddesses are not mixed up with gods (dīs)."))
+for _k in ("nomp", "vocp"):
+    set_alts(charts[-1], "Plural", _k, 0, ["deī"])
+for _k in ("datp", "ablp"):
+    set_alts(charts[-1], "Plural", _k, 0, ["deīs"])
 
 # ---- chapter 7: third declension consonant stems
 t3 = T("Third declension, consonant stems (Ch. 7)")
@@ -449,10 +502,6 @@ charts.append({"id": "c11-ego-tu", "ch": 11, "kind": "pronoun", "title": "ego an
                           {"label": "Plural", "cols": [{"w": "nōs", "entry": "nōs, nostrum", "gloss": "we"}, {"w": "vōs", "entry": "vōs, vestrum", "gloss": "you (pl.)"}],
                            "rows": word_rows("Plural", [p1, p2], REF)}],
                "note": "These genitives never mean my or your: for that, use meus, tuus, noster, vester. nostrum, vestrum: of us, of you (ūnus nostrum, one of us)."})
-def set_alts(c, block, k, ci, alts):
-    b = [x for x in c["blocks"] if x["label"] == block][0]
-    r = [x for x in b["rows"] if x["k"] == k][0]
-    r["cells"][ci]["alts"] = alts
 is_f = gcols(tis)
 assert is_f["M."][("Plural", "Nom.")] == "eī (iī)", is_f["M."][("Plural", "Nom.")]
 is_f["M."][("Plural", "Nom.")] = "eī"
@@ -1320,6 +1369,9 @@ for c in charts:
                 nf, vf = n["f"], v["f"]
                 cw = b["cols"][k]
                 second = cw["w"] in ("amīcus", "magnus") or (cw["w"] == "M." and cw["entry"].endswith("us"))   # second declension in -us
+                if cw["w"] == "meus" and b["label"] == "Singular":   # meus: vocative mī
+                    second = False
+                    nf = "mī" if vf == "mī" else nf + "?"
                 ius = cw["w"].endswith("ius")                                                   # fīlius, fīlī
                 want = (nf[:-3] + "ī" if ius else nf[:-2] + "e") if (b["label"] == "Singular" and (second or ius)) else nf
                 if vf != want:

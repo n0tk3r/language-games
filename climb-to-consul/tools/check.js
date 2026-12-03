@@ -184,6 +184,57 @@ players.forEach((p) => {
   });
 });
 ok(L.english(byId["19-at"]) === "but, mind you", `at: the English is "${L.english(byId["19-at"])}"`);
+/* a verb's English as the class writes it: "I ___" for the first principal part, "to ___" for the infinitive */
+const personSeen = {};
+players.forEach((p) => {
+  L.inPlay(W, p).filter((w) => w.pos === "verb").forEach((w) => {
+    if (personSeen[w.id]) { return; }
+    personSeen[w.id] = 1;
+    if (!L.hasPerson(w)) { ok(L.NO_PERSON.includes(w.id) || !(w.pp && w.pp.length >= 2), `${w.id}: a verb without "I" and "to"`); return; }
+    ok(/(re|sse|lle)$/.test(w.pp[1]) || (/ī$/.test(w.pp[1]) && /or$/.test(w.pp[0])) || w.pp[1] === "fierī", `${w.id}: the second part "${w.pp[1]}" is not an infinitive`);
+    ["I", "to"].forEach((m) => ["q", "ask"].forEach((which) => {
+      const t = L.verbEnglish(w, m, which), label = `${m} ${which === "q" ? "Quaestor English" : "ask"}`;
+      lintEnglish(t.replace(/^(I|to) /, ""), w, label, which === "q" ? 40 : 60);
+      ok(which !== "q" || t.length <= 40, `${w.id} ${label}: "${t}" is longer than 40`);
+      ok(t.indexOf(m + " ") === 0, `${w.id} ${label}: "${t}" does not start with "${m}"`);
+      ok(!/^(I|to) (to|be|I)\b/.test(t) || (m === "to" && /^to be\b/.test(t)), `${w.id} ${label}: "${t}"`);
+      ok(!/^(not\b|\()/.test(t.replace(/^(I|to) /, "")) || m === "to", `${w.id} ${label}: "${t}" (starts with "not" or a bracket)`);
+      if (m === "I") {
+        ok(!/(^|[;,] )be\b/.test(t.slice(2)) && !/\bone's\b|\boneself\b/.test(t), `${w.id} ${label}: "${t}" (be or one's after I)`);
+      } else {
+        ok(!/(^|[;,] )(can|could|ought|must|began|am)\b/.test(t.slice(3)), `${w.id} ${label}: "${t}" (no infinitive)`);
+      }
+    }));
+    const modes = new Set();
+    for (let s = 1; s <= 60; s++) { modes.add(L.verbMode(w, s * 7919 + 1)); }
+    ok(modes.has("I") && modes.has("to"), `${w.id}: asked as "I" and as "to" over 60 seeds`);
+  });
+});
+ok(L.partShow(byId["05-re-maneo"], "I") === "(re)maneō" && L.partShow(byId["05-re-maneo"], "to") === "(re)manēre", "remain: (re)maneō and (re)manēre");
+ok(["maneō", "remaneō"].every((x) => L.partAnswers(byId["05-re-maneo"], "I").includes(x)), "remain: maneō and remaneō are both typed for I remain");
+ok(["manēre", "remanēre"].every((x) => L.partAnswers(byId["05-re-maneo"], "to").includes(x)) && !L.partAnswers(byId["05-re-maneo"], "to").includes("maneō"), "remain: manēre and remanēre for to remain, not maneō");
+ok(L.partShow(byId["30-cog-nosco"], "to") === "(cog)nōscere" && ["cognōscere", "nōscere"].every((x) => L.partAnswers(byId["30-cog-nosco"], "to").includes(x)), "learn: (cog)nōscere");
+ok(/overcome/.test(L.verbEnglish(byId["05-supero"], "to", "q")) && /overcome/.test(L.verbEnglish(byId["05-supero"], "to", "ask")), "superāre: to overcome (the class's quiz)");
+ok(L.verbEnglish(byId["06-possum"], "to", "q") === "to be able" && L.verbEnglish(byId["01-debeo"], "to", "ask") === "to owe, have to", "posse, dēbēre: no \"to can\", \"to ought\"");
+ok(L.verbEnglish(byId["04-sum"], "I", "q") === "I am, exist" && L.verbEnglish(byId["04-sum"], "to", "q") === "to be, exist", "sum: I am; esse: to be");
+ok(L.verbEnglish(byId["25-nescio"], "I", "ask") === "I do not know, am ignorant", "nesciō: I do not know");
+ok(L.verbEnglish(byId["06-possum"], "I", "q") === "I am able, can", "possum: I am able, can (not I could)");
+ok(/mē/.test(L.verbEnglish(byId["31-confero"], "I", "ask")) && /sē/.test(L.verbEnglish(byId["31-confero"], "to", "ask")), "cōnferō: (with mē) after I, (with sē) after to");
+ok(/well/.test(L.verbEnglish(byId["01-valeo"], "I", "q")) && /well/.test(L.verbEnglish(byId["01-valeo"], "I", "ask")), "valeō: I am well (the class)");
+/* from the class's sheets: (ad)iuvō, the asks the class uses, the indeclinables */
+ok(L.partShow(byId["04-iuvo"], "to") === "(ad)iuvāre" && ["iuvō", "adiuvō"].every((x) => L.partAnswers(byId["04-iuvo"], "I").includes(x)) && ["iuvāre", "adiuvāre"].every((x) => L.partAnswers(byId["04-iuvo"], "to").includes(x)), "help: (ad)iuvō, iuvō or adiuvō; (ad)iuvāre");
+ok(/country/.test(L.ask(byId["02-patria"])) && /fame/.test(L.ask(byId["02-fama"])) && !/fame/.test(L.ask(byId["05-gloria"])) && /why/.test(L.ask(byId["06-quare"])), "the class's English: country (patria), fame (fāma), why (quārē)");
+ok(["05-satis", "01-nihil", "04-nihil"].every((id) => /indecl/.test(byId[id].lat) && /indeclinable/.test(L.asText(byId[id]))), "satis and nihil: indeclinable");
+/* a bracketed prefix is not part of the look: (re)maneō still looks like moneō */
+ok(L.lookalike(byId["05-re-maneo"], byId["01-moneo"]), "(re)maneō looks like moneō");
+/* in a "to ___" Consul, another verb's infinitive typed is named, a close one gets the second try */
+ok((L.typedWord(W, byId["01-valeo"], "salvēre", null, "to") || {}).w === byId["01-salveo"] && L.typedWord(W, byId["01-valeo"], "salvēre", null, "to").near, "to be strong: salvēre is salveō's infinitive, close in meaning");
+ok(!L.typedWord(W, byId["01-valeo"], "salvēre", null, "I"), "I am strong: salvēre is not looked for as a first part");
+ok((L.typedWord(W, byId["05-supero"], "remanēre", null, "to") || {}).w === byId["05-re-maneo"], "remanēre is found as (re)maneō's infinitive");
+/* a close noun typed in a "to ___" question (culpa for "to blame"): named by its headword, nothing breaks */
+ok((L.typedWord(W, byId["05-culpo"], "culpa", null, "to") || {}).w === byId["05-culpa"] && L.partShow(byId["05-culpa"], "to") === "culpa", "to blame: culpa is named as culpa");
+ok(["(re)manēre", "(ad)iuvāre", "(cog)nōscere"].every((x, i) => L.judge(x, L.partAnswers(byId[["05-re-maneo", "04-iuvo", "30-cog-nosco"][i]], "to"), "strict").ok), "the bracketed infinitive as shown is right typed too");
+L.NO_PERSON.forEach((id) => { if (byId[id]) { ok(!L.question(W, byId[id], "quaestor", null, 5).mode && !L.question(W, byId[id], "consul", null, 5).mode, `${id}: no "I" or "to"`); } });
 ok(!/but, but/.test(L.ask(byId["19-at"])), "at: the ask does not read \"but, but\"");
 /* the same lint on the chapters that are not ready: notes for the data owner */
 [6, 7, 8, 9].forEach((g) => L.gradeWords(W, g).filter((w) => w.drill !== false && !L.isReady(W, w.ch)).forEach((w) => {
@@ -293,8 +344,21 @@ function checkChoice(q, w, kind, p) {
   ok(q.choices.length === 4, `${w.id} ${kind}: ${q.choices.length} choices`);
   const rights = q.choices.filter((c) => c.ok);
   ok(rights.length === 1, `${w.id} ${kind}: ${rights.length} right choices`);
-  const want = kind === "quaestor" ? L.english(w) : w.hw;
+  const m = q.mode || null;
+  ok(!!m === L.hasPerson(w), `${w.id} ${kind}: asked ${m ? "as " + m : "bare"}`);
+  const text = (x) => (m ? (kind === "quaestor" ? L.verbEnglish(x, m, "q") : L.partShow(x, m)) : (kind === "quaestor" ? L.english(x) : x.hw));
+  const want = text(w);
   ok(rights[0] && rights[0].text === want && rights[0].id === w.id, `${w.id} ${kind}: the right choice is "${want}"`);
+  if (m) {
+    ok(q.show === L.partShow(w, m), `${w.id} ${kind}: shows ${L.partShow(w, m)}`);
+    if (kind === "aedile") { ok(q.prompt === L.verbEnglish(w, m, "ask"), `${w.id} aedile: the prompt is "${L.verbEnglish(w, m, "ask")}"`); }
+    q.choices.forEach((c) => {
+      const x = byId[c.id];
+      ok(!!x && L.hasPerson(x), `${w.id} ${kind}: ${c.id} has no "I" or "to"`);
+      if (kind === "quaestor") { ok(c.text.indexOf(m + " ") === 0, `${w.id} quaestor ${m}: "${c.text}"`); }
+      else if (x) { ok(c.text === L.partShow(x, m), `${w.id} aedile ${m}: "${c.text}" is not ${x.id}'s ${m === "to" ? "infinitive" : "first part"}`); }
+    });
+  }
   const keys = q.choices.map((c) => (kind === "quaestor" ? S.norm(c.text) : key(c.text)));
   ok(new Set(keys).size === keys.length, `${w.id} ${kind}: duplicate choices ${keys.join(" / ")}`);
   const tier1 = [];
@@ -309,7 +373,7 @@ function checkChoice(q, w, kind, p) {
     const sw = L.senses(w), sx = L.senses(x);
     ok(!sw.some((s) => sx.includes(s)), `${w.id} ${kind}: ${x.id} shares a sense (${sw.filter((s) => sx.includes(s))})`);
     ok(key(x.hw) !== key(w.hw), `${w.id} ${kind}: ${x.id} differs only by macrons`);
-    ok(S.norm(L.english(x)) !== S.norm(L.english(w)), `${w.id} ${kind}: ${x.id} same English`);
+    ok(S.norm(text(x)) !== S.norm(text(w)), `${w.id} ${kind}: ${x.id} same English`);
     const sh = overlap(w, x);
     ok(!sh.length || REVIEWED[pairKey(w.id, x.id)], `${w.id} ${kind}: ${x.id} shares "${sh.join(", ")}" (not a reviewed pair)`);
     const samePos = x.pos === w.pos;
@@ -317,9 +381,9 @@ function checkChoice(q, w, kind, p) {
     if (samePos && x.ch <= pc) { tier1.push(x); }
   });
   /* later chapters (or another part of speech) only when the words in play have fewer than 3 valid ones */
-  const valid = L.choicePool(W, w, p)[0].filter((x) => !L.related(w, x));
-  const distinct = new Set(valid.map((x) => (kind === "quaestor" ? S.norm(L.english(x)) : key(x.hw))));
-  distinct.delete(kind === "quaestor" ? S.norm(L.english(w)) : key(w.hw));
+  const valid = L.choicePool(W, w, p)[0].filter((x) => !L.related(w, x) && (!m || L.hasPerson(x)));
+  const distinct = new Set(valid.map((x) => (kind === "quaestor" ? S.norm(text(x)) : key(text(x)))));
+  distinct.delete(kind === "quaestor" ? S.norm(text(w)) : key(text(w)));
   ok(tier1.length === Math.min(3, distinct.size), `${w.id} ${kind}: ${tier1.length} wrong choices from the words in play, ${distinct.size} available`);
 }
 
@@ -408,15 +472,28 @@ function checkTyped(answers, w, label) {
 function checkConsul(q, w, p) {
   counts.consul++;
   const typable = (h) => String(h).replace(/([aeiouy])-$/i, "$1");   // "re-" is typed "re": the keys make "e-" into "ē"
-  ok(q.answers.includes(typable(w.hw)), `${w.id} consul: the headword is an answer`);
-  (w.alt || []).forEach((a) => ok(q.answers.includes(typable(a)), `${w.id} consul: alt "${a}" is an answer`));
-  printedHeads(w).forEach((h) => ok(L.judge(typable(h), q.answers, "strict").ok, `${w.id} consul: "${h}", printed in the entry, is not accepted`));
-  ok(q.prompt === L.ask(w), `${w.id} consul: the prompt is the ask`);
+  ok(!!q.mode === L.hasPerson(w), `${w.id} consul: asked ${q.mode ? "as " + q.mode : "bare"}`);
+  if (q.mode === "to") {
+    ok(q.answers.includes(w.pp[1]), `${w.id} consul: the infinitive ${w.pp[1]} is the answer to "${q.prompt}"`);
+    ok(!L.judge(w.pp[0], q.answers, "ignored").ok, `${w.id} consul: the first part is not "${q.prompt}"`);
+    ok(q.prompt === L.verbEnglish(w, "to", "ask"), `${w.id} consul: the prompt is "to ..."`);
+  } else {
+    ok(q.answers.includes(typable(w.hw)), `${w.id} consul: the headword is an answer`);
+    (w.alt || []).forEach((a) => ok(q.answers.includes(typable(a)), `${w.id} consul: alt "${a}" is an answer`));
+    printedHeads(w).forEach((h) => ok(L.judge(typable(h), q.answers, "strict").ok, `${w.id} consul: "${h}", printed in the entry, is not accepted`));
+    ok(q.prompt === (q.mode ? L.verbEnglish(w, "I", "ask") : L.ask(w)), `${w.id} consul: the prompt is the ask`);
+    if (q.mode) { ok(!L.judge(w.pp[1], q.answers, "ignored").ok, `${w.id} consul: the infinitive is not "${q.prompt}"`); }
+  }
+  if (q.mode) {
+    ok(q.other && q.other.mode !== q.mode && q.other.answers.every((a) => !L.judge(a, q.answers, "ignored").ok), `${w.id} consul: the other part is not right too`);
+    ok(q.other && L.judge(q.mode === "to" ? w.pp[0] : w.pp[1], q.other.answers, "strict").ok, `${w.id} consul: the other part is named when typed`);
+  }
   checkTyped(q.answers, w, "consul");
   /* no other word of the grade with the same part of speech is accepted */
   L.gradeWords(W, cg(p)).filter((x) => x.pos === w.pos && x.id !== w.id && x.drill !== false && !(w.same || []).includes(x.id)).forEach((x) => {
     if (key(x.hw) !== key(w.hw) && !(w.alt || []).some((a) => key(a) === key(x.hw))) {
       ok(!L.judge(x.hw, q.answers, "ignored").ok, `${w.id} consul: "${x.hw}" (${x.id}) accepted`);
+      if (q.mode === "to" && L.hasPerson(x)) { ok(!L.judge(x.pp[1], q.answers, "ignored").ok, `${w.id} consul: "${x.pp[1]}" (${x.id}) accepted`); }
     }
   });
 }
@@ -439,6 +516,7 @@ players.forEach((p) => {
       checkPraetor(L.question(W, w, "praetor", p, s * 7919 + 3), w);
       if (s <= 2) {
         checkConsul(L.question(W, w, "consul", p, s), w, p);
+        checkConsul(L.question(W, w, "consul", p, s * 7919 + 5), w, p);
         checkTypedPraetor(L.question(W, w, "praetorT", p, s), w);
       }
     }

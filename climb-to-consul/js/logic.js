@@ -62,7 +62,8 @@
     return prev[n];
   }
   function lookalike(a, b) {
-    var x = key(a.hw).replace(/[^a-z ]/g, ""), y = key(b.hw).replace(/[^a-z ]/g, "");
+    function bare(w) { return key(String(w.hw).replace(/^\([^)]*\)/, "")).replace(/[^a-z ]/g, ""); }   /* (re)maneō -> maneo */
+    var x = bare(a), y = bare(b);
     if (!x || !y) { return false; }
     return x.slice(0, 2) === y.slice(0, 2) || lev(x, y) <= 2;
   }
@@ -86,12 +87,13 @@
      ("but, mind you" never loses its "but"); a group is cut only at the 2-3 sense limit, and a group that
      repeats a meaning already shown is left out (or, when it holds every meaning shown so far, replaces them:
      at = "but; but, mind you; but, you say" -> "but, mind you"). Groups are joined with "; " as printed. */
-  function english(w) {
+  function english(w, reserve) {
+    var room = reserve || 0;
     var groups = splitTop(w.mean, ";").map(function (g) { return splitTop(g, ","); }).filter(function (g) { return g.length; });
     var out = [], shown = [], stop = false;
     function count() { return out.reduce(function (a, g) { return a + g.length; }, 0); }
     function text(list) { return list.map(function (g) { return g.join(", "); }).join("; "); }
-    function fits(list, n) { var t = text(list).length; return (n <= 2 && t <= 40) || t <= 30; }
+    function fits(list, n) { var t = text(list).length + room; return (n <= 2 && t <= 40) || t <= 30; }
     groups.forEach(function (g, gi) {
       if (stop) { return; }
       var ns = g.map(normSense), i;
@@ -127,6 +129,65 @@
     "19-qui-quae-quod": ["what? which? what kind of?, what (a)! what sort of!", "what? which? what kind of?"]
   };
   function ask(w) { var f = ASK_FIX[w.id]; return f && w.ask === f[0] ? f[1] : w.ask; }
+
+  /* ------------------------------------------------- a verb's English: "I ___" and "to ___" */
+  /* The class writes a verb's first principal part in English with "I" (maneō: I remain) and its infinitive with
+     "to" (manēre: to remain), and its quizzes ask the two apart. So a verb's Quaestor, Aedile and Consul question
+     shows one of the two (the first part two times in three, else the infinitive), and every English choice in
+     the same shape. Verbs with no "I" (inquit, ait, licet, oportet) keep their bare English and the first part. */
+  var NO_PERSON = ["22-inquit", "25-ait", "37-licet", "39-oportet"];
+  /* the few the rules below would get wrong: [first part, infinitive], for the Quaestor (q) and the ask (a) */
+  var PERSON_FIX = {
+    "01-salveo": { a: ["I am in good health (hello)", "to be in good health"] },   /* salvē, hello; the stem is not given away */
+    "01-valeo": { q: ["I am strong, am well", "to be strong, be well"], a: ["I am strong, am well (good-bye)", "to be strong, be well"] },   /* the class: "I am well (goodbye)" */
+    "01-debeo": { q: [null, "to owe, have to"], a: [null, "to owe, have to"] },   /* not "to ought, must" */
+    "05-supero": { q: ["I am above, surpass, overcome", "to be above, surpass, overcome"] },   /* the class: superāre, "to overcome" */
+    "06-possum": { q: ["I am able, can", "to be able"], a: [null, "to be able"] },   /* not "I could" (poteram) nor "to can" */
+    "31-confero": { a: ["I bring together, compare; (with mē) go", null] },   /* sē is not "I": mē cōnferō, I go */
+    "17-coepi": { q: [null, "to have begun"], a: [null, "to have begun"] }
+  };
+  function hasPerson(w) { return !!w && w.pos === "verb" && !!w.pp && w.pp.length >= 2 && NO_PERSON.indexOf(w.id) < 0; }
+  /* "be above, have the upper hand" -> "I am above, have the upper hand" / "to be above, have the upper hand";
+     "not know, be ignorant" -> "I do not know, am ignorant"; "(+ dat.) excel; show" -> "I excel (+ dat.); show" */
+  function personize(text, mode) {
+    var t = String(text || "").trim().replace(/^to\s+/, ""), lead = "", m = /^(\([^)]*\))\s*/.exec(t);
+    if (m) { lead = m[1]; t = t.slice(m[0].length); }
+    var groups = splitTop(t, ";").map(function (g) {
+      return splitTop(g, ",").map(function (x) {
+        x = x.trim().replace(/^not\s*(\.\.\.|…)\s*/, "not ");
+        if (mode === "I") {
+          x = x.replace(/^be\b/, "am").replace(/^not\b/, "do not").replace(/\bone's self\b/g, "myself").replace(/\boneself\b/g, "myself").replace(/\bone's\b/g, "my");
+        }
+        return x;
+      }).filter(Boolean);
+    }).filter(function (g) { return g.length; });
+    if (lead && groups.length) { groups[0][groups[0].length - 1] += " " + lead; }
+    return (mode === "I" ? "I " : "to ") + groups.map(function (g) { return g.join(", "); }).join("; ");
+  }
+  /* which: "q" (the Quaestor's English, at most 40 letters with its "I" or "to") or "ask" */
+  function verbEnglish(w, mode, which) {
+    var k = which === "ask" ? "a" : "q", f = PERSON_FIX[w.id] && PERSON_FIX[w.id][k], i = mode === "to" ? 1 : 0, r, t;
+    if (f && f[i]) { return f[i]; }
+    if (k === "a") { return personize(ask(w), mode); }
+    for (r = mode === "to" ? 3 : 2; r < 30; r++) {
+      t = personize(english(w, r), mode);
+      if (t.length <= 40) { return t; }
+    }
+    return t;
+  }
+  /* the Latin shown for the form: the headword, or the infinitive ((re)maneō -> (re)manēre, (cog)nōscō -> (cog)nōscere) */
+  function partShow(w, mode) {
+    if (mode !== "to" || !hasPerson(w)) { return w.hw; }
+    var m = /^\(([^)]+)\)/.exec(w.hw), inf = w.pp[1];
+    if (!m) { return inf; }
+    return "(" + m[1] + ")" + (inf.indexOf(m[1]) === 0 ? inf.slice(m[1].length) : inf);
+  }
+  /* a verb's question form: "I" or "to" (null for every other word), the same for the same seed */
+  function verbMode(w, seed) {
+    if (!hasPerson(w)) { return null; }
+    var x = typeof seed === "function" ? seed() : S.rng(((seed == null ? 1 : seed) ^ 0x2545F491) >>> 0)();
+    return x < 1 / 3 ? "to" : "I";
+  }
   /* a sense without its little words at the end: "snatch away" -> "snatch", "be free from" -> "free" */
   var PARTICLE = /\s+(away|off|out|up|down|back|from|of|with|for|to|in|on|at|by|over|about|into|upon)$/;
   function senseBase(s) { var t = s, prev; do { prev = t; t = t.replace(PARTICLE, ""); } while (t !== prev); return t; }
@@ -377,19 +438,23 @@
       all.filter(function (x) { return kin(x) && x.ch > pc; })
     ];
   }
-  function choiceText(kind, w) { return kind === "quaestor" ? english(w) : w.hw; }
+  function choiceText(kind, w, mode) {
+    if (mode && hasPerson(w)) { return kind === "quaestor" ? verbEnglish(w, mode, "q") : partShow(w, mode); }
+    return kind === "quaestor" ? english(w) : w.hw;
+  }
   function choiceKey(kind, text) { return kind === "quaestor" ? S.norm(text) : key(text); }
-  function pickWords(W, w, player, kind, r, n) {
+  function pickWords(W, w, player, kind, r, n, mode) {
     var tiers = choicePool(W, w, player), out = [], keys = {};
-    keys[choiceKey(kind, choiceText(kind, w))] = 1;
+    keys[choiceKey(kind, choiceText(kind, w, mode))] = 1;
     tiers.forEach(function (tier) {
       if (out.length >= n) { return; }
-      var ok = tier.filter(function (x) { return !related(w, x); });
+      /* a verb asked as "I ___" or "to ___": only verbs that have both forms are offered against it */
+      var ok = tier.filter(function (x) { return !related(w, x) && (!mode || hasPerson(x)); });
       var look = S.shuffle(ok.filter(function (x) { return lookalike(w, x); }), r);
       var rest = S.shuffle(ok.filter(function (x) { return !lookalike(w, x); }), r);
       look.concat(rest).forEach(function (x) {
         if (out.length >= n) { return; }
-        var k = choiceKey(kind, choiceText(kind, x));
+        var k = choiceKey(kind, choiceText(kind, x, mode));
         if (keys[k]) { return; }
         keys[k] = 1;
         out.push(x);
@@ -398,9 +463,9 @@
     return out;
   }
   /* Quaestor (Latin -> English) and Aedile (English -> Latin): four choices */
-  function choiceQuestion(W, w, kind, player, seed) {
-    var r = rngOf(seed), wrong = pickWords(W, w, player, kind, r, 3);
-    var choices = S.shuffle([{ text: choiceText(kind, w), id: w.id, ok: true }].concat(wrong.map(function (x) { return { text: choiceText(kind, x), id: x.id, ok: false }; })), r);
+  function choiceQuestion(W, w, kind, player, seed, mode) {
+    var r = rngOf(seed), wrong = pickWords(W, w, player, kind, r, 3, mode);
+    var choices = S.shuffle([{ text: choiceText(kind, w, mode), id: w.id, ok: true }].concat(wrong.map(function (x) { return { text: choiceText(kind, x, mode), id: x.id, ok: false }; })), r);
     return { kind: kind, id: w.id, choices: choices };
   }
 
@@ -640,7 +705,20 @@
     out = out.map(function (a) { return String(a).replace(/([aeiouy])-$/i, "$1"); });
     return uniq(out);
   }
-  function consulQuestion(w) { return { kind: "consul", id: w.id, prompt: ask(w), tag: tagOf(w), answers: consulAnswers(w) }; }
+  /* the typed answers for a verb's form: the infinitive takes the same alternatives ((re)manēre: manēre, remanēre) */
+  function partAnswers(w, mode) {
+    if (mode !== "to") { return consulAnswers(w); }
+    var m = /^\(([^)]+)\)/.exec(w.hw), inf = w.pp[1], out = [inf], core;
+    if (m) { core = inf.indexOf(m[1]) === 0 ? inf.slice(m[1].length) : inf; out.push(m[1] + core, core, partShow(w, "to")); }   /* (re)manēre, as shown */
+    return uniq(out);
+  }
+  function consulQuestion(w, seed) {
+    var mode = seed == null ? (hasPerson(w) ? "I" : null) : verbMode(w, seed);
+    if (!mode) { return { kind: "consul", id: w.id, prompt: ask(w), tag: tagOf(w), answers: consulAnswers(w) }; }
+    var other = mode === "to" ? "I" : "to";
+    return { kind: "consul", id: w.id, mode: mode, prompt: verbEnglish(w, mode, "ask"), tag: tagOf(w), answers: partAnswers(w, mode),
+             other: { mode: other, show: partShow(w, other), prompt: verbEnglish(w, other, "ask"), answers: partAnswers(w, other) } };
+  }
   /* the typed full entry (a Consul's other weekly question): null when the word has nothing to type */
   function typedRows(w) {
     if (w.pos === "noun" && w.gen && w.gen.indexOf(" ") < 0) {
@@ -672,13 +750,15 @@
   function judge(typed, answers, mode) { return S.check(S.longs(String(typed || "")), answers, MACRONS.indexOf(mode) >= 0 ? mode : "light"); }
 
   /* a typed answer that is another word of the grade (null if none): a near miss when the two share a meaning */
-  function typedWord(W, w, typed, player) {
+  function typedWord(W, w, typed, player, mode) {
     var t = key(S.norm(S.longs(String(typed || ""))));
     if (!t) { return null; }
     var g = player ? courseGrade(W, player) : (W.chapters[String(w.ch)] || {}).grade, found = null;
     gradeWords(W, g).forEach(function (x) {
       if (found || x.id === w.id || !drilled(x)) { return; }
       if (key(S.norm(x.hw)) === t || (x.alt || []).some(function (a) { return key(S.norm(a)) === t; })) { found = x; }
+      /* a "to ___" question: another verb's infinitive (manēre, remanēre) */
+      else if (mode === "to" && hasPerson(x) && partAnswers(x, "to").some(function (a) { return key(S.norm(a)) === t; })) { found = x; }
     });
     return found ? { w: found, near: related(w, found) } : null;
   }
@@ -686,10 +766,17 @@
 
   /* the question for a word at its office */
   function question(W, w, kind, player, seed) {
-    if (kind === "quaestor" || kind === "aedile") { var q = choiceQuestion(W, w, kind, player, seed); q.tag = tagOf(w); q.prompt = kind === "aedile" ? ask(w) : w.hw; return q; }
+    if (kind === "quaestor" || kind === "aedile") {
+      var mode = verbMode(w, seed), q = choiceQuestion(W, w, kind, player, seed, mode);
+      q.tag = tagOf(w);
+      q.show = partShow(w, mode);
+      q.prompt = kind === "aedile" ? (mode ? verbEnglish(w, mode, "ask") : ask(w)) : q.show;
+      if (mode) { q.mode = mode; }
+      return q;
+    }
     if (kind === "praetor") { return praetorQuestion(w, seed); }
     if (kind === "praetorT") { return typedPraetorQuestion(w, seed); }
-    return consulQuestion(w);
+    return consulQuestion(w, seed == null ? 1 : seed);
   }
 
   /* --------------------------------------------------------- the helper */
@@ -962,6 +1049,7 @@
     kindFor: kindFor, apply: apply, plan: plan, interleave: interleave, buildRound: buildRound, requeue: requeue,
     choicePool: choicePool, choiceQuestion: choiceQuestion, praetorRows: praetorRows, praetorQuestion: praetorQuestion, praetorShow: praetorShow,
     verbRows: verbRows, entryTokens: entryTokens, consulAnswers: consulAnswers, consulQuestion: consulQuestion, typedRows: typedRows,
+    NO_PERSON: NO_PERSON, hasPerson: hasPerson, personize: personize, verbEnglish: verbEnglish, partShow: partShow, partAnswers: partAnswers, verbMode: verbMode,
     typedPraetorQuestion: typedPraetorQuestion, judge: judge, typedWord: typedWord, tagOf: tagOf, question: question, helper: helper,
     weekday: weekday, quizIn: quizIn, quizEve: quizEve, quizToday: quizToday,
     eraseEntry: eraseEntry, eraseSet: eraseSet, eraseRounds: eraseRounds, chipFits: chipFits, decoyPieces: decoyPieces, eraseDecoys: eraseDecoys,

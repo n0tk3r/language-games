@@ -281,7 +281,7 @@
   function choiceView(w, it, qn, head, kind) {
     var latin = kind === "aedile";
     var prompt = kind === "quaestor"
-      ? '<div class="cc-prompt"><div class="cc-hw" lang="la">' + esc(w.hw) + '</div><div class="cc-entry" lang="la">' + esc(w.lat) + "</div></div>"
+      ? '<div class="cc-prompt"><div class="cc-hw" lang="la">' + esc(qn.show || w.hw) + '</div><div class="cc-entry" lang="la">' + esc(w.lat) + "</div></div>"
       : '<div class="cc-prompt"><div class="cc-eng">' + esc(qn.prompt) + '</div><span class="cc-tag">' + esc(qn.tag) + "</span></div>";
     render(head + prompt + "</div>" +
       '<div class="cc-opts' + (latin ? " latin" : "") + '" role="group" aria-label="Choices">' + qn.choices.map(function (c, i) {
@@ -289,7 +289,7 @@
       }).join("") + "</div>" + '<div class="cc-after"></div>', "cc-q");
     wireStop();
     shell.mood("think");
-    shell.say(kind === "quaestor" ? "What does " + li(w.hw) + " mean?" : "Which Latin " + esc(qn.tag) + " means “" + esc(qn.prompt) + "”?", "think");
+    shell.say(kind === "quaestor" ? "What does " + li(qn.show || w.hw) + " mean?" : "Which Latin " + esc(qn.tag) + " means “" + esc(qn.prompt) + "”?", "think");
     var btns = qa(".cc-opt");
     function pick(i) {
       if (busy) { return; }
@@ -304,7 +304,7 @@
         btns[ri].querySelector(".cc-mark").innerHTML = S.icon("check");
       }
       var other = !c.ok ? byId[c.id] : null;
-      finish(w, it, c.ok, { picked: other });
+      finish(w, it, c.ok, { picked: other, mode: qn.mode });
     }
     btns.forEach(function (b, i) { on(b, "click", function () { pick(i); }); });
     keys = { num: function (n) { if (n >= 1 && n <= btns.length && !busy) { pick(n - 1); return true; } return false; } };
@@ -414,12 +414,22 @@
       var v = input.value;
       if (!v.trim()) { input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake"); return; }
       var r = L.judge(v, qn.answers, prog.set.macrons);
+      /* the verb's other principal part ("manēre" for "I remain"): the class asks the two apart; one more try */
+      if (!r.ok && !r.slip && tries === 0 && qn.other && L.judge(v, qn.other.answers, prog.set.macrons).ok) {
+        tries++;
+        sfx("blip");
+        shell.say(qn.other.mode === "to"
+          ? ["That’s the infinitive: “" + esc(qn.other.prompt) + "”.", "For “" + esc(qn.prompt) + "”, type the first principal part."]
+          : ["That’s the first principal part: “" + esc(qn.other.prompt) + "”.", "For “" + esc(qn.prompt) + "”, type the infinitive."], ["think", "point"]);
+        input.select();
+        return;
+      }
       if (!r.ok && !r.slip && tries === 0) {
-        var other = L.typedWord(W, w, v, me);
+        var other = L.typedWord(W, w, v, me, qn.mode);
         if (other && other.near) {
           tries++;
           sfx("blip");
-          shell.say(["That’s " + li(other.w.hw) + ": close in meaning!", "Which word means exactly “" + esc(qn.prompt) + "”?"], ["think", "point"]);
+          shell.say(["That’s " + li(qn.mode && L.hasPerson(other.w) ? L.partShow(other.w, qn.mode) : other.w.hw) + ": close in meaning!", "Which word means exactly “" + esc(qn.prompt) + "”?"], ["think", "point"]);
           input.select();
           return;
         }
@@ -428,8 +438,8 @@
       input.disabled = true;
       qa("button", form).forEach(function (b) { b.disabled = true; });
       input.classList.add(r.ok ? "ok" : "no");
-      var typedOther = !r.ok ? L.typedWord(W, w, v, me) : null;
-      finish(w, it, r.ok, { slip: r.slip, answer: r.answer, strictSlip: !r.ok && r.slip, typed: typedOther ? typedOther.w : null });
+      var typedOther = !r.ok ? L.typedWord(W, w, v, me, qn.mode) : null;
+      finish(w, it, r.ok, { slip: r.slip, answer: r.answer, strictSlip: !r.ok && r.slip, typed: typedOther ? typedOther.w : null, mode: qn.mode });
     });
   }
 
@@ -459,8 +469,10 @@
     var notes = [];
     if (ok && info.slip) { notes.push('Mind the long marks: <span lang="la" class="cc-spell">' + esc(info.answer) + "</span>"); }
     if (ok && info.slips && info.slips.length) { notes.push('Mind the long marks: <span lang="la" class="cc-spell">' + info.slips.map(esc).join(", ") + "</span>"); }
-    if (!ok && info.picked) { notes.push('<span lang="la">' + esc(info.picked.hw) + "</span> means “" + esc(L.english(info.picked)) + "”."); }
-    if (!ok && info.typed) { notes.push('<span lang="la">' + esc(info.typed.hw) + "</span> means “" + esc(L.english(info.typed)) + "”."); }
+    /* in the form the question asked: "laudāre means “to praise”" */
+    function means(x) { return info.mode && L.hasPerson(x) ? '<span lang="la">' + esc(L.partShow(x, info.mode)) + "</span> means “" + esc(L.verbEnglish(x, info.mode, "q")) + "”." : '<span lang="la">' + esc(x.hw) + "</span> means “" + esc(L.english(x)) + "”."; }
+    if (!ok && info.picked) { notes.push(means(info.picked)); }
+    if (!ok && info.typed) { notes.push(means(info.typed)); }
     var help = "";
     if (!ok) {
       var h = L.helper(w);

@@ -28,7 +28,7 @@ var fails = [], counts = {};
 function ok(cond, what) { counts[what.split(":")[0]] = (counts[what.split(":")[0]] || 0) + 1; if (!cond) { fails.push(what); } return cond; }
 function eq(a, b, what) { return ok(JSON.stringify(a) === JSON.stringify(b), what + " (got " + JSON.stringify(a) + ", want " + JSON.stringify(b) + ")"); }
 function nfc(s) { return String(s).normalize("NFC"); }
-var SEEDS = 120;
+var SEEDS = +(process.env.SEEDS || 120);   /* SEEDS=4 for a quick run */
 
 /* ------------------------------------------------------------------ the charts in play */
 var ready = Object.keys(W.chapters).filter(function (k) { return W.chapters[k].ready; }).map(Number);
@@ -382,8 +382,12 @@ charts.forEach(function (chart) {
   ok(L.fullyPassed(prog, id) && L.nextStep(prog, id) === null, "records: fully passed");
 
   function pl(grade, chapter) { return { id: "p1", name: "T", grade: grade, chapter: chapter }; }
-  var g6 = L.inPlay(C.charts, pl(6, 2), W);
-  eq(g6.map(function (c) { return c.id; }), ["c02-porta-magna", "c01-present"], "voyage: grade 6 chapter 2 rows porta first, then chapter 1");
+  eq(L.inPlay(C.charts, pl(6, 2), W).map(function (c) { return c.id; }), ["c02-porta-magna", "c02-patria-antiqua", "c01-present", "c01-erro-valeo"], "voyage: grade 6 chapter 2 rows porta and patria first, then chapter 1");
+  /* the voyage fixtures below were written with one chart in each of chapters 1 and 2 (and four in 3): they keep that set */
+  var CLASS = ["c01-erro-valeo", "c02-patria-antiqua", "c03-amicus-meus"];
+  var C1 = C.charts.filter(function (c) { return CLASS.indexOf(c.id) < 0; });
+  var g6 = L.inPlay(C1, pl(6, 2), W);
+  eq(g6.map(function (c) { return c.id; }), ["c02-porta-magna", "c01-present"], "voyage: (fixture) grade 6 chapter 2 rows porta first, then chapter 1");
   eq(L.playChapter(C.charts, pl(6, 5), W), 5, "voyage: chapter 5 rows chapter 5");
   eq(L.inPlay(C.charts, pl(6, 5), W).slice(0, 2).map(function (c) { return c.id; }), ["c05-imperfect", "c05-future"], "voyage: chapter 5 starts with the imperfect, then the future");
   ok(L.inPlay(C.charts, pl(6, 5), W).every(function (c) { return c.ch <= 5; }), "voyage: nothing past chapter 5");
@@ -468,7 +472,9 @@ charts.forEach(function (chart) {
   L.record(p2, "c02-porta-magna", 3, 24, 24, "2026-11-24");
   v = L.voyage(p2, g6, 2, "2026-11-25");
   eq(v[0].id + "@" + v[0].step + ":" + v[0].why, "c02-porta-magna@3:keep", "voyage: all passed: keep the storm");
-  var g63 = L.inPlay(C.charts, pl(6, 3), W);
+  v = L.voyage(p2, L.inPlay(C.charts, pl(6, 2), W), 2, "2026-11-25");
+  eq(v[0].id + "@" + v[0].step + ":" + v[0].why, "c02-patria-antiqua@1:new", "voyage: porta all passed: the chapter's next chart, patria antīqua");
+  var g63 = L.inPlay(C1, pl(6, 3), W);
   var p3 = L.fresh();
   L.record(p3, "c01-present", 1, 20, 20, "2026-11-20");
   L.record(p3, "c02-porta-magna", 1, 20, 24, "2026-11-22");
