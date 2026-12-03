@@ -27,6 +27,7 @@
  * Kinds (every one a question of type 'choice' in the shape of CD_DATA, data.js):
  *   en        the form from English: "Which form of laudō, laudāre means “they were praising”?" (Latin cards)
  *   name      name the form: "What form of laudō, laudāre is laudābitis?" (English cards: label, sub, short)
+ *             (2.6: the headword's own form: "Which form is laudō?")
  *   tense     change the tense (from chapter 5): "Put laudant into the imperfect." (Latin cards)
  *   number    change the number (chapters 1 to 4): "Make laudat plural." (Latin cards)
  *   versions  one form, several English versions: "One way to say vocat is “he / she / it calls”." (English cards)
@@ -95,6 +96,9 @@
   function end(e) { return "<b>-" + e + "</b>"; }
   function sign(s) { return "<b>-" + s + "-</b>"; }
   function q(s) { return "“" + s + "”"; }
+  /* (2.6) a quoted meaning at the end of a sentence: the period goes inside the closing quote, and none follows an
+     order that ends in "!" (“warn!”) */
+  function qEnd(s) { return q(s) + (/[!?]$/.test(s) ? "" : "."); }
   function has(list, x) { return list.indexOf(x) >= 0; }
   function special(v, s) { return !!v.special && has(v.special, s); }
   function joinWords(list, conj) {
@@ -361,9 +365,9 @@
     }
     var meaning = finite(cell) ? english(v, cell) : en1(v, cell);
     var out = [s];
-    if (cell === "imp.sg") { out.push("It gives an order to one person: " + q(meaning) + "."); }
-    else if (cell === "imp.pl") { out.push("It gives an order to more than one person: " + q(meaning) + "."); }
-    else { out.push("It means " + q(meaning) + "."); }
+    if (cell === "imp.sg") { out.push("It gives an order to one person: " + qEnd(meaning)); }
+    else if (cell === "imp.pl") { out.push("It gives an order to more than one person: " + qEnd(meaning)); }
+    else { out.push("It means " + qEnd(meaning)); }
     var cn = conjNote(v, cell);
     if (cn) { out.push(cn); }
     var dn = doNote(v, C);
@@ -373,9 +377,9 @@
   /* what a wrong Latin card is: "laudābunt is the 3rd person plural of the future: “they will praise”." */
   function whatLatin(v, cell) {
     var d = build(v, cell);
-    if (cell === "imp.sg") { return la(d.f) + " is the imperative singular, an order to one person: " + q(en1(v, cell)) + "."; }
-    if (cell === "imp.pl") { return la(d.f) + " is the imperative plural, an order to more than one person: " + q(en1(v, cell)) + "."; }
-    return la(d.f) + " is the " + cellName(cell) + ": " + q(en1(v, cell)) + ".";
+    if (cell === "imp.sg") { return la(d.f) + " is the imperative singular, an order to one person: " + qEnd(en1(v, cell)); }
+    if (cell === "imp.pl") { return la(d.f) + " is the imperative plural, an order to more than one person: " + qEnd(en1(v, cell)); }
+    return la(d.f) + " is the " + cellName(cell) + ": " + qEnd(en1(v, cell));
   }
 
   /* ------------------------------------------------------------ cards and clues
@@ -441,7 +445,7 @@
       var ns = q(cap(WHO[pt])) + (many ? " means more than one person: the form is plural." : " means one person: the form is singular.");
       list.push({ say: ns, out: function (c) { return numberOf(c) !== pt.charAt(1); } });
     } else if (target === "inf.pres") {
-      list.push({ say: isSum(v) ? "The infinitive is the second form of the dictionary entry." : "The infinitive ends in " + end("re") + ": " + q(en1(v, target)) + ".", out: function (c) { return c !== "inf.pres"; } });
+      list.push({ say: isSum(v) ? "The infinitive is the second form of the dictionary entry." : "The infinitive ends in " + end("re") + ": " + qEnd(en1(v, target)), out: function (c) { return c !== "inf.pres"; } });
     } else if (target === "imp.sg") {
       list.push({ say: "An order to one person has no ending" + (d.over ? "." : ": it is the stem alone."), out: function (c) { return c !== "imp.sg"; } });
     } else if (target === "imp.pl") {
@@ -541,9 +545,10 @@
       if (!ch) { return null; }
       var hideN = right === v.parts[0] || right === v.parts[1];
       o = { id: id, type: "choice", shuffle: true,
-        prompt: hideN ? "What form of " + la(v.headword) + " is " + la(right) + "?" : "What form of " + named(v) + " is " + la(right) + "?",
+        /* (2.6) the headword's own form is asked plainly: "Which form is <i>iuvō</i>?" (not "What form of iuvō is iuvō?") */
+        prompt: right === v.headword ? "Which form is " + la(right) + "?" : hideN ? "What form of " + la(v.headword) + " is " + la(right) + "?" : "What form of " + named(v) + " is " + la(right) + "?",
         options: [target].concat(ch.wrong).map(function (c) { return englishCard(v, c, C); }), answer: target, why: whyForm(v, target, C), whyNot: {} };
-      ch.wrong.forEach(function (c) { o.whyNot[c] = "The " + cellName(c) + " is " + la(f(v, c)) + ": " + q(en1(v, c)) + "."; keyOf[c] = c; });
+      ch.wrong.forEach(function (c) { o.whyNot[c] = "The " + cellName(c) + " is " + la(f(v, c)) + ": " + qEnd(en1(v, c)); keyOf[c] = c; });
       return finish(o, v, keyOf, ch.clues, function (c) { return "<b>" + label(c, C) + "</b>"; });
     }
     if (kind === "tense" || kind === "number") {
@@ -793,7 +798,7 @@
       b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to chapter " + C + ". New in chapter " + C + ": " + la("sum") + ", " + q(en1(sum, "pres.1s")) + ".";
       b2 = la("sum") + " is irregular. Learn its six forms as words: " + P.map(function (p) { return la(f(sum, "pres." + p)); }).join(", ") + ".";
       b3 = cap(numWord(size)) + " questions at a time, about half on " + joinWords(newOnes, "and") + ". If one gets tricky, the charts are in your <b>Notebook</b>.";
-      items = [{ sign: "", tense: "present of sum", example: f(sum, "pres.1p"), meaning: en1(sum, "pres.1p"), endings: P.map(function (p) { return f(sum, "pres." + p); }).join(", ") }];
+      items = [{ sign: "", tense: "present of <i>sum</i>", example: f(sum, "pres.1p"), meaning: en1(sum, "pres.1p"), endings: P.map(function (p) { return f(sum, "pres." + p); }).join(", ") }];
     } else {
       blurb = "The present of " + (every ? "all " + total : total) + " verbs of " + span + ", " + numWord(size) + " at a time.";
       b1 = "This is a lineup of the verbs of " + span + ": " + total + " of them. Every one is in the <b>present</b>.";
@@ -831,7 +836,7 @@
       }),
       imp: has(cs, "imp.sg") ? { sg: f(v, "imp.sg"), pl: f(v, "imp.pl"), en: en1(v, "imp.sg") } : null,
       inf: has(cs, "inf.pres") ? { form: f(v, "inf.pres"), en: en1(v, "inf.pres") } : null,
-      lines: special(v, "short-a") ? [v.headword + " has a short a: " + ["inf.pres", "pres.1p"].concat(C >= 5 ? ["impf.1s", "fut.1s"] : []).map(function (c) { return f(v, c); }).join(", ") + "."] : []
+      lines: special(v, "short-a") ? ["<i>" + v.headword + "</i> has a short a: " + ["inf.pres", "pres.1p"].concat(C >= 5 ? ["impf.1s", "fut.1s"] : []).map(function (c) { return "<i>" + f(v, c) + "</i>"; }).join(", ") + "."] : []
     };
   }
   function groups(chapterMax) {
