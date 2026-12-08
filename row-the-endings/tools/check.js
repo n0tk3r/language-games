@@ -319,6 +319,12 @@ charts.forEach(function (chart) {
   ok(L.endingPool(C.charts, "verb", true).every(function (e) { return e.indexOf(" ") < 0; }) && L.endingPool([C.charts.find(function (c) { return c.id === "c34-semi-deponents"; })], "verb", false).length === 0, "known: the semi-deponents' -us sum is never a wrong ending tile in another chart");
   var abx = box("c34-ablative", "0.0.1").bx;
   ok(abx.length === 10 && abx.every(function (x) { return x.colKind === "lemma" && x.who === x.w; }) && abx.filter(function (x) { return x.w === "fruor"; }).map(function (x) { return x.f; }).join() === "vītam,vītā", "known: the ablative chart: one column per deponent, vītam after habet against vītā after fruor");
+  var dbx = box("c35-special-1", "0.0.0").bx, pbx = box("c35-pronouns", "0.0.0").bx, adx = box("c35-adjectives", "0.0.0").bx;
+  ok(dbx.length === 12 && dbx.every(function (x) { return x.colKind === "lemma" && x.who === x.w; }) && dbx.filter(function (x) { return x.w === "pāreō"; }).map(function (x) { return x.f + ":" + x.label; }).join() === "rēgī:Dat.,rēgem:Acc." &&
+     adx.length === 12 && adx.filter(function (x) { return x.w === "cārus"; }).map(function (x) { return x.f; }).join() === "mātrī,mātrem,mātribus,mātrēs" &&
+     pbx.filter(function (x) { return x.w === "is"; }).map(function (x) { return x.f + (x.alts.length ? "/" + x.alts.join("/") : ""); }).join() === "eī,eum,eīs/iīs,eōs" &&
+     C.charts.filter(function (c) { return c.ch === 35 || c.id === "c34-ablative"; }).every(function (c) { var ans = {}; L.boxes(c).forEach(function (x) { ans[x.f] = 1; }); return !c.note.split(/[\s,.;:()]+/).some(function (t) { return ans[t]; }); }),
+     "known: chapter 35: the dative after the verb before the accusative after videt (rēgī, rēgem), the adjectives down Singular and Plural, eīs or iīs; no note shows a box's answer (nor the chapter 34 ablative chart's)");
   var pp = box("c19-perfect-passive", "0.0.0");
   ok(L.judgeTyped(pp.b, "laudāta sum", "strict", pp.bx).ok, "known: laudāta sum is right for the perfect 1st sg.");
   ok(L.judgeTyped(pp.b, "laudatus, -a, -um sum", "light", pp.bx).ok, "known: laudatus, -a, -um sum is right (light)");
@@ -440,9 +446,10 @@ charts.forEach(function (chart) {
       C31 = "c31-fero-active,c31-fero-passive,c31-fero-perfect,c31-fero-perfect-passive,c31-fero-subj-1,c31-fero-subj-2,c31-fero-subj-passive-1,c31-fero-subj-passive-2,c31-fero-infinitives,c31-fero-participles",
       C32 = "c32-adverbs,c32-adverbs-irregular,c32-volo-present,c32-volo-imperfect,c32-volo-future,c32-volo-perfect,c32-volo-subj,c32-volo-impf-subj,c32-volo-infinitives",
       C33 = "c33-conditions-1,c33-conditions-2,c33-conditions-3",
-      C34 = "c34-present-1,c34-present-2,c34-imperfect-1,c34-imperfect-2,c34-future-1,c34-future-2,c34-subj-1,c34-subj-2,c34-impf-subj-1,c34-impf-subj-2,c34-hortor-perfect,c34-sequor-perfect-subj,c34-participles-1,c34-participles-2,c34-loquor-morior,c34-semi-deponents,c34-ablative";
-  eq([pl(8, 33), pl(9, 28), pl(6, 33), pl(9, 40), pl(9, 31), pl(9, 34)].map(function (p) { return L.inPlay(C.charts, p, W).map(function (c) { return c.id; }).join(); }), ["C33,C28,C29,C30,C31,C32", "C28", "C33,C28,C29,C30,C31,C32", "C34,C28,C29,C30,C31,C32,C33", "C31,C28,C29,C30", "C34,C28,C29,C30,C31,C32,C33"].map(function (x) { return x.replace("C34", C34).replace("C33", C33).replace("C32", C32).replace("C31", C31).replace("C30", C30).replace("C29", C29).replace("C28", C28); }), "any chapter: Latin III rows its charts up to the chapter (its own chapter first, then book order), for any grade, and no Latin II chart");
-  eq(L.playChapter(C.charts, pl(9, 35), W), 34, "later chapters: grade 9 on chapter 35 rows chapter 34, the last with charts");
+      C34 = "c34-present-1,c34-present-2,c34-imperfect-1,c34-imperfect-2,c34-future-1,c34-future-2,c34-subj-1,c34-subj-2,c34-impf-subj-1,c34-impf-subj-2,c34-hortor-perfect,c34-sequor-perfect-subj,c34-participles-1,c34-participles-2,c34-loquor-morior,c34-semi-deponents,c34-ablative",
+      C35 = "c35-special-1,c35-special-2,c35-adjectives,c35-compounds,c35-pronouns";
+  eq([pl(8, 33), pl(9, 28), pl(6, 33), pl(9, 40), pl(9, 31), pl(9, 34), pl(9, 35)].map(function (p) { return L.inPlay(C.charts, p, W).map(function (c) { return c.id; }).join(); }), ["C33,C28,C29,C30,C31,C32", "C28", "C33,C28,C29,C30,C31,C32", "C35,C28,C29,C30,C31,C32,C33,C34", "C31,C28,C29,C30", "C34,C28,C29,C30,C31,C32,C33", "C35,C28,C29,C30,C31,C32,C33,C34"].map(function (x) { return x.replace("C35", C35).replace("C34", C34).replace("C33", C33).replace("C32", C32).replace("C31", C31).replace("C30", C30).replace("C29", C29).replace("C28", C28); }), "any chapter: Latin III rows its charts up to the chapter (its own chapter first, then book order), for any grade, and no Latin II chart");
+  eq(L.playChapter(C.charts, pl(9, 36), W), 35, "later chapters: grade 9 on chapter 36 rows chapter 35, the last with charts");
   [[pl(9, 28), 28, 40], [pl(6, 33), 28, 40]].forEach(function (x) {
     var wd = L.wider(C.charts, x[0], W);
     ok(wd.length === 2 && wd[0].length > 0 && wd[0].every(function (c) { return c.ch >= x[1] && c.ch <= x[2]; }) && wd[1] === C.charts,
@@ -461,7 +468,7 @@ charts.forEach(function (chart) {
   eq(L.playChapter(C.charts, pl(8, 5), W), 5, "earlier chapters: grade 8 on chapter 5 rows chapter 5");
   eq(L.inPlay(C.charts, pl(8, 12), W).map(function (c) { return c.ch; }), [12, 12, 12, 12, 12, 12, 12, 12, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11], "earlier chapters: grade 8 on chapter 12 rows chapter 12, then 9 to 11");
   [6, 7, 8, 9].forEach(function (g) {
-    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
+    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
   });
 
   var fresh = L.fresh();

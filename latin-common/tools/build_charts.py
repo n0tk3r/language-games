@@ -1530,12 +1530,92 @@ def abl_block(part):
 charts.append({"id": "c34-ablative", "ch": 34, "kind": "noun", "title": "ūtor, fruor, fungor, potior, vēscor: the ablative",
                "sub": "These five deponents take the ablative; most verbs, like habet, the accusative",
                "blocks": [abl_block(ABL[:3]), abl_block(ABL[3:])],   # two tables: five columns are too narrow for "fungor (officium)" on a phone
-               "note": "ūtitur librō, he uses a book (but habet librum); fruitur vītā, he enjoys life; fungitur officiō, he does his duty; potītur urbe; vēscitur cibō."})
+               "note": "ūtitur arte, he uses skill (but habet artem); fruitur pāce, he enjoys peace; fungitur mūnere, he performs a duty; potītur imperiō, he gains power; vēscitur pāne, he eats bread."})   # other nouns than the chart's: a laptop shows the note beside the boxes
+
+# chapter 35: the dative with special verbs, with adjectives and with compound verbs. Wheelock gives no new forms, so
+# each chart is a column per word that takes the dative, with a noun it governs in the head ("serviō (patria)"): the
+# noun's dative against its accusative after videt, the object case English would lead a player to. The endings are
+# read from the declension tables of section 7 on the noun's own base ("ref" when the table prints the noun itself,
+# else "pattern"). The two rows of a column are each other's wrong choice, as in chapter 34's ablative chart. The
+# notes give the rule with other nouns than the chart's, so a note on a laptop never shows a box's answer.
+DAT_TABLE = {"porta": (t1, "port"), "amīcus": (t2, "amīc"), "puer": (t2, "puer"), "dōnum": (t2n, "dōn"),
+             "rēx": (t3, "rēg"), "cīvis": (t3i, "cīv"), "urbs": (t3i, "urb"), "frūctus": (t4, "frūct")}
+DAT_REF = {"puer", "rēx", "cīvis", "urbs"}   # amīcus and frūctus are "pattern" in their own charts (chapters 3 and 20)
+def dat_acc(model, base, number):
+    """the dative and accusative of a noun declined like model (a column of section 7), on base: (dat, acc, src)"""
+    t, mbase = DAT_TABLE[model]
+    f = col(t, model)
+    out = []
+    for lab in ("Dat.", "Acc."):
+        v = f[(number, lab)]
+        assert v.startswith(mbase), (v, mbase)
+        out.append(base + v[len(mbase):])
+    return out[0], out[1], (REF if (model in DAT_REF and base == mbase) else PAT)
+def dat_rows(items, number, after):
+    """items: (w, gloss, noun, model, base); the Dat. row before the Acc. row, in Wheelock's case order"""
+    nb = number.lower()
+    forms = [dat_acc(m, b, number) for w, g, n, m, b in items]
+    return [{"k": "dat" + nb[0], "label": "Dat.", "name": "dative " + nb + ", " + after,
+             "cells": [cell(d, src, stem=b) for (d, a, src), (w, g, n, m, b) in zip(forms, items)]},
+            {"k": "acc" + nb[0], "label": "Acc.", "name": "accusative " + nb + ", after videt",
+             "cells": [cell(a, src, stem=b) for (d, a, src), (w, g, n, m, b) in zip(forms, items)]}]
+def dat_block(items, number, after):
+    return {"label": number, "cols": [{"w": w, "entry": w + " (" + n + ")", "gloss": g} for w, g, n, m, b in items],
+            "rows": dat_rows(items, number, after)}
+SPECIAL_1 = [("serviō", "serve, be a slave to", "patria", "porta", "patri"), ("noceō", "harm, do harm to", "amīcus", "amīcus", "amīc"),
+             ("pāreō", "obey, be obedient to", "rēx", "rēx", "rēg"), ("placeō", "please, be pleasing to", "senātus", "frūctus", "senāt"),
+             ("parcō", "spare, be lenient to", "cīvis", "cīvis", "cīv"), ("nūbō", "(of a bride) marry", "vir", "amīcus", "vir")]
+charts.append({"id": "c35-special-1", "ch": 35, "kind": "noun", "title": "Special verbs: the dative",
+               "sub": "These verbs take the dative where English has a direct object",
+               "blocks": [dat_block(SPECIAL_1[:3], "Singular", "after the verb"), dat_block(SPECIAL_1[3:], "Singular", "after the verb")],
+               "note": "crēde mihi, believe me; ignōsce nōbīs, forgive us; Iūlia Pompeiō nūpsit, Julia married Pompey. But iubeō and iuvō take the accusative: iubet eōs, he orders them (compare imperat eīs, he gives orders to them)."})
+SPECIAL_2 = [("imperō", "command, give orders to", "mīles", "rēx", "mīlit"), ("persuādeō", "persuade", "fēmina", "porta", "fēmin"),
+             ("ignōscō", "forgive, pardon", "puer", "puer", "puer"), ("studeō", "be eager for, study", "litterae", "porta", "litter"),
+             ("crēdō", "believe, trust", "verbum", "dōnum", "verb")]
+charts.append({"id": "c35-special-2", "ch": 35, "kind": "noun", "title": "More special verbs: the dative plural",
+               "sub": "Command, persuade, forgive, be eager for, believe: a dative in Latin",
+               "blocks": [dat_block(SPECIAL_2[:3], "Plural", "after the verb"), dat_block(SPECIAL_2[3:], "Plural", "after the verb")],
+               "note": "studet linguae Latīnae, he is eager for (studies) Latin; persuāsit hostibus, he persuaded the enemy; imperāvit servīs, he gave orders to the slaves."})
+ADJ_DAT = [("fidēlis", "faithful, loyal (to)", "dominus", "amīcus", "domin"), ("cārus", "dear (to)", "māter", "rēx", "mātr"),
+           ("iūcundus", "pleasing, pleasant (to)", "puella", "porta", "puell")]
+charts.append({"id": "c35-adjectives", "ch": 35, "kind": "noun", "title": "fidēlis, cārus, iūcundus: the dative",
+               "sub": "Adjectives of friendly, dear, faithful, pleasing, like, equal, useful take the dative",
+               "blocks": [{"label": number, "cols": [{"w": w, "entry": w + " (" + n + ")", "gloss": g} for w, g, n, m, b in ADJ_DAT],
+                           "rows": dat_rows(ADJ_DAT, number, "after the adjective")} for number in ("Singular", "Plural")],
+               "note": "similis patrī, like his father; amīcus rēgī, friendly to the king; pār frātrī, equal to his brother; ūtilis cīvibus, useful to the citizens; inimīcus, unfriendly; dissimilis, unlike."})
+COMPOUNDS = [("antepōnō", "put before, prefer", "pecūnia", "porta", "pecūni"), ("praepōnō", "put before, prefer", "vīta", "porta", "vīt"),
+             ("invideō", "envy, be jealous of", "vīcīnus", "amīcus", "vīcīn"), ("praestō", "excel, surpass", "frāter", "rēx", "frātr"),
+             ("subrīdeō", "smile (down) upon", "fīlia", "porta", "fīli")]
+charts.append({"id": "c35-compounds", "ch": 35, "kind": "noun", "title": "Compound verbs: the dative",
+               "sub": "ante, prae, in, sub and other prefixes: many such verbs take a dative",
+               "blocks": [dat_block(COMPOUNDS[:3], "Singular", "after the compound"), dat_block(COMPOUNDS[3:], "Singular", "after the compound")],
+               "note": "Some compounds of ad, ante, con, in, inter, ob, post, prae, prō, sub, super. A transitive compound takes both: virtūtem dīvitiīs antepōnit, he puts virtue before riches. praestat omnibus, he excels everyone."})
+p1_, p2_ = col(tpers, "1st person"), col(tpers, "2nd person")
+is_m = is_f["M."]
+def pron_cells(forms_list, number, lab):
+    out = []
+    for forms in forms_list:
+        parts = [x.strip() for x in forms[(number, lab)].split("/")]
+        out.append(cell(parts[0], REF, stem="", alts=parts[1:] or None))
+    return out
+def pron_block(number, cols):
+    fl = [p1_, p2_, is_m]
+    return {"label": number, "cols": cols,
+            "rows": [{"k": "dat" + number[0].lower(), "label": "Dat.", "name": "dative " + number.lower(), "cells": pron_cells(fl, number, "Dat.")},
+                     {"k": "acc" + number[0].lower(), "label": "Acc.", "name": "accusative " + number.lower(), "cells": pron_cells(fl, number, "Acc.")}]}
+charts.append({"id": "c35-pronouns", "ch": 35, "kind": "pronoun", "title": "ego, tū, is: the dative after special verbs",
+               "sub": "Believe me, forgive us, obey him: the pronoun is a dative",
+               "blocks": [pron_block("Singular", [{"w": "ego", "entry": "ego, meī", "gloss": "I"}, {"w": "tū", "entry": "tū, tuī", "gloss": "you"},
+                                                  {"w": "is", "entry": "is, ea, id", "gloss": "he"}]),
+                          pron_block("Plural", [{"w": "nōs", "entry": "nōs, nostrum", "gloss": "we"}, {"w": "vōs", "entry": "vōs, vestrum", "gloss": "you (pl.)"},
+                                                {"w": "is", "entry": "is, ea, id", "gloss": "they"}])],
+               "note": "The dative of a pronoun with a special verb: placet illī, it pleases him; huic parcit, he spares this man. The accusative is the object of most verbs: videt illum."})
+set_alts(charts[-1], "Plural", "datp", 2, ["iīs"])
 
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 35))
+PUBLISHED = set(range(1, 36))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

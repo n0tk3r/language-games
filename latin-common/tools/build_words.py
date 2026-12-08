@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8, 9)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -216,6 +216,13 @@ DER = {
     "sedeō": "sediment, sedentary, session, preside, reside, subside", "sequor": "sequel, sequence, consequence, consecutive, persecute, prosecute, pursue",
     "spectō": "spectator, spectacle, inspect, prospect, respect", "ūtor": "use, usage, utensil, utility, utilize, abuse",
     "fruor": "fruition", "fungor": "function, functional, defunct, perfunctory", "potior": "", "vēscor": "",
+    # chapter 35
+    "aestās": "estival", "iānua": "janitor", "pectus": "pectoral, expectorate", "praemium": "premium", "īrātus": "irate",
+    "antepōnō": "", "foveō": "foment", "ignōscō": "", "imperō": "imperative, imperial, emperor, empire",
+    "mīror": "admire, admiration, marvel, miracle, mirror", "noceō": "innocent, innocuous, noxious, nuisance",
+    "nūbō": "nuptial, connubial", "parcō": "parsimony", "pāreō": "appear, apparent", "persuādeō": "persuade, persuasion, persuasive",
+    "placeō": "placid, placate, complacent, please, pleasant", "sapiō": "sapient, savor, insipid", "serviō": "serve, service, servant, servile",
+    "studeō": "student, study, studious, studio", "subrīdeō": "",
     # chapter 9
     "locus": "local, locate, location, dislocate, allocate", "loca": "local, locale", "locī": "",
     "morbus": "morbid, morbidity", "studium": "study, studio, studious", "hic": "ad hoc", "ille": "", "iste": "",
@@ -359,6 +366,12 @@ ASK = {
     ("34", "patior"): "suffer, endure; permit",    # doleō and ferō suffer too, but "permit" alone hides the word's first sense
     ("34", "anima"): "breath; soul, spirit",
     ("34", "fruor"): "enjoy, have the benefit of",   # ūtor enjoys too: the two are never each other's wrong choice
+    ("35", "nūbō"): "(of a bride) marry; cover, veil",   # both of Wheelock's senses, the one the chapter teaches (+ dat.) first
+    ("35", "studeō"): "be eager for, study",              # "study" is the sense a test asks most; the cut Quaestor English drops it
+    ("35", "ignōscō"): "grant pardon to, forgive, overlook",
+    ("35", "sapiō"): "have good taste; be wise",
+    ("35", "persuādeō"): "succeed in urging, persuade, convince",
+    ("35", "imperō"): "give orders to, command",           # the "to" of the dative, as Wheelock prints it
 }
 # Corrections to the source cards, from the independent Latin review of 2026-11-25 against Wheelock's
 # 7th edition (the curriculum's own vocabulary notes flag vulgus and ōdī as well).
@@ -499,6 +512,15 @@ FIX = {
     ("33", "plēbs"): {"wrong": {"gen": ["plēbae", "plēbūs", "plēbōrum"]}},   # not plēbī or plēbeī: genitives of plēbēs (tribūnus plēbī)
     ("33", "-ve"): {"lat": "-ve (enclitic)", "pos": "conjunction", "as": "conjunction, enclitic"},   # asked among the conjunctions, like -que
     ("33", "quis"): {"mean": "(after sī, nisi, nē, num) anyone, anything; someone, something"},   # the card drops the macrons
+    # the chapter teaches nūbō + dat. (of a bride) marry: that sense first, so the Quaestor asks "I marry (of a bride)", not "I cover, veil"
+    ("35", "nūbō"): {"lat": "nūbō, nūbere, nūpsī, nūptum (+ dat.)", "mean": "(of a bride) marry, be married to; cover, veil"},
+    # Wheelock 7th edition's own entries where the source cards differ (the independent review of chapter 35): the case
+    # notes become Erase Away's "which case?" piece
+    ("35", "antepōnō"): {"lat": "antepōnō, antepōnere, anteposuī, antepositum (+ acc. and dat.)"},
+    ("35", "imperō"): {"mean": "give orders to, command"},
+    ("35", "ignōscō"): {"mean": "grant pardon to, forgive, overlook"},
+    ("35", "foveō"): {"mean": "comfort, nurture, support"},
+    ("35", "sapiō"): {"trick": True},   # sapīvī: a perfect like the 4th conjugation's, to be learned (three parts, so no pattern test)
 }
 # Sub-entries Wheelock prints inside an entry that the source list leaves out: (chapter, the entry they follow) ->
 # entries in the source's own shape. prīmā lūce is a noun phrase, asked like mēnsa secunda (meaning both ways, gender).
