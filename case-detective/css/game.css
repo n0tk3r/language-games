@@ -457,6 +457,13 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .bf-rc .rc-list li { min-height: 30px; padding: 2px 8px 2px 3px; }
 .bf-rc .rc-list .c-pic { display: none; }
 .bf-rc .rc-list .chip { min-width: 96px; }
+/* (2.7) a long list of six questions or more whose one long name is "Predicate nominative" (c6-final: seven
+   questions), closed up: narrower chips, so that each question keeps to two lines, and closer lines (it fits at
+   360x640). Not the lists of Latin II (c20-final, c22-final), whose chips "Ablative of accompaniment" need their
+   width. (Where :has is not known, the rule is dropped and the list is as before.) */
+.bf-rc .rc-list.long:has(> li.c-pred):has(> li:nth-child(6)) .chip { width: 32%; }
+.bf-rc .rc-list.long:has(> li.c-pred):has(> li:nth-child(6)) > li { min-height: 0; padding-top: 1px; padding-bottom: 1px; margin-top: -1px; }
+.bf-rc .rc-list.long:has(> li.c-pred):has(> li:nth-child(6)) > li > span:last-child { line-height: 1.1; }
 /* "that is where the chart lives": the Notebook button, lit for as long as he points at it */
 .tb-btn.point { background: rgba(244, 183, 48, .26); color: #fff; }
 .tb-btn.point::after { content: ""; position: absolute; left: -3px; right: -3px; top: -3px; bottom: -3px; border-radius: 15px; box-shadow: 0 0 0 3px #f4b730, 0 0 16px 5px rgba(244, 183, 48, .75); pointer-events: none; animation: nb-glow 1.1s ease-in-out infinite alternate; }
@@ -1247,11 +1254,18 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .v-play.ans-few .answers .opt:not(.right):not(.wrong) { display: none; }
 /* (2.6) the Evidence tag sits on the chart's top-left corner: the caption keeps clear of it */
 .vchart caption { padding-left: 96px; padding-right: 8px; }
+.vchart-wrap .ev-tag { left: 6px; }
 /* (2.6) a chart's table wider than the Notebook (fitRcTables in game.js): the cells close up, then the forms
    step down (--rc-fs) */
 .rc-tables .rc-t td { font-size: var(--rc-fs, 20px); }
 .rc-tables.close .rc-t td, .rc-tables.close .rc-t thead th { padding-left: 3px; padding-right: 2px; }
 .rc-tables.close .rc-t tbody th { padding-left: 5px; padding-right: 3px; border-left-width: 6px; font-size: 13.5px; }
+/* (2.7) chapter 6's charts of sum and possum have a column for each tense (PRESENT, IMPERFECT, FUTURE): closed up,
+   their headings lose their spacing and the pronouns under the persons may wrap, so that the three columns fit at
+   320 px; no text of the Notebook goes under 12.5 px */
+.rc-tables.close .rc-t thead th { letter-spacing: 0; font-size: 12.5px; }
+.rc-tables.close .rc-who { font-size: 12.5px; white-space: normal; }
+.rc-tables.close .rc-t tbody th { font-size: 12.5px; }
 /* (2.6) a chart's tab: its title is one line of words under the chapter, not one item per word */
 .rc-tt { display: block; text-align: left; }
 
