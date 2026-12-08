@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8, 9)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -236,6 +236,13 @@ DER = {
     "abeō": "", "adeō": "adit", "exeō": "exit", "ineō": "initial, initiate, initiative", "obeō": "obit, obituary", "pereō": "perish, perishable",
     "redeō": "", "interficiō": "", "licet": "license, illicit, leisure", "licet tibi abīre": "", "peregrīnor": "peregrinate, pilgrim, pilgrimage",
     "requiēscō": "requiem, requiescat", "soleō": "insolent, obsolete",
+    # chapter 38
+    "arbor": "arbor, arboreal, arboretum", "dignitās": "dignity, indignity, dignify", "dolor": "dolorous, doleful, condolence, indolent",
+    "odium": "odium, odious, annoy", "opus": "opus, opera, operate, cooperate", "ōrātiō": "oration, oratory", "pēs": "pedal, biped, pedestrian, pedestal",
+    "sator": "", "fīrmus": "firm, affirm, confirm, firmament", "īnfīrmus": "infirm, infirmary, infirmity", "mīrābilis": "admirable, marvel, marvelous, miracle",
+    "prīstinus": "pristine", "sublīmis": "sublime, sublimate, sublimity", "etsī": "", "ergā": "", "libenter": "",
+    "impediō": "impede, impediment, impedimenta", "metuō": "", "queror": "querulous, quarrel", "recognōscō": "recognize, recognition, reconnoiter, reconnaissance",
+    "suspendō": "suspend, suspense, suspension, suspender", "vēndō": "vend, vendor, venal",
     # chapter 9
     "locus": "local, locate, location, dislocate, allocate", "loca": "local, locale", "locī": "",
     "morbus": "morbid, morbidity", "studium": "study, studio, studious", "hic": "ad hoc", "ille": "", "iste": "",
@@ -369,6 +376,7 @@ ASK = {
     ("31", "cōnferō"): "bring together, compare; (with sē) go",
     ("34", "ēgredior"): "go out",   # exeō (chapter 37) also goes out: it is asked "exit"
     ("34", "morior"): "die",   # obeō and pereō (chapter 37) also die: they are asked by their other senses
+    ("38", "recognōscō"): "recognize, recollect",   # never cognōscō's wrong choice (same); recollect tells them apart
     ("37", "eō"): "go",   # cēdō and (sē) cōnferō also go, but eō is the verb for go; they are never its wrong choice
     ("31", "occidō"): "fall down, set (of the sun)",
     ("32", "dummodo"): "provided that, so long as",
@@ -550,6 +558,8 @@ FIX = {
     # licet's (+ dat. + infin.) in a parenthesis of its own, so Erase Away asks its case like the chapter 35 verbs
     ("37", "licet"): {"lat": "licet, licēre, licuit (impers.) (+ dat. + infin.)", "wrong": {"2": ["licēvit", "licīvit", "licāvit"]}},
     ("37", "peregrīnor"): {"wrong": {"1": ["peregrīnērī", "peregrīnīrī", "peregrīnōrī"]}},
+    # chapter 38: ergā, Wheelock's "prep. + acc., toward (never in the sense of motion)"; the card prints no case
+    ("38", "ergā"): {"lat": "ergā (prep. + acc.)", "takes": "acc", "mean": "toward (of feelings, never of motion)"},
     # ait, aiunt: the 2nd part is a 3rd plural, never an infinitive; its look-alikes are finite non-words
     ("25", "ait"): {"wrong": {"1": ["aitunt", "aiēnt", "aint"]}},
     ("35", "sapiō"): {"trick": True},   # sapīvī: a perfect like the 4th conjugation's, to be learned (three parts, so no pattern test)
@@ -597,7 +607,8 @@ ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid
        "ā / ab (+abl.)": ["ā", "ab"], "neque... neque, (or) nec… nec": ["neque... neque", "nec... nec"],
        "(cog)nōscō, (cog)nōscere, (cog)nōvī, (cog)nitum": ["cognōscō", "nōscō"]}
 # Words that are one word in two entries: never each other's wrong choice.
-SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"), ("vīcīnus", "vīcīna"),
+SAME_EXTRA = [("parēns", "sator"), ("dignitās", "honor"),   # chapter 38: a begetter is a parent; prestige is honor
+              ("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"), ("vīcīnus", "vīcīna"),
               ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"), ("custōdia", "custōdiae"), ("nōlō", "recūsō"), ("-ve", "aut"), ("ops", "opēs"), ("auxilium", "opēs"), ("cēdō", "trādō"), ("vēscor", "cōnsūmō"),
               ("et", "et... et"), ("sub", "sub"), ("ūnus", "ūnus"), ("locus", "loca"), ("locus", "locī"), ("loca", "locī"),
               ("nōn sōlum… sed etiam", "etiam"), ("nōn sōlum… sed etiam", "quoque"), ("hōra", "tempestās"), ("senectūs", "aetās"), ("quoniam", "quod"),

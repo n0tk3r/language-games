@@ -1829,10 +1829,70 @@ charts.append({"id": "c37-time", "ch": 37, "kind": "noun", "title": "hōra, nox,
                           for number in ("Singular", "Plural")],
                "note": "prīmā lūce, at dawn; paucīs diēbus, within a few days; tōtam aestātem, for the whole summer; decem mēnsēs, for ten months. No preposition."})
 
+# chapter 38: the supine, a 4th declension noun on the stem of the 4th principal part in two cases, the accusative in -um
+# (purpose, after a verb of motion) and the ablative in -ū (with an adjective: mīrābile dictū); the endings are frūctus's
+# (section 7), the stems the 4th principal parts of Wheelock's entries: "pattern". Then the relative clause of
+# characteristic (the subjunctive for a kind, the indicative for a fact) on crēdō, read from agō's columns, and the dative
+# of reference on nouns read from the declension tables (dat_acc, as in chapter 35).
+SUP_END = {lab: col(t4, "frūctus")[("Singular", lab)][len("frūct"):] for lab in ("Acc.", "Abl.")}
+assert SUP_END == {"Acc.": "um", "Abl.": "ū"}, SUP_END
+SUP_ROWS = [("acc", "Acc.", "supine, accusative (purpose)"), ("abl", "Abl.", "supine, ablative (with an adjective)")]
+def sup_block(verbs):
+    """verbs: (w, entry, gloss); the stem is the 4th principal part less its -um"""
+    cols, stems = [], []
+    for w, e, g in verbs:
+        p4 = e.split(", ")[3]
+        assert p4.endswith("um"), p4
+        cols.append({"w": w, "entry": e, "gloss": g})
+        stems.append(p4[:-2])
+    return {"label": "Supine", "cols": cols,
+            "rows": [{"k": k, "label": lab, "name": nm, "cells": [cell(st + SUP_END[lab], PAT, stem=st) for st in stems]} for k, lab, nm in SUP_ROWS]}
+SUP_MODEL = [(v, VCOLS[v][2], VCOLS[v][3]) for v in ("laudō", "moneō", "agō", "audiō", "capiō")]
+charts.append({"id": "c38-supines", "ch": 38, "kind": "noun", "title": "laudō, moneō, agō, audiō, capiō: the supine",
+               "sub": "A 4th declension noun on the 4th principal part, in two cases only: -um and -ū",
+               "blocks": [sup_block(SUP_MODEL[:3]), sup_block(SUP_MODEL[3:])],   # two tables: five columns are too narrow on a phone
+               "note": "The accusative, after a verb of motion, gives purpose: vēnērunt pācem petītum, they came to seek peace. The ablative goes with an adjective: mīrābile dictū, amazing to say; facile factū, easy to do."})
+SUP_IRR = [("dīcō", "dīcō, dīcere, dīxī, dictum", "say, tell"), ("faciō", "faciō, facere, fēcī, factum", "make, do"), ("videō", "videō, vidēre, vīdī, vīsum", "see")]
+charts.append({"id": "c38-supines-2", "ch": 38, "kind": "noun", "title": "dīcō, faciō, videō: more supines",
+               "sub": "The stem comes from the 4th principal part, however irregular",
+               "blocks": [sup_block(SUP_IRR)],
+               "note": "dīxī but dict-, fēcī but fact-, vīdī but vīs-. Deponents have supines too, active in form: questum, to complain (queror, questus sum)."})
+# the relative clause of characteristic: crēdō in the indicative (a fact: is quī crēdit) against the subjunctive (a kind:
+# nēmō est quī crēdat), present and imperfect, third person: agō's columns on crēd- ("pattern"). One head is over all four
+# rows, so it names both numbers and both times (nēmō est quī crēdat, nēmō erat quī crēderet, sunt quī crēdant)
+def cred(t):
+    out = {}
+    for r, f in vcol(t, A).items():
+        assert f.startswith("ag"), f
+        out[r] = "crēd" + f[2:]
+    return out
+CRED = {"pi": cred(PRA), "ii": cred(IMA), "ps": cred(psa), "is": cred(isa)}   # PRA, IMA: the present and imperfect (pres and impf are reused as loop names above)
+assert [CRED[k]["Sg. 3"] for k in ("pi", "ps", "ii", "is")] == ["crēdit", "crēdat", "crēdēbat", "crēderet"], CRED
+CHAR_ROWS = [("p3s", "Pres. 3rd sg.", "third person singular, present", "p", "Sg. 3"), ("p3p", "Pres. 3rd pl.", "third person plural, present", "p", "Pl. 3"),
+             ("i3s", "Impf. 3rd sg.", "third person singular, imperfect", "i", "Sg. 3"), ("i3p", "Impf. 3rd pl.", "third person plural, imperfect", "i", "Pl. 3")]
+charts.append({"id": "c38-characteristic", "ch": 38, "kind": "verb", "title": "crēdō: the relative clause of characteristic",
+               "sub": "The subjunctive for the kind of person, the indicative for a plain fact",
+               "blocks": [{"label": "Relative clause", "cols": [{"w": "indicative", "entry": "is (eī) quī ...", "gloss": "a fact: the one or ones who believe (believed)"},
+                                                                {"w": "subjunctive", "entry": "nēmō est (erat) quī ..., sunt (erant) quī ...", "gloss": "a kind: no one, or some, who would believe"}],
+                           "rows": [{"k": k, "label": lab, "name": nm, "cells": [cell(CRED[t + "i"][r], PAT, stem="crēd"), cell(CRED[t + "s"][r], PAT, stem="crēd")]}
+                                    for k, lab, nm, t, r in CHAR_ROWS]}],
+               "note": "After nēmō est quī, sunt quī, quis est quī and sōlus est quī the verb is subjunctive: nēmō erat quī hoc scīret, there was no one who knew this. A plain relative clause states a fact, in the indicative."})
+# the dative of reference: the person for whom, or in whose eyes, a thing is so; the dative of nouns read from the
+# declension tables on the noun's own base (sator like rēx)
+REF_N = [("sator", "sator, satōris, m.", "sower; founder", "rēx", "satōr"), ("amīcus", "amīcus, amīcī, m.", "friend", "amīcus", "amīc"),
+         ("fēmina", "fēmina, fēminae, f.", "woman", "porta", "fēmin"), ("cīvis", "cīvis, cīvis, m. and f.", "citizen", "cīvis", "cīv")]
+charts.append({"id": "c38-reference", "ch": 38, "kind": "noun", "title": "sator, amīcus, fēmina, cīvis: the dative of reference",
+               "sub": "The person for whom, or in whose eyes, a thing is so",
+               "blocks": [{"label": number, "cols": [{"w": w, "entry": e, "gloss": g} for w, e, g, m, b in REF_N],
+                           "rows": [{"k": "dat" + number[0].lower(), "label": "Dat.", "name": "dative of reference, " + number.lower(),
+                                     "cells": [cell(dat_acc(m, b, number)[0], dat_acc(m, b, number)[2], stem=b) for w, e, g, m, b in REF_N]}]}
+                          for number in ("Singular", "Plural")],
+               "note": "līber mihi nōn erit umquam, he will never be free in my eyes (Horace). English says for, to, or in the opinion of. Its forms are the dative's."})
+
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 38))
+PUBLISHED = set(range(1, 39))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

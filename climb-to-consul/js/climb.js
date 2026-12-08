@@ -521,7 +521,8 @@
     prog.round = null;
     save();
     function wl(items) {
-      var max = window.innerWidth >= 600 ? 12 : window.innerHeight < 720 ? 4 : 6, more = items.length - max;
+      /* a laptop shows up to 12 chips a list, but 6 when both lists show below 900 px tall, so the dock stays in view */
+      var max = window.innerWidth >= 600 ? (up.length && down.length && window.innerHeight < 900 ? 6 : 12) : window.innerHeight < 720 ? 4 : 6, more = items.length - max;
       return '<ul class="cc-wl">' + items.slice(0, more > 0 ? max - 1 : max).map(function (x) { var w = byId[x.id]; return "<li>" + A.emblem(x.to) + '<span lang="la">' + esc(w.hw) + "</span><small>" + officeName(x.to) + "</small></li>"; }).join("") +
         (more > 0 ? '<li class="cc-more-n">and ' + (more + 1) + " more</li>" : "") + "</ul>";
     }
