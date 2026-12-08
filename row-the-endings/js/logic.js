@@ -29,7 +29,10 @@
   /* boxes where one vowel's length is the very point of the chart's note: under "light" a slip on that vowel
      is wrong, even though it makes no other form. c22: "The e of the genitive and dative singular is long
      after a vowel (diēī) and short after a consonant (reī)." -> the index of that e in the form. */
-  var MACRON_POINT = { "c22-res-dies": { "reī": 1, "diēī": 2 } };
+  var MACRON_POINT = { "c22-res-dies": { "reī": 1, "diēī": 2 },
+    /* fīō: the i is long except before -er and in fit (chapter 36) */
+    "c36-fio-indicative": { "fīō": 1, "fīs": 1, "fit": 1, "fīmus": 1, "fītis": 1, "fīunt": 1, "fīēbam": 1, "fīēbās": 1, "fīēbat": 1, "fīēbāmus": 1, "fīēbātis": 1, "fīēbant": 1, "fīam": 1, "fīēs": 1, "fīet": 1, "fīēmus": 1, "fīētis": 1, "fīent": 1 },
+    "c36-fio-subj": { "fierem": 1, "fierēs": 1, "fieret": 1, "fierēmus": 1, "fierētis": 1, "fierent": 1 } };
 
   function nfc(s) { s = String(s == null ? "" : s); try { return s.normalize("NFC"); } catch (e) { return s; } }
   function lc(s) { return nfc(s).toLowerCase(); }

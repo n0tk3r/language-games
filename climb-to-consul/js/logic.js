@@ -622,8 +622,9 @@
   }
   function partName(right, i, passive) {
     if (/ sum$/.test(right)) { return "perfect"; }
-    if (/(re|sse|lle)$/.test(right) || (i === 1 && passive && /ī$/.test(right))) { return "infinitive"; }   /* esse, posse, velle, nōlle, mālle too */
+    if (/(re|sse|lle)$/.test(right) || (i === 1 && (passive && /ī$/.test(right) || /rī$/.test(right)))) { return "infinitive"; }   /* esse, posse, velle, nōlle, mālle too; fīō's fierī */
     if (/ī$/.test(right)) { return "perfect"; }
+    if (/nt$/.test(right)) { return "3rd plural"; }   /* ait, aiunt */
     return "participle";
   }
   /* wrong principal parts: the other conjugations' patterns (vidēre / vidāre / vidīre; vīdī / vidēvī / viduī; vīsum / vidētum / viditum) */

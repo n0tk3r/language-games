@@ -1612,10 +1612,92 @@ charts.append({"id": "c35-pronouns", "ch": 35, "kind": "pronoun", "title": "ego,
                "note": "The dative of a pronoun with a special verb: placet illī, it pleases him; huic parcit, he spares this man. The accusative is the object of most verbs: videt illum."})
 set_alts(charts[-1], "Plural", "datp", 2, ["iīs"])
 
+# chapter 36: fīō, fierī, factus sum (become, be made, happen: the passive of faciō in the present system), and the
+# jussive noun clause (an indirect command: ut or nē with the subjunctive). Section 7 prints fīō's present indicative;
+# the other tenses are audiō's (fīō goes like it) on f-, with the i long except in fit and before -er, and the imperfect
+# subjunctive is agō's agerem on fi- (fierem): "pattern", each list checked against Wheelock's below. The stem shown is f-,
+# so the i's length is part of the ending a player gives (fit against fīs). The perfect system is faciō's passive
+# (factus sum, sim). The jussive chart is veniō's present and imperfect subjunctive after a primary and a secondary verb.
+FIO = "fīō, fierī, factus sum"
+def fio_col(t, model, old):
+    """audiō's forms on f- (audiō -> fiō, audīs -> fīs), the i then made long except before -er and in fit;
+    agō's on fi- (agerem -> fierem)"""
+    out = {}
+    for r, f in vcol(t, model).items():
+        assert f.startswith(old), (f, old)
+        g = ("f" if model == AU else "fi") + f[len(old):]
+        if g[1] == "i" and not (g.startswith("fier") or g == "fit"):
+            g = "fī" + g[2:]
+        out[r] = g
+    return out
+fio_pres = vcol(tirr, "fīō, fierī, factus sum")
+assert list(fio_pres.values()) == ["fīō", "fīs", "fit", "fīmus", "fītis", "fīunt"], fio_pres
+assert list(fio_col(PRA, AU, "aud").values()) == list(fio_pres.values()), fio_col(PRA, AU, "aud")
+fio_impf, fio_fut = fio_col(IMA, AU, "aud"), fio_col(FUA, AU, "aud")
+fio_ps, fio_is = fio_col(psa, AU, "aud"), fio_col(isa, A, "ag")
+assert list(fio_impf.values()) == ["fīēbam", "fīēbās", "fīēbat", "fīēbāmus", "fīēbātis", "fīēbant"], fio_impf
+assert list(fio_fut.values()) == ["fīam", "fīēs", "fīet", "fīēmus", "fīētis", "fīent"], fio_fut
+assert list(fio_ps.values()) == ["fīam", "fīās", "fīat", "fīāmus", "fīātis", "fīant"], fio_ps
+assert list(fio_is.values()) == ["fierem", "fierēs", "fieret", "fierēmus", "fierētis", "fierent"], fio_is
+def fio_chart(cid, title, sub, blabel, cols, note):
+    c = fero_chart(cid, title, sub, blabel, cols, note)
+    c["ch"] = 36
+    return c
+charts.append(fio_chart("c36-fio-indicative", "fīō: present, imperfect, future", "Like audiō: the passive of faciō, I am made, I become, I happen", "Indicative",
+    [("present", "become", fio_pres, "f", REF, None),
+     ("imperfect", "was becoming", fio_impf, "f", PAT, None),
+     ("future", "will become", fio_fut, "f", PAT, None)],
+    "The i is long except before -er (fierī, fierem) and in the 3rd singular present. After fīō a noun is nominative, as after sum: Cicerō cōnsul factus est, Cicero became consul."))
+charts.append(fio_chart("c36-fio-subj", "fīō: present and imperfect subjunctive", "The present like audiam, audiās; the imperfect like agerem, agerēs", "Subjunctive",
+    [("present subjunctive", "become", fio_ps, "f", PAT, None),
+     ("imperfect subjunctive", "become", fio_is, "f", PAT, None)],
+    "fierī potest ut errēs, it is possible that you are wrong. The imperfect is built on fiere- (the active infinitive's shape, like agere-m), with a short i before -er."))
+def fact(aux_t, aux_col):
+    return {r: ("factus " if r.startswith("Sg.") else "factī ") + aux for r, aux in vcol(aux_t, aux_col).items()}
+def fact_alts(reflab, f):
+    part, aux = f.split(" ")
+    return ["facta " + aux, "factum " + aux] if part == "factus" else ["factae " + aux, "facta " + aux]
+FST = {"sg": "factus ", "pl": "factī "}
+charts.append(fio_chart("c36-fio-perfect", "factus sum: the perfect system", "fīō's perfect system is faciō's passive: factus, -a, -um with sum, eram, erō", "Indicative",
+    [("perfect", "became, was made", fact(tsum, "Present"), FST, PAT, fact_alts),
+     ("pluperfect", "had become", fact(tsum, "Imperfect"), FST, PAT, fact_alts),
+     ("future perfect", "will have become", fact(tsum, "Future"), FST, PAT, fact_alts)],
+    "factus agrees with its subject in gender and number, as laudātus does in laudātus sum. Any gender is right here."))
+charts.append(fio_chart("c36-fio-perfect-subj", "factus sim: perfect and pluperfect subjunctive", "factus, -a, -um with sim and with essem", "Subjunctive",
+    [("perfect subjunctive", "became", fact(tsum, "Pres. subj."), FST, PAT, fact_alts),
+     ("pluperfect subjunctive", "had become", fact(tsum, "Impf. subj."), FST, PAT, fact_alts)],
+    "For an action before the main verb: after a present main verb the perfect, after a past one the pluperfect: nescit quid acciderit, he does not know what happened. Any gender is right here."))
+FIOCOL = [{"w": "fīō", "entry": FIO, "gloss": "become, be made"}]
+charts.append({"id": "c36-fio-infinitives", "ch": 36, "kind": "verb", "title": "fīō: the imperative and infinitives", "sub": "The imperative and the present and perfect infinitives",
+               "blocks": [{"label": "Imperative", "cols": FIOCOL, "rows": [
+                              {"k": "imps", "label": "Sg.", "name": "imperative singular", "cells": [fw("fī")]},
+                              {"k": "impp", "label": "Pl.", "name": "imperative plural", "cells": [fw("fīte")]}]},
+                          {"label": "Infinitive", "cols": FIOCOL, "rows": [
+                              {"k": "ipr", "label": "Present", "name": "present infinitive", "cells": [fw("fierī")]},
+                              {"k": "ipf", "label": "Perfect", "name": "perfect infinitive", "cells": [fw("factus esse", ["facta esse", "factum esse"])]}]}],
+               "note": "The present infinitive has a passive ending, like audīrī, though fīō means become. The perfect is faciō's passive infinitive, with any gender right here."})
+# the jussive noun clause: veniō's present subjunctive after a primary main verb (imperat), its imperfect after a
+# secondary one (imperāvit), read from audiō's columns (veniō goes like it): "pattern"
+def ven(t):
+    out = {}
+    for r, f in vcol(t, AU).items():
+        assert f.startswith("aud"), f
+        out[r] = "ven" + f[3:]
+    return out
+ven_ps, ven_is = ven(psa), ven(isa)
+assert list(ven_ps.values()) == ["veniam", "veniās", "veniat", "veniāmus", "veniātis", "veniant"] and ven_is["Sg. 1"] == "venīrem", (ven_ps, ven_is)
+rows = [{"k": key, "label": lab, "name": name, "cells": [cell(ven_ps[reflab], PAT, stem="ven"), cell(ven_is[reflab], PAT, stem="ven")]}
+        for key, lab, name, reflab in PERSONS]
+charts.append({"id": "c36-jussive", "ch": 36, "kind": "verb", "title": "veniō: the jussive noun clause", "sub": "An indirect command: ut, or nē, with the subjunctive",
+               "blocks": [{"label": "Jussive noun clause", "cols": [{"w": "after imperat", "entry": "imperat ut ...", "gloss": "he orders that ... come"},
+                                                                    {"w": "after imperāvit", "entry": "imperāvit ut ...", "gloss": "he ordered that ... come"}],
+                           "rows": rows}],
+               "note": "imperō + dat., ōrō, rogō, petō ab, quaerō ab, moneō, hortor, persuādeō + dat.: ut or nē with the subjunctive. But iubeō takes the infinitive: iubet eōs venīre."})
+
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 36))
+PUBLISHED = set(range(1, 37))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

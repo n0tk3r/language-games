@@ -42,13 +42,16 @@
   /* how the Inspector names a column: "the porta column", "the perfect column", "the neuter plural column" */
   function colRef(b) {
     if (b.colKind === "gender") { return "the " + L.GENDER[b.w] + " " + esc(String(b.block || "").toLowerCase()) + " column"; }
-    if (b.colKind === "tense") { return "the " + esc(b.w) + " column"; }
+    if (b.colKind === "tense") { return /^after /.test(b.w) ? "the column " + esc(b.w) : "the " + esc(b.w) + " column"; }   /* the column after imperat (chapter 36) */
     return "the " + la(b.who) + " column";
   }
   /* the line when the boxes move on to a new column */
   function colLine(b) {
     if (b.colKind === "gender") { return "Now the " + L.GENDER[b.w] + " " + esc(String(b.block || "").toLowerCase()) + ": " + la(b.entry) + "."; }
-    if (b.colKind === "tense") { return "Now the " + esc(b.w) + ": " + la(b.entry) + "."; }
+    if (b.colKind === "tense") {
+      /* "Now the perfect: ēgī."; "Now the column after imperāvit: imperāvit ut ..." */
+      return "Now " + (/^after /.test(b.w) ? "the column " + esc(b.w) : "the " + esc(b.w)) + ": " + la(b.entry) + (/\.\.\.$/.test(b.entry) ? "" : ".");
+    }
     return "Now the " + la(b.who) + " column.";
   }
   /* what a box shows at Calm water, in words: "The base is in each box", "laudātus is in each box", or nothing (pronouns) */

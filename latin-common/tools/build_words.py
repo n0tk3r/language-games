@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8, 9)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -223,6 +223,12 @@ DER = {
     "nūbō": "nuptial, connubial", "parcō": "parsimony", "pāreō": "appear, apparent", "persuādeō": "persuade, persuasion, persuasive",
     "placeō": "placid, placate, complacent, please, pleasant", "sapiō": "sapient, savor, insipid", "serviō": "serve, service, servant, servile",
     "studeō": "student, study, studious, studio", "subrīdeō": "",
+    # chapter 36
+    "cupīdō": "cupidity, Cupid", "lēctor": "lector, lecture", "vinculum": "", "cōtīdiē": "quotidian", "fortasse": "",
+    "accēdō": "accede, access, accessible, accessory", "carpō": "excerpt, carpet", "cōgō": "cogent", "contemnō": "contempt, contemptible, contemptuous",
+    "contundō": "contusion", "cūrō": "cure, curator, curate, accurate, procure", "dēcernō": "decree", "ērudiō": "erudite, erudition", "exigō": "exact, exigent, exigency",
+    "fīō": "fiat", "oblectō": "", "ōrō": "oration, orator, oratory, adore, inexorable", "recreō": "recreate, recreation",
+    "requīrō": "require, requirement, requisite, request", "serēnō": "serene, serenity, serenade",
     # chapter 9
     "locus": "local, locate, location, dislocate, allocate", "loca": "local, locale", "locī": "",
     "morbus": "morbid, morbidity", "studium": "study, studio, studious", "hic": "ad hoc", "ille": "", "iste": "",
@@ -372,6 +378,7 @@ ASK = {
     ("35", "sapiō"): "have good taste; be wise",
     ("35", "persuādeō"): "succeed in urging, persuade, convince",
     ("35", "imperō"): "give orders to, command",           # the "to" of the dative, as Wheelock prints it
+    ("36", "fīō"): "happen; become; be made",              # "become" is the sense a test asks most
 }
 # Corrections to the source cards, from the independent Latin review of 2026-11-25 against Wheelock's
 # 7th edition (the curriculum's own vocabulary notes flag vulgus and ōdī as well).
@@ -520,11 +527,20 @@ FIX = {
     ("35", "imperō"): {"mean": "give orders to, command"},
     ("35", "ignōscō"): {"mean": "grant pardon to, forgive, overlook"},
     ("35", "foveō"): {"mean": "comfort, nurture, support"},
+    # fīō's parts are learned one by one (factus sum is faciō's passive); its look-alike parts are its own, never real words
+    ("36", "fīō"): {"trick": True, "wrong": {"1": ["fīre", "fīere", "fiāre"], "2": ["fīvī", "fītus sum", "fīātus sum"]}},
+    # ait, aiunt: the 2nd part is a 3rd plural, never an infinitive; its look-alikes are finite non-words
+    ("25", "ait"): {"wrong": {"1": ["aitunt", "aiēnt", "aint"]}},
     ("35", "sapiō"): {"trick": True},   # sapīvī: a perfect like the 4th conjugation's, to be learned (three parts, so no pattern test)
+    ("36", "cupīdō"): {"mean": "desire, passion; (as a name) Cupid, son of Venus"},   # Wheelock's second sense, worded so the Quaestor answer stays "desire, passion"
 }
 # Sub-entries Wheelock prints inside an entry that the source list leaves out: (chapter, the entry they follow) ->
 # entries in the source's own shape. prīmā lūce is a noun phrase, asked like mēnsa secunda (meaning both ways, gender).
 ADD = {
+    # ērudiō is in Wheelock's chapter 36 list (between dēcernō and exigō); the source list leaves it out
+    ("36", "dēcernō"): [{"chapter": 36, "latin": "ērudiō, ērudīre, ērudīvī, ērudītum", "headword": "ērudiō", "category": "verb",
+                         "partOfSpeechAsListed": "verb (4th conj.)", "conjugation": "4", "deponent": False,
+                         "principalParts": ["ērudiō", "ērudīre", "ērudīvī", "ērudītum"], "meanings": "educate, teach, instruct"}],
     # the ablative with special deponents (Wheelock 34): ūtor is in the word list; fruor, fungor, potior and vēscor are
     # taught beside it in the chapter's grammar with their parts and meanings, so a chapter test can ask them
     ("34", "ūtor"): [{"chapter": 34, "latin": "fruor, fruī, frūctus sum (+ abl.)", "headword": "fruor", "category": "verb",
