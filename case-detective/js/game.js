@@ -2459,8 +2459,12 @@
     return at;
   }
   function rcWords(map, c, key) { var RC = window.CD_ROW_CHARTS, m = RC && RC[map]; return m && typeof m[c.id] === "string" ? rich(m[c.id]) : txt(c[key] || ""); }
-  /* the dictionary entries of a chart's columns, joined where they share a meaning (magnus, magna, magnum, large, great) */
+  /* the dictionary entries of a chart's columns, joined where they share a meaning (magnus, magna, magnum, large, great);
+     (2.7) a chart whose first block has a column for each tense (c06-sum, c06-possum) has its own entry line in the
+     copy (entries: the verb's dictionary entry and meaning) */
   function rcEntries(c) {
+    var RC = window.CD_ROW_CHARTS, own1 = RC && RC.entries && typeof RC.entries[c.id] === "string" ? RC.entries[c.id] : "";
+    if (own1) { return '<span class="rc-e">' + rich(own1).replace(/<i>/g, '<i lang="la">') + "</span>"; }
     var by = [], b = c.blocks[0];
     b.cols.forEach(function (x) {
       var g = null;
@@ -2518,7 +2522,7 @@
     var tabs = nbPages.querySelectorAll("[data-rc]");
     for (i = 0; i < tabs.length; i++) { tabs[i].setAttribute("aria-pressed", RCS[+tabs[i].getAttribute("data-rc")] === c ? "true" : "false"); }
     $("rcTitle").innerHTML = rcWords("titles", c, "title");
-    $("rcSub").innerHTML = txt(c.sub || "");
+    $("rcSub").innerHTML = rcWords("subs", c, "sub");
     $("rcEntry").innerHTML = rcEntries(c);
     $("rcNote").innerHTML = rcWords("notes", c, "note");
     var sw = $("rcTest"), say = $("rcSay");
@@ -2542,6 +2546,35 @@
     while (wide() && i < AN_SIZES.length) { box.style.setProperty("--rc-fs", AN_SIZES[i++] + "px"); }
   }
   function rcChart(i) { if (!RCS[i] || i === nbRc.i) { return; } nbRc.i = i; nbRc.open = {}; rcShow(); }
+  /* (2.7) the file at hand: the briefing's or the round's */
+  function rcFile() { return view === "briefing" && B ? B.file : (view === "play" || view === "training") && R ? R.file : null; }
+  /* (2.7) the chart of verbs or adjectives that the file at hand is about, or -1: the chart its beat names, then the
+     chart whose name is the file's (c6-possum, c06-possum; c4-sum, c04-sum), then for an "Every verb" file the first
+     verb chart of its chapter (c6-verbs, c06-sum) */
+  function rcNamed() {
+    var f = rcFile(), i, want = "", ch, name;
+    if (!f) { return -1; }
+    if (view === "briefing" && B && B.lines && B.lines[B.i] && typeof B.lines[B.i].chart === "string") { want = B.lines[B.i].chart; }
+    for (i = 0; want && i < RCS.length; i++) { if (RCS[i].id === want) { return i; } }
+    ch = fileChapter(f); name = String(f.id).replace(/^c\d+-/, "");
+    for (i = 0; i < RCS.length; i++) { if (+RCS[i].ch === ch && String(RCS[i].id).replace(/^c\d+-/, "") === name) { return i; } }
+    for (i = 0; f.verbDrill && i < RCS.length; i++) { if (+RCS[i].ch === ch && RCS[i].kind === "verb") { return i; } }
+    return -1;
+  }
+  /* his line on the briefing points at one of the charts of verbs and adjectives now (rcNamed); a line that points at
+     the Notebook for the noun charts ("its whole table is in your Notebook") opens it at the top, as in 2.6 */
+  function rcPointed() { return view === "briefing" && !!B && !!B.lines && !!B.lines[B.i] && B.lines[B.i].point === "notebook" && RCS.length > 0 && rcNamed() >= 0; }
+  /* (2.7) the chart the Notebook opens at: in a briefing or a round, the chart of the file at hand (rcNamed; then the
+     first verb chart of the file's chapter: c5-tense, c05-imperfect); otherwise the newest verb chart of the class's
+     chapter (rcHome) */
+  function rcStart() {
+    var f = rcFile(), i = rcNamed(), ch;
+    if (!f) { return rcHome(); }
+    if (i >= 0) { return i; }
+    ch = fileChapter(f);
+    for (i = 0; i < RCS.length; i++) { if (+RCS[i].ch === ch && RCS[i].kind === "verb") { return i; } }
+    return rcHome();
+  }
   function rcSwitch() { nbRc.test = !nbRc.test; nbRc.open = {}; rcShow(); }
   function rcOpen(btn) {
     var id = btn.getAttribute("data-rcbox"), sr = btn.querySelectorAll(".sr");
@@ -2727,7 +2760,7 @@
     hideGloss();
     nbDecl.chart = homeChart(); nbDecl.model = 0; nbDecl.adj = false; nbDecl.test = false; nbDecl.open = {};
     declShow();
-    nbRc.i = rcHome(); nbRc.test = false; nbRc.open = {};
+    nbRc.i = rcStart(); nbRc.test = false; nbRc.open = {};
     rcShow();
     var noun = nounsReset(), verb = verbsReset();
     noun = noun || verb;
@@ -2741,6 +2774,17 @@
     if (noun) { nbPages.scrollTop = Math.max(0, Math.round(noun.getBoundingClientRect().top - nbPages.getBoundingClientRect().top) - 64); }
     var gal = to === "gallery" ? $("nbGal") : null;
     if (gal) { nbPages.scrollTop = Math.max(0, Math.round(gal.getBoundingClientRect().top - nbPages.getBoundingClientRect().top) - 12); }
+    /* (2.7) opened while his line points at a chart ("Both charts are in your Notebook."): at that chart, its pressed
+       tab 12 px from the top (the section's top where there are no tabs); where the chart's tables would still end
+       below the page, on down until they show, at most to its sub line */
+    var rcSec = !gal && !noun && rcPointed() ? nbPages.querySelector(".nb-rc") : null;
+    if (rcSec) {
+      var pTop = nbPages.getBoundingClientRect().top - nbPages.scrollTop, rcTab = rcSec.querySelector('.rc-tabs [aria-pressed="true"]'), rcY = Math.round((rcTab || rcSec).getBoundingClientRect().top - pTop) - 12;
+      if (rcTab && $("rcSub") && $("rcTables")) {
+        rcY = Math.max(rcY, Math.min(Math.round($("rcTables").getBoundingClientRect().bottom - pTop) + 12 - nbPages.clientHeight, Math.round($("rcSub").getBoundingClientRect().top - pTop) - 12));
+      }
+      nbPages.scrollTop = Math.max(0, rcY);
+    }
     try { (noun && kb ? noun : nbClose).focus({ preventScroll: true }); } catch (e) { /* ignore */ }
   }
   function closeNotebook() {
@@ -3503,10 +3547,13 @@
       /* (2.6) the "Every verb" file: the tense signs of its chapter (chapter 5: -bā- and -bi-), each with its tense,
          an example and its endings; a tense with no sign (the present, the present of sum) has none on its card,
          and the heading names the tense (2.6: its Latin in italics, "The present of <i>sum</i>") */
-      var signed = rc.items.filter(function (it) { return it && it.sign; }).length;
-      h += '<h2 class="rc-h">' + (signed ? countWord(signed) + (signed === 1 ? " tense sign" : " tense signs") : "The " + rich(rc.items[0].tense)) + '</h2><div class="rc-signs">';
+      /* (2.7) chapter 6: the recap has a heading of its own ("Two new tenses of sum") and its cards a stem in place
+         of a sign (er-); where there is more than one card, each names its tense */
+      var signed = rc.items.filter(function (it) { return it && it.sign; }).length, named = signed || rc.items.length > 1;
+      h += '<h2 class="rc-h">' + (typeof rc.heading === "string" && rc.heading ? rich(rc.heading) : signed ? countWord(signed) + (signed === 1 ? " tense sign" : " tense signs") : "The " + rich(rc.items[0].tense)) + '</h2><div class="rc-signs">';
       rc.items.forEach(function (it) {
-        h += '<div class="sg-card">' + (it.sign ? '<span class="sg-big nw" lang="la">' + esc(it.sign) + "</span>" : "") + (signed ? '<span class="sg-t">' + rich(upFirst(it.tense)) + "</span>" : "") +
+        var big = it.sign || (typeof it.stem === "string" ? it.stem : "");
+        h += '<div class="sg-card">' + (big ? '<span class="sg-big nw" lang="la">' + esc(big) + "</span>" : "") + (named ? '<span class="sg-t">' + rich(upFirst(it.tense)) + "</span>" : "") +
           '<span class="sg-ex"><i lang="la">' + esc(it.example) + "</i>, “" + txt(it.meaning) + '”</span><span class="sg-end" lang="la">' + txt(it.endings) + "</span></div>";
       });
       h += "</div>";

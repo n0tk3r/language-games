@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of seven charts of the game Row the Endings (window.CD_ROW_CHARTS).
+ * Case Detective: its own copy of ten charts of the game Row the Endings (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
  * "Every verb" scripts and draws these charts in the Notebook, each in its chapter's Notebook and in the later
@@ -10,9 +10,12 @@
  *   blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s, e, src,
  *   given?, alts? } ] } ] } ] }. A cell's form f is s + e; the game prints e in bold. A row with voc: true is the
  *   vocative, shown only where the chart's vocOn is true (the book brings it in with chapters 2 and 3).
- * titles, notes: the game's own words for each chart, the same text as the chart's title and note with Latin in
- *   <i> and endings in <b> (inline tags <b>, <i>, <u> only). The note of c01-present says "Each present ending"
- *   where Row the Endings, whose endings are tiles, says "Present ending tiles are".
+ * titles, subs, notes: the game's own words for each chart, the same text as the chart's title, sub and note with
+ *   Latin in <i> and endings in <b> (inline tags <b>, <i>, <u> only). The note of c01-present says "Each present
+ *   ending" where Row the Endings, whose endings are tiles, says "Present ending tiles are".
+ * entries (2.7): the line under the title for the charts whose first block has a column for each tense (c06-sum,
+ *   c06-possum): the verb's dictionary entry and meaning, as their Infinitive block has them. Every other chart
+ *   joins the entries and meanings of its first block's columns.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -23,7 +26,10 @@ window.CD_ROW_CHARTS = {
   "c04-sum",
   "c05-imperfect",
   "c05-future",
-  "c05-liber-pulcher"
+  "c05-liber",
+  "c05-pulcher",
+  "c06-sum",
+  "c06-possum"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -32,16 +38,38 @@ window.CD_ROW_CHARTS = {
   "c04-sum": "<i>sum</i>: the present",
   "c05-imperfect": "<i>laudō</i> and <i>moneō</i>: the imperfect",
   "c05-future": "<i>laudō</i> and <i>moneō</i>: the future",
-  "c05-liber-pulcher": "<i>līber</i> and <i>pulcher</i>"
+  "c05-liber": "<i>līber, lībera, līberum</i>",
+  "c05-pulcher": "<i>pulcher, pulchra, pulchrum</i>",
+  "c06-sum": "<i>sum</i>: present, imperfect, future",
+  "c06-possum": "<i>possum</i>: present, imperfect, future"
+ },
+ "subs": {
+  "c01-present": "Present active, with the imperative and the infinitive",
+  "c04-donum-consilium": "Second declension neuters",
+  "c04-magnus": "The whole adjective: masculine, feminine, neuter",
+  "c04-sum": "The present of <i>sum</i>, with its infinitive <i>esse</i>",
+  "c05-imperfect": "Imperfect active: the present stem, the tense sign <b>-bā-</b> and the personal endings",
+  "c05-future": "Future active: the present stem, the tense sign <b>-bi-</b> and the personal endings",
+  "c05-liber": "An adjective in <b>-er</b>, all three genders",
+  "c05-pulcher": "An adjective in <b>-er</b>, all three genders",
+  "c06-sum": "The irregular verb <i>sum, esse</i>, be",
+  "c06-possum": "<i>possum, posse, potuī</i>, be able, can: <i>pot-</i> with the forms of <i>sum</i>"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
   "c04-donum-consilium": "Neuters: the nominative and the accusative are always alike, and in the plural both end in <b>-a</b>.",
   "c04-magnus": "The masculine and neuter go like <i>amīcus</i> and <i>dōnum</i>, the feminine like <i>porta</i>.",
-  "c04-sum": "<i>sum</i> is irregular: learn its six forms as words. It takes a nominative after it: <i>puella est bona</i>.",
+  "c04-sum": "<i>sum</i> is irregular: learn its forms as words. It takes a nominative after it: <i>puella est bona</i>.",
   "c05-imperfect": "Imperfect endings: <b>-bam, -bās, -bat, -bāmus, -bātis, -bant</b>. <i>laudābam</i>: I was praising, I used to praise.",
   "c05-future": "Future endings: <b>-bō, -bis, -bit, -bimus, -bitis, -bunt</b>. <b>-bi-</b> is the future, <b>-bā-</b> the imperfect.",
-  "c05-liber-pulcher": "The feminine shows the base: <i>lībera</i> keeps the <i>e</i> (<i>līberī</i>), <i>pulchra</i> drops it (<i>pulchrī</i>). The rest goes like <i>magnus</i>."
+  "c05-liber": "<i>līber</i> keeps its <i>e</i>: <i>lībera</i>, <i>līberum</i>, <i>līberī</i>. Apart from the masculine nominative and vocative singular (both <i>līber</i>), it goes like <i>magnus</i>.",
+  "c05-pulcher": "<i>pulcher</i> drops its <i>e</i>: the feminine <i>pulchra</i> shows the base <i>pulchr-</i>. Apart from the masculine nominative and vocative singular (both <i>pulcher</i>), it goes like <i>magnus</i>.",
+  "c06-sum": "Imperfect <i>er-</i> + <b>-am, -ās, -at</b>; future <i>er-</i> + <b>-ō, -is, -it</b>. Watch the third plural: <i>erant</i> (imperfect), <i>erunt</i> (future).",
+  "c06-possum": "<i>possum</i> is <i>pot-</i> + <i>sum</i>. Before an <i>s</i> the <i>t</i> becomes <i>s</i>: <i>pos-sum</i>, <i>pos-sumus</i>, <i>pos-sunt</i>; before a vowel it stays: <i>pot-es</i>, <i>pot-eram</i>, <i>pot-erō</i>. The infinitive is <i>posse</i>."
+ },
+ "entries": {
+  "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
+  "c06-possum": "<i>possum, posse, potuī</i>, be able, can"
  },
  "charts": [
   {
@@ -873,13 +901,13 @@ window.CD_ROW_CHARTS = {
    "ch": 4,
    "kind": "verb",
    "title": "sum: the present",
-   "sub": "The present of sum, esse, be",
+   "sub": "The present of sum, with its infinitive esse",
    "blocks": [
     {
-     "label": "Indicative",
+     "label": "Present",
      "cols": [
       {
-       "w": "present",
+       "w": "sum",
        "entry": "sum, esse, fuī, futūrum",
        "gloss": "be"
       }
@@ -964,9 +992,34 @@ window.CD_ROW_CHARTS = {
        ]
       }
      ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "sum",
+       "entry": "sum, esse, fuī, futūrum",
+       "gloss": "be"
+      }
+     ],
+     "rows": [
+      {
+       "k": "inf",
+       "label": "Inf.",
+       "name": "present infinitive",
+       "cells": [
+        {
+        "f": "esse",
+        "src": "ref",
+        "s": "",
+        "e": "esse"
+        }
+       ]
+      }
+     ]
     }
    ],
-   "note": "sum is irregular: learn its six forms as words. It takes a nominative after it: puella est bona."
+   "note": "sum is irregular: learn its forms as words. It takes a nominative after it: puella est bona."
   },
   {
    "id": "c05-imperfect",
@@ -1251,24 +1304,29 @@ window.CD_ROW_CHARTS = {
    "note": "Future endings: -bō, -bis, -bit, -bimus, -bitis, -bunt. -bi- is the future, -bā- the imperfect."
   },
   {
-   "id": "c05-liber-pulcher",
+   "id": "c05-liber",
    "ch": 5,
    "kind": "noun",
-   "title": "līber and pulcher",
-   "sub": "Adjectives in -er, masculine",
+   "title": "līber, lībera, līberum",
+   "sub": "An adjective in -er, all three genders",
    "blocks": [
     {
      "label": "Singular",
      "cols": [
       {
-       "w": "līber",
-       "entry": "līber, lībera, līberum",
+       "w": "M.",
+       "entry": "līber",
        "gloss": "free"
       },
       {
-       "w": "pulcher",
-       "entry": "pulcher, pulchra, pulchrum",
-       "gloss": "beautiful, handsome; fine"
+       "w": "F.",
+       "entry": "lībera",
+       "gloss": "free"
+      },
+      {
+       "w": "N.",
+       "entry": "līberum",
+       "gloss": "free"
       }
      ],
      "rows": [
@@ -1284,11 +1342,16 @@ window.CD_ROW_CHARTS = {
         "e": ""
         },
         {
-        "f": "pulcher",
+        "f": "lībera",
         "src": "pattern",
-        "s": "pulcher",
-        "e": "",
-        "given": true
+        "s": "līber",
+        "e": "a"
+        },
+        {
+        "f": "līberum",
+        "src": "pattern",
+        "s": "līber",
+        "e": "um"
         }
        ]
       },
@@ -1304,9 +1367,15 @@ window.CD_ROW_CHARTS = {
         "e": "ī"
         },
         {
-        "f": "pulchrī",
+        "f": "līberae",
         "src": "pattern",
-        "s": "pulchr",
+        "s": "līber",
+        "e": "ae"
+        },
+        {
+        "f": "līberī",
+        "src": "pattern",
+        "s": "līber",
         "e": "ī"
         }
        ]
@@ -1323,9 +1392,15 @@ window.CD_ROW_CHARTS = {
         "e": "ō"
         },
         {
-        "f": "pulchrō",
+        "f": "līberae",
         "src": "pattern",
-        "s": "pulchr",
+        "s": "līber",
+        "e": "ae"
+        },
+        {
+        "f": "līberō",
+        "src": "pattern",
+        "s": "līber",
         "e": "ō"
         }
        ]
@@ -1342,9 +1417,15 @@ window.CD_ROW_CHARTS = {
         "e": "um"
         },
         {
-        "f": "pulchrum",
+        "f": "līberam",
         "src": "pattern",
-        "s": "pulchr",
+        "s": "līber",
+        "e": "am"
+        },
+        {
+        "f": "līberum",
+        "src": "pattern",
+        "s": "līber",
         "e": "um"
         }
        ]
@@ -1361,9 +1442,15 @@ window.CD_ROW_CHARTS = {
         "e": "ō"
         },
         {
-        "f": "pulchrō",
+        "f": "līberā",
         "src": "pattern",
-        "s": "pulchr",
+        "s": "līber",
+        "e": "ā"
+        },
+        {
+        "f": "līberō",
+        "src": "pattern",
+        "s": "līber",
         "e": "ō"
         }
        ]
@@ -1380,11 +1467,16 @@ window.CD_ROW_CHARTS = {
         "e": ""
         },
         {
-        "f": "pulcher",
+        "f": "lībera",
         "src": "pattern",
-        "s": "pulcher",
-        "e": "",
-        "given": true
+        "s": "līber",
+        "e": "a"
+        },
+        {
+        "f": "līberum",
+        "src": "pattern",
+        "s": "līber",
+        "e": "um"
         }
        ],
        "voc": true
@@ -1395,14 +1487,19 @@ window.CD_ROW_CHARTS = {
      "label": "Plural",
      "cols": [
       {
-       "w": "līber",
-       "entry": "līber, lībera, līberum",
+       "w": "M.",
+       "entry": "līber",
        "gloss": "free"
       },
       {
-       "w": "pulcher",
-       "entry": "pulcher, pulchra, pulchrum",
-       "gloss": "beautiful, handsome; fine"
+       "w": "F.",
+       "entry": "lībera",
+       "gloss": "free"
+      },
+      {
+       "w": "N.",
+       "entry": "līberum",
+       "gloss": "free"
       }
      ],
      "rows": [
@@ -1418,10 +1515,16 @@ window.CD_ROW_CHARTS = {
         "e": "ī"
         },
         {
-        "f": "pulchrī",
+        "f": "līberae",
         "src": "pattern",
-        "s": "pulchr",
-        "e": "ī"
+        "s": "līber",
+        "e": "ae"
+        },
+        {
+        "f": "lībera",
+        "src": "pattern",
+        "s": "līber",
+        "e": "a"
         }
        ]
       },
@@ -1437,9 +1540,15 @@ window.CD_ROW_CHARTS = {
         "e": "ōrum"
         },
         {
-        "f": "pulchrōrum",
+        "f": "līberārum",
         "src": "pattern",
-        "s": "pulchr",
+        "s": "līber",
+        "e": "ārum"
+        },
+        {
+        "f": "līberōrum",
+        "src": "pattern",
+        "s": "līber",
         "e": "ōrum"
         }
        ]
@@ -1456,9 +1565,15 @@ window.CD_ROW_CHARTS = {
         "e": "īs"
         },
         {
-        "f": "pulchrīs",
+        "f": "līberīs",
         "src": "pattern",
-        "s": "pulchr",
+        "s": "līber",
+        "e": "īs"
+        },
+        {
+        "f": "līberīs",
+        "src": "pattern",
+        "s": "līber",
         "e": "īs"
         }
        ]
@@ -1475,10 +1590,16 @@ window.CD_ROW_CHARTS = {
         "e": "ōs"
         },
         {
-        "f": "pulchrōs",
+        "f": "līberās",
         "src": "pattern",
-        "s": "pulchr",
-        "e": "ōs"
+        "s": "līber",
+        "e": "ās"
+        },
+        {
+        "f": "lībera",
+        "src": "pattern",
+        "s": "līber",
+        "e": "a"
         }
        ]
       },
@@ -1494,9 +1615,15 @@ window.CD_ROW_CHARTS = {
         "e": "īs"
         },
         {
-        "f": "pulchrīs",
+        "f": "līberīs",
         "src": "pattern",
-        "s": "pulchr",
+        "s": "līber",
+        "e": "īs"
+        },
+        {
+        "f": "līberīs",
+        "src": "pattern",
+        "s": "līber",
         "e": "īs"
         }
        ]
@@ -1513,10 +1640,16 @@ window.CD_ROW_CHARTS = {
         "e": "ī"
         },
         {
-        "f": "pulchrī",
+        "f": "līberae",
         "src": "pattern",
-        "s": "pulchr",
-        "e": "ī"
+        "s": "līber",
+        "e": "ae"
+        },
+        {
+        "f": "lībera",
+        "src": "pattern",
+        "s": "līber",
+        "e": "a"
         }
        ],
        "voc": true
@@ -1525,7 +1658,780 @@ window.CD_ROW_CHARTS = {
     }
    ],
    "vocOn": false,
-   "note": "The feminine shows the base: lībera keeps the e (līberī), pulchra drops it (pulchrī). The rest goes like magnus."
+   "note": "līber keeps its e: lībera, līberum, līberī. Apart from the masculine nominative and vocative singular (both līber), it goes like magnus."
+  },
+  {
+   "id": "c05-pulcher",
+   "ch": 5,
+   "kind": "noun",
+   "title": "pulcher, pulchra, pulchrum",
+   "sub": "An adjective in -er, all three genders",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "pulcher",
+       "gloss": "beautiful, handsome; fine"
+      },
+      {
+       "w": "F.",
+       "entry": "pulchra",
+       "gloss": "beautiful, handsome; fine"
+      },
+      {
+       "w": "N.",
+       "entry": "pulchrum",
+       "gloss": "beautiful, handsome; fine"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "pulcher",
+        "src": "pattern",
+        "s": "pulcher",
+        "e": "",
+        "given": true
+        },
+        {
+        "f": "pulchra",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "a"
+        },
+        {
+        "f": "pulchrum",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "pulchrī",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ī"
+        },
+        {
+        "f": "pulchrae",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ae"
+        },
+        {
+        "f": "pulchrī",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "pulchrō",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ō"
+        },
+        {
+        "f": "pulchrae",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ae"
+        },
+        {
+        "f": "pulchrō",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ō"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "pulchrum",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "um"
+        },
+        {
+        "f": "pulchram",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "am"
+        },
+        {
+        "f": "pulchrum",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "pulchrō",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ō"
+        },
+        {
+        "f": "pulchrā",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ā"
+        },
+        {
+        "f": "pulchrō",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ō"
+        }
+       ]
+      },
+      {
+       "k": "vocs",
+       "label": "Voc.",
+       "name": "vocative singular",
+       "cells": [
+        {
+        "f": "pulcher",
+        "src": "pattern",
+        "s": "pulcher",
+        "e": "",
+        "given": true
+        },
+        {
+        "f": "pulchra",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "a"
+        },
+        {
+        "f": "pulchrum",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "um"
+        }
+       ],
+       "voc": true
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "pulcher",
+       "gloss": "beautiful, handsome; fine"
+      },
+      {
+       "w": "F.",
+       "entry": "pulchra",
+       "gloss": "beautiful, handsome; fine"
+      },
+      {
+       "w": "N.",
+       "entry": "pulchrum",
+       "gloss": "beautiful, handsome; fine"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "pulchrī",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ī"
+        },
+        {
+        "f": "pulchrae",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ae"
+        },
+        {
+        "f": "pulchra",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "pulchrōrum",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ōrum"
+        },
+        {
+        "f": "pulchrārum",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ārum"
+        },
+        {
+        "f": "pulchrōrum",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ōrum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "pulchrīs",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "īs"
+        },
+        {
+        "f": "pulchrīs",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "īs"
+        },
+        {
+        "f": "pulchrīs",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "īs"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "pulchrōs",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ōs"
+        },
+        {
+        "f": "pulchrās",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ās"
+        },
+        {
+        "f": "pulchra",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "pulchrīs",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "īs"
+        },
+        {
+        "f": "pulchrīs",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "īs"
+        },
+        {
+        "f": "pulchrīs",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "īs"
+        }
+       ]
+      },
+      {
+       "k": "vocp",
+       "label": "Voc.",
+       "name": "vocative plural",
+       "cells": [
+        {
+        "f": "pulchrī",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ī"
+        },
+        {
+        "f": "pulchrae",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ae"
+        },
+        {
+        "f": "pulchra",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "a"
+        }
+       ],
+       "voc": true
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "pulcher drops its e: the feminine pulchra shows the base pulchr-. Apart from the masculine nominative and vocative singular (both pulcher), it goes like magnus."
+  },
+  {
+   "id": "c06-sum",
+   "ch": 6,
+   "kind": "verb",
+   "title": "sum: present, imperfect, future",
+   "sub": "The irregular verb sum, esse, be",
+   "blocks": [
+    {
+     "label": "Indicative",
+     "cols": [
+      {
+       "w": "present",
+       "entry": "sum",
+       "gloss": "I am"
+      },
+      {
+       "w": "imperfect",
+       "entry": "eram",
+       "gloss": "I was"
+      },
+      {
+       "w": "future",
+       "entry": "erō",
+       "gloss": "I shall be"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "sum",
+        "src": "ref",
+        "s": "",
+        "e": "sum"
+        },
+        {
+        "f": "eram",
+        "src": "ref",
+        "s": "er",
+        "e": "am"
+        },
+        {
+        "f": "erō",
+        "src": "ref",
+        "s": "er",
+        "e": "ō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "es",
+        "src": "ref",
+        "s": "",
+        "e": "es"
+        },
+        {
+        "f": "erās",
+        "src": "ref",
+        "s": "er",
+        "e": "ās"
+        },
+        {
+        "f": "eris",
+        "src": "ref",
+        "s": "er",
+        "e": "is"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "est",
+        "src": "ref",
+        "s": "",
+        "e": "est"
+        },
+        {
+        "f": "erat",
+        "src": "ref",
+        "s": "er",
+        "e": "at"
+        },
+        {
+        "f": "erit",
+        "src": "ref",
+        "s": "er",
+        "e": "it"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "sumus",
+        "src": "ref",
+        "s": "",
+        "e": "sumus"
+        },
+        {
+        "f": "erāmus",
+        "src": "ref",
+        "s": "er",
+        "e": "āmus"
+        },
+        {
+        "f": "erimus",
+        "src": "ref",
+        "s": "er",
+        "e": "imus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "estis",
+        "src": "ref",
+        "s": "",
+        "e": "estis"
+        },
+        {
+        "f": "erātis",
+        "src": "ref",
+        "s": "er",
+        "e": "ātis"
+        },
+        {
+        "f": "eritis",
+        "src": "ref",
+        "s": "er",
+        "e": "itis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "sunt",
+        "src": "ref",
+        "s": "",
+        "e": "sunt"
+        },
+        {
+        "f": "erant",
+        "src": "ref",
+        "s": "er",
+        "e": "ant"
+        },
+        {
+        "f": "erunt",
+        "src": "ref",
+        "s": "er",
+        "e": "unt"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "sum",
+       "entry": "sum, esse, fuī, futūrum",
+       "gloss": "be"
+      }
+     ],
+     "rows": [
+      {
+       "k": "inf",
+       "label": "Inf.",
+       "name": "present infinitive",
+       "cells": [
+        {
+        "f": "esse",
+        "src": "ref",
+        "s": "",
+        "e": "esse"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Imperfect er- + -am, -ās, -at; future er- + -ō, -is, -it. Watch the third plural: erant (imperfect), erunt (future)."
+  },
+  {
+   "id": "c06-possum",
+   "ch": 6,
+   "kind": "verb",
+   "title": "possum: present, imperfect, future",
+   "sub": "possum, posse, potuī, be able, can: pot- with the forms of sum",
+   "blocks": [
+    {
+     "label": "Indicative",
+     "cols": [
+      {
+       "w": "present",
+       "entry": "possum",
+       "gloss": "I can"
+      },
+      {
+       "w": "imperfect",
+       "entry": "poteram",
+       "gloss": "I could, I was able"
+      },
+      {
+       "w": "future",
+       "entry": "poterō",
+       "gloss": "I shall be able"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "possum",
+        "src": "ref",
+        "s": "pos",
+        "e": "sum"
+        },
+        {
+        "f": "poteram",
+        "src": "ref",
+        "s": "pot",
+        "e": "eram"
+        },
+        {
+        "f": "poterō",
+        "src": "ref",
+        "s": "pot",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "potes",
+        "src": "ref",
+        "s": "pot",
+        "e": "es"
+        },
+        {
+        "f": "poterās",
+        "src": "ref",
+        "s": "pot",
+        "e": "erās"
+        },
+        {
+        "f": "poteris",
+        "src": "ref",
+        "s": "pot",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "potest",
+        "src": "ref",
+        "s": "pot",
+        "e": "est"
+        },
+        {
+        "f": "poterat",
+        "src": "ref",
+        "s": "pot",
+        "e": "erat"
+        },
+        {
+        "f": "poterit",
+        "src": "ref",
+        "s": "pot",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "possumus",
+        "src": "ref",
+        "s": "pos",
+        "e": "sumus"
+        },
+        {
+        "f": "poterāmus",
+        "src": "ref",
+        "s": "pot",
+        "e": "erāmus"
+        },
+        {
+        "f": "poterimus",
+        "src": "ref",
+        "s": "pot",
+        "e": "erimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "potestis",
+        "src": "ref",
+        "s": "pot",
+        "e": "estis"
+        },
+        {
+        "f": "poterātis",
+        "src": "ref",
+        "s": "pot",
+        "e": "erātis"
+        },
+        {
+        "f": "poteritis",
+        "src": "ref",
+        "s": "pot",
+        "e": "eritis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "possunt",
+        "src": "ref",
+        "s": "pos",
+        "e": "sunt"
+        },
+        {
+        "f": "poterant",
+        "src": "ref",
+        "s": "pot",
+        "e": "erant"
+        },
+        {
+        "f": "poterunt",
+        "src": "ref",
+        "s": "pot",
+        "e": "erunt"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "possum",
+       "entry": "possum, posse, potuī",
+       "gloss": "be able, can"
+      }
+     ],
+     "rows": [
+      {
+       "k": "inf",
+       "label": "Inf.",
+       "name": "present infinitive",
+       "cells": [
+        {
+        "f": "posse",
+        "src": "ref",
+        "s": "",
+        "e": "posse"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "possum is pot- + sum. Before an s the t becomes s: pos-sum, pos-sumus, pos-sunt; before a vowel it stays: pot-es, pot-eram, pot-erō. The infinitive is posse."
   }
  ]
 };
