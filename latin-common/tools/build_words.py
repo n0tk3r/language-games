@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8, 9)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -243,6 +243,12 @@ DER = {
     "prīstinus": "pristine", "sublīmis": "sublime, sublimate, sublimity", "etsī": "", "ergā": "", "libenter": "",
     "impediō": "impede, impediment, impedimenta", "metuō": "", "queror": "querulous, quarrel", "recognōscō": "recognize, recognition, reconnoiter, reconnaissance",
     "suspendō": "suspend, suspense, suspension, suspender", "vēndō": "vend, vendor, venal",
+    # chapter 39
+    "aedificium": "edifice, edify, edification", "iniūria": "injury, injurious", "mulier": "muliebrity", "trānsitus": "transit, transition, transitive",
+    "ventus": "vent, ventilate, ventilation", "cupidus": "cupidity", "līberālis": "liberal, liberality, liberal arts", "necesse": "necessary, necessity, necessitate",
+    "necesse est": "", "vetus": "veteran, inveterate", "quasi": "quasi", "ambulō": "amble, ambulance, ambulatory, perambulator, preamble",
+    "experior": "experiment, expert, experience", "lībō": "libation", "oportet": "", "oppugnō": "oppugn", "ōrnō": "ornament, ornate, adorn",
+    "pernoctō": "", "trānseō": "transition, transitive, transient",
     # chapter 9
     "locus": "local, locate, location, dislocate, allocate", "loca": "local, locale", "locī": "",
     "morbus": "morbid, morbidity", "studium": "study, studio, studious", "hic": "ad hoc", "ille": "", "iste": "",
@@ -376,6 +382,8 @@ ASK = {
     ("31", "cōnferō"): "bring together, compare; (with sē) go",
     ("34", "ēgredior"): "go out",   # exeō (chapter 37) also goes out: it is asked "exit"
     ("34", "morior"): "die",   # obeō and pereō (chapter 37) also die: they are asked by their other senses
+    ("39", "līberālis"): "worthy of a free person; generous",   # the card's first sense, "of, relating to a free person", reads as a gloss
+    ("39", "lībō"): "pour a libation (of, on); sip",
     ("38", "recognōscō"): "recognize, recollect",   # never cognōscō's wrong choice (same); recollect tells them apart
     ("37", "eō"): "go",   # cēdō and (sē) cōnferō also go, but eō is the verb for go; they are never its wrong choice
     ("31", "occidō"): "fall down, set (of the sun)",
@@ -560,6 +568,12 @@ FIX = {
     ("37", "peregrīnor"): {"wrong": {"1": ["peregrīnērī", "peregrīnīrī", "peregrīnōrī"]}},
     # chapter 38: ergā, Wheelock's "prep. + acc., toward (never in the sense of motion)"; the card prints no case
     ("38", "ergā"): {"lat": "ergā (prep. + acc.)", "takes": "acc", "mean": "toward (of feelings, never of motion)"},
+    # chapter 39: Wheelock's "cupidus, -a, -um, desirous, eager, fond; + gen., desirous of, eager for": the case note in
+    # the entry, so Erase Away asks it like similis's; oportet is impersonal like licet, its 3rd part a 3rd singular perfect
+    ("39", "cupidus"): {"lat": "cupidus, cupida, cupidum (+ gen.)", "mean": "desirous, eager, fond; (+ gen.) desirous of, eager for"},
+    ("39", "mulier"): {"mean": "woman"},   # Wheelock: "mulier, mulieris, f., woman"; the card adds "wife", which is uxor's
+    ("39", "pernoctō"): {"mean": "spend or occupy the night"},   # Wheelock's words; the card prints "spend/occupy"
+    ("39", "oportet"): {"lat": "oportet, oportēre, oportuit (impers.) (+ infin.)", "wrong": {"2": ["oportēvit", "oportīvit", "oportāvit"]}},
     # ait, aiunt: the 2nd part is a 3rd plural, never an infinitive; its look-alikes are finite non-words
     ("25", "ait"): {"wrong": {"1": ["aitunt", "aiēnt", "aint"]}},
     ("35", "sapiō"): {"trick": True},   # sapīvī: a perfect like the 4th conjugation's, to be learned (three parts, so no pattern test)
@@ -608,6 +622,7 @@ ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid
        "(cog)nōscō, (cog)nōscere, (cog)nōvī, (cog)nitum": ["cognōscō", "nōscō"]}
 # Words that are one word in two entries: never each other's wrong choice.
 SAME_EXTRA = [("parēns", "sator"), ("dignitās", "honor"),   # chapter 38: a begetter is a parent; prestige is honor
+              ("vetus", "prīstinus"),   # chapter 39: old and ancient, former: either fits the other's prompt
               ("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"), ("vīcīnus", "vīcīna"),
               ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"), ("custōdia", "custōdiae"), ("nōlō", "recūsō"), ("-ve", "aut"), ("ops", "opēs"), ("auxilium", "opēs"), ("cēdō", "trādō"), ("vēscor", "cōnsūmō"),
               ("et", "et... et"), ("sub", "sub"), ("ūnus", "ūnus"), ("locus", "loca"), ("locus", "locī"), ("loca", "locī"),

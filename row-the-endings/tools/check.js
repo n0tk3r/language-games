@@ -69,6 +69,9 @@ charts.forEach(function (chart) {
       ok(!!b.who && !!b.name && !!b.short, "boxes: every box has a name " + id + " " + b.key);
       if (!voc) { ok(!b.voc, "boxes: no vocative when it is off " + id); }
     });
+    /* a called box shows only its prompt (who and short name): two boxes with different answers never share one */
+    var prompt = {};
+    ok(bx.every(function (b) { var k = b.who + "|" + b.short, was = prompt[k]; prompt[k] = b.f; return was == null || was === b.f; }), "boxes: no two boxes with different forms share a prompt " + id + " voc " + voc);
     /* down each column: a column's boxes are together, in block then row order */
     var seenCk = {}, last = null;
     bx.forEach(function (b) {
@@ -357,6 +360,17 @@ charts.forEach(function (chart) {
      chx.map(function (x) { return x.f + ":" + x.name; }).join() === "crēdit:third person singular, present, indicative,crēdunt:third person plural, present, indicative,crēdēbat:third person singular, imperfect, indicative,crēdēbant:third person plural, imperfect, indicative,crēdat:third person singular, present, subjunctive,crēdant:third person plural, present, subjunctive,crēderet:third person singular, imperfect, subjunctive,crēderent:third person plural, imperfect, subjunctive" &&
      rfx.map(function (x) { return x.f; }).join() === "satōrī,satōribus,amīcō,amīcīs,fēminae,fēminīs,cīvī,cīvibus" && rfx.every(function (x) { return /^dative of reference, (singular|plural)$/.test(x.name); }),
      "known: chapter 38: the supine on the 4th principal part's stem, -um (purpose) and -ū (with an adjective), for the model verbs and dīcō, faciō, videō (dict-, fact-, vīs-); crēdō in the indicative for a fact and the subjunctive for a kind (crēdit, crēdat; crēdēbat, crēderet); the dative of reference (satōrī, satōribus)");
+  ok(box("c30-passive", "0.0.0").b.name === "first person singular, perfect subjunctive passive" && box("c30-passive", "0.0.0").b.short === "1st sg. perfect subjunctive passive" &&
+     C.charts.every(function (c) { return L.boxes(c, { voc: true }).every(function (x) { return !/(^|[\s,])([a-z]+)[\s,]+\2([\s,]|$)/.test(x.name) && !/(^|[\s,])([a-z]+)[\s,]+\2([\s,]|$)/.test(x.short); }); }),
+     "known: a column word that says its voice (perfect subjunctive passive) gets no second passive from its block's label, and no box's name or prompt says a word twice in a row");
+  var gx = box("c39-gerund", "0.0.0").bx, phx = box("c39-phrases", "0.0.0").bx, pux = box("c39-purpose", "0.0.0").bx;
+  ok(gx.map(function (x) { return x.f; }).join() === "laudandī,laudandō,laudandum,laudandō,monendī,monendō,monendum,monendō,agendī,agendō,agendum,agendō,audiendī,audiendō,audiendum,audiendō,capiendī,capiendō,capiendum,capiendō" &&
+     gx.filter(function (x) { return x.w === "audiō"; }).every(function (x) { return x.s === "aud" && /^iend/.test(x.e) && x.who === "audiō" && /^gerund, /.test(x.name); }) &&
+     phx.map(function (x) { return x.f + ":" + x.name; }).join() === "petendī:genitive, gerund,petendō:dative, gerund,petendum:accusative after ad, gerund,petendō:ablative, gerund,pācis petendae:genitive, gerundive,pācī petendae:dative, gerundive,pācem petendam:accusative after ad, gerundive,pāce petendā:ablative, gerundive" &&
+     pux.map(function (x) { return x.f; }).join() === "ducem legendum,rem gerendam,dōnum dandum,ducēs legendōs,rēs gerendās,dōna danda,ducis legendī,reī gerendae,dōnī dandī,ducum legendōrum,rērum gerendārum,dōnōrum dandōrum" &&
+     pux.every(function (x) { return x.who === "dux, rēs, dōnum (legō, gerō, dō)" && x.e.indexOf(" ") < 0 && x.s.split(" ").length === 2; }) && pux[0].name === "masculine singular, accusative" && pux[0].short === "M. sg. accusative" && pux[3].short === "M. pl. accusative" &&
+     C.charts.filter(function (c) { return c.ch === 39; }).every(function (c) { return L.boxes(c).every(function (x) { return x.f.length <= 16; }); }),
+     "known: chapter 39: the gerund on the model verbs' stems in four cases (-andī, -endī, -iendī; no nominative); the gerund against the gerundive phrase case by case (petendī, pācis petendae); purpose with ad and the accusative, or the genitive and causā, in the three genders and both numbers (ad ducem legendum, rērum gerendārum causā), the title head naming the nouns and their verbs and each prompt its number; no box over 16 letters");
   var pp = box("c19-perfect-passive", "0.0.0");
   ok(L.judgeTyped(pp.b, "laudāta sum", "strict", pp.bx).ok, "known: laudāta sum is right for the perfect 1st sg.");
   ok(L.judgeTyped(pp.b, "laudatus, -a, -um sum", "light", pp.bx).ok, "known: laudatus, -a, -um sum is right (light)");
@@ -482,9 +496,10 @@ charts.forEach(function (chart) {
       C35 = "c35-special-1,c35-special-2,c35-adjectives,c35-compounds,c35-pronouns",
       C36 = "c36-fio-indicative,c36-fio-subj,c36-fio-perfect,c36-fio-perfect-subj,c36-fio-infinitives,c36-jussive",
       C37 = "c37-eo-indicative,c37-eo-perfect,c37-eo-subj,c37-eo-perfect-subj,c37-eo-infinitives,c37-eo-participles,c37-eo-compounds,c37-place,c37-time",
-      C38 = "c38-supines,c38-supines-2,c38-characteristic,c38-reference";
-  eq([pl(8, 33), pl(9, 28), pl(6, 33), pl(9, 40), pl(9, 31), pl(9, 34), pl(9, 35), pl(9, 36), pl(9, 37), pl(9, 38)].map(function (p) { return L.inPlay(C.charts, p, W).map(function (c) { return c.id; }).join(); }), ["C33,C28,C29,C30,C31,C32", "C28", "C33,C28,C29,C30,C31,C32", "C38,C28,C29,C30,C31,C32,C33,C34,C35,C36,C37", "C31,C28,C29,C30", "C34,C28,C29,C30,C31,C32,C33", "C35,C28,C29,C30,C31,C32,C33,C34", "C36,C28,C29,C30,C31,C32,C33,C34,C35", "C37,C28,C29,C30,C31,C32,C33,C34,C35,C36", "C38,C28,C29,C30,C31,C32,C33,C34,C35,C36,C37"].map(function (x) { return x.replace("C38", C38).replace("C37", C37).replace("C36", C36).replace("C35", C35).replace("C34", C34).replace("C33", C33).replace("C32", C32).replace("C31", C31).replace("C30", C30).replace("C29", C29).replace("C28", C28); }), "any chapter: Latin III rows its charts up to the chapter (its own chapter first, then book order), for any grade, and no Latin II chart");
-  eq(L.playChapter(C.charts, pl(9, 39), W), 38, "later chapters: grade 9 on chapter 39 rows chapter 38, the last with charts");
+      C38 = "c38-supines,c38-supines-2,c38-characteristic,c38-reference",
+      C39 = "c39-gerund,c39-phrases,c39-purpose";
+  eq([pl(8, 33), pl(9, 28), pl(6, 33), pl(9, 40), pl(9, 31), pl(9, 34), pl(9, 35), pl(9, 36), pl(9, 37), pl(9, 38), pl(9, 39)].map(function (p) { return L.inPlay(C.charts, p, W).map(function (c) { return c.id; }).join(); }), ["C33,C28,C29,C30,C31,C32", "C28", "C33,C28,C29,C30,C31,C32", "C39,C28,C29,C30,C31,C32,C33,C34,C35,C36,C37,C38", "C31,C28,C29,C30", "C34,C28,C29,C30,C31,C32,C33", "C35,C28,C29,C30,C31,C32,C33,C34", "C36,C28,C29,C30,C31,C32,C33,C34,C35", "C37,C28,C29,C30,C31,C32,C33,C34,C35,C36", "C38,C28,C29,C30,C31,C32,C33,C34,C35,C36,C37", "C39,C28,C29,C30,C31,C32,C33,C34,C35,C36,C37,C38"].map(function (x) { return x.replace("C39", C39).replace("C38", C38).replace("C37", C37).replace("C36", C36).replace("C35", C35).replace("C34", C34).replace("C33", C33).replace("C32", C32).replace("C31", C31).replace("C30", C30).replace("C29", C29).replace("C28", C28); }), "any chapter: Latin III rows its charts up to the chapter (its own chapter first, then book order), for any grade, and no Latin II chart");
+  eq(L.playChapter(C.charts, pl(9, 40), W), 39, "later chapters: grade 9 on chapter 40 rows chapter 39, the last with charts");
   [[pl(9, 28), 28, 40], [pl(6, 33), 28, 40]].forEach(function (x) {
     var wd = L.wider(C.charts, x[0], W);
     ok(wd.length === 2 && wd[0].length > 0 && wd[0].every(function (c) { return c.ch >= x[1] && c.ch <= x[2]; }) && wd[1] === C.charts,
@@ -503,7 +518,7 @@ charts.forEach(function (chart) {
   eq(L.playChapter(C.charts, pl(8, 5), W), 5, "earlier chapters: grade 8 on chapter 5 rows chapter 5");
   eq(L.inPlay(C.charts, pl(8, 12), W).map(function (c) { return c.ch; }), [12, 12, 12, 12, 12, 12, 12, 12, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11], "earlier chapters: grade 8 on chapter 12 rows chapter 12, then 9 to 11");
   [6, 7, 8, 9].forEach(function (g) {
-    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
+    eq(Object.keys(L.chartsUpTo(C.charts, g, W)).map(Number).sort(function (a, b) { return a - b; }), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39], "any chapter: the files marks for grade " + g + " hold every chapter with charts (earlier and later chapters too)");
   });
 
   var fresh = L.fresh();

@@ -148,11 +148,15 @@
         }
       }
     } else {
-      /* columns that are tenses (perfect | pluperfect | future perfect) */
+      /* columns that are tenses (perfect | pluperfect | future perfect) or uses (gerund | gerundive, accusative |
+         genitive); under a Singular or Plural block the short name says which (the reflexives' "Gen. sg. 1st
+         person", the purpose chart's "M. pl. accusative"), or a singular and a plural box would read alike */
       who = titleHead(chart);
       var voice = bl.indexOf("passive") >= 0 ? " passive" : bl.indexOf("active") >= 0 ? " active" : "";
+      if (voice && words(col.w).indexOf(voice.trim()) >= 0) { voice = ""; }   /* "perfect subjunctive passive" says it already */
+      var num = bl === "singular" ? " sg." : bl === "plural" ? " pl." : "";
       name = row.name + ", " + col.w + voice;
-      short = (row.label || row.name) + " " + col.w + voice;
+      short = (row.label || row.name) + num + " " + col.w + voice;
     }
     return { who: who, name: name, short: short };
   }

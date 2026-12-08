@@ -1889,10 +1889,71 @@ charts.append({"id": "c38-reference", "ch": 38, "kind": "noun", "title": "sator,
                           for number in ("Singular", "Plural")],
                "note": "līber mihi nōn erit umquam, he will never be free in my eyes (Horace). English says for, to, or in the opinion of. Its forms are the dative's."})
 
+# chapter 39: the gerund, a verbal noun in the genitive, dative, accusative and ablative singular (the infinitive does the
+# nominative's work): its genitive is section 7's "Gerund, gen. (Ch. 39)" row, the other cases that stem with dōnum's
+# endings ("pattern"). Then the gerund against the gerundive phrase, case by case (pāx petenda, on rēx's and magna's
+# endings), and purpose with ad and the accusative or the genitive and causā, in the three genders and both numbers (dux,
+# rēs, dōnum with magnus's endings). The cells keep to 16 letters, so three-word phrases fit a phone's two columns.
+GER_ROWS = [("gen", "Gen.", "gerund, genitive"), ("dat", "Dat.", "gerund, dative"), ("acc", "Acc.", "gerund, accusative"), ("abl", "Abl.", "gerund, ablative")]
+DON = col(t2n, "dōnum")
+GER_END = {lab: DON[("Singular", lab)][len("dōn"):] for k, lab, nm in GER_ROWS}
+assert GER_END == {"Gen.": "ī", "Dat.": "ō", "Acc.": "um", "Abl.": "ō"}, GER_END
+GER_GEN = {v: vcol(ipi, VCOLS[v][0])["Gerund, gen. (Ch. 39)"] for v in ("laudō", "moneō", "agō", "audiō", "capiō")}
+assert GER_GEN == {"laudō": "laudandī", "moneō": "monendī", "agō": "agendī", "audiō": "audiendī", "capiō": "capiendī"}, GER_GEN
+def ger_block(verbs):
+    """the gerund of each verb on its VCOLS stem (laud + andī): the -and-, -end- or -iend- and the case ending to give"""
+    cols, cells = [], []
+    for v in verbs:
+        c, stem, entry, gloss = VCOLS[v]
+        base = GER_GEN[v][:-len(GER_END["Gen."])]
+        cols.append({"w": v, "entry": entry, "gloss": gloss})
+        cells.append([cell(base + GER_END[lab], REF if lab == "Gen." else PAT, stem=stem) for k, lab, nm in GER_ROWS])
+    return {"label": "Gerund", "cols": cols,
+            "rows": [{"k": k, "label": lab, "name": nm, "cells": [cs[i] for cs in cells]} for i, (k, lab, nm) in enumerate(GER_ROWS)]}
+charts.append({"id": "c39-gerund", "ch": 39, "kind": "noun", "title": "laudō, moneō, agō, audiō, capiō: the gerund",
+               "sub": "The verb as a noun: -nd- and dōnum's endings, in the singular only",
+               "blocks": [ger_block(["laudō", "moneō", "agō"]), ger_block(["audiō", "capiō"])],   # two tables, as for the supine
+               "note": "No nominative: the infinitive does that work (vidēre est crēdere, seeing is believing). ars scrībendī, the art of writing; ad discendum, for learning; legendō discimus, we learn by reading."})
+# the gerund and the gerundive phrase side by side, in the four cases: petendī against pācis petendae (the gerundive
+# agrees with its noun, like an adjective); the noun's forms are rēx's endings on pāc-, the gerundive's magna's on petend-
+def adj_end(g, number, lab):
+    v = mg[g][(number, lab)]
+    assert v.startswith("magn"), v
+    return v[len("magn"):]
+PHR_ROWS = [("gen", "Gen.", "genitive", "Gen."), ("dat", "Dat.", "dative", "Dat."), ("acc", "ad + Acc.", "accusative after ad", "Acc."), ("abl", "Abl.", "ablative", "Abl.")]
+pax = {lab: case_of(t3, "rēx", "pāc", "rēg", "Singular", lab) for k, l, n, lab in PHR_ROWS}
+assert [pax[l] for l in ("Gen.", "Dat.", "Acc.", "Abl.")] == ["pācis", "pācī", "pācem", "pāce"], pax
+charts.append({"id": "c39-phrases", "ch": 39, "kind": "noun", "title": "petō and pāx: the gerund and the gerundive",
+               "sub": "The gerund is a verbal noun; the gerundive, a verbal adjective, agrees with its noun",
+               "blocks": [{"label": "Phrase", "cols": [{"w": "gerund", "entry": "petō, petere, petīvī, petītum", "gloss": "seeking"},
+                                                       {"w": "gerundive", "entry": "pāx petenda", "gloss": "peace to be sought"}],
+                           "rows": [{"k": k, "label": lab, "name": nm,
+                                     "cells": [cell("petend" + GER_END[cs], PAT, stem="petend"),
+                                               cell(pax[cs] + " petend" + adj_end("F.", "Singular", cs), PAT, stem=pax[cs] + " petend")]}
+                                    for k, lab, nm, cs in PHR_ROWS]}],
+               "note": "With an object Latin prefers the gerundive, agreeing with the noun: cupidus librōrum legendōrum, eager to read books, rather than legendī librōs; after a preposition, always. The dative is rare."})
+# purpose: ad with the accusative, or the genitive and then causā, of a noun and its gerundive, masculine, feminine and
+# neuter, singular and plural: dux on rēx's endings, rēs and dōnum read from their own columns, the gerundives on magnus's.
+# The title head names the verbs too: the boxes are blank when typed, and the head is every box's prompt
+PURP = [("M.", "masculine", "dux", lambda n, lab: case_of(t3, "rēx", "duc", "rēg", n, lab), "legend"),
+        ("F.", "feminine", "rēs", lambda n, lab: col(t5, "rēs")[(n, lab)], "gerend"),
+        ("N.", "neuter", "dōnum", lambda n, lab: DON[(n, lab)], "dand")]
+PURP_COLS = [{"w": "accusative", "entry": "ad ...", "gloss": "purpose: to, in order to", "lab": "Acc."},
+             {"w": "genitive", "entry": "... causā", "gloss": "purpose: for the sake of", "lab": "Gen."}]
+charts.append({"id": "c39-purpose", "ch": 39, "kind": "noun", "title": "dux, rēs, dōnum (legō, gerō, dō): purpose with ad and causā",
+               "sub": "ad + accusative, or genitive + causā",
+               "blocks": [{"label": number, "cols": [{k: v for k, v in c.items() if k != "lab"} for c in PURP_COLS],
+                           "rows": [{"k": g[0].lower() + number[0].lower(), "label": g, "name": gname + " " + number.lower(),
+                                     "cells": [cell(noun(number, c["lab"]) + " " + gb + adj_end(g, number, c["lab"]), PAT, stem=noun(number, c["lab"]) + " " + gb)
+                                               for c in PURP_COLS]}
+                                    for g, gname, w, noun, gb in PURP]}
+                          for number in ("Singular", "Plural")],
+               "note": "Both mean in order to: ad urbem capiendam or urbis capiendae causā, to take the city. With no object, the gerund: ad discendum, discendī causā, for learning."})
+
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 39))
+PUBLISHED = set(range(1, 40))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks
