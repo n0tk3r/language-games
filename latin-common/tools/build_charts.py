@@ -1694,10 +1694,145 @@ charts.append({"id": "c36-jussive", "ch": 36, "kind": "verb", "title": "veniō: 
                            "rows": rows}],
                "note": "imperō + dat., ōrō, rogō, petō ab, quaerō ab, moneō, hortor, persuādeō + dat.: ut or nē with the subjunctive. But iubeō takes the infinitive: iubet eōs venīre."})
 
+# chapter 37: eō, īre, iī (or īvī), itum (go) and its compounds; place to which, from which and where (names of cities
+# and towns, domus, rūs: no preposition; the locative) and time when, within which and how long. Section 7 prints eō's
+# present indicative ("ref"); the other tenses are Wheelock's table, built here from the endings on the stems i-, ī-
+# and e- ("pattern") and checked against typed lists. ii- becomes ī- before s (īstī, īsse, īssem); the uncontracted
+# and īv- forms are right too (alts). The stem shown is the part every form of a column shares.
+EO = "eō, īre, iī, itum"
+eo_pres = vcol(tirr, EO)
+assert list(eo_pres.values()) == ["eō", "īs", "it", "īmus", "ītis", "eunt"], eo_pres
+def eo_forms(stem, ends):
+    return {r: stem + e for (k, l, n, r), e in zip(PERSONS, ends)}
+eo_impf = eo_forms("ī", [f[len("laudā"):] for f in vcol(IMA, L).values()])
+eo_fut = eo_forms("ī", [f[len("laudā"):] for f in vcol(FUA, L).values()])
+eo_plpf = eo_forms("i", list(vcol(tsum, "Imperfect").values()))
+eo_fpf = eo_forms("i", [f[len("ēg"):] for f in vcol(tfpf, A).values()])
+eo_ps = eo_forms("e", [f[len("ag"):] for f in vcol(psa, A).values()])
+eo_is = eo_forms("ī", [f[len("audī"):] for f in vcol(isa, AU).values()])
+eo_pfs = eo_forms("i", [f[len("ēg"):] for f in vcol(pfs, A).values()])
+eo_pls = eo_forms("ī", [f[len("ēgi"):] for f in vcol(pls, A).values()])
+eo_perf = {"Sg. 1": "iī", "Sg. 2": "īstī", "Sg. 3": "iit", "Pl. 1": "iimus", "Pl. 2": "īstis", "Pl. 3": "iērunt"}
+for got, want in ((eo_impf, "ībam ībās ībat ībāmus ībātis ībant"), (eo_fut, "ībō ībis ībit ībimus ībitis ībunt"),
+                  (eo_plpf, "ieram ierās ierat ierāmus ierātis ierant"), (eo_fpf, "ierō ieris ierit ierimus ieritis ierint"),
+                  (eo_ps, "eam eās eat eāmus eātis eant"), (eo_is, "īrem īrēs īret īrēmus īrētis īrent"),
+                  (eo_pfs, "ierim ierīs ierit ierīmus ierītis ierint"), (eo_pls, "īssem īssēs īsset īssēmus īssētis īssent")):
+    assert " ".join(got.values()) == want, (got, want)
+EO_PERF_ALTS = {"iī": ["īvī"], "īstī": ["iistī", "īvistī"], "iit": ["īvit"], "iimus": ["īvimus"], "īstis": ["iistis", "īvistis"], "iērunt": ["iēre", "īvērunt"]}
+def eo_alts(reflab, f):
+    if f in EO_PERF_ALTS:
+        return EO_PERF_ALTS[f]
+    if f.startswith("īss"):
+        return ["ii" + f[1:], "īvi" + f[1:]]        # iissem, īvissem
+    if f.startswith("ier"):
+        return ["īv" + f[1:]]                       # īveram, īverō, īverim
+    return None
+def eo_chart(cid, title, sub, blabel, cols, note):
+    c = fero_chart(cid, title, sub, blabel, cols, note)
+    c["ch"] = 37
+    return c
+charts.append(eo_chart("c37-eo-indicative", "eō: present, imperfect, future", "The stem i- (ī- before a consonant, short before final -t), but e- before a, o, u", "Indicative",
+    [("present", "go", eo_pres, "", REF, None),
+     ("imperfect", "was going", eo_impf, "ī", PAT, None),
+     ("future", "will go", eo_fut, "ī", PAT, None)],
+    "The stem is e- before a, o or u: eam, euntis. The imperfect and future take -bam and -bō, like laudābam and laudābō. The compounds go the same way: abībat, he was going away."))
+charts.append(eo_chart("c37-eo-perfect", "iī: perfect, pluperfect, future perfect", "The 3rd principal part iī gives the stem i- (īv- is right too)", "Indicative",
+    [("perfect", "went", eo_perf, "", PAT, eo_alts),
+     ("pluperfect", "had gone", eo_plpf, "i", PAT, eo_alts),
+     ("future perfect", "will have gone", eo_fpf, "i", PAT, eo_alts)],
+    "Before s, ii- usually contracts to ī- (one long ī), as in īsse, to have gone. The full forms on ii- and the forms on īv- are right here too."))
+charts.append(eo_chart("c37-eo-subj", "eō: present and imperfect subjunctive", "The present on e-; the imperfect on the infinitive īre", "Subjunctive",
+    [("present subjunctive", "go", eo_ps, "e", PAT, None),
+     ("imperfect subjunctive", "go", eo_is, "ī", PAT, None)],
+    "imperat ut redeant, he orders them to go back; rogāvit ut abīrem, he asked me to go away. The compounds go the same way."))
+charts.append(eo_chart("c37-eo-perfect-subj", "ierim: perfect and pluperfect subjunctive", "i- + -erim; the perfect infinitive īsse + -m", "Subjunctive",
+    [("perfect subjunctive", "went", eo_pfs, "i", PAT, eo_alts),
+     ("pluperfect subjunctive", "had gone", eo_pls, "ī", PAT, eo_alts)],
+    "nescit quō abierit, he does not know where he went; cum rediisset, when he had returned. The full forms on ii- and the forms on īv- are right here too."))
+EOCOL = [{"w": "eō", "entry": "eō, īre, iī (or īvī), itum", "gloss": "go"}]
+charts.append({"id": "c37-eo-infinitives", "ch": 37, "kind": "verb", "title": "eō: imperative and infinitives", "sub": "The imperative and the present, perfect and future infinitives",
+               "blocks": [{"label": "Imperative", "cols": EOCOL, "rows": [
+                              {"k": "imps", "label": "Sg.", "name": "imperative singular", "cells": [fw("ī")]},
+                              {"k": "impp", "label": "Pl.", "name": "imperative plural", "cells": [fw("īte")]}]},
+                          {"label": "Infinitive", "cols": EOCOL, "rows": [
+                              {"k": "ipr", "label": "Present", "name": "present infinitive", "cells": [fw("īre")]},
+                              {"k": "ipf", "label": "Perfect", "name": "perfect infinitive", "cells": [fw("īsse", ["iisse", "īvisse"])]},
+                              {"k": "ifu", "label": "Future", "name": "future infinitive", "cells": [fw("itūrus esse", ["itūra esse", "itūrum esse"])]}]}],
+               "note": "The compounds go the same way: redī, go back! exīre, to go out. Any gender of the future infinitive is right here."})
+# the participles, the gerundive and the gerund: Wheelock gives the present participle with its genitive (e- before u, not
+# *ientis), the future participle, the gerundive (eō takes no object, so it is used only in the neuter, impersonally: eundum
+# est, one must go) and the gerund
+charts.append({"id": "c37-eo-participles", "ch": 37, "kind": "verb", "title": "eō: participles, gerundive, gerund", "sub": "The present and future participles, the gerundive and the gerund; e- before u, as in eunt",
+               "blocks": [{"label": "Participle", "cols": EOCOL, "rows": [
+                              {"k": "ppr", "label": "Present", "name": "present participle", "cells": [fw("iēns", ["iēns, euntis"])]},
+                              {"k": "pprg", "label": "Pres. gen.", "name": "present participle, genitive", "cells": [fw("euntis")]},
+                              {"k": "pfu", "label": "Future", "name": "future participle", "cells": [fw("itūrus", ["itūra", "itūrum"])]}]},
+                          {"label": "Gerundive", "cols": EOCOL, "rows": [
+                              {"k": "gdv", "label": "Neuter", "name": "gerundive (neuter)", "cells": [fw("eundum")]}]},
+                          {"label": "Gerund", "cols": EOCOL, "rows": [
+                              {"k": "ger", "label": "Genitive", "name": "gerund (genitive)", "cells": [fw("eundī")]}]}],
+               "note": "The present participle means going, the future about to go; the gerund (chapter 39) is the verb as a noun: of going. eō takes no object, so its gerundive is only neuter, with est: one must go. Any gender of the future participle is right."})
+# the compounds: the third person singular of the present, imperfect, future and perfect and the present and imperfect
+# subjunctive, and the third person plural of the present, on the prefix (ab-, red-, per-): "pattern"; Wheelock's
+# compounds have no īv- perfect (abiī), so no alternative here
+COMP_EO = [("abeō", "abeō, abīre, abiī, abitum", "go away", "ab"), ("redeō", "redeō, redīre, rediī, reditum", "go back, return", "red"),
+           ("pereō", "pereō, perīre, periī, peritum", "perish", "per")]
+COMP_ROWS = [("pr", "Present", "present", eo_pres), ("im", "Imperfect", "imperfect", eo_impf), ("fu", "Future", "future", eo_fut),
+             ("pf", "Perfect", "perfect", eo_perf), ("ps", "Pres. subj.", "present subjunctive", eo_ps), ("is", "Impf. subj.", "imperfect subjunctive", eo_is)]
+charts.append({"id": "c37-eo-compounds", "ch": 37, "kind": "verb", "title": "abeō, redeō, pereō: compounds of eō", "sub": "The prefix and then eō's own forms: exit, inībat, obiit",
+               "blocks": [{"label": "Third person", "cols": [{"w": w, "entry": e, "gloss": g} for w, e, g, st in COMP_EO],   # "person" is in every row name, so naming() adds nothing
+                           "rows": [{"k": k, "label": lab, "name": "third person singular, " + nm,
+                                     "cells": [cell(st + forms["Sg. 3"], PAT, stem=st)
+                                               for w, e, g, st in COMP_EO]}
+                                    for k, lab, nm, forms in COMP_ROWS] +
+                                   [{"k": "pr3p", "label": "Pres. 3rd pl.", "name": "third person plural, present",
+                                     "cells": [cell(st + eo_pres["Pl. 3"], PAT, stem=st) for w, e, g, st in COMP_EO]}]}],
+               "note": "red- has a d before a vowel (redīre, but re- before a consonant). The perfect has no v: exiit, he went out; adiit, he approached."})
+# place to which (accusative), from which (ablative) and where (the locative) of names of cities and towns, domus and
+# rūs, with no preposition: Rōma's are porta's accusative, ablative and genitive (the 1st declension's locative singular is
+# its genitive); a plural name's locative is its ablative (Athēnīs); domus has domum, domō, domī; rūs, rūre, rūrī.
+def case_of(model_t, model, base, mbase, number, lab):
+    v = col(model_t, model)[(number, lab)]
+    assert v.startswith(mbase), (v, mbase)
+    return base + v[len(mbase):]
+roma = [case_of(t1, "porta", "Rōm", "port", "Singular", lab) for lab in ("Acc.", "Abl.", "Gen.")]
+athen = [case_of(t1, "porta", "Athēn", "port", "Plural", lab) for lab in ("Acc.", "Abl.")]
+syrac = [case_of(t1, "porta", "Syrācūs", "port", "Plural", lab) for lab in ("Acc.", "Abl.")]
+assert roma == ["Rōmam", "Rōmā", "Rōmae"] and athen == ["Athēnās", "Athēnīs"] and syrac == ["Syrācūsās", "Syrācūsīs"], (roma, athen, syrac)
+DOMUS, RUS = ["domum", "domō", "domī"], ["rūs", "rūre", "rūrī"]
+RUS_STEM = ["rūs", "rūr", "rūr"]   # like corpus, corpor-is: rūs is the whole word (no ending), then rūr- + e, ī
+PLACE_ROWS = [("to", "To", "place to which (accusative)"), ("from", "From", "place from which (ablative)"), ("at", "Where", "place where (locative)")]
+charts.append({"id": "c37-place", "ch": 37, "kind": "noun", "title": "Rōma, domus, rūs: place to which, from which, where",
+               "sub": "Names of cities and towns, domus and rūs take no preposition",
+               "blocks": [{"label": "Singular", "cols": [{"w": "Rōma", "entry": "Rōma, Rōmae, f.", "gloss": "Rome"},
+                                                         {"w": "domus", "entry": "domus, domūs (domī), f.", "gloss": "home"},
+                                                         {"w": "rūs", "entry": "rūs, rūris, n.", "gloss": "the country"}],
+                           "rows": [{"k": k, "label": lab, "name": nm, "cells": [cell(roma[i], PAT, stem="Rōm"), cell(DOMUS[i], PAT, stem="dom"), cell(RUS[i], PAT, stem=RUS_STEM[i])]}
+                                    for i, (k, lab, nm) in enumerate(PLACE_ROWS)]},
+                          {"label": "Plural", "cols": [{"w": "Athēnae", "entry": "Athēnae, Athēnārum, f. pl.", "gloss": "Athens"},
+                                                             {"w": "Syrācūsae", "entry": "Syrācūsae, Syrācūsārum, f. pl.", "gloss": "Syracuse"}],
+                           "rows": [{"k": "to", "label": "To", "name": "place to which (accusative)", "cells": [cell(athen[0], PAT, stem="Athēn"), cell(syrac[0], PAT, stem="Syrācūs")]},
+                                    {"k": "fromat", "label": "From, where", "name": "place from which or where (ablative, locative)",
+                                     "cells": [cell(athen[1], PAT, stem="Athēn"), cell(syrac[1], PAT, stem="Syrācūs")]}]}],
+               "note": "Other places take a preposition: in urbem, to the city; ex urbe, from the city; in urbe, in the city. Also humī, on the ground; Carthāginī, at Carthage."})
+# how long (the accusative) and time when or within which (the ablative, no preposition), in Wheelock's case order, on hōra
+# (porta), nox (urbs) and annus (amīcus)
+TIME = [("hōra", "hōra, hōrae, f.", "hour", t1, "porta", "hōr", "port"), ("nox", "nox, noctis, f.", "night", t3i, "urbs", "noct", "urb"),
+        ("annus", "annus, annī, m.", "year", t2, "amīcus", "ann", "amīc")]
+charts.append({"id": "c37-time", "ch": 37, "kind": "noun", "title": "hōra, nox, annus: time when, within which, how long",
+               "sub": "How long: the accusative; time when or within which: the ablative",
+               "blocks": [{"label": number, "cols": [{"w": w, "entry": e, "gloss": g} for w, e, g, t, m, b, mb in TIME],
+                           "rows": [{"k": "acc" + number[0].lower(), "label": "Acc.", "name": "accusative " + number.lower() + ", how long",
+                                     "cells": [cell(case_of(t, m, b, mb, number, "Acc."), PAT, stem=b) for w, e, g, t, m, b, mb in TIME]},
+                                    {"k": "abl" + number[0].lower(), "label": "Abl.", "name": "ablative " + number.lower() + ", time when or within which",
+                                     "cells": [cell(case_of(t, m, b, mb, number, "Abl."), PAT, stem=b) for w, e, g, t, m, b, mb in TIME]}]}
+                          for number in ("Singular", "Plural")],
+               "note": "prīmā lūce, at dawn; paucīs diēbus, within a few days; tōtam aestātem, for the whole summer; decem mēnsēs, for ten months. No preposition."})
+
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 37))
+PUBLISHED = set(range(1, 38))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

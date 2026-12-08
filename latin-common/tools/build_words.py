@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8, 9)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -229,6 +229,13 @@ DER = {
     "contundō": "contusion", "cūrō": "cure, curator, curate, accurate, procure", "dēcernō": "decree", "ērudiō": "erudite, erudition", "exigō": "exact, exigent, exigency",
     "fīō": "fiat", "oblectō": "", "ōrō": "oration, orator, oratory, adore, inexorable", "recreō": "recreate, recreation",
     "requīrō": "require, requirement, requisite, request", "serēnō": "serene, serenity, serenade",
+    # chapter 37
+    "Athēnae": "Athenian", "domus": "domestic, domicile", "domī": "", "domum": "", "domō": "", "humus": "humus, exhume, humble, humiliate", "humī": "",
+    "iter": "itinerary", "rūs": "rural, rustic", "Syrācūsae": "", "absēns": "absence, absentee", "grātus": "grateful, gratitude, gratify, ingrate",
+    "idōneus": "", "immōtus": "immotile", "forīs": "foreign, forest, forfeit", "eō": "exit, transit, transition, ambition, circuit",
+    "abeō": "", "adeō": "adit", "exeō": "exit", "ineō": "initial, initiate, initiative", "obeō": "obit, obituary", "pereō": "perish, perishable",
+    "redeō": "", "interficiō": "", "licet": "license, illicit, leisure", "licet tibi abīre": "", "peregrīnor": "peregrinate, pilgrim, pilgrimage",
+    "requiēscō": "requiem, requiescat", "soleō": "insolent, obsolete",
     # chapter 9
     "locus": "local, locate, location, dislocate, allocate", "loca": "local, locale", "locī": "",
     "morbus": "morbid, morbidity", "studium": "study, studio, studious", "hic": "ad hoc", "ille": "", "iste": "",
@@ -360,6 +367,9 @@ ASK = {
     ("31", "invideō"): "envy, be jealous of (+ dat.)",
     ("31", "ās"): "an as (a small Roman copper coin)",   # keyed by the corrected headword
     ("31", "cōnferō"): "bring together, compare; (with sē) go",
+    ("34", "ēgredior"): "go out",   # exeō (chapter 37) also goes out: it is asked "exit"
+    ("34", "morior"): "die",   # obeō and pereō (chapter 37) also die: they are asked by their other senses
+    ("37", "eō"): "go",   # cēdō and (sē) cōnferō also go, but eō is the verb for go; they are never its wrong choice
     ("31", "occidō"): "fall down, set (of the sun)",
     ("32", "dummodo"): "provided that, so long as",
     ("33", "quis"): "anyone, anything (after sī, nisi)",
@@ -529,6 +539,17 @@ FIX = {
     ("35", "foveō"): {"mean": "comfort, nurture, support"},
     # fīō's parts are learned one by one (factus sum is faciō's passive); its look-alike parts are its own, never real words
     ("36", "fīō"): {"trick": True, "wrong": {"1": ["fīre", "fīere", "fiāre"], "2": ["fīvī", "fītus sum", "fīātus sum"]}},
+    # chapter 37: Athens and Syracuse are plural names, "f. pl." in Wheelock, asked like litterae; domus has a second
+    # genitive, domī (Wheelock: domus, -ūs (-ī)), right when typed and never a wrong tile; licet's 3rd part is a 3rd
+    # singular perfect, so its look-alikes are too; peregrīnī (of peregrīnus) and peregrīnāre (the imperative) are real Latin
+    ("37", "Athēnae"): {"lat": "Athēnae, Athēnārum, f. (pl.)", "plural": True},
+    ("37", "Syrācūsae"): {"lat": "Syrācūsae, Syrācūsārum, f. (pl.)", "plural": True},
+    ("37", "domus"): {"genAlt": ["domī"]},
+    # Wheelock: iī (or īvī); īvī is right typed, never a wrong tile; its look-alikes are its own (never eī, of is)
+    ("37", "eō"): {"lat": "eō, īre, iī (or īvī), itum", "ppAlt": {"2": ["īvī"]}, "wrong": {"1": ["eāre", "eīre", "eēre"], "2": ["euī", "eīvī", "eāvī"], "3": ["eātum", "eītum", "eitum"]}},
+    # licet's (+ dat. + infin.) in a parenthesis of its own, so Erase Away asks its case like the chapter 35 verbs
+    ("37", "licet"): {"lat": "licet, licēre, licuit (impers.) (+ dat. + infin.)", "wrong": {"2": ["licēvit", "licīvit", "licāvit"]}},
+    ("37", "peregrīnor"): {"wrong": {"1": ["peregrīnērī", "peregrīnīrī", "peregrīnōrī"]}},
     # ait, aiunt: the 2nd part is a 3rd plural, never an infinitive; its look-alikes are finite non-words
     ("25", "ait"): {"wrong": {"1": ["aitunt", "aiēnt", "aint"]}},
     ("35", "sapiō"): {"trick": True},   # sapīvī: a perfect like the 4th conjugation's, to be learned (three parts, so no pattern test)
@@ -537,6 +558,9 @@ FIX = {
 # Sub-entries Wheelock prints inside an entry that the source list leaves out: (chapter, the entry they follow) ->
 # entries in the source's own shape. prīmā lūce is a noun phrase, asked like mēnsa secunda (meaning both ways, gender).
 ADD = {
+    # Wheelock prints "humī, on the ground" (the locative) in the entry for humus: asked like prīmā lūce, a noun phrase
+    ("37", "humus"): [{"chapter": 37, "latin": "humī", "headword": "humī", "category": "noun", "partOfSpeechAsListed": "noun form (locative of humus)",
+                       "declension": "2", "gender": "f", "meanings": "on the ground"}],
     # ērudiō is in Wheelock's chapter 36 list (between dēcernō and exigō); the source list leaves it out
     ("36", "dēcernō"): [{"chapter": 36, "latin": "ērudiō, ērudīre, ērudīvī, ērudītum", "headword": "ērudiō", "category": "verb",
                          "partOfSpeechAsListed": "verb (4th conj.)", "conjugation": "4", "deponent": False,
@@ -584,7 +608,8 @@ SAME_EXTRA = [("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"),
               ("tam", "tam... quam"), ("tamquam", "tam... quam"), ("condō", "cōnferō"), ("condō", "cōgō"), ("molliō", "serēnō"), ("pugnō", "oppugnō"),
               ("quantus", "tantus... quantus"), ("tantus", "tantus... quantus"),   # like tam and tam... quam
               ("cōnferō", "cōgō"),   # both "bring together"
-              ("occidō", "pereō"), ("morior", "pereō"), ("obeō", "pereō")]   # die, pass away, perish
+              ("occidō", "pereō"), ("morior", "pereō"), ("obeō", "pereō"),   # die, pass away, perish
+              ("humus", "humī")]   # the ground and on the ground: one word
 
 def strip_marks(s):
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")

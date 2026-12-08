@@ -625,6 +625,7 @@
     if (/(re|sse|lle)$/.test(right) || (i === 1 && (passive && /ī$/.test(right) || /rī$/.test(right)))) { return "infinitive"; }   /* esse, posse, velle, nōlle, mālle too; fīō's fierī */
     if (/ī$/.test(right)) { return "perfect"; }
     if (/nt$/.test(right)) { return "3rd plural"; }   /* ait, aiunt */
+    if (/it$/.test(right)) { return "perfect"; }   /* licet, licuit */
     return "participle";
   }
   /* wrong principal parts: the other conjugations' patterns (vidēre / vidāre / vidīre; vīdī / vidēvī / viduī; vīsum / vidētum / viditum) */
@@ -736,7 +737,8 @@
     if (w.pos === "adjective" && w.gen) { return [{ key: "gen", label: "Genitive", type: true, answers: [w.gen] }]; }
     if (w.pos === "verb" && w.pp && w.pp.length >= 2) {
       var passive = /or$/.test(w.pp[0]);
-      return w.pp.slice(1).map(function (p, k) { return { key: "pp" + (k + 1), label: PART_LABEL[k + 1], sub: partName(p, k + 1, passive), type: true, answers: [p] }; });
+      /* ppAlt: another part the entry prints (eō, īre, iī (or īvī), itum) */
+      return w.pp.slice(1).map(function (p, k) { return { key: "pp" + (k + 1), label: PART_LABEL[k + 1], sub: partName(p, k + 1, passive), type: true, answers: [p].concat((w.ppAlt || {})[String(k + 1)] || []) }; });
     }
     return null;
   }
