@@ -125,7 +125,7 @@
   function colLabel(col) {
     var k = colKind(col);
     if (k === "gender") { return col.w; }
-    if (k === "tense") { var w = nfc(col.w); return w.charAt(0).toUpperCase() + w.slice(1); }
+    if (k === "tense") { var w = nfc(col.w); return col.la ? w : w.charAt(0).toUpperCase() + w.slice(1); }   /* a Latin phrase (magna virtūs) keeps its small letter */
     return "";
   }
 
@@ -171,7 +171,7 @@
         key: bi + "." + ri + "." + ci, b: bi, r: ri, c: ci, ck: same ? "c" + ci : "b" + bi + "c" + ci, cid: chart.id,
         f: nfc(cell.f), s: nfc(cell.s || ""), e: nfc(cell.e || ""), given: !!cell.given, alts: (cell.alts || []).map(nfc),
         voc: !!row.voc, rowKey: row.k, label: row.label, who: nm.who, name: nm.name, short: nm.short, w: col.w,
-        colKind: colKind(col), entry: nfc(col.entry), block: block.label
+        colKind: colKind(col), colLa: !!col.la, entry: nfc(col.entry), block: block.label
       });
     }
     function rowsOf(bi) { var r = []; chart.blocks[bi].rows.forEach(function (row, ri) { if (!row.voc || voc) { r.push(ri); } }); return r; }
@@ -208,7 +208,10 @@
   function endingPool(charts, kind, hy) {
     var seen = {}, out = [];
     (charts || []).forEach(function (c) {
-      if (c.kind !== kind) { return; }
+      /* a chart of whole phrases (chapter 40's nōnne vidēs, nē sint) takes its wrong tiles from its own columns and
+         gives none to another chart: "ut sint" beside sim, sīs, sit holds a right answer, and a question among
+         single forms is a free pick */
+      if (c.kind !== kind || c.phrase) { return; }
       c.blocks.forEach(function (b) { b.rows.forEach(function (row) { row.cells.forEach(function (cell) {
         if (hy != null && hyphened([{ s: nfc(cell.s || "") }]) !== hy) { return; }
         var e = nfc(cell.e || "");
@@ -287,9 +290,11 @@
      capiō charts; the laudō, moneō charts; magnus with porta, amīcus and nauta */
   function kin(chart, charts) {
     var mine = {};
-    chart.blocks.forEach(function (b) { b.cols.forEach(function (c) { if (colKind(c) === "lemma") { mine[S.norm(c.entry)] = 1; } }); });
+    /* any column's entry (chapter 40's magna virtūs column has virtūs's), but only a word's own column in the other
+       chart: the virtūs chart is kin of the description chart, not the reverse */
+    chart.blocks.forEach(function (b) { b.cols.forEach(function (c) { mine[S.norm(c.entry)] = 1; }); });
     return (charts || []).filter(function (c) {
-      return c.id !== chart.id && c.blocks.some(function (b) { return b.cols.some(function (col) { return mine[S.norm(col.entry)]; }); });
+      return c.id !== chart.id && c.blocks.some(function (b) { return b.cols.some(function (col) { return mine[S.norm(col.entry)] && colKind(col) === "lemma"; }); });
     });
   }
   /* every box of the kin charts (vocative rows too): a typed form is checked against these as well as the chart's

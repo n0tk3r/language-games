@@ -1950,10 +1950,58 @@ charts.append({"id": "c39-purpose", "ch": 39, "kind": "noun", "title": "dux, rē
                           for number in ("Singular", "Plural")],
                "note": "Both mean in order to: ad urbem capiendam or urbis capiendae causā, to take the city. With no object, the gerund: ad discendum, discendī causā, for learning."})
 
+# chapter 40: questions with -ne (open), nōnne (expecting yes) and num (expecting no), each a whole phrase to give (stem
+# ""): the verbs read from the model columns (vid- on moneō's present, crēd- on agō's, vēn- on the perfect's endings);
+# then clauses of fearing, nē for "that" and ut for "that ... not" (ut is also nē nōn: accepted), present subjunctive after
+# timeō and imperfect after timuī, third person plural, on crēdō (agō's columns), veniō (audiō's) and sum; then the
+# genitive and ablative of description, an adjective and its noun, both read from the declension tables (the column
+# head: the phrase, then the noun's own entry)
+QV = [("vidēs", "you see", "vid" + vcol(PRA, M)["Sg. 2"][len("mon"):]), ("crēdit", "he believes", CRED["pi"]["Sg. 3"]),
+      ("vēnērunt", "they came", "vēn" + vcol(tperf, L)["Pl. 3"][len("laudāv"):])]
+assert [f for w, g, f in QV] == ["vidēs", "crēdit", "vēnērunt"], QV
+Q_ROWS = [("ne", "Plain", "plain yes-or-no question", lambda f: f + "ne"),
+          ("nonne", "Expects yes", "question expecting the answer yes", lambda f: "nōnne " + f),
+          ("num", "Expects no", "question expecting the answer no", lambda f: "num " + f)]
+charts.append({"id": "c40-questions", "ch": 40, "kind": "verb", "phrase": True, "title": "vidēs, crēdit, vēnērunt: questions with -ne, nōnne and num",
+               "sub": "Each column's verb, asked three ways",
+               "blocks": [{"label": "Question", "cols": [{"w": w, "entry": w, "gloss": g} for w, g, f in QV],
+                           "rows": [{"k": k, "label": lab, "name": nm, "cells": [cell(mk(f), PAT, stem="") for w, g, f in QV]}
+                                    for k, lab, nm, mk in Q_ROWS]}],
+               "note": "-ne goes on the first word and asks plainly: audīsne mē? do you hear me? nōnne expects yes: you hear me, don't you? num expects no: you don't hear me, do you?"})
+FEAR_V = [("crēdō", "crēdō, crēdere, crēdidī, crēditum", "believe, trust", CRED["ps"]["Pl. 3"], CRED["is"]["Pl. 3"]),
+          ("veniō", "veniō, venīre, vēnī, ventum", "come", "ven" + vcol(psa, AU)["Pl. 3"][len("aud"):], "ven" + vcol(isa, AU)["Pl. 3"][len("aud"):]),
+          ("sum", "sum, esse, fuī, futūrum", "be", vcol(tsum, "Pres. subj.")["Pl. 3"], vcol(tsum, "Impf. subj.")["Pl. 3"])]
+assert [(p, i) for w, e, g, p, i in FEAR_V] == [("crēdant", "crēderent"), ("veniant", "venīrent"), ("sint", "essent")], FEAR_V
+FEAR_ROWS = [("pn", "timeō: that", "third person plural, after timeō, that", 3, "nē "),
+             ("pu", "timeō: that not", "third person plural, after timeō, that ... not", 3, "ut "),
+             ("sn", "timuī: that", "third person plural, after timuī, that", 4, "nē "),
+             ("su", "timuī: that not", "third person plural, after timuī, that ... not", 4, "ut ")]
+charts.append({"id": "c40-fear", "ch": 40, "kind": "verb", "phrase": True, "title": "timeō nē, timeō ut: clauses of fearing",
+               "sub": "nē for that, ut for that ... not: the subjunctive, in sequence",
+               "blocks": [{"label": "Third person plural", "cols": [{"w": v[0], "entry": v[1], "gloss": v[2]} for v in FEAR_V],
+                           "rows": [{"k": k, "label": lab, "name": nm,
+                                     "cells": [cell(cj + v[t], PAT, stem="", alts=(["nē nōn " + v[t]] if cj == "ut " else None)) for v in FEAR_V]}
+                                    for k, lab, nm, t, cj in FEAR_ROWS]}],
+               "note": "timeō nē cadat, I fear that he will fall; timuī ut audīret, I feared that he would not hear: the reverse of purpose. For a fear of what may happen, the present subjunctive after a present or future verb of fearing, the imperfect after a past one; metuō and vereor too."})
+ingens = adj3("ingent", "ingēns", "ingēns", "ingēns")[0]
+DESC = [("magna virtūs", "virtūs, virtūtis, f.", "great courage", lambda lab: mg["F."][("Singular", lab)] + " " + col(t3, "virtūs")[("Singular", lab)]),
+        ("summum ingenium", "ingenium, ingeniī, n.", "the highest talent", lambda lab: "summ" + adj_end("N.", "Singular", lab) + " ingeni" + DON[("Singular", lab)][len("dōn"):]),
+        ("ingēns nāsus", "nāsus, nāsī, m.", "a huge nose", lambda lab: ingens[("Singular", lab)] + " nās" + col(t2, "amīcus")[("Singular", lab)][len("amīc"):]),
+        ("laetus vultus", "vultus, vultūs, m.", "a happy face", lambda lab: "laet" + adj_end("M.", "Singular", lab) + " vult" + col(t4, "frūctus")[("Singular", lab)][len("frūct"):])]
+assert [d(l) for w, e, g, d in DESC for l in ("Gen.", "Abl.")] == ["magnae virtūtis", "magnā virtūte", "summī ingeniī", "summō ingeniō",
+                                                               "ingentis nāsī", "ingentī nāsō", "laetī vultūs", "laetō vultū"], DESC
+DESC_ROWS = [("gen", "Gen.", "genitive of description", "Gen."), ("abl", "Abl.", "ablative of description", "Abl.")]
+charts.append({"id": "c40-description", "ch": 40, "kind": "noun", "phrase": True, "title": "virtūs, ingenium, nāsus, vultus: the genitive and ablative of description",
+               "sub": "A noun and its adjective tell what kind of person or thing",
+               "blocks": [{"label": "Description", "cols": [{"w": w, "entry": e, "gloss": g, "la": True} for w, e, g, d in half],   # two tables: two words a box, two boxes a row on a phone; "la": the head word is Latin
+                           "rows": [{"k": k, "label": lab, "name": nm, "cells": [cell(d(cs), PAT, stem="") for w, e, g, d in half]} for k, lab, nm, cs in DESC_ROWS]}
+                          for half in (DESC[:2], DESC[2:])],
+               "note": "Never the noun alone: vir summae sapientiae or summā sapientiā, a man of the greatest wisdom. The ablative is usual for the body and looks, the genitive for measure and number: fossa decem pedum, a ditch ten feet wide."})
+
 # ---------------------------------------------------------------- the chapters published
 # The parent's rule (2026-12-01): chapters are finished in book order, each with all of its new forms, before the
 # next one goes up. Charts of later chapters may be drafted above; only these chapters are written out.
-PUBLISHED = set(range(1, 40))
+PUBLISHED = set(range(1, 41))
 charts = [c for c in charts if c["ch"] in PUBLISHED]
 
 # ---------------------------------------------------------------- checks

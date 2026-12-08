@@ -42,7 +42,7 @@
   /* how the Inspector names a column: "the porta column", "the perfect column", "the neuter plural column" */
   function colRef(b) {
     if (b.colKind === "gender") { return "the " + L.GENDER[b.w] + " " + esc(String(b.block || "").toLowerCase()) + " column"; }
-    if (b.colKind === "tense") { return /^after /.test(b.w) ? "the column " + esc(b.w) : "the " + esc(b.w) + " column"; }   /* the column after imperat (chapter 36) */
+    if (b.colKind === "tense") { return /^after /.test(b.w) ? "the column " + esc(b.w) : "the " + (b.colLa ? la(b.w) : esc(b.w)) + " column"; }   /* the column after imperat (chapter 36); the magna virtūs column */
     return "the " + la(b.who) + " column";
   }
   /* the line when the boxes move on to a new column */
@@ -50,7 +50,8 @@
     if (b.colKind === "gender") { return "Now the " + L.GENDER[b.w] + " " + esc(String(b.block || "").toLowerCase()) + ": " + la(b.entry) + "."; }
     if (b.colKind === "tense") {
       /* "Now the perfect: ēgī."; "Now the column after imperāvit: imperāvit ut ..." */
-      return "Now " + (/^after /.test(b.w) ? "the column " + esc(b.w) : "the " + esc(b.w)) + ": " + la(b.entry) + (/\.\.\.$/.test(b.entry) ? "" : ".");
+      /* "Now magna virtūs: virtūs, virtūtis, f." (a Latin phrase column; an entry's own period ends the line) */
+      return "Now " + (/^after /.test(b.w) ? "the column " + esc(b.w) : b.colLa ? la(b.w) : "the " + esc(b.w)) + ": " + la(b.entry) + (/\.$/.test(b.entry) ? "" : ".");
     }
     return "Now the " + la(b.who) + " column.";
   }
@@ -954,7 +955,7 @@
         '<thead><tr><td class="rl"></td>' + cols.map(function (c) {
           /* a gender or tense column says so above its entry: "M. and F.", "Pluperfect" */
           var lab = L.colLabel(c), k = L.colKind(c);
-          var labHtml = k === "gender" ? '<abbr title="' + esc(Cap(L.GENDER[c.w])) + '">' + esc(lab) + "</abbr>" : esc(lab);
+          var labHtml = k === "gender" ? '<abbr title="' + esc(Cap(L.GENDER[c.w])) + '">' + esc(lab) + "</abbr>" : c.la ? '<span lang="la">' + esc(lab) + "</span>" : esc(lab);
           return '<th scope="col" class="chh">' + (lab ? '<span class="chh-w' + (k === "gender" ? " g" : "") + '">' + labHtml + "</span>" : "") +
             '<span class="chh-e" lang="la">' + esc(c.entry) + '</span><span class="chh-g">' + esc(c.gloss) + "</span></th>";
         }).join("") + "</tr></thead>";

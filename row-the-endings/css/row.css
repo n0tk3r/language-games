@@ -320,6 +320,7 @@ table.chart.rlw col.c-rl { width: 62px; }   /* difficilis, dissimilis: a one-wor
 .chh { padding: 0 4px 3px; text-align: left; vertical-align: bottom; font-weight: 400; }
 .chh-w { display: block; margin-bottom: 1px; color: var(--red-dk); font: 900 10.5px/1.25 var(--f-ui); letter-spacing: .8px; text-transform: uppercase; }
 .chh-w abbr { text-decoration: none; }
+.chh-w [lang="la"] { text-transform: none; letter-spacing: 0; font-size: 12.5px; }   /* a Latin phrase as the column word (magna virtūs): small letters */
 .chh-w.g { display: inline; margin: 0 5px 0 0; }   /* M. F. N.: on the line of the entry */
 .chh-w.g + .chh-e { display: inline; }
 .chh-e { display: block; color: var(--ink); font: 700 14.5px/1.12 var(--f-serif); overflow-wrap: anywhere; }

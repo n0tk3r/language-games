@@ -21,7 +21,7 @@ import json, re, sys, unicodedata
 
 SRC, OUT = sys.argv[1], sys.argv[2]
 GRADES = (6, 7, 8, 9)
-READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39}   # chapters 23 to 27 are drafted below: they go up in book order
+READY = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40}   # chapters 23 to 27 are drafted below: they go up in book order
 
 US = [("rumour", "rumor"), ("neighbour", "neighbor"), ("favour", "favor"), ("labour", "labor"),
       ("honour", "honor"), ("colour", "color"), ("valour", "valor"), ("humour", "humor"), ("vapour", "vapor"),
@@ -249,6 +249,13 @@ DER = {
     "necesse est": "", "vetus": "veteran, inveterate", "quasi": "quasi", "ambulō": "amble, ambulance, ambulatory, perambulator, preamble",
     "experior": "experiment, expert, experience", "lībō": "libation", "oportet": "", "oppugnō": "oppugn", "ōrnō": "ornament, ornate, adorn",
     "pernoctō": "", "trānseō": "transition, transitive, transient",
+    # chapter 40
+    "aes": "", "dominus": "dominate, dominion, domain, domineer", "domina": "dame, madam, madonna", "lacrima": "lachrymose, lacrimal",
+    "mēta": "", "monumentum": "monument, monumental", "nāsus": "nasal, nasalize", "saxum": "saxifrage", "vultus": "",
+    "iūstus": "just, justice, justify, injustice", "tot": "", "tot... quot": "", "totidem": "", "totiēns": "",
+    "praeter": "preternatural, preterit", "nōnne": "", "num": "", "omnīnō": "", "postrēmum": "", "quīn": "",
+    "explicō": "explicate, inexplicable, explicit", "fatīgō": "fatigue, indefatigable", "for": "affable, ineffable, infant, preface, fable",
+    "opīnor": "opine, opinion", "reperiō": "repertory, repertoire", "vereor": "revere, reverence, reverend",
     # chapter 9
     "locus": "local, locate, location, dislocate, allocate", "loca": "local, locale", "locī": "",
     "morbus": "morbid, morbidity", "studium": "study, studio, studious", "hic": "ad hoc", "ille": "", "iste": "",
@@ -384,6 +391,7 @@ ASK = {
     ("34", "morior"): "die",   # obeō and pereō (chapter 37) also die: they are asked by their other senses
     ("39", "līberālis"): "worthy of a free person; generous",   # the card's first sense, "of, relating to a free person", reads as a gloss
     ("39", "lībō"): "pour a libation (of, on); sip",
+    ("40", "num"): "sign of a question expecting no; whether",
     ("38", "recognōscō"): "recognize, recollect",   # never cognōscō's wrong choice (same); recollect tells them apart
     ("37", "eō"): "go",   # cēdō and (sē) cōnferō also go, but eō is the verb for go; they are never its wrong choice
     ("31", "occidō"): "fall down, set (of the sun)",
@@ -574,6 +582,13 @@ FIX = {
     ("39", "mulier"): {"mean": "woman"},   # Wheelock: "mulier, mulieris, f., woman"; the card adds "wife", which is uxor's
     ("39", "pernoctō"): {"mean": "spend or occupy the night"},   # Wheelock's words; the card prints "spend/occupy"
     ("39", "oportet"): {"lat": "oportet, oportēre, oportuit (impers.) (+ infin.)", "wrong": {"2": ["oportēvit", "oportīvit", "oportāvit"]}},
+    # chapter 40: question signs, worded like -ne's (chapter 5); Wheelock: nōnne introduces a question expecting the answer
+    # "yes", num one expecting "no" (and in an indirect question means whether)
+    ("40", "nōnne"): {"mean": "sign of a question expecting yes"},
+    ("40", "num"): {"mean": "sign of a question expecting no; (indirect question) whether"},
+    ("40", "vereor"): {"as": "verb (2nd conj., deponent)"},   # the source's semicolon: written like fateor's
+    # not explicuī, explicitum as wrong parts: explicō has them too (Vergil's explicuit; explicitus gives "explicit")
+    ("40", "explicō"): {"wrong": {"2": ["explicēvī", "explicīvī", "explicī"], "3": ["explicētum", "explicūtum"]}},   # not explicītum: explicitum less a macron
     # ait, aiunt: the 2nd part is a 3rd plural, never an infinitive; its look-alikes are finite non-words
     ("25", "ait"): {"wrong": {"1": ["aitunt", "aiēnt", "aint"]}},
     ("35", "sapiō"): {"trick": True},   # sapīvī: a perfect like the 4th conjugation's, to be learned (three parts, so no pattern test)
@@ -623,6 +638,8 @@ ALT = {"ex (or) ē": ["ex", "ē"], "atque (or ac)": ["atque", "ac"], "quis? quid
 # Words that are one word in two entries: never each other's wrong choice.
 SAME_EXTRA = [("parēns", "sator"), ("dignitās", "honor"),   # chapter 38: a begetter is a parent; prestige is honor
               ("vetus", "prīstinus"),   # chapter 39: old and ancient, former: either fits the other's prompt
+              ("tot", "tot... quot"),   # chapter 40: like tam and tam... quam
+              ("tot... quot", "tantus... quantus"), ("tot", "tantus... quantus"),   # Wheelock's "just as much (many)... as" fits "as many... as"
               ("hostis", "hostēs"), ("fīnis", "fīnēs"), ("causa", "causā"), ("vīcīnus", "vīcīna"),
               ("rapiō", "ēripiō"), ("gēns", "vulgus"), ("līberō", "careō"), ("inquit", "ait"), ("littera", "litterae"), ("custōdia", "custōdiae"), ("nōlō", "recūsō"), ("-ve", "aut"), ("ops", "opēs"), ("auxilium", "opēs"), ("cēdō", "trādō"), ("vēscor", "cōnsūmō"),
               ("et", "et... et"), ("sub", "sub"), ("ūnus", "ūnus"), ("locus", "loca"), ("locus", "locī"), ("loca", "locī"),
@@ -659,7 +676,7 @@ REGULAR = {
     "4": ("iō", ["īre", "īvī", "ītum"]),
 }
 
-DEPONENT = {"1": ("or", ["ārī", "ātus sum"]), "4": ("ior", ["īrī", "ītus sum"])}
+DEPONENT = {"1": ("or", ["ārī", "ātus sum"]), "2": ("eor", ["ērī", "itus sum"]), "4": ("ior", ["īrī", "ītus sum"])}   # vereor, veritus sum is regular (fateor, fassus and videor, vīsus are not)
 
 def is_trick(e):
     pp = e.get("principalParts") or []
