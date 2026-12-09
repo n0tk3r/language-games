@@ -99,7 +99,9 @@
   /* ------------------------------------------------------------ helpers */
   function own(o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); }
   function ends(s, p) { return typeof p === "string" && p.length > 0 && String(s).slice(-p.length) === p; }
-  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  /* (2.8) the first letter capitalized, after any tags the text begins with: a sentence that starts with a Latin word
+     starts with its capital too ("<i>tolerō</i> goes like ..." gives "<i>Tolerō</i> goes like ...") */
+  function cap(s) { var t = /^(?:<[^>]*>)*/.exec(s)[0]; return t + s.charAt(t.length).toUpperCase() + s.slice(t.length + 1); }
   function numWord(x) { return NUM_WORDS[x] || String(x); }
   function la(s) { return "<i>" + s + "</i>"; }
   function end(e) { return "<b>-" + e + "</b>"; }

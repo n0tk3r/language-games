@@ -26,7 +26,8 @@
  *   ]
  * }
  * No charts here: the Notebook's chart of chapter 1 (the present of laudō and moneō, with the imperative and
- * the infinitive) is drawn by the game. The "Every verb" file (c1-verbs) is made by the game, after these.
+ * the infinitive) is drawn by the game; (2.8) the two briefing lines that point at it name it (chart: "c01-present"),
+ * so that the Notebook opens there. The "Every verb" file (c1-verbs) is made by the game, after these.
  *
  * Words: chapter 1 of the vocabulary file only. Every lemma is a headword of that file letter for letter, and
  * every word-list entry is its full dictionary entry. Verbs: the present active indicative, the present
@@ -96,7 +97,7 @@
           say: "In the plural: <i>laudāmus</i>, “we praise”, <i>laudātis</i>, “you (pl.) praise”, and <i>laudant</i>, “they praise”. Six endings, six suspects!" },
         { mood: "think",
           say: "Two look alike. A lone <b>-s</b> is “you (sg.)”, one person. <b>-tis</b> is “you (pl.)”, more than one." },
-        { mood: "search", point: "notebook",
+        { mood: "search", point: "notebook", chart: "c01-present",
           say: "The whole chart of <i>laudō</i> and <i>moneō</i> is in your <b>Notebook</b>. First, watch my method on a training case." }
       ],
       recap: {
@@ -294,7 +295,7 @@
           say: "One trap. For “I”, the first family swallows its a: <i>laudō</i>. The second keeps its e: <i>moneō</i>. So in chapter 1, every verb in <b>-eō</b> is in the second family." },
         { mood: "think",
           say: "In the word list most verbs have <b>four principal parts</b>: <i>laudō, laudāre, laudāvī, laudātum</i>. The second one is the infinitive. Learn all four!" },
-        { mood: "search", point: "notebook",
+        { mood: "search", point: "notebook", chart: "c01-present",
           say: "Both families stand side by side in your <b>Notebook</b>. Let’s sort some suspects!" }
       ],
       recap: {

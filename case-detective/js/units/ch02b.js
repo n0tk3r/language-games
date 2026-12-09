@@ -66,7 +66,7 @@
         { mood: "point", show: "recap",
           say: "An entry has three parts: <i>puella, puellae, f.</i> First the <b>nominative</b>, <i>puella</i>. Then the <b>genitive</b>, <i>puellae</i>. Last the <b>gender</b>: f. is feminine, m. is masculine." },
         { mood: "think",
-          say: "Most nouns like <i>puella</i> are feminine. But <i>nauta</i> and <i>poēta</i> are <b>masculine</b>: a sailor and a poet are men. The -a cannot tell you. The entry can." },
+          say: "Most nouns like <i>puella</i> are feminine. But <i>nauta</i> and <i>poēta</i> are <b>masculine</b>: in Rome, sailors and poets were men. The -a cannot tell you. The entry can." },
         { mood: "point", show: "chart",
           say: "The genitive gives the <b>base</b>. Drop its ending, <b>-ae</b>: <i>puellae</i> leaves <i>puell-</i>. Then add an ending from the chart: <i>puell-</i> and <b>-am</b> make <i>puellam</i>." },
         { mood: "search", say: "Let’s read some entries. If you get stuck, tap <b>Ask the Inspector</b>." }
@@ -106,14 +106,14 @@
           },
           clues: [
             { say: "Life is not a man. Most nouns in -a are feminine, and this one is too.", eliminates: "vīta" },
-            { say: "Masculine nouns in -a are words for men, like sailor or poet. A shape is not a man.", eliminates: "fōrma" }
+            { say: "Masculine nouns in -a are words for men’s jobs in Rome, like sailor or poet. A shape is not a job.", eliminates: "fōrma" }
           ],
-          why: "<b>nauta, nautae, m.</b>: a sailor is a man, so <i>nauta</i> is masculine. So is <i>poēta</i>." },
+          why: "<b>nauta, nautae, m.</b>: in Rome, sailors were men. <i>Poēta</i> is masculine too." },
         { id: "c2-gen-3", type: "choice", shuffle: true,
           prompt: "Which is the full dictionary entry of <i>poēta</i>, “poet”?",
           options: forms(["poēta, poētae, m.", "poēta, poētae, f.", "poēta, poētam, m.", "poēta, poētārum, m."]), answer: "poēta, poētae, m.",
           whyNot: {
-            "poēta, poētae, f.": "A poet is a man: <b>m.</b>, masculine.",
+            "poēta, poētae, f.": "In Rome, poets were men: <b>m.</b>",
             "poēta, poētam, m.": "<i>Poētam</i> is the accusative. An entry gives the <b>genitive</b>.",
             "poēta, poētārum, m.": "<i>Poētārum</i> is plural. An entry gives the genitive <b>singular</b>."
           },
@@ -229,14 +229,14 @@
           options: forms(["nauta, nautae, f.", "fōrma, fōrmae, f.", "poēta, poētae, m.", "vīta, vītae, f."]), answer: "nauta, nautae, f.",
           whyNot: {
             "fōrma, fōrmae, f.": "That one is right: <i>fōrma</i> is feminine.",
-            "poēta, poētae, m.": "That one is right: a poet is a man.",
+            "poēta, poētae, m.": "That one is right: in Rome, poets were men.",
             "vīta, vītae, f.": "That one is right: <i>vīta</i> is feminine."
           },
           clues: [
-            { say: "<i>Poēta</i> is a word for a man, and its entry says m. That one is right.", eliminates: "poēta, poētae, m." },
+            { say: "<i>Poēta</i> is a word for a man’s job in Rome, and its entry says m. That one is right.", eliminates: "poēta, poētae, m." },
             { say: "Life is not a man. <i>Vīta</i> is feminine, so its f. is right.", eliminates: "vīta, vītae, f." }
           ],
-          why: "A sailor is a man: <b>nauta, nautae, m.</b> The -a alone cannot tell the gender." }
+          why: "In Rome, sailors were men: <b>nauta, nautae, m.</b> The -a cannot tell you." }
       ]
     }
   ];

@@ -28,7 +28,9 @@
  *            {say} the picture and the words on a rogue's calling card, {n} a number (a case, a file, a
  *            lamp), {chapter}, {title} the case's title, {state} a state line, {what} the words for a
  *            picture of evidence, {caught} and {total} the rogues caught and all the rogues of the grade.
- *            home: his lines on the casebook, lists of bubbles (first: a new player; back: a case is open;
+ *            home: his lines on the casebook, lists of bubbles (first: a new player; (2.8) firstOwn: a new
+ *            player whose class's own chapter has no case, so that the main button opens that chapter's first file:
+ *            {chapter}, {n} and {title} are that file's chapter, number and title; back: a case is open;
  *            fresh: a case not opened yet; due: every lamp lit, the knock not made; done: every rogue of
  *            the open chapters caught, while a lamp of their cases is below its brightest; doneBright: the
  *            same with every lamp at its brightest). opening: the last beat of every case's opening.
@@ -70,6 +72,10 @@
         first: [
           "Welcome, detective! I am <b>Inspector Cāsus</b>. My name is Latin for “case”, and cases are my specialty.",
           "A rogue is loose in London, and all the evidence is in Latin. Shall we take the case?"
+        ],
+        firstOwn: [
+          "Welcome, detective! I am <b>Inspector Cāsus</b>. My name is Latin for “case”, and cases are my specialty.",
+          "Your class is on chapter {chapter}, so let’s start there. File {n}, “{title}”, is waiting on my desk."
         ],
         back: ["Welcome back, detective. {Alias} is still out there. Lamps lit: {lit} of {lamps}."],
         fresh: ["A new case, detective. {hook}"],

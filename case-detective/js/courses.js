@@ -119,12 +119,12 @@ window.CD_COURSES = {
   },
 
   units: [
-    { chapter: 1, grade: 6, src: "js/units/ch01.js" },
-    { chapter: 2, grade: 6, more: ["js/units/ch02b.js"] },
-    { chapter: 3, grade: 6, src: "js/units/ch03.js", more: ["js/units/ch03b.js"] },
-    { chapter: 4, grade: 6, src: "js/units/ch04.js" },
-    { chapter: 5, grade: 6, src: "js/units/ch05.js" },
-    { chapter: 6, grade: 6, src: "js/units/ch06.js" },
+    { chapter: 1, grade: 6, src: "js/units/ch01.js", more: ["js/units/ch01s.js", "js/units/ch01t.js", "js/units/ch01l.js"] },
+    { chapter: 2, grade: 6, more: ["js/units/ch02b.js", "js/units/ch02t.js", "js/units/ch02l.js"] },
+    { chapter: 3, grade: 6, src: "js/units/ch03.js", more: ["js/units/ch03b.js", "js/units/ch03t.js", "js/units/ch03l.js"] },
+    { chapter: 4, grade: 6, src: "js/units/ch04.js", more: ["js/units/ch04t.js", "js/units/ch04l.js"] },
+    { chapter: 5, grade: 6, src: "js/units/ch05.js", more: ["js/units/ch05t.js", "js/units/ch05l.js"] },
+    { chapter: 6, grade: 6, src: "js/units/ch06.js", more: ["js/units/ch06t.js", "js/units/ch06l.js"] },
     { chapter: 18, grade: 8, src: "js/units/ch18.js" },
     { chapter: 20, grade: 8, src: "js/units/ch20.js" },
     { chapter: 22, grade: 8, src: "js/units/ch22.js" }

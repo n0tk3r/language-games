@@ -15,7 +15,8 @@
  *   chapter: 5, grade: 6, title, bookTitle,
  *   method:   [{ title, text }] x3,
  *   (no charts: the Notebook's charts of chapter 5, the imperfect and the future of laudō and moneō and the
- *   describing words līber and pulcher, are drawn by the game; two briefing lines and one of c5-er point there)
+ *   describing words līber and pulcher, are drawn by the game; two briefing lines and one of c5-er point there,
+ *   (2.8) each naming the chart it speaks of, chart: its id in js/charts-cd.js)
  *   wordList: { intro, groups: [{ title, items: [{ la, note?, en }] }] },
  *   files: [
  *     c5-tense  1  the tense signs: present (no sign), imperfect (-bā-), future (-bi-, -bō, -bunt), with a
@@ -129,7 +130,7 @@
           say: "<b>-bā-</b> is the imperfect: <i>laudābat</i>, “he / she / it was praising” or “used to praise”. <b>-bi-</b> is the future: <i>laudābit</i>, “he / she / it will praise”. The present has no sign at all: <i>laudat</i>." },
         { mood: "think",
           say: "Two future forms hide their i. “I will praise” is <i>laudābō</i>, with <b>-bō</b>, and “they will praise” is <i>laudābunt</i>, with <b>-bunt</b>. <i>Moneō</i> works the same way: <i>monēbat</i>, <i>monēbit</i>." },
-        { mood: "search", point: "notebook",
+        { mood: "search", point: "notebook", chart: "c05-imperfect",
           say: "Both new charts, <i>laudō</i> and <i>moneō</i> side by side, are in your <b>Notebook</b>. First, watch my method on a training case." }
       ],
       recap: {
@@ -319,7 +320,7 @@
           say: "In the plural, <b>-mus</b> is “we”, <b>-tis</b> is “you (pl.)” and <b>-nt</b> is “they”. They are the endings you know from the present: <i>laudant</i>, <i>laudābant</i>, <i>laudābunt</i>." },
         { mood: "think", show: "recap",
           say: "Two pairs love to swap. “I” is <b>-bam</b> in the imperfect but <b>-bō</b> in the future. “They” is <b>-bant</b> in the imperfect but <b>-bunt</b> in the future. Take <i>monēbunt</i>: who, and when?" },
-        { mood: "search", point: "notebook",
+        { mood: "search", point: "notebook", chart: "c05-imperfect",
           say: "The charts in your <b>Notebook</b> show all six persons in both new tenses. First, a training case." }
       ],
       recap: {
@@ -515,8 +516,8 @@
           say: "Remember <i>puer</i> and <i>ager</i>? <i>Puer</i> keeps its e: <i>puerī</i>. <i>Ager</i> drops it: <i>agrī</i>. <i>Līber</i> keeps its e: <i>lībera</i>. <i>Pulcher</i> and <i>noster</i> drop it: <i>pulchra</i>, <i>nostra</i>." },
         { mood: "point",
           say: "The word list shows which: <i>līber, lībera, līberum</i>; <i>pulcher, pulchra, pulchrum</i>. After that they go just like <i>magnus</i>: <b>-a</b> with a feminine noun, <b>-um</b> with a neuter one." },
-        { mood: "search", point: "notebook",
-          say: "A describing word matches its noun in gender, number and case, even when the endings differ: <i>nauta noster</i>, “our sailor”. The chart of <i>līber</i> and <i>pulcher</i> is in your <b>Notebook</b>." }
+        { mood: "search", point: "notebook", chart: "c05-liber",
+          say: "A describing word matches its noun in gender, number and case, even when the endings differ: <i>nauta noster</i>, “our sailor”. The charts of <i>līber</i> and <i>pulcher</i> are in your <b>Notebook</b>." }
       ],
       recap: {
         kind: "endings",

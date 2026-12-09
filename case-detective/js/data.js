@@ -52,7 +52,20 @@
  *   { speaker: "nauta" } = who is talking when the sentence has no visible speaker.
  * Question (type 'sentence'):
  *   { id, type:'sentence', prompt, words:[Word], translation, options:[...], answer, shuffle, clues, why, whyNot, scene? }
- * Word:  { w, r, lemma, g, t?, after?, tag? }
+ * Question (type 'sentence', kind 'translate'; 2.8, in the add-on files "Say It in English", js/units/ch0Nt.js, and
+ * "Say It in Latin", js/units/ch0Nl.js): the child taps word tiles in order to build the translation, then checks.
+ *   { id, type:'sentence', kind:'translate', to?, shuffle, prompt, words:[Word], tiles?, translation, also?, case?,
+ *     decoys:[{ t, w, k, say, f?, lemma? }], order?:{ k, say }, usual?, clues, why }
+ *   to: "la" for Say It in Latin (English to Latin); absent: Say It in English (Latin to English).
+ *   words: the Latin sentence (in Say It in Latin, the right Latin in its usual order: one right tile a word); each
+ *   word also has en (its meaning in this sentence) and f (its form), shown under it after the answer.
+ *   tiles (Say It in English only): the right English as tiles [{ t, w }] in order; w: the word or words it reads.
+ *   translation: the English (in Say It in Latin, the English the child translates). also: other right orders of
+ *   the same tiles. case (a Latin phrase only): the case it asks ("nom" shows a small tag).
+ *   decoys: wrong tiles; k: the slip; say: what he says when it is the first slip on the line.
+ *   order: what he says when the right tiles are in a wrong order. usual (Latin): why Romans use the usual order.
+ *   The check (which orders are right, which slip he names) is in game.js (trJudge, trJudgeLa).
+ * Word:  { w, r, lemma, g, t?, after?, tag?, en?, f?, of?, que? }
  *   w = the form as printed, r = role key (a case key, 'verb', or null), lemma + g = dictionary
  *   form and English meaning (safe to show before answering: it never reveals the case),
  *   t = true on the highlighted target word, after = punctuation printed right after the word,
@@ -819,6 +832,39 @@
       noMoreClues: "That is every clue I have. Trust your method!",
       eliminated: "Ruled out",
       glossHint: "Tap any word to see what it means.",
+      /* (2.8) the tile questions ("Say It in English", "Say It in Latin"): his lead after a wrong check, then the
+         slip's own line from the file; the line about a tile not yet on the line ({la}: the Latin word or words it
+         reads; {en}: the English of the Latin word that is missing); the words of the screen, of the case note and
+         of the screen reader's lines; the small button after the first "Also right" line that shows the others
+         ({n}: how many). Placeholders: {la} {en} {text} {i} {line} {list} {s} {case} {n} */
+      trTry: ["Not quite yet.", "Close. Look again.", "Almost. Look closely.", "Not yet, detective."],
+      trMissing: "Your English does not say <i>{la}</i> yet.",
+      trMissingLa: "Your Latin does not say “{en}” yet.",
+      trFull: "The line is full. Tap a word on the line to send it back.",
+      trEmpty: "Tap the words below.",
+      trEmptyLa: "Tap the Latin words below.",
+      trOrderOk: "Your order is right too. Romans would usually say it as above.",
+      trLine: "Your English",
+      trLineLa: "Your Latin",
+      trTray: "Word tiles",
+      trCheck: "Check",
+      trOnLine: "{text}, word {i} of your English. Press to send it back.",
+      trOnLineLa: "{text}, word {i} of your Latin. Press to send it back.",
+      trPlaced: "{text}. Your English: {line}",
+      trPlacedLa: "{text}. Your Latin: {line}",
+      trBack: "{text}, back in the tray.",
+      trRuledOut: "Ruled out: {list}.",
+      trAskLa: "Say it in Latin: {en}{case}.",
+      trVerdict: { right: "Correct", again: "Got it this time", fixed: "Fixed it", shown: "Here it is" },
+      trFirst: "Your first English:",
+      trFirstLa: "Your first Latin:",
+      trMine: "Your English:",
+      trMineLa: "Your Latin:",
+      trAnswer: "The answer:",
+      trAlso: "Also right: “{s}”",
+      trAlsoMore: "{n} more",
+      trAlsoMoreName: "Show {n} more right answers",
+      trAlsoMoreOne: "Show 1 more right answer",
       /* results; keyed by stars */
       results: {
         "3": "A perfect investigation! Every answer right on the first try.",

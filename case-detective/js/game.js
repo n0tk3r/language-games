@@ -425,6 +425,11 @@
   }
   function cleanFile(f) {
     if (!f || typeof f.id !== "string" || !ID_RE.test(f.id) || !Array.isArray(f.questions) || !f.questions.length || !Array.isArray(f.briefing) || !f.briefing.length) { return false; }
+    /* (2.8) a tile question that is not whole drops out alone: the rest of its file plays */
+    if (f.questions.some(function (q) { return !!q && q.kind === "translate"; })) {
+      f.questions = f.questions.filter(function (q) { return !(q && q.kind === "translate") || cleanTr(q); });
+      if (!f.questions.length) { return false; }
+    }
     return f.questions.every(cleanQuestion) &&
       f.briefing.every(function (b) { return b && typeof b.say === "string"; });
   }
@@ -438,10 +443,21 @@
      its charts whose ids are new are added, its word list is joined to the unit's (a group of the same title
      gets the entries it lacks, in the order of the alphabet; an entry already in the list is not listed again),
      and its method, where it has one, is the method of its own files. */
+  /* (2.8) The order of a chapter's add-ons: ranked by the letter of their key, not sorted as text. Every key whose
+     letter is not s, t or l first, by its letter (the case add-ons: "3b", then "3c"), then s (Sounds and Letters), then
+     t (Say It in English), then l (Say It in Latin): "1s", "1t", "1l". */
+  function moreRank(a, b) {
+    var ra = moreKeyRank(a), rb = moreKeyRank(b);
+    return ra[0] - rb[0] || (ra[1] < rb[1] ? -1 : (ra[1] > rb[1] ? 1 : 0));
+  }
+  function moreKeyRank(k) {
+    var m = /^(\d+)([a-z]*)$/.exec(String(k)), letter = m ? m[2] : String(k), last = { s: 1, t: 2, l: 3 };
+    return [own(last, letter) ? last[letter] : 0, (m ? ("000" + m[1]).slice(-4) : "") + letter];
+  }
   function moreOf(ch) {
     var M = window.CD_MORE, out = [];
     if (!M || typeof M !== "object") { return out; }
-    Object.keys(M).sort().forEach(function (k) { var a = M[k]; if (a && typeof a === "object" && +a.chapter === ch && Array.isArray(a.files)) { out.push(a); } });
+    Object.keys(M).sort(moreRank).forEach(function (k) { var a = M[k]; if (a && typeof a === "object" && +a.chapter === ch && Array.isArray(a.files)) { out.push(a); } });
     return out;
   }
   function wordKey(it) { return String(it.la).replace(/\s+/g, " ").trim() + "|" + String(it.note || "").trim(); }
@@ -601,8 +617,240 @@
     return !!right && right.label === gapForm;
   }
   function cleanQuestion(q) {
+    if (q && q.kind === "translate") { return cleanTr(q); }
     return !!q && typeof q.id === "string" && Array.isArray(q.options) && q.options.length >= 2 && typeof q.answer === "string" && (q.chart === undefined || cleanChart(q.chart, q));
   }
+  /* ------------------------------------------------------- (2.8) the tile questions
+     "Say It in English" (Latin to English) and "Say It in Latin" (to: "la", English to Latin): a 'sentence' question
+     with kind "translate". The child taps word tiles in order to build the translation on a line, then checks. The
+     data's shape is described in data.js's header; what the engine does with it, below and at showQuestion. */
+  var TR_CASES = { nom: 1, gen: 1, dat: 1, acc: 1, abl: 1, voc: 1 };
+  function trIdx(w, n) {
+    var list = Array.isArray(w) ? w : [w];
+    return list.length > 0 && list.every(function (x, i) { return Number.isInteger(x) && x >= 0 && x < n && list.indexOf(x) === i; });
+  }
+  function trLa(q) { return !!q && q.to === "la"; }
+  /* (2.8) A tile question is played only if it is whole: otherwise it drops out of its file alone, and the rest of the
+     file plays. */
+  function cleanTr(q) {
+    if (!q || typeof q.id !== "string" || q.type !== "sentence" || typeof q.translation !== "string" || !q.translation) { return false; }
+    var la = trLa(q), W = q.words, n = Array.isArray(W) ? W.length : 0, texts = [];
+    if (q.to !== undefined && q.to !== "la" && q.to !== "en") { return false; }
+    if (la ? (n < 2 || n > 7) : (n < 3 || n > 8)) { return false; }
+    if (!W.every(function (w) { return !!w && typeof w.w === "string" && w.w && typeof w.en === "string" && w.en && typeof w.f === "string" && w.f; })) { return false; }
+    if (la) {
+      if (q.tiles !== undefined || q.also !== undefined) { return false; }
+      /* a phrase (its last word has no final mark) says which case it asks */
+      if (!/^[.!?]$/.test(String(W[n - 1].after || "")) && !own(TR_CASES, q["case"])) { return false; }
+      texts = W.map(trTileText);
+    } else {
+      if (!Array.isArray(q.tiles) || q.tiles.length < 2 || q.tiles.length > 7) { return false; }
+      if (!q.tiles.every(function (t) { return !!t && typeof t.t === "string" && t.t && trIdx(t.w, n); })) { return false; }
+      if (q.also !== undefined && !(Array.isArray(q.also) && q.also.every(function (s) { return typeof s === "string"; }))) { return false; }
+      texts = q.tiles.map(function (t) { return t.t; });
+    }
+    var D = q.decoys;
+    if (!Array.isArray(D) || D.length < 2 || D.length > 4) { return false; }
+    if (!D.every(function (d) { return !!d && typeof d.t === "string" && d.t && typeof d.k === "string" && d.k && typeof d.say === "string" && d.say && (la ? trIdx(d.w, n) : d.w === undefined || trIdx(d.w, n)); })) { return false; }
+    texts = texts.concat(D.map(function (d) { return d.t; }));
+    if (texts.length > 10 || texts.some(function (t, i) { return texts.indexOf(t) !== i; })) { return false; }
+    /* the line the Inspector says about a wrong order: in every question of Say It in English; in Say It in Latin
+       where some order is wrong (a question whose every order is right has none) */
+    if (q.order !== undefined || !la) {
+      if (!q.order || typeof q.order.say !== "string" || !q.order.say) { return false; }
+    }
+    return true;
+  }
+  /* (2.8) The check of a line of tiles. These functions follow the rules the question files are written to, line
+     for line (a test holds them to those rules on every order of every question): line is the
+     texts of the tiles on the line, in order. The result: { ok: true } (with usual, in Latin) or { ok: false, slip:
+     "decoy" | "missing" | "order", k, say?, decoy?, tile?, en?, words?, limit?, marks } (marks: the places on the line
+     to mark). */
+  function trBare(s) { return String(s).replace(/[.!?]$/, "").replace(/,/g, "").replace(/\s+/g, " ").trim().toLowerCase(); }
+  /* the order of tiles (indexes into texts) that says s, each tile once; null if none does */
+  function trSplit(s, texts) {
+    var low = texts.map(function (t) { return String(t).toLowerCase(); }), used = [], out = [];
+    function go(rest) {
+      if (!rest) { return out.length === low.length; }
+      for (var i = 0; i < low.length; i++) {
+        if (used[i]) { continue; }
+        var t = low[i];
+        if (rest === t || rest.indexOf(t + " ") === 0) {
+          used[i] = true; out.push(i);
+          if (go(rest === t ? "" : rest.slice(t.length + 1))) { return true; }
+          used[i] = false; out.pop();
+        }
+      }
+      return false;
+    }
+    return go(trBare(s)) ? out.slice() : null;
+  }
+  /* the accepted orders of a question: the tiles' own order, then each also (as orders of the tiles) */
+  function trOrders(q) {
+    var texts = (q.tiles || []).map(function (t) { return t.t; }), out = [texts.map(function (x, i) { return i; })];
+    (Array.isArray(q.also) ? q.also : []).forEach(function (s) { var o = trSplit(s, texts); if (o) { out.push(o); } });
+    return out;
+  }
+  function trJudge(q, line) {
+    if (q.to === "la") { return trJudgeLa(q, line); }
+    var texts = q.tiles.map(function (t) { return t.t; }), dec = q.decoys || [], i;
+    var ids = line.map(function (t) {
+      var r = texts.indexOf(t);
+      if (r >= 0) { return { right: r }; }
+      for (var j = 0; j < dec.length; j++) { if (dec[j].t === t) { return { decoy: j }; } }
+      throw new Error("no tile " + t);
+    });
+    var orders = trOrders(q), seq = ids.map(function (x) { return x.right === undefined ? -1 : x.right; });
+    if (orders.some(function (o) { return o.length === seq.length && o.every(function (x, k) { return x === seq[k]; }); })) { return { ok: true }; }
+    var decoyAt = [];
+    ids.forEach(function (x, k) { if (x.decoy !== undefined) { decoyAt.push(k); } });
+    if (decoyAt.length) {
+      var d = dec[ids[decoyAt[0]].decoy];
+      return { ok: false, slip: "decoy", k: d.k, say: d.say, decoy: d.t, words: [].concat(d.w), marks: decoyAt };
+    }
+    for (i = 0; i < texts.length; i++) {
+      if (seq.indexOf(i) < 0) { return { ok: false, slip: "missing", k: "missing", words: [].concat(q.tiles[i].w), tile: texts[i], marks: [] }; }
+    }
+    /* all the right tiles and nothing else: the order; marks where the line differs from the nearest accepted order */
+    var best = null, bestHits = -1;
+    orders.forEach(function (o) { var h = o.filter(function (x, k) { return x === seq[k]; }).length; if (h > bestHits) { bestHits = h; best = o; } });
+    var marks = [];
+    seq.forEach(function (x, k) { if (x !== best[k]) { marks.push(k); } });
+    return { ok: false, slip: "order", k: q.order && q.order.k, say: q.order && q.order.say, marks: marks };
+  }
+  /* the right tile of a Latin word: the word as written, its first letter small unless its headword has a capital */
+  function trTileText(w) {
+    var t = String(w && w.w || "");
+    return /^[A-ZĀĒĪŌŪ]/.test(String(w && w.lemma || "")) ? t : t.charAt(0).toLowerCase() + t.slice(1);
+  }
+  /* What the order rule (which orders of the Latin words are right) needs, read from the words alone: the clauses,
+     the blocks, the little words. */
+  function trShape(q) {
+    var W = Array.isArray(q.words) ? q.words : [], n = W.length, i, seg = [], s = 0, parent = [], kids = [];
+    var last = W[n - 1] || {}, question = last.after === "?";
+    for (i = 0; i < n; i++) { seg.push(s); if (W[i] && W[i].after === ",") { s++; } }
+    for (i = 0; i < n; i++) { kids.push([]); parent.push(-1); }
+    /* a describing word or a genitive belongs to the noun its of names; a predicate describing word (r pred, of a
+       subject) does not: it is said of the subject. A describing word of a predicate noun is. */
+    for (i = 0; i < n; i++) {
+      var w = W[i] || {}, o = w.of;
+      if (!Number.isInteger(o) || o < 0 || o >= n || o === i) { continue; }
+      if (w.r === "pred" && !(W[o] && W[o].r === "pred")) { continue; }
+      parent[i] = o;
+    }
+    var lem = function (k) { return W[k] ? W[k].lemma : ""; };
+    var isPrep = function (k) { return !!W[k] && W[k].f === "preposition"; };
+    var root = function (k) { var guard = 0; while (k >= 0 && parent[k] >= 0 && guard++ < n) { k = parent[k]; } return k; };
+    /* et that joins two words of one block belongs to that block */
+    var joins = {};
+    for (i = 0; i < n; i++) {
+      if (lem(i) !== "et" && lem(i) !== "sed") { continue; }
+      var firstInSeg = i === 0 || seg[i - 1] !== seg[i];
+      if (firstInSeg || i === n - 1) { continue; }
+      var L = root(i - 1), R = root(i + 1);
+      joins[i] = { L: L, R: R, inside: L === R && L >= 0 };
+      if (joins[i].inside) { parent[i] = L; }
+    }
+    for (i = 0; i < n; i++) { if (parent[i] >= 0) { kids[parent[i]].push(i); } }
+    var block = function (k) { var out = [k]; kids[k].forEach(function (c) { out = out.concat(block(c)); }); return out; };
+    var unit = function (k) { var r = root(k); return r >= 0 ? block(r) : [k]; };
+    var limits = [];
+    for (i = 0; i < n; i++) { if (kids[i].length) { limits.push({ limit: "block", head: i, members: block(i) }); } }
+    for (i = 0; i < n; i++) {
+      var l = lem(i);
+      if (isPrep(i) && i + 1 < n) { limits.push({ limit: "preposition", word: i, after: unit(i + 1) }); }
+      if (l === "nōn" && i + 1 < n) { limits.push({ limit: "not", word: i, target: i + 1 }); }
+      if (l === "Ō" && i + 1 < n) { limits.push({ limit: "address", word: i, after: unit(i + 1) }); }
+      var starter = l === "sī" || l === "ubi" || l === "quandō" || l === "quārē" || (l === "quid" && question) || ((l === "et" || l === "sed") && (i === 0 || seg[i - 1] !== seg[i]));
+      if (starter) { limits.push({ limit: "first", word: i }); }
+      if (joins[i]) {
+        var J = joins[i];
+        limits.push({ limit: "between", word: i, L: J.inside ? [i - 1] : unit(i - 1), R: J.inside ? [i + 1] : unit(i + 1) });
+      }
+      if (W[i] && W[i].que === true && i > 0) { limits.push({ limit: "que", word: i, partner: root(i - 1) === root(i) ? [i - 1] : unit(i - 1) }); }
+    }
+    /* a predicate noun (r pred with no of) after its subject (a nominative of the same clause that belongs to no one) */
+    for (i = 0; i < n; i++) {
+      if (!W[i] || W[i].r !== "pred" || W[i].of !== undefined) { continue; }
+      for (var j = 0; j < n; j++) {
+        if (W[j] && W[j].r === "nom" && parent[j] < 0 && seg[j] === seg[i]) { limits.push({ limit: "predicate", word: i, pred: block(i), subj: block(j) }); }
+      }
+    }
+    var segs = [];
+    for (i = 0; i < n; i++) { (segs[seg[i]] = segs[seg[i]] || []).push(i); }
+    return { n: n, seg: seg, segs: segs, parent: parent, limits: limits };
+  }
+  /* null when the order (word indexes in the line's order) keeps the rule, else { limit, marks: places on the line } */
+  var TR_LIMITS = ["clause", "block", "preposition", "not", "address", "first", "between", "que", "predicate"];
+  function trBreak(S, perm) {
+    var pos = [], i;
+    perm.forEach(function (w, p) { pos[w] = p; });
+    var contiguous = function (ws) { var ps = ws.map(function (w) { return pos[w]; }).sort(function (a, b) { return a - b; }); return ps[ps.length - 1] - ps[0] === ps.length - 1; };
+    var found = {};
+    /* 1 a clause stays whole */
+    S.segs.forEach(function (ws) {
+      if (found.clause || ws.length < 2 || S.segs.length < 2 || contiguous(ws)) { return; }
+      var ps = ws.map(function (w) { return pos[w]; }).sort(function (a, b) { return a - b; }), run = [ps[0]];
+      for (var k = 1; k < ps.length && ps[k] === ps[k - 1] + 1; k++) { run.push(ps[k]); }
+      found.clause = ps.filter(function (p) { return run.indexOf(p) < 0; });
+    });
+    S.limits.forEach(function (L) {
+      if (found[L.limit]) { return; }
+      var p = pos[L.word], bad = null;
+      if (L.limit === "block") {
+        if (!contiguous(L.members)) {
+          var others = L.members.filter(function (w) { return w !== L.head; });
+          var lone = others.filter(function (w) { return !L.members.some(function (v) { return v !== w && Math.abs(pos[v] - pos[w]) === 1; }); });
+          bad = (lone.length ? lone : others).map(function (w) { return pos[w]; });
+        }
+      } else if (L.limit === "preposition" || L.limit === "address") {
+        if (!(p + 1 < S.n && L.after.some(function (w) { return pos[w] === p + 1; }))) { bad = [p]; }
+      } else if (L.limit === "not") {
+        if (pos[L.target] !== p + 1) { bad = [p]; }
+      } else if (L.limit === "first") {
+        var mine = S.segs[S.seg[L.word]].map(function (w) { return pos[w]; });
+        if (p !== Math.min.apply(null, mine)) { bad = [p]; }
+      } else if (L.limit === "between") {
+        var at = function (q) { for (var w = 0; w < perm.length; w++) { if (pos[w] === q) { return w; } } return -1; };
+        var a = at(p - 1), b = at(p + 1), inL = function (w) { return L.L.indexOf(w) >= 0; }, inR = function (w) { return L.R.indexOf(w) >= 0; };
+        if (!(a >= 0 && b >= 0 && ((inL(a) && inR(b)) || (inR(a) && inL(b))))) { bad = [p]; }
+      } else if (L.limit === "que") {
+        if (!(p > 0 && L.partner.some(function (w) { return pos[w] === p - 1; }))) { bad = [p]; }
+      } else if (L.limit === "predicate") {
+        var ms = function (ws) { return Math.min.apply(null, ws.map(function (w) { return pos[w]; })); };
+        if (ms(L.subj) > ms(L.pred)) { bad = [ms(L.pred)]; }
+      }
+      if (bad) { found[L.limit] = bad.sort(function (x, y) { return x - y; }); }
+    });
+    for (i = 0; i < TR_LIMITS.length; i++) { if (found[TR_LIMITS[i]]) { return { limit: TR_LIMITS[i], marks: found[TR_LIMITS[i]] }; } }
+    return null;
+  }
+  function trJudgeLa(q, line) {
+    var texts = q.words.map(trTileText), dec = q.decoys || [], i;
+    var ids = line.map(function (t) {
+      var r = texts.indexOf(t);
+      if (r >= 0) { return { right: r }; }
+      for (var j = 0; j < dec.length; j++) { if (dec[j].t === t) { return { decoy: j }; } }
+      throw new Error("no tile " + t);
+    });
+    var decoyAt = [];
+    ids.forEach(function (x, k) { if (x.decoy !== undefined) { decoyAt.push(k); } });
+    if (decoyAt.length) {
+      var d = dec[ids[decoyAt[0]].decoy];
+      return { ok: false, slip: "decoy", k: d.k, say: d.say, decoy: d.t, words: [].concat(d.w), marks: decoyAt };
+    }
+    var seq = ids.map(function (x) { return x.right; });
+    for (i = 0; i < texts.length; i++) {
+      if (seq.indexOf(i) < 0) { return { ok: false, slip: "missing", k: "missing", tile: texts[i], en: q.words[i].en, words: [i], marks: [] }; }
+    }
+    var b = trBreak(trShape(q), seq);
+    if (!b) { return { ok: true, usual: seq.every(function (x, k) { return x === k; }) }; }
+    return { ok: false, slip: "order", k: q.order && q.order.k, say: q.order && q.order.say, limit: b.limit, marks: b.marks };
+  }
+  /* the right tiles of a question, in order: the data's tiles, or (Say It in Latin) its words, one tile a word */
+  function trTiles(q) { return trLa(q) ? q.words.map(function (w, i) { return { t: trTileText(w), w: i }; }) : q.tiles; }
+  /* the question as the check reads it (a Latin question's right tiles are its words) */
+  function trJudgeQ(q, line) { return trLa(q) ? trJudgeLa(q, line) : trJudge(q, line); }
   /* a round of a drill file: ten questions, drawn anew (null: the drill has none to give). A question that is
      not whole is left out of the round, alone: the file and the rest of its round stay. */
   function drillRound(file) {
@@ -650,7 +898,9 @@
       var hasN = !!u && u.files.some(function (x) { return !!x.nounDrill; }), hasV = !!u && u.files.some(function (x) { return !!x.verbDrill; });
       if (hasN) { any = true; }
       if (hasV) { plan.verbs = c; }
-      var at = (u ? u.files.length : 0) + 1;
+      /* (2.8) after the highest number of the chapter's files (an add-on's file keeps its own number: chapter 1's Say
+         It in English is file 6 whether or not Sounds and Letters, file 5, is in the casebook) */
+      var at = (u ? u.files.reduce(function (m, x) { return Math.max(m, +x.n || 0); }, u.files.length) : 0) + 1;
       if (nd && !hasN) {
         var f = drillFile(nd, c, gc.grade, at);
         if (f) { any = true; add.push(f); at++; }   /* (chapter 1 has no noun to drill) */
@@ -871,6 +1121,12 @@
     inspFig.appendChild(insp);
     inspVariant = ""; inspSize = 0;
     fitInspector();
+  }
+  /* (2.8) his size in the note again, after the slot changed size (trimAnswered's "tr-insp") */
+  function fitDocked() {
+    if (!docked) { return; }
+    var h = Math.round(docked.clientHeight) || 64;
+    if (h !== inspSize) { inspSize = h; insp.setSize(h); }
   }
   /* (while he plays the violin, a new mood puts it away at once: see the violin, below) */
   function mood(m) { if (idle.on) { violinOff(true); } insp.setMood(m); }
@@ -1235,6 +1491,8 @@
     app.classList.remove("compact");
     app.classList.remove("terse");
     app.classList.remove("brief-small");
+    app.classList.remove("tr-small");
+    app.classList.remove("tr-noq");
     app.style.removeProperty("--insp");
     nbBtn.classList.remove("point");
     lookAt(null);
@@ -1398,7 +1656,7 @@
      gap: the mystery word is the answer itself (file 2). Its place is an empty slot with the "?" in it,
      and the word is nowhere in the page (text, label, pop-up) until the answer is in: see fillGap. */
   var gloss = null, glossTimer = 0;
-  function buildScroll(words, gap) {
+  function buildScroll(words, gap, tr) {
     var wrap = el("div", "scroll-wrap"), sc = el("div", "scroll"), row = el("div", "s-row");
     sc.setAttribute("lang", "la");
     sc.setAttribute("role", "group");
@@ -1408,7 +1666,10 @@
     wrap.appendChild(tag);
     words.forEach(function (w, i) {
       var hole = !!(gap && w.t);
-      var u = el("span", "wu" + (w.r && keyInfo(w.r) ? " c-" + w.r : ""));
+      /* (2.8) tr: the words of a tile question, labeled with their meaning and form (trLabel; "late": the labels
+         come with the answer, so that before it the words take only their own room); a word with no job, and the
+         verb, in sepia */
+      var u = el("span", "wu" + (w.r && keyInfo(w.r) ? " c-" + w.r : (tr ? " c-verb" : "")));
       u.style.setProperty("--i", i);
       var b = el("button", "w" + (w.t ? " t" : "") + (hole ? " gap" : ""), hole
         ? '<span class="w-t"> <span class="w-q" aria-hidden="true">?</span></span><span class="sr" lang="en">the missing word</span>' + (w.after ? esc(w.after) : "")
@@ -1417,7 +1678,7 @@
       b.type = "button";
       b.setAttribute("data-word", i);
       u.appendChild(b);
-      var lab = wordLabel(w);
+      var lab = tr === "late" ? null : (tr ? trLabel(w) : wordLabel(w));
       /* In a gap question no label is written before the answer, not even out of sight: one of them may
          name the missing word (the tag "describes rosās"). An empty holder keeps its place and its
          width (sizeGap); fillGap writes the labels when the answer is in. */
@@ -1516,11 +1777,14 @@
     }
     /* On the smallest phones a sentence that would need a third row closes up its words ("s-close": less room
        between the words and beside their labels, css2-media.css), and keeps that only where it saves a row.
-       On a wider screen the class changes nothing, so it never stays there. */
+       On a wider screen the class changes nothing, so it never stays there (but see trimAnswered's "w-close" and,
+       for a tile question with a clue out, fitPlay's "tr-close"). (2.8) Beside the Inspector on a laptop, a tile
+       question's answer with "w-close" tries it for a sentence of two rows too. */
     sc.classList.remove("s-close");
-    var cuts = cutsNow();
+    var cuts = cutsNow(), pv = sc.closest ? sc.closest(".v-play") : null;
+    var twoRows = !!(pv && pv.classList.contains("tr") && pv.classList.contains("w-close") && wideLayout());
     if (!n) { return; }
-    if (cuts.length >= 2) {
+    if (cuts.length >= 2 || (twoRows && cuts.length === 1)) {
       sc.classList.add("s-close");
       var closer = cutsNow();
       if (closer.length < cuts.length) { cuts = closer; } else { sc.classList.remove("s-close"); sizeGap(sc); }
@@ -1549,6 +1813,8 @@
     var wrap = gloss.parentNode, row = btn.closest ? btn.closest(".s-row") : null;
     /* the empty slot of a gap question: what is missing in English, never a Latin form */
     if (btn.classList.contains("gap")) { gloss.innerHTML = "<b>?</b> Which form of “" + esc(String(w.g || "").split(",")[0]) + "” goes here?"; }
+    /* (2.8) after the answer of a tile question: the word's meaning in this sentence and its form */
+    else if (R && R.cur && R.cur.tr && R.cur.answered && view === "play" && w.en) { gloss.innerHTML = '<b lang="la">' + esc(w.lemma) + ":</b> " + esc(w.en) + " (" + esc(w.f) + ")"; }
     else { gloss.innerHTML = '<b lang="la">' + esc(w.lemma) + ":</b> " + esc(w.g); }
     gloss.style.left = "0px"; gloss.style.top = "0px";
     var r = btn.getBoundingClientRect(), wr = wrap.getBoundingClientRect(), gw = gloss.offsetWidth, gh = gloss.offsetHeight;
@@ -1628,7 +1894,9 @@
      (the empty row and its neighbours stay), level 2 the neighbours as well. A folded row is hidden from the eye
      only (stylesheet: .vc-far), so a screen reader still has the whole chart; a dotted line marks where rows are
      folded; the answer unfolds it (unfoldChart), and the filled chart is whole again, unless the answered page is
-     too tall for it (2.6.1: trimAnswered folds it once more, to the filled row). */
+     too tall for it (2.6.1: trimAnswered folds it once more, to the filled row). (2.8) Before the answer, every new
+     fitting of the page (a later clue, a turn of the phone, a resize) unfolds it first, and fitPlay folds it again
+     only where it must. */
   function foldChart(v, level) {
     var rows = v.querySelectorAll(".vchart tbody tr"), gap = -1, i, far;
     for (i = 0; i < rows.length; i++) { if (rows[i].classList.contains("vc-gap")) { gap = i; } }
@@ -1958,10 +2226,13 @@
          too ("Abl. agent"). The short one takes its place on a phone that is too short for the question
          (fitPlay: "opt-ab"); a screen reader always gets the long one. */
       var ab = shortOf(o);
+      /* (2.8) a name of one word with a hyphen in it (a sound in chapter 1's Sounds and Letters, "“yoo-woh”") does not
+         break at the hyphen ("one" in the stylesheet): the net of fitAnswers measures it whole */
+      var one = !o.latin && !ab && /^\S*[^\s-]-[^\s-]\S*$/.test(String(o.label));
       var b = el("button", "opt" + (o.latin ? " latin" : "") + (ck ? " colored c-" + ck : "") + (p ? " has-pic" : ""));
       b.type = "button";
       b.setAttribute("data-k", o.k);
-      b.innerHTML = '<span class="o-key" aria-hidden="true">' + (i + 1) + "</span>" + p + '<span class="o-txt"><span class="o-lab"' + (o.latin ? ' lang="la"' : "") + ">" +
+      b.innerHTML = '<span class="o-key" aria-hidden="true">' + (i + 1) + "</span>" + p + '<span class="o-txt"><span class="o-lab' + (one ? " one" : "") + '"' + (o.latin ? ' lang="la"' : "") + ">" +
         (ab ? twoNames(o, ab) : esc(o.label)) + "</span>" +
         (o.sub ? '<span class="o-sub">' + esc(o.sub) + "</span>" : "") + '<span class="o-stamp" aria-hidden="true">' + esc(L.eliminated) + '</span></span><span class="o-mark" aria-hidden="true"></span>';
       box.appendChild(b);
@@ -2098,6 +2369,8 @@
   function outKeys(x) { return x && x.eliminates ? [].concat(x.eliminates) : []; }
   /* stamp an answer "Ruled out". It stays on screen and can no longer be chosen. */
   function stampOut(k, loud, keepEnabled) {
+    /* (2.8) in a tile question a clue rules out a slip: its decoy tiles (trStamp) */
+    if (view === "play" && R && R.cur && R.cur.tr) { trStamp(k, loud); return; }
     var b = optButton(k);
     if (!b || b.classList.contains("out")) { return; }
     b.classList.add("out");
@@ -2779,9 +3052,17 @@
        below the page, on down until they show, at most to its sub line */
     var rcSec = !gal && !noun && rcPointed() ? nbPages.querySelector(".nb-rc") : null;
     if (rcSec) {
-      var pTop = nbPages.getBoundingClientRect().top - nbPages.scrollTop, rcTab = rcSec.querySelector('.rc-tabs [aria-pressed="true"]'), rcY = Math.round((rcTab || rcSec).getBoundingClientRect().top - pTop) - 12;
-      if (rcTab && $("rcSub") && $("rcTables")) {
-        rcY = Math.max(rcY, Math.min(Math.round($("rcTables").getBoundingClientRect().bottom - pTop) + 12 - nbPages.clientHeight, Math.round($("rcSub").getBoundingClientRect().top - pTop) - 12));
+      /* (2.8) every distance in the page's own pixels: on a wide screen the Notebook is still scaling in as it opens,
+         so what the screen shows is divided by that scale (read from the Notebook's own transform, exact) */
+      var nbBox = nbPages.closest(".nb"), nbTf = nbBox && window.DOMMatrixReadOnly ? getComputedStyle(nbBox).transform : "none",
+        pR = nbPages.getBoundingClientRect(), pSc = (nbTf && nbTf !== "none" && new DOMMatrixReadOnly(nbTf).a) || 1,
+        rcAt = function (el, edge) { return Math.round((el.getBoundingClientRect()[edge] - pR.top) / pSc) + nbPages.scrollTop; },
+        rcTab = rcSec.querySelector('.rc-tabs [aria-pressed="true"]'), rcY = rcAt(rcTab || rcSec, "top") - 12,
+        rcCap = $("rcEntry") && $("rcEntry").offsetHeight ? $("rcEntry") : $("rcSub");
+      /* then on until the chart's tables end on the screen, at most to its entry line, which names the chart (the tab
+         and the sub line leave the screen only where the tables would not fit below them) */
+      if (rcTab && rcCap && $("rcTables")) {
+        rcY = Math.max(rcY, Math.min(rcAt($("rcTables"), "bottom") + 12 - nbPages.clientHeight, rcAt(rcCap, "top") - 12));
       }
       nbPages.scrollTop = Math.max(0, rcY);
     }
@@ -3009,7 +3290,7 @@
     if (!up || !up.next) { upAsk = false; }
     /* (2.3) a casebook with cases: the Inspector's suggestion (CaseLogic.suggest) gives the main button
        and the flag: a round on hold, a knock that is due, the next lead of the first open case, a ribbon to win */
-    var cs = any && casesOn(), sug = null, knockC = null;
+    var cs = any && casesOn(), sug = null, knockC = null, ownLead = null;
     if (cs) {
       try { sug = CASES.suggest(CB.plan, save, paused); } catch (e) { sug = null; }
       if (sug && sug.kind === "knock") { knockC = caseById(sug["case"]); nf = null; }
@@ -3019,7 +3300,7 @@
          first file without a star before an open case's next lead: the class works on its own chapter first.
          A chapter with a case of its own keeps the case's order, and once every file of the class's chapter
          has a star the lead comes back. A round on hold and a knock that is due keep their place before it. */
-      else if (sug && sug.kind === "lead" && ownFirst() && shownFile(ownFirst()) && !ownCase()) { nf = ownFirst(); }
+      else if (sug && sug.kind === "lead" && ownFirst() && shownFile(ownFirst()) && !ownCase()) { nf = ownFirst(); ownLead = nf; }
       else if (sug && sug.file && fileById(sug.file)) { nf = fileById(sug.file); }
       else if (nf && !shownFile(nf)) { nf = null; FILES.forEach(function (f) { if (shownFile(f)) { nf = f; } }); }
     }
@@ -3124,7 +3405,7 @@
     var kindOf = drillOnly ? (FILES.every(function (f) { return f.title === FILES[0].title; }) ? "“" + esc(FILES[0].title) + "” file" : "practice file") : "case file";
     var map = { stars: total, max: max, count: countWord(FILES.length), files: FILES.length === 1 ? kindOf + " is" : kindOf + "s are", theFirst: FILES.length === 1 ? "it" : "the first", nextN: nf ? numOf(nf) : "", nextCh: nf ? fileChapter(nf) : "", nextTitle: nf ? nf.title : "", rank: rank.title };
     if (!any) { var fl = CL.home && CL.home.failed; lines = [fill((Array.isArray(fl) ? fl[0] : fl) || "I cannot open these case files right now. Reload the page to try again.", { chapters: BOOK.failed.join(" and ") })]; moods = ["think"]; }
-    else if (cs && (hl = caseHomeLines(sug, first, rank))) { lines = hl.lines; moods = hl.moods; caseKind = hl.kind; }
+    else if (cs && (hl = caseHomeLines(sug, first, rank, ownLead))) { lines = hl.lines; moods = hl.moods; caseKind = hl.kind; }
     else if (first) { lines = homeLines("first", map); moods = ["!wave", "point"]; }
     else if (done) { lines = homeLines("done", map); moods = ["!cheer", "proud"]; }
     else { lines = homeLines("back", map); moods = ["!wave", "point"]; }
@@ -3546,15 +3827,18 @@
     } else if (rc.kind === "signs") {
       /* (2.6) the "Every verb" file: the tense signs of its chapter (chapter 5: -bā- and -bi-), each with its tense,
          an example and its endings; a tense with no sign (the present, the present of sum) has none on its card,
-         and the heading names the tense (2.6: its Latin in italics, "The present of <i>sum</i>") */
+         and the heading names the tense (2.6.1: its Latin in italics, "The present of <i>sum</i>") */
       /* (2.7) chapter 6: the recap has a heading of its own ("Two new tenses of sum") and its cards a stem in place
          of a sign (er-); where there is more than one card, each names its tense */
+      /* (2.8) chapter 1's Sounds and Letters uses this recap for its sounds: a card with no endings has no endings
+         line, so that it takes no room on the card; and a recap of five cards or more is "many" (where the briefing's
+         recap closes ranks on a short phone, each card stands its sign beside its first line: css1-main.css) */
       var signed = rc.items.filter(function (it) { return it && it.sign; }).length, named = signed || rc.items.length > 1;
-      h += '<h2 class="rc-h">' + (typeof rc.heading === "string" && rc.heading ? rich(rc.heading) : signed ? countWord(signed) + (signed === 1 ? " tense sign" : " tense signs") : "The " + rich(rc.items[0].tense)) + '</h2><div class="rc-signs">';
+      h += '<h2 class="rc-h">' + (typeof rc.heading === "string" && rc.heading ? rich(rc.heading) : signed ? countWord(signed) + (signed === 1 ? " tense sign" : " tense signs") : "The " + rich(rc.items[0].tense)) + '</h2><div class="rc-signs' + (rc.items.length > 4 ? " many" : "") + '">';
       rc.items.forEach(function (it) {
         var big = it.sign || (typeof it.stem === "string" ? it.stem : "");
         h += '<div class="sg-card">' + (big ? '<span class="sg-big nw" lang="la">' + esc(big) + "</span>" : "") + (named ? '<span class="sg-t">' + rich(upFirst(it.tense)) + "</span>" : "") +
-          '<span class="sg-ex"><i lang="la">' + esc(it.example) + "</i>, “" + txt(it.meaning) + '”</span><span class="sg-end" lang="la">' + txt(it.endings) + "</span></div>";
+          '<span class="sg-ex"><i lang="la">' + esc(it.example) + "</i>, “" + txt(it.meaning) + "”</span>" + (txt(it.endings) ? '<span class="sg-end" lang="la">' + txt(it.endings) + "</span>" : "") + "</div>";
       });
       h += "</div>";
     } else {
@@ -3845,7 +4129,10 @@
     B.skip.hidden = atEnd;
     B.plab.textContent = atEnd ? startLabel() : "Next";
     say([{ html: ln.say }], { dots: [B.i, B.lines.length], instant: !!instant });
-    if (changed || B.cards) { applyReserve(); briefFit(false); squeezeInspector(B.view.lastElementChild); }
+    /* (2.8) a briefing without cards is fitted again too when a later line makes the page too long: where the page was
+       short, the stage gave back the room it kept for that line (the Say It files' third lines, under their recap, at
+       360x640 and 390x844); the same steps as for its recap are taken then */
+    if (changed || B.cards || pageOver() > 0) { applyReserve(); briefFit(false); squeezeInspector(B.view.lastElementChild); }
   }
   function briefReady() {
     pointAt("");
@@ -4206,18 +4493,625 @@
       b.disabled = true;
       b.className = "clue-btn spent";
       b.innerHTML = "<span>" + esc(L.noMoreClues) + "</span>";
-      if (had) { var f = desk.querySelector(".answers .opt:not(:disabled)"); try { if (f) { f.focus({ preventScroll: true }); } } catch (e) { /* ignore */ } }
+      if (had) { var f = desk.querySelector(".answers .opt:not(:disabled)") || desk.querySelector('.tr-tray .tile[tabindex="0"]:not(:disabled)') || desk.querySelector(".tr-check:not(:disabled)"); try { if (f) { f.focus({ preventScroll: true }); } } catch (e) { /* ignore */ } }
     } else {
       b.innerHTML = icon("glass") + "<span>" + esc(c.clues ? L.clueButtonMore : L.clueButton) + "</span>" + clueDots(total, c.clues);
     }
+  }
+  /* ------------------------------------------------------- (2.8) the tile screen (Say It in English, Say It in Latin)
+     Under the sentence (or, in Say It in Latin, the English) and the method strip: the line (.tr-line), a strip of
+     homework paper where the child's translation is built, and the tray (.tr-tray) of word tiles on the wood, each
+     in a slot (.tr-slot) that keeps its size while its tile is on the line, so nothing in the tray ever moves. The
+     state of a question is c.tr: its tiles (the right ones first, in their order, then the decoys), the tray's
+     order, the line (tile ids), the checks so far and the first checked line. */
+  var TR_TRY_MAX = arr(L.trTry).reduce(function (a, s) { return plain(s).length > plain(a).length ? s : a; }, "");
+  function capFirst(s) { s = String(s); return s.charAt(0).toUpperCase() + s.slice(1); }
+  /* the final mark of the question's sentence (. ! ?); "" for a Latin phrase, which gets no capital either */
+  function trMark(q) { var W = q.words, a = W && W.length ? String(W[W.length - 1].after || "") : ""; return /^[.!?]$/.test(a) ? a : ""; }
+  function trState(q) {
+    var tiles = [];
+    trTiles(q).forEach(function (t, i) { tiles.push({ t: t.t, w: [].concat(t.w), right: i, decoy: -1, k: "", out: false }); });
+    q.decoys.forEach(function (d, j) { tiles.push({ t: d.t, w: [].concat(d.w), right: -1, decoy: j, k: d.k, out: false }); });
+    return { la: trLa(q), mark: trMark(q), tiles: tiles, order: null, rows: null, line: [], checks: 0, checkAt: 0, first: null, firstOk: false, res: null, slip: "", how: "", usual: true, marked: false };
+  }
+  /* a line of tiles written as the class writes it: a capital first and the final mark (a Latin phrase: neither) */
+  function trWrite(tr, ids, strike) {
+    var out = ids.map(function (id, p) {
+      var t = tr.tiles[id].t, s = p === 0 && tr.mark ? capFirst(t) : t;
+      return strike && strike.indexOf(p) >= 0 ? "<s>" + esc(s) + "</s>" : esc(s);
+    }).join(" ");
+    return out + (ids.length ? tr.mark : "");
+  }
+  /* what he says about a slip: the decoy's own line, the line about a tile not yet on the line, the order line */
+  function trSlipText(q, tr, res) {
+    if (!res || res.ok) { return ""; }
+    if (res.slip === "decoy") { return res.say || ""; }
+    if (res.slip === "missing") {
+      return tr.la ? fill(L.trMissingLa, { en: esc(res.en || "") }) : fill(L.trMissing, { la: esc(arr(res.words).map(function (i) { return q.words[i] ? q.words[i].w : ""; }).join(" ")) });
+    }
+    return res.say || "";
+  }
+  function trBox(c) {
+    var tr = c.tr, box = el("div", "tr-box" + (tr.la ? " la" : "")), line = el("div", "tr-line"), tray = el("div", "tr-tray");
+    line.setAttribute("role", "group");
+    line.setAttribute("aria-label", tr.la ? L.trLineLa : L.trLine);
+    tray.setAttribute("role", "group");
+    tray.setAttribute("aria-label", L.trTray);
+    tr.tiles.forEach(function (t, id) {
+      var s = el("span", "tr-slot"), b = el("button", "tile" + (tr.la ? " la" : ""), '<span class="t-x">' + esc(t.t) + "</span>" + (t.decoy >= 0 ? '<span class="t-stamp" aria-hidden="true">' + esc(L.eliminated) + "</span>" : ""));
+      s.setAttribute("data-slot", id);
+      b.type = "button";
+      b.setAttribute("data-tile", id);
+      if (tr.la) { b.setAttribute("lang", "la"); }
+      s.appendChild(b);
+      tray.appendChild(s);
+    });
+    box.appendChild(line);
+    box.appendChild(tray);
+    return box;
+  }
+  /* the tray in its order: in rows of their own where the order was packed (trPack), else wrapped as they come */
+  function trArrange(tray, tr) {
+    var slots = {}, list = tray.querySelectorAll(".tr-slot"), i;
+    for (i = 0; i < list.length; i++) { slots[list[i].getAttribute("data-slot")] = list[i]; }
+    var a = document.activeElement, had = !!(a && tray.contains(a));
+    tray.textContent = "";
+    if (tr.rows) {
+      tr.rows.forEach(function (row) { var r = el("div", "tr-row"); row.forEach(function (id) { r.appendChild(slots[id]); }); tray.appendChild(r); });
+    } else {
+      tr.order.forEach(function (id) { tray.appendChild(slots[id]); });
+    }
+    if (had) { try { a.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  }
+  function trGap(box) { var g = 6; try { g = parseFloat(getComputedStyle(box).columnGap) || 6; } catch (e) { g = 6; } return g; }
+  function trRoom(box) { var cs = getComputedStyle(box); return box.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0); }
+  function trWidths(tray) {
+    var out = [], list = tray.querySelectorAll(".tr-slot");
+    for (var i = 0; i < list.length; i++) { var b = list[i].querySelector(".tile"); out[+list[i].getAttribute("data-slot")] = b ? b.getBoundingClientRect().width : 0; }
+    return out;
+  }
+  /* rows of tiles laid out in order, left to right, wrapping at room (as the question files were measured) */
+  function trFlow(ws, room, gap) {
+    var rows = ws.length ? 1 : 0, run = 0;
+    ws.forEach(function (w) { if (run && run + gap + w > room + 0.5) { rows++; run = w; } else { run += (run ? gap : 0) + w; } });
+    return rows;
+  }
+  /* the most rows any order of the right tiles needs on the line (every order: at most 7 tiles) */
+  function trWorst(ws, room, gap, limit) {
+    var a = ws.slice(), n = a.length, cnt = [], i = 0, worst = trFlow(a, room, gap);
+    for (var k = 0; k < n; k++) { cnt.push(0); }
+    while (i < n && worst <= limit) {
+      if (cnt[i] < i) { var j = i % 2 ? cnt[i] : 0, t = a[j]; a[j] = a[i]; a[i] = t; worst = Math.max(worst, trFlow(a, room, gap)); cnt[i]++; i = 0; }
+      else { cnt[i] = 0; i++; }
+    }
+    return worst;
+  }
+  /* true when the right tiles stand side by side in an order the check takes (2.8: in English their order or one of
+     the other right ones, in Latin any order the order rule allows): such a tray would give the answer away */
+  function trTogether(c, order) {
+    var tr = c.tr, at = [], ids = [], i, res = null;
+    order.forEach(function (id, p) { if (tr.tiles[id].right >= 0) { at.push(p); ids.push(id); } });
+    for (i = 1; i < at.length; i++) { if (at[i] !== at[i - 1] + 1) { return false; } }
+    if (ids.every(function (id, k) { return tr.tiles[id].right === k; })) { return true; }
+    try { res = trJudgeQ(c.q, ids.map(function (id) { return tr.tiles[id].t; })); } catch (e) { res = null; }
+    return !!(res && res.ok);
+  }
+  /* (2.8) the packed tray's last step, for the very rare tray whose every reshuffle still gave the answer away: the
+     first change, in a fixed order, after which no right order stands side by side and every row still fits in one
+     line: the rows in another order; else two tiles change places (in a row or between two rows); else a tile moves
+     to another row (or to a row of its own, where there are fewer than three); each with the rows in any order */
+  function trUnrun(c, ws, room, gap) {
+    var tr = c.tr, rows = tr.rows, i, j, r, p;
+    var orders = rows.length === 1 ? [[0]] : rows.length === 2 ? [[0, 1], [1, 0]] : [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+    function fits(row) { return !!row.length && trFlow(row.map(function (id) { return ws[id]; }), room, gap) <= 1; }
+    function take(rs) {
+      rs = rs.filter(function (row) { return row.length; });
+      var os = rs.length === rows.length ? orders : rs.length === 1 ? [[0]] : rs.length === 2 ? [[0, 1], [1, 0]] : [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+      for (var k = 0; k < os.length; k++) {
+        var o = os[k].map(function (x) { return rs[x]; }), flat = [].concat.apply([], o);
+        if (!trTogether(c, flat)) { tr.rows = o; tr.order = flat; return true; }
+      }
+      return false;
+    }
+    if (take(rows)) { return; }
+    var cells = [];
+    rows.forEach(function (row, ri) { row.forEach(function (id, pi) { cells.push([ri, pi]); }); });
+    for (i = 0; i < cells.length; i++) {
+      for (j = i + 1; j < cells.length; j++) {
+        var rs = rows.map(function (row) { return row.slice(); }), a = cells[i], b = cells[j], t = rs[a[0]][a[1]];
+        rs[a[0]][a[1]] = rs[b[0]][b[1]];
+        rs[b[0]][b[1]] = t;
+        if (fits(rs[a[0]]) && fits(rs[b[0]]) && take(rs)) { return; }
+      }
+    }
+    for (i = 0; i < cells.length; i++) {
+      for (r = 0; r <= rows.length && r < 3; r++) {
+        if (r === cells[i][0]) { continue; }
+        var to = r < rows.length ? rows[r].length : 0;
+        for (p = 0; p <= to; p++) {
+          var ms = rows.map(function (row) { return row.slice(); }), id = ms[cells[i][0]].splice(cells[i][1], 1)[0];
+          if (r === ms.length) { ms.push([]); }
+          ms[r].splice(p, 0, id);
+          if (fits(ms[r]) && take(ms)) { return; }
+        }
+      }
+    }
+  }
+  function trTrayRows(tr, ws, room, gap) {
+    if (!tr.order) { return Infinity; }
+    if (tr.rows) { return tr.rows.every(function (row) { return trFlow(row.map(function (id) { return ws[id]; }), room, gap) <= 1; }) ? tr.rows.length : Infinity; }
+    return trFlow(tr.order.map(function (id) { return ws[id]; }), room, gap);
+  }
+  /* The tray's order: shuffled, never the right tiles side by side in an order the check takes, in 3 rows at most at
+     the tray's width (up to 30 shuffles); else the packed order: the longest first into the first row it fits, then
+     the tiles inside each row and the rows themselves shuffled (up to 10 times, then trUnrun). On a new size the
+     order stays while it fits. */
+  function trPack(fresh) {
+    var c = R && R.cur, tray = desk.querySelector(".tr-tray");
+    if (!c || !c.tr || !tray || !tray.getClientRects().length) { return; }
+    var tr = c.tr, ws = trWidths(tray), room = trRoom(tray), gap = trGap(tray), n = tr.tiles.length, ids = [], k;
+    if (!fresh && tr.order && trTrayRows(tr, ws, room, gap) <= 3) { trArrange(tray, tr); return; }
+    for (k = 0; k < n; k++) { ids.push(k); }
+    var best = null;
+    for (k = 0; k < 30 && !best; k++) {
+      var o = shuffle(ids);
+      if (!trTogether(c, o) && trFlow(o.map(function (id) { return ws[id]; }), room, gap) <= 3) { best = o; }
+    }
+    if (best) { tr.order = best; tr.rows = null; }
+    else {
+      var bins = [];
+      ids.slice().sort(function (a, b) { return ws[b] - ws[a]; }).forEach(function (id) {
+        for (var i = 0; i < bins.length; i++) { if (bins[i].w + gap + ws[id] <= room + 0.5) { bins[i].w += gap + ws[id]; bins[i].ids.push(id); return; } }
+        bins.push({ w: ws[id], ids: [id] });
+      });
+      for (k = 0; k < 10; k++) {
+        tr.rows = shuffle(bins.map(function (b) { return shuffle(b.ids); }));
+        tr.order = [].concat.apply([], tr.rows);
+        if (!trTogether(c, tr.order)) { break; }
+      }
+      if (trTogether(c, tr.order)) { trUnrun(c, ws, room, gap); }
+    }
+    trArrange(tray, tr);
+  }
+  /* (fit step "tr-fs") where a row count measured on the screen is more than the question files were measured for (a
+     zoom, a fallback font):
+     the tiles' type one step down, then another (English 15 and 14 px, Latin 18 and 17 px, never under), measured
+     again each time and the tray packed again */
+  function trFit(v) {
+    var c = R && R.cur, tray = v.querySelector(".tr-tray"), line = v.querySelector(".tr-line");
+    if (!c || !c.tr || c.answered || !tray || !line || !tray.getClientRects().length) { return; }
+    var tr = c.tr;
+    for (var step = 0; step <= 2; step++) {
+      v.classList.toggle("tr-fs1", step === 1);
+      v.classList.toggle("tr-fs2", step === 2);
+      var ws = trWidths(tray), room = trRoom(tray), gap = trGap(tray), right = [];
+      tr.tiles.forEach(function (t, id) { if (t.right >= 0) { right.push(ws[id]); } });
+      if (trTrayRows(tr, ws, room, gap) > 3) { trPack(false); }
+      var trayOk = trTrayRows(tr, ws, room, gap) <= 3, lineOk = trWorst(right, trRoom(line), trGap(line), 2) <= 2;
+      if (trayOk && lineOk) { return; }
+    }
+  }
+  /* one tab stop for each group, the arrow keys inside it (roving tabindex) */
+  function trRove(group) {
+    if (!group) { return; }
+    var list = Array.prototype.slice.call(group.querySelectorAll(".tile")).filter(function (b) { return !b.disabled; }), cur = null;
+    list.forEach(function (b) { if (!cur && b.getAttribute("tabindex") === "0") { cur = b; } });
+    if (!cur) { cur = list[0] || null; }
+    var all = group.querySelectorAll(".tile");
+    for (var i = 0; i < all.length; i++) { all[i].setAttribute("tabindex", all[i] === cur ? "0" : "-1"); }
+  }
+  function trFocus(b) {
+    if (!b) { return; }
+    var group = b.closest(".tr-line, .tr-tray"), all = group ? group.querySelectorAll(".tile") : [];
+    for (var i = 0; i < all.length; i++) { all[i].setAttribute("tabindex", all[i] === b ? "0" : "-1"); }
+    try { b.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+  }
+  /* the line as it stands: its tiles (the first with its capital, the last with the final mark), or the empty text;
+     the tray's slots of the placed tiles are dashed outlines; a ruled-out tile is stamped */
+  function trDraw(c) {
+    var tr = c.tr, line = desk.querySelector(".tr-line"), tray = desk.querySelector(".tr-tray"), i;
+    if (!line || !tray) { return; }
+    var had = line.querySelector('.tile[tabindex="0"]'), hadAt = had ? +had.getAttribute("data-line") : 0;
+    line.textContent = "";
+    line.classList.toggle("empty", !tr.line.length);
+    if (!tr.line.length) { line.appendChild(el("span", "tr-empty", esc(tr.la ? L.trEmptyLa : L.trEmpty))); }
+    tr.line.forEach(function (id, p) {
+      var t = tr.tiles[id], shown = p === 0 && tr.mark ? capFirst(t.t) : t.t;
+      var b = el("button", "tile" + (tr.la ? " la" : ""), '<span class="t-x">' + esc(shown) + "</span>");
+      b.type = "button";
+      b.setAttribute("data-line", p);
+      b.setAttribute("data-id", id);
+      if (tr.la) { b.setAttribute("lang", "la"); }
+      b.setAttribute("aria-label", plain(fill(tr.la ? L.trOnLineLa : L.trOnLine, { text: shown, i: p + 1 })));
+      if (p === tr.line.length - 1 && tr.mark) { b.setAttribute("data-mark", tr.mark); }
+      b.setAttribute("tabindex", p === Math.min(hadAt, tr.line.length - 1) ? "0" : "-1");
+      line.appendChild(b);
+    });
+    var slots = tray.querySelectorAll(".tr-slot");
+    for (i = 0; i < slots.length; i++) {
+      var id = +slots[i].getAttribute("data-slot"), t = tr.tiles[id], b = slots[i].querySelector(".tile"), on = tr.line.indexOf(id) >= 0;
+      slots[i].classList.toggle("used", on);
+      b.classList.toggle("out", !!t.out);
+      b.disabled = on || !!t.out || c.answered;
+      var st = b.querySelector(".t-stamp");
+      if (st) { if (t.out) { st.removeAttribute("aria-hidden"); } else { st.setAttribute("aria-hidden", "true"); } }
+    }
+    trRove(line);
+    trRove(tray);
+    var chk = desk.querySelector(".tr-check");
+    if (chk) { chk.disabled = !tr.line.length || c.answered; }
+  }
+  /* the rows the line takes on the screen; a part set aside (no box, as the empty slot while a tile is measured) is
+     not a row: its top would read 0 */
+  function trLineRows(line) {
+    var tops = {}, n = 0, list = line.querySelectorAll(".tile, .tr-gap");
+    for (var i = 0; i < list.length; i++) {
+      if (!list[i].getClientRects().length) { continue; }
+      var t = Math.round(list[i].getBoundingClientRect().top);
+      if (!own(tops, t)) { tops[t] = true; n++; }
+    }
+    return n;
+  }
+  /* a tile glides from where it was (160 ms); not with reduced motion */
+  function trFly(node, from) {
+    if (!node || !from || reduced()) { return; }
+    var r = node.getBoundingClientRect(), dx = from.left - r.left, dy = from.top - r.top;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) { return; }
+    node.classList.remove("fly");
+    node.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)";
+    void node.offsetWidth;
+    node.classList.add("fly");
+    node.style.transform = "";
+    setTimeout(function () { node.classList.remove("fly"); }, 220);
+  }
+  function trRects(line) {
+    var out = {}, list = line ? line.querySelectorAll(".tile[data-id]") : [];
+    for (var i = 0; i < list.length; i++) { out[list[i].getAttribute("data-id")] = list[i].getBoundingClientRect(); }
+    return out;
+  }
+  /* the marks of a wrong check go as soon as the line changes (the line itself never empties by itself) */
+  function trClearMarks(c) {
+    if (!c.tr.marked) { return; }
+    c.tr.marked = false;
+    var g = desk.querySelector(".tr-gap");
+    if (g) { g.parentNode.removeChild(g); }
+    var list = desk.querySelectorAll(".tr-line .tile.slip, .tr-line .tile.moved");
+    for (var i = 0; i < list.length; i++) { list[i].classList.remove("slip"); list[i].classList.remove("moved"); }
+    clearEvidence();
+  }
+  /* (2.8) would the tile need a third row on the line? Measured with a hidden copy of it at the line's end (the
+     empty slot of a wrong check set aside, for it goes when a tile is placed), so the line itself, its marks and
+     all, is not touched */
+  function trWouldFill(tr, line, t) {
+    if (!tr.line.length) { return false; }
+    var b = el("button", "tile" + (tr.la ? " la" : ""), '<span class="t-x">' + esc(t.t) + "</span>"), g = line.querySelector(".tr-gap");
+    b.type = "button";
+    b.tabIndex = -1;
+    b.setAttribute("aria-hidden", "true");
+    b.style.visibility = "hidden";
+    if (g) { g.style.display = "none"; }
+    line.appendChild(b);
+    var full = trLineRows(line) > 2;
+    line.removeChild(b);
+    if (g) { g.style.display = ""; }
+    return full;
+  }
+  /* a tile from the tray goes to the end of the line, if the line has room for it in two rows; a tile refused leaves
+     the line as it was, and the marks of a wrong check stay: they go only when the line really changes */
+  function trPlace(id, btn) {
+    var c = R && R.cur;
+    if (view !== "play" || !c || !c.tr || c.answered) { return; }
+    var tr = c.tr, t = tr.tiles[id], line = desk.querySelector(".tr-line");
+    if (!t || !line || t.out || tr.line.indexOf(id) >= 0) { return; }
+    /* (a decoy whose slip a clue has just ruled out is stamped now, if the stamp has not landed yet) */
+    if (t.decoy >= 0 && c.out[t.k]) { trStamp(t.k, false); return; }
+    var from = btn ? btn.getBoundingClientRect() : null, focused = !!btn && document.activeElement === btn;
+    var full = trWouldFill(tr, line, t);
+    if (!full) {
+      trClearMarks(c);
+      tr.line.push(id);
+      trDraw(c);
+      /* (the measure above is the line's own; this only keeps the line in two rows should a font differ) */
+      if (trLineRows(line) > 2) { tr.line.pop(); trDraw(c); full = true; }
+    }
+    if (full) {
+      if (btn && !reduced()) { btn.classList.remove("nope"); void btn.offsetWidth; btn.classList.add("nope"); }
+      announce(plain(L.trFull));
+      return;
+    }
+    Sfx.play("tap");
+    trFly(line.lastElementChild, from);
+    announce(plain(fill(tr.la ? L.trPlacedLa : L.trPlaced, { text: tr.line.length === 1 && tr.mark ? capFirst(t.t) : t.t, line: plain(trWrite(tr, tr.line)) })));
+    if (focused || kb) {
+      /* the nearest tile still in the tray, or Check when the tray has none */
+      var tray = desk.querySelectorAll(".tr-tray .tile"), at = -1, best = null, bd = Infinity, i;
+      for (i = 0; i < tray.length; i++) { if (+tray[i].getAttribute("data-tile") === id) { at = i; } }
+      for (i = 0; i < tray.length; i++) { if (!tray[i].disabled && Math.abs(i - at) < bd) { bd = Math.abs(i - at); best = tray[i]; } }
+      if (best) { trFocus(best); } else { var chk = desk.querySelector(".tr-check"); try { if (chk) { chk.focus({ preventScroll: true }); } } catch (e) { /* ignore */ } }
+    }
+  }
+  /* a tile on the line goes back to its slot; the tiles after it close up */
+  function trBack(pos) {
+    var c = R && R.cur;
+    if (view !== "play" || !c || !c.tr || c.answered) { return; }
+    var tr = c.tr, id = tr.line[pos], line = desk.querySelector(".tr-line");
+    if (id === undefined || !line) { return; }
+    var focused = !!document.activeElement && line.contains(document.activeElement), rects = trRects(line);
+    trClearMarks(c);
+    tr.line.splice(pos, 1);
+    trDraw(c);
+    var list = line.querySelectorAll(".tile[data-id]");
+    for (var i = 0; i < list.length; i++) { trFly(list[i], rects[list[i].getAttribute("data-id")]); }
+    var slot = desk.querySelector('.tr-tray .tile[data-tile="' + id + '"]');
+    if (slot && !reduced()) { slot.classList.remove("back"); void slot.offsetWidth; slot.classList.add("back"); }
+    Sfx.play("tap");
+    announce(plain(fill(L.trBack, { text: tr.tiles[id].t })));
+    if (focused || kb) {
+      var next = line.querySelector('.tile[data-line="' + Math.min(pos, tr.line.length - 1) + '"]') || slot;
+      if (next && !next.disabled) { trFocus(next); }
+    }
+  }
+  /* a clue that rules out a slip: every decoy of that slip leaves the line and is stamped in the tray */
+  function trStamp(tag, loud) {
+    var c = R && R.cur;
+    if (view !== "play" || !c || !c.tr || c.answered) { return; }
+    var tr = c.tr, gone = [];
+    tr.tiles.forEach(function (t, id) {
+      if (t.decoy < 0 || t.k !== tag || t.out) { return; }
+      t.out = true;
+      gone.push(id);
+      var p = tr.line.indexOf(id);
+      if (p >= 0) { tr.line.splice(p, 1); }
+    });
+    if (!gone.length) { return; }
+    trClearMarks(c);
+    trDraw(c);
+    if (loud) {
+      gone.forEach(function (id) { var b = desk.querySelector('.tr-tray .tile[data-tile="' + id + '"]'); if (b && !reduced()) { b.classList.add("thud"); } });
+      later(function () { Sfx.play("ruleout"); }, 140);
+      act("point", 1700);
+      lookAtNode(desk.querySelector('.tr-tray .tile[data-tile="' + gone[0] + '"]'), 1700);
+    }
+  }
+  /* the texts a clue rules out, for the screen reader's line with the clue */
+  function trOutTexts(c, clue) {
+    var tags = outKeys(clue), list = [];
+    if (!c || !c.tr) { return list; }
+    c.tr.tiles.forEach(function (t) { if (t.decoy >= 0 && tags.indexOf(t.k) >= 0) { list.push(t.t); } });
+    return list;
+  }
+  /* Check: right, or the first slip. A question gives three checks: after the 1st wrong one his line
+     and the marks; after the 2nd the line and his next clue, which opens by itself (if both are out already, the
+     answer is shown); after the 3rd the answer. Only the FIRST check counts for the stars. */
+  function trCheck() {
+    var c = R && R.cur;
+    if (view !== "play" || !c || !c.tr || c.answered || !c.tr.line.length) { return; }
+    var tr = c.tr, q = c.q, res = null, t = now(), k, was, gone = [];
+    /* (2.8) one press, one check: the second press of a double tap (or of a double click, or Enter pressed twice)
+       right after a check does not count as the next check, which would open a clue or show the answer the child
+       did not ask for. A press made a moment later counts, so a child who checks the same line again on purpose
+       still gets the clue after the second check and the answer after the third (askClue's guard). */
+    if (tr.checkAt && t - tr.checkAt < 450) { return; }
+    tr.checkAt = t;
+    /* (2.8) the stamps of a clue still on their way (the clue is being written out) land first: a decoy whose slip it
+       has ruled out goes back from the line to the tray, stamped, before the line is judged. If that changed the
+       line, nothing is counted, as for a ruled-out card. */
+    was = tr.line.slice();
+    for (k in c.out) { if (c.out[k]) { trStamp(k, false); } }
+    if (tr.line.length !== was.length) {
+      was.forEach(function (id) { if (tr.line.indexOf(id) < 0) { gone.push(tr.tiles[id].t); } });
+      announce(plain(fill(L.trRuledOut, { list: gone.join(", ") })));
+      return;
+    }
+    try { res = trJudgeQ(q, tr.line.map(function (id) { return tr.tiles[id].t; })); } catch (e) { return; }
+    tr.checks++;
+    if (tr.checks === 1) { tr.first = { line: tr.line.slice(), res: res }; tr.firstOk = !!res.ok; }
+    if (res.ok) { tr.usual = res.usual !== false; answer(tr.checks === 1 ? "right" : "fixed"); return; }
+    if (tr.checks >= 3) { trShow(); return; }
+    var total = q.clues ? q.clues.length : 0;
+    if (tr.checks === 2 && c.clues >= total) { trShow(); return; }
+    trSlip(c, res);
+    if (tr.checks === 2) {
+      var lead = tr.lead;
+      askClue(true);
+      var clue = q.clues[c.clues - 1];
+      announce(plain(lead) + " " + plain(tr.slip) + " Clue " + c.clues + " of " + total + ". " + plain(clue ? clue.say : "") + trOutLine(c, clue));
+    }
+  }
+  function trOutLine(c, clue) { var o = trOutTexts(c, clue); return o.length ? " " + plain(fill(L.trRuledOut, { list: o.join(", ") })) : ""; }
+  function trSlip(c, res) {
+    var tr = c.tr, q = c.q, line = desk.querySelector(".tr-line"), i;
+    tr.res = res;
+    tr.slip = trSlipText(q, tr, res);
+    tr.lead = pickLine(L.trTry, "tr");
+    tr.marked = true;
+    var tiles = line ? line.querySelectorAll(".tile") : [];
+    arr(res.marks).forEach(function (p) { if (tiles[p]) { tiles[p].classList.add(res.slip === "decoy" ? "slip" : "moved"); } });
+    if (res.slip === "missing" && line) {
+      if (!tr.la) { arr(res.words).forEach(function (wi) { var b = desk.querySelector('.scroll .w[data-word="' + wi + '"]'); if (b) { ringWord(b); } }); }
+      var g = el("span", "tr-gap");
+      g.setAttribute("aria-hidden", "true");
+      line.appendChild(g);
+      if (trLineRows(line) > 2) { line.removeChild(g); }
+    }
+    mood("oops");
+    Sfx.play("wrong");
+    later(function () { if (R && R.cur === c && !c.answered) { mood("think"); } }, 1300);
+    say([{ html: tr.lead, cls: "b-lead" }, { html: tr.slip, cls: "b-wn" }], { live: tr.checks !== 2 });
+    applyReserve();
+    /* (2.8) His line about the slip can be taller than the room the stage still kept for it: where the page
+       was short (a clue out), the stage gave that room back, and the taller bubble then pushed the bar with Check and
+       the clue button below the screen (360x640: by up to 65 px). So the page is fitted again with the line in the
+       bubble, by the same steps as before the check. */
+    fitPlay();
+    lookAtNode(tiles[arr(res.marks)[0]] || line, 1500);
+  }
+  /* the answer is shown: the right tiles go to the line in their order (the decoys back to the tray) */
+  function trShow() {
+    var c = R && R.cur;
+    if (!c || !c.tr || c.answered) { return; }
+    var tr = c.tr, line = desk.querySelector(".tr-line"), from = {};
+    tr.tiles.forEach(function (t, id) { var b = desk.querySelector('.tr-tray .tile[data-tile="' + id + '"]'); if (b) { from[id] = b.getBoundingClientRect(); } });
+    var was = trRects(line);
+    trClearMarks(c);
+    tr.line = tr.tiles.map(function (t, id) { return id; }).filter(function (id) { return tr.tiles[id].right >= 0; });
+    trDraw(c);
+    var list = line ? line.querySelectorAll(".tile[data-id]") : [];
+    for (var i = 0; i < list.length; i++) { var k = list[i].getAttribute("data-id"); trFly(list[i], was[k] || from[k]); }
+    answer("shown");
+  }
+  /* a key on a tile: the arrows, Home and End inside its group; Backspace sends the last placed tile back */
+  function trKey(e, b) {
+    var k = e.key, group = b.closest(".tr-line, .tr-tray");
+    if (!group) { return false; }
+    if (k === "Backspace") {
+      var c = R.cur;
+      if (c.tr.line.length) { e.preventDefault(); trBack(c.tr.line.length - 1); }
+      return true;
+    }
+    var list = Array.prototype.slice.call(group.querySelectorAll(".tile")).filter(function (x) { return !x.disabled; }), i = list.indexOf(b), to = -1;
+    if (k === "ArrowRight" || k === "ArrowDown") { to = Math.min(list.length - 1, i + 1); }
+    else if (k === "ArrowLeft" || k === "ArrowUp") { to = Math.max(0, i - 1); }
+    else if (k === "Home") { to = 0; }
+    else if (k === "End") { to = list.length - 1; }
+    else { return false; }
+    e.preventDefault();
+    if (list[to]) { trFocus(list[to]); }
+    return true;
+  }
+  /* after the answer every word of the sentence wears its meaning in this sentence (bold) and its form, in its
+     job's color (sepia for a word with no job and for the verb) */
+  /* Say It in Latin, before the answer: the English to translate on the strip, as the class's quiz prints it, and a
+     phrase in the nominative wears a small tag (the class's rule: "nom. unless otherwise indicated") */
+  function trAsk(q) {
+    var wrap = el("div", "scroll-wrap tr-ask-wrap"), sc = el("div", "scroll tr-strip"), nom = D.cases.nom;
+    var h = '<span class="tr-en-t">' + esc(q.translation) + "</span>";
+    if (q["case"] === "nom" && nom) { h += ' <span class="chip c-nom tr-ask" role="img" aria-label="' + esc(String(nom.name).toLowerCase()) + '">' + esc(String(nom.abbr).toLowerCase()) + "</span>"; }
+    sc.appendChild(el("p", "tr-en", h));
+    wrap.appendChild(sc);
+    return wrap;
+  }
+  function trLabel(w) {
+    var s = el("span", "w-lab tr-lab");
+    s.setAttribute("lang", "en");
+    s.innerHTML = "<b>" + esc(w.en) + "</b><span>" + esc(w.f) + "</span>";
+    return s;
+  }
+  function trReveal(v, c) {
+    var q = c.q, wrap = v.querySelector(".scroll-wrap");
+    if (!wrap) { return null; }
+    if (c.tr.la) {
+      /* Say It in Latin: the strip now shows the right Latin in its usual order, every word labeled */
+      var nw = buildScroll(q.words, false, true);
+      wrap.parentNode.replaceChild(nw, wrap);
+      wrap = nw;
+    } else {
+      var units = wrap.querySelectorAll(".wu");
+      for (var i = 0; i < units.length; i++) { if (!units[i].querySelector(".w-lab") && q.words[i]) { units[i].appendChild(trLabel(q.words[i])); } }
+      var sc = wrap.querySelector(".scroll");
+      if (sc) { sc.removeAttribute("data-rows"); }
+    }
+    layoutScroll();
+    revealWords(null);
+    wrap.appendChild(el("p", "s-tr", "“" + rich(q.translation) + "”"));
+    if (!c.tr.la) { trAlsoLines(wrap, arr(q.also)); }
+    return wrap;
+  }
+  /* (2.8) Say It in English, after the answer: the strip shows the first "Also right" line, and the others wait behind a
+     small button at its end ("3 more"), which opens them in place under it (and closes them again). The answer's live
+     text says them all, and so does the case note while it keeps its own copy. */
+  var trAlsoN = 0;
+  function trAlsoLines(wrap, al) {
+    var line = function (s) { return el("p", "s-also", esc(fill(L.trAlso, { s: s }))); };
+    if (!al.length) { return; }
+    var first = line(al[0]), n = al.length - 1;
+    wrap.appendChild(first);
+    if (!n) { return; }
+    var fold = el("div", "s-fold"), more = el("button", "s-more", "<span>" + esc(fill(L.trAlsoMore, { n: n })) + "</span>" + icon("next", "ic s-more-ar"));
+    fold.id = "trAlso" + (++trAlsoN);
+    fold.hidden = true;
+    al.slice(1).forEach(function (s) { fold.appendChild(line(s)); });
+    more.type = "button";
+    more.setAttribute("data-also", "");
+    more.setAttribute("aria-expanded", "false");
+    more.setAttribute("aria-controls", fold.id);
+    more.setAttribute("aria-label", n === 1 ? L.trAlsoMoreOne : fill(L.trAlsoMoreName, { n: n }));
+    first.appendChild(document.createTextNode(" "));
+    first.appendChild(more);
+    wrap.appendChild(fold);
+  }
+  function trAlsoOpen(btn, open) {
+    var fold = $(btn.getAttribute("aria-controls"));
+    if (!fold) { return; }
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    fold.hidden = !open;
+  }
+  /* the case note of a tile question: the verdict; the first English (or Latin) if it was wrong, its
+     slipped tiles struck through, and his line about it; the answer and the other right orders; for a right Latin
+     line in another order than the usual, that it is right too and why Romans would usually say it so; why */
+  function trSheet(c) {
+    var q = c.q, tr = c.tr, V = L.trVerdict || {}, good = tr.how !== "shown";
+    var verdict = tr.how === "right" ? (c.retry ? V.again : V.right) : (tr.how === "fixed" ? V.fixed : V.shown);
+    var s = el("section", "sheet tr-sheet " + (good ? "good" : "bad")), h = "";
+    s.setAttribute("aria-label", "What the Inspector found");
+    h += '<div class="sh-head"><div class="sh-insp"></div><span class="sh-ic">' + icon(good ? "check" : "x") + '</span><div class="sh-ttl"><div class="sh-say"></div><p class="sh-line"><b>' + esc(verdict) + "</b></p></div></div>";
+    if (tr.first && !tr.first.res.ok) {
+      h += '<p class="sh-first"><b>' + esc(tr.la ? L.trFirstLa : L.trFirst) + "</b> <span" + (tr.la ? ' lang="la"' : "") + ">" + trWrite(tr, tr.first.line, tr.first.res.slip === "decoy" ? tr.first.res.marks : null) + "</span></p>";
+      h += '<p class="sh-wn">' + rich(trSlipText(q, tr, tr.first.res)) + "</p>";
+    }
+    h += '<p class="sh-ans"><b>' + esc(L.trAnswer) + "</b> " + (tr.la ? '<span lang="la">' + sentenceText(q.words) + "</span>" : esc(q.translation)) + "</p>";
+    if (!tr.la) { arr(q.also).forEach(function (x) { h += '<p class="sh-also">' + esc(fill(L.trAlso, { s: x })) + "</p>"; }); }
+    if (tr.la && good && !tr.usual && q.usual) { h += '<p class="sh-usual">' + esc(L.trOrderOk) + " " + rich(q.usual) + "</p>"; }
+    h += '<p class="sh-why">' + rich(q.why) + "</p>";
+    if (!c.ok && !c.retry) { h += '<p class="sh-note">' + icon("replay") + "<span>" + esc(L.retryNote) + "</span></p>"; }
+    s.innerHTML = h;
+    return s;
+  }
+  /* what a screen reader hears after the answer, in the order of the note */
+  function trSaid(c) {
+    var q = c.q, tr = c.tr, V = L.trVerdict || {}, out = [plain(c.line)];
+    out.push((tr.how === "right" ? (c.retry ? V.again : V.right) : (tr.how === "fixed" ? V.fixed : V.shown)) + ".");
+    if (tr.first && !tr.first.res.ok) { out.push((tr.la ? L.trFirstLa : L.trFirst) + " " + plain(trWrite(tr, tr.first.line)) + " " + plain(trSlipText(q, tr, tr.first.res))); }
+    out.push(L.trAnswer + " " + (tr.la ? sentenceString(q.words) : plain(q.translation)));
+    if (!tr.la) { arr(q.also).forEach(function (x) { out.push(fill(L.trAlso, { s: x })); }); }
+    if (tr.la && tr.how !== "shown" && !tr.usual && q.usual) { out.push(L.trOrderOk + " " + plain(q.usual)); }
+    out.push(plain(q.why));
+    if (!c.ok && !c.retry) { out.push(L.retryNote); }
+    return out.join(" ");
+  }
+  /* the longest line a tile question can make him say after a check (for the stage's height: reserveStage) */
+  function trLongest(q) {
+    var tr = { la: trLa(q) }, list = arr(q.decoys).map(function (d) { return d.say; });
+    if (q.order && q.order.say) { list.push(q.order.say); }
+    trTiles(q).forEach(function (t) { list.push(trSlipText(q, tr, { ok: false, slip: "missing", words: [].concat(t.w), en: tr.la && q.words[t.w] ? q.words[t.w].en : "" })); });
+    return list.reduce(function (a, s) { return plain(s).length > plain(a).length ? s : a; }, "");
+  }
+  /* CD_TEST.hint() on a tile question: send back the first tile out of place, else place the next right tile,
+     else Check (the right tiles are numbered in the order of the answer: trTiles) */
+  function trHint(c) {
+    var tr = c.tr, n = tr.tiles.filter(function (t) { return t.right >= 0; }).length, p;
+    for (p = 0; p < tr.line.length; p++) { if (tr.tiles[tr.line[p]].right !== p) { return '.tr-line [data-line="' + p + '"]'; } }
+    if (tr.line.length < n) { return '.tr-tray [data-tile="' + tr.line.length + '"]'; }
+    return ".tr-check";
+  }
+  /* CD_TEST.wrong(): a decoy on the line is checked; else a decoy not yet ruled out goes on the line */
+  function trWrongSel(c) {
+    var tr = c.tr, i;
+    for (i = 0; i < tr.line.length; i++) { if (tr.tiles[tr.line[i]].decoy >= 0) { return ".tr-check"; } }
+    for (i = 0; i < tr.tiles.length; i++) { if (tr.tiles[i].decoy >= 0 && !tr.tiles[i].out) { return '.tr-tray [data-tile="' + i + '"]'; } }
+    return null;
   }
   function showQuestion(keep) {
     var item = R.queue[R.pos], q = item.q, c;
     if (keep && R.cur && R.cur.q === q && !R.cur.answered) {
       c = R.cur;
     } else {
-      c = R.cur = { q: q, retry: item.retry, opts: q.shuffle ? shuffle(q.options) : q.options.slice(), answered: false, ok: false, picked: null, clues: 0, clueAt: 0, out: {}, line: "", extra: "" };
+      var isTr = q.kind === "translate";
+      c = R.cur = { q: q, retry: item.retry, opts: isTr ? [] : (q.shuffle ? shuffle(q.options) : q.options.slice()), answered: false, ok: false, picked: null, clues: 0, clueAt: 0, out: {}, line: "", extra: "", tr: isTr ? trState(q) : null };
     }
+    /* (2.8) a tile question: the line and the tray in place of the answer cards (trBox); in Say It in Latin the
+       strip shows the English to translate (trAsk), and the Latin words only after the answer */
+    var tr = c.tr, la = !!(tr && tr.la);
     /* Every question that has Latin words shows them as evidence and is laid out as a sentence question
        ("is-sentence"). The method strip belongs to the sentence type alone; a choice question with an
        example ("q-choice") has none, and its mystery word may be a gap ("q-gap"). */
@@ -4225,13 +5119,21 @@
     /* (2.6) a choice question of the verb drill may have a chart as its evidence: the one-gap chart (buildChart).
        It is the question itself, so it never makes way like an example sentence. */
     var chart = !hasWords && q.chart && cleanChart(q.chart, q) ? q.chart : null;
-    var v = el("div", "view v-play " + (hasWords ? "is-sentence" : "is-choice") + (hasWords && !sentence ? " q-choice" : "") + (gap ? " q-gap" : "") + (chart ? " q-chart" : ""));
-    if (hasWords) { v.appendChild(buildScroll(q.words, gap)); }
+    var v = el("div", "view v-play " + (hasWords ? "is-sentence" : "is-choice") + (hasWords && !sentence ? " q-choice" : "") + (gap ? " q-gap" : "") + (chart ? " q-chart" : "") + (tr ? " tr" + (la ? " tr-la" : "") : ""));
+    if (la) { v.appendChild(trAsk(q)); }
+    else if (hasWords) { v.appendChild(buildScroll(q.words, gap, tr ? "late" : false)); }
     if (chart) { v.appendChild(buildChart(chart)); }
     if (sentence) { v.insertAdjacentHTML("beforeend", methodHtml("", R.file)); }
-    v.appendChild(buildAnswers(c.opts));
-    var dock = el("div", "dock play-dock");
-    if (hasWords) { dock.appendChild(el("p", "gloss-hint" + (save.seen.gloss ? " used" : ""), esc(L.glossHint))); }
+    v.appendChild(tr ? trBox(c) : buildAnswers(c.opts));
+    var dock = el("div", "dock play-dock" + (tr ? " tr-dock" : ""));
+    if (hasWords && !la) { dock.appendChild(el("p", "gloss-hint" + (save.seen.gloss ? " used" : ""), esc(L.glossHint))); }
+    if (tr) {
+      var chk = el("button", "btn primary tr-check", esc(L.trCheck));
+      chk.type = "button";
+      chk.setAttribute("data-action", "tr-check");
+      chk.disabled = true;
+      dock.appendChild(chk);
+    }
     if (q.clues && q.clues.length) {
       var cb = el("button", "clue-btn");
       cb.type = "button";
@@ -4241,6 +5143,7 @@
     v.appendChild(dock);
     setView("play", v);
     layoutScroll();
+    if (tr) { trDraw(c); trPack(!(keep && tr.order)); }
     for (var k in c.out) { if (c.out[k]) { stampOut(k, false); } }
     fitAnswers();
     midPips();
@@ -4250,18 +5153,23 @@
     parts.push({ html: q.prompt });
     if (c.clues) {
       mood("think");
-      say(parts, { instant: true });
+      say(parts, { instant: true, live: !la });
     } else {
       mood(c.retry ? "think" : "idle");
       act(c.retry ? "think" : "point", c.retry ? 900 : 1500);
-      say(parts);
+      say(parts, { live: !la });
       if (hasWords) { lookAtNode(desk.querySelector(".w.t"), 1600); }
     }
+    /* (2.8) Say It in Latin: a screen reader hears the English as the question, with the case a phrase asks */
+    if (la) { announce((c.retry ? plain(parts[0].html) + " " : "") + plain(fill(L.trAskLa, { en: q.translation, "case": q["case"] === "nom" && D.cases.nom ? ", " + D.cases.nom.name.toLowerCase() : "" }))); }
     /* one stage height for the whole round: the tallest question still to come, with room for the
-       line he says about the answer */
-    reserveStage(R.queue.slice(R.pos).map(function (it) {
-      return [{ html: it.retry ? L.secondChance[0] : LEAD_MAX, cls: "b-lead" }, { html: it.q.prompt }];
-    }), null);
+       line he says about the answer (and, for a tile question, about its longest slip) */
+    var rs = [];
+    R.queue.slice(R.pos).forEach(function (it) {
+      rs.push([{ html: it.retry ? L.secondChance[0] : LEAD_MAX, cls: "b-lead" }, { html: it.q.prompt }]);
+      if (it.q.kind === "translate") { rs.push([{ html: TR_TRY_MAX, cls: "b-lead" }, { html: trLongest(it.q), cls: "b-wn" }]); }
+    });
+    reserveStage(rs, null);
     if (c.clues) { showClue(c.clues, false); } else { fitPlay(); }
     sceneAsk();
     later(nudge, 14000);
@@ -4273,6 +5181,13 @@
   function fitPlay() {
     var c = R && R.cur, v = desk.querySelector(".v-play");
     if (view !== "play" || !c || c.answered || !v) { return; }
+    /* (2.8) A chart folded for an earlier clue (or at another size, before a turn of the phone or a resize) is whole
+       again while the page is fitted: a later clue's note can be shorter, and a taller or wider screen may have
+       room for the whole chart. It folds again below, after "bare", only where it must. */
+    if (v.classList.contains("vc-fold") || v.classList.contains("vc-fold2")) { unfoldChart(v); }
+    /* (2.8) a tile question first makes sure of its rows (tr-fs: a font or a zoom wider than the files were measured
+       for) */
+    if (c.tr) { trFit(v); }
     /* Beside the desk (wide screens) he cannot give up height, and the calm of one stage height for the
        whole round is worth more than the method strip: there the strip goes before the stage gives way. */
     var wide = wideLayout(), whole = wide;
@@ -4310,7 +5225,9 @@
        it comes before anything is. (After such a step he takes the room that is left over, and gives the
        page what it still lacks.) */
     function lastStep(name) {
-      if (wide || pageOver() <= 0 || !v.classList.contains("has-clue")) { return; }
+      /* (2.8) not "cb-up" for a tile question: its bar holds Check, so moving the clue button up saves no row
+         (and the clue note's head grows to hold the button: measured 16 px more at 320x568) */
+      if (wide || (c.tr && name === "cb-up") || pageOver() <= 0 || !v.classList.contains("has-clue")) { return; }
       if (!v.classList.contains(name)) {
         v.classList.add(name);
         app.style.removeProperty("--insp");
@@ -4346,9 +5263,34 @@
       fitInspector();
       if (lowOver() > 0) { app.classList.add("terse"); fitInspector(); applyReserve(); }
     }
-    /* And last of all, with a clue on the desk: the cards keep their names and let go of their faces
-       and of the questions under the names ("bare"). */
+    /* And then, with a clue on the desk: the cards keep their names and let go of their faces and of the
+       questions under the names ("bare"). Only a chart question has steps after this one (below). */
     lastStep("bare");
+    /* (2.8) A tile question on a narrow screen that is still too short for it (a clue out; or, on the smallest
+       phones, a tray of three rows): then the strip that holds the sentence lets go of its Evidence tag and of its
+       padding ("tr-bare"; the sentence itself always stays), and then a sentence of three rows closes up its words as
+       on the smallest phones, its row a little wider ("tr-close": layoutScroll's "s-close", kept only where it saves
+       a row; nothing is taken away). */
+    if (c.tr && !wide && pageOver() > 0) {
+      if (!v.classList.contains("tr-bare")) { v.classList.add("tr-bare"); applyReserve(); squeezeInspector(v.lastElementChild, true); }
+      if (pageOver() > 0 && !v.classList.contains("tr-close") && v.querySelector(".scroll .wu")) { v.classList.add("tr-close"); layoutScroll(); applyReserve(); }
+    }
+    /* (2.8) The last step, on a phone held upright where a tile question still scrolls (his longest line about a slip
+       with a clue out, on a phone of 640 px): he and his bubble take the briefing's small sizes ("tr-small": his
+       figure 64 px, the bubble's paddings closer, its lines 20 px apart; the type keeps its 16 px). It stays until the
+       answer, a new question or a new size. */
+    if (c.tr && !wide && !lowLayout() && pageOver() > 0 && !app.classList.contains("tr-small")) {
+      app.classList.add("tr-small");
+      app.style.removeProperty("--insp");
+      fitInspector();
+      tagFit();
+      applyReserve();
+    }
+    /* (2.8) Where the page of a tile question still scrolls before the answer (the smallest phones with
+       a clue out; a phone on its side, 568x320, where a card question scrolls too), the bar with Check and the clue
+       button stays on the screen ("stick") */
+    var trDock = c.tr && !wide ? v.querySelector(".tr-dock") : null;
+    if (trDock && pageOver() > 0) { trDock.classList.add("stick"); }
     /* (2.6.1) With a clue out, the clue note takes its own room above the chart: where the cards would still go below
        the screen, the chart folds to the empty row and its neighbours, and then, if need be, to the empty row
        alone (foldChart). Before a clue nothing folds. */
@@ -4467,22 +5409,23 @@
         });
       }
     });
-    announce("Clue " + n + " of " + total + ". " + plain(clue.say) + (n === total && fresh ? " " + plain(L.noMoreClues) : ""));
+    announce("Clue " + n + " of " + total + ". " + plain(clue.say) + (fresh && c.tr ? trOutLine(c, clue) : "") + (n === total && fresh ? " " + plain(L.noMoreClues) : ""));
     fitPlay();
     flipGlide(marks);
     if (hadFocus) {
       var f = wasTab ? note.querySelector('.cn-tab[aria-pressed="true"]') : null;
-      if (!f) { f = desk.querySelector('.play-dock [data-action="clue"]:not([disabled])') || desk.querySelector(".answers .opt:not(:disabled)"); }
+      if (!f) { f = desk.querySelector('.play-dock [data-action="clue"]:not([disabled])') || desk.querySelector(".answers .opt:not(:disabled)") || desk.querySelector('.tr-tray .tile[tabindex="0"]:not(:disabled)'); }
       try { if (f) { f.focus({ preventScroll: true }); } } catch (e) { /* ignore */ }
     }
   }
-  function askClue() {
+  function askClue(force) {
     var c = R && R.cur;
     if (view !== "play" || !c || c.answered) { return; }
     var total = c.q.clues ? c.q.clues.length : 0, t = now(), k;
     if (c.clues >= total) { return; }
-    /* one press, one clue: a double tap must not spend the second clue before the first can be read */
-    if (c.clueAt && (t - c.clueAt < 450 || (!speech.done && speech.box !== bText))) { return; }
+    /* one press, one clue: a double tap must not spend the second clue before the first can be read (force: the
+       clue that opens by itself after a tile question's second wrong check, 2.8) */
+    if (force !== true && c.clueAt && (t - c.clueAt < 450 || (!speech.done && speech.box !== bText))) { return; }
     for (k in c.out) { if (c.out[k]) { stampOut(k, false); } }
     var clue = c.q.clues[c.clues];
     c.clues++;
@@ -4541,7 +5484,7 @@
   function ghostAnswers(box, rect, v) {
     if (reduced() || !rect.width) { return; }
     var g = box.cloneNode(true), list = g.querySelectorAll("button"), vr = v.getBoundingClientRect(), sheet = v.querySelector(".sheet");
-    for (var i = 0; i < list.length; i++) { list[i].removeAttribute("data-k"); list[i].setAttribute("tabindex", "-1"); list[i].disabled = true; }
+    for (var i = 0; i < list.length; i++) { list[i].removeAttribute("data-k"); list[i].removeAttribute("data-tile"); list[i].removeAttribute("data-line"); list[i].removeAttribute("data-id"); list[i].setAttribute("tabindex", "-1"); list[i].disabled = true; }
     g.className += " ghost";
     g.setAttribute("aria-hidden", "true");
     g.removeAttribute("role");
@@ -4632,10 +5575,21 @@
     v.classList.remove("ans-few");
     if (v.classList.contains("dense3")) { v.classList.remove("dense3"); fitAnswers(true); } else if (few) { fitAnswers(true); }
     if (v.classList.contains("lean")) { v.classList.remove("lean"); layoutScroll(); }
+    if (v.classList.contains("w-close")) { v.classList.remove("w-close"); layoutScroll(); }
+    v.classList.remove("tr-dup");
+    v.classList.remove("tr-bare");
+    sheet.classList.remove("tr-say");
+    if (sheet.classList.contains("tr-insp")) { sheet.classList.remove("tr-insp"); fitDocked(); }
+    if (app.classList.contains("tr-noq")) { app.classList.remove("tr-noq"); applyReserve(); }
     /* Beside the Inspector, on a tall laptop screen or a tablet on its side, the words of the sentence
        are large. There they first take the size they have on a lower laptop screen ("lean"), which
        brings a sentence of two rows back into one. (30 px: still far above the smallest size for Latin.) */
     if (pageOver() > 0 && v.classList.contains("is-sentence") && wideLayout()) { v.classList.add("lean"); layoutScroll(); }
+    /* (2.8) A tile question's case note says the answer again ("The answer:", and in Say It in English its "Also
+       right" lines), where the strip just above already shows it: under the sentence, or as the sentence itself in
+       Say It in Latin. So the note lets go of that copy on every screen ("tr-dup"): nothing is lost, the strip keeps
+       it (its other right orders behind "N more"), and a screen reader still hears the note whole. */
+    if (v.classList.contains("tr") && sheet.querySelector(".sh-ans")) { v.classList.add("tr-dup"); }
     /* then the spacing closes up, which costs nothing; only then does the reminder go; and if a long
        alibi still needs a few pixels, the lines of the two texts stand closer (the type keeps its size).
        gentle: only what costs nothing. That is all a picture of the sentence may ask for: if the screen
@@ -4654,16 +5608,36 @@
        close ranks too ("dense3"). The "Ruled out" stamps go (such a card is still struck through, dashed
        and pale), and each row of cards is as tall as its own words need. The marks are placed again. */
     if (pageOver() > 0 && v.classList.contains("is-choice") && v.querySelector(".answers:not(.ghost) .opt")) { v.classList.add("dense3"); fitAnswers(true); }
+    /* (2.8) The last step for a sentence on a phone: its words close up as they do on the smallest phones
+       ("w-close" lets layoutScroll's "s-close" work at this width too), and only where that saves a row of
+       words. Nothing is taken away, but the words may change rows, so this comes only after everything else
+       (case 3B's longest notes at 360x640). The same for a tile question beside the Inspector on a laptop, whose
+       note is longer than a card question's: there a sentence just too wide for one row comes back into one. */
+    if (pageOver() > 0 && v.classList.contains("is-sentence") && (!wideLayout() || v.classList.contains("tr")) && v.querySelector(".scroll .wu")) { v.classList.add("w-close"); layoutScroll(); }
     /* (2.6.1) And if the note still runs under the Next bar, a chart question's chart folds as it does with a
        clue out (foldChart): to the filled row and its neighbours, then to the filled row alone. The right form
        stays in sight, and a screen reader still has every row. */
     if (pageOver() > 0 && v.classList.contains("q-chart") && foldChart(v, 1) && pageOver() > 0) { foldChart(v, 2); }
+    /* (2.8) A tile question's answer that is still too long: the strip lets go of its Evidence tag and of its padding
+       (on a phone the pieces also stand a little closer: "tr-bare", as before the answer; the sentence and its labels
+       stay). Then, where he speaks from the stage (a laptop), his bubble keeps his own line and lets go of the
+       question he asked, "Tap the words in order", which is done now ("tr-noq"). Where he sits in the note (a phone),
+       he sits smaller beside his verdict ("tr-insp": 50 px in place of 66), and last his own line leaves the note's
+       head ("tr-say", as his lead leaves the bubble on a screen with no room to spare): his verdict stays beside him,
+       and a screen reader still hears both. Nothing of the note goes. */
+    if (pageOver() > 0 && v.classList.contains("tr")) { v.classList.add("tr-bare"); }
+    if (pageOver() > 0 && v.classList.contains("tr") && !docked) { app.classList.add("tr-noq"); applyReserve(); }
+    if (pageOver() > 0 && v.classList.contains("tr") && docked) { sheet.classList.add("tr-insp"); fitDocked(); }
+    if (pageOver() > 0 && v.classList.contains("tr") && docked) { sheet.classList.add("tr-say"); }
     /* (2.6.1) The notes of the "Every verb" file are the longest in the game (they name the stem, the sign and
        the ending, and say what the form means). If one still runs under the Next bar, two last steps there:
        the question goes from the note ("no-q"; the note's first line and its reason answer it), and then the
        cards that were neither picked nor right leave the desk ("ans-few"); the picked card and the right one
-       stay, with their marks. The other files fit without these steps, and they are left as they were. */
-    if (pageOver() > 0 && R && R.file && R.file.verbDrill) {
+       stay, with their marks. (2.8) The same for chapter 1's Sounds and Letters, the one other file whose questions
+       have no sentence (the cards and the note are the whole question): on the smallest phone a wrong answer's note
+       ran under the Next bar by up to 26 px. The files with a sentence fit without these steps, and they are left
+       as they were. */
+    if (pageOver() > 0 && R && R.file && (R.file.verbDrill || !arr(R.file.questions).some(function (x) { return x && arr(x.words).length; }))) {
       sheet.classList.add("no-q");
       if (pageOver() > 0 && v.classList.contains("is-choice") && v.querySelector(".answers:not(.ghost) .opt:not(.right):not(.wrong)")) { v.classList.add("ans-few"); fitAnswers(true); }
     }
@@ -4671,15 +5645,19 @@
   function answer(k) {
     var c = R && R.cur;
     if (view !== "play" || !c || c.answered) { return; }
-    if (c.out[k]) { stampOut(k, false); return; }
-    var q = c.q, ok = k === q.answer, i;
+    /* (2.8) a tile question is answered by trCheck: k is how ("right" at the first check, "fixed" at a later one,
+       "shown" after the last); it counts as right only when the FIRST check was */
+    var tr = c.tr;
+    if (!tr && c.out[k]) { stampOut(k, false); return; }
+    var q = c.q, ok = tr ? !!tr.firstOk : k === q.answer, i;
     c.answered = true;
     c.ok = ok;
-    c.picked = k;
+    c.picked = tr ? null : k;
+    if (tr) { tr.how = k; }
     if (!c.retry) {
       R.results.push(ok);
       if (ok) { R.right++; R.streak++; R.best = Math.max(R.best, R.streak); }
-      else { R.streak = 0; R.missed.push(q); R.picks[q.id] = k; R.queue.push({ q: q, retry: true }); }
+      else { R.streak = 0; R.missed.push(q); R.picks[q.id] = tr ? { line: tr.first ? trWrite(tr, tr.first.line, tr.first.res.slip === "decoy" ? tr.first.res.marks : null) : "", say: tr.first ? trSlipText(q, tr, tr.first.res) : "", la: tr.la } : k; R.queue.push({ q: q, retry: true }); }
       setStreak(R.streak);
     } else if (ok) { R.fixed[q.id] = true; }
     clearViewTimers();
@@ -4687,13 +5665,15 @@
     dropLens();
     clearEvidence();
     var v = desk.querySelector(".v-play"), sentence = v.classList.contains("is-sentence");
-    var dock = v.querySelector(".play-dock"), box = v.querySelector(".answers"), list = box.querySelectorAll(".opt");
+    var dock = v.querySelector(".play-dock"), box = v.querySelector(tr ? ".tr-box" : ".answers"), list = tr ? [] : box.querySelectorAll(".opt");
     var marks = flipMark(v), boxRect = box.getBoundingClientRect();
     var note = v.querySelector(".clue-note");
     if (note) { v.removeChild(note); }
     v.classList.remove("has-clue"); v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("no-ev"); v.classList.remove("cb-up"); v.classList.remove("bare"); v.classList.remove("vc-tight"); v.classList.remove("vc-tight2");
+    if (tr) { v.classList.remove("tr-bare"); v.classList.remove("tr-close"); trClearMarks(c); trDraw(c); }
     unfoldChart(v);
     app.classList.remove("terse");
+    app.classList.remove("tr-small");
     box.classList.add("locked");
     for (i = 0; i < list.length; i++) {
       var b = list[i], bk = b.getAttribute("data-k");
@@ -4701,23 +5681,30 @@
       if (bk === q.answer) { b.classList.add("right"); b.querySelector(".o-mark").innerHTML = icon("check"); }
       else if (bk === k) { b.classList.add("wrong"); b.querySelector(".o-mark").innerHTML = icon("x"); }
     }
-    fitAnswers(true);
-    fillGap(v, q);
-    fillChart(v, q);
-    layoutScroll();
-    revealWords(null);
-    var wrap = v.querySelector(".scroll-wrap");
-    if (wrap && q.translation) { wrap.appendChild(el("p", "s-tr", "“" + rich(q.translation) + "”")); }
+    var wrap;
+    if (tr) {
+      wrap = trReveal(v, c);
+    } else {
+      fitAnswers(true);
+      fillGap(v, q);
+      fillChart(v, q);
+      layoutScroll();
+      revealWords(null);
+      wrap = v.querySelector(".scroll-wrap");
+      if (wrap && q.translation) { wrap.appendChild(el("p", "s-tr", "“" + rich(q.translation) + "”")); }
+    }
     midPips();
     v.classList.add("answered");
-    v.insertBefore(buildSheet(c, ok), dock);
+    v.insertBefore(tr ? trSheet(c) : buildSheet(c, ok), dock);
     dock.className = "dock stick play-dock";
     dock.innerHTML = '<button type="button" class="btn primary" data-primary>' + (R.pos >= R.queue.length - 1 ? "See the verdict" : "Next") + icon("next") + "</button>";
     app.style.removeProperty("--insp");
     fitInspector();
     sceneAnswered(v, q);
 
-    c.line = pickLine(ok ? praiseFor(R.file) : L.wrong, ok ? "ok" : "no");
+    /* (a tile question fixed at a later check is praised too: only the stars remember the first check) */
+    var glad = tr ? tr.how !== "shown" : ok;
+    c.line = pickLine(glad ? praiseFor(R.file) : L.wrong, glad ? "ok" : "no");
     c.extra = ok && !c.retry && L.streak && L.streak[String(R.streak)] ? L.streak[String(R.streak)] : "";
     /* try the roomy layout first; fitAnswered folds the scene away if the lesson does not fit under it */
     say(reactionParts(false), { instant: true, live: false });
@@ -4730,7 +5717,7 @@
     /* He reacts, and then his eyes go to what the answer was about (the word and its new label, or the
        right card) while the player reads; he does not stand there with his eyes shut. */
     var about = sentence ? (v.querySelector(".wu .w.t") || wrap) : optButton(q.answer);
-    if (ok) {
+    if (glad) {
       act("cheer", c.extra ? 2200 : 1500);
       mood("proud");
       Sfx.play("correct");
@@ -4753,6 +5740,7 @@
     hopRect = null;
     if (sentence) { ghostAnswers(box, boxRect, v); }
     flipGlide(marks);
+    if (tr) { announce(trSaid(c)); return; }
     /* a screen reader hears it in the order of the screen: his line, the alibi of the pick, the right
        answer, the meaning of the sentence, the reason */
     var right = optByKey(c.opts, q.answer), al = alibiOf(c);
@@ -4873,6 +5861,16 @@
     if (missed.length) {
       h += '<section class="misses"><h2>' + (res.practice ? "Still on the loose" : "Notes on the ones that got away") + "</h2>";
       missed.forEach(function (q) {
+        /* (2.8) a tile question: its sentence (or, in Latin, its English), the answer, the child's first line and
+           his line about its slip, why, and last "Fixed on the second look" if it was */
+        if (q.kind === "translate") {
+          var tp = own(R.picks, q.id) ? R.picks[q.id] : null, tla = trLa(q), tfix = !!R.fixed[q.id];
+          h += '<article class="miss tr-miss">' + (tla ? '<p class="miss-q tr-en">' + esc(q.translation) + '</p><p class="miss-tr" lang="la">“' + sentenceText(q.words) + "”</p>"
+            : '<p class="miss-q" lang="la">' + sentenceText(q.words) + '</p><p class="miss-tr">“' + esc(q.translation) + "”</p>") +
+            (tp && tp.line ? '<p class="miss-mine"><b>' + esc(tla ? L.trMineLa : L.trMine) + "</b> <span" + (tla ? ' lang="la"' : "") + ">“" + tp.line + "”</span></p>" + (tp.say ? '<p class="miss-wn">' + rich(tp.say) + "</p>" : "") : "") +
+            '<p class="miss-why">' + rich(q.why) + "</p>" + (tfix ? '<p class="miss-a"><span class="miss-fixed">' + icon("check") + "Fixed on the second look</span></p>" : "") + "</article>";
+          return;
+        }
         var right = optByKey(q.options, q.answer), fixed = !!R.fixed[q.id];
         var pk = Object.prototype.hasOwnProperty.call(R.picks, q.id) ? R.picks[q.id] : null, mine = pk === null ? null : optByKey(q.options, pk), alibi = mine ? whyNot(q, pk) : "";
         /* A sentence question is asked in the same words every time, so its sentence says it all. Every
@@ -5136,8 +6134,10 @@
      with no case open (its grade's cases all in the chapters ahead, or none of their files there) has no case to
      talk of, and keeps the lines of 2.2 (null). A suggestion with no case of its own (a ribbon in an extra file),
      or in a case already closed, leaves him the first open case still at large: the gallery's line is for every
-     open case closed. */
-  function caseHomeLines(sug, first, rank) {
+     open case closed. (2.8) own: the file of the class's own chapter that the main button opens in place of a case's
+     lead (a chapter with no case of its own, home()): a new player hears home.firstOwn, which names that file, and
+     not home.first's "Shall we take the case?". */
+  function caseHomeLines(sug, first, rank, own) {
     var H = LC.home, open = CB.cases.filter(function (x) { return shownCase(x) && caseState(x).status === "open"; });
     if (!open.length) { return null; }
     var left = open.filter(function (x) { return !closedCase(caseState(x)); });
@@ -5145,6 +6145,9 @@
     if (!c || closedCase(caseState(c))) { c = left.length ? left[0] : null; }
     var st = c ? caseState(c) : null;
     function fl(list, cc) { return arr(list).map(function (s) { return fill(s, cc ? caseMap(cc) : { rank: esc(rank.title) }); }); }
+    if (first && own && arr(H.firstOwn).length) {
+      return { lines: arr(H.firstOwn).map(function (s) { return fill(s, { chapter: fileChapter(own), n: numOf(own), title: esc(own.title) }); }), moods: ["!wave", "point", "point"], kind: "first" };
+    }
     if (first) { return { lines: fl(H.first), moods: ["!wave", "point", "point"], kind: "first" }; }
     if (sug && sug.kind === "knock" && c) { return { lines: fl(H.due, c), moods: ["point", "point"], kind: "due" }; }
     /* every rogue caught: "Replay any file to make its lamp burn brighter." (home.done) only while a lamp of these
@@ -5713,6 +6716,7 @@
     music: toggleMusic,
     "music-next": nextPiece,
     clue: askClue,
+    "tr-check": trCheck,
     reset: function () { openConfirm("reset"); },
     players: function () { if (!busy) { choosePlayers(); } },
     chapter: function () { if (!busy && view === "home" && player) { if (atHome) { toHomePage("chapter"); } else { ui.changeChapter(player.id); } } },
@@ -5737,7 +6741,7 @@
     opening: function () { if (view === "case" && CV && !CV.opening) { caseOpening(); } },
     arrest: function () { if (view === "case" && CV) { knock(CV.c.id, { replay: true }); } }
   };
-  var QUIET = { clue: 1, sound: 1, skip: 1, reset: 1 };
+  var QUIET = { clue: 1, sound: 1, skip: 1, reset: 1, "tr-check": 1 };
   function primary(btn) {
     if (view === "home") { Sfx.play("tap"); if (btn.hasAttribute("data-knock")) { knock(btn.getAttribute("data-knock")); } else { openFile(btn.getAttribute("data-open")); } }
     else if (view === "case" && CV) { casePrimary(); }
@@ -5788,7 +6792,7 @@
   function shiftTap(e, t, byPointer) {
     if (!byPointer || !shift.ms || now() - shift.t > shift.ms) { return false; }
     if (Math.abs(e.clientX - shift.x) > shift.near || Math.abs(e.clientY - shift.y) > shift.near) { return false; }
-    if (t.hasAttribute("data-k") || t.hasAttribute("data-choice")) { return true; }
+    if (t.hasAttribute("data-k") || t.hasAttribute("data-choice") || t.hasAttribute("data-tile") || t.hasAttribute("data-line") || t.getAttribute("data-action") === "tr-check") { return true; }
     if (shift.up) { return /^up-(yes|no)$/.test(t.getAttribute("data-action") || ""); }
     return !shift.clue && t.getAttribute("data-action") === "clue";
   }
@@ -5839,11 +6843,16 @@
     if (t.hasAttribute("data-decl")) { Sfx.play("tap"); declSwitch(t.getAttribute("data-decl")); return; }
     if (t.hasAttribute("data-box")) { if (!t.classList.contains("open")) { Sfx.play("tap"); declOpen(t); } return; }
     if (t.hasAttribute("data-clue-tab")) { Sfx.play("tap"); if (R && R.cur && !R.cur.answered) { showClue(+t.getAttribute("data-clue-tab"), false); } return; }
+    /* (2.8) the button after the first "Also right" line of a tile question's answer: the other lines, in place */
+    if (t.hasAttribute("data-also")) { Sfx.play("tap"); trAlsoOpen(t, t.getAttribute("aria-expanded") !== "true"); return; }
     if (t.hasAttribute("data-primary")) { primary(t); return; }
     /* (2.3) a case header on the casebook: the case screen; "Watch the arrest again" in the gallery */
     if (t.hasAttribute("data-case")) { Sfx.play("tap"); showCase(t.getAttribute("data-case")); return; }
     if (t.hasAttribute("data-arrest")) { Sfx.play("tap"); arrestFrom(t.getAttribute("data-arrest")); return; }
     if (t.hasAttribute("data-file")) { Sfx.play("tap"); openFile(t.getAttribute("data-file")); return; }
+    /* (2.8) a tile: from the tray to the line, or from the line back to the tray */
+    if (t.hasAttribute("data-tile")) { trPlace(+t.getAttribute("data-tile"), t); return; }
+    if (t.hasAttribute("data-line")) { trBack(+t.getAttribute("data-line")); return; }
     if (t.hasAttribute("data-k")) {
       if (view === "training" && T) { trainSuspect(t.getAttribute("data-k"), t); } else { answer(t.getAttribute("data-k")); }
       return;
@@ -5887,6 +6896,8 @@
     var ae = document.activeElement;
     var onControl = !!(ae && ae !== document.body && ae.matches && ae.matches("button:not([disabled]), a[href], input, select, textarea"));
     var list, b;
+    /* (2.8) on a tile: the arrows, Home, End and Backspace (trKey); the number keys do nothing on this screen */
+    if (view === "play" && R && R.cur && R.cur.tr && !R.cur.answered && ae && ae.classList && ae.classList.contains("tile") && trKey(e, ae)) { return; }
     if (/^[1-4]$/.test(k)) {
       if (view === "play" && R && R.cur && !R.cur.answered) { list = desk.querySelectorAll(".answers .opt"); }
       else if (view === "training" && T && !T.outro && T.phase === "ask") {
@@ -5925,7 +6936,7 @@
     var c = view === "play" && R ? R.cur : null, pv = c && !c.answered ? desk.querySelector(".v-play") : null;
     /* (the evidence may have made way for the old size: it has to be back before it is measured; and the
        short names of the jobs, under the words and on the cards, were for the old size too) */
-    if (pv) { pv.classList.remove("no-ev"); pv.classList.remove("opt-ab"); }
+    if (pv) { pv.classList.remove("no-ev"); pv.classList.remove("opt-ab"); pv.classList.remove("tr-close"); }
     var lv = view === "play" ? desk.querySelector(".v-play.lab-ab") : null;
     if (lv) { lv.classList.remove("lab-ab"); }
     fitPips();
@@ -5946,14 +6957,18 @@
       sceneSettle();
       return;
     }
+    app.classList.remove("tr-small");
     app.style.removeProperty("--insp");
     fitInspector();
     tagFit();
     if (c) {
       var v = desk.querySelector(".v-play");
-      if (v) { v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("cb-up"); v.classList.remove("bare"); }
+      if (v) { v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("cb-up"); v.classList.remove("bare"); v.classList.remove("tr-bare"); }
+      var tdk = v ? v.querySelector(".tr-dock.stick") : null;
+      if (tdk) { tdk.classList.remove("stick"); }
       app.classList.remove("terse");
       if (SC && SC.tier !== sceneLay()) { dropScene(); }
+      if (c.tr) { trPack(false); }
       fitPlay();
       sceneAsk();
       sceneResize();
@@ -6049,6 +7064,7 @@
     cases: function () { return casesForTest(); },
     finale: function (id) { var c = caseById(String(id || "").toLowerCase()); if (!c || !caseState(c).open) { return false; } knock(c.id, { replay: true }); return true; },
     hint: function () {
+      if (view === "play" && R && R.cur && !R.cur.answered && R.cur.tr) { return trHint(R.cur); }
       if (view === "play" && R && R.cur && !R.cur.answered) { return '[data-k="' + selEsc(R.cur.q.answer) + '"]'; }
       if (view === "training" && T) { return trainHint(); }
       return "[data-primary]";
@@ -6059,15 +7075,52 @@
       var c = view === "play" && R ? R.cur : null, q = null;
       if (!c) { return null; }
       try { q = JSON.parse(JSON.stringify(c.q)); } catch (e) { q = null; }
-      return q ? { q: q, of: R.file.questions.length, drill: !!(R.file.nounDrill || R.file.verbDrill), verbs: !!R.file.verbDrill } : null;
+      return q ? { q: q, of: R.file.questions.length, drill: !!(R.file.nounDrill || R.file.verbDrill), verbs: !!R.file.verbDrill, tr: !!c.tr, la: !!(c.tr && c.tr.la) } : null;
     },
     wrong: function () {
       var c = view === "play" && R ? R.cur : null;
       if (!c || c.answered) { return null; }
+      if (c.tr) { return trWrongSel(c); }
       for (var i = 0; i < c.opts.length; i++) {
         if (c.opts[i].k !== c.q.answer && !c.out[c.opts[i].k]) { return '[data-k="' + selEsc(c.opts[i].k) + '"]'; }
       }
       return null;
+    },
+    /* (2.8) a tile question: its tiles and line as the game has them, the game's own judge of a line of tile
+       texts, and the right tile texts in the order of the answer */
+    tr: function () {
+      var c = view === "play" && R ? R.cur : null, tr = c && c.tr;
+      if (!tr) { return null; }
+      return {
+        la: tr.la, checks: tr.checks, firstOk: tr.firstOk, how: tr.how, slip: tr.res ? tr.res.slip || "" : "", answered: !!c.answered,
+        tiles: tr.tiles.map(function (t, id) { return { id: id, t: t.t, right: t.right >= 0, decoy: t.decoy >= 0, out: t.out }; }),
+        line: tr.line.map(function (id) { return tr.tiles[id].t; }),
+        right: tr.tiles.filter(function (t) { return t.right >= 0; }).map(function (t) { return t.t; }),
+        rows: tr.rows ? tr.rows.map(function (r) { return r.slice(); }) : null,
+        /* the rows of the tray as they stand on the screen (tiles one above another, measured) */
+        trayRows: (function () {
+          var tops = [];
+          Array.prototype.forEach.call(desk.querySelectorAll(".tr-tray .tr-slot"), function (sl) { if (sl.getClientRects().length) { var t = Math.round(sl.getBoundingClientRect().top); if (tops.indexOf(t) < 0) { tops.push(t); } } });
+          return tops.length;
+        })()
+      };
+    },
+    judge: function (texts) { var c = view === "play" && R ? R.cur : null; return c && c.tr ? trJudgeQ(c.q, arr(texts).slice()) : null; },
+    /* (2.8) a round of one file that starts with the question named (for tests) */
+    play: function (fileId, qid) {
+      var f = fileById(String(fileId || "")), q = null, i;
+      if (!f || busy) { return false; }
+      for (i = 0; i < f.questions.length; i++) { if (f.questions[i].id === qid) { q = f.questions[i]; } }
+      if (qid && !q) { return false; }
+      startRound(f);
+      if (q && R.order[0] !== q) {
+        R.order.splice(R.order.indexOf(q), 1);
+        R.order.unshift(q);
+        R.queue = R.order.map(function (x) { return { q: x, retry: false }; });
+        R.cur = null;
+        showQuestion(false);
+      }
+      return true;
     }
   };
 

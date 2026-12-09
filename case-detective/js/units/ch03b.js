@@ -110,7 +110,7 @@
         { mood: "point", show: "chart", chart: "d2",
           say: "Latin has partners too: a <b>describing word</b> and its noun. They always match in <b>gender</b>, <b>case</b> and <b>number</b>. Look for <i>magnus</i> in this chart." },
         { mood: "think",
-          say: "Watch out for <i>agricola</i>, <i>nauta</i> and <i>poēta</i>. They end in -a, like <i>puella</i>, but a farmer, a sailor and a poet are men. Their partners are <b>masculine</b>: <i>agricola magnus</i>." },
+          say: "Watch out for <i>agricola</i>, <i>nauta</i> and <i>poēta</i>. They end in -a, like <i>puella</i>, but in Rome, farmers, sailors and poets were men. Their partners are <b>masculine</b>: <i>agricola magnus</i>." },
         { mood: "point", show: "recap",
           say: "So partners do not always share an ending. In <i>agricolam magnum</i> both words are accusative, singular and masculine. Different letters, perfect match!" },
         { mood: "search", say: "Let’s give every word its true partner. If you get stuck, tap <b>Ask the Inspector</b>." }
@@ -118,7 +118,7 @@
       recap: {
         kind: "questions",
         items: [
-          { k: "nom", text: "agricola magnus: a farmer is a man, so his partner is masculine." },
+          { k: "nom", text: "agricola magnus: in Rome, farmers were men, so masculine." },
           { k: "acc", text: "agricolam magnum: the same case and number, not the same ending." },
           { k: "gen", text: "nautārum Rōmānōrum: a masculine partner never ends in -ārum." }
         ]
@@ -130,27 +130,27 @@
           translation: "The <b>Roman</b> sailor loves roses.",
           options: forms(["Rōmānus", "Rōmāna", "Rōmānum", "Rōmānī"]), answer: "Rōmānus",
           whyNot: {
-            "Rōmāna": "<i>Rōmāna</i> is feminine. <i>Nauta</i> ends in -a, but a sailor is a man, so his partner is masculine.",
+            "Rōmāna": "<i>Rōmāna</i> is feminine. <i>Nauta</i> ends in -a, but in Rome, sailors were men: masculine.",
             "Rōmānum": "<i>Rōmānum</i> would go with a sailor who <b>gets</b> the action. This sailor does the loving: he is the subject.",
             "Rōmānī": "<i>Rōmānī</i> would go with <b>more than one</b> sailor, <i>nautae</i>. <i>Amat</i> ends in -t: one sailor loves."
           },
           clues: [
-            { say: "<i>Nauta</i> ends in -a, like <i>puella</i>. But a sailor is a man, so his partner is <b>masculine</b>. Not <b>-a</b>.", eliminates: "Rōmāna" },
+            { say: "<i>Nauta</i> ends in -a, like <i>puella</i>. But in Rome, sailors were men, so its partner is <b>masculine</b>. Not <b>-a</b>.", eliminates: "Rōmāna" },
             { say: "The verb is <b>amat</b>: just one sailor loves. So his partner is singular, not <b>-ī</b>.", eliminates: "Rōmānī" }
           ],
-          why: "The sailor does the loving: nominative and singular. A sailor is a man, so masculine too. His partner is <b>Rōmānus</b>: <i>nauta Rōmānus</i>." },
+          why: "The sailor does the loving: nominative, singular, masculine. In Rome, sailors were men. His partner is <b>Rōmānus</b>: <i>nauta Rōmānus</i>." },
         { id: "c3-agr-2", type: "choice", shuffle: true, gap: true,
           prompt: "“The woman praises the <u>great</u> farmer.” Which form is “great”?",
           words: [n("Fēmina", "nom", "fēmina"), n("agricolam", "acc", "agricola"), T(n("magnum", "acc", "magnus", { tag: "describes agricolam" })), P(v("laudat", "laudō", "praises"), ".")],
           translation: "The woman praises the <b>great</b> farmer.",
           options: forms(["magnum", "magnam", "magnus", "magnōs"]), answer: "magnum",
           whyNot: {
-            "magnam": "<i>Magnam</i> matches the -am of <i>agricolam</i>, but it is feminine. A farmer is a man, so his partner is masculine.",
+            "magnam": "<i>Magnam</i> matches the -am of <i>agricolam</i>, but it is feminine. In Rome, farmers were men: masculine.",
             "magnus": "<i>Magnus</i> is the subject form. The woman does the praising here, and the farmer gets the praise.",
             "magnōs": "<i>Magnōs</i> would go with <b>more than one</b> farmer, <i>agricolās</i>. The woman praises one farmer."
           },
           clues: [
-            { say: "A farmer is a man: <b>masculine</b>. A masculine partner does not end in <b>-am</b>, even next to <i>agricolam</i>.", eliminates: "magnam" },
+            { say: "In Rome, farmers were men: <b>masculine</b>. A masculine partner does not end in <b>-am</b>, even next to <i>agricolam</i>.", eliminates: "magnam" },
             { say: "Who does the praising? <i>Fēmina</i>. The farmer gets the praise, so his partner is not the subject form in <b>-us</b>.", eliminates: "magnus" }
           ],
           why: "The farmer gets the praise: accusative, singular, masculine. So his partner is <b>magnum</b>: <i>agricolam magnum</i>. Same case, number and gender, but not the same ending!" },
@@ -205,12 +205,12 @@
           translation: "The woman praises the <b>Roman</b> sailors’ roses.",
           options: forms(["Rōmānōrum", "Rōmānārum", "Rōmānīs", "Rōmānōs"]), answer: "Rōmānōrum",
           whyNot: {
-            "Rōmānārum": "<i>Rōmānārum</i> matches the -ārum of <i>nautārum</i>, but it is feminine. Sailors are men: masculine.",
+            "Rōmānārum": "<i>Rōmānārum</i> matches the -ārum of <i>nautārum</i>, but it is feminine. In Rome, sailors were men.",
             "Rōmānīs": "<i>Rōmānīs</i> means “to” or “by, with, from” the Roman …s. Praising is not giving, and no <i>in</i> or <i>dē</i> comes first.",
             "Rōmānōs": "<i>Rōmānōs</i> would go with sailors who <b>get</b> the action. The woman praises the roses. The sailors own them."
           },
           clues: [
-            { say: "Sailors are men: <b>masculine</b>. A masculine partner never ends in <b>-ārum</b>.", eliminates: "Rōmānārum" },
+            { say: "In Rome, sailors were men: <b>masculine</b>. A masculine partner never ends in <b>-ārum</b>.", eliminates: "Rōmānārum" },
             { say: "The roses, <i>rosās</i>, get the praise. So the sailors’ partner does not end in <b>-ōs</b>.", eliminates: "Rōmānōs" }
           ],
           why: "<i>Nautārum</i> tells whose roses: genitive, plural, masculine. So its partner is <b>Rōmānōrum</b>: <i>nautārum Rōmānōrum</i>. The endings differ, but the partners match." },
@@ -220,7 +220,7 @@
           translation: "We do not give the <b>greedy</b> farmer money.",
           options: forms(["avārō", "avārae", "avārī", "avārum"]), answer: "avārō",
           whyNot: {
-            "avārae": "<i>Avārae</i> matches the -ae of <i>Agricolae</i>, but it is feminine. A farmer is a man: masculine.",
+            "avārae": "<i>Avārae</i> matches the -ae of <i>Agricolae</i>, but it is feminine. In Rome, farmers were men.",
             "avārī": "<i>Avārī</i> would mean “of the greedy …”, or “the greedy …s” as subject. Here the farmer is the receiver.",
             "avārum": "<i>Avārum</i> would go with a word that <b>gets</b> the action. The thing given (or not!) is the money, <i>pecūniam</i>."
           },
@@ -250,12 +250,12 @@
           translation: "<b>Many</b> sailors praise the poet.",
           options: forms(["multī", "multae", "multōs", "multīs"]), answer: "multī",
           whyNot: {
-            "multae": "<i>Multae</i> matches the -ae of <i>Nautae</i>, but it is feminine. Sailors are men: masculine.",
+            "multae": "<i>Multae</i> matches the -ae of <i>Nautae</i>, but it is feminine. In Rome, sailors were men.",
             "multōs": "<i>Multōs</i> would go with sailors who <b>get</b> the action. These sailors do the praising.",
             "multīs": "<i>Multīs</i> means “to many” or “by, with, from many”. Nothing is given here. The sailors do the praising."
           },
           clues: [
-            { say: "Sailors are men: <b>masculine</b>. So their partner does not end in <b>-ae</b>, even next to <i>Nautae</i>.", eliminates: "multae" },
+            { say: "In Rome, sailors were men: <b>masculine</b>. So their partner does not end in <b>-ae</b>, even next to <i>Nautae</i>.", eliminates: "multae" },
             { say: "The verb is lauda<b>nt</b>: the sailors do the praising. <b>-ōs</b> is for the partner of a word that gets the action.", eliminates: "multōs" }
           ],
           why: "The sailors do the praising: nominative, plural, masculine. So their partner is <b>multī</b>: <i>nautae multī</i>. Two different endings, one perfect match." },

@@ -3,7 +3,7 @@
  * Data only: this file sets window.CD_VERBS and has no other effect. Do not edit it by hand: it is written by a
  * build script from the vocabulary file of the build (wheelock-vocabulary-by-chapter.json) and a short list of
  * overrides, each with its reason (the short a of dō, the irregular and defective verbs, the semi-deponents,
- * the short imperatives, the split of (re)maneō and (cog)nōscō, the glosses of chapters 1 to 5, the verbs
+ * the short imperatives, the split of (re)maneō and (cog)nōscō, the glosses of chapters 1 to 6, the verbs
  * never drilled). The forms are not stored here: js/verbdrill.js makes them from the principal parts, and its
  * tests hold them against the charts of the reference (section 7) and a reviewed list of every form a ready
  * chapter may ask.
@@ -11,7 +11,7 @@
  * Shape: { source, persons, verbs: [ { id, chapter, grade, entry, headword, parts, conj, voice, meaning, gloss,
  *   glossReviewed, en: { v, s, ing }, note?, special?, forms?, idioms?, splitFrom? } ] }
  * conj: 1, 2, 3, 3-io, 4, irregular, defective. voice: active, deponent, semi-deponent, passive.
- * gloss: the English verb the drill's prompts use (reviewed by hand for chapters 1 to 5; by rule after that).
+ * gloss: the English verb the drill's prompts use (reviewed by hand for chapters 1 to 6; by rule after that).
  * forms: single cells that the rule does not give (dō: dās, dā). special: points the drill must know.
  * Counts: 247 verbs (1: 66, 2: 45, 3: 80, 4: 13, irregular: 20, 3-io: 19, defective: 4); voice active: 222, semi-deponent: 3, passive: 1, deponent: 21; by grade 6: 36, 7: 38, 8: 56, 9: 117.
  */
@@ -42,8 +42,8 @@ window.CD_VERBS = {
 {"id":"ch05-maneo","chapter":5,"grade":6,"entry":"maneō, manēre, mānsī, mānsum","headword":"maneō","parts":["maneō","manēre","mānsī","mānsum"],"conj":"2","voice":"active","meaning":"remain, stay, stay behind, abide, continue","gloss":"remain","glossReviewed":true,"en":{"v":"remain","s":"remains","ing":"remaining"},"splitFrom":"(re)maneō, (re)manēre, (re)mānsī, (re)mānsum"},
 {"id":"ch05-remaneo","chapter":5,"grade":6,"entry":"remaneō, remanēre, remānsī, remānsum","headword":"remaneō","parts":["remaneō","remanēre","remānsī","remānsum"],"conj":"2","voice":"active","meaning":"remain, stay, stay behind, abide, continue","gloss":"stay","glossReviewed":true,"en":{"v":"stay","s":"stays","ing":"staying"},"splitFrom":"(re)maneō, (re)manēre, (re)mānsī, (re)mānsum"},
 {"id":"ch05-supero","chapter":5,"grade":6,"entry":"superō, superāre, superāvī, superātum","headword":"superō","parts":["superō","superāre","superāvī","superātum"],"conj":"1","voice":"active","meaning":"be above, have the upper hand, surpass; overcome, conquer","gloss":"overcome","glossReviewed":true,"en":{"v":"overcome","s":"overcomes","ing":"overcoming"}},
-{"id":"ch06-possum","chapter":6,"grade":6,"entry":"possum, posse, potuī","headword":"possum","parts":["possum","posse","potuī"],"conj":"irregular","voice":"active","meaning":"be able, can, could, have power","gloss":"be able","glossReviewed":false,"en":{"v":"be able","s":"is able","ing":"being able"},"special":["compound-of:sum","no-4th"]},
-{"id":"ch06-tolero","chapter":6,"grade":6,"entry":"tolerō, tolerāre, tolerāvī, tolerātum","headword":"tolerō","parts":["tolerō","tolerāre","tolerāvī","tolerātum"],"conj":"1","voice":"active","meaning":"bear, endure","gloss":"bear","glossReviewed":false,"en":{"v":"bear","s":"bears","ing":"bearing"}},
+{"id":"ch06-possum","chapter":6,"grade":6,"entry":"possum, posse, potuī","headword":"possum","parts":["possum","posse","potuī"],"conj":"irregular","voice":"active","meaning":"be able, can, could, have power","gloss":"be able","glossReviewed":true,"en":{"v":"be able","s":"is able","ing":"being able"},"special":["compound-of:sum","no-4th"]},
+{"id":"ch06-tolero","chapter":6,"grade":6,"entry":"tolerō, tolerāre, tolerāvī, tolerātum","headword":"tolerō","parts":["tolerō","tolerāre","tolerāvī","tolerātum"],"conj":"1","voice":"active","meaning":"bear, endure","gloss":"bear","glossReviewed":true,"en":{"v":"bear","s":"bears","ing":"bearing"}},
 {"id":"ch07-audeo","chapter":7,"grade":6,"entry":"audeō, audēre, ausus sum","headword":"audeō","parts":["audeō","audēre","ausus sum"],"conj":"2","voice":"semi-deponent","meaning":"dare","gloss":"dare","glossReviewed":false,"en":{"v":"dare","s":"dares","ing":"daring"}},
 {"id":"ch07-neco","chapter":7,"grade":6,"entry":"necō, necāre, necāvī, necātum","headword":"necō","parts":["necō","necāre","necāvī","necātum"],"conj":"1","voice":"active","meaning":"murder, kill","gloss":"murder","glossReviewed":false,"en":{"v":"murder","s":"murders","ing":"murdering"},"special":["drill:no"]},
 {"id":"ch08-ago","chapter":8,"grade":6,"entry":"agō, agere, ēgī, āctum","headword":"agō","parts":["agō","agere","ēgī","āctum"],"conj":"3","voice":"active","meaning":"drive, lead, do, act; pass, spend (life or time)","gloss":"drive","glossReviewed":false,"en":{"v":"drive","s":"drives","ing":"driving"},"idioms":["grātiās agere"]},

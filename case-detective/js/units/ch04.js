@@ -27,7 +27,8 @@
  *   ]
  * }
  * No charts here: the Notebook's charts of chapter 4 (dōnum and cōnsilium; magnus, magna, magnum in three
- * genders; the present of sum) are drawn by the game. A briefing line may point there (point: "notebook"); no
+ * genders; the present of sum) are drawn by the game. A briefing line may point there (point: "notebook"; (2.8)
+ * with chart: the id of the chart it speaks of in js/charts-cd.js, so that the Notebook opens at it); no
  * beat has show: "chart". The "Every noun" file (c4-nouns) and the "Every verb" file (c4-verbs) are made by the
  * game, after these.
  *
@@ -295,7 +296,7 @@
       briefing: [
         { mood: "wave",
           say: "New chapter, new suspects: the <b>neuter</b> nouns. <i>Dōnum</i>, “gift”, is their model, and <i>cōnsilium</i>, “plan”, goes the same way. Neuter means “neither”: not masculine, not feminine." },
-        { mood: "point", point: "notebook",
+        { mood: "point", point: "notebook", chart: "c04-donum-consilium",
           say: "Most of their endings are the ones of <i>amīcus</i>: <i>dōnī</i>, <i>dōnō</i>, <i>dōnōrum</i>, <i>dōnīs</i>. The chart of <i>dōnum</i> and <i>cōnsilium</i> is in your <b>Notebook</b>." },
         { mood: "think",
           say: "Rule one: a neuter’s subject and its direct object look the same. <i>Dōnum</i> can be either, and so can the plural. The verb and the other words decide." },
@@ -671,7 +672,7 @@
       briefing: [
         { mood: "wave",
           say: "Describing words now have three genders: <i>magnus</i> with a masculine noun like <i>vir</i>, <i>magna</i> with a feminine one like <i>puella</i>, and <i>magnum</i> with a neuter one like <i>dōnum</i>." },
-        { mood: "point", point: "notebook",
+        { mood: "point", point: "notebook", chart: "c04-magnus",
           say: "The whole chart of <i>magnus, magna, magnum</i> is in your <b>Notebook</b>. Its neuter goes just like <i>dōnum</i>: <i>magnum</i>, and <i>magna</i> in the plural." },
         { mood: "think", show: "recap",
           say: "A describing word takes the gender, the number and the case of its noun: <i>vir bonus</i>, <i>puella bona</i>, <i>dōnum bonum</i>." },
@@ -826,7 +827,7 @@
           translation: "The poet’s advice is <b>kind</b>.",
           options: forms(["hūmānum", "hūmānus", "hūmāna", "hūmānae"]), answer: "hūmānum",
           whyNot: {
-            "hūmānus": "<i>Hūmānus</i> would match <i>poēta</i>, a man.",
+            "hūmānus": "<i>Hūmānus</i> would match <i>poēta</i>: in Rome, poets were men.",
             "hūmāna": "<i>Hūmāna</i> is feminine, or neuter plural.",
             "hūmānae": "<i>Hūmānae</i> matches <i>poētae</i>, not the advice."
           },

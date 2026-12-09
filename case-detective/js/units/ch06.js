@@ -341,7 +341,7 @@
           { id: "split", kind: "pick", mood: "think", eliminates: "pres.3p",
             say: "Cover <b>pot-</b> at the front. What is left?",
             choices: [{ label: "erunt", correct: true }, { label: "sunt" }],
-            right: "Right: <i>pot</i> + <i>erunt</i>. The present would be <i>possunt</i>: <i>pos</i> + <i>sunt</i>. One suspect ruled out!",
+            right: "Right: <i>pot-</i> + <i>erunt</i>. The present would be <i>possunt</i>: <i>pos-</i> + <i>sunt</i>. One suspect ruled out!",
             wrong: "Look again: after <b>pot-</b> come the letters <i>erunt</i>. <i>Possunt</i>, with <i>sunt</i>, would be the present." },
           { id: "vowel", kind: "pick", mood: "think", eliminates: "impf.3p",
             say: "Now read <i>erunt</i> as a form of <i>sum</i>. Is the letter after <b>er-</b> an a or a u?",

@@ -672,6 +672,9 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .answers.fs .o-lab { font-size: var(--lab-fs, 17px) !important; }
 .answers.probe .o-lab { overflow-wrap: normal; }
 .answers.brk .o-lab, .answers.brk .opt.latin .o-lab { white-space: normal; overflow-wrap: anywhere; }
+/* (2.8) a name of one word with a hyphen in it ("“yoo-woh”") keeps to one line: the net measures it whole, and only at
+   its very last (.brk, above) may it break */
+.o-lab.one { white-space: nowrap; }
 .o-mark { display: none; flex: none; width: 30px; height: 30px; border-radius: 50%; align-items: center; justify-content: center; }
 .o-mark .ic { width: 20px; height: 20px; }
 .n3 .o-mark { position: absolute; right: 5px; top: 5px; width: 26px; height: 26px; }
@@ -730,6 +733,117 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .opt.wake { animation: right-pop .4s cubic-bezier(.2, 1.5, .4, 1); }
 .act-slot.wig { animation: shake .36s; }
 .opt.nope { animation: shake .36s; }
+
+/* (2.8) Say It in English / Say It in Latin: the line of homework paper, the tray of word tiles on the wood (trBox,
+   trDraw, trPack in game.js). The line holds two rows of tiles always, so nothing jumps; a placed tile leaves its
+   dashed slot in the tray, so the other tiles never move. A tile carries no case color. */
+.tr-box { --th: 36px; --tg: 6px; --lp: 6px; --tfs: 16px; display: flex; flex-direction: column; gap: 10px; }
+.tr-box.la { --tfs: 19px; }
+.tr-line {
+  display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: var(--tg); min-height: calc(2 * var(--th) + var(--tg) + 2 * var(--lp) + 4px); padding: var(--lp);
+  border: 2px solid var(--parch-edge); border-radius: 10px; color: var(--ink); box-shadow: 0 3px 0 #4a2f14, 0 6px 12px rgba(20, 10, 4, .3);
+  background-color: var(--parch);
+  background-image: linear-gradient(90deg, transparent 2px, var(--red-lt) 2px, var(--red-lt) 4px, transparent 4px), linear-gradient(rgba(43, 29, 20, .25), rgba(43, 29, 20, .25)), linear-gradient(rgba(43, 29, 20, .25), rgba(43, 29, 20, .25));
+  background-repeat: no-repeat;
+  background-size: 100% 100%, 100% 1px, 100% 1px;
+  background-position: 0 0, 0 calc(var(--lp) + var(--th) + var(--tg) / 2), 0 calc(var(--lp) + 2 * var(--th) + var(--tg) + 2px);
+}
+.tr-empty { align-self: center; padding-left: 6px; color: var(--ink-2); font: italic 600 16px/1.2 var(--f-ui); }
+.tr-tray { display: flex; flex-wrap: wrap; align-content: flex-start; gap: var(--tg); }
+.tr-row { display: flex; flex-wrap: nowrap; gap: var(--tg); width: 100%; }
+.tr-slot { position: relative; display: inline-flex; flex: none; border-radius: 10px; }
+.tr-slot.used { background: rgba(248, 236, 208, .06); }
+.tr-slot.used::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border: 2px dashed rgba(248, 236, 208, .35); border-radius: 10px; }
+.tr-slot.used .tile { visibility: hidden; }
+.tile {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; height: var(--th); margin: 0; padding: 0 9px;
+  border: 2px solid #6b4a22; border-radius: 10px; background: linear-gradient(180deg, #fffaf0, #f3e5c0); color: var(--ink);
+  font: 800 var(--tfs)/1.15 var(--f-ui); white-space: nowrap; box-shadow: 0 3px 0 #4a2f14; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.tile.la { font: 700 var(--tfs)/1.15 var(--f-serif); }
+.tile:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #4a2f14; }
+.tile:focus-visible { outline: 3px solid var(--brass-lt); outline-offset: 2px; }
+/* the Latin's final mark after the last tile, as plain ink (it takes no room: the rows stay as the files were measured) */
+.tile[data-mark]::after { content: attr(data-mark); position: absolute; left: 100%; bottom: 7px; padding-left: 1px; color: var(--ink); font: 800 18px/1 var(--f-ui); }
+.tile.la[data-mark]::after { font: 700 20px/1 var(--f-serif); }
+.tile .t-stamp { display: none; }
+/* marks after a wrong check: a decoy gets a red dashed ring and one shake; a right tile out of place a brass one */
+.tile.slip::before, .tile.moved::before { content: ""; position: absolute; top: -5px; right: -5px; bottom: -5px; left: -5px; border-radius: 13px; border: 3px dashed var(--red); pointer-events: none; }
+.tile.slip { animation: shake .36s; }
+.tile.moved::before { border-color: var(--brass-dk); }
+.tr-gap { flex: none; width: 54px; height: var(--th); border: 2px dashed var(--red); border-radius: 10px; background: rgba(179, 32, 42, .06); }
+/* ruled out by a clue: dashed, struck through, a small seal, not tappable; the slot keeps its size */
+.tile.out { cursor: default; background: #e6dcc6; box-shadow: none; border-color: #8f7a58; border-style: dashed; }
+.tile.out .t-x { color: #645649; text-decoration: line-through; text-decoration-thickness: 2px; }
+/* (2.8) the seal: a red ring with a cross in the tile's top-right corner, inside the tile, over as little of the word
+   as it can be (a screen reader hears its words, "Ruled out", which are not drawn). It lands from that corner, so it
+   never stands out of its tile, not even for a moment: never over another tile, the line, the row above or the edge
+   of the screen. */
+.tile.out .t-stamp {
+  display: block; position: absolute; z-index: 1; top: -2px; right: -2px; width: 14px; height: 14px; box-sizing: border-box; overflow: hidden;
+  border: 2px solid var(--stamp); border-radius: 50%; background: rgba(255, 250, 240, .92); color: transparent; font: 900 10px/1 var(--f-ui); white-space: nowrap; text-indent: 40px;
+  transform-origin: 100% 0; animation: seal-in .36s cubic-bezier(.2, 1.4, .4, 1) backwards;
+}
+.tile.out .t-stamp::before, .tile.out .t-stamp::after { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 2px; margin: -1px 0 0 -4px; border-radius: 1px; background: var(--stamp); transform: rotate(45deg); }
+.tile.out .t-stamp::after { transform: rotate(-45deg); }
+@keyframes seal-in { 0% { opacity: 0; transform: scale(2); } 60% { opacity: 1; transform: scale(.9); } 100% { opacity: 1; transform: scale(1); } }
+.tile.out.thud { animation: thud .3s .12s; }
+.tile:disabled:not(.out) { cursor: default; }
+.tile.fly { transition: transform .16s cubic-bezier(.2, .8, .2, 1); }
+.tile.nope { animation: shake .36s; }
+.tile.back { animation: right-pop .3s cubic-bezier(.2, 1.5, .4, 1); }
+/* where a row count measured on the screen is more than the files were measured for (a zoom, a fallback font): the
+   type one step down, then another */
+.v-play.tr-fs1 .tr-box { --tfs: 15px; }
+.v-play.tr-fs2 .tr-box { --tfs: 14px; }
+.v-play.tr-fs1 .tr-box.la { --tfs: 18px; }
+.v-play.tr-fs2 .tr-box.la { --tfs: 17px; }
+/* the bar: [Ask the Inspector] [Check] (Check comes first for the keyboard: the tab order is the line, the tray, Check,
+   the clue button) */
+.tr-dock .tr-check { order: 2; flex: none; min-height: 46px; padding: 6px 22px; }
+.tr-dock .clue-btn { order: 1; }
+.tr-dock .gloss-hint { order: 0; }
+.tr-check:disabled { opacity: .55; box-shadow: 0 2px 0 #7a4e10; }
+/* (2.8) a tile question on a narrow screen still too short for it (a clue out; on the smallest phones, a tray
+   of three rows), after "bare" (fitPlay: "tr-bare"): the strip that holds the sentence lets go of its Evidence tag and
+   of its padding (the sentence stays); where the page still scrolls before the answer, the bar stays on the screen
+   (.stick, as after the answer, with the answered bar's closer padding) */
+.v-play.tr-bare .scroll-wrap { padding-top: 0; padding-bottom: 0; }
+.v-play.tr-bare .scroll-wrap > .ev-tag { display: none; }
+.v-play.tr-bare .scroll { padding-top: 0; padding-bottom: 0; }
+.tr-dock.stick { padding-top: 6px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+/* (2.8) after the answer, where the page is too long, the case note of a tile question lets go of its copy of the
+   answer (trimAnswered's "tr-dup"): the strip above shows the same English, its other right orders and the Latin */
+.v-play.tr-dup .tr-sheet .sh-ans, .v-play.tr-dup .tr-sheet .sh-also { display: none; }
+/* (2.8) and then a sentence of three rows closes up its words as on the smallest phones (.s-close, css2-media.css;
+   fitPlay's "tr-close"), and its row takes the strip's side padding and 2 px of each side margin (the paper's rolls
+   stay where they were beside the words, on the screen); layoutScroll keeps that only where it saves a row */
+.v-play.tr-close .scroll.s-close { padding-left: 0; padding-right: 0; margin-left: 8px; margin-right: 8px; }
+.v-play.tr-close .scroll.s-close .wu { margin: 0 2px; }
+.v-play.tr-close .scroll.s-close .w-lab, .v-play.tr-close .scroll.s-close .wu.show .w-lab { padding-left: 4px; padding-right: 4px; }
+/* Say It in Latin: the English to translate stands in the strip (the Latin words come with the answer) */
+.tr-strip { line-height: normal; }
+.tr-strip .tr-en { padding: 3px 8px 2px; text-align: center; color: var(--ink); font: 800 19px/1.3 var(--f-ui); }
+.tr-ask.chip { padding: 1px 7px; vertical-align: 2px; font: 900 12px/1.4 var(--f-ui); letter-spacing: .3px; }
+/* after the answer: the tray and the line go; the English (or the Latin) is written out under the strip */
+.answered .tr-box:not(.ghost) { display: none !important; }
+.tr-box.ghost { position: absolute; z-index: 3; margin: 0; pointer-events: none; animation: glide .32s cubic-bezier(.2, .8, .2, 1) backwards, ghost-out .26s ease .24s forwards; }
+.s-also { margin: 2px 14px 0; text-align: center; color: var(--cream-2); font: 600 14px/1.3 var(--f-ui); animation: lab-in .32s ease .2s backwards; }
+/* (2.8) the first "Also right" line ends with a small button for the others ("3 more"); they open in place under it, and
+   its arrow turns down. It is 24 px tall, its margins taken from the line, so the line keeps its height. */
+.s-more { display: inline-flex; align-items: center; gap: 1px; min-height: 24px; margin: -3px 0 -3px 4px; padding: 0 3px 0 9px; vertical-align: middle; border: 1.5px solid rgba(248, 236, 208, .55); border-radius: 12px; background: transparent; color: var(--cream); font: 700 14px/1 var(--f-ui); white-space: nowrap; cursor: pointer; }
+.s-more:hover { border-color: var(--cream); }
+.s-more .s-more-ar { width: 16px; height: 16px; transition: transform .15s ease; }
+.s-more[aria-expanded="true"] .s-more-ar { transform: rotate(90deg); }
+.tr-sheet .sh-first { margin-top: 8px; font-size: 16px; line-height: 1.35; }
+.tr-sheet .sh-first s { color: var(--red-dk); text-decoration-thickness: 2px; }
+.tr-sheet .sh-wn, .app.compact .tr-sheet .sh-wn { display: block; }
+.tr-sheet .sh-ans { display: block; font-size: 16px; line-height: 1.35; }
+.tr-sheet .sh-ans > b { font-size: 16px; }
+.tr-sheet .sh-also { margin-top: 2px; color: var(--ink-2); font-size: 15px; line-height: 1.3; }
+.tr-sheet .sh-usual { margin-top: 6px; font-size: 15.5px; line-height: 1.35; }
+.miss-mine { margin-top: 6px; line-height: 1.35; }
+.tr-miss .miss-q.tr-en { font: 800 19px/1.3 var(--f-ui); }
 
 /* the bar at the bottom of a question: the word tip, and "Ask the Inspector" */
 .play-dock { align-items: center; min-height: 48px; }
@@ -905,6 +1019,29 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
    keeps its stamp, which takes no room there), and each row is as tall as its own words need */
 .app.compact .dense3.is-choice .answers { grid-auto-rows: auto; row-gap: 6px; }
 .app.compact .dense3 .answers .opt.out:not(.has-pic) .o-stamp { display: none; }
+/* (2.8) the last step for a sentence on a phone wider than the smallest ("w-close"), and for a tile question's sentence
+   on a laptop: its words close up as they do on the smallest phones (.s-close, css2-media.css), and layoutScroll
+   keeps that only where it saves a row */
+.app.compact .w-close .scroll.s-close .wu, .v-play.tr.w-close .scroll.s-close .wu { margin: 0 2px; }
+.app.compact .w-close .scroll.s-close .w-lab, .app.compact .w-close .scroll.s-close .wu.show .w-lab,
+.v-play.tr.w-close .scroll.s-close .w-lab, .v-play.tr.w-close .scroll.s-close .wu.show .w-lab { padding-left: 4px; padding-right: 4px; }
+/* (2.8) the lines of a tile question's note close up with the others: its first English, and the usual order */
+.app.compact .dense .tr-sheet .sh-first { margin-top: 5px; }
+.app.compact .dense .tr-sheet .sh-usual { margin-top: 4px; }
+.app.compact .dense2 .tr-sheet .sh-first, .app.compact .dense2 .tr-sheet .sh-usual { line-height: 21px; }
+/* (2.8) where a tile question's answer is still too long after all that (trimAnswered): the strip lets go of its
+   Evidence tag and of its padding, as before the answer, and on a phone the pieces stand a little closer ("tr-bare");
+   on a laptop his bubble lets go of the question he asked, now done ("tr-noq"); on a phone he sits smaller beside his
+   verdict, his mark at his side ("tr-insp"), and last his own line leaves the note's head ("tr-say"; the verdict
+   stays) */
+.v-play.tr-bare.answered .scroll-wrap { padding-top: 0; padding-bottom: 0; }
+.v-play.tr-bare.answered .scroll { padding-top: 1px; padding-bottom: 1px; }
+.app.compact .v-play.tr-bare.answered { gap: 4px; }
+.app.compact .v-play.tr-bare .tr-sheet { padding-top: 4px; padding-bottom: 5px; }
+.app.tr-noq .b-text .b-q { display: none; }
+.app.compact .sheet.tr-insp .sh-insp { width: 50px; height: 50px; }
+.app.compact .sheet.tr-insp .sh-ic { left: 27px; top: 26px; width: 24px; height: 24px; }
+.app.compact .sheet.tr-say .sh-say { display: none; }
 /* a second look with a clue out, on a screen with no room to spare: the question alone stays in the bubble */
 .app.terse .b-text .b-lead { display: none; }
 /* (and the gap under that line goes with it) */
@@ -1189,6 +1326,14 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .sg-ex { font-size: 15px; line-height: 1.25; }
 .sg-ex i { font-size: 19px; font-weight: 700; }
 .sg-end { font: 700 16px/1.3 var(--f-serif); }
+/* (2.8) five cards or more (chapter 1's sounds: .many), where the briefing's recap closes ranks (.bf-rc: a phone too
+   short for the recap): each card stands its sign beside its first line, with its example under both, and the cards
+   stand closer (the briefing then fits at 360x640; at 320x568 it does but while he says his longest line) */
+.bf-rc .rc-signs.many { gap: 5px; }
+.bf-rc .rc-signs.many .sg-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 7px; row-gap: 2px; align-items: center; padding: 4px 8px 5px; border-top-width: 4px; }
+.bf-rc .rc-signs.many .sg-big { grid-column: 1; grid-row: 1; }
+.bf-rc .rc-signs.many .sg-t { grid-column: 2; grid-row: 1; }
+.bf-rc .rc-signs.many .sg-ex, .bf-rc .rc-signs.many .sg-end { grid-column: 1 / -1; }
 /* the Notebook: the charts of verbs and adjectives (Row the Endings' charts), and All verbs */
 .nb-rc .rc-sub { margin: -2px 0 4px; color: var(--ink-2); line-height: 1.35; }
 .nb-rc .rc-entry { margin-bottom: 8px; font: 500 19px/1.3 var(--f-serif); }
@@ -1248,8 +1393,9 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .v-play .vchart tr.vc-cut-b th, .v-play .vchart tr.vc-cut-b td { border-bottom: 2px dotted rgba(138, 106, 48, .75); }
 /* (2.6.1) last of all there, a ruled-out card without a picture lets go of its stamp (fitPlay, "vc-nostamp") */
 .v-play.vc-nostamp .answers .opt.out:not(.has-pic) .o-stamp { display: none; }
-/* (2.6.1) an answered question of the "Every verb" file whose note still runs under the Next bar (trimAnswered):
-   the question goes from the note, then the cards that were neither picked nor right leave the desk */
+/* (2.6.1) an answered question of the "Every verb" file (2.8: or of chapter 1's Sounds and Letters) whose note still
+   runs under the Next bar (trimAnswered): the question goes from the note, then the cards that were neither picked
+   nor right leave the desk */
 .v-play .sheet.no-q .sh-q { display: none; }
 .v-play.ans-few .answers .opt:not(.right):not(.wrong) { display: none; }
 /* (2.6) the Evidence tag sits on the chart's top-left corner: the caption keeps clear of it */
@@ -1289,6 +1435,9 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .tight .cn-text { line-height: 1.3; }
 .tight .play-dock { min-height: 44px; }
 .tight .clue-btn { min-height: 44px; }
+/* (2.8) a tile question: tiles 32 px high, rows 4 px apart, the line's padding 4 px (the widths stay as measured) */
+.tight .tr-box { --th: 32px; --tg: 4px; --lp: 4px; gap: 7px; }
+.tight .tr-dock .tr-check { min-height: 44px; }
 
 /* ----------------------------------------------------------- small phones */
 @media (max-width: 345px) {
@@ -2026,6 +2175,13 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .app.brief-small .bubble { padding: 10px 11px 7px; }
   .app.brief-small .b-text { line-height: 20px; }
   .app.brief-small .v-brief .dock.stick { padding-top: 4px; padding-bottom: calc(7px + env(safe-area-inset-bottom)); }
+  /* (2.8) the same small step for a tile question on a phone held upright, before the answer, where the page still
+     scrolls after every other step (game.js fitPlay: "tr-small"): he gets smaller and the lines of his bubble stand
+     closer, so that the bar with Check stays in reach with his longest line about a slip. The type keeps its 16 px. */
+  .app.tr-small { --insp: 64px; }
+  .app.tr-small .bubble-wrap { padding: 9px 0 6px; }
+  .app.tr-small .bubble { padding: 10px 11px 7px; }
+  .app.tr-small .b-text { line-height: 20px; }
 }
 @media (min-width: 600px) {
   .bf-card { padding: 16px; }
@@ -2055,6 +2211,7 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .bf-lesson { gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .tile.fly, .tile.slip, .tile.nope, .tile.back, .tile.out.thud { animation: none !important; transition: none !important; }
   /* no transition at all, rather than a very short one: a short one still makes every change of size
      arrive one frame late, and the game measures the page right after it changes it */
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
@@ -2079,6 +2236,17 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 }
 @media (min-width: 900px) {
   .av-chs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 28px; }
+}
+/* (2.8) the tap-a-word hint is not in the bar of a tile question on a narrow screen */
+@media (max-width: 599.98px) {
+  .tr-dock .gloss-hint { display: none; }
+  /* the bar holds both buttons: "Ask the Inspector" gives way (two lines at most) before Check is pushed off */
+  .tr-dock .clue-btn { flex: 0 1 auto; min-width: 0; margin-left: 0; white-space: normal; line-height: 1.1; }
+  .tr-dock .tr-check { margin-left: auto; }
+}
+@media (max-width: 374.98px) {
+  .tr-dock .clue-btn .ic { display: none; }
+  .tr-dock .tr-check { padding-left: 16px; padding-right: 16px; }
 }
 /* ---------------------------------------------------------------- players */
 /* The screens of js/players.js, which the games of the site share: the start screen (who is on the case),

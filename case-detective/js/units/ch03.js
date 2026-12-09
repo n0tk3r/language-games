@@ -207,13 +207,13 @@
           translation: "The poet praises the <b>great</b> farmers.",
           options: forms(["magnōs", "magnās", "magnī", "magnōrum"]), answer: "magnōs",
           whyNot: {
-            "magnās": "<i>Magnās</i> is feminine. A farmer is a man, so the describing word takes the masculine <b>-ōs</b>.",
+            "magnās": "<i>Magnās</i> is feminine. In Rome, farmers were men, so it takes the masculine <b>-ōs</b>.",
             "magnī": "<i>Magnī</i> would go with farmers who <b>do</b> something. These farmers get the praise.",
             "magnōrum": "<i>Magnōrum</i> means “of the great …s”. Nobody owns anything here. The farmers get the praise."
           },
           clues: [
             { say: "The farmers <b>get</b> the praise, so the describing word must be accusative too. <b>-ī</b> is not an accusative ending.", eliminates: "magnī" },
-            { say: "<i>Agricola</i> goes like <i>porta</i>, but a farmer is a man: <b>masculine</b>. A masculine describing word does not end in <b>-ās</b>.", eliminates: "magnās" }
+            { say: "<i>Agricola</i> goes like <i>porta</i>, but in Rome, farmers were men. A <b>masculine</b> describing word does not end in <b>-ās</b>.", eliminates: "magnās" }
           ],
           why: "A describing word takes the gender, case and number of its noun, but not always the same ending. <i>Agricolās</i> is masculine, accusative and plural, so it takes <b>magnōs</b>: <i>magnōs agricolās</i>." },
         { id: "c3-end-7", type: "choice", shuffle: true,
