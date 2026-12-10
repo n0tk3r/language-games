@@ -2345,6 +2345,9 @@
             box.classList.add("fs");
           }
         }
+        /* (2.9) and a Latin word too long for its card at the smallest type (on the smallest phone, the
+           longest forms of a verb like dēmōnstrō) gives up the air at the sides of its four cards too */
+        if (box.classList.contains("latin") && box.classList.contains("n4") && labelOver(box, 0)) { box.classList.add("slim"); }
         if (labelOver(box, 0)) { box.classList.add("brk"); }
       }
       /* the marks: where they are by the stylesheet, unless one would lie on a word or squeeze one; then
@@ -5178,6 +5181,18 @@
      sentence, every answer and the clue button. Where a phone is too short for that, things make room
      in this order: the word tip (and a written-out method folds to its strip), the method strip, the
      Inspector's own height, the spacing. */
+  /* (2.9) the number of lines an element's words take (lines whose tops are more than half the type apart) */
+  function textLines(el) {
+    if (!el || !el.getClientRects().length) { return 0; }
+    var rg, rs, tops = [], half = (parseFloat(getComputedStyle(el).fontSize) || 16) / 2, i, j, same;
+    try { rg = document.createRange(); rg.selectNodeContents(el); rs = rg.getClientRects(); } catch (e) { return 1; }
+    for (i = 0; i < rs.length; i++) {
+      if (rs[i].width < 0.5) { continue; }
+      for (same = false, j = 0; j < tops.length && !same; j++) { same = Math.abs(tops[j] - rs[i].top) < half; }
+      if (!same) { tops.push(rs[i].top); }
+    }
+    return Math.max(1, tops.length);
+  }
   function fitPlay() {
     var c = R && R.cur, v = desk.querySelector(".v-play");
     if (view !== "play" || !c || c.answered || !v) { return; }
@@ -5255,6 +5270,13 @@
     /* (on the smallest phones, 320 by 568, a second, closer step; then he gives what height he still can) */
     if (pageOver() > 0 && v.classList.contains("q-chart") && !v.classList.contains("vc-tight2")) {
       v.classList.add("vc-tight2"); applyReserve();
+      if (!wide && pageOver() > 0) { squeezeInspector(v.lastElementChild, true); }
+    }
+    /* (2.9) and where the chart's heading still takes two lines there (a long verb in a long tense: "The imperfect
+       of dēmōnstrō"), its Latin word takes the size of the words beside it, and the heading the room at its right
+       ("vc-cap"), so that it takes one */
+    if (pageOver() > 0 && v.classList.contains("vc-tight2") && !v.classList.contains("vc-cap") && textLines(v.querySelector(".vchart caption")) > 1) {
+      v.classList.add("vc-cap"); applyReserve();
       if (!wide && pageOver() > 0) { squeezeInspector(v.lastElementChild, true); }
     }
     /* A phone on its side: with a clue at the foot of his column, the column can be too short for his
@@ -5669,7 +5691,7 @@
     var marks = flipMark(v), boxRect = box.getBoundingClientRect();
     var note = v.querySelector(".clue-note");
     if (note) { v.removeChild(note); }
-    v.classList.remove("has-clue"); v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("no-ev"); v.classList.remove("cb-up"); v.classList.remove("bare"); v.classList.remove("vc-tight"); v.classList.remove("vc-tight2");
+    v.classList.remove("has-clue"); v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("no-ev"); v.classList.remove("cb-up"); v.classList.remove("bare"); v.classList.remove("vc-tight"); v.classList.remove("vc-tight2"); v.classList.remove("vc-cap");
     if (tr) { v.classList.remove("tr-bare"); v.classList.remove("tr-close"); trClearMarks(c); trDraw(c); }
     unfoldChart(v);
     app.classList.remove("terse");

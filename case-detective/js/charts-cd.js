@@ -1,9 +1,12 @@
 /*!
- * Case Detective: its own copy of ten charts of the game Row the Endings (window.CD_ROW_CHARTS).
+ * Case Detective: its own copy of thirteen charts of the game Row the Endings (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
  * "Every verb" scripts and draws these charts in the Notebook, each in its chapter's Notebook and in the later
- * chapters' of the same course, beside the noun charts of the units.
+ * chapters' of the same course, beside the noun charts of the units. (2.9) Thirteen: chapter 8's agō, its future and
+ * its orders beside laudō's and moneō's. Of Row the Endings' verb charts of chapters 1 to 8 one is left out,
+ * c08-dic-duc-fac: it shows dīcō, faciō and ferō, verbs of later chapters (the note of c08-imperative names their
+ * short orders).
  *
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file). { id, ch, kind: "verb" | "noun", title, sub, note, vocOn?,
@@ -14,8 +17,11 @@
  *   Latin in <i> and endings in <b> (inline tags <b>, <i>, <u> only). The note of c01-present says "Each present
  *   ending" where Row the Endings, whose endings are tiles, says "Present ending tiles are".
  * entries (2.7): the line under the title for the charts whose first block has a column for each tense (c06-sum,
- *   c06-possum): the verb's dictionary entry and meaning, as their Infinitive block has them. Every other chart
- *   joins the entries and meanings of its first block's columns.
+ *   c06-possum): the verb's dictionary entry and meaning, as their Infinitive block has them; (2.9) c08-ago: agō's
+ *   dictionary entry and its first meanings (Row's columns there say "I shall lead"; the game says "will"). Every
+ *   other chart joins the entries and meanings of its first block's columns.
+ * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
+ *   points of the chapter (agit against aget, the short e of agere, dūc).
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -29,7 +35,10 @@ window.CD_ROW_CHARTS = {
   "c05-liber",
   "c05-pulcher",
   "c06-sum",
-  "c06-possum"
+  "c06-possum",
+  "c08-ago",
+  "c08-future",
+  "c08-imperative"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -41,7 +50,10 @@ window.CD_ROW_CHARTS = {
   "c05-liber": "<i>līber, lībera, līberum</i>",
   "c05-pulcher": "<i>pulcher, pulchra, pulchrum</i>",
   "c06-sum": "<i>sum</i>: present, imperfect, future",
-  "c06-possum": "<i>possum</i>: present, imperfect, future"
+  "c06-possum": "<i>possum</i>: present, imperfect, future",
+  "c08-ago": "<i>agō</i>: present, imperfect, future",
+  "c08-future": "<i>laudō</i>, <i>moneō</i> and <i>agō</i>: the future",
+  "c08-imperative": "<i>laudō</i>, <i>moneō</i> and <i>agō</i>: orders and the infinitive"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -53,7 +65,10 @@ window.CD_ROW_CHARTS = {
   "c05-liber": "An adjective in <b>-er</b>, all three genders",
   "c05-pulcher": "An adjective in <b>-er</b>, all three genders",
   "c06-sum": "The irregular verb <i>sum, esse</i>, be",
-  "c06-possum": "<i>possum, posse, potuī</i>, be able, can: <i>pot-</i> with the forms of <i>sum</i>"
+  "c06-possum": "<i>possum, posse, potuī</i>, be able, can: <i>pot-</i> with the forms of <i>sum</i>",
+  "c08-ago": "The <b>present system</b> of the third conjugation, all on <i>ag-</i>, from <i>agere</i> (your book writes the stem <i>age-</i>)",
+  "c08-future": "Future active: <b>-bi-</b> in the first two families, <b>-am, -ēs, -et</b> in the third",
+  "c08-imperative": "The orders and the infinitive of the three families"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -65,11 +80,15 @@ window.CD_ROW_CHARTS = {
   "c05-liber": "<i>līber</i> keeps its <i>e</i>: <i>lībera</i>, <i>līberum</i>, <i>līberī</i>. Apart from the masculine nominative and vocative singular (both <i>līber</i>), it goes like <i>magnus</i>.",
   "c05-pulcher": "<i>pulcher</i> drops its <i>e</i>: the feminine <i>pulchra</i> shows the base <i>pulchr-</i>. Apart from the masculine nominative and vocative singular (both <i>pulcher</i>), it goes like <i>magnus</i>.",
   "c06-sum": "Imperfect <i>er-</i> + <b>-am, -ās, -at</b>; future <i>er-</i> + <b>-ō, -is, -it</b>. Watch the third plural: <i>erant</i> (imperfect), <i>erunt</i> (future).",
-  "c06-possum": "<i>possum</i> is <i>pot-</i> + <i>sum</i>. Before an <i>s</i> the <i>t</i> becomes <i>s</i>: <i>pos-sum</i>, <i>pos-sumus</i>, <i>pos-sunt</i>; before a vowel it stays: <i>pot-es</i>, <i>pot-eram</i>, <i>pot-erō</i>. The infinitive is <i>posse</i>."
+  "c06-possum": "<i>possum</i> is <i>pot-</i> + <i>sum</i>. Before an <i>s</i> the <i>t</i> becomes <i>s</i>: <i>pos-sum</i>, <i>pos-sumus</i>, <i>pos-sunt</i>; before a vowel it stays: <i>pot-es</i>, <i>pot-eram</i>, <i>pot-erō</i>. The infinitive is <i>posse</i>.",
+  "c08-ago": "Present <i>ag-</i> + <b>-ō, -is, -it, -imus, -itis, -unt</b>. Imperfect <b>-ēbam, -ēbās, -ēbat</b>. Future <b>-am, -ēs, -et, -ēmus, -ētis, -ent</b>: no <b>-bi-</b>. Watch <i>agit</i> (present) and <i>aget</i> (future).",
+  "c08-future": "<i>laudābit</i>, <i>monēbit</i>, but <i>aget</i>. The third family has no <b>-bi-</b>, and its 1st person singular is <i>agam</i>. Watch <i>agunt</i> (present) and <i>agent</i> (future).",
+  "c08-imperative": "The infinitive tells the family: <i>laudāre</i>, <i>monēre</i> (long <b>ē</b>), <i>agere</i> (short <b>e</b>). An order to one person: <i>laudā</i>, <i>monē</i>, <i>age</i>. Four short orders drop the <b>e</b>: <i>dīc</i> “say!”, <i>dūc</i> “lead!”, <i>fac</i> “do, make!”, <i>fer</i> “bring!”. You know <i>dūcō</i> now (<i>dūc</i>, but <i>dūcite</i>); the other three verbs come later."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
-  "c06-possum": "<i>possum, posse, potuī</i>, be able, can"
+  "c06-possum": "<i>possum, posse, potuī</i>, be able, can",
+  "c08-ago": "<i>agō, agere, ēgī, āctum</i>, drive, lead, do, act"
  },
  "charts": [
   {
@@ -2432,6 +2451,499 @@ window.CD_ROW_CHARTS = {
     }
    ],
    "note": "possum is pot- + sum. Before an s the t becomes s: pos-sum, pos-sumus, pos-sunt; before a vowel it stays: pot-es, pot-eram, pot-erō. The infinitive is posse."
+  },
+  {
+   "id": "c08-ago",
+   "ch": 8,
+   "kind": "verb",
+   "title": "agō: present, imperfect, future",
+   "sub": "The third conjugation: the present system of agō",
+   "blocks": [
+    {
+     "label": "Active",
+     "cols": [
+      {
+       "w": "present",
+       "entry": "agō",
+       "gloss": "I lead"
+      },
+      {
+       "w": "imperfect",
+       "entry": "agēbam",
+       "gloss": "I was leading"
+      },
+      {
+       "w": "future",
+       "entry": "agam",
+       "gloss": "I shall lead"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "agō",
+        "src": "ref",
+        "s": "ag",
+        "e": "ō"
+        },
+        {
+        "f": "agēbam",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbam"
+        },
+        {
+        "f": "agam",
+        "src": "ref",
+        "s": "ag",
+        "e": "am"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "agis",
+        "src": "ref",
+        "s": "ag",
+        "e": "is"
+        },
+        {
+        "f": "agēbās",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbās"
+        },
+        {
+        "f": "agēs",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "agit",
+        "src": "ref",
+        "s": "ag",
+        "e": "it"
+        },
+        {
+        "f": "agēbat",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbat"
+        },
+        {
+        "f": "aget",
+        "src": "ref",
+        "s": "ag",
+        "e": "et"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "agimus",
+        "src": "ref",
+        "s": "ag",
+        "e": "imus"
+        },
+        {
+        "f": "agēbāmus",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbāmus"
+        },
+        {
+        "f": "agēmus",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "agitis",
+        "src": "ref",
+        "s": "ag",
+        "e": "itis"
+        },
+        {
+        "f": "agēbātis",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbātis"
+        },
+        {
+        "f": "agētis",
+        "src": "ref",
+        "s": "ag",
+        "e": "ētis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "agunt",
+        "src": "ref",
+        "s": "ag",
+        "e": "unt"
+        },
+        {
+        "f": "agēbant",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbant"
+        },
+        {
+        "f": "agent",
+        "src": "ref",
+        "s": "ag",
+        "e": "ent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "agis, agit are the present; agēs, aget the future. The third conjugation's future has no -bi-: agam, agēs, aget."
+  },
+  {
+   "id": "c08-future",
+   "ch": 8,
+   "kind": "verb",
+   "title": "laudō, moneō, agō: the future",
+   "sub": "The future of the first three conjugations",
+   "blocks": [
+    {
+     "label": "Future active",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "moneō",
+       "entry": "moneō, monēre, monuī, monitum",
+       "gloss": "remind, advise, warn"
+      },
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "laudābō",
+        "src": "ref",
+        "s": "laudā",
+        "e": "bō"
+        },
+        {
+        "f": "monēbō",
+        "src": "ref",
+        "s": "monē",
+        "e": "bō"
+        },
+        {
+        "f": "agam",
+        "src": "ref",
+        "s": "ag",
+        "e": "am"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "laudābis",
+        "src": "ref",
+        "s": "laudā",
+        "e": "bis"
+        },
+        {
+        "f": "monēbis",
+        "src": "ref",
+        "s": "monē",
+        "e": "bis"
+        },
+        {
+        "f": "agēs",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "laudābit",
+        "src": "ref",
+        "s": "laudā",
+        "e": "bit"
+        },
+        {
+        "f": "monēbit",
+        "src": "ref",
+        "s": "monē",
+        "e": "bit"
+        },
+        {
+        "f": "aget",
+        "src": "ref",
+        "s": "ag",
+        "e": "et"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "laudābimus",
+        "src": "ref",
+        "s": "laudā",
+        "e": "bimus"
+        },
+        {
+        "f": "monēbimus",
+        "src": "ref",
+        "s": "monē",
+        "e": "bimus"
+        },
+        {
+        "f": "agēmus",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "laudābitis",
+        "src": "ref",
+        "s": "laudā",
+        "e": "bitis"
+        },
+        {
+        "f": "monēbitis",
+        "src": "ref",
+        "s": "monē",
+        "e": "bitis"
+        },
+        {
+        "f": "agētis",
+        "src": "ref",
+        "s": "ag",
+        "e": "ētis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "laudābunt",
+        "src": "ref",
+        "s": "laudā",
+        "e": "bunt"
+        },
+        {
+        "f": "monēbunt",
+        "src": "ref",
+        "s": "monē",
+        "e": "bunt"
+        },
+        {
+        "f": "agent",
+        "src": "ref",
+        "s": "ag",
+        "e": "ent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "laudō and moneō: -bō, -bis, -bit. agō: -am, -ēs, -et."
+  },
+  {
+   "id": "c08-imperative",
+   "ch": 8,
+   "kind": "verb",
+   "title": "laudō, moneō, agō: imperative and infinitive",
+   "sub": "Commands and the infinitive of the first three conjugations",
+   "blocks": [
+    {
+     "label": "Imperative",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "moneō",
+       "entry": "moneō, monēre, monuī, monitum",
+       "gloss": "remind, advise, warn"
+      },
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      }
+     ],
+     "rows": [
+      {
+       "k": "imps",
+       "label": "Sg.",
+       "name": "imperative singular",
+       "cells": [
+        {
+        "f": "laudā",
+        "src": "ref",
+        "s": "laud",
+        "e": "ā"
+        },
+        {
+        "f": "monē",
+        "src": "ref",
+        "s": "mon",
+        "e": "ē"
+        },
+        {
+        "f": "age",
+        "src": "ref",
+        "s": "ag",
+        "e": "e"
+        }
+       ]
+      },
+      {
+       "k": "impp",
+       "label": "Pl.",
+       "name": "imperative plural",
+       "cells": [
+        {
+        "f": "laudāte",
+        "src": "ref",
+        "s": "laud",
+        "e": "āte"
+        },
+        {
+        "f": "monēte",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēte"
+        },
+        {
+        "f": "agite",
+        "src": "ref",
+        "s": "ag",
+        "e": "ite"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "moneō",
+       "entry": "moneō, monēre, monuī, monitum",
+       "gloss": "remind, advise, warn"
+      },
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      }
+     ],
+     "rows": [
+      {
+       "k": "inf",
+       "label": "Inf.",
+       "name": "present active infinitive",
+       "cells": [
+        {
+        "f": "laudāre",
+        "src": "ref",
+        "s": "laud",
+        "e": "āre"
+        },
+        {
+        "f": "monēre",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēre"
+        },
+        {
+        "f": "agere",
+        "src": "ref",
+        "s": "ag",
+        "e": "ere"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The singular imperative is the infinitive without -re: laudā, monē, age. Four third conjugation verbs drop the e: dīc, dūc, fac, fer."
   }
  ]
 };

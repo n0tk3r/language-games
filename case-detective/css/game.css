@@ -666,8 +666,9 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 /* The net under the answer cards (fitAnswers in game.js): a label that would not fit its card sends four
    cards back to two columns (.cols2), three cards in a row give up the air at their sides (.slim), then
    the type steps down (.fs, never under 17 px), the number keys give up their badges (.nokey); names in
-   English give up the air at the sides of their four cards too (.slim) and may go down to 14 px; and at
-   the very last the word may break (.brk). While it measures (.probe) a long word must not break by itself. */
+   English give up the air at the sides of their four cards too (.slim) and may go down to 14 px; (2.9) a
+   Latin word still too wide for one of four cards at the smallest type gives up that air too (.slim); and
+   at the very last the word may break (.brk). While it measures (.probe) a long word must not break by itself. */
 .answers.n4.cols2 { grid-template-columns: 1fr 1fr; }
 .answers.fs .o-lab { font-size: var(--lab-fs, 17px) !important; }
 .answers.probe .o-lab { overflow-wrap: normal; }
@@ -1385,6 +1386,10 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .v-play.vc-tight2 .vchart caption { padding-top: 0; padding-bottom: 1px; font-size: 14px; line-height: 1.15; }
 .v-play.vc-tight2 .vchart caption i { font-size: 16px; }
 .v-play.vc-tight2 .vchart-wrap { padding-top: 2px; padding-bottom: 0; }
+/* (2.9) a chart heading that still takes two lines there ("The imperfect of dēmōnstrō"): its Latin word at the size of
+   the words beside it, and the heading closer to the right edge (fitPlay, "vc-cap") */
+.v-play.vc-cap .vchart caption { padding-right: 0; }
+.v-play.vc-cap .vchart caption i { font-size: 14px; }
 /* (2.6.1) a chart question with a clue out on the smallest phones: the chart folds to the empty row and its
    neighbours, or to the empty row alone (foldChart in game.js). A folded row leaves the eye only: a screen reader
    still has it. A dotted line marks where rows are folded. */

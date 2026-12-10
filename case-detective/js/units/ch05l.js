@@ -184,7 +184,7 @@
       w("poētae", "dat", "poēta", "poet", "to the poet", "dat. sg."),
       w("pecūniam", "acc", "pecūnia", "money", "money", "acc. sg."),
       w("dabat", "verb", "dō", "give, offer", "used to give", "3rd sg. impf.", { after: "." })],
-      [["dabit", 4, "3rd sg. fut.", "tense", "“Used to” is the imperfect, <b>-ba-</b>: <i>dabat</i>. <i>Dabit</i>, <b>-bi-</b>, is “will give”."],
+      [["dabit", 4, "3rd sg. fut.", "tense", "“Used to” is the imperfect, <b>-bā-</b>: <i>dabat</i>. <i>Dabit</i>, <b>-bi-</b>, is “will give”."],
        ["dabant", 4, "3rd pl. impf.", "number", "<i>Dabant</i> is “they used to give”. One friend gives: <i>dabat</i>, with <b>-t</b>."],
        ["poētam", 2, "acc. sg.", "to-whom", "“To the poet” is the dative: <i>poētae</i>. <i>Poētam</i> would be what gets given."]],
       ["describes", "<i>Noster</i> belongs to <i>Amīcus</i>: keep the two side by side."],

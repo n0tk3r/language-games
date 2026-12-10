@@ -8,7 +8,9 @@
  * The forms are made here from each verb's principal parts, the way the book teaches them: the present stem
  * from the infinitive (laudā-re, monē-re, da-re), then the tense sign and the personal ending. sum comes from a
  * table, and possum from sum's table with pot- in front (pos- before an s: pos-sum; pot- before a vowel: pot-es,
- * pot-eram, pot-erō) and its own infinitive posse. The forms of every ready chapter are held by the tests against the charts of the reference and a
+ * pot-eram, pot-erō) and its own infinitive posse. (2.9) The 3rd conjugation from its root, the infinitive less -ere
+ * (ag-ere), and the endings of the book's chart: agō, agis ... agunt; agēbam ...; agam, agēs, aget ...; age, agite,
+ * agere (dūcō's short order dūc from the verb table). The forms of every ready chapter are held by the tests against the charts of the reference and a
  * reviewed list of every form a file may ask, so no form reaches a player that was not read.
  *
  * A file of chapter N asks the verbs of chapters 1 to N, in the cells the book has taught by chapter N:
@@ -16,8 +18,12 @@
  *   conjugations; from chapter 4: the present and the infinitive of sum; from chapter 5: the imperfect and the
  *   future of the 1st and 2nd conjugations; from chapter 6 (2.7): the imperfect and the future of sum, and possum
  *   (present, imperfect, future and the infinitive posse; no imperative of sum or possum, and no "versions" kind
- *   for them: their English has one version, “I can / am able”). Ready chapters: 1 to 6. Verbs never drilled: salveō (a greeting,
- *   in the Notebook only) and the harsh verbs of later chapters.
+ *   for them: their English has one version, “I can / am able”); (2.9) from chapter 7: audeō, a semi-deponent verb
+ *   whose present system goes like moneō's (its perfect, ausus sum, is never asked: no file asks a perfect); from
+ *   chapter 8: the present system of the 3rd conjugation (agō, agere: present, imperfect, future, the imperative
+ *   singular and plural, the infinitive; dūcō's short order dūc), and the chapter's dēmōnstrō and doceō as their
+ *   families. Ready chapters: 1 to 8. Verbs never drilled: salveō (a greeting, in the Notebook only), necō (chapter 7)
+ *   and the other harsh verbs of later chapters; the -iō verbs and the 4th conjugation not before chapter 10.
  *   Two marks of the verb table narrow the English: "imp:no" (dēbeō, habeō, satiō, cēnō, valeō): the imperative
  *   is never asked, as its order would be odd ("owe!") or would mislead (valē is “good-bye” in the book);
  *   "no-ing" (amō, dēbeō, habeō, valeō): the "-ing" English reads oddly, so the imperfect is "used to ___"
@@ -38,10 +44,13 @@
  *   mood      the infinitive and the imperative: "Which form is the infinitive of moneō?" (Latin cards)
  *   chart     the one-gap chart: the six forms of one verb in one tense, in Wheelock's layout, one row empty;
  *             four Latin cards. The question has the optional field chart (see below). From chapter 5 a chart is
- *             of a tense new in the chapter: the imperfect or the future; in chapter 6 also possum's present.
+ *             of a tense new in the chapter: the imperfect or the future; in chapter 6 also possum's present;
+ *             (2.9) in chapter 8 also the present of a verb of the 3rd conjugation.
  * New in a round (about half of it): chapter 1 every question; chapter 4 its verbs sum and iuvō; from chapter 5 the
  * cells first taught in the chapter (chapter 5 the imperfect and future; chapter 6 sum's imperfect and future and
- * every form of possum).
+ * every form of possum). (2.9) Chapter 7 teaches a new verb and no new form: its verb audeō is new, in three questions
+ * of ten (FRESH_VERB_ONLY: one verb that goes like moneō needs no half of every round). Chapter 8: the cells of the
+ * 3rd conjugation and every question on a verb of the chapter (dēmōnstrō and doceō too), half the round.
  * The cards of a question are the right one and only real forms of the same verb (or their English) that a file
  * of that chapter may ask. Option keys: every card's key is the cell it stands for ("impf.3p"; for the versions
  * kind the cell and the version, "pres.3s/ing"), a Latin card's label is the form (latin: true). A key is never
@@ -86,13 +95,20 @@
   var PSHORT = { "1s": "1st sg.", "2s": "2nd sg.", "3s": "3rd sg.", "1p": "1st pl.", "2p": "2nd pl.", "3p": "3rd pl." };
   var WHO = { "1s": "I", "2s": "you (sg.)", "3s": "he / she / it", "1p": "we", "2p": "you (pl.)", "3p": "they" };
   var COUNT = 10;
-  /* the chapters whose every form is held against a frozen list of checked forms (a chapter is ready only if every one before it is) */
-  var READY = [1, 2, 3, 4, 5, 6];
+  /* (2.9) a chapter from 5 on whose only new thing is a verb, not a form (chapter 7: audeō), asks it in this many
+     questions of a round: one verb that goes like a model verb needs no half of every round, and the other questions
+     keep the tenses of chapters 5 and 6 fresh */
+  var FRESH_VERB_ONLY = 3;
+  /* the chapters whose every form is held against a frozen list of checked forms (a chapter is ready only if every one
+     before it is; (2.9) 7 and 8, with their golden lists) */
+  var READY = [1, 2, 3, 4, 5, 6, 7, 8];
   var LAST = READY[READY.length - 1];
-  /* the chapters with an "Every verb" file in this release (chapters 2 and 3 add no verb grammar) */
-  var FILES = [1, 4, 5, 6];
-  /* the book's model verbs: the chart question draws them twice as often */
-  var MODELS = { "ch01-laudo": 1, "ch01-moneo": 1 };
+  /* the chapters with an "Every verb" file in this release (chapters 2 and 3 add no verb grammar; (2.9) chapter 7 has
+     one for its new verb audeō, chapter 8 for the 3rd conjugation) */
+  var FILES = [1, 4, 5, 6, 7, 8];
+  /* the book's model verbs: the chart question draws them twice as often ((2.9) agō, the book's model of the 3rd
+     conjugation) */
+  var MODELS = { "ch01-laudo": 1, "ch01-moneo": 1, "ch08-ago": 1 };
   var NUM_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
   var GRADE_WORDS = { 6: "6th", 7: "7th", 8: "8th", 9: "9th" };
 
@@ -136,6 +152,9 @@
     return null;
   }
   function verbOf(x) { return typeof x === "string" ? byId(x) : (x && typeof x === "object" && x.parts ? x : null); }
+  /* (2.9) a semi-deponent verb (audeō) is active in its present system: its present, imperfect, future, infinitive
+     and imperative are drilled; its perfect (ausus sum) is never built (no cell of ALL_CELLS is a perfect) */
+  function presentActive(v) { return v.voice === "active" || v.voice === "semi-deponent"; }
   function drilled(v) { return !!v && !special(v, "drill:no") && !special(v, "check-sense"); }
   function isSum(v) { return v.headword === "sum" && v.conj === "irregular"; }
   /* (2.7) possum: pot- plus the forms of sum (pos- before an s), with its own infinitive posse */
@@ -151,7 +170,10 @@
   function readyChapter(c) { var x = +c; return x === Math.floor(x) && has(READY, x) ? x : 0; }
   /* the chapter from which a file may ask a cell of a verb (0: never in this release) */
   function cellFrom(v, cell) {
-    if (!drilled(v) || v.voice !== "active") { return 0; }
+    if (!drilled(v) || !presentActive(v)) { return 0; }
+    /* imp:no: an order that makes no sense or misleads ("owe!"; valē is "good-bye" in the book): never asked. (2.9)
+       Tested once, here, for every family (the 3rd conjugation's too), so that no family can lose it alone */
+    if ((cell === "imp.sg" || cell === "imp.pl") && special(v, "imp:no")) { return 0; }
     var t = tenseOf(cell);
     if (isSum(v)) {
       if (t === "pres" && has(P, personOf(cell))) { return 4; }
@@ -165,9 +187,14 @@
       if (cell === "inf.pres") { return 6; }
       return 0;
     }
+    /* (2.9) the present system of the 3rd conjugation (agō, agere): every cell from chapter 8, the chapter that teaches
+       it; the -iō verbs (3-io) and the 4th conjugation stay out (chapter 10) */
+    if (v.conj === "3") {
+      if (has(TENSES, t) && has(P, personOf(cell))) { return 8; }
+      if (cell === "imp.sg" || cell === "imp.pl" || cell === "inf.pres") { return 8; }
+      return 0;
+    }
     if (v.conj !== "1" && v.conj !== "2") { return 0; }
-    /* imp:no: an order that makes no sense or misleads ("owe!"; valē is "good-bye" in the book): never asked */
-    if ((cell === "imp.sg" || cell === "imp.pl") && special(v, "imp:no")) { return 0; }
     if (t === "pres" && has(P, personOf(cell))) { return 1; }
     if (cell === "imp.sg" || cell === "imp.pl" || cell === "inf.pres") { return 1; }
     if ((t === "impf" || t === "fut") && has(P, personOf(cell))) { return 5; }
@@ -265,6 +292,15 @@
       else if (cell === "imp.sg") { d = { f: r + (v.conj === "4" ? "ī" : "e"), stem: r, sign: "", end: "" }; }
       else if (cell === "imp.pl") { d = { f: r + i4 + "te", stem: r, sign: "", end: "te" }; }
       else if (cell === "inf.pres") { d = { f: r + (v.conj === "4" ? "īre" : "ere"), stem: r, sign: "", end: "re" }; }
+      /* (2.9) the 3rd conjugation's parts, for the texts (the forms stay as above): vow, the vowel before the personal
+         ending (present i, u before -nt; future a in the 1st singular, else ē, short before -t and -nt), sign -ēbā- in
+         the imperfect (its ā short before -m, -t, -nt), end, the personal ending (-t, not -it: the person clue names it) */
+      if (d && v.conj === "3" && i >= 0) {
+        var pe = (t === "impf" || (t === "fut" && i === 0)) ? PERS_END.impf[i] : PERS_END[t][i];
+        d.end = pe;
+        d.vow = t === "pres" ? (i === 0 ? "" : i === 5 ? "u" : "i") : t === "fut" ? (i === 0 ? "a" : (pe === "t" || pe === "nt") ? "e" : "ē") : "";
+        if (t === "impf") { d.sign = "ēbā"; d.short = pe === "m" || pe === "t" || pe === "nt"; }
+      }
       if (d && cell === "imp.sg") {
         (v.special || []).forEach(function (s) { if (/^imp-sg:/.test(s)) { d.f = s.slice(7); d.over = true; } });
       }
@@ -274,7 +310,7 @@
   }
   function form(verb, cell) {
     var v = verbOf(verb);
-    return v && has(ALL_CELLS, cell) && v.voice === "active" ? build(v, cell) : null;
+    return v && has(ALL_CELLS, cell) && presentActive(v) ? build(v, cell) : null;
   }
   function f(v, cell) { var d = build(v, cell); return d ? d.f : null; }
 
@@ -351,6 +387,7 @@
   function howBuilt(v, cell) {
     var d = build(v, cell), st = d.stem, t = tenseOf(cell);
     if (d.whole) { return ""; }
+    if (v.conj === "3") { return howBuilt3(v, cell, d); }
     if (v.conj !== "1" && v.conj !== "2") { return ""; }
     var s = "", V = vowelOf(st), note = "";
     if (t === "pres") {
@@ -375,6 +412,24 @@
     if (d.over) { s = ""; note = ""; }
     return s + (note ? "; " + note : "");
   }
+  /* (2.9) how a 3rd-conjugation form is built, in the book's words: "the stem ag-, the vowel ē and the ending -s" (no
+     tense sign: the vowel tells the present from the future; the imperfect has -ēbā-) */
+  function howBuilt3(v, cell, d) {
+    var st = la(d.stem + "-"), t = tenseOf(cell);
+    if (t === "pres") {
+      if (!d.vow) { return "the stem " + st + " plus " + end("ō"); }
+      return "the stem " + st + ", the vowel " + la(d.vow) + " and the ending " + end(d.end) + (d.vow === "u" ? "; before " + end("nt") + " the " + la("i") + " becomes " + la("u") : "");
+    }
+    if (t === "impf") { return "the stem " + st + ", the sign " + sign("ēbā") + " and the ending " + end(d.end) + (d.short ? "; the " + la("ā") + " is short before " + end(d.end) : ""); }
+    if (t === "fut") {
+      if (d.vow === "a") { return "the stem " + st + ", the vowel " + la("a") + " and the ending " + end("m") + ": in the future the 1st person singular has an " + la("a"); }
+      return "the stem " + st + ", the vowel " + la(d.vow) + " and the ending " + end(d.end) + (d.vow === "e" ? "; the " + la("ē") + " of the future is short before " + end(d.end) : "");
+    }
+    if (cell === "imp.sg") { return d.over ? "" : "the stem " + st + " plus " + la("e"); }
+    if (cell === "imp.pl") { return "the stem " + st + " plus " + end("ite"); }
+    if (cell === "inf.pres") { return "the stem " + st + " plus " + end("ere") + ", with a short " + la("e"); }
+    return "";
+  }
   /* dō: the short a, said with the forms the chapter knows */
   function doNote(v, C) {
     if (!special(v, "short-a")) { return ""; }
@@ -396,6 +451,7 @@
     var d = build(v, cell), V = vowelOf(d.stem);
     if (v.conj === "1" && V === "ā") { return "Its " + end("āre") + " shows the first conjugation."; }
     if (v.conj === "2" && V === "ē") { return "Its " + end("ēre") + " shows the second conjugation."; }
+    if (v.conj === "3") { return "Its " + end("ere") + ", with a short " + la("e") + ", shows the third conjugation."; }
     return "";
   }
   /* the why of a form: what it is, how it is built, and its English */
@@ -418,6 +474,8 @@
     if (en) { out.push(en); }
     var cn = conjNote(v, cell);
     if (cn) { out.push(cn); }
+    /* (2.9) dūc: one of the book's four short orders, with no -e (the only one of them a chapter 8 file asks) */
+    if (cell === "imp.sg" && v.conj === "3" && build(v, cell).over) { out.push(la(f(v, "imp.sg")) + " is a short order with no " + la("e") + ". The plural is regular: " + la(f(v, "imp.pl")) + "."); }
     var dn = doNote(v, C);
     if (dn) { out.push(dn); }
     return out.join(" ");
@@ -435,11 +493,14 @@
      the verb in the file's scope; score() ranks them, best first: the same person in another tense (the book's
      traps, -bant against -bunt, -bat against -bit, first), then the same tense in the other number, then the
      same tense in another person. */
-  function score(target, c, C) {
+  function score(target, c, C, v) {
     var tt = tenseOf(target), tc = tenseOf(c), s = 0;
+    /* (2.9) the traps of the 3rd conjugation come first: agit against aget (the present and the future of one person),
+       and agam (future) against agō and agēbam; the 1st and 2nd conjugations keep theirs (-bat against -bit) */
+    var pair3 = !!v && v.conj === "3" && ((tt === "pres" && tc === "fut") || (tt === "fut" && tc === "pres"));
     if (finite(target) && finite(c)) {
       var pt = personOf(target), pc = personOf(c);
-      if (pt === pc && tt !== tc) { s = 10 + ((tt === "impf" && tc === "fut") || (tt === "fut" && tc === "impf") ? 2 : 0); }
+      if (pt === pc && tt !== tc) { s = 10 + (v && v.conj === "3" ? (pair3 ? 2 : 0) : ((tt === "impf" && tc === "fut") || (tt === "fut" && tc === "impf") ? 2 : 0)); }
       else if (tt === tc && pc === otherNumber(pt)) { s = 8; }
       else if (tt === tc) { s = 6 - Math.abs(P.indexOf(pt) - P.indexOf(pc)) * 0.1; }
       else if (pc === otherNumber(pt)) { s = 4 + ((tt === "impf" && tc === "fut") || (tt === "fut" && tc === "impf") ? 1 : 0); }
@@ -466,7 +527,7 @@
       if (own(seen, x)) { return false; }
       seen[x] = true;
       return true;
-    }).map(function (c, i) { return { c: c, s: score(target, c, C), i: i }; })
+    }).map(function (c, i) { return { c: c, s: score(target, c, C, v), i: i }; })
       .sort(function (a, b) { return b.s - a.s || a.i - b.i; }).map(function (x) { return x.c; });
   }
   /* The clues a question may give. Each says something true of the right answer that one or more wrong cards
@@ -474,13 +535,25 @@
   function clueCandidates(v, target, C, mode, cards, ver) {
     var list = [], d = build(v, target), tt = tenseOf(target), pt = personOf(target), tenses = TENSES.filter(function (t) { return cellFrom(v, t + ".1s") > 0 && cellFrom(v, t + ".1s") <= C; });
     if (finite(target) && tenses.length > 1) {
-      var s;
+      var s, sImpf = "";
       if (irr(v)) {
         /* (2.7) sum and possum have no tense sign: the letters after er- tell the tense (possum: pot- plus sum) */
         var of = isPossum(v) ? la("possum") + " is " + la("pot-") + (tt === "pres" ? " or " + la("pos-") : "") + " plus the " + TENSE[tt] + " of " + la("sum") + ": " : la("sum") + " has ";
         if (tt === "pres") { s = "The present of " + of + (isPossum(v) ? "no " + la("er-") + " in it." : "no " + la("er-") + " in its forms."); }
         else if (tt === "impf") { s = "The imperfect of " + of + la("er-") + " and then " + la("a") + " or " + la("ā") + "."; }
         else { s = "The future of " + of + la("er-") + " and then " + la("ō") + ", " + la("i") + " or " + la("u") + "."; }
+      } else if (v.conj === "3") {
+        /* (2.9) the third conjugation has no -bā- or -bi-: the vowel before the ending tells the present from the future */
+        if (tt === "pres" && pt === "1s") { s = "The present’s 1st person singular ends in " + end("ō") + ": " + la(f(v, "pres.1s")) + ". The future’s ends in " + end("am") + ": " + la(f(v, "fut.1s")) + "."; sImpf = "The present has no " + sign("ēbā") + ": its 1st person singular is just the stem plus " + end("ō") + ": " + la(f(v, "pres.1s")) + "."; }
+        else if (tt === "pres") { s = "The present of " + la(v.headword) + " has " + la("i") + " before the ending (" + la("u") + " before " + end("nt") + "), and no " + sign("ēbā") + "."; }
+        else if (tt === "impf") { s = "The imperfect has " + sign("ēbā") + " between the stem and the ending."; }
+        else { s = "The future of the third conjugation has " + la("ē") + " before the ending (" + la("e") + " before " + end("t") + " and " + end("nt") + ").";
+          /* (2.9) the 1st person singular has no e: its clue says what it ends in, as the present’s does, -am against -ō
+             (short enough for a chart question with a clue out on the smallest phone) */
+          if (pt === "1s") { s = "The future’s 1st person singular ends in " + end("am") + ": " + la(f(v, "fut.1s")) + ". The present’s ends in " + end("ō") + ": " + la(f(v, "pres.1s")) + "."; }
+          /* (2.9) a clue that rules out an imperfect card names what the imperfect has, -ēbā-: agēs and agam alone
+             would not tell a child why agēbās and agēbam are wrong (they have an ē and an -am too) */
+          sImpf = "The future of the third conjugation has no " + sign("ēbā") + (pt === "1s" ? ": its 1st person singular is the stem plus " + la("a") + " and " + end("m") + ": " + la(f(v, "fut.1s")) + "." : ": just " + la("ē") + " before the ending (" + la("e") + " before " + end("t") + " and " + end("nt") + ")."); }
       } else if (tt === "pres") { s = "The present has no tense sign: no " + sign("bā") + " and no " + sign("bi") + "."; }
       else if (tt === "impf") { s = "The imperfect has the sign " + sign("bā") + " between the stem and the ending."; }
       else {
@@ -488,8 +561,15 @@
         if (pt === "1s") { s += " Before " + end("ō") + " its " + la("i") + " drops out: " + end("bō") + "."; }
         if (pt === "3p") { s += " Before " + end("nt") + " its " + la("i") + " becomes " + la("u") + ": " + end("bunt") + "."; }
       }
-      if (mode === "en") { s = q(cap(en1(v, target))) + " is the " + TENSE[tt] + ". " + s; }
-      list.push({ say: s, out: tt === "pres" ? function (c) { return finite(c) && tenseOf(c) !== "pres"; } : function (c) { return tenseOf(c) !== tt; } });
+      if (mode === "en") { s = q(cap(en1(v, target))) + " is the " + TENSE[tt] + ". " + s; if (sImpf) { sImpf = q(cap(en1(v, target))) + " is the " + TENSE[tt] + ". " + sImpf; } }
+      if (sImpf) {
+        /* (2.9) the third conjugation's future (and agō's 1st person singular present): one clue for the other tense of
+           the pair agit / aget, one for the imperfect, which names -ēbā- */
+        list.push({ say: s, out: function (c) { return finite(c) && tenseOf(c) === (tt === "pres" ? "fut" : "pres"); } });
+        list.push({ say: sImpf, out: function (c) { return finite(c) && tenseOf(c) === "impf"; } });
+      } else {
+        list.push({ say: s, out: tt === "pres" ? function (c) { return finite(c) && tenseOf(c) !== "pres"; } : function (c) { return tenseOf(c) !== tt; } });
+      }
     }
     if (finite(target)) {
       var ps = "The ending " + end(d.end) + " is the " + PERSON[pt] + ": " + q(WHO[pt]) + ".";
@@ -501,9 +581,9 @@
     } else if (target === "inf.pres") {
       list.push({ say: irr(v) ? "The infinitive is the second form of the dictionary entry." : "The infinitive ends in " + end("re") + ": " + qEnd(en1(v, target)), out: function (c) { return c !== "inf.pres"; } });
     } else if (target === "imp.sg") {
-      list.push({ say: "An order to one person has no ending" + (d.over ? "." : ": it is the stem alone."), out: function (c) { return c !== "imp.sg"; } });
+      list.push({ say: v.conj === "3" ? (d.over ? "Some orders to one person are short, with no " + la("e") + " and no ending." : "An order to one person is the stem plus " + la("e") + ", with no other ending.") : "An order to one person has no ending" + (d.over ? "." : ": it is the stem alone."), out: function (c) { return c !== "imp.sg"; } });
     } else if (target === "imp.pl") {
-      list.push({ say: "An order to more than one person ends in " + end("te") + ".", out: function (c) { return c !== "imp.pl"; } });
+      list.push({ say: "An order to more than one person ends in " + end(v.conj === "3" ? "ite" : "te") + ".", out: function (c) { return c !== "imp.pl"; } });
     }
     /* last: a clue on one card, which says what that card is */
     cards.forEach(function (c) {
@@ -689,20 +769,30 @@
     return null;
   }
 
+  /* (2.9) does chapter C bring new cells (5: the new tenses; 6: sum's and possum's; 8: the 3rd conjugation's)? Chapter
+     7 brings none, only a new verb (audeō); chapters 2 and 3 none either. Worked out once a chapter */
+  var NEW_CELLS = {};
+  function newCells(C) {
+    if (!own(NEW_CELLS, C)) { NEW_CELLS[C] = drillable(C).some(function (v) { return cells(v, C).some(function (c) { return cellFrom(v, c) === C; }); }); }
+    return NEW_CELLS[C];
+  }
   /* ------------------------------------------------------------ what a chapter may ask, kind by kind */
   /* the new things of a chapter: from chapter 5 the cells first taught in it (chapter 5 the imperfect and the future;
-     chapter 6 sum's imperfect and future and every form of possum); before that the chapter's own verbs */
+     chapter 6 sum's imperfect and future and every form of possum); before that the chapter's own verbs. (2.9) A
+     chapter with no new cell (7) has its own verbs as its new things (audeō); from chapter 8 a verb of the chapter is
+     new in every cell, so that dēmōnstrō and doceō, beside the new family, come up too */
   function isNew(v, cellArg, kind, C) {
-    if (C >= 5) {
+    if (C >= 5 && newCells(C)) {
       var cs = String(cellArg).split(">");
-      return cs.some(function (c) { return cellFrom(v, c) === C; });
+      return cs.some(function (c) { return cellFrom(v, c) === C; }) || (C >= 8 && v.chapter === C);
     }
     return v.chapter === C;
   }
   /* a verb with something new in chapter C (chapter 4: sum and iuvō; chapter 6: sum and possum; none in chapter 5,
-     where every verb has the new tenses): it may come up as often as half the round needs */
+     where every verb has the new tenses; (2.9) chapter 7: audeō; chapter 8: its verbs of the 3rd conjugation): it may
+     come up as often as its share of the round needs */
   function newVerb(v, C) {
-    if (C < 5) { return v.chapter === C; }
+    if (C < 5 || !newCells(C)) { return v.chapter === C; }
     return C > 5 && cells(v, C).some(function (c) { return cellFrom(v, c) === C; });
   }
   /* every question key (verb, kind, cell) a file of chapter C may make, with its weight and newness */
@@ -762,12 +852,13 @@
     return list.length - 1;
   }
   /* how many questions of a round are on what is new in the chapter (about half, where there is something new
-     and something older) */
+     and something older). (2.9) From chapter 5, a chapter whose new thing is a verb and no form (7) asks it in
+     FRESH_VERB_ONLY questions; chapters 1 to 4 keep half (chapter 3, with no new cell either, draws as before) */
   function freshPlan(C, count) {
     var all = candidates(C), fresh = all.some(function (x) { return x.fresh; }), old = all.some(function (x) { return !x.fresh; });
     if (fresh && !old) { return { all: true, n: count }; }
     if (!fresh) { return { all: false, n: 0 }; }
-    return { all: false, n: Math.ceil(count / 2) };
+    return { all: false, n: C < 5 || newCells(C) ? Math.ceil(count / 2) : Math.min(Math.ceil(count / 2), FRESH_VERB_ONLY) };
   }
   function draw(chapter, count, rng) {
     var C = readyChapter(chapter);
@@ -783,8 +874,8 @@
     var ORDER = ["chart", "mood", "tense", "number", "versions", "name", "en"];
     var slots = kinds.slice().sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); });
     var target = plan.all ? count : plan.n, freshSoFar = 0;
-    /* a verb at most twice a round; the chapter's new verbs (chapter 4: sum and iuvō; chapter 6: sum and possum) as
-       often as half the round needs */
+    /* a verb at most twice a round; the chapter's new verbs (chapter 4: sum and iuvō; chapter 6: sum and possum;
+       (2.9) chapter 7: audeō, three times) as often as their share of the round needs */
     var isNewV = {}, newVerbs = 0;
     drillable(C).forEach(function (v) { if (newVerb(v, C)) { isNewV[v.id] = true; newVerbs++; } });
     var capNew = newVerbs && !plan.all ? Math.max(2, Math.ceil(plan.n / newVerbs)) : 2;
@@ -845,8 +936,45 @@
     var g = Math.floor(+grade), before = [];
     pool.forEach(function (x) { if (x.grade < g && own(GRADE_WORDS, x.grade) && before.indexOf(GRADE_WORDS[x.grade]) < 0) { before.push(GRADE_WORDS[x.grade]); } });
     var size = COUNT, laudo = byId("ch01-laudo"), sum = byId("ch04-sum");
-    var blurb, b1, b2, b3, items, heading = "";
-    if (C >= 6) {
+    var blurb, b1, b2, b3, items, heading = "", chart3 = "";
+    if (C >= 8) {
+      /* (2.9) chapter 8: the third conjugation (agō, agere) in three tenses, its orders and infinitive; dēmōnstrō and
+         doceō go like laudō and moneō. Two recap cards, the size of chapter 6's recap (a third, the imperfect, would
+         not fit beside the bubble on a small phone: it is in beat 2 and in the Notebook's chart of agō) */
+      var ago = byId("ch08-ago"), others8 = pool.filter(function (x) { return x.chapter === C && x.conj !== "3"; }).map(function (x) {
+        return la(x.headword) + " goes like " + la(x.conj === "2" ? "moneō" : "laudō");
+      });
+      blurb = "New: the third conjugation, agō, agere. " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+      b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to chapter " + C + ". New in chapter " + C + ": the <b>third conjugation</b>, " + la("agō, agere") + ", in three tenses." +
+        (others8.length ? " " + cap(joinWords(others8, "and")) + "." : "");
+      b2 = "Read the infinitive: " + la(f(ago, "inf.pres")) + " has a short <b>e</b>. Then the vowel: <b>i</b> is the present (" + la(f(ago, "pres.3s")) + "), <b>e</b> or <b>ē</b> the future (" + la(f(ago, "fut.3s")) + ", " + la(f(ago, "fut.2s")) + "), and " + la(f(ago, "fut.1s")) + " is a future too. The imperfect has " + sign("ēbā") + ": " + la(f(ago, "impf.3s")) + ".";
+      b3 = cap(numWord(size)) + " questions at a time, about half on the new verbs, and one chart with an empty row to fill. If one gets tricky, the charts of " + la("agō") + " are in your <b>Notebook</b>.";
+      heading = "The third family: " + la("agō");
+      items = [
+        { sign: "", stem: "ag-", tense: "present of <i>agō</i>", example: f(ago, "pres.3s"), meaning: en1(ago, "pres.3s"), endings: P.map(function (p) { return f(ago, "pres." + p); }).join(", ") },
+        { sign: "", stem: "ag-", tense: "future of <i>agō</i>", example: f(ago, "fut.3s"), meaning: en1(ago, "fut.3s"), endings: P.map(function (p) { return f(ago, "fut." + p); }).join(", ") }
+      ];
+    } else if (C === 7) {
+      /* (2.9) chapter 7: a new verb and no new form. audeō goes like moneō in its present system; necō, the chapter's
+         other verb, is never drilled, and salveō neither, so the count has no "all". The texts name the verb's own
+         forms; beat 3 says how many questions are on it (FRESH_VERB_ONLY) */
+      var audeo = byId("ch07-audeo"), voco = byId("ch01-voco"), like7 = la(audeo.conj === "2" ? "moneō" : "laudō");
+      blurb = "New: " + audeo.headword + ", " + q(audeo.en.v) + ". " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+      b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to chapter " + C + ". New in chapter " + C + ": " + la(audeo.headword) + ", " + q(en1(audeo, "pres.1s")) + ". It goes like " + like7 + ".";
+      /* (Wheelock: audeō takes an infinitive, as possum does; the drill's rule for the 3rd person: “he / she / it”) */
+      b2 = la(audeo.headword) + " keeps its <b>e</b> in every tense: " + ["pres.3s", "impf.3s", "fut.3s"].map(function (c) { return la(f(audeo, c)); }).join(", ") + ". Like " + la("possum") + ", it can take an infinitive: " + la(f(voco, "inf.pres") + " " + f(audeo, "pres.3s")) + ", " + q(WHO["3s"] + " " + audeo.en.s + " to " + voco.en.v) + ".";
+      b3 = cap(numWord(size)) + " questions at a time, " + numWord(FRESH_VERB_ONLY) + " of them on " + la(audeo.headword) + ", and one chart with an empty row to fill. If one gets tricky, the charts of " + la("laudō") + " and " + la("moneō") + " are in your <b>Notebook</b>.";
+      /* (the recap: the two tenses whose forms show the e kept, each with its six forms, as chapter 6's two cards) */
+      heading = "A new verb: " + la(audeo.headword);
+      /* (2.9) chapter 7 has no chart of verbs of its own: beat 3 names the charts of laudō and moneō, so it opens the
+         Notebook at the present of laudō and moneō, the model audeō follows */
+      chart3 = "c01-present";
+      var stem7 = build(audeo, "inf.pres").stem + "-";
+      items = [
+        { sign: "", stem: stem7, tense: "imperfect of <i>" + audeo.headword + "</i>", example: f(audeo, "impf.3s"), meaning: en1(audeo, "impf.3s"), endings: P.map(function (p) { return f(audeo, "impf." + p); }).join(", ") },
+        { sign: "", stem: stem7, tense: "future of <i>" + audeo.headword + "</i>", example: f(audeo, "fut.3s"), meaning: en1(audeo, "fut.3s"), endings: P.map(function (p) { return f(audeo, "fut." + p); }).join(", ") }
+      ];
+    } else if (C >= 6) {
       /* (2.7) chapter 6: sum's imperfect and future (one stem, er-) and possum (pot- plus sum); the chapter's other
          new verbs (tolerō) go like a model verb of their conjugation */
       var possum = byId("ch06-possum"), others = pool.filter(function (x) { return x.chapter === C && !irr(x); }).map(function (x) {
@@ -899,9 +1027,9 @@
       briefing: [
         { mood: "search", say: b1 + (before.length ? " The verbs of " + joinWords(before, "and") + " grade are here too." : "") },
         { mood: "point", say: b2, show: "recap" },
-        { mood: "wave", say: b3, point: "notebook" }
+        chart3 ? { mood: "wave", say: b3, point: "notebook", chart: chart3 } : { mood: "wave", say: b3, point: "notebook" }
       ],
-      /* heading (2.7, chapter 6): the recap's own heading, where its cards are not tense signs */
+      /* heading (2.7, chapter 6; (2.9) chapters 7 and 8): the recap's own heading, where its cards are not tense signs */
       recap: heading ? { kind: "signs", heading: heading, items: items } : { kind: "signs", items: items },
       questions: [],
       verbDrill: { chapter: C, count: COUNT }

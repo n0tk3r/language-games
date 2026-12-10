@@ -324,7 +324,7 @@
         <h2>Case Detective</h2>
         <p class="desc">Every noun has a job. Help Inspector Cāsus figure out who does it, who gets it, and whose it is. Then crack the sneaky <span class="ae">-ae</span> ending. Verbs leave clues too: who acts, and when.</p>
         <p class="play"><a class="btn cover" href="case-detective/index.html">Play<span class="vh"> Case Detective</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        <p class="course" id="cd-course">Wheelock’s Latin · case files for chapters 1 to 6 (Latin IA) and 18, 20 and 22 (Latin II), “Say It in English” and “Say It in Latin” files in chapters 1 to 6, an “Every noun” file in each chapter from 2 to 40, and an “Every verb” file in chapters 1, 4, 5 and 6</p>
+        <p class="course" id="cd-course">Wheelock’s Latin · case files for chapters 1 to 8 (Latin IA) and 18, 20 and 22 (Latin II), “Say It in English” and “Say It in Latin” files in chapters 1 to 8, an “Every noun” file in each chapter from 2 to 40, and an “Every verb” file in chapters 1, 4, 5, 6, 7 and 8</p>
         <p class="src"><a href="case-detective/sources.html">Sources for parents</a></p>
       </div>
     </li>
@@ -399,7 +399,7 @@
   var GAMES = { "case-detective": "Case Detective", "climb-to-consul": "Climb to Consul", "row-the-endings": "Row the Endings" };
   var SCREENS = { players: 1, chapter: 1, manage: 1, add: 1 };
   /* the chapters that have something to play (Climb to Consul and Row the Endings; Case Detective's case files of
-     chapters 1 to 6, 18, 20 and 22 are among them): Latin IA's 1 to 8, Latin IB's 9 to 17, Latin II's 18 to 27 and Latin III's 28 to 40. Any grade may pick an
+     chapters 1 to 8, 18, 20 and 22 are among them, (2.9) 7 and 8 now that they have theirs): Latin IA's 1 to 8, Latin IB's 9 to 17, Latin II's 18 to 27 and Latin III's 28 to 40. Any grade may pick an
      earlier or a later chapter (a class still on one, or one further on), so the chapter step marks every ready
      chapter, whichever grade asks. Case Detective's "Every noun" files are in every chapter, so they are not
      counted: the mark would then say nothing. */
@@ -558,8 +558,10 @@
   /* (2.6) what a chapter's case files are about, where it is not the jobs of the cases (the units of chapters 1, 4
      and 5 are on verbs, sum and adjectives; 2.7: chapter 6's on sum, possum and the infinitive; 2.8: chapter 2's on
      the jobs of the cases and, in its fifth file, a noun's gender and base), and the chapters with an "Every verb" file
-     (js/verbdrill.js, FILES) */
-  var CD_ABOUT = { 1: "on verbs", 2: "on the jobs of the cases and a noun’s gender and base", 4: "on sum, neuter nouns and adjectives", 5: "on verbs and nouns", 6: "on sum, possum and the infinitive" }, CD_VERB_FILES = [1, 4, 5, 6];
+     (js/verbdrill.js, FILES). (2.9) Chapter 7's case files are on the third declension and chapter 8's on the third
+     conjugation and prepositions (without them, Tonight would call them files on the jobs of the cases), and both
+     chapters have an "Every verb" file: the drill's FILES are 1, 4, 5, 6, 7 and 8 */
+  var CD_ABOUT = { 1: "on verbs", 2: "on the jobs of the cases and a noun’s gender and base", 4: "on sum, neuter nouns and adjectives", 5: "on verbs and nouns", 6: "on sum, possum and the infinitive", 7: "on the third declension", 8: "on the third conjugation and prepositions" }, CD_VERB_FILES = [1, 4, 5, 6, 7, 8];
   function cdAbout(c) { return CD_ABOUT[c] || "on the jobs of the cases"; }
   /* (2.8) the chapters with a "Say It in English" and a "Say It in Latin" file: those whose entry in courses.js names
      its js/units/ch0Nt.js (the two come together) */
