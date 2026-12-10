@@ -445,13 +445,14 @@
      and its method, where it has one, is the method of its own files. */
   /* (2.8) The order of a chapter's add-ons: ranked by the letter of their key, not sorted as text. Every key whose
      letter is not s, t or l first, by its letter (the case add-ons: "3b", then "3c"), then s (Sounds and Letters), then
-     t (Say It in English), then l (Say It in Latin): "1s", "1t", "1l". */
+     t (Say It in English), then l (Say It in Latin): "1s", "1t", "1l". (2.10) Then f, the semester final review of
+     chapter 6 ("6f"), the last files of its chapter. */
   function moreRank(a, b) {
     var ra = moreKeyRank(a), rb = moreKeyRank(b);
     return ra[0] - rb[0] || (ra[1] < rb[1] ? -1 : (ra[1] > rb[1] ? 1 : 0));
   }
   function moreKeyRank(k) {
-    var m = /^(\d+)([a-z]*)$/.exec(String(k)), letter = m ? m[2] : String(k), last = { s: 1, t: 2, l: 3 };
+    var m = /^(\d+)([a-z]*)$/.exec(String(k)), letter = m ? m[2] : String(k), last = { s: 1, t: 2, l: 3, f: 4 };
     return [own(last, letter) ? last[letter] : 0, (m ? ("000" + m[1]).slice(-4) : "") + letter];
   }
   function moreOf(ch) {
