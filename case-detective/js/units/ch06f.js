@@ -11,7 +11,7 @@
  * subs, the tiles, a word's g, en and f.
  *
  * Shape: the files have the shape of the files of CD_DATA (see the header of js/data.js): questions of type
- * 'choice' (some with the one-gap chart of js/verbdrill.js), and in the mock paper four tile questions of type
+ * 'choice' (some with the one-gap chart of js/verbdrill.js), and in each mock paper four tile questions of type
  * 'sentence' with kind 'translate' (two from Latin into English, two from English into Latin, as in the files
  * "Say It in English" and "Say It in Latin" of js/units/ch0Nt.js and ch0Nl.js).
  *
@@ -29,11 +29,18 @@
  *                dative, vocative, genitive and ablative), Part 4 the future and the imperfect (4), Part 5
  *                sentences both ways (4 tile questions). "marks" holds the points of each question in order:
  *                1 in parts 1 to 4, 2 in part 5, 25 in all.
+ *     c6-fmockb  Semester Final: Mock Paper B. A second paper with new questions, in the same five parts and the
+ *                same marks: Part 1 sounds (c, consonant v, a word with no diphthong), Part 2 words (ōtium,
+ *                dēbēre, vester, discipula), Part 3 charts and endings (the present of moneō and the future of
+ *                habeō in a chart, fortūna bona in the dative and ablative plural, the old poet's genitive, a
+ *                neuter plural, the vocative bone amīce), Part 4 the future and the imperfect, Part 5 sentences
+ *                both ways.
  *   ]
  * }
  *
- * The verb questions of the mock paper's parts 3 and 4 are the game's own: CD_VERB_DRILL.question() made them
- * from the checked verb table (js/verbs.js), and only their ids were changed (c6-fmock-8, -9, -14 to -17).
+ * The verb questions of the mock papers' parts 3 and 4 are the game's own: CD_VERB_DRILL.question() made them
+ * from the checked verb table (js/verbs.js), and only their ids were changed (c6-fmock-8, -9, -14 to -17;
+ * c6-fmockb-8, -9, -14 to -17).
  *
  * Words: chapters 1 to 6 of the vocabulary file only, every lemma a headword of that file letter for letter,
  * macrons as the book prints them; the sentences use the forms of chapters 1 to 5 (the present, imperfect and
@@ -315,7 +322,7 @@
 
     /* ============================ FILE 8: THE MOCK PAPER ============================ */
     {
-      id: "c6-fmock", n: 8, title: "Semester Final: Mock Paper",
+      id: "c6-fmock", n: 8, title: "Semester Final: Mock Paper A",
       blurb: "A practice final on chapters 1 to 5 and chapter 6’s words, in five parts.",
       /* the points of each question in order: 1 in parts 1 to 4, 2 in part 5 */
       marks: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2],
@@ -926,6 +933,613 @@
           [{ say: "The men get the action, or here they do not. Which ending does an object take?", eliminates: "who-whom" },
            { say: "“My daughter” is one. Which ending does the verb take?", eliminates: "number" }],
           "“My daughter” is the subject: <i>Fīlia mea</i>, with <i>laudat</i>. The men are the object: <i>virōs avārōs</i>. <i>Nōn</i> stands right before the verb.")
+      ]
+    },
+
+    /* ============================ FILE 9: MOCK PAPER B ============================ */
+    {
+      id: "c6-fmockb", n: 9, title: "Semester Final: Mock Paper B",
+      blurb: "A second practice final, with new questions: the same five parts as Paper A.",
+      /* the points of each question in order: 1 in parts 1 to 4, 2 in part 5 */
+      marks: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2],
+      briefing: [
+        { mood: "wave",
+          say: "Here is a second practice paper for your semester final: new questions, the same five parts as Paper A." },
+        { mood: "point", show: "recap",
+          say: "Sounds, words, charts and endings, the new tenses, and sentences both ways." },
+        { mood: "think",
+          say: "Parts 1 to 4 earn 1 point a question, and Part 5 earns 2. A question earns its points when your first answer is right: 25 points in all." },
+        { mood: "proud", say: "Check every ending before you answer: the ending tells you who, how many and when. Good luck, detective!" }
+      ],
+      recap: {
+        kind: "signs", heading: "Paper B: the same five parts",
+        items: [
+          { sign: "qu", tense: "Part 1: sounds", example: "quārē", meaning: "why", endings: "" },
+          { sign: "n.", tense: "Part 2: words and genders", example: "cōnsilium, cōnsiliī, n.", meaning: "plan, advice", endings: "" },
+          { sign: "-ōrum", tense: "Part 3: charts and endings", example: "amīcōrum bonōrum", meaning: "of good friends", endings: "" },
+          { sign: "-bā-", tense: "Part 4: the future and the imperfect", example: "vocābant", meaning: "they used to call", endings: "" },
+          { sign: "⇄", tense: "Part 5: sentences both ways", example: "Fīlius meus valet", meaning: "My son is well", endings: "" }
+        ]
+      },
+      questions: [
+        /* part 1: sounds (three questions, 1 point each) */
+        { id: "c6-fmockb-1", type: "choice", shuffle: true,
+          prompt: "How does the c of <i>cēnō</i>, “I dine”, sound?",
+          options: says([["cat", "like the c of “cat”: a k"], ["cent", "like the c of “cent”: an s"], ["chin", "like the ch of “chin”"], ["ocean", "like the c of “ocean”: sh"]]), answer: "cat",
+          whyNot: {
+            cent: "English softens c before e and i, as in “cent”. Latin never does: its c is always a k.",
+            chin: "Latin c is never ch. That is how Italian says it today, not how the Romans did.",
+            ocean: "Latin c is never sh."
+          },
+          clues: [
+            { say: "Latin c is never sh.", eliminates: "ocean" },
+            { say: "Before e and i English often softens c to an s. Latin does not.", eliminates: "cent" }
+          ],
+          why: "Latin <b>c</b> is always hard, as in “cat”: <i>cē-nō</i> begins with a k sound, before every vowel." },
+        { id: "c6-fmockb-2", type: "choice", shuffle: true,
+          prompt: "How does the v of <i>valē</i>, “goodbye”, sound?",
+          options: says([["wine", "like the w of “wine”"], ["vine", "like the v of “vine”"], ["fine", "like the f of “fine”"], ["bat", "like the b of “bat”"]]), answer: "wine",
+          whyNot: {
+            vine: "English v is a later sound. A Roman’s consonant v sounded as w.",
+            fine: "Latin has its own f, as in <i>fāma</i>. The v is a different sound: a w.",
+            bat: "Latin has its own b, as in <i>bonus</i>. The v is a w."
+          },
+          clues: [
+            { say: "Latin has its own f, as in <i>fāma</i>.", eliminates: "fine" },
+            { say: "Latin has its own b, as in <i>bonus</i>.", eliminates: "bat" }
+          ],
+          why: "Consonant <b>v</b> sounds as w: <i>valē</i> begins like “wa”, and <i>vīta</i> like “wee”." },
+        { id: "c6-fmockb-3", type: "choice", shuffle: true,
+          prompt: "Which word has <b>no</b> diphthong?",
+          options: forms(["poēta", "caelum", "nauta", "poena"]), answer: "poēta",
+          whyNot: {
+            caelum: "<b>ae</b> is a diphthong: <i>cae-lum</i>, two syllables.",
+            nauta: "<b>au</b> is a diphthong, like the ow of “now”: <i>nau-ta</i>.",
+            poena: "<b>oe</b> is a diphthong, like the oi of “oil”: <i>poe-na</i>, two syllables."
+          },
+          clues: [
+            { say: "<b>au</b>, as in “now”, is one of Latin’s diphthongs.", eliminates: "nauta" },
+            { say: "<b>ae</b> is one of Latin’s diphthongs too.", eliminates: "caelum" }
+          ],
+          why: "<b>poēta</b>: the long mark on ē shows that o and ē are two vowels, said apart: <i>po-ē-ta</i>, three syllables. <i>Poena</i> has the diphthong <b>oe</b>: <i>poe-na</i>." },
+
+        /* part 2: words (four questions, 1 point each) */
+        { id: "c6-fmockb-4", type: "choice", shuffle: true,
+          prompt: "Which is “leisure, peace”, with its gender?",
+          options: forms(["ōtium, ōtiī, n.", "ōtium, ōtiī, m.", "ōtia, ōtiae, f.", "officium, officiī, n."]), answer: "ōtium, ōtiī, n.",
+          whyNot: {
+            "ōtium, ōtiī, m.": "A noun of the second declension in <b>-um</b> is neuter, not masculine.",
+            "ōtia, ōtiae, f.": "There is no <i>ōtia, ōtiae</i>: the word ends in <b>-um</b>. <i>Ōtia</i> is only its plural.",
+            "officium, officiī, n.": "<i>Officium, officiī, n.</i> is “duty, service”."
+          },
+          clues: [
+            { say: "<i>Officium</i> is “duty”.", eliminates: "officium, officiī, n." },
+            { say: "Second declension nouns in <b>-um</b> are neuter.", eliminates: "ōtium, ōtiī, m." }
+          ],
+          why: "<b>ōtium, ōtiī, n.</b>: “leisure, peace”, a word of chapter 4. Every second declension noun in <b>-um</b> is neuter." },
+        { id: "c6-fmockb-5", type: "choice", shuffle: true,
+          prompt: "What does <i>dēbēre</i> mean?",
+          options: says([["to", "to owe; ought, must"], ["i", "I owe; I ought, I must"], ["give", "to give"], ["have", "to have"]]), answer: "to",
+          whyNot: {
+            i: "“I owe, I ought” is <i>dēbeō</i>, the first principal part. <i>Dēbēre</i>, in <b>-re</b>, is “to ___”.",
+            give: "“To give” is <i>dare</i>.",
+            have: "“To have” is <i>habēre</i>."
+          },
+          clues: [
+            { say: "A verb in <b>-re</b> is “to ___”.", eliminates: "i" },
+            { say: "“To give” is <i>dare</i>.", eliminates: "give" }
+          ],
+          why: "<b>dēbēre</b>: “to owe; ought, must”, the second principal part. The first, <i>dēbeō</i>, is “I owe, I ought”." },
+        { id: "c6-fmockb-6", type: "choice", shuffle: true,
+          prompt: "What does <i>vester, vestra, vestrum</i> mean?",
+          options: says([["yours", "your, yours (of you all)"], ["ours", "our, ours"], ["mine", "my, mine"], ["free", "free"]]), answer: "yours",
+          whyNot: {
+            ours: "“Our, ours” is <i>noster, nostra, nostrum</i>.",
+            mine: "“My, mine” is <i>meus, mea, meum</i>.",
+            free: "“Free” is <i>līber, lībera, līberum</i>."
+          },
+          clues: [
+            { say: "“Free” is <i>līber</i>.", eliminates: "free" },
+            { say: "“Our” is <i>noster</i>: vester is its partner.", eliminates: "ours" }
+          ],
+          why: "<b>vester, vestra, vestrum</b>: “your, yours”, when “you” is more than one person, a word of chapter 6. For one person it is <i>tuus</i>." },
+        { id: "c6-fmockb-7", type: "choice", shuffle: true,
+          prompt: "Which is “a student” who is a girl, with its gender?",
+          options: forms(["discipula, discipulae, f.", "discipulus, discipulī, m.", "discipula, discipulī, f.", "discipula, discipulae, m."]), answer: "discipula, discipulae, f.",
+          whyNot: {
+            "discipulus, discipulī, m.": "<i>Discipulus</i> is a student who is a boy. A girl is <i>discipula</i>.",
+            "discipula, discipulī, f.": "<i>Discipula</i> goes like <i>puella</i>: its genitive is <i>discipulae</i>.",
+            "discipula, discipulae, m.": "A girl student is feminine. Only a few words in -a, like <i>nauta</i> and <i>poēta</i>, are masculine."
+          },
+          clues: [
+            { say: "A girl student: a word in -a, like <i>puella</i>.", eliminates: "discipulus, discipulī, m." },
+            { say: "Words in -a take <b>-ae</b> in the genitive.", eliminates: "discipula, discipulī, f." }
+          ],
+          why: "<b>discipula, discipulae, f.</b>: a girl student, chapter 6. Beside it stands <i>discipulus, discipulī, m.</i>, a boy student." },
+
+        /* part 3: charts and endings (six questions, 1 point each; the two charts are the verb drill's) */
+        {
+          id: "c6-fmockb-8",
+          type: "choice",
+          shuffle: true,
+          prompt: "Which form fills the empty row of this chart of <i>moneō, monēre</i>, “warn”?",
+          chart: {
+            title: "The <b>present</b> of <i>moneō</i>",
+            caption: "The present of moneō",
+            tense: "pres",
+            verb: "ch01-moneo",
+            rows: [
+              {
+                p: "1s",
+                who: "I",
+                label: "1st person singular",
+                form: "moneō"
+              },
+              {
+                p: "2s",
+                who: "you (sg.)",
+                label: "2nd person singular",
+                form: "monēs"
+              },
+              {
+                p: "3s",
+                who: "he / she / it",
+                label: "3rd person singular",
+                form: "monet"
+              },
+              {
+                p: "1p",
+                who: "we",
+                label: "1st person plural",
+                form: "monēmus",
+                gap: true
+              },
+              {
+                p: "2p",
+                who: "you (pl.)",
+                label: "2nd person plural",
+                form: "monētis"
+              },
+              {
+                p: "3p",
+                who: "they",
+                label: "3rd person plural",
+                form: "monent"
+              }
+            ]
+          },
+          options: [
+            {
+              k: "pres.1p",
+              label: "monēmus",
+              latin: true
+            },
+            {
+              k: "imp.sg",
+              label: "monē",
+              latin: true
+            },
+            {
+              k: "imp.pl",
+              label: "monēte",
+              latin: true
+            },
+            {
+              k: "inf.pres",
+              label: "monēre",
+              latin: true
+            }
+          ],
+          answer: "pres.1p",
+          why: "<i>monēmus</i> is the <b>1st person plural of the present</b>: the stem <i>monē-</i> plus the ending <b>-mus</b>. It means “we warn, are warning, do warn”.",
+          whyNot: {
+            "imp.sg": "<i>monē</i> is the imperative singular, an order to one person: “warn!”",
+            "imp.pl": "<i>monēte</i> is the imperative plural, an order to more than one person: “warn!”",
+            "inf.pres": "<i>monēre</i> is the infinitive: “to warn”."
+          },
+          clues: [
+            {
+              say: "The empty row is the 1st person plural, “we”: its ending is <b>-mus</b>. That rules out <i>monē</i>.",
+              eliminates: "imp.sg"
+            },
+            {
+              say: "“We” means more than one person: the form is plural. That rules out <i>monēre</i>.",
+              eliminates: "inf.pres"
+            }
+          ]
+        },
+        {
+          id: "c6-fmockb-9",
+          type: "choice",
+          shuffle: true,
+          prompt: "Which form fills the empty row of this chart of <i>habeō, habēre</i>, “have”?",
+          chart: {
+            title: "The <b>future</b> of <i>habeō</i>",
+            caption: "The future of habeō",
+            tense: "fut",
+            verb: "ch03-habeo",
+            rows: [
+              {
+                p: "1s",
+                who: "I",
+                label: "1st person singular",
+                form: "habēbō",
+                gap: true
+              },
+              {
+                p: "2s",
+                who: "you (sg.)",
+                label: "2nd person singular",
+                form: "habēbis"
+              },
+              {
+                p: "3s",
+                who: "he / she / it",
+                label: "3rd person singular",
+                form: "habēbit"
+              },
+              {
+                p: "1p",
+                who: "we",
+                label: "1st person plural",
+                form: "habēbimus"
+              },
+              {
+                p: "2p",
+                who: "you (pl.)",
+                label: "2nd person plural",
+                form: "habēbitis"
+              },
+              {
+                p: "3p",
+                who: "they",
+                label: "3rd person plural",
+                form: "habēbunt"
+              }
+            ]
+          },
+          options: [
+            {
+              k: "fut.1s",
+              label: "habēbō",
+              latin: true
+            },
+            {
+              k: "impf.1s",
+              label: "habēbam",
+              latin: true
+            },
+            {
+              k: "pres.1s",
+              label: "habeō",
+              latin: true
+            },
+            {
+              k: "impf.1p",
+              label: "habēbāmus",
+              latin: true
+            }
+          ],
+          answer: "fut.1s",
+          why: "<i>habēbō</i> is the <b>1st person singular of the future</b>: the stem <i>habē-</i>, the sign <b>-bi-</b> and the ending <b>-ō</b>; before <b>-ō</b> the <i>i</i> of <b>-bi-</b> drops out. It means “I will have”.",
+          whyNot: {
+            "impf.1s": "<i>habēbam</i> is the 1st person singular of the imperfect: “I used to have”.",
+            "pres.1s": "<i>habeō</i> is the 1st person singular of the present: “I have”.",
+            "impf.1p": "<i>habēbāmus</i> is the 1st person plural of the imperfect: “we used to have”."
+          },
+          clues: [
+            {
+              say: "The future has the sign <b>-bi-</b> between the stem and the ending. Before <b>-ō</b> its <i>i</i> drops out: <b>-bō</b>. That rules out <i>habēbam</i>.",
+              eliminates: "impf.1s"
+            },
+            {
+              say: "The empty row is the 1st person singular, “I”: its ending is <b>-ō</b>. That rules out <i>habēbāmus</i>.",
+              eliminates: "impf.1p"
+            }
+          ]
+        },
+        { id: "c6-fmockb-10", type: "choice", shuffle: true,
+          prompt: "In the chart of <i>fortūna bona</i>, “good fortune”, which is the dative and ablative plural?",
+          options: forms(["fortūnīs bonīs", "fortūnās bonās", "fortūnārum bonārum", "fortūnae bonae"]), answer: "fortūnīs bonīs",
+          whyNot: {
+            "fortūnās bonās": "<i>Fortūnās bonās</i> is the accusative plural, an object.",
+            "fortūnārum bonārum": "<i>Fortūnārum bonārum</i> is the genitive plural, “of good fortunes”.",
+            "fortūnae bonae": "<i>Fortūnae bonae</i> is one fortune, “of” or “to good fortune”, or the nominative plural. The dative and ablative plural end in <b>-īs</b>."
+          },
+          clues: [
+            { say: "<b>-ārum</b> is the genitive plural: “of”.", eliminates: "fortūnārum bonārum" },
+            { say: "<b>-ās</b> is the accusative plural: an object.", eliminates: "fortūnās bonās" }
+          ],
+          why: "<b>fortūnīs bonīs</b>: the first declension’s dative and ablative plural are the same, <b>-īs</b>, and the describing word matches." },
+        { id: "c6-fmockb-11", type: "choice", shuffle: true,
+          prompt: "Which is “of the old poet”?",
+          options: forms(["poētae antīquī", "poētae antīquae", "poētī antīquī", "poētārum antīquōrum"]), answer: "poētae antīquī",
+          whyNot: {
+            "poētae antīquae": "<i>Poēta</i> ends in -a, but a poet here is a man: his describing word takes the masculine, <i>antīquī</i>. Partners agree, but they do not copy.",
+            "poētī antīquī": "<i>Poēta</i> keeps its own first declension endings: its genitive is <i>poētae</i>.",
+            "poētārum antīquōrum": "<i>Poētārum antīquōrum</i> is “of the old poets”: more than one."
+          },
+          clues: [
+            { say: "One poet: not the plural <b>-ārum</b>.", eliminates: "poētārum antīquōrum" },
+            { say: "<i>Poēta</i> keeps the endings of its own declension, the first.", eliminates: "poētī antīquī" }
+          ],
+          why: "<b>poētae antīquī</b>: genitive singular. <i>Poēta</i> takes the first declension’s <b>-ae</b>, and <i>antīquus</i> its masculine <b>-ī</b>: the poet is a man." },
+        { id: "c6-fmockb-12", type: "choice", shuffle: true,
+          prompt: "Which is “many gifts” as a subject (the nominative plural)?",
+          options: forms(["dōna multa", "dōnī multī", "dōna multae", "dōnum multum"]), answer: "dōna multa",
+          whyNot: {
+            "dōnī multī": "<i>Dōnum</i> is neuter, and a neuter plural subject ends in <b>-a</b>, not <b>-ī</b>.",
+            "dōna multae": "<i>Dōna</i> is neuter, so its describing word is neuter too: <i>multa</i>.",
+            "dōnum multum": "<i>Dōnum</i> is one gift. The plural of a neuter ends in <b>-a</b>."
+          },
+          clues: [
+            { say: "“Many gifts” is more than one.", eliminates: "dōnum multum" },
+            { say: "A neuter’s nominative plural ends in <b>-a</b>, never <b>-ī</b>.", eliminates: "dōnī multī" }
+          ],
+          why: "<b>dōna multa</b>: a neuter plural, nominative (and accusative) in <b>-a</b>. The describing word is neuter plural too." },
+        { id: "c6-fmockb-13", type: "choice", shuffle: true,
+          prompt: "You greet one good friend: “Hello, good friend!” Which fills the gap? <i>Salvē, ___!</i>",
+          options: forms(["bone amīce", "bonus amīcus", "bone amīcus", "bonī amīcī"]), answer: "bone amīce",
+          whyNot: {
+            "bonus amīcus": "That is the nominative, a subject. Greeting someone takes the vocative.",
+            "bone amīcus": "<i>Bone</i> is right, but <i>amīcus</i> has a vocative of its own: <i>amīce</i>.",
+            "bonī amīcī": "<i>Bonī amīcī</i> greets more than one friend. To one friend: <i>bone amīce</i>."
+          },
+          clues: [
+            { say: "Greeting someone takes the vocative, not the nominative.", eliminates: "bonus amīcus" },
+            { say: "In the vocative, <b>-us</b> becomes <b>-e</b> in both words.", eliminates: "bone amīcus" }
+          ],
+          why: "<b>bone amīce</b>: the vocative singular. Words in <b>-us</b> end in <b>-e</b>: <i>bonus</i> becomes <i>bone</i>, and <i>amīcus</i> becomes <i>amīce</i>." },
+
+        /* part 4: the future and the imperfect (four questions, 1 point each; the verb drill's) */
+        {
+          id: "c6-fmockb-14",
+          type: "choice",
+          shuffle: true,
+          prompt: "One way to say <i>cēnābāmus</i> is “we were dining”. Which is another way?",
+          options: [
+            {
+              k: "impf.1p/used",
+              label: "we used to dine"
+            },
+            {
+              k: "fut.1p/will",
+              label: "we will dine"
+            },
+            {
+              k: "pres.1p/ing",
+              label: "we are dining"
+            },
+            {
+              k: "impf.1s/used",
+              label: "I used to dine"
+            }
+          ],
+          answer: "impf.1p/used",
+          why: "<i>cēnābāmus</i> is the <b>1st person plural of the imperfect</b>. The imperfect has two English versions: “we were dining, used to dine”.",
+          whyNot: {
+            "fut.1p/will": "“We will dine” is <i>cēnābimus</i>, the 1st person plural of the future.",
+            "pres.1p/ing": "“We are dining” is <i>cēnāmus</i>, the 1st person plural of the present.",
+            "impf.1s/used": "“I used to dine” is <i>cēnābam</i>, the 1st person singular of the imperfect."
+          },
+          clues: [
+            {
+              say: "The imperfect has the sign <b>-bā-</b> between the stem and the ending. That rules out “we will dine”.",
+              eliminates: "fut.1p/will"
+            },
+            {
+              say: "The ending <b>-mus</b> is the 1st person plural: “we”. That rules out “I used to dine”.",
+              eliminates: "impf.1s/used"
+            }
+          ]
+        },
+        {
+          id: "c6-fmockb-15",
+          type: "choice",
+          shuffle: true,
+          prompt: "What form of <i>dō, dare</i> is <i>dabimus</i>?",
+          options: [
+            {
+              k: "fut.1p",
+              label: "1st person plural, future",
+              sub: "we will give",
+              short: "1st pl. future"
+            },
+            {
+              k: "impf.1p",
+              label: "1st person plural, imperfect",
+              sub: "we were giving",
+              short: "1st pl. imperfect"
+            },
+            {
+              k: "pres.1p",
+              label: "1st person plural, present",
+              sub: "we give",
+              short: "1st pl. present"
+            },
+            {
+              k: "fut.1s",
+              label: "1st person singular, future",
+              sub: "I will give",
+              short: "1st sg. future"
+            }
+          ],
+          answer: "fut.1p",
+          why: "<i>dabimus</i> is the <b>1st person plural of the future</b>: the stem <i>da-</i>, the sign <b>-bi-</b> and the ending <b>-mus</b>. It means “we will give”. <i>dō</i> has a short <i>a</i>: <i>dare</i>, <i>damus</i>, <i>datis</i>, <i>dabam</i> and <i>dabō</i>. Only <i>dās</i> and <i>dā</i> have a long <i>ā</i>.",
+          whyNot: {
+            "impf.1p": "The 1st person plural of the imperfect is <i>dabāmus</i>: “we were giving”.",
+            "pres.1p": "The 1st person plural of the present is <i>damus</i>: “we give”.",
+            "fut.1s": "The 1st person singular of the future is <i>dabō</i>: “I will give”."
+          },
+          clues: [
+            {
+              say: "The future has the sign <b>-bi-</b> between the stem and the ending. That rules out <b>1st person plural, imperfect</b>.",
+              eliminates: "impf.1p"
+            },
+            {
+              say: "The ending <b>-mus</b> is the 1st person plural: “we”. That rules out <b>1st person singular, future</b>.",
+              eliminates: "fut.1s"
+            }
+          ]
+        },
+        {
+          id: "c6-fmockb-16",
+          type: "choice",
+          shuffle: true,
+          prompt: "What form of <i>videō, vidēre</i> is <i>vidēbās</i>?",
+          options: [
+            {
+              k: "impf.2s",
+              label: "2nd person singular, imperfect",
+              sub: "you (sg.) were seeing",
+              short: "2nd sg. imperfect"
+            },
+            {
+              k: "fut.2s",
+              label: "2nd person singular, future",
+              sub: "you (sg.) will see",
+              short: "2nd sg. future"
+            },
+            {
+              k: "pres.2s",
+              label: "2nd person singular, present",
+              sub: "you (sg.) see",
+              short: "2nd sg. present"
+            },
+            {
+              k: "impf.2p",
+              label: "2nd person plural, imperfect",
+              sub: "you (pl.) were seeing",
+              short: "2nd pl. imperfect"
+            }
+          ],
+          answer: "impf.2s",
+          why: "<i>vidēbās</i> is the <b>2nd person singular of the imperfect</b>: the stem <i>vidē-</i>, the sign <b>-bā-</b> and the ending <b>-s</b>. It means “you (sg.) were seeing, used to see”.",
+          whyNot: {
+            "fut.2s": "The 2nd person singular of the future is <i>vidēbis</i>: “you (sg.) will see”.",
+            "pres.2s": "The 2nd person singular of the present is <i>vidēs</i>: “you (sg.) see”.",
+            "impf.2p": "The 2nd person plural of the imperfect is <i>vidēbātis</i>: “you (pl.) were seeing”."
+          },
+          clues: [
+            {
+              say: "The imperfect has the sign <b>-bā-</b> between the stem and the ending. That rules out <b>2nd person singular, future</b>.",
+              eliminates: "fut.2s"
+            },
+            {
+              say: "The ending <b>-s</b> is the 2nd person singular: “you (sg.)”. That rules out <b>2nd person plural, imperfect</b>.",
+              eliminates: "impf.2p"
+            }
+          ]
+        },
+        {
+          id: "c6-fmockb-17",
+          type: "choice",
+          shuffle: true,
+          prompt: "Which form of <i>superō, superāre</i> means “you (pl.) will overcome”?",
+          options: [
+            {
+              k: "fut.2p",
+              label: "superābitis",
+              latin: true
+            },
+            {
+              k: "impf.2p",
+              label: "superābātis",
+              latin: true
+            },
+            {
+              k: "pres.2p",
+              label: "superātis",
+              latin: true
+            },
+            {
+              k: "fut.2s",
+              label: "superābis",
+              latin: true
+            }
+          ],
+          answer: "fut.2p",
+          why: "<i>superābitis</i> is the <b>2nd person plural of the future</b>: the stem <i>superā-</i>, the sign <b>-bi-</b> and the ending <b>-tis</b>. It means “you (pl.) will overcome”.",
+          whyNot: {
+            "impf.2p": "<i>superābātis</i> is the 2nd person plural of the imperfect: “you (pl.) were overcoming”.",
+            "pres.2p": "<i>superātis</i> is the 2nd person plural of the present: “you (pl.) overcome”.",
+            "fut.2s": "<i>superābis</i> is the 2nd person singular of the future: “you (sg.) will overcome”."
+          },
+          clues: [
+            {
+              say: "“You (pl.) will overcome” is the future. The future has the sign <b>-bi-</b> between the stem and the ending. That rules out <i>superābātis</i>.",
+              eliminates: "impf.2p"
+            },
+            {
+              say: "The ending <b>-tis</b> is the 2nd person plural: “you (pl.)”. That rules out <i>superābis</i>.",
+              eliminates: "fut.2s"
+            }
+          ]
+        },
+
+        /* part 5: sentences both ways (four questions, 2 points each) */
+        toEn("c6-fmockb-18", [
+          w("Discipulī", "nom", "discipulus", "student", "the students", "nom. pl."),
+          w("bonī", "nom", "bonus", "good, kind", "good", "nom. pl.", { of: 0 }),
+          w("dē", null, "dē", "about, concerning", "about", "preposition"),
+          w("fāmā", "abl", "fāma", "fame, report", "the fame", "abl. sg."),
+          w("patriae", "gen", "patria", "country", "of the country", "gen. sg.", { of: 3 }),
+          w("cōgitābunt", "verb", "cōgitō", "think", "will think", "3rd pl. fut.", { after: "." })],
+          [["the good students", [0, 1]], ["will think", 5], ["about the fame", [2, 3]], ["of the country", 4]],
+          "The good students will think about the fame of the country.",
+          [["the good student", [0, 1], "number", "<i>Discipulī bonī</i> ends in <b>-ī</b>, and <i>cōgitābunt</i> in <b>-nt</b>: more than one."],
+           ["were thinking", 5, "tense", "<i>Cōgitābunt</i> has <b>-bu-</b>: the future, “will think”. “Were thinking” would be <i>cōgitābant</i>."],
+           ["from the fame", [2, 3], "meaning", "Here <i>dē</i> is “about”: you think about something. “Down from” fits a place, as in <i>dē caelō</i>, “down from the sky”."],
+           ["of the countries", 4, "gen-number", "<i>Patriae</i> here is one country. “Of the countries” would be <i>patriārum</i>."]],
+          ["who-whom", "<i>Discipulī</i> do the thinking, so they come first in English. Then the verb, then what they think about: <i>dē fāmā</i>, and last <i>patriae</i>, “of the country”."],
+          [{ say: "Look at the verb: <b>-bu-</b> or <b>-ba-</b>? Was it, or will it be?", eliminates: "tense" },
+           { say: "Do you think “from” fame, or “about” it?", eliminates: "meaning" }],
+          "<i>Cōgitābunt</i>: <b>-bu-</b> is “will”, and <b>-nt</b> is more than one, the students. <i>Dē fāmā</i> is “about the fame”, and <i>patriae</i> is “of the country”."),
+
+        toEn("c6-fmockb-19", [
+          w("Perīcula", "nom", "perīculum", "danger", "the dangers", "nom. pl."),
+          w("bellī", "gen", "bellum", "war", "of war", "gen. sg.", { of: 0 }),
+          w("multōs", "acc", "multus", "much, many", "many", "acc. pl.", { of: 3 }),
+          w("puerōs", "acc", "puer", "boy", "boys", "acc. pl."),
+          w("terrēbant", "verb", "terreō", "frighten", "used to frighten", "3rd pl. impf.", { after: "." })],
+          [["the dangers", 0], ["of war", 1], ["used to frighten", 4], ["many boys", [2, 3]]],
+          "The dangers of war used to frighten many boys.",
+          [["the danger", 0, "neuter", "<i>Perīcula</i> ends in <b>-a</b>: a neuter plural, “the dangers”. One danger would be <i>perīculum</i>."],
+           ["will frighten", 4, "tense", "<i>Terrēbant</i> has <b>-bā-</b>: the past, “used to frighten”. “Will frighten” would be <i>terrēbunt</i>."],
+           ["of wars", 1, "gen-number", "<i>Bellī</i> is one war. “Of wars” would be <i>bellōrum</i>."]],
+          ["who-whom", "<i>Perīcula</i> do the frightening, so they come first, with <i>bellī</i>, “of war”. <i>Multōs puerōs</i>, with <b>-ōs</b>, are the ones frightened."],
+          [{ say: "<i>Perīcula</i> ends in <b>-a</b>, and the verb in <b>-nt</b>. One danger, or more?", eliminates: "neuter" },
+           { say: "Look at the verb: <b>-bā-</b> or <b>-bu-</b>? Was it, or will it be?", eliminates: "tense" }],
+          "<i>Perīcula</i> is a neuter plural subject, so its verb ends in <b>-nt</b>: <i>terrēbant</i>, “used to frighten”. <i>Multōs puerōs</i> is the object."),
+
+        toLa("c6-fmockb-20", "We will praise the wisdom of the teacher.", [
+          w("Sapientiam", "acc", "sapientia", "wisdom", "the wisdom", "acc. sg."),
+          w("magistrī", "gen", "magister", "teacher", "of the teacher", "gen. sg.", { of: 0 }),
+          w("laudābimus", "verb", "laudō", "praise", "we will praise", "1st pl. fut.", { after: "." })],
+          [["sapientia", 0, "nom. sg.", "who-whom", "The wisdom is what we praise: an object takes <i>sapientiam</i>. <i>Sapientia</i> would be a subject."],
+           ["magistrō", 1, "dat. sg.", "of-whom", "<i>Magistrō</i> is “to the teacher”. “Of the teacher” is the genitive: <i>magistrī</i>."],
+           ["laudābāmus", 2, "1st pl. impf.", "tense", "<i>Laudābāmus</i> has <b>-bā-</b>: “we used to praise”. “We will praise” takes <b>-bi-</b>: <i>laudābimus</i>."],
+           ["laudābitis", 2, "2nd pl. fut.", "person", "<i>Laudābitis</i> is “you all will praise”. “We” takes <b>-mus</b>: <i>laudābimus</i>."]],
+          ["describes", "<i>Magistrī</i> belongs to <i>sapientiam</i>: keep the two side by side."],
+          "Romans usually put the verb last, and the genitive right after its noun: <i>sapientiam magistrī</i>.",
+          [{ say: "“We will”: which ending says “we”?", eliminates: "person" },
+           { say: "We do the praising. Is the wisdom the subject, or the object?", eliminates: "who-whom" }],
+          "“We will praise”: <b>-bi-</b> and <b>-mus</b>, <i>laudābimus</i>. The wisdom is the object, <i>sapientiam</i>, and “of the teacher” is the genitive, <i>magistrī</i>."),
+
+        toLa("c6-fmockb-21", "The good sailors used to save the girls.", [
+          w("Nautae", "nom", "nauta", "sailor", "the sailors", "nom. pl."),
+          w("bonī", "nom", "bonus", "good, kind", "good", "nom. pl.", { of: 0 }),
+          w("puellās", "acc", "puella", "girl", "the girls", "acc. pl."),
+          w("servābant", "verb", "servō", "save, keep", "used to save", "3rd pl. impf.", { after: "." })],
+          [["bonae", 1, "nom. pl.", "describes", "<i>Nauta</i> ends in -a, but sailors are men: the describing word takes the masculine, <i>bonī</i>."],
+           ["puellae", 2, "nom. pl.", "who-whom", "The girls are the ones saved: an object takes <i>puellās</i>. <i>Puellae</i> would be a subject."],
+           ["servābunt", 3, "3rd pl. fut.", "tense", "<i>Servābunt</i> has <b>-bu-</b>: “will save”. “Used to save” takes <b>-bā-</b>: <i>servābant</i>."],
+           ["servābat", 3, "3rd sg. impf.", "number", "Sailors are more than one: the verb takes <b>-nt</b>, <i>servābant</i>."]],
+          ["describes", "<i>Bonī</i> belongs to <i>Nautae</i>: keep the two side by side."],
+          "Romans usually put the verb last.",
+          [{ say: "Sailors are men. Which gender does their describing word take?", eliminates: "describes" },
+           { say: "“Used to”: <b>-bā-</b> or <b>-bu-</b>?", eliminates: "tense" }],
+          "“The good sailors” are the subject: <i>Nautae bonī</i>, masculine though <i>nauta</i> ends in -a. The girls are the object, <i>puellās</i>, and “used to save” is <b>-bā-</b> with <b>-nt</b>: <i>servābant</i>.")
       ]
     }
   ];
