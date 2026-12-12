@@ -3002,9 +3002,9 @@
       var muC = "";
       try { muC = typeof MUSIC.credit === "function" ? String(MUSIC.credit() || "") : ""; } catch (e) { muC = ""; }
       h += '<section class="nb-sec nb-music"><h3>The music</h3>' +
-        "<p>In the background you hear slow music by <b>Antonio Vivaldi</b> (1678 to 1741), a priest in Venice who wrote about 500 concertos. In between come gentle pieces linked to the stories about <b>Sherlock Holmes</b>, the detective made up by Arthur Conan Doyle. Holmes plays the violin, and these pieces are played on a violin too.</p>" +
-        "<p>When the Inspector takes out his own violin, he plays a fast Caprice by <b>Niccolò Paganini</b> (1782 to 1840), the Italian violin star. In “The Cardboard Box,” Holmes tells Watson story after story about Paganini.</p>" +
-        "<p>The game plays each piece note by note, using recordings of a real violin, viola and cello. While a piece plays, you can read about it below. Tap <b>Next piece</b> to hear a different one.</p>" +
+        "<p>In the background you hear real musicians playing calm music by <b>Haydn</b>, <b>Mozart</b>, <b>Beethoven</b>, <b>Schubert</b>, <b>Dvořák</b> and <b>Bach</b>: string quartets (two violins, a viola and a cello) and piano pieces. <b>Sherlock Holmes</b> loved music like this. He played the violin himself, and in the stories he hurries off to concerts in London to hear great violinists.</p>" +
+        "<p>When the Inspector takes out his own violin, you hear lively music where the violin leads.</p>" +
+        "<p>Every piece is a real recording that its players gave to everyone to use. While a piece plays, you can read about it below. Tap <b>Next piece</b> to hear a different one.</p>" +
         '<p class="mu-now"><svg class="ic" aria-hidden="true"><use href="#i-music"></use></svg><span id="muTitle"></span></p>' +
         '<p class="mu-about" id="muAbout" hidden></p>' +
         '<p class="mu-row"><button type="button" class="btn sm mu-btn" id="muToggle" data-action="music" aria-pressed="true">Music: on</button>' +
@@ -7064,7 +7064,11 @@
       try { M.setMode("calm"); } catch (e2) { /* ignore */ }
     }
   }
-  function onInput() { violinOff(); idleArm(); }
+  /* (a closed Notebook can scroll by itself when the music note inside it changes length: that is not the child) */
+  function onInput(e) {
+    if (e && e.type === "scroll" && !nbOpen && e.target && e.target.nodeType === 1 && nb && nb.contains(e.target)) { return; }
+    violinOff(); idleArm();
+  }
   ["pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach(function (t) { document.addEventListener(t, onInput, { capture: true, passive: true }); });
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) { violinOff(); clearTimeout(idle.t); idle.t = 0; } else { idleArm(); }
