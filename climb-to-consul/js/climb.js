@@ -561,7 +561,7 @@
     shell.compact(true);
     var seed = Date.now() >>> 0, chapter = L.playChapter(W, me);
     var set = L.eraseSet(W, me, prog, seed, window.innerWidth < 600 ? 5 : 0), rounds = L.eraseRounds(set, seed, W, me);   /* a phone gets 5 entries */
-    var st = { r: 0, filled: {}, sel: -1, tries: {}, hold: false, saved: false };
+    var st = { r: 0, filled: {}, sel: -1, tries: {}, hold: false, saved: false, slips: {} };   /* slips: the words a miss sent down an office, by id */
     /* what a piece is called in "Fill: the genitive of amīcus" (mortālis has one other form: its neuter, mortāle) */
     function nameOf(p) {
       if (p.k === "forms" && p.text.indexOf(",") < 0 && !/is$/.test(p.text)) { return "the neuter"; }
@@ -618,9 +618,10 @@
       var body;
       if (last) {
         body = '<ol class="cc-lines final">' + set.map(function (e, i) {
-          var miss = sc.miss.indexOf(e.id) >= 0;
-          return '<li><button type="button" class="cc-say' + (miss ? " miss" : "") + '" data-i="' + i + '" aria-expanded="false"><span class="cc-say-h"><span class="cc-chalk head" lang="la">' + esc(e.head) + "</span>" +
-            (miss ? '<span class="cc-again">say it once more</span>' : "") + '</span><span class="cc-full">' + entryHtml(e, null, false) + "</span></button></li>";
+          var miss = sc.miss.indexOf(e.id) >= 0, slip = st.slips[e.id];
+          /* a word that slipped says where it stands now (no longer than "say it once more", so the line stays as it was) */
+          return '<li><button type="button" class="cc-say' + (miss ? " miss" : "") + (slip ? " slipped" : "") + '" data-i="' + i + '" aria-expanded="false"><span class="cc-say-h"><span class="cc-chalk head" lang="la">' + esc(e.head) + "</span>" +
+            (slip ? '<span class="cc-again">down to ' + officeName(slip.to) + "</span>" : miss ? '<span class="cc-again">say it once more</span>' : "") + '</span><span class="cc-full">' + entryHtml(e, null, false) + "</span></button></li>";
         }).join("") + "</ol>";
       } else {
         body = '<ol class="cc-lines">' + set.map(function (e) { return '<li class="cc-eline"><span class="cc-eline-in">' + entryHtml(e, st.r ? rd : null, fresh) + "</span></li>"; }).join("") + "</ol>";
@@ -653,8 +654,8 @@
       qa(".cc-chip").forEach(function (c) { on(c, "click", function () { chip(c); }); });
       /* the first round puts the rule in the first line, so a child who never taps the bubble on still reads it (in
          words that keep the bubble as tall as before on a phone, 320 px wide too); later rounds keep a short start */
-      if (st.r === 1) { shell.say([esc(cap(rd.name)) + " are gone. Only the first try counts!", "Each piece goes into the blinking blank. Tap a blank to choose it."], ["search", "point"]); }
-      else { shell.say(["The sponge took " + esc(rd.name) + ".", "Only the first try counts! The chalk piece goes into the blinking blank."], ["search", "point"]); }
+      if (st.r === 1) { shell.say([esc(cap(rd.name)) + " are gone. Only the first try counts!", "A miss sends the word down one office.", "Each piece goes into the blinking blank. Tap a blank to choose it."], ["search", "think", "point"]); }
+      else { shell.say(["The sponge took " + esc(rd.name) + ".", "Only the first try counts! A miss sends the word down one office."], ["search", "point"]); }
     }
     function firstOpen() { var rd = rounds[st.r]; for (var j = 0; j < rd.blanks.length; j++) { if (!st.filled[j]) { return j; } } return -1; }
     function select(j) {
@@ -684,6 +685,10 @@
         var right = qa(".cc-chip").filter(function (x) { return !x.disabled && L.chipFits(bl, rd.chips[+x.getAttribute("data-c")]); })[0];
         if (right) { useChip(right); }
         said = "That one is " + pieceSay(bl) + (/[.?!]$/.test(bl.text) ? "" : ".");   /* "That one is f." */
+        /* the miss costs the word an office, once a night at most (a Citizen stays a Citizen), and it is saved at once,
+           so stopping the game does not take it back */
+        var slip = L.eraseMiss(prog, byId[bl.id], today());
+        if (slip) { st.slips[bl.id] = slip; save(); said += " " + li(byId[bl.id].hw) + " slips to " + officeName(slip.to) + "."; }
         st.hold = true;
         later(function () { st.hold = false; }, reduced() ? 120 : 420);
       }
@@ -732,6 +737,8 @@
       lines.push("Say each whole entry aloud, then tap it to check.");
       moods.push("point");
       if (sc.miss.length) { lines.push("The marked ones had a miss: say them once more."); moods.push("point"); }
+      var down = Object.keys(st.slips).length;
+      if (down) { lines.push(plural(down, "word", "words") + " slipped one office. Win " + (down === 1 ? "it" : "them") + " back in the assembly!"); moods.push("think"); }
       shell.say(lines, moods);
       if (sc.stars === 3) { sfx("fanfare"); }
       qa(".cc-say").forEach(function (b) {

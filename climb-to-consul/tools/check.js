@@ -20,7 +20,7 @@ const W = ctx.window.LATIN_WORDS;
 const SEEDS = +(process.env.SEEDS || 24);
 let checks = 0, fails = 0;
 const failures = [];
-const counts = { quaestor: 0, aedile: 0, praetor: 0, rows: 0, consul: 0, praetorT: 0, rounds: 0, erase: 0, decoys: 0, decoyMore: 0, latinDecoys: 0, lookAlike: 0, ring: 0, three: 0 };
+const counts = { quaestor: 0, aedile: 0, praetor: 0, rows: 0, consul: 0, praetorT: 0, rounds: 0, erase: 0, slips: 0, decoys: 0, decoyMore: 0, latinDecoys: 0, lookAlike: 0, ring: 0, three: 0 };
 function ok(cond, msg) { checks++; if (!cond) { fails++; if (failures.length < 60) { failures.push(msg); } } return cond; }
 const key = L.key;
 const byId = {};
@@ -916,11 +916,39 @@ players.forEach((p) => {
     ok(sc.stars === starsFor(right, total), `${p.id} erase: ${right} of ${total} gives ${sc.stars} stars`);
     ok(sc.rounds.length === rounds.length - 1 && sc.rounds.every((x, i) => x.total === rounds[i + 1].blanks.length && x.right === tries[i + 1].filter(Boolean).length), `${p.id} erase: the rounds' counts`);
     ok(JSON.stringify(sc.miss) === JSON.stringify(set.map((e) => e.id).filter((id) => missEntries.has(id))), `${p.id} erase: the entries with a miss (${sc.miss})`);
-    /* the end of the game: one more game, the best stars kept, the missed words for next time, no office moves */
+    /* a miss sends the word down one office, once a night at most; a Citizen stays, a word never met is left alone;
+       nothing else about the word changes, and the next night it can slip again */
+    {
+      const total0 = L.hill(W, p, prog).reduce((a, b) => a + b, 0), slid0 = L.night(prog, D(26)).slipped;
+      let slips = 0;
+      [...missEntries].forEach((id) => {
+        const had = prog.words[id], was = had ? JSON.parse(JSON.stringify(had)) : null;
+        const res = L.eraseMiss(prog, byId[id], D(26)), e = prog.words[id];
+        if (!was) { ok(res === null && e === undefined, `${p.id} erase: a miss made an entry for ${id}, a word never met`); return; }
+        if (was.o === 0) { ok(res === null && JSON.stringify(e) === JSON.stringify(was), `${p.id} erase: a miss changed the Citizen ${id}`); return; }
+        slips++;
+        ok(res && res.id === id && res.from === was.o && res.to === was.o - 1 && e.o === was.o - 1 && e.x === D(26), `${p.id} erase: a miss on ${id} (office ${was.o}) gave ${JSON.stringify(res)}, ${JSON.stringify(e)}`);
+        ok(e.d === was.d && e.s === was.s && e.n === was.n && e.m === was.m && e.r === was.r, `${p.id} erase: a miss on ${id} changed more than its office`);
+        /* its turn tonight: a word not asked today is due again tonight (as a met Citizen too); one asked today waits */
+        ok(L.isDue(e, D(26)) === (was.s !== D(26) && (e.o === 0 || was.d !== D(26))), `${p.id} erase: ${id} after its slip is ${L.isDue(e, D(26)) ? "" : "not "}due (${JSON.stringify(e)})`);
+        const snap = JSON.stringify(e);
+        ok(L.eraseMiss(prog, byId[id], D(26)) === null && JSON.stringify(prog.words[id]) === snap, `${p.id} erase: ${id} slipped twice in one night`);
+        const kept = L.load(JSON.parse(JSON.stringify(prog))).words[id];
+        ok(kept.x === D(26) && L.eraseMiss({ words: { [id]: kept }, nights: {} }, byId[id], D(26)) === null, `${p.id} erase: a reloaded save lets ${id} slip again tonight`);
+        if (s % 5 === 0) {
+          const later = { words: { [id]: JSON.parse(snap) }, nights: {} }, res2 = L.eraseMiss(later, byId[id], D(27));
+          ok(e.o === 0 ? res2 === null : res2 && res2.to === e.o - 1 && later.words[id].x === D(27), `${p.id} erase: the night after, a miss on ${id} gave ${JSON.stringify(res2)}`);
+        }
+      });
+      ok(L.hill(W, p, prog).reduce((a, b) => a + b, 0) === total0, `${p.id} erase: the slips changed how many words stand on the hill`);
+      ok(L.night(prog, D(26)).slipped === slid0 + slips, `${p.id} erase: the night counts ${L.night(prog, D(26)).slipped - slid0} slips, want ${slips}`);
+      counts.slips += slips;
+    }
+    /* the end of the game: one more game, the best stars kept, the missed words for next time; the save itself moves no office */
     const before = JSON.stringify(prog.words), oldBest = 1 + r.int(3);
     prog.erase.best = { [pc]: oldBest };
     L.eraseDone(prog, pc, sc, D(26));
-    ok(JSON.stringify(prog.words) === before, `${p.id} erase: a miss changed a word's office`);
+    ok(JSON.stringify(prog.words) === before, `${p.id} erase: saving the game changed a word`);
     ok(prog.erase.best[pc] === Math.max(oldBest, sc.stars) && prog.erase.n === 1 && prog.erase.last === D(26), `${p.id} erase: the save after a game ${JSON.stringify(prog.erase)}`);
     ok(JSON.stringify(prog.erase.miss) === JSON.stringify(sc.miss), `${p.id} erase: the missed words are saved`);
     const next = L.eraseSet(W, p, L.load(JSON.parse(JSON.stringify(prog))), s + 1000, max);
@@ -941,6 +969,28 @@ players.forEach((p) => {
   ok(sc.right === 4 && sc.total === 7 && sc.stars === 1 && JSON.stringify(sc.miss) === '["b"]', `Erase Away: a small game scores ${JSON.stringify(sc)}`);
   const none = L.eraseScore(rounds, { 1: [true, true, true] });
   ok(none.right === 3 && none.total === 7 && JSON.stringify(none.miss) === '["a","b","c"]', "Erase Away: a blank never tried counts as missed");
+})();
+/* a miss, by hand: a Consul comes down to Praetor and is due tonight; the same night nothing more; the assembly's own
+   rules stay (a wrong answer there still slips); an old save has no x and a broken x is dropped */
+(function () {
+  const w = byId["02-fama"], day = "2026-12-12";
+  const prog = L.load({ v: 1, words: { "02-fama": { o: 4, d: "2026-12-01", s: "2026-12-09", n: 6, m: 0, r: 1 }, "02-forma": { o: 0, d: "", s: "2026-12-09", n: 2, m: 2, r: 0 } } });
+  ok(prog.words["02-fama"].x === undefined && !L.isDue(prog.words["02-fama"], day), "Erase Away: an old save has no slip night, and a Consul of three days ago is not due");
+  const res = L.eraseMiss(prog, w, day);
+  ok(res && res.from === 4 && res.to === 3 && L.officeOf(prog, w.id) === 3 && prog.words[w.id].x === day && L.isDue(prog.words[w.id], day) && L.kindFor(w, prog.words[w.id]) === "consul", `Erase Away: a missed Consul is a Praetor, due tonight for the Consul question (${JSON.stringify(res)})`);
+  ok(L.eraseMiss(prog, w, day) === null && L.officeOf(prog, w.id) === 3, "Erase Away: a second miss the same night leaves the office");
+  ok(L.eraseMiss(prog, byId["02-forma"], day) === null && L.officeOf(prog, "02-forma") === 0 && prog.words["02-forma"].x === undefined, "Erase Away: a Citizen stays a Citizen");
+  ok(L.eraseMiss(prog, byId["02-ira"], day) === null && prog.words["02-ira"] === undefined, "Erase Away: a word never met gets no entry");
+  ok(L.eraseMiss(prog, w, "") === null && L.eraseMiss(null, w, day) === null && L.eraseMiss(prog, null, day) === null, "Erase Away: a miss with no day, no save or no word does nothing");
+  const up = L.apply(prog, w, true, day);
+  ok(up.climbed && up.to === 4 && !L.isDue(prog.words[w.id], day), "Erase Away: the word wins its office back in tonight's assembly");
+  const prog2 = L.load({ v: 1, words: { "02-fama": { o: 3, d: "2026-12-01", s: "2026-12-09", n: 6, m: 0, r: 0 } } });
+  L.eraseMiss(prog2, w, day);
+  const down = L.apply(prog2, w, false, day);
+  ok(down.slipped && down.from === 2 && down.to === 1, "Erase Away: a wrong answer in the assembly still slips after an Erase Away slip");
+  ok(L.eraseMiss(prog2, w, "2026-12-13").to === 0 && L.eraseMiss(prog2, w, "2026-12-14") === null, "Erase Away: the next night it slips again, down to Citizen and no further");
+  const bad = L.load({ words: { a: { o: 2, x: 7 }, b: { o: 2, x: "today" }, c: { o: 2, x: "2026-12-12" } } });
+  ok(bad.words.a.x === undefined && bad.words.b.x === undefined && bad.words.c.x === "2026-12-12", "a save's slip night is kept only when it is a date");
 })();
 /* old saves load: prog.erase without best and miss, or broken */
 (function () {
@@ -1025,7 +1075,7 @@ players.forEach((p) => {
 console.log("Climb to Consul checks");
 console.log(`  players: ${players.map((p) => p.grade + "/" + p.chapter).join(", ")}; seeds: ${SEEDS}`);
 console.log(`  questions: ${counts.quaestor} Quaestor, ${counts.aedile} Aedile, ${counts.praetor} Praetor (${counts.rows} tile rows, ${counts.three} with 3 tiles), ${counts.consul} Consul, ${counts.praetorT} typed Praetor`);
-console.log(`  rounds: ${counts.rounds}; Erase Away sets: ${counts.erase} (${counts.decoys} decoys, ${counts.decoyMore} from outside play, ${counts.lookAlike} of ${counts.latinDecoys} Latin-form decoys start like a first word); trick-verb rings: ${counts.ring}`);
+console.log(`  rounds: ${counts.rounds}; Erase Away sets: ${counts.erase} (${counts.slips} slips, ${counts.decoys} decoys, ${counts.decoyMore} from outside play, ${counts.lookAlike} of ${counts.latinDecoys} Latin-form decoys start like a first word); trick-verb rings: ${counts.ring}`);
 if (notes.length) { console.log("  notes for the data owner (chapters not ready yet):"); notes.forEach((n) => console.log("    " + n)); }
 console.log(`  ${checks} checks, ${fails} failed`);
 if (fails) {

@@ -280,6 +280,7 @@
         var e = o.words[id];
         if (!e || typeof e !== "object") { return; }
         p.words[id] = { o: clamp(e.o, 0, 4), d: e.d || "", s: e.s || "", n: +e.n || 0, m: +e.m || 0, r: +e.r || 0 };
+        if (/^\d{4}-\d{2}-\d{2}$/.test(e.x || "")) { p.words[id].x = e.x; }   /* the night of its last Erase Away slip */
       });
     }
     p.set = settings(o.set);
@@ -363,6 +364,21 @@
     if (e.o > from) { nt.climbed++; }
     if (e.o < from) { nt.slipped++; }
     return { id: w.id, from: from, to: e.o, climbed: e.o > from, slipped: e.o < from, again: !!o.again, ok: !!ok };
+  }
+  /* A miss in Erase Away (since 2026-12-12): the word goes down one office, like a wrong answer in the assembly,
+     but at most once a night (field x: the night of its last Erase Away slip), so a second game the same night
+     cannot take it down again. A Citizen stays a Citizen, and a word never met is left as it is (it still gets its
+     "new word" card). Erase Away is not an assembly question: the word's turn tonight (s), its climb (d) and its
+     counts stay as they are, so a word that slipped here and has not had its turn can win the office back in
+     tonight's assembly. Gives { id, from, to } for a slip, null when the office stays. */
+  function eraseMiss(prog, w, today) {
+    var e = prog && prog.words && w && prog.words[w.id];
+    if (!e || !(e.o > 0) || !today || e.x === today) { return null; }
+    var from = e.o;
+    e.o = from - 1;
+    e.x = today;
+    night(prog, today).slipped++;
+    return { id: w.id, from: from, to: e.o };
   }
 
   /* ------------------------------------------------------ tonight's assembly */
@@ -848,7 +864,7 @@
   }
   /* 5 to 7 entries of the chapter, covering nouns, verbs and one other kind. The words missed in the last game
      (prog.erase.miss) come first, then the weakest offices (the missed words among themselves weakest first too).
-     A miss in Erase Away never changes a word's office.
+     A miss in Erase Away sends the word down one office (eraseMiss).
      max (5 to 7, optional): fewer entries for a small screen */
   function eraseSet(W, player, prog, seed, max) {
     var r = rngOf(seed), pc = playChapter(W, player);
@@ -1056,7 +1072,7 @@
     typedPraetorQuestion: typedPraetorQuestion, judge: judge, typedWord: typedWord, tagOf: tagOf, question: question, helper: helper,
     weekday: weekday, quizIn: quizIn, quizEve: quizEve, quizToday: quizToday,
     eraseEntry: eraseEntry, eraseSet: eraseSet, eraseRounds: eraseRounds, chipFits: chipFits, decoyPieces: decoyPieces, eraseDecoys: eraseDecoys,
-    decoyLook: decoyLook, ERASE_STARS: ERASE_STARS, eraseStars: eraseStars, eraseScore: eraseScore, eraseSave: eraseSave, eraseDone: eraseDone,
+    decoyLook: decoyLook, ERASE_STARS: ERASE_STARS, eraseStars: eraseStars, eraseScore: eraseScore, eraseSave: eraseSave, eraseDone: eraseDone, eraseMiss: eraseMiss,
     trickVerbs: trickVerbs, ringSet: ringSet, roll: roll
   };
   if (root) { root.ClimbLogic = ClimbLogic; }
