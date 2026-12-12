@@ -35,8 +35,8 @@ All in `case-detective/`. Plain scripts (no modules, no build step), loaded with
 | `js/players.js` | `window.LatinPlayers` | The list of players and the two switches, the course helpers, and the screens: “Who’s on the case?”, Add a player, Manage players, the chapter step. Needs nothing but `courses.js` (without it, one grade: 6th grade, chapter 2). |
 | `css/players.css` | | The styles of those screens, all under the root class `.lp`, with Case Detective’s fonts (from `fonts/`) and colors. |
 | `js/detective.js` | `window.Detective` | The Inspector: an animated cartoon in inline SVG, with his violin. Needs nothing else. |
-| `js/music.js` | `window.Music` | The background music, played by a small string band (Web Audio): each part on its own instrument, with recordings of a real violin, viola and cello (`js/sampler.js`, which `music.js` fetches itself if the page does not load it), or a synthesizer for each until they are in. Finds `music/` from its own address, so it plays from any folder. |
-| `music/` | | The pieces (`list.js`: the calm list, slow Vivaldi and gentle pieces linked to the Holmes stories, and the show list, Paganini’s Caprices; one file a piece, such as `vivaldi-01.js`, `bach-14.js` and `paganini-124.js`) and the recordings (`violin/`, `viola/`, `cello/`), fetched by `music.js` itself, and the credits (`credits.html`, `README.md`). |
+| `js/music.js` | `window.Music` | The background music: real recordings (MP3 in `music/rec/`), one after another, played by one `<audio>` element through a Web Audio gain (smooth fades, a volume phones obey). Finds `music/` from its own address, so it plays from any folder (from a folder on disk it fades with the element's own volume). |
+| `music/` | | The recordings (`list.js`: the calm list and the show list, with a note on each piece; `rec/`: one MP3 a recording, fetched by `music.js` only when it is about to play) and the credits (`credits.html`, which also plays each recording). |
 | `fonts/` | | The two fonts, Nunito and Alegreya (SIL Open Font License), for `players.css`. |
 
 ## Loading from a sibling folder
@@ -217,16 +217,18 @@ Music.next(), Music.prev(), Music.start(n)     the next piece, the one before, o
 Music.now()               { n, title, marking, note, playing, failed, mode }, or null (note: a few sentences on the piece)
 Music.count()             how many pieces the list names (0 until the list is there: music.js fetches it once
                           the music is switched on)
-Music.credit()            one line that says where the notes come from ("" until the list is there)
-Music.setMode("calm" | "show"), Music.mode()   calm: slow passages, softer (the background); show: a fast
-                          caprice at full tone, while he plays his violin. A switch fades over half a second.
+Music.credit()            one line that says who played the recordings ("" until the list is there)
+Music.setMode("calm" | "show"), Music.mode()   calm: the calm recordings, a little softer (the background);
+                          show: a lively piece where the violin leads, while he plays his violin. A switch fades
+                          over a third of a second; back in calm, the calm piece goes on where it stopped.
 Music.onchange = fn       fn(Music.now()) whenever the piece or the state changes
-Music.onnote = fn         fn({ n, pitch, dur }) near the start of the notes, at most five times a second
+Music.onnote = fn         fn({ n, pitch: 0, dur }) at the notes of a show recording (times from list.js), at most
+                          five times a second
 ```
 
 - The music begins only at the first tap or key press after it is switched on (browsers allow sound only after one). No audio context exists before.
-- It pauses while the page is hidden, never throws and never logs. A piece that cannot be fetched is skipped and asked for again later.
-- Six of the note lists (CC BY-SA) and the recordings of the instruments (CC BY 4.0) are under Creative Commons licenses that ask for credit (see `NOTICE.md` at the root of the repository): link to `../case-detective/music/credits.html` (as the example does), or show `Music.credit()` near the music switch once it is there (read it again in `Music.onchange`: it is empty until the list has come, and the list comes only once the music is on).
+- It pauses while the page is hidden, never throws and never logs. A recording that cannot be fetched is skipped and asked for again later. Each recording (an MP3 in `music/rec/`) is fetched only when it is about to play.
+- One recording (CC BY-SA 2.0) is under a Creative Commons license that asks for credit (see `NOTICE.md` at the root of the repository): link to `../case-detective/music/credits.html` (as the example does), or show `Music.credit()` near the music switch once it is there (read it again in `Music.onchange`: it is empty until the list has come, and the list comes only once the music is on).
 - The shared `sound` switch is for your own sound effects (Case Detective’s are its own, in `js/sfx.js`).
 
 ## Where the players are chosen

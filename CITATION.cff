@@ -21,37 +21,15 @@ keywords:
   - browser games
 references:
   - type: data
-    title: "TinySOL: an audio dataset of isolated musical notes"
-    version: "6.0"
-    year: 2020
-    doi: 10.5281/zenodo.3685367
+    title: "MusicNet"
+    year: 2021
+    doi: 10.5281/zenodo.5120004
     license: CC-BY-4.0
-    notes: "The recorded violin, viola and cello notes that play the music of the games."
+    notes: "Where the copies of the music recordings of the games were taken from (the recordings keep their own licenses: public domain, CC0 or CC BY-SA 2.0, listed in NOTICE.md)."
     authors:
-      - given-names: Carmine-Emanuele
-        family-names: Cella
-      - given-names: Daniele
-        family-names: Ghisi
-      - given-names: Vincent
-        family-names: Lostanlen
-      - given-names: Fabien
-        family-names: Lévy
-      - given-names: Joshua
-        family-names: Fineberg
-      - given-names: Yan
-        family-names: Maresz
-  - type: data
-    title: "PDMX: A Large-Scale Public Domain MusicXML Dataset for Symbolic Music Processing"
-    year: 2025
-    doi: 10.5281/zenodo.14648209
-    license: CC-BY-4.0
-    notes: "Where 24 public-domain scores of the music of the games were found."
-    authors:
-      - given-names: Phillip
-        family-names: Long
-      - given-names: Zachary
-        family-names: Novack
-      - given-names: Julian
-        family-names: McAuley
-      - given-names: Taylor
-        family-names: Berg-Kirkpatrick
+      - given-names: John
+        family-names: Thickstun
+      - given-names: Zaid
+        family-names: Harchaoui
+      - given-names: Sham M.
+        family-names: Kakade
