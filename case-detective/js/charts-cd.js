@@ -1,18 +1,20 @@
 /*!
- * Case Detective: its own copy of thirteen charts of the game Row the Endings (window.CD_ROW_CHARTS).
+ * Case Detective: its own copy of seventeen charts of the game Row the Endings (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
  * "Every verb" scripts and draws these charts in the Notebook, each in its chapter's Notebook and in the later
  * chapters' of the same course, beside the noun charts of the units. (2.9) Thirteen: chapter 8's agō, its future and
  * its orders beside laudō's and moneō's. Of Row the Endings' verb charts of chapters 1 to 8 one is left out,
  * c08-dic-duc-fac: it shows dīcō, faciō and ferō, verbs of later chapters (the note of c08-imperative names their
- * short orders).
+ * short orders). (2.12) Seventeen: chapter 9's hic, ille and iste and the nine words like sōlus (UNUS NAUTA), drawn
+ * as magnus is, the three genders side by side.
  *
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
- *   this copy against Row the Endings' own file). { id, ch, kind: "verb" | "noun", title, sub, note, vocOn?,
- *   blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s, e, src,
- *   given?, alts? } ] } ] } ] }. A cell's form f is s + e; the game prints e in bold. A row with voc: true is the
- *   vocative, shown only where the chart's vocOn is true (the book brings it in with chapters 2 and 3).
+ *   this copy against Row the Endings' own file). { id, ch, kind: "verb" | "noun" | "pronoun", title, sub,
+ *   note, vocOn?, blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s,
+ *   e, src, given?, alts? } ] } ] } ] }; (2.12) the game draws a "pronoun" chart as a "noun" chart (only "verb"
+ *   differs). A cell's form f is s + e; the game prints e in bold. A row with voc: true is the vocative, shown only
+ *   where the chart's vocOn is true (the book brings it in with chapters 2 and 3).
  * titles, subs, notes: the game's own words for each chart, the same text as the chart's title, sub and note with
  *   Latin in <i> and endings in <b> (inline tags <b>, <i>, <u> only). The note of c01-present says "Each present
  *   ending" where Row the Endings, whose endings are tiles, says "Present ending tiles are".
@@ -21,7 +23,8 @@
  *   dictionary entry and its first meanings (Row's columns there say "I shall lead"; the game says "will"). Every
  *   other chart joins the entries and meanings of its first block's columns.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
- *   points of the chapter (agit against aget, the short e of agere, dūc).
+ *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
+ *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun".
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -38,7 +41,11 @@ window.CD_ROW_CHARTS = {
   "c06-possum",
   "c08-ago",
   "c08-future",
-  "c08-imperative"
+  "c08-imperative",
+  "c09-hic",
+  "c09-ille",
+  "c09-iste",
+  "c09-solus"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -53,7 +60,11 @@ window.CD_ROW_CHARTS = {
   "c06-possum": "<i>possum</i>: present, imperfect, future",
   "c08-ago": "<i>agō</i>: present, imperfect, future",
   "c08-future": "<i>laudō</i>, <i>moneō</i> and <i>agō</i>: the future",
-  "c08-imperative": "<i>laudō</i>, <i>moneō</i> and <i>agō</i>: orders and the infinitive"
+  "c08-imperative": "<i>laudō</i>, <i>moneō</i> and <i>agō</i>: orders and the infinitive",
+  "c09-hic": "<i>hic, haec, hoc</i>",
+  "c09-ille": "<i>ille, illa, illud</i>",
+  "c09-iste": "<i>iste, ista, istud</i>",
+  "c09-solus": "<i>sōlus, sōla, sōlum</i>"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -68,7 +79,11 @@ window.CD_ROW_CHARTS = {
   "c06-possum": "<i>possum, posse, potuī</i>, be able, can: <i>pot-</i> with the forms of <i>sum</i>",
   "c08-ago": "The <b>present system</b> of the third conjugation, all on <i>ag-</i>, from <i>agere</i> (your book writes the stem <i>age-</i>)",
   "c08-future": "Future active: <b>-bi-</b> in the first two families, <b>-am, -ēs, -et</b> in the third",
-  "c08-imperative": "The orders and the infinitive of the three families"
+  "c08-imperative": "The orders and the infinitive of the three families",
+  "c09-hic": "This: with a noun (<i>hic locus</i>, this place) or alone (he, she, it)",
+  "c09-ille": "That: with a noun (<i>ille locus</i>, that place) or alone (he, she, it)",
+  "c09-iste": "That of yours: it goes exactly like <i>ille</i>",
+  "c09-solus": "The nine <b>-īus</b> words: genitive <b>-īus</b> and dative <b>-ī</b> in every gender"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -83,7 +98,11 @@ window.CD_ROW_CHARTS = {
   "c06-possum": "<i>possum</i> is <i>pot-</i> + <i>sum</i>. Before an <i>s</i> the <i>t</i> becomes <i>s</i>: <i>pos-sum</i>, <i>pos-sumus</i>, <i>pos-sunt</i>; before a vowel it stays: <i>pot-es</i>, <i>pot-eram</i>, <i>pot-erō</i>. The infinitive is <i>posse</i>.",
   "c08-ago": "Present <i>ag-</i> + <b>-ō, -is, -it, -imus, -itis, -unt</b>. Imperfect <b>-ēbam, -ēbās, -ēbat</b>. Future <b>-am, -ēs, -et, -ēmus, -ētis, -ent</b>: no <b>-bi-</b>. Watch <i>agit</i> (present) and <i>aget</i> (future).",
   "c08-future": "<i>laudābit</i>, <i>monēbit</i>, but <i>aget</i>. The third family has no <b>-bi-</b>, and its 1st person singular is <i>agam</i>. Watch <i>agunt</i> (present) and <i>agent</i> (future).",
-  "c08-imperative": "The infinitive tells the family: <i>laudāre</i>, <i>monēre</i> (long <b>ē</b>), <i>agere</i> (short <b>e</b>). An order to one person: <i>laudā</i>, <i>monē</i>, <i>age</i>. Four short orders drop the <b>e</b>: <i>dīc</i> “say!”, <i>dūc</i> “lead!”, <i>fac</i> “do, make!”, <i>fer</i> “bring!”. You know <i>dūcō</i> now (<i>dūc</i>, but <i>dūcite</i>); the other three verbs come later."
+  "c08-imperative": "The infinitive tells the family: <i>laudāre</i>, <i>monēre</i> (long <b>ē</b>), <i>agere</i> (short <b>e</b>). An order to one person: <i>laudā</i>, <i>monē</i>, <i>age</i>. Four short orders drop the <b>e</b>: <i>dīc</i> “say!”, <i>dūc</i> “lead!”, <i>fac</i> “do, make!”, <i>fer</i> “bring!”. You know <i>dūcō</i> now (<i>dūc</i>, but <i>dūcite</i>); the other three verbs come later.",
+  "c09-hic": "<i>Huius</i> and <i>huic</i> serve all three genders. Mind the long marks: <i>hōc</i> and <i>hāc</i> are ablatives; <i>hoc</i> is the neuter nominative and accusative.",
+  "c09-ille": "Like <i>magnus</i>, except <i>ille</i>, the neuter <i>illud</i>, the genitive <i>illīus</i> and the dative <i>illī</i> in all three genders.",
+  "c09-iste": "<i>Iste</i> points to something near the person you are talking to, and it can sound scornful: <i>iste tyrannus</i>, that tyrant of yours.",
+  "c09-solus": "UNUS NAUTA: <i>ūnus, nūllus, ūllus, sōlus, neuter, alius, uter, tōtus, alter</i>. Apart from <b>-īus</b> and <b>-ī</b> they go like <i>magnus</i> (<i>alius</i> has <i>aliud</i>, and borrows <i>alterīus</i> for “of another”)."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -2944,6 +2963,1223 @@ window.CD_ROW_CHARTS = {
     }
    ],
    "note": "The singular imperative is the infinitive without -re: laudā, monē, age. Four third conjugation verbs drop the e: dīc, dūc, fac, fer."
+  },
+  {
+   "id": "c09-hic",
+   "ch": 9,
+   "kind": "pronoun",
+   "title": "hic, haec, hoc",
+   "sub": "The demonstrative this: an adjective (hic locus, this place) or a pronoun (he, she, it)",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "hic",
+       "gloss": "this"
+      },
+      {
+       "w": "F.",
+       "entry": "haec",
+       "gloss": "this"
+      },
+      {
+       "w": "N.",
+       "entry": "hoc",
+       "gloss": "this"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "hic",
+        "src": "ref",
+        "s": "",
+        "e": "hic"
+        },
+        {
+        "f": "haec",
+        "src": "ref",
+        "s": "",
+        "e": "haec"
+        },
+        {
+        "f": "hoc",
+        "src": "ref",
+        "s": "",
+        "e": "hoc"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "huius",
+        "src": "ref",
+        "s": "",
+        "e": "huius"
+        },
+        {
+        "f": "huius",
+        "src": "ref",
+        "s": "",
+        "e": "huius"
+        },
+        {
+        "f": "huius",
+        "src": "ref",
+        "s": "",
+        "e": "huius"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "huic",
+        "src": "ref",
+        "s": "",
+        "e": "huic"
+        },
+        {
+        "f": "huic",
+        "src": "ref",
+        "s": "",
+        "e": "huic"
+        },
+        {
+        "f": "huic",
+        "src": "ref",
+        "s": "",
+        "e": "huic"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "hunc",
+        "src": "ref",
+        "s": "",
+        "e": "hunc"
+        },
+        {
+        "f": "hanc",
+        "src": "ref",
+        "s": "",
+        "e": "hanc"
+        },
+        {
+        "f": "hoc",
+        "src": "ref",
+        "s": "",
+        "e": "hoc"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "hōc",
+        "src": "ref",
+        "s": "",
+        "e": "hōc"
+        },
+        {
+        "f": "hāc",
+        "src": "ref",
+        "s": "",
+        "e": "hāc"
+        },
+        {
+        "f": "hōc",
+        "src": "ref",
+        "s": "",
+        "e": "hōc"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "hic",
+       "gloss": "this"
+      },
+      {
+       "w": "F.",
+       "entry": "haec",
+       "gloss": "this"
+      },
+      {
+       "w": "N.",
+       "entry": "hoc",
+       "gloss": "this"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "hī",
+        "src": "ref",
+        "s": "",
+        "e": "hī"
+        },
+        {
+        "f": "hae",
+        "src": "ref",
+        "s": "",
+        "e": "hae"
+        },
+        {
+        "f": "haec",
+        "src": "ref",
+        "s": "",
+        "e": "haec"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "hōrum",
+        "src": "ref",
+        "s": "",
+        "e": "hōrum"
+        },
+        {
+        "f": "hārum",
+        "src": "ref",
+        "s": "",
+        "e": "hārum"
+        },
+        {
+        "f": "hōrum",
+        "src": "ref",
+        "s": "",
+        "e": "hōrum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "hīs",
+        "src": "ref",
+        "s": "",
+        "e": "hīs"
+        },
+        {
+        "f": "hīs",
+        "src": "ref",
+        "s": "",
+        "e": "hīs"
+        },
+        {
+        "f": "hīs",
+        "src": "ref",
+        "s": "",
+        "e": "hīs"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "hōs",
+        "src": "ref",
+        "s": "",
+        "e": "hōs"
+        },
+        {
+        "f": "hās",
+        "src": "ref",
+        "s": "",
+        "e": "hās"
+        },
+        {
+        "f": "haec",
+        "src": "ref",
+        "s": "",
+        "e": "haec"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "hīs",
+        "src": "ref",
+        "s": "",
+        "e": "hīs"
+        },
+        {
+        "f": "hīs",
+        "src": "ref",
+        "s": "",
+        "e": "hīs"
+        },
+        {
+        "f": "hīs",
+        "src": "ref",
+        "s": "",
+        "e": "hīs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "huius and huic serve all three genders. Mind the long marks: hōc and hāc are ablatives; hoc is the neuter nominative and accusative."
+  },
+  {
+   "id": "c09-ille",
+   "ch": 9,
+   "kind": "pronoun",
+   "title": "ille, illa, illud",
+   "sub": "The demonstrative that: an adjective (ille locus, that place) or a pronoun (he, she, it)",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "ille",
+       "gloss": "that"
+      },
+      {
+       "w": "F.",
+       "entry": "illa",
+       "gloss": "that"
+      },
+      {
+       "w": "N.",
+       "entry": "illud",
+       "gloss": "that"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "ille",
+        "src": "ref",
+        "s": "ill",
+        "e": "e"
+        },
+        {
+        "f": "illa",
+        "src": "ref",
+        "s": "ill",
+        "e": "a"
+        },
+        {
+        "f": "illud",
+        "src": "ref",
+        "s": "ill",
+        "e": "ud"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "illīus",
+        "src": "ref",
+        "s": "ill",
+        "e": "īus"
+        },
+        {
+        "f": "illīus",
+        "src": "ref",
+        "s": "ill",
+        "e": "īus"
+        },
+        {
+        "f": "illīus",
+        "src": "ref",
+        "s": "ill",
+        "e": "īus"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "illī",
+        "src": "ref",
+        "s": "ill",
+        "e": "ī"
+        },
+        {
+        "f": "illī",
+        "src": "ref",
+        "s": "ill",
+        "e": "ī"
+        },
+        {
+        "f": "illī",
+        "src": "ref",
+        "s": "ill",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "illum",
+        "src": "ref",
+        "s": "ill",
+        "e": "um"
+        },
+        {
+        "f": "illam",
+        "src": "ref",
+        "s": "ill",
+        "e": "am"
+        },
+        {
+        "f": "illud",
+        "src": "ref",
+        "s": "ill",
+        "e": "ud"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "illō",
+        "src": "ref",
+        "s": "ill",
+        "e": "ō"
+        },
+        {
+        "f": "illā",
+        "src": "ref",
+        "s": "ill",
+        "e": "ā"
+        },
+        {
+        "f": "illō",
+        "src": "ref",
+        "s": "ill",
+        "e": "ō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "ille",
+       "gloss": "that"
+      },
+      {
+       "w": "F.",
+       "entry": "illa",
+       "gloss": "that"
+      },
+      {
+       "w": "N.",
+       "entry": "illud",
+       "gloss": "that"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "illī",
+        "src": "ref",
+        "s": "ill",
+        "e": "ī"
+        },
+        {
+        "f": "illae",
+        "src": "ref",
+        "s": "ill",
+        "e": "ae"
+        },
+        {
+        "f": "illa",
+        "src": "ref",
+        "s": "ill",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "illōrum",
+        "src": "ref",
+        "s": "ill",
+        "e": "ōrum"
+        },
+        {
+        "f": "illārum",
+        "src": "ref",
+        "s": "ill",
+        "e": "ārum"
+        },
+        {
+        "f": "illōrum",
+        "src": "ref",
+        "s": "ill",
+        "e": "ōrum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "illīs",
+        "src": "ref",
+        "s": "ill",
+        "e": "īs"
+        },
+        {
+        "f": "illīs",
+        "src": "ref",
+        "s": "ill",
+        "e": "īs"
+        },
+        {
+        "f": "illīs",
+        "src": "ref",
+        "s": "ill",
+        "e": "īs"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "illōs",
+        "src": "ref",
+        "s": "ill",
+        "e": "ōs"
+        },
+        {
+        "f": "illās",
+        "src": "ref",
+        "s": "ill",
+        "e": "ās"
+        },
+        {
+        "f": "illa",
+        "src": "ref",
+        "s": "ill",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "illīs",
+        "src": "ref",
+        "s": "ill",
+        "e": "īs"
+        },
+        {
+        "f": "illīs",
+        "src": "ref",
+        "s": "ill",
+        "e": "īs"
+        },
+        {
+        "f": "illīs",
+        "src": "ref",
+        "s": "ill",
+        "e": "īs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Like magnus, except the masculine ille, the neuter illud (nominative and accusative), and the genitive illīus and dative illī in all three genders."
+  },
+  {
+   "id": "c09-iste",
+   "ch": 9,
+   "kind": "pronoun",
+   "title": "iste, ista, istud",
+   "sub": "That of yours: declined exactly like ille",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "iste",
+       "gloss": "that (of yours)"
+      },
+      {
+       "w": "F.",
+       "entry": "ista",
+       "gloss": "that (of yours)"
+      },
+      {
+       "w": "N.",
+       "entry": "istud",
+       "gloss": "that (of yours)"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "iste",
+        "src": "pattern",
+        "s": "ist",
+        "e": "e"
+        },
+        {
+        "f": "ista",
+        "src": "pattern",
+        "s": "ist",
+        "e": "a"
+        },
+        {
+        "f": "istud",
+        "src": "pattern",
+        "s": "ist",
+        "e": "ud"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "istīus",
+        "src": "pattern",
+        "s": "ist",
+        "e": "īus"
+        },
+        {
+        "f": "istīus",
+        "src": "pattern",
+        "s": "ist",
+        "e": "īus"
+        },
+        {
+        "f": "istīus",
+        "src": "pattern",
+        "s": "ist",
+        "e": "īus"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "istī",
+        "src": "pattern",
+        "s": "ist",
+        "e": "ī"
+        },
+        {
+        "f": "istī",
+        "src": "pattern",
+        "s": "ist",
+        "e": "ī"
+        },
+        {
+        "f": "istī",
+        "src": "pattern",
+        "s": "ist",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "istum",
+        "src": "pattern",
+        "s": "ist",
+        "e": "um"
+        },
+        {
+        "f": "istam",
+        "src": "pattern",
+        "s": "ist",
+        "e": "am"
+        },
+        {
+        "f": "istud",
+        "src": "pattern",
+        "s": "ist",
+        "e": "ud"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "istō",
+        "src": "pattern",
+        "s": "ist",
+        "e": "ō"
+        },
+        {
+        "f": "istā",
+        "src": "pattern",
+        "s": "ist",
+        "e": "ā"
+        },
+        {
+        "f": "istō",
+        "src": "pattern",
+        "s": "ist",
+        "e": "ō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "iste",
+       "gloss": "that (of yours)"
+      },
+      {
+       "w": "F.",
+       "entry": "ista",
+       "gloss": "that (of yours)"
+      },
+      {
+       "w": "N.",
+       "entry": "istud",
+       "gloss": "that (of yours)"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "istī",
+        "src": "pattern",
+        "s": "ist",
+        "e": "ī"
+        },
+        {
+        "f": "istae",
+        "src": "pattern",
+        "s": "ist",
+        "e": "ae"
+        },
+        {
+        "f": "ista",
+        "src": "pattern",
+        "s": "ist",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "istōrum",
+        "src": "pattern",
+        "s": "ist",
+        "e": "ōrum"
+        },
+        {
+        "f": "istārum",
+        "src": "pattern",
+        "s": "ist",
+        "e": "ārum"
+        },
+        {
+        "f": "istōrum",
+        "src": "pattern",
+        "s": "ist",
+        "e": "ōrum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "istīs",
+        "src": "pattern",
+        "s": "ist",
+        "e": "īs"
+        },
+        {
+        "f": "istīs",
+        "src": "pattern",
+        "s": "ist",
+        "e": "īs"
+        },
+        {
+        "f": "istīs",
+        "src": "pattern",
+        "s": "ist",
+        "e": "īs"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "istōs",
+        "src": "pattern",
+        "s": "ist",
+        "e": "ōs"
+        },
+        {
+        "f": "istās",
+        "src": "pattern",
+        "s": "ist",
+        "e": "ās"
+        },
+        {
+        "f": "ista",
+        "src": "pattern",
+        "s": "ist",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "istīs",
+        "src": "pattern",
+        "s": "ist",
+        "e": "īs"
+        },
+        {
+        "f": "istīs",
+        "src": "pattern",
+        "s": "ist",
+        "e": "īs"
+        },
+        {
+        "f": "istīs",
+        "src": "pattern",
+        "s": "ist",
+        "e": "īs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "iste goes like ille: ista, istud, istīus, istī. It points to something near the person spoken to, and can sound scornful: iste homō, that fellow."
+  },
+  {
+   "id": "c09-solus",
+   "ch": 9,
+   "kind": "noun",
+   "title": "sōlus, sōla, sōlum",
+   "sub": "The -īus adjectives: genitive -īus and dative -ī in every gender",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "sōlus",
+       "gloss": "alone, only"
+      },
+      {
+       "w": "F.",
+       "entry": "sōla",
+       "gloss": "alone, only"
+      },
+      {
+       "w": "N.",
+       "entry": "sōlum",
+       "gloss": "alone, only"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "sōlus",
+        "src": "ref",
+        "s": "sōl",
+        "e": "us"
+        },
+        {
+        "f": "sōla",
+        "src": "ref",
+        "s": "sōl",
+        "e": "a"
+        },
+        {
+        "f": "sōlum",
+        "src": "ref",
+        "s": "sōl",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "sōlīus",
+        "src": "ref",
+        "s": "sōl",
+        "e": "īus"
+        },
+        {
+        "f": "sōlīus",
+        "src": "ref",
+        "s": "sōl",
+        "e": "īus"
+        },
+        {
+        "f": "sōlīus",
+        "src": "ref",
+        "s": "sōl",
+        "e": "īus"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "sōlī",
+        "src": "ref",
+        "s": "sōl",
+        "e": "ī"
+        },
+        {
+        "f": "sōlī",
+        "src": "ref",
+        "s": "sōl",
+        "e": "ī"
+        },
+        {
+        "f": "sōlī",
+        "src": "ref",
+        "s": "sōl",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "sōlum",
+        "src": "ref",
+        "s": "sōl",
+        "e": "um"
+        },
+        {
+        "f": "sōlam",
+        "src": "ref",
+        "s": "sōl",
+        "e": "am"
+        },
+        {
+        "f": "sōlum",
+        "src": "ref",
+        "s": "sōl",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "sōlō",
+        "src": "ref",
+        "s": "sōl",
+        "e": "ō"
+        },
+        {
+        "f": "sōlā",
+        "src": "ref",
+        "s": "sōl",
+        "e": "ā"
+        },
+        {
+        "f": "sōlō",
+        "src": "ref",
+        "s": "sōl",
+        "e": "ō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "sōlus",
+       "gloss": "alone, only"
+      },
+      {
+       "w": "F.",
+       "entry": "sōla",
+       "gloss": "alone, only"
+      },
+      {
+       "w": "N.",
+       "entry": "sōlum",
+       "gloss": "alone, only"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "sōlī",
+        "src": "ref",
+        "s": "sōl",
+        "e": "ī"
+        },
+        {
+        "f": "sōlae",
+        "src": "ref",
+        "s": "sōl",
+        "e": "ae"
+        },
+        {
+        "f": "sōla",
+        "src": "ref",
+        "s": "sōl",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "sōlōrum",
+        "src": "ref",
+        "s": "sōl",
+        "e": "ōrum"
+        },
+        {
+        "f": "sōlārum",
+        "src": "ref",
+        "s": "sōl",
+        "e": "ārum"
+        },
+        {
+        "f": "sōlōrum",
+        "src": "ref",
+        "s": "sōl",
+        "e": "ōrum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "sōlīs",
+        "src": "ref",
+        "s": "sōl",
+        "e": "īs"
+        },
+        {
+        "f": "sōlīs",
+        "src": "ref",
+        "s": "sōl",
+        "e": "īs"
+        },
+        {
+        "f": "sōlīs",
+        "src": "ref",
+        "s": "sōl",
+        "e": "īs"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "sōlōs",
+        "src": "ref",
+        "s": "sōl",
+        "e": "ōs"
+        },
+        {
+        "f": "sōlās",
+        "src": "ref",
+        "s": "sōl",
+        "e": "ās"
+        },
+        {
+        "f": "sōla",
+        "src": "ref",
+        "s": "sōl",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "sōlīs",
+        "src": "ref",
+        "s": "sōl",
+        "e": "īs"
+        },
+        {
+        "f": "sōlīs",
+        "src": "ref",
+        "s": "sōl",
+        "e": "īs"
+        },
+        {
+        "f": "sōlīs",
+        "src": "ref",
+        "s": "sōl",
+        "e": "īs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "UNUS NAUTA: ūnus, nūllus, ūllus, sōlus, neuter, alius, uter, tōtus, alter. Apart from -īus and -ī, they go like magnus (alius has aliud)."
   }
  ]
 };

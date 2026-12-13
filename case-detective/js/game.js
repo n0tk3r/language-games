@@ -762,7 +762,7 @@
       if (isPrep(i) && i + 1 < n) { limits.push({ limit: "preposition", word: i, after: unit(i + 1) }); }
       if (l === "nōn" && i + 1 < n) { limits.push({ limit: "not", word: i, target: i + 1 }); }
       if (l === "Ō" && i + 1 < n) { limits.push({ limit: "address", word: i, after: unit(i + 1) }); }
-      var starter = l === "sī" || l === "ubi" || l === "quandō" || l === "quārē" || (l === "quid" && question) || ((l === "et" || l === "sed") && (i === 0 || seg[i - 1] !== seg[i]));
+      var starter = l === "sī" || l === "ubi" || l === "quandō" || l === "quārē" || (l === "quid" && question) || (l === "uter" && question) || ((l === "et" || l === "sed") && (i === 0 || seg[i - 1] !== seg[i])); /* (2.12) uter in a question starts it, as quid */
       if (starter) { limits.push({ limit: "first", word: i }); }
       if (joins[i]) {
         var J = joins[i];

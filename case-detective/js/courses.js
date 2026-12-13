@@ -128,6 +128,7 @@ window.CD_COURSES = {
     { chapter: 6, grade: 6, src: "js/units/ch06.js", more: ["js/units/ch06t.js", "js/units/ch06l.js", "js/units/ch06f.js"] },
     { chapter: 7, grade: 6, src: "js/units/ch07.js", more: ["js/units/ch07b.js", "js/units/ch07t.js", "js/units/ch07l.js"] },
     { chapter: 8, grade: 6, src: "js/units/ch08.js", more: ["js/units/ch08t.js", "js/units/ch08l.js"] },
+    { chapter: 9, grade: 7, src: "js/units/ch09.js", more: ["js/units/ch09t.js", "js/units/ch09l.js"] },
     { chapter: 18, grade: 8, src: "js/units/ch18.js" },
     { chapter: 20, grade: 8, src: "js/units/ch20.js" },
     { chapter: 22, grade: 8, src: "js/units/ch22.js" }
