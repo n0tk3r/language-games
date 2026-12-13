@@ -28,6 +28,7 @@
  *
  * Words: chapters 1 and 2 of the vocabulary file only. Every lemma is a headword of that file letter for
  * letter, and every word-list entry is its full dictionary entry. Verbs: the present tense of chapter 1.
+ * (2.13.1) The alibis (whyNot) and case notes (why) teach the step and the rule, not the answer alone.
  */
 (function (root) {
   "use strict";
@@ -85,43 +86,43 @@
           prompt: "Which is the full dictionary entry of <i>porta</i>, “gate”?",
           options: forms(["porta, portae, f.", "porta, f.", "porta, portae", "porta, portārum, f."]), answer: "porta, portae, f.",
           whyNot: {
-            "porta, f.": "The genitive is missing. A full entry has <b>three</b> parts.",
-            "porta, portae": "The gender is missing. The last part, f., says <b>feminine</b>.",
-            "porta, portārum, f.": "<i>Portārum</i> is the genitive <b>plural</b>. The entry gives the genitive singular, <i>portae</i>."
+            "porta, f.": "This card has two parts only: the nominative and the gender. The genitive, <i>portae</i>, is missing. A full entry has <b>three</b>.",
+            "porta, portae": "This card has the nominative and the genitive, but no gender. A full entry ends with it: f., <b>feminine</b>.",
+            "porta, portārum, f.": "<i>Portārum</i> ends in <b>-ārum</b>: genitive <b>plural</b>, “of the gates”. An entry gives the genitive singular, <i>portae</i>."
           },
           clues: [
             { say: "A full entry has three parts: the nominative, the genitive and the gender.", eliminates: "porta, f." },
             { say: "The genitive in an entry is singular: “of the gate”, just one.", eliminates: "porta, portārum, f." }
           ],
-          why: "<b>porta, portae, f.</b>: the nominative, the genitive and the gender. Learn all three parts of every entry." },
+          why: "Count the parts: an entry has three. The nominative, then the genitive singular, then the gender: <b>porta, portae, f.</b> Learn all three for every noun." },
 
         /* the gender: learned with the entry, not seen in the -a */
         { id: "c2-gen-2", type: "choice", shuffle: true,
           prompt: "All four end in -a. Which noun is <b>masculine</b>?",
           options: glossed([["nauta", "sailor"], ["patria", "country, fatherland"], ["fōrma", "form, shape; beauty"], ["vīta", "life"]]), answer: "nauta",
           whyNot: {
-            "patria": "It means “fatherland”, but the word is feminine: <i>patria, patriae, f.</i>",
-            "fōrma": "<i>Fōrma</i> is feminine, like most nouns in -a: <i>fōrma, fōrmae, f.</i>",
-            "vīta": "<i>Vīta</i> is feminine, like most nouns in -a: <i>vīta, vītae, f.</i>"
+            "patria": "“Fatherland” sounds male, but a country is not a man. Its entry says f.: <i>patria, patriae, f.</i>",
+            "fōrma": "A shape is not a man. <i>Fōrma</i> is feminine, like most nouns in -a: <i>fōrma, fōrmae, f.</i>",
+            "vīta": "Life is not a man. <i>Vīta</i> is feminine, like most nouns in -a: <i>vīta, vītae, f.</i>"
           },
           clues: [
             { say: "Life is not a man. Most nouns in -a are feminine, and this one is too.", eliminates: "vīta" },
             { say: "Masculine nouns in -a are words for men’s jobs in Rome, like sailor or poet. A shape is not a job.", eliminates: "fōrma" }
           ],
-          why: "<b>nauta, nautae, m.</b>: in Rome, sailors were men. <i>Poēta</i> is masculine too." },
+          why: "The -a cannot tell you. Ask: does the noun name a man, like a sailor or poet in Rome? Then it is masculine: <b>nauta, nautae, m.</b>, like <i>poēta</i>." },
         { id: "c2-gen-3", type: "choice", shuffle: true,
           prompt: "Which is the full dictionary entry of <i>poēta</i>, “poet”?",
           options: forms(["poēta, poētae, m.", "poēta, poētae, f.", "poēta, poētam, m.", "poēta, poētārum, m."]), answer: "poēta, poētae, m.",
           whyNot: {
-            "poēta, poētae, f.": "In Rome, poets were men: <b>m.</b>",
-            "poēta, poētam, m.": "<i>Poētam</i> is the accusative. An entry gives the <b>genitive</b>.",
-            "poēta, poētārum, m.": "<i>Poētārum</i> is plural. An entry gives the genitive <b>singular</b>."
+            "poēta, poētae, f.": "The first two parts are right, but not the gender. <i>Poēta</i> names a man, so the entry ends in <b>m.</b>",
+            "poēta, poētam, m.": "<i>Poētam</i> ends in <b>-am</b>: the accusative. The second part of an entry is the <b>genitive</b>, <i>poētae</i>.",
+            "poēta, poētārum, m.": "<i>Poētārum</i> ends in <b>-ārum</b>: “of the poets”, plural. An entry gives the genitive <b>singular</b>, <i>poētae</i>."
           },
           clues: [
             { say: "The second part of an entry is the genitive: “of the poet”.", eliminates: "poēta, poētam, m." },
             { say: "The genitive in an entry is singular: just one poet.", eliminates: "poēta, poētārum, m." }
           ],
-          why: "<b>poēta, poētae, m.</b>: masculine, like <i>nauta</i>." },
+          why: "An entry is nominative, genitive singular, gender. The -a hides the gender, but <i>poēta</i> names a man: <b>poēta, poētae, m.</b>, like <i>nauta</i>." },
 
         /* the base */
         { id: "c2-gen-4", type: "choice", shuffle: true,
@@ -133,28 +134,28 @@
             { k: "dat", label: "Dative plural" }
           ], answer: "gen",
           whyNot: {
-            nom: "That works for <i>puella</i>, but not for every noun. Use the genitive.",
-            acc: "The accusative is not in the entry. Use the entry’s second part.",
-            dat: "A plural is not in the entry. Use the genitive <b>singular</b>."
+            nom: "The nominative is the entry’s first part. Dropping its -a works for <i>puella</i>, but not for every noun. Use the genitive.",
+            acc: "The accusative, <i>puellam</i>, is not in the entry at all. The base comes from the entry’s second part, the genitive.",
+            dat: "The dative plural, <i>puellīs</i>, is not in the entry. The entry’s second part is the genitive <b>singular</b>: use it."
           },
           clues: [
             { say: "The accusative is not part of the entry at all.", eliminates: "acc" },
             { say: "The entry gives singular forms only. Look at its second part.", eliminates: "dat" }
           ],
-          why: "<i>Puellae</i> without <b>-ae</b>: <i>puell-</i>." },
+          why: "Read the entry’s second part, the genitive singular, and drop its ending: <i>puellae</i> without <b>-ae</b> leaves <i>puell-</i>. Every form is built on it." },
         { id: "c2-gen-5", type: "choice", shuffle: true,
           prompt: "What is the <b>base</b> of <i>patria, patriae, f.</i>?",
           options: forms(["patri-", "patria-", "patriae-", "patr-"]), answer: "patri-",
           whyNot: {
-            "patria-": "That keeps the nominative’s -a. Drop <b>-ae</b> from <i>patriae</i>.",
-            "patriae-": "That is the whole genitive. Drop its ending, <b>-ae</b>.",
-            "patr-": "Too much is gone. The i belongs to the base: drop only <b>-ae</b>."
+            "patria-": "This card keeps the -a of the nominative. The base comes from the genitive: drop <b>-ae</b> from <i>patriae</i>.",
+            "patriae-": "This card is the whole genitive, ending and all. Take its ending, <b>-ae</b>, off: what is left is the base.",
+            "patr-": "This card drops three letters, -iae. The i belongs to the base: take off only the two letters of <b>-ae</b>."
           },
           clues: [
             { say: "The base comes from the genitive, <i>patriae</i>. Drop its ending.", eliminates: "patriae-" },
             { say: "The ending is two letters, <b>-ae</b>. Drop only those.", eliminates: "patr-" }
           ],
-          why: "<i>Patriae</i> without <b>-ae</b> leaves <b>patri-</b>: <i>patriam</i>, <i>patriīs</i>." },
+          why: "Take the genitive, <i>patriae</i>, and drop its ending, <b>-ae</b>: the base is <b>patri-</b>. Then add any ending: <i>patriam</i>, <i>patriīs</i>." },
 
         /* base plus ending */
         { id: "c2-gen-6", type: "choice", shuffle: true, gap: true,
@@ -163,15 +164,15 @@
           translation: "The poet praises the girl’s <b>beauty</b>.",
           options: forms(["fōrmam", "fōrmās", "fōrmae", "fōrma"]), answer: "fōrmam",
           whyNot: {
-            "fōrmās": "<i>Fōrmās</i> is plural: <i>fōrm-</i> and <b>-ās</b>. “Beauty” is just one thing: singular.",
-            "fōrmae": "<i>Fōrmae</i> is “of beauty”, “to beauty” or a plural subject.",
-            "fōrma": "<i>Fōrma</i> is the subject form. The poet, <i>Poēta</i>, does the praising."
+            "fōrmās": "<i>Fōrmās</i> is <i>fōrm-</i> and <b>-ās</b>: accusative plural, “beauties”. The English says “beauty”, one thing: singular.",
+            "fōrmae": "<i>Fōrmae</i> is <i>fōrm-</i> and <b>-ae</b>: “of beauty”, “to beauty” or a plural subject. Here beauty gets the praise.",
+            "fōrma": "<i>Fōrma</i>, with a plain -a, is the subject form. But the poet, <i>Poēta</i>, does the praising. Beauty gets it."
           },
           clues: [
             { say: "The poet does the praising, so beauty is not the subject: not the plain <b>-a</b>.", eliminates: "fōrma" },
             { say: "“Beauty”, not “beauties”: singular. So not <b>-ās</b>.", eliminates: "fōrmās" }
           ],
-          why: "Beauty gets the praise: <i>fōrm-</i> and <b>-am</b>, the accusative." },
+          why: "Ask what gets the praise: beauty. What gets the action is the accusative, and one thing takes <b>-am</b>. Base plus ending: <i>fōrm-</i> and <b>-am</b>, <b>fōrmam</b>." },
         { id: "c2-gen-7", type: "sentence", shuffle: true,
           prompt: "The base is <i>naut-</i>. With <b>-īs</b>, which case is <i>nautīs</i>?",
           words: [n("Poēta", "nom", "poēta"), T(n("nautīs", "dat", "nauta")), n("rosās", "acc", "rosa"), P(v("dat", "dō", "gives"), ".")],
@@ -183,28 +184,28 @@
             { k: "nom", label: "Nominative plural", sub: "Who does it? (more than one)" }
           ], answer: "dat",
           whyNot: {
-            gen: "The genitive plural is <i>nautārum</i>, with <b>-ārum</b>.",
-            acc: "The accusative plural is <i>nautās</i>, with <b>-ās</b>.",
-            nom: "The nominative plural is <i>nautae</i>, with <b>-ae</b>."
+            gen: "The genitive plural takes <b>-ārum</b>: <i>nautārum</i>, “of the sailors”. This word has <b>-īs</b>.",
+            acc: "The accusative plural takes <b>-ās</b>: <i>nautās</i>. And what gets given here is the roses, <i>rosās</i>.",
+            nom: "The nominative plural takes <b>-ae</b>: <i>nautae</i>. And the one who gives here is the poet, <i>Poēta</i>."
           },
           clues: [
             { say: "The genitive plural has the long ending, <b>-ārum</b>.", eliminates: "gen" },
             { say: "The accusative plural ends in <b>-ās</b>.", eliminates: "acc" }
           ],
-          why: "Dative plural, “to the sailors”. <b>-īs</b> is also the ablative plural." },
+          why: "Find the ending in the chart: <b>-īs</b> is dative or ablative plural. With <i>dat</i>, “gives”, it is the receiver: <b>dative plural</b>, “to the sailors”." },
         { id: "c2-gen-8", type: "choice", shuffle: true,
           prompt: "<i>Sententia, sententiae, f.</i>: which form is the <b>accusative plural</b>?",
           options: forms(["sententiās", "sententiārum", "sententiae", "sententiam"]), answer: "sententiās",
           whyNot: {
-            "sententiārum": "<i>Sententiārum</i> has <b>-ārum</b>: the genitive plural, “of the opinions”.",
-            "sententiae": "That is genitive or dative singular, or a plural subject.",
+            "sententiārum": "<i>Sententiārum</i> has <b>-ārum</b>: the genitive plural, “of the opinions”. The accusative plural takes <b>-ās</b>.",
+            "sententiae": "<i>Sententiae</i> has <b>-ae</b>: genitive or dative singular, or a plural subject. In this chart, <b>-ae</b> is never accusative.",
             "sententiam": "<i>Sententiam</i> is the accusative, but <b>singular</b>: one opinion. The plural takes <b>-ās</b>."
           },
           clues: [
             { say: "<b>-am</b> is the accusative of just one. You need more than one.", eliminates: "sententiam" },
             { say: "The long ending, <b>-ārum</b>, means “of the …s”.", eliminates: "sententiārum" }
           ],
-          why: "The base <i>sententi-</i> and <b>-ās</b>: <b>sententiās</b>." },
+          why: "Find the base: <i>sententiae</i> without <b>-ae</b> is <i>sententi-</i>. Add the accusative plural ending, <b>-ās</b>: <b>sententiās</b>." },
 
         /* a describing word takes its noun's gender */
         { id: "c2-gen-9", type: "choice", shuffle: true, gap: true,
@@ -214,29 +215,29 @@
           options: forms(["magnus", "magna", "magnam", "magnae"]), answer: "magnus",
           whyNot: {
             "magna": "<i>Magna</i> is feminine. <i>Poēta</i> ends in -a, but its entry says m.: masculine.",
-            "magnam": "<i>Magnam</i> would go with <i>puellam</i>, the girl who gets the praise. It is feminine too.",
-            "magnae": "<i>Magnae</i> is feminine. <i>Poēta</i> is masculine."
+            "magnam": "<i>Magnam</i> is feminine with <b>-am</b>: it would go with <i>puellam</i>, the girl who gets the praise. “Great” describes the poet.",
+            "magnae": "<i>Magnae</i> is feminine: genitive, dative or a plural subject. But “great” describes one poet, and his entry says m."
           },
           clues: [
             { say: "<i>Poēta, poētae, m.</i>: the entry says masculine. So not the feminine <b>-a</b>.", eliminates: "magna" },
             { say: "The poet does the praising: one poet, the subject. So not <b>-am</b>.", eliminates: "magnam" }
           ],
-          why: "<i>Poēta</i> is masculine, so its describing word is too: <b>magnus</b>." },
+          why: "Find the noun “great” describes: <i>poēta</i>, m. A describing word takes its noun’s gender, not its -a. One masculine subject: <b>magnus</b>." },
 
         /* the whole entry once more: find the forged one */
         { id: "c2-gen-10", type: "choice", shuffle: true,
           prompt: "A forger changed one entry. Which entry is <b>wrong</b>?",
           options: forms(["nauta, nautae, f.", "fōrma, fōrmae, f.", "poēta, poētae, m.", "vīta, vītae, f."]), answer: "nauta, nautae, f.",
           whyNot: {
-            "fōrma, fōrmae, f.": "That one is right: <i>fōrma</i> is feminine.",
-            "poēta, poētae, m.": "That one is right: in Rome, poets were men.",
-            "vīta, vītae, f.": "That one is right: <i>vīta</i> is feminine."
+            "fōrma, fōrmae, f.": "That one is right: a shape is not a man, and <i>fōrma</i> is feminine, like most nouns in -a.",
+            "poēta, poētae, m.": "That one is right: in Rome, poets were men, so <i>poēta</i> is masculine, even with its -a.",
+            "vīta, vītae, f.": "That one is right: life is not a man, and <i>vīta</i> is feminine, like most nouns in -a."
           },
           clues: [
             { say: "<i>Poēta</i> is a word for a man’s job in Rome, and its entry says m. That one is right.", eliminates: "poēta, poētae, m." },
             { say: "Life is not a man. <i>Vīta</i> is feminine, so its f. is right.", eliminates: "vīta, vītae, f." }
           ],
-          why: "In Rome, sailors were men: <b>nauta, nautae, m.</b> The -a cannot tell you." }
+          why: "Check each gender: most nouns in -a are feminine, but a noun that names a man, like sailor or poet, is masculine. So <b>nauta, nautae, f.</b> is forged: it is m." }
       ]
     }
   ];

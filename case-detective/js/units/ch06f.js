@@ -47,6 +47,7 @@
  * future of the first and second conjugations and of sum; the first and second declensions). Every question and
  * sentence is the game's own; none is copied from a class's sheet.
  * Option keys: a Latin card's key is its form or entry (latin: true); an English card has a short key of its own.
+ * (2.13.1) The alibis (whyNot) and case notes (why) teach the step and the rule, not the answer alone.
  */
 (function (root) {
   "use strict";
@@ -116,66 +117,66 @@
           options: forms(["nauta, nautae, m.", "nauta, nautae, f.", "poēta, poētae, m.", "nauta, nautārum, m."]), answer: "nauta, nautae, m.",
           whyNot: {
             "nauta, nautae, f.": "Most nouns in -a are feminine, but in Rome sailors were men: <i>nauta</i> is masculine.",
-            "poēta, poētae, m.": "<i>Poēta, poētae, m.</i> is “poet”, the other man’s word in -a of chapter 2.",
+            "poēta, poētae, m.": "<i>Poēta, poētae, m.</i> is “poet”. The prompt asks for “sailor”: <i>nauta</i>, the other man’s word in -a of chapter 2.",
             "nauta, nautārum, m.": "<i>Nautārum</i> is the genitive plural, “of the sailors”. The second part of an entry is the genitive singular: <i>nautae</i>."
           },
           clues: [
             { say: "In Rome, sailors were men. Which gender is that?", eliminates: "nauta, nautae, f." },
             { say: "The second part of an entry is the genitive <b>singular</b>: “of the sailor”.", eliminates: "nauta, nautārum, m." }
           ],
-          why: "<b>nauta, nautae, m.</b>: “sailor”. Like <i>poēta</i> and <i>agricola</i>, it ends in -a and is masculine." },
+          why: "Give what a quiz wants: the nominative, the genitive singular and the gender. A man’s word in -a, like <i>poēta</i>, is masculine: <b>nauta, nautae, m.</b>, “sailor”." },
         { id: "c6-fwords-2", type: "choice", shuffle: true,
           prompt: "What does <i>vitium</i> mean?",
           options: says([["vice", "fault, crime, vice"], ["life", "life"], ["word", "word"], ["danger", "danger, risk"]]), answer: "vice",
           whyNot: {
-            life: "“Life” is <i>vīta, vītae, f.</i>, with a long ī. <i>Vitium</i> is another word.",
-            word: "“Word” is <i>verbum, verbī, n.</i>, from chapter 5.",
-            danger: "“Danger, risk” is <i>perīculum, perīculī, n.</i>, from chapter 4."
+            life: "“Life” is <i>vīta, vītae, f.</i>: a long ī and the ending -a. <i>Vitium</i> has a short i and ends in -ium: another word.",
+            word: "“Word” is <i>verbum, verbī, n.</i>, from chapter 5: think of English “verb”. <i>Vitium</i> gives English “vice”.",
+            danger: "“Danger, risk” is <i>perīculum, perīculī, n.</i>, from chapter 4: think of English “peril”. <i>Vitium</i> gives English “vice”."
           },
           clues: [
             { say: "<i>Vīta</i>, “life”, has a long ī and ends in -a. <i>Vitium</i> ends in -ium.", eliminates: "life" },
             { say: "Think of the English word “vice”.", eliminates: "word" }
           ],
-          why: "<b>vitium, vitiī, n.</b>: “fault, crime, vice”. It is chapter 6’s word, a neuter like <i>officium</i>." },
+          why: "Look for an English word that comes from it: <i>vitium</i> gives “vice”. <b>vitium, vitiī, n.</b> is “fault, crime, vice”: chapter 6’s word, a neuter like <i>officium</i>." },
         { id: "c6-fwords-3", type: "choice", shuffle: true,
           prompt: "Which is “I remain, I stay”?",
           options: forms(["remaneō", "remanēre", "remanet", "remanēbō"]), answer: "remaneō",
           whyNot: {
-            "remanēre": "<i>Remanēre</i> is the second principal part, “to remain”. “I ___” is the first part.",
-            "remanet": "<i>Remanet</i> is “he / she / it remains”.",
-            "remanēbō": "<i>Remanēbō</i> has <b>-bō</b>: the future, “I will remain”."
+            "remanēre": "<i>Remanēre</i> ends in <b>-re</b>: the second principal part, “to remain”. “I ___” is the first part, in <b>-ō</b>.",
+            "remanet": "<i>Remanet</i> ends in a lone <b>-t</b>: “he / she / it remains”. The prompt says “I”, and “I” ends in <b>-ō</b>.",
+            "remanēbō": "<i>Remanēbō</i> has the future’s <b>-bō</b>: “I will remain”. The prompt says “I remain”: the present, with no sign."
           },
           clues: [
             { say: "“To ___” is the second principal part, the one in <b>-re</b>. “I ___” is the first.", eliminates: "remanēre" },
             { say: "“I” ends in <b>-ō</b>, but without the future’s <b>-b-</b>.", eliminates: "remanēbō" }
           ],
-          why: "<b>remaneō</b>, the first principal part: “I remain, I stay”. Your sheet gives <i>maneō</i> too, which means the same." },
+          why: "Find the person in the English: “I”. The present has no sign, and “I” ends in <b>-ō</b>: the first principal part, <b>remaneō</b>, “I remain, I stay”." },
         { id: "c6-fwords-4", type: "choice", shuffle: true,
           prompt: "Which is “to overcome”?",
           options: forms(["superāre", "superō", "superat", "superābat"]), answer: "superāre",
           whyNot: {
-            "superō": "<i>Superō</i> is the first principal part: “I overcome”. “To ___” is the second.",
-            "superat": "<i>Superat</i> is “he / she / it overcomes”.",
-            "superābat": "<i>Superābat</i> has <b>-bā-</b>: “he / she / it was overcoming”, the imperfect."
+            "superō": "<i>Superō</i> ends in <b>-ō</b>: “I overcome”, the first principal part. “To ___” is the second, in <b>-re</b>.",
+            "superat": "<i>Superat</i> ends in <b>-t</b>: “he / she / it overcomes”. The “to” form never says who: it ends in <b>-re</b>.",
+            "superābat": "<i>Superābat</i> has <b>-bā-</b> and <b>-t</b>: “he / she / it was overcoming”, the imperfect. The “to” form never says who or when."
           },
           clues: [
             { say: "“To ___” is the second principal part: it ends in <b>-re</b>.", eliminates: "superō" },
             { say: "“To ___” names no person, so it has no <b>-t</b>.", eliminates: "superat" }
           ],
-          why: "<b>superāre</b>, the second principal part: “to be above, to surpass, to overcome, to conquer”. <i>Superō</i> is “I overcome”." },
+          why: "The “to” form is the infinitive, the second principal part, and it ends in <b>-re</b>. It never says who or when: <b>superāre</b>, “to overcome”." },
         { id: "c6-fwords-5", type: "choice", shuffle: true,
           prompt: "Which is the full entry of <i>perīculum</i>, “danger”?",
           options: forms(["perīculum, perīculī, n.", "perīculum, perīculī, m.", "perīculum, perīcula, n.", "perīculus, perīculī, m."]), answer: "perīculum, perīculī, n.",
           whyNot: {
-            "perīculum, perīculī, m.": "A noun of the second declension in <b>-um</b> is neuter, like <i>bellum</i>.",
+            "perīculum, perīculī, m.": "This card says <b>m.</b>, masculine. A noun of the second declension in <b>-um</b> is neuter, like <i>bellum</i>: <i>perīculum</i> is n.",
             "perīculum, perīcula, n.": "<i>Perīcula</i> is the plural, “dangers”. The second part of an entry is the genitive singular: <i>perīculī</i>.",
-            "perīculus, perīculī, m.": "There is no <i>perīculus</i>: the word ends in <b>-um</b>."
+            "perīculus, perīculī, m.": "There is no <i>perīculus</i>. An entry starts with the nominative, and the prompt gives it: <i>perīculum</i>, in <b>-um</b>."
           },
           clues: [
             { say: "Nouns of the second declension in <b>-um</b> are neuter.", eliminates: "perīculum, perīculī, m." },
             { say: "The second part of an entry is the genitive <b>singular</b>: “of the danger”.", eliminates: "perīculum, perīcula, n." }
           ],
-          why: "<b>perīculum, perīculī, n.</b>: “danger, risk”. The nominative, the genitive and the gender: neuter, like <i>bellum</i> and <i>dōnum</i>." },
+          why: "Give the nominative, the genitive singular and the gender. A second declension noun in <b>-um</b> is neuter: <b>perīculum, perīculī, n.</b>, “danger, risk”." },
         { id: "c6-fwords-6", type: "choice", shuffle: true,
           prompt: "Which are the four principal parts of <i>videō</i>, “see”?",
           options: forms(["videō, vidēre, vīdī, vīsum", "videō, vidēre, vidēvī, vidētum", "videō, vidēs, videt, vidēmus", "vidēre, videō, vīdī, vīsum"]), answer: "videō, vidēre, vīdī, vīsum",
@@ -188,137 +189,137 @@
             { say: "An entry starts with “I ___”, not with “to ___”.", eliminates: "vidēre, videō, vīdī, vīsum" },
             { say: "Principal parts are not the persons of one tense: <i>vidēs</i> is “you (sg.) see”.", eliminates: "videō, vidēs, videt, vidēmus" }
           ],
-          why: "<b>videō, vidēre, vīdī, vīsum</b>: the four parts, as on your chapter 1 sheet. “I see” first, then “to see”; <i>vīdī</i> and <i>vīsum</i> are learned by heart." },
+          why: "Start with “I ___”, then the “to” form in <b>-re</b>, then the last two parts, learned by heart: <b>videō, vidēre, vīdī, vīsum</b>, as on your chapter 1 sheet." },
         { id: "c6-fwords-7", type: "choice", shuffle: true,
           prompt: "Which word means “enough, sufficient”?",
           options: forms(["satis", "sānus, sāna, sānum", "salvus, salva, salvum", "saepe"]), answer: "satis",
           whyNot: {
-            "sānus, sāna, sānum": "<i>Sānus, sāna, sānum</i> means “sound, healthy, sane”: chapter 5.",
-            "salvus, salva, salvum": "<i>Salvus, salva, salvum</i> means “safe, sound”: chapter 6.",
-            "saepe": "<i>Saepe</i> means “often”: chapter 1."
+            "sānus, sāna, sānum": "<i>Sānus, sāna, sānum</i> is “sound, healthy, sane”, with three endings. The word you want never changes its ending.",
+            "salvus, salva, salvum": "<i>Salvus, salva, salvum</i> is “safe, sound”, with three endings. The word you want never changes its ending.",
+            "saepe": "<i>Saepe</i> is chapter 1’s “often”: it says how often, not how much."
           },
           clues: [
             { say: "<i>Saepe</i> is chapter 1’s “often”.", eliminates: "saepe" },
             { say: "The word you want never changes its ending: it has no <i>-us, -a, -um</i>.", eliminates: "sānus, sāna, sānum" }
           ],
-          why: "<b>satis</b>: “enough, sufficient”. It is indeclinable: it never changes its ending. Mark it so on a quiz." },
+          why: "Look for the word with no endings to change: <b>satis</b>, “enough, sufficient”. A word that never changes its ending is indeclinable: mark it so on a quiz." },
         { id: "c6-fwords-8", type: "choice", shuffle: true,
           prompt: "Which word means “free”?",
           options: forms(["līber, lībera, līberum", "liber, librī, m.", "salvus, salva, salvum", "plēnus, plēna, plēnum"]), answer: "līber, lībera, līberum",
           whyNot: {
-            "liber, librī, m.": "<i>Liber, librī, m.</i>, with a short i, is the noun “book”: chapter 6.",
-            "salvus, salva, salvum": "<i>Salvus</i> means “safe, sound”.",
-            "plēnus, plēna, plēnum": "<i>Plēnus</i> means “full, abundant, generous”."
+            "liber, librī, m.": "<i>Liber, librī, m.</i>, with a short i, is the noun “book”: it drops its e. “Free” is the describing word, with a long ī.",
+            "salvus, salva, salvum": "<i>Salvus, salva, salvum</i> is “safe, sound”. “Free” is the look-alike of <i>liber</i>, “book”, with a long ī.",
+            "plēnus, plēna, plēnum": "<i>Plēnus, plēna, plēnum</i> is “full, abundant, generous”. “Free” is the card in <b>-er</b> with a long ī."
           },
           clues: [
             { say: "A long ī is the describing word, “free”. A short i is a noun.", eliminates: "liber, librī, m." },
             { say: "<i>Plēnus</i> is “full”.", eliminates: "plēnus, plēna, plēnum" }
           ],
-          why: "<b>līber, lībera, līberum</b>: “free”, a describing word that keeps its e. <i>Liber, librī</i>, with a short i, is a book." },
+          why: "Look at the long mark and the endings. A long ī and three endings make the describing word: <b>līber, lībera, līberum</b>, “free”. <i>Liber, librī</i> is a book." },
         { id: "c6-fwords-9", type: "choice", shuffle: true,
           prompt: "Which word means “there”?",
           options: forms(["ibi", "ubi", "tum", "nunc"]), answer: "ibi",
           whyNot: {
-            "ubi": "<i>Ubi</i> means “where, when”, or “where?” in a question.",
-            "tum": "<i>Tum</i> means “then, at that time”.",
-            "nunc": "<i>Nunc</i> means “now, at present”."
+            "ubi": "<i>Ubi</i> is “where, when”, or “where?” in a question. It asks for the place; “there” names it.",
+            "tum": "<i>Tum</i> is “then, at that time”: it tells a time. “There” tells a place.",
+            "nunc": "<i>Nunc</i> is “now, at present”: it tells a time. “There” tells a place."
           },
           clues: [
             { say: "<i>Ubi</i> asks “where?”. The answer is “there”.", eliminates: "ubi" },
             { say: "<i>Tum</i> and <i>nunc</i> tell a time, not a place.", eliminates: "nunc" }
           ],
-          why: "<b>ibi</b>: “there”. Its look-alike <i>ubi</i> means “where, when”." },
+          why: "Ask: a place or a time? “There” is a place: <b>ibi</b>. Its look-alike <i>ubi</i> asks “where?”, and <i>ibi</i> answers it." },
         { id: "c6-fwords-10", type: "choice", shuffle: true,
           prompt: "<i>Dē culpā tuā saepe cōgitābam.</i> What does <i>dē</i> mean here?",
           options: says([["about", "about, concerning"], ["outof", "from out of"], ["without", "without"], ["because", "on account of"]]), answer: "about",
           whyNot: {
             outof: "“From out of” is another little word, of a later chapter. With a verb of thinking, <i>dē</i> means “about”.",
-            without: "“Without” is <i>sine</i>, from chapter 2.",
-            because: "“On account of” is <i>propter</i>, which takes the accusative."
+            without: "“Without” is <i>sine</i>, from chapter 2. You think about a fault: with a verb of thinking, <i>dē</i> means “about”.",
+            because: "“On account of” is <i>propter</i>, which takes the accusative. Here <i>culpā</i> is ablative, after <i>dē</i>."
           },
           clues: [
             { say: "“Without” is <i>sine</i>.", eliminates: "without" },
             { say: "You think <b>about</b> something, not out of it.", eliminates: "outof" }
           ],
-          why: "<b>dē</b> with the ablative: “down from, from; concerning, about”. With <i>cōgitō</i> it means “about”: “I often used to think <b>about</b> your fault.”" },
+          why: "Look at the verb: <i>cōgitābam</i>, “I used to think”. With a verb of thinking, <i>dē</i> and the ablative mean <b>“about, concerning”</b>: “I often used to think about your fault.”" },
         { id: "c6-fwords-11", type: "choice", shuffle: true,
           prompt: "What does <i>paucī</i> mean?",
           options: says([["few", "few, a few"], ["little", "little, small"], ["many", "many, much"], ["foolish", "foolish"]]), answer: "few",
           whyNot: {
             little: "“Small, little” is <i>parvus, parva, parvum</i>. It says how big, not how many.",
-            many: "“Many, much” is <i>multus</i>, the opposite of <i>paucī</i>.",
-            foolish: "“Foolish” is <i>stultus</i>."
+            many: "“Many, much” is <i>multus</i>. <i>Paucī</i> is its opposite: it counts too, but it says not many.",
+            foolish: "“Foolish” is <i>stultus</i>: it tells what someone is like. <i>Paucī</i> counts how many."
           },
           clues: [
             { say: "<i>Paucī</i> is usually plural: it counts people or things.", eliminates: "little" },
             { say: "<i>Multī</i> is “many”. <i>Paucī</i> is its opposite.", eliminates: "many" }
           ],
-          why: "<b>paucī, paucae, pauca</b>: “few, a few”, usually plural. <i>Paucī amīcī</i>: few friends. “Small” is <i>parvus</i>." },
+          why: "Ask: does it count, or say how big? <i>Paucī</i> counts, usually in the plural: <b>paucī, paucae, pauca</b>, “few, a few”. <i>Paucī amīcī</i>: few friends." },
         { id: "c6-fwords-12", type: "choice", shuffle: true,
           prompt: "What does <i>fīliī fīliaeque</i> mean?",
           options: says([["and", "sons and daughters"], ["or", "sons or daughters"], ["without", "sons without daughters"], ["of", "the daughters’ sons"]]), answer: "and",
           whyNot: {
-            or: "<i>-que</i> means “and”, not “or”.",
-            without: "“Without” is <i>sine</i>. <i>-que</i> is no “without”: it means “and”.",
-            of: "“Of the daughters” would be <i>fīliārum</i>, with <b>-ārum</b>."
+            or: "“Or” would give a choice. <b>-que</b> on the end of a word means “and”: <i>fīliaeque</i> is “and daughters”.",
+            without: "“Without” is <i>sine</i>, a word of its own that stands before its noun. <b>-que</b> on the end of a word means “and”.",
+            of: "“Of the daughters” would be <i>fīliārum</i>, with <b>-ārum</b>. Here <i>fīliae</i> is the plural “daughters”, like <i>fīliī</i>, “sons”."
           },
           clues: [
             { say: "<i>-que</i> is chapter 6’s little “and”.", eliminates: "or" },
             { say: "<i>Fīliae</i> has no <b>-ārum</b>: it is not “of the daughters”.", eliminates: "of" }
           ],
-          why: "<b>-que</b> means “and”. It goes on the end of the second word: <i>fīliī fīliaeque</i> is <i>fīliī et fīliae</i>, “sons and daughters”." },
+          why: "Take <b>-que</b> off the end of a word and put “and” before that word: <i>fīliī fīliaeque</i> is <i>fīliī et fīliae</i>, “sons and daughters”." },
         { id: "c6-fwords-13", type: "choice", shuffle: true,
           prompt: "Which is “to the goddesses”?",
           options: forms(["deābus", "dīs", "deae", "deārum"]), answer: "deābus",
           whyNot: {
-            "dīs": "<i>Dīs</i> is “to the gods”, from <i>deus</i>.",
-            "deae": "<i>Deae</i> is “to the goddess”, one goddess, or “the goddesses” as the subject.",
-            "deārum": "<i>Deārum</i> is “of the goddesses”."
+            "dīs": "<i>Dīs</i> is “to the gods”, from <i>deus</i>, the god. Goddesses come from <i>dea</i>.",
+            "deae": "<i>Deae</i> is one goddess, “of” or “to the goddess”, or “the goddesses” as the subject. “To the goddesses” takes <i>dea</i>’s <b>-ābus</b>.",
+            "deārum": "<i>Deārum</i> ends in <b>-ārum</b>: “of the goddesses”. “To” asks for the dative, and “of” is the genitive."
           },
           clues: [
             { say: "<i>Dīs</i> comes from <i>deus</i>, the god.", eliminates: "dīs" },
             { say: "“Of the goddesses” ends in <b>-ārum</b>.", eliminates: "deārum" }
           ],
-          why: "<b>deābus</b>: the dative (and ablative) plural of <i>dea</i>, as your sheet says. The special <b>-ābus</b> keeps the goddesses apart from the gods, <i>dīs</i>." },
+          why: "“To” asks for the dative. The dative plural of <i>dea</i> is the special <b>-ābus</b>, which keeps the goddesses apart from the gods, <i>dīs</i>: <b>deābus</b>." },
         { id: "c6-fwords-14", type: "choice", shuffle: true,
           prompt: "Which is the entry of “ambush, plot, treachery”?",
           options: forms(["īnsidiae, īnsidiārum, f. pl.", "īnsidia, īnsidiae, f.", "īnsidiae, īnsidiārum, m. pl.", "tyrannus, tyrannī, m."]), answer: "īnsidiae, īnsidiārum, f. pl.",
           whyNot: {
-            "īnsidia, īnsidiae, f.": "The word has no singular: it is always plural, <i>īnsidiae</i>.",
-            "īnsidiae, īnsidiārum, m. pl.": "Like <i>puellae, puellārum</i>, it is a feminine of the first declension.",
-            "tyrannus, tyrannī, m.": "<i>Tyrannus, tyrannī, m.</i> is “absolute ruler, tyrant”."
+            "īnsidia, īnsidiae, f.": "This card gives the word a singular, <i>īnsidia</i>. It has none: it is always plural, <i>īnsidiae, īnsidiārum</i>.",
+            "īnsidiae, īnsidiārum, m. pl.": "This card says <b>m.</b> But the word goes like <i>puellae, puellārum</i>: a feminine of the first declension.",
+            "tyrannus, tyrannī, m.": "<i>Tyrannus, tyrannī, m.</i> is “absolute ruler, tyrant”: a person, not a plot."
           },
           clues: [
             { say: "This noun is always plural.", eliminates: "īnsidia, īnsidiae, f." },
             { say: "It goes like <i>puellae, puellārum</i>: the first declension.", eliminates: "īnsidiae, īnsidiārum, m. pl." }
           ],
-          why: "<b>īnsidiae, īnsidiārum, f. pl.</b>: “ambush, plot, treachery”. It is plural in form, even for one ambush." },
+          why: "Watch for the nouns that are always plural. <b>īnsidiae, īnsidiārum, f. pl.</b> is “ambush, plot, treachery”, plural in form even for one ambush." },
         { id: "c6-fwords-15", type: "choice", shuffle: true,
           prompt: "What does <i>quārē</i> mean?",
           options: says([["why", "therefore, wherefore, why"], ["where", "where?"], ["when", "when"], ["now", "now, at present"]]), answer: "why",
           whyNot: {
-            where: "“Where?” is <i>ubi</i>.",
-            when: "“When” is <i>quandō</i>, from chapter 5 (or <i>ubi</i>).",
-            now: "“Now” is <i>nunc</i>."
+            where: "“Where?” is <i>ubi</i>. <i>Quārē</i> means “because of which thing”: it asks for a reason, not a place.",
+            when: "“When” is <i>quandō</i>, from chapter 5 (or <i>ubi</i>). <i>Quārē</i> asks for a reason, not a time.",
+            now: "“Now” is <i>nunc</i>: a time. <i>Quārē</i> means “because of which thing”: a reason."
           },
           clues: [
             { say: "<i>Ubi</i> is “where?”.", eliminates: "where" },
             { say: "<i>Nunc</i> is “now”.", eliminates: "now" }
           ],
-          why: "<b>quārē</b>: “because of which thing”, so “therefore, wherefore, why”." },
+          why: "Read it as “because of which thing”: a reason. So <b>quārē</b> is “therefore, wherefore, why”." },
         { id: "c6-fwords-16", type: "choice", shuffle: true,
           prompt: "Which is the full entry of “beautiful, handsome”?",
           options: forms(["pulcher, pulchra, pulchrum", "pulcher, pulchera, pulcherum", "pulchrus, pulchra, pulchrum", "līber, lībera, līberum"]), answer: "pulcher, pulchra, pulchrum",
           whyNot: {
             "pulcher, pulchera, pulcherum": "<i>Pulcher</i> drops its e: <i>pulchra, pulchrum</i>. <i>Līber</i> is the one that keeps it.",
             "pulchrus, pulchra, pulchrum": "There is no <i>pulchrus</i>: the masculine is <i>pulcher</i>, like <i>noster</i>.",
-            "līber, lībera, līberum": "<i>Līber</i> means “free”."
+            "līber, lībera, līberum": "<i>Līber, lībera, līberum</i> is “free”, and it keeps its e. “Beautiful” is <i>pulcher</i>, which drops it."
           },
           clues: [
             { say: "<i>Līber</i> is “free”.", eliminates: "līber, lībera, līberum" },
             { say: "Like <i>noster, nostra, nostrum</i>, it drops its e.", eliminates: "pulcher, pulchera, pulcherum" }
           ],
-          why: "<b>pulcher, pulchra, pulchrum</b>: “beautiful, handsome; fine”. Like <i>noster, nostra, nostrum</i>, it drops the e." }
+          why: "Read the second ending: does the e stay? Like <i>noster, nostra, nostrum</i>, <i>pulcher</i> drops it: <b>pulcher, pulchra, pulchrum</b>, “beautiful, handsome”." }
       ]
     },
 
@@ -356,27 +357,27 @@
           options: says([["sing", "like the s of “sing”"], ["rise", "like the s of “rise”: a z"], ["sure", "like the s of “sure”: sh"], ["vision", "like the s of “vision”: zh"]]), answer: "sing",
           whyNot: {
             rise: "English often says s as a z between two vowels, as in “rose”. Latin never does: <i>rosa</i> has the s of “sing”.",
-            sure: "Latin s is never sh.",
-            vision: "Latin s is never zh."
+            sure: "The s of “sure” is sh. Latin <i>s</i> is never sh: it always sounds as in “sing”.",
+            vision: "The s of “vision” is zh. Latin <i>s</i> is never zh: <i>rosa</i> has the s of “sing”."
           },
           clues: [
             { say: "Latin s is never sh.", eliminates: "sure" },
             { say: "Between two vowels English often says z. Latin does not.", eliminates: "rise" }
           ],
-          why: "Latin <b>s</b> always sounds as in “sing”: <i>ro-sa</i>, never “ro-za”." },
+          why: "Say every Latin <b>s</b> as in “sing”, even between two vowels: <i>ro-sa</i>, never “ro-za”." },
         { id: "c6-fmock-2", type: "choice", shuffle: true,
           prompt: "The <b>ae</b> of <i>caelum</i>, “sky”, sounds like the vowel of which word?",
           options: says([["aisle", "aisle"], ["say", "say"], ["see", "see"], ["cat", "cat"]]), answer: "aisle",
           whyNot: {
-            say: "The sound of “say” is Latin’s long ē, as in <i>vērus</i>.",
-            see: "The sound of “see” is Latin’s long ī, as in <i>vīta</i>.",
+            say: "The sound of “say” is Latin’s long ē, as in <i>vērus</i>. Here the letters are <b>ae</b>, not ē.",
+            see: "The sound of “see” is Latin’s long ī, as in <i>vīta</i>. Here the letters are <b>ae</b>, not ī.",
             cat: "<b>ae</b> is not a plain a. It is a diphthong: two vowels said together as one sound."
           },
           clues: [
             { say: "<b>ae</b> is a diphthong: two vowels said together as one sound.", eliminates: "cat" },
             { say: "The sound of “see” is Latin’s long ī.", eliminates: "see" }
           ],
-          why: "<b>ae</b> is a diphthong, said like the ai of “aisle”: <i>cae-lum</i>, “kai-lum”." },
+          why: "Read <b>ae</b> as one sound, a diphthong: say it like the ai of “aisle”. <i>Cae-lum</i> is “kai-lum”." },
         { id: "c6-fmock-3", type: "choice", shuffle: false,
           prompt: "How many syllables does <i>glōria</i>, “glory”, have?",
           options: says([["1", "one"], ["2", "two"], ["3", "three"], ["4", "four"]]), answer: "3",
@@ -389,7 +390,7 @@
             { say: "Count the vowels and the diphthongs: one syllable each.", eliminates: "1" },
             { say: "Latin’s diphthongs are ae, au, ei, eu, oe and ui. Is <b>ia</b> one of them?", eliminates: "2" }
           ],
-          why: "Three: <i>glō-ri-a</i>. A word has as many syllables as vowels and diphthongs, and <b>ia</b> is two vowels, not a diphthong." },
+          why: "Count the vowels and the diphthongs: each makes one syllable. <b>ia</b> is two vowels, not a diphthong, so <i>glō-ri-a</i> has <b>three</b>." },
 
         /* part 2: words (four questions, 1 point each) */
         { id: "c6-fmock-4", type: "choice", shuffle: true,
@@ -397,53 +398,53 @@
           options: forms(["stultus, stultī, m.", "stultus, stulta, stultum", "stultus, stultī, n.", "vir, virī, m."]), answer: "stultus, stultī, m.",
           whyNot: {
             "stultus, stulta, stultum": "That is the describing word “foolish”, with its three genders. “A fool”, the noun, is <i>stultus, stultī, m.</i>",
-            "stultus, stultī, n.": "A noun of the second declension in <b>-us</b> is masculine, not neuter.",
-            "vir, virī, m.": "<i>Vir, virī, m.</i> is “man”."
+            "stultus, stultī, n.": "This card says <b>n.</b>, neuter. A second declension noun in <b>-us</b> is masculine: <i>stultus, stultī, m.</i>",
+            "vir, virī, m.": "<i>Vir, virī, m.</i> is “man”, and it does not say foolish. “A fool” has its own noun: <i>stultus, stultī, m.</i>"
           },
           clues: [
             { say: "A noun’s entry has two parts and a gender. A describing word’s has three endings.", eliminates: "stultus, stulta, stultum" },
             { say: "Nouns of the second declension in <b>-us</b> are masculine.", eliminates: "stultus, stultī, n." }
           ],
-          why: "<b>stultus, stultī, m.</b>: “a fool”. Chapter 4 has it twice: this noun, and the describing word <i>stultus, stulta, stultum</i>, “foolish”." },
+          why: "A noun’s entry has two parts and a gender; a describing word’s has three endings. “A fool” is the noun: <b>stultus, stultī, m.</b>" },
         { id: "c6-fmock-5", type: "choice", shuffle: true,
           prompt: "Which is “to blame”?",
           options: forms(["culpāre", "culpō", "culpa", "culpat"]), answer: "culpāre",
           whyNot: {
-            "culpō": "<i>Culpō</i> is “I blame”, the first principal part.",
-            "culpa": "<i>Culpa, culpae, f.</i> is the noun “fault, blame”.",
-            "culpat": "<i>Culpat</i> is “he / she / it blames”."
+            "culpō": "<i>Culpō</i> ends in <b>-ō</b>: “I blame”, the first principal part. “To ___” ends in <b>-re</b>.",
+            "culpa": "<i>Culpa, culpae, f.</i> is the noun “fault, blame”. “To blame” is a verb, and its “to” form ends in <b>-re</b>.",
+            "culpat": "<i>Culpat</i> ends in <b>-t</b>: “he / she / it blames”. The “to” form never says who: it ends in <b>-re</b>."
           },
           clues: [
             { say: "“To ___” ends in <b>-re</b>.", eliminates: "culpō" },
             { say: "A noun in -a is no verb.", eliminates: "culpa" }
           ],
-          why: "<b>culpāre</b>: “to blame, to censure”, the second principal part. <i>Culpō</i> is “I blame”, and <i>culpa</i> is the noun “fault, blame”." },
+          why: "Look for <b>-re</b>: the “to” form, the second principal part. So “to blame” is <b>culpāre</b>, “to blame, to censure”." },
         { id: "c6-fmock-6", type: "choice", shuffle: true,
           prompt: "What does <i>igitur</i> mean?",
           options: says([["therefore", "therefore, consequently"], ["ifever", "if ever"], ["then", "then, at that time"], ["today", "today"]]), answer: "therefore",
           whyNot: {
-            ifever: "“If ever” is <i>sī quandō</i>.",
-            then: "“Then, at that time” is <i>tum</i>.",
-            today: "“Today” is <i>hodiē</i>."
+            ifever: "“If ever” is <i>sī quandō</i>, built on <i>sī</i>, “if”. <i>Igitur</i> has no <i>sī</i> in it.",
+            then: "“Then, at that time” is <i>tum</i>. <i>Igitur</i> tells a result, not a time.",
+            today: "“Today” is <i>hodiē</i>. <i>Igitur</i> tells a result, not a day."
           },
           clues: [
             { say: "<i>Tum</i> is “then”.", eliminates: "then" },
             { say: "<i>Hodiē</i> is “today”.", eliminates: "today" }
           ],
-          why: "<b>igitur</b>: “therefore, consequently”, a word of chapter 5. It usually stands second in its sentence." },
+          why: "Ask what <i>igitur</i> does: it gives the result of what came before, <b>“therefore, consequently”</b>. It usually stands second in its sentence." },
         { id: "c6-fmock-7", type: "choice", shuffle: true,
           prompt: "What does <i>tolerō, tolerāre</i> mean?",
           options: says([["bear", "to bear, to endure"], ["able", "to be able"], ["remain", "to remain"], ["overcome", "to overcome"]]), answer: "bear",
           whyNot: {
-            able: "“To be able” is <i>possum, posse</i>.",
-            remain: "“To remain” is <i>remaneō, remanēre</i> (or <i>maneō, manēre</i>).",
-            overcome: "“To overcome” is <i>superō, superāre</i>."
+            able: "“To be able” is <i>possum, posse</i>. Think of English “tolerate”: it comes from <i>tolerō</i>.",
+            remain: "“To remain” is <i>remaneō, remanēre</i> (or <i>maneō, manēre</i>). Think of English “tolerate”: it comes from <i>tolerō</i>.",
+            overcome: "“To overcome” is <i>superō, superāre</i>. Think of English “tolerate”: it comes from <i>tolerō</i>."
           },
           clues: [
             { say: "“To be able” is <i>possum, posse</i>.", eliminates: "able" },
             { say: "“To remain” is <i>maneō</i> or <i>remaneō</i>.", eliminates: "remain" }
           ],
-          why: "<b>tolerō, tolerāre</b>: “to bear, to endure”, chapter 6. It goes like <i>laudō</i>." },
+          why: "Think of English “tolerate”: <b>tolerō, tolerāre</b> is “to bear, to endure”, chapter 6. It goes like <i>laudō</i>." },
 
         /* part 3: charts and endings (six questions, 1 point each; the two charts are the verb drill's) */
         {
@@ -630,15 +631,15 @@
           prompt: "Which is “to the greedy sailor”?",
           options: forms(["nautae avārō", "nautae avārae", "nautō avārō", "nautīs avārīs"]), answer: "nautae avārō",
           whyNot: {
-            "nautae avārae": "<i>Nauta</i> ends in -a, but a sailor is a man: its describing word takes the masculine, <i>avārō</i>. Partners agree, but they do not copy.",
-            "nautō avārō": "<i>Nauta</i> is a noun of the first declension: its dative singular is <i>nautae</i>.",
-            "nautīs avārīs": "<i>Nautīs avārīs</i> is “to the greedy sailors”: more than one."
+            "nautae avārae": "<i>Nauta</i> ends in -a, but a sailor is a man, so its describing word is masculine: <i>avārō</i>. It matches the gender, not the letters.",
+            "nautō avārō": "<i>Nautō</i> borrows the second declension’s <b>-ō</b>. <i>Nauta</i> keeps its own first declension: its dative singular is <i>nautae</i>.",
+            "nautīs avārīs": "<i>Nautīs avārīs</i>, in <b>-īs</b>, is “to the greedy sailors”: more than one. The prompt has one sailor."
           },
           clues: [
             { say: "One sailor: not the plural <b>-īs</b>.", eliminates: "nautīs avārīs" },
             { say: "<i>Nauta</i> keeps the endings of its own declension, the first.", eliminates: "nautō avārō" }
           ],
-          why: "<b>nautae avārō</b>: dative singular. <i>Nauta</i> takes the first declension’s <b>-ae</b>, and <i>avārus</i> its masculine <b>-ō</b>: the sailor is a man." },
+          why: "“To” asks for the dative singular. Each word keeps its own declension: <i>nauta</i> takes <b>-ae</b>, and masculine <i>avārus</i> takes <b>-ō</b>: <b>nautae avārō</b>." },
         { id: "c6-fmock-11", type: "choice", shuffle: true,
           prompt: "You call to your son: “My son!” Which is it in Latin?",
           options: forms(["mī fīlī", "meus fīlius", "mī fīlius", "mee fīlie"]), answer: "mī fīlī",
@@ -651,7 +652,7 @@
             { say: "Calling to someone takes the vocative, not the nominative.", eliminates: "meus fīlius" },
             { say: "<i>Fīlius</i>, like the other nouns in <b>-ius</b>, has its vocative in <b>-ī</b>.", eliminates: "mī fīlius" }
           ],
-          why: "<b>mī fīlī</b>: the vocative. <i>Meus</i> becomes <i>mī</i>, and <i>fīlius</i> becomes <i>fīlī</i>. Other nouns in -us end in -e: <i>amīce</i>." },
+          why: "Calling to someone takes the vocative. <i>Meus</i> becomes <i>mī</i>, and a noun in <b>-ius</b> calls with one long <b>-ī</b>: <b>mī fīlī</b>. Other nouns in -us end in -e: <i>amīce</i>." },
         { id: "c6-fmock-12", type: "choice", shuffle: true,
           prompt: "Which is “of the great dangers”?",
           options: forms(["perīculōrum magnōrum", "perīculārum magnārum", "perīculōrum magnum", "perīcula magna"]), answer: "perīculōrum magnōrum",
@@ -664,20 +665,20 @@
             { say: "<i>Perīculum</i> is a neuter of the second declension.", eliminates: "perīculārum magnārum" },
             { say: "“Of” is the genitive.", eliminates: "perīcula magna" }
           ],
-          why: "<b>perīculōrum magnōrum</b>: genitive plural, neuter. Both words take the second declension’s <b>-ōrum</b>." },
+          why: "“Of” asks for the genitive plural. <i>Perīculum</i> is second declension, and its describing word matches it: both take <b>-ōrum</b>, <b>perīculōrum magnōrum</b>." },
         { id: "c6-fmock-13", type: "choice", shuffle: true,
           prompt: "Which is “with great anger” (the ablative)?",
           options: forms(["magnā īrā", "magna īra", "magnae īrae", "magnam īram"]), answer: "magnā īrā",
           whyNot: {
             "magna īra": "With a short a it is the nominative (or the vocative). The ablative singular has a long ā: <i>magnā īrā</i>.",
             "magnae īrae": "<i>Magnae īrae</i> is “of great anger” or “to great anger”, or more than one anger.",
-            "magnam īram": "<i>Magnam īram</i> is the accusative, an object."
+            "magnam īram": "<i>Magnam īram</i>, in <b>-am</b>, is the accusative: the direct object. The prompt asks for the ablative, “with”."
           },
           clues: [
             { say: "The ablative singular of the first declension ends in a long <b>-ā</b>.", eliminates: "magnam īram" },
             { say: "The long mark matters: <i>īra</i> and <i>īrā</i> are different cases.", eliminates: "magna īra" }
           ],
-          why: "<b>magnā īrā</b>: ablative singular, “by” or “with great anger”. Both words end in a long <b>-ā</b>: write the macrons." },
+          why: "“With” asks for the ablative. The first declension’s ablative singular ends in a long <b>-ā</b>, in both words: <b>magnā īrā</b>. Write the macrons." },
 
         /* part 4: the future and the imperfect (four questions, 1 point each; the verb drill's) */
         {
@@ -975,13 +976,13 @@
           whyNot: {
             cent: "English softens c before e and i, as in “cent”. Latin never does: its c is always a k.",
             chin: "Latin c is never ch. That is how Italian says it today, not how the Romans did.",
-            ocean: "Latin c is never sh."
+            ocean: "The c of “ocean” is sh. Latin <i>c</i> is never sh: it is always a k, as in “cat”."
           },
           clues: [
             { say: "Latin c is never sh.", eliminates: "ocean" },
             { say: "Before e and i English often softens c to an s. Latin does not.", eliminates: "cent" }
           ],
-          why: "Latin <b>c</b> is always hard, as in “cat”: <i>cē-nō</i> begins with a k sound, before every vowel." },
+          why: "Say every Latin <b>c</b> hard, as in “cat”, before every vowel: <i>cē-nō</i> begins with a k sound." },
         { id: "c6-fmockb-2", type: "choice", shuffle: true,
           prompt: "How does the v of <i>valē</i>, “goodbye”, sound?",
           options: says([["wine", "like the w of “wine”"], ["vine", "like the v of “vine”"], ["fine", "like the f of “fine”"], ["bat", "like the b of “bat”"]]), answer: "wine",
@@ -1007,53 +1008,53 @@
             { say: "<b>au</b>, as in “now”, is one of Latin’s diphthongs.", eliminates: "nauta" },
             { say: "<b>ae</b> is one of Latin’s diphthongs too.", eliminates: "caelum" }
           ],
-          why: "<b>poēta</b>: the long mark on ē shows that o and ē are two vowels, said apart: <i>po-ē-ta</i>, three syllables. <i>Poena</i> has the diphthong <b>oe</b>: <i>poe-na</i>." },
+          why: "Look at the long mark: in <b>poēta</b> it shows that o and ē are two vowels, said apart: <i>po-ē-ta</i>. <i>Poena</i> has the diphthong <b>oe</b>: <i>poe-na</i>." },
 
         /* part 2: words (four questions, 1 point each) */
         { id: "c6-fmockb-4", type: "choice", shuffle: true,
           prompt: "Which is “leisure, peace”, with its gender?",
           options: forms(["ōtium, ōtiī, n.", "ōtium, ōtiī, m.", "ōtia, ōtiae, f.", "officium, officiī, n."]), answer: "ōtium, ōtiī, n.",
           whyNot: {
-            "ōtium, ōtiī, m.": "A noun of the second declension in <b>-um</b> is neuter, not masculine.",
+            "ōtium, ōtiī, m.": "This card says <b>m.</b>, masculine. A noun of the second declension in <b>-um</b> is neuter: <i>ōtium</i> is n.",
             "ōtia, ōtiae, f.": "There is no <i>ōtia, ōtiae</i>: the word ends in <b>-um</b>. <i>Ōtia</i> is only its plural.",
-            "officium, officiī, n.": "<i>Officium, officiī, n.</i> is “duty, service”."
+            "officium, officiī, n.": "<i>Officium, officiī, n.</i> is “duty, service”. It goes the same way, but “leisure, peace” is <i>ōtium</i>."
           },
           clues: [
             { say: "<i>Officium</i> is “duty”.", eliminates: "officium, officiī, n." },
             { say: "Second declension nouns in <b>-um</b> are neuter.", eliminates: "ōtium, ōtiī, m." }
           ],
-          why: "<b>ōtium, ōtiī, n.</b>: “leisure, peace”, a word of chapter 4. Every second declension noun in <b>-um</b> is neuter." },
+          why: "Give the nominative, the genitive singular and the gender. A second declension noun in <b>-um</b> is neuter: <b>ōtium, ōtiī, n.</b>, “leisure, peace”." },
         { id: "c6-fmockb-5", type: "choice", shuffle: true,
           prompt: "What does <i>dēbēre</i> mean?",
           options: says([["to", "to owe; ought, must"], ["i", "I owe; I ought, I must"], ["give", "to give"], ["have", "to have"]]), answer: "to",
           whyNot: {
             i: "“I owe, I ought” is <i>dēbeō</i>, the first principal part. <i>Dēbēre</i>, in <b>-re</b>, is “to ___”.",
-            give: "“To give” is <i>dare</i>.",
-            have: "“To have” is <i>habēre</i>."
+            give: "“To give” is <i>dare</i>. Think of English “debt”: <i>dēbēre</i> is about owing.",
+            have: "“To have” is <i>habēre</i>. Think of English “debt”: <i>dēbēre</i> is about owing."
           },
           clues: [
             { say: "A verb in <b>-re</b> is “to ___”.", eliminates: "i" },
             { say: "“To give” is <i>dare</i>.", eliminates: "give" }
           ],
-          why: "<b>dēbēre</b>: “to owe; ought, must”, the second principal part. The first, <i>dēbeō</i>, is “I owe, I ought”." },
+          why: "Read the ending: <b>-re</b> is the “to” form, the second principal part. So <b>dēbēre</b> is “to owe; ought, must”, and <i>dēbeō</i> is “I owe, I ought”." },
         { id: "c6-fmockb-6", type: "choice", shuffle: true,
           prompt: "What does <i>vester, vestra, vestrum</i> mean?",
           options: says([["yours", "your, yours (of you all)"], ["ours", "our, ours"], ["mine", "my, mine"], ["free", "free"]]), answer: "yours",
           whyNot: {
-            ours: "“Our, ours” is <i>noster, nostra, nostrum</i>.",
-            mine: "“My, mine” is <i>meus, mea, meum</i>.",
-            free: "“Free” is <i>līber, lībera, līberum</i>."
+            ours: "“Our, ours” is <i>noster, nostra, nostrum</i>. <i>Vester</i> is its partner, for “you (pl.)”.",
+            mine: "“My, mine” is <i>meus, mea, meum</i>: it belongs to “I”. <i>Vester</i> belongs to “you (pl.)”.",
+            free: "“Free” is <i>līber, lībera, līberum</i>. <i>Vester</i> tells whose: it belongs to “you (pl.)”."
           },
           clues: [
             { say: "“Free” is <i>līber</i>.", eliminates: "free" },
             { say: "“Our” is <i>noster</i>: vester is its partner.", eliminates: "ours" }
           ],
-          why: "<b>vester, vestra, vestrum</b>: “your, yours”, when “you” is more than one person, a word of chapter 6. For one person it is <i>tuus</i>." },
+          why: "Ask whose. <i>Noster</i> is “our”, and its partner <b>vester, vestra, vestrum</b> is “your, yours”, when “you” is more than one. For one person it is <i>tuus</i>." },
         { id: "c6-fmockb-7", type: "choice", shuffle: true,
           prompt: "Which is “a student” who is a girl, with its gender?",
           options: forms(["discipula, discipulae, f.", "discipulus, discipulī, m.", "discipula, discipulī, f.", "discipula, discipulae, m."]), answer: "discipula, discipulae, f.",
           whyNot: {
-            "discipulus, discipulī, m.": "<i>Discipulus</i> is a student who is a boy. A girl is <i>discipula</i>.",
+            "discipulus, discipulī, m.": "<i>Discipulus</i>, in <b>-us</b>, is a student who is a boy. A girl student is <i>discipula</i>, in -a.",
             "discipula, discipulī, f.": "<i>Discipula</i> goes like <i>puella</i>: its genitive is <i>discipulae</i>.",
             "discipula, discipulae, m.": "A girl student is feminine. Only a few words in -a, like <i>nauta</i> and <i>poēta</i>, are masculine."
           },
@@ -1061,7 +1062,7 @@
             { say: "A girl student: a word in -a, like <i>puella</i>.", eliminates: "discipulus, discipulī, m." },
             { say: "Words in -a take <b>-ae</b> in the genitive.", eliminates: "discipula, discipulī, f." }
           ],
-          why: "<b>discipula, discipulae, f.</b>: a girl student, chapter 6. Beside it stands <i>discipulus, discipulī, m.</i>, a boy student." },
+          why: "A girl student takes the word in -a, and it goes like <i>puella</i>: genitive in <b>-ae</b>, feminine. So <b>discipula, discipulae, f.</b>" },
 
         /* part 3: charts and endings (six questions, 1 point each; the two charts are the verb drill's) */
         {
@@ -1248,41 +1249,41 @@
           prompt: "In the chart of <i>fortūna bona</i>, “good fortune”, which is the dative and ablative plural?",
           options: forms(["fortūnīs bonīs", "fortūnās bonās", "fortūnārum bonārum", "fortūnae bonae"]), answer: "fortūnīs bonīs",
           whyNot: {
-            "fortūnās bonās": "<i>Fortūnās bonās</i> is the accusative plural, an object.",
-            "fortūnārum bonārum": "<i>Fortūnārum bonārum</i> is the genitive plural, “of good fortunes”.",
-            "fortūnae bonae": "<i>Fortūnae bonae</i> is one fortune, “of” or “to good fortune”, or the nominative plural. The dative and ablative plural end in <b>-īs</b>."
+            "fortūnās bonās": "<i>Fortūnās bonās</i>, in <b>-ās</b>, is the accusative plural: the direct object. The prompt asks for the dative and ablative.",
+            "fortūnārum bonārum": "<i>Fortūnārum bonārum</i>, in <b>-ārum</b>, is the genitive plural, “of good fortunes”. The prompt asks for the dative and ablative.",
+            "fortūnae bonae": "<i>Fortūnae bonae</i> is “of” or “to good fortune”, or the nominative plural. Dative and ablative plural end in <b>-īs</b>."
           },
           clues: [
             { say: "<b>-ārum</b> is the genitive plural: “of”.", eliminates: "fortūnārum bonārum" },
             { say: "<b>-ās</b> is the accusative plural: an object.", eliminates: "fortūnās bonās" }
           ],
-          why: "<b>fortūnīs bonīs</b>: the first declension’s dative and ablative plural are the same, <b>-īs</b>, and the describing word matches." },
+          why: "Find the ending the two cases share. In the first declension the dative and ablative plural both end in <b>-īs</b>, and the describing word matches: <b>fortūnīs bonīs</b>." },
         { id: "c6-fmockb-11", type: "choice", shuffle: true,
           prompt: "Which is “of the old poet”?",
           options: forms(["poētae antīquī", "poētae antīquae", "poētī antīquī", "poētārum antīquōrum"]), answer: "poētae antīquī",
           whyNot: {
-            "poētae antīquae": "<i>Poēta</i> ends in -a, but a poet here is a man: his describing word takes the masculine, <i>antīquī</i>. Partners agree, but they do not copy.",
-            "poētī antīquī": "<i>Poēta</i> keeps its own first declension endings: its genitive is <i>poētae</i>.",
-            "poētārum antīquōrum": "<i>Poētārum antīquōrum</i> is “of the old poets”: more than one."
+            "poētae antīquae": "<i>Poēta</i> ends in -a, but a poet here is a man, so his describing word is masculine: <i>antīquī</i>. It matches the gender, not the letters.",
+            "poētī antīquī": "<i>Poētī</i> borrows the second declension’s <b>-ī</b>. <i>Poēta</i> keeps its own first declension: its genitive is <i>poētae</i>.",
+            "poētārum antīquōrum": "<i>Poētārum antīquōrum</i>, in <b>-ārum</b> and <b>-ōrum</b>, is “of the old poets”: more than one. The prompt has one poet."
           },
           clues: [
             { say: "One poet: not the plural <b>-ārum</b>.", eliminates: "poētārum antīquōrum" },
             { say: "<i>Poēta</i> keeps the endings of its own declension, the first.", eliminates: "poētī antīquī" }
           ],
-          why: "<b>poētae antīquī</b>: genitive singular. <i>Poēta</i> takes the first declension’s <b>-ae</b>, and <i>antīquus</i> its masculine <b>-ī</b>: the poet is a man." },
+          why: "“Of” asks for the genitive singular. Each word keeps its own declension: <i>poēta</i> takes <b>-ae</b>, and masculine <i>antīquus</i> takes <b>-ī</b>: <b>poētae antīquī</b>." },
         { id: "c6-fmockb-12", type: "choice", shuffle: true,
           prompt: "Which is “many gifts” as a subject (the nominative plural)?",
           options: forms(["dōna multa", "dōnī multī", "dōna multae", "dōnum multum"]), answer: "dōna multa",
           whyNot: {
             "dōnī multī": "<i>Dōnum</i> is neuter, and a neuter plural subject ends in <b>-a</b>, not <b>-ī</b>.",
             "dōna multae": "<i>Dōna</i> is neuter, so its describing word is neuter too: <i>multa</i>.",
-            "dōnum multum": "<i>Dōnum</i> is one gift. The plural of a neuter ends in <b>-a</b>."
+            "dōnum multum": "<i>Dōnum multum</i> is one gift, singular. “Many gifts” is more than one, and a neuter plural ends in <b>-a</b>."
           },
           clues: [
             { say: "“Many gifts” is more than one.", eliminates: "dōnum multum" },
             { say: "A neuter’s nominative plural ends in <b>-a</b>, never <b>-ī</b>.", eliminates: "dōnī multī" }
           ],
-          why: "<b>dōna multa</b>: a neuter plural, nominative (and accusative) in <b>-a</b>. The describing word is neuter plural too." },
+          why: "“Many gifts” is a plural subject. A neuter plural subject ends in <b>-a</b>, and its describing word matches it: <b>dōna multa</b>." },
         { id: "c6-fmockb-13", type: "choice", shuffle: true,
           prompt: "You greet one good friend: “Hello, good friend!” Which fills the gap? <i>Salvē, ___!</i>",
           options: forms(["bone amīce", "bonus amīcus", "bone amīcus", "bonī amīcī"]), answer: "bone amīce",
@@ -1295,7 +1296,7 @@
             { say: "Greeting someone takes the vocative, not the nominative.", eliminates: "bonus amīcus" },
             { say: "In the vocative, <b>-us</b> becomes <b>-e</b> in both words.", eliminates: "bone amīcus" }
           ],
-          why: "<b>bone amīce</b>: the vocative singular. Words in <b>-us</b> end in <b>-e</b>: <i>bonus</i> becomes <i>bone</i>, and <i>amīcus</i> becomes <i>amīce</i>." },
+          why: "Greeting one person takes the vocative. Most words in <b>-us</b> end in <b>-e</b> there (not <i>meus</i> or a noun in -ius): <b>bone amīce</b>." },
 
         /* part 4: the future and the imperfect (four questions, 1 point each; the verb drill's) */
         {

@@ -33,6 +33,7 @@
  * the verbs of chapters 1 to 3, and the greetings salvē, salvēte and valē.
  * A word's tag: "describes X" (a describing word and its noun X), "renames X" (an appositive and the noun X
  * it renames), "after in" / "after dē" / "after sine" (an ablative after its preposition).
+ * (2.13.1) The alibis (whyNot) and case notes (why) teach the step and the rule, not the answer alone.
  */
 (function (root) {
   "use strict";
@@ -140,7 +141,7 @@
             { say: "Who does the loving? The farmer, <i>agricola</i>. The fields <b>get</b> the love, so they cannot be the subject form, <i>agrī</i>.", eliminates: "agrī" },
             { say: "<i>Agrōrum</i> means “of the fields”, and nobody owns anything here. One field would be <i>agrum</i>. For many, <b>-um</b> turns into <b>-ōs</b>.", eliminates: "agrōrum" }
           ],
-          why: "The fields get the loving, so they are the direct object: accusative plural <b>agrōs</b>. <i>Ager</i> drops its e: <i>agrum</i>, <i>agrōs</i>." },
+          why: "Ask what the farmer loves: the fields. It gets the action, so accusative. On these masculine nouns more than one takes <b>-ōs</b>. <i>Ager</i> drops its e: <b>agrōs</b>." },
         { id: "c3-end-2", type: "choice", shuffle: true, gap: true,
           prompt: "How do you say “the money <b>of the boys</b>”?",
           words: [n("pecūnia", null, "pecūnia"), T(n("puerōrum", "gen", "puer"))],
@@ -148,14 +149,14 @@
           options: forms(["puerōrum", "puerōs", "puerīs", "puerī"]), answer: "puerōrum",
           whyNot: {
             "puerōs": "<i>Puerōs</i> is accusative plural: boys who <b>get the action</b> of a verb. There is no action here. The money belongs to the boys.",
-            "puerīs": "<i>Puerīs</i> means “<b>to</b> the boys”. Nothing is given here. You need “<b>of</b> the boys”.",
+            "puerīs": "<i>Puerīs</i> ends in <b>-īs</b>: “to the boys” or “by, with, from the boys”. Nothing is given, and the money belongs to the boys.",
             "puerī": "<i>Puerī</i> can mean “of the boy”, just <b>one</b> boy, or “the boys” as subject. For “of the boys” the ending grows to <b>-ōrum</b>."
           },
           clues: [
             { say: "<i>Puerīs</i> means “to the boys”, and nothing is given here. You need “<b>of</b>”: whose money is it?", eliminates: "puerīs" },
             { say: "<b>-ōs</b> is the direct object’s ending, and nothing gets an action here. Look for the longest ending in the chart.", eliminates: "puerōs" }
           ],
-          why: "<b>puerōrum</b> is genitive plural. “Of” means whose, and whose means genitive. “Boys” is plural, so the ending is <b>-ōrum</b>, the twin of <b>-ārum</b>." },
+          why: "Ask whose money it is: the boys’. After “of” comes the genitive, and the genitive plural is the long <b>-ōrum</b>, twin of -ārum: <b>puerōrum</b>, “of the boys”." },
         { id: "c3-end-3", type: "choice", shuffle: true, gap: true,
           prompt: "“<u>The boys</u> praise the farmer.” Which form is “the boys”?",
           words: [T(n("Puerī", "nom", "puer")), n("agricolam", "acc", "agricola"), P(v("laudant", "laudō", "(they) praise"), ".")],
@@ -170,7 +171,7 @@
             { say: "Look at the verb: lauda<b>nt</b>. More than one is praising, so one boy, <i>puer</i>, is not enough.", eliminates: "puer" },
             { say: "<b>-ōs</b> is for boys who <b>get</b> the action. These boys are <b>doing</b> it, so they need the nominative plural.", eliminates: "puerōs" }
           ],
-          why: "Here the boys DO the praising, so they are the subject: nominative plural <b>puerī</b>. The farmer, <i>agricolam</i>, gets the praise." },
+          why: "Find the verb: <i>laudant</i> ends in -nt, more than one doer. The boys do the praising, so they are the subject, nominative plural: <b>puerī</b>, “the boys”." },
         { id: "c3-end-4", type: "choice", shuffle: true, gap: true,
           prompt: "“The poet gives a rose <u>to the friend</u>.” Which form?",
           words: [n("Poēta", "nom", "poēta"), T(n("amīcō", "dat", "amīcus")), n("rosam", "acc", "rosa"), P(v("dat", "dō", "gives"), ".")],
@@ -178,14 +179,14 @@
           options: forms(["amīcō", "amīcum", "amīcī", "amīcīs"]), answer: "amīcō",
           whyNot: {
             "amīcum": "<i>Amīcum</i> would make the friend the thing that <b>gets given</b>! What gets given here is the rose, <i>rosam</i>. The friend receives it.",
-            "amīcī": "<i>Amīcī</i> means “of the friend”, or “the friends” as subject. A giving verb needs a receiver, and the friend is the one who gets the rose.",
+            "amīcī": "<i>Amīcī</i> means “of the friend”, or “the friends” as subject. The friend here receives the rose, and one friend takes <b>-ō</b>.",
             "amīcīs": "<i>Amīcīs</i> can be dative, but then it means “to the friends”: <b>more than one</b>. For one friend the ending is <b>-ō</b>."
           },
           clues: [
             { say: "The rose gets given: <i>rosam</i>. <b>-um</b> would make the friend the thing being given!", eliminates: "amīcum" },
             { say: "The friend <b>receives</b> the rose, so you need the dative. Just one friend, so not <b>-īs</b>.", eliminates: "amīcīs" }
           ],
-          why: "The friend receives the rose, so it is dative singular: <b>amīcō</b>. (<i>Amīcō</i> is also the ablative singular: one form, two cases.)" },
+          why: "<i>Dat</i> is a giving verb, so ask who receives the rose: the friend. The receiver goes in the dative, and one friend takes <b>-ō</b>: <b>amīcō</b>, “to the friend”." },
         { id: "c3-end-5", type: "choice", shuffle: true, gap: true,
           prompt: "“The farmer has a big <u>field</u>.” Which form is “field”?",
           words: [n("Agricola", "nom", "agricola"), n("magnum", "acc", "magnus", { tag: "describes agrum" }), T(n("agrum", "acc", "ager")), P(v("habet", "habeō", "has"), ".")],
@@ -200,22 +201,22 @@
             { say: "<i>Ager</i> is the dictionary form, the subject form. The one who has the field is the farmer, <i>agricola</i>.", eliminates: "ager" },
             { say: "“Field” is singular: just one. And its describing word, <i>magnum</i>, ends in <b>-um</b>.", eliminates: "agrōs" }
           ],
-          why: "The field is what the farmer has: direct object, singular, so accusative <b>agrum</b>. <i>Ager</i> drops its e, and <i>magnum</i> wears the same ending." },
+          why: "Ask what the farmer has: one field. It gets the action, so accusative. On these masculine nouns one takes <b>-um</b>. <i>Ager</i> drops its e: <b>agrum</b>, and <i>magnum</i> matches it." },
         { id: "c3-end-6", type: "choice", shuffle: true, gap: true,
           prompt: "“The poet praises the <u>great</u> farmers.” Which form is “great”?",
           words: [n("Poēta", "nom", "poēta"), T(n("magnōs", "acc", "magnus", { tag: "describes agricolās" })), n("agricolās", "acc", "agricola"), P(v("laudat", "laudō", "praises"), ".")],
           translation: "The poet praises the <b>great</b> farmers.",
           options: forms(["magnōs", "magnās", "magnī", "magnōrum"]), answer: "magnōs",
           whyNot: {
-            "magnās": "<i>Magnās</i> is feminine. In Rome, farmers were men, so it takes the masculine <b>-ōs</b>.",
-            "magnī": "<i>Magnī</i> would go with farmers who <b>do</b> something. These farmers get the praise.",
+            "magnās": "<i>Magnās</i> ends in <b>-ās</b>, like <i>rosās</i>: it is feminine. In Rome, farmers were men, so the describing word is masculine: <b>-ōs</b>.",
+            "magnī": "<i>Magnī</i> would go with farmers who <b>do</b> something, the subject. These farmers get the praise, so the describing word is accusative too.",
             "magnōrum": "<i>Magnōrum</i> means “of the great …s”. Nobody owns anything here. The farmers get the praise."
           },
           clues: [
             { say: "The farmers <b>get</b> the praise, so the describing word must be accusative too. <b>-ī</b> is not an accusative ending.", eliminates: "magnī" },
             { say: "<i>Agricola</i> goes like <i>porta</i>, but in Rome, farmers were men. A <b>masculine</b> describing word does not end in <b>-ās</b>.", eliminates: "magnās" }
           ],
-          why: "A describing word takes the gender, case and number of its noun, but not always the same ending. <i>Agricolās</i> is masculine, accusative and plural, so it takes <b>magnōs</b>: <i>magnōs agricolās</i>." },
+          why: "Find its noun: <i>agricolās</i>, masculine, accusative, plural. A describing word copies its noun’s gender, case and number, but not always its ending: <b>magnōs</b>, “great”." },
         { id: "c3-end-7", type: "choice", shuffle: true,
           prompt: "Which one is <b>genitive plural</b>?",
           options: forms(["virōrum", "virōs", "virī", "virīs"]), answer: "virōrum",
@@ -228,7 +229,7 @@
             { say: "<b>-ōs</b> is taken: that is the accusative plural, the direct object.", eliminates: "virōs" },
             { say: "<b>-īs</b> means “to the men” or “by, with, from the men”. Look for the longest ending in the chart.", eliminates: "virīs" }
           ],
-          why: "<b>-ōrum</b> is genitive plural: <b>virōrum</b>, “of the men”. Long ending, lots of owners, like <i>puellārum</i>." },
+          why: "Find the longest ending: <b>-ōrum</b>. It is the genitive plural, “of the …s”, like -ārum in <i>puellārum</i>: <b>virōrum</b>, “of the men”." },
         { id: "c3-end-8", type: "choice", shuffle: true,
           prompt: "Which one is <b>accusative plural</b>?",
           options: forms(["fīliōs", "fīliōrum", "fīliī", "fīlium"]), answer: "fīliōs",
@@ -241,7 +242,7 @@
             { say: "<b>-ōrum</b> is taken: that is the genitive plural, “of the …s”.", eliminates: "fīliōrum" },
             { say: "Accusative singular is <b>-um</b>, and <i>fīlium</i> is just one son. For the plural, <b>-um</b> turns into <b>-ōs</b>.", eliminates: "fīlium" }
           ],
-          why: "<b>-ōs</b> is the accusative plural ending: <i>fīliōs</i>, “sons” as a direct object." },
+          why: "Read the last letters. On these masculine nouns one direct object ends in <b>-um</b>, more than one in <b>-ōs</b>, like <i>-ās</i> in <i>puellās</i>: <b>fīliōs</b>, “sons”." },
         { id: "c3-end-9", type: "choice", shuffle: true,
           prompt: "Which case and number is <i>amīcōs</i>?",
           options: [
@@ -259,7 +260,7 @@
             { say: "The long ending <b>-ōrum</b> is the genitive plural, “of the friends”. This ending is short.", eliminates: "gen" },
             { say: "Friends who do something are <i>amīcī</i>, with <b>-ī</b>. One friend getting the action is <i>amīcum</i>. For many, <b>-um</b> turns into <b>-ōs</b>.", eliminates: "nom" }
           ],
-          why: "<b>-ōs</b> is accusative plural: <i>amīcōs</i>, the friends as direct object. It is the twin of <b>-ās</b> in <i>porta</i>’s chart." },
+          why: "Read the ending: <b>-ōs</b>. In this declension <b>-ōs</b> is always accusative plural, the twin of -ās: <b>amīcōs</b>, the friends as direct object." },
         { id: "c3-end-10", type: "choice", shuffle: true,
           prompt: "Which case and number is <i>puerum</i>?",
           options: [
@@ -270,14 +271,14 @@
           ], answer: "acc",
           whyNot: {
             gen: "The genitive plural is <i>puerōrum</i>, with the long <b>-ōrum</b>. <i>Puerum</i> has just <b>-um</b>.",
-            nom: "The nominative singular is <i>puer</i> itself, the dictionary form. <b>-um</b> is for the boy who gets the action.",
+            nom: "The nominative singular is <i>puer</i>, the dictionary form. <b>-um</b> is for the boy who gets the action.",
             dat: "The dative singular is <i>puerō</i>, “to the boy”. <b>-um</b> is for the boy who gets the action."
           },
           clues: [
             { say: "Count the letters of the ending: <b>-um</b> is short. The genitive plural has the long one, <b>-ōrum</b>.", eliminates: "gen" },
             { say: "“To the boy” would end in <b>-ō</b>. Think of <i>puellam</i>: the m marks the one who gets the action.", eliminates: "dat" }
           ],
-          why: "<b>-um</b> is accusative singular: <i>puerum</i>, the boy as direct object. <b>-am</b> does the same job in <i>puellam</i>." }
+          why: "Read the ending: <b>-um</b>. On these masculine nouns it is accusative singular, like -am in <i>puellam</i>: the direct object." }
       ]
     },
 
@@ -365,7 +366,7 @@
           translation: "The woman gives a rose <b>to the boy</b>.",
           options: lookO(), answer: "dat",
           whyNot: {
-            abl: "<b>-ō</b> can be ablative too: same ending. But there is no <i>in</i>, <i>dē</i> or <i>sine</i> here, and a giving verb needs a receiver. The boy gets the rose.",
+            abl: "<b>-ō</b> can be ablative too. But there is no <i>in</i>, <i>dē</i> or <i>sine</i>, and a giving verb needs a receiver: the boy.",
             acc: "What gets given is the rose, <i>rosam</i>. A boy who gets the action would be <i>puerum</i>, with <b>-um</b>.",
             gen: "“Of the boy” would be <i>puerī</i>, with <b>-ī</b>. And then the rose would have no receiver."
           },
@@ -373,13 +374,13 @@
             { say: "<b>Dat</b> is a giving verb, and giving needs a receiver. There is no <i>in</i>, <i>dē</i> or <i>sine</i> in front of <i>puerō</i>.", eliminates: "abl" },
             { say: "The rose, <i>rosam</i>, gets given. A boy who gets the action ends in <b>-um</b>.", eliminates: "acc" }
           ],
-          why: "<i>Dat</i> means “gives”, and giving needs a receiver. The woman gives, the rose is given, and <b>puerō</b> receives it: dative." },
+          why: "Find the verb: <i>dat</i>, “gives”. A giving verb needs a receiver, in the dative. The rose is given, and <b>puerō</b> receives it: “to the boy”." },
         { id: "c3-look-3", type: "sentence", shuffle: false, prompt: lookPrompt("-īs"),
           words: [n("Poēta", "nom", "poēta"), T(n("virīs", "dat", "vir")), n("Rōmānīs", "dat", "Rōmānus", { tag: "describes virīs" }), n("rosās", "acc", "rosa"), P(v("dat", "dō", "gives"), ".")],
           translation: "The poet gives roses <b>to the Roman men</b>.",
           options: lookIS(), answer: "dat",
           whyNot: {
-            abl: "<b>-īs</b> is the ablative plural too: same ending. But no <i>in</i>, <i>dē</i> or <i>sine</i> comes before it, and <i>dat</i> needs a receiver: the men get the roses.",
+            abl: "<b>-īs</b> can be ablative too. But no <i>in</i>, <i>dē</i> or <i>sine</i> comes before it, and <i>dat</i> needs a receiver: the men.",
             acc: "What gets given is the roses, <i>rosās</i>. Men who get the action would be <i>virōs</i>, with <b>-ōs</b>.",
             gen: "“Of the men” would be <i>virōrum</i>, with the long ending <b>-ōrum</b>. <b>-īs</b> is never genitive."
           },
@@ -387,7 +388,7 @@
             { say: "No <i>in</i>, <i>dē</i> or <i>sine</i> here, and <b>dat</b> is a giving verb. Giving needs a receiver.", eliminates: "abl" },
             { say: "“Of the men” has the longest ending in the chart, <b>-ōrum</b>. This one is short.", eliminates: "gen" }
           ],
-          why: "The poet gives, the roses are given, and <b>virīs</b> receives them: dative plural. <i>Rōmānīs</i> describes the men with the same ending." },
+          why: "<i>Dat</i> is a giving verb, so find the receiver: it is dative. The roses are given, and <b>virīs</b> receives them: dative plural, “to the men”." },
         { id: "c3-look-4", type: "sentence", shuffle: false, prompt: lookPrompt("-ī"),
           words: [n("Īra", "nom", "īra"), T(n("virī", "gen", "vir")), n("puerōs", "acc", "puer"), P(v("terret", "terreō", "frightens"), ".")],
           translation: "The anger <b>of the man</b> frightens the boys.",
@@ -401,7 +402,7 @@
             { say: "The verb is <b>terret</b>: it ends in -t, so only <b>one</b> thing frightens. That is <i>Īra</i>, at the front.", eliminates: "nom" },
             { say: "The boys, <i>puerōs</i>, are the direct object. <b>-ī</b> is never accusative.", eliminates: "acc" }
           ],
-          why: "<i>Terret</i> is singular, so there is one doer: <i>Īra</i>. The boys get frightened. So <b>virī</b> tells WHOSE anger: genitive, “of the man”." },
+          why: "Find the verb: <i>terret</i> has one doer, <i>Īra</i>. The boys get frightened. With those jobs taken, the <b>-ī</b> word tells whose: <b>virī</b>, “of the man”." },
         { id: "c3-look-5", type: "sentence", shuffle: false, prompt: lookPrompt("-ō"),
           words: [n("Vir", "nom", "vir"), IN(), T(n("agrō", "abl", "ager", { tag: "after in" })), n("rosās", "acc", "rosa"), P(v("videt", "videō", "sees"), ".")],
           translation: "The man sees roses in <b>the field</b>.",
@@ -415,7 +416,7 @@
             { say: "The verb is <b>videt</b>, “sees”. Seeing is not giving, so nobody receives anything.", eliminates: "dat" },
             { say: "The roses, <i>rosās</i>, get seen. Now look at the little word before <i>agrō</i>: <b>in</b>.", eliminates: "acc" }
           ],
-          why: "<i>In</i>, “in” or “on”, takes the ablative: <b>agrō</b>. Where does the man see the roses? In the field." },
+          why: "Look at the little word in front: <i>in</i>. <i>In</i>, “in” or “on”, takes the ablative: <b>agrō</b>. Where does the man see the roses? In the field." },
         { id: "c3-look-6", type: "sentence", shuffle: false, prompt: lookPrompt("-īs"),
           words: [n("Vir", "nom", "vir"), n("avārus", "nom", "avārus", { tag: "describes vir" }), SINE(), T(n("amīcīs", "abl", "amīcus", { tag: "after sine" })), P(v("errat", "errō", "wanders"), ".")],
           translation: "The greedy man wanders without <b>friends</b>.",
@@ -429,7 +430,7 @@
             { say: "The verb is <b>errat</b>, “wanders”. Nothing is given, so nobody receives.", eliminates: "dat" },
             { say: "The genitive plural has the long ending, <b>-ōrum</b>. And look at the word before <i>amīcīs</i>: <b>sine</b>.", eliminates: "gen" }
           ],
-          why: "<i>Sine</i>, “without”, always takes the ablative: <b>amīcīs</b>, ablative plural. Without whom does the greedy man wander? Without friends." },
+          why: "Look at the little word in front: <i>sine</i>, “without”. <i>Sine</i> always takes the ablative: <b>amīcīs</b>, ablative plural, “friends”." },
         { id: "c3-look-7", type: "sentence", shuffle: false, prompt: lookPrompt("-ī"),
           words: [n("Vītam", "acc", "vīta"), T(n("puerī", "gen", "puer")), P(v("servāmus", "servō", "we save"), ".")],
           translation: "We save the life <b>of the boy</b>.",
@@ -443,7 +444,7 @@
             { say: "The verb is <b>servāmus</b>, “we save”. The ending -mus means <b>we</b> do it, so no noun here is the doer.", eliminates: "nom" },
             { say: "We save the life, <i>vītam</i>. <b>-ī</b> is never accusative. The life <b>of</b> whom?", eliminates: "acc" }
           ],
-          why: "<i>Servāmus</i> means “we save”, so “we” are the doers. <i>Vītam</i> gets the action. <b>Puerī</b> tells whose life: genitive, “of the boy”." },
+          why: "Find the verb: <i>servāmus</i>, “we save”, so we are the doers. <i>Vītam</i> gets the action. The <b>-ī</b> word left tells whose: <b>puerī</b>, “of the boy”." },
         { id: "c3-look-8", type: "sentence", shuffle: false, prompt: lookPrompt("-ō"),
           words: [n("Poēta", "nom", "poēta"), DE(), T(n("populō", "abl", "populus", { tag: "after dē" })), n("Rōmānō", "abl", "Rōmānus", { tag: "describes populō" }), P(v("cōgitat", "cōgitō", "thinks"), ".")],
           translation: "The poet thinks about <b>the Roman people</b>.",
@@ -457,7 +458,7 @@
             { say: "The verb is <b>cōgitat</b>, “thinks”. Thinking is not giving, so nobody receives.", eliminates: "dat" },
             { say: "“Of the people” would end in <b>-ī</b>. Look at the little word in front: <b>dē</b>, “about”.", eliminates: "gen" }
           ],
-          why: "<i>Dē</i>, “about”, takes the ablative: <b>populō</b>, with <i>Rōmānō</i> describing it. What does the poet think about? The Roman people." },
+          why: "Look at the little word in front: <i>dē</i>, “about”. <i>Dē</i> takes the ablative: <b>populō</b>, with <i>Rōmānō</i> describing it. The poet thinks about the people." },
         { id: "c3-look-9", type: "sentence", shuffle: false, prompt: lookPrompt("-īs"),
           words: [n("Agricola", "nom", "agricola"), T(n("nautīs", "dat", "nauta")), n("pecūniam", "acc", "pecūnia"), P(v("dat", "dō", "gives"), ".")],
           translation: "The farmer gives money <b>to the sailors</b>.",
@@ -471,7 +472,7 @@
             { say: "<b>Dat</b> is a giving verb, and giving needs a receiver. No <i>in</i>, <i>dē</i> or <i>sine</i> here.", eliminates: "abl" },
             { say: "The money, <i>pecūniam</i>, gets given. Sailors who get the action end in <b>-ās</b>.", eliminates: "acc" }
           ],
-          why: "The farmer gives, the money is given, and <b>nautīs</b> receives it: dative plural. <b>-īs</b> is the same in both declensions: <i>nautīs</i>, <i>amīcīs</i>." },
+          why: "<i>Dat</i> is a giving verb, so find the receiver: it is dative. The money is given, and <b>nautīs</b> receives it. <b>-īs</b> is the same in both declensions." },
         { id: "c3-look-10", type: "sentence", shuffle: false, prompt: lookPrompt("-ī"),
           words: [n("Paucī", "nom", "paucī", { tag: "describes virī" }), T(n("virī", "nom", "vir")), n("sapientiam", "acc", "sapientia"), P(v("habent", "habeō", "(they) have"), ".")],
           translation: "Few <b>men</b> have wisdom.",
@@ -523,15 +524,15 @@
           translation: "Hello, <b>friend</b>!",
           options: forms(["amīce", "amīcus", "amīcī", "amīcum"]), answer: "amīce",
           whyNot: {
-            "amīcus": "<i>Amīcus</i> is the subject form, the dictionary word. In chapter 2 the vocative looked just like it, but a noun in <b>-us</b> changes when you call it: <b>-e</b>.",
-            "amīcī": "<i>Amīcī</i> would call <b>more than one</b> friend: “Hello, friends!” Here you greet just one.",
+            "amīcus": "<i>Amīcus</i> is the subject form. In chapter 2 the vocative looked like it, but this <b>-us</b> noun calls with <b>-e</b>.",
+            "amīcī": "<i>Amīcī</i> would call <b>more than one</b> friend: “Hello, friends!” <i>Salvē</i>, not <i>Salvēte</i>, greets just one.",
             "amīcum": "<i>Amīcum</i> is for a friend who <b>gets the action</b> of a verb. <i>Salvē</i> is only a greeting, so nothing gets an action."
           },
           clues: [
             { say: "<i>Salvē</i> just means “hello”. Nothing gets an action, so not the <b>-um</b> form.", eliminates: "amīcum" },
             { say: "You greet just <b>one</b> friend: <i>Salvē</i>, not <i>Salvēte</i>.", eliminates: "amīcī" }
           ],
-          why: "You are talking straight to your friend: vocative. A noun in <b>-us</b> calls with <b>-e</b>: <b>amīce</b>!" },
+          why: "You are talking straight to your friend: vocative. Most nouns in <b>-us</b> call with <b>-e</b>: <b>amīce</b>!" },
         { id: "c3-call-2", type: "choice", shuffle: true, gap: true,
           prompt: "“Goodbye, <u>son</u>!” Which form is “son”?",
           words: [P(v("Valē", "valeō", "goodbye! (be well)"), ","), P(T(n("fīlī", "voc", "fīlius")), "!")],
@@ -553,7 +554,7 @@
           translation: "What do you see, <b>boy</b>?",
           options: forms(["puer", "puerī", "puerum", "puerō"]), answer: "puer",
           whyNot: {
-            "puerī": "<i>Puerī</i> would call <b>more than one</b> boy: “boys”. <i>Vidēs</i> ends in -s: “you”, just one person.",
+            "puerī": "<i>Puerī</i> would call <b>more than one</b> boy: “boys”. <i>Vidēs</i> ends in -s: “you (sg.)”, just one person.",
             "puerum": "<i>Puerum</i> is for a boy who <b>gets the action</b>. What gets seen here is <i>quid</i>, “what”. The boy is the one being asked.",
             "puerō": "<i>Puerō</i> means “to the boy”, or “by, with, from the boy”. Nobody gives the boy anything. He is the one being asked."
           },
@@ -595,7 +596,7 @@
           translation: "Hello, <b>boys</b>!",
           options: jobs(["voc", "nom", "gen", "acc"]), answer: "voc",
           whyNot: {
-            nom: "A subject <b>does</b> the action of a verb. The boys do nothing here: they are being greeted. (The vocative plural looks just like the nominative plural.)",
+            nom: "A subject <b>does</b> the action. The boys do nothing: they are greeted. The vocative plural looks just like the nominative plural.",
             gen: "Possession would make <i>puerī</i> “of the boy”: one boy who <b>owns</b> something. There is nothing here to own: just a greeting and the boys.",
             acc: "A direct object <b>gets the action</b> of a verb, and boys who did would be <i>puerōs</i>. <i>Salvēte</i> is only a greeting."
           },
@@ -609,7 +610,7 @@
           translation: "We praise the poet, <b>a great man</b>.",
           options: jobs(["app", "acc", "nom", "dat"]), answer: "app",
           whyNot: {
-            acc: "What we praise is the poet, <i>poētam</i>: that is the direct object. <i>Virum</i> is the same man named again, so it renames <i>poētam</i> in the same case.",
+            acc: "We praise the poet, <i>poētam</i>: the direct object. <i>Virum</i> is the same man named again, in the same case.",
             nom: "The doers are “we”: the ending <b>-mus</b> of <i>laudāmus</i> says so. And a subject would be <i>vir</i>, not <i>virum</i>.",
             dat: "“To the man” would be <i>virō</i>, and praising is not giving, so nobody receives."
           },
@@ -624,7 +625,7 @@
           options: jobs(["voc", "gen", "nom", "acc"]), answer: "voc",
           whyNot: {
             gen: "“Of the son” would be <i>fīliī</i>, ending in two i’s. <i>Fīlī</i>, ending in one long ī, is how you call a son.",
-            nom: "The subject is hidden in the verb: the <b>-s</b> of <i>habēs</i> means “you”. A son named as the subject would be <i>fīlius</i>. <i>Fīlī</i> is the one being asked.",
+            nom: "The subject hides in the verb: the <b>-s</b> of <i>habēs</i> means “you (sg.)”. A son as subject would be <i>fīlius</i>.",
             acc: "What gets had is <i>quid</i>, “what”. A son who gets the action would be <i>fīlium</i>."
           },
           clues: [
@@ -721,7 +722,7 @@
           translation: "The farmer gives a field <b>to my friend</b>.",
           options: jobs(["dat", "abl", "acc", "nom"]), answer: "dat",
           whyNot: {
-            abl: "<b>-ō</b> can be ablative too: same ending. But there is no <i>in</i>, <i>dē</i> or <i>sine</i> here, and a giving verb needs a receiver: my friend gets the field.",
+            abl: "<b>-ō</b> can be ablative too. But no <i>in</i>, <i>dē</i> or <i>sine</i> comes before it, and <i>dat</i> needs a receiver: my friend.",
             acc: "What gets given is the field, <i>agrum</i>, with its <b>-um</b>. A friend who gets the action would be <i>amīcum</i>.",
             nom: "The giver is the farmer, <i>agricola</i>: <i>dat</i> has one doer. A friend who does something would be <i>amīcus</i>."
           },
@@ -729,13 +730,13 @@
             { say: "<b>Dat</b> is a giving verb, and there is no <i>in</i>, <i>dē</i> or <i>sine</i> in front of <i>amīcō</i>.", eliminates: "abl" },
             { say: "The field, <i>agrum</i>, gets given: <b>-um</b>. Who gets the field?", eliminates: "acc" }
           ],
-          why: "The farmer gives, the field is given, and <b>amīcō</b> receives it: dative, the indirect object. <i>Meō</i> describes it with the same ending." },
+          why: "Find the verb: <i>dat</i>, a giving verb. Its receiver goes in the dative: <b>amīcō</b>, “to my friend”, the indirect object. <i>Meō</i> matches it." },
         { id: "c3-fin-4", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [QUID(), P(v("cōgitās", "cōgitō", "you think"), ","), P(T(n("amīce", "voc", "amīcus")), "?")],
           translation: "What are you thinking, <b>friend</b>?",
           options: jobs(["voc", "nom", "acc", "gen"]), answer: "voc",
           whyNot: {
-            nom: "The subject is hidden in the verb: the <b>-s</b> of <i>cōgitās</i> means “you”. A friend named as the subject would be <i>amīcus</i>.",
+            nom: "The subject is hidden in the verb: the <b>-s</b> of <i>cōgitās</i> means “you (sg.)”. A friend named as the subject would be <i>amīcus</i>.",
             acc: "What gets thought is <i>quid</i>, “what”. A friend who gets the action would be <i>amīcum</i>.",
             gen: "“Of the friend” would be <i>amīcī</i>. The ending <b>-e</b> turns up in only one row of the chart: the vocative."
           },
@@ -757,7 +758,7 @@
             { say: "The verb is <b>laudat</b>: one doer, and that is <i>Fēmina</i>, at the front.", eliminates: "nom" },
             { say: "Praising is not giving, so nobody receives. Ask instead: <b>whose</b> daughter?", eliminates: "dat" }
           ],
-          why: "An old suspect: the sneaky <b>-ae</b> of chapter 2! <i>Laudat</i> has one doer, <i>Fēmina</i>. Praising has no receiver. So <b>agricolae</b> tells whose daughter: genitive." },
+          why: "<b>-ae</b> can be genitive or dative singular, or nominative plural. <i>Laudat</i> has one doer, <i>Fēmina</i>, and nobody receives: <b>agricolae</b> is genitive." },
         { id: "c3-fin-6", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [DE(true), T(n("sapientiā", "abl", "sapientia", { tag: "after dē" })), x("hodiē", "hodiē", "today"), P(v("cōgitāmus", "cōgitō", "we think"), ".")],
           translation: "Today we think about <b>wisdom</b>.",
@@ -771,7 +772,7 @@
             { say: "Look at the ending: a long <b>-ā</b>, with the line on top. A direct object would end in -am.", eliminates: "acc" },
             { say: "Thinking is not giving, so nobody receives. Now look at the little word in front: <b>Dē</b>, “about”.", eliminates: "dat" }
           ],
-          why: "<i>Dē</i>, “about”, takes the ablative: <b>sapientiā</b>, with a long -ā. What do we think about today? Wisdom." },
+          why: "Look at the little word in front: <i>Dē</i>, “about”. <i>Dē</i> takes the ablative, here with a long <b>-ā</b>: <b>sapientiā</b>. We think about wisdom." },
         { id: "c3-fin-7", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [P(n("Puerum", "acc", "puer"), ","), T(n("fīlium", "app", "fīlius", { tag: "renames puerum" })), P(n("poētae", "gen", "poēta"), ","), P(v("vocāmus", "vocō", "we call"), ".")],
           translation: "We call the boy, <b>the poet’s son</b>.",
@@ -799,7 +800,7 @@
             { say: "The verb is <b>satiat</b>: one doer, and that is <i>Pecūnia</i>, money.", eliminates: "nom" },
             { say: "No commas, and no other noun here is the same person as the man. So nothing is renamed.", eliminates: "app" }
           ],
-          why: "Money does the satisfying, or rather it does not! The greedy man is the one it fails to satisfy: <b>virum</b>, with <b>-um</b>, gets the action. Direct object, accusative." },
+          why: "Find the verb: <i>satiat</i>, one doer, <i>Pecūnia</i>. The man is not satisfied: he gets the action. That is the direct object, accusative: <b>virum</b>." },
         { id: "c3-fin-9", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [IN(true), T(n("agrīs", "abl", "ager", { tag: "after in" })), n("multās", "acc", "multus", { tag: "describes rosās" }), n("rosās", "acc", "rosa"), P(v("vidēmus", "videō", "we see"), ".")],
           translation: "In <b>the fields</b> we see many roses.",
@@ -807,13 +808,13 @@
           whyNot: {
             dat: "<b>-īs</b> can be dative too: same ending. But seeing is not giving, so nobody receives, and <i>In</i> comes right before <i>agrīs</i>.",
             acc: "What we see is the roses, <i>rosās</i>. Fields that get the action would be <i>agrōs</i>.",
-            gen: "“Of the fields” would be <i>agrōrum</i>, with the long ending."
+            gen: "“Of the fields” would be <i>agrōrum</i>, with the long ending. <i>Agrīs</i> ends in <b>-īs</b> and follows <i>In</i>."
           },
           clues: [
             { say: "The verb is <b>vidēmus</b>, “we see”. Seeing is not giving, so nobody receives.", eliminates: "dat" },
             { say: "What do we see? <i>Rosās</i>, with <b>-ās</b>. So the fields do not get the action. Look at the little word in front of <i>agrīs</i>.", eliminates: "acc" }
           ],
-          why: "<i>In</i>, “in” or “on”, takes the ablative: <b>agrīs</b>, ablative plural. Where do we see many roses? In the fields." },
+          why: "Look at the little word in front: <i>In</i>. <i>In</i>, “in” or “on”, takes the ablative: <b>agrīs</b>, ablative plural. We see the roses in the fields." },
         { id: "c3-fin-10", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Fīlia", "nom", "fīlia"), T(n("virī", "gen", "vir")), n("rosās", "acc", "rosa"), P(v("amat", "amō", "loves"), ".")],
           translation: "The daughter <b>of the man</b> loves roses.",
@@ -827,7 +828,7 @@
             { say: "The verb is <b>amat</b>: one doer, and that is <i>Fīlia</i>, at the front.", eliminates: "nom" },
             { say: "The roses, <i>rosās</i>, get the love: <b>-ās</b>. <b>-ī</b> is never accusative.", eliminates: "acc" }
           ],
-          why: "<i>Amat</i> is singular: one doer, <i>Fīlia</i>. The roses get the love. So <b>virī</b> tells WHOSE daughter: genitive, “of the man”." }
+          why: "Find the verb: <i>amat</i> has one doer, <i>Fīlia</i>. The roses get the love. With those jobs taken, the <b>-ī</b> word tells whose: <b>virī</b>, “of the man”." }
       ]
     }
   ];

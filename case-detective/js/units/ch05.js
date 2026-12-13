@@ -44,6 +44,7 @@
  * so a tap on it never tells the tense or the person; its tag, shown after the answer, names the tense.
  * Word: { w, r, lemma, g, t?, after?, tag? } as in data.js. Tags: "describes X", "after in", "after sine",
  * and the tense of a verb that is the question.
+ * (2.13.1) The alibis (whyNot) and case notes (why) teach the step and the rule, not the answer alone.
  */
 (function (root) {
   "use strict";
@@ -188,7 +189,7 @@
             { say: "Look between the stem <i>laudā-</i> and the ending <b>-t</b>. The present has nothing there.", eliminates: "pres" },
             { say: "The letter after the b is an <b>a</b>. Which tense has <b>-bā-</b>?" }
           ],
-          why: "<i>laudā</i> + <b>-bā-</b> + <b>-t</b>: the imperfect. <b>laudābat</b> means “he / she / it was praising” or “used to praise”. Before the <b>-t</b> the a of <b>-bā-</b> is short." },
+          why: "Look between stem and ending: <i>laudā</i> + <b>-bā-</b> + <b>-t</b>. <b>-bā-</b> is the imperfect’s sign: <b>laudābat</b>, “he / she / it was praising” or “used to praise”." },
         { id: "c5-tense-2", type: "choice", shuffle: false,
           prompt: "Which tense is <i>monēbit</i>?",
           options: tenses({ pres: "warns, is warning", impf: "was warning, used to warn", fut: "will warn" }), answer: "fut",
@@ -200,12 +201,12 @@
             { say: "Look between the stem <i>monē-</i> and the ending <b>-t</b>. Something is there, so it is not the present.", eliminates: "pres" },
             { say: "Is the letter after the b an a or an i? <b>-bi-</b> is the sign of one tense only." }
           ],
-          why: "<i>monē</i> + <b>-bi-</b> + <b>-t</b>: the future. <b>monēbit</b> means “he / she / it will warn”. The long ē belongs to the stem <i>monē-</i>, not to the sign." },
+          why: "Look after the stem <i>monē-</i>: <b>-bi-</b>, then <b>-t</b>. <b>-bi-</b> is the future’s sign: <b>monēbit</b>, “he / she / it will warn”. The long ē is the stem’s." },
         { id: "c5-tense-3", type: "choice", shuffle: true,
           prompt: "Put <i>vocat</i> into the <b>future</b>. Keep the person: “he / she / it”.",
           options: forms(["vocābit", "vocābat", "vocābunt", "vocābis"]), answer: "vocābit",
           whyNot: {
-            "vocābat": "<i>Vocābat</i> has <b>-bā-</b>: the imperfect, “he / she / it was calling”.",
+            "vocābat": "<i>Vocābat</i> has <b>-bā-</b>: the imperfect, “he / she / it was calling”. The future needs the sign <b>-bi-</b>.",
             "vocābunt": "<i>Vocābunt</i> is the future, but <b>-nt</b> means “they”. <i>Vocat</i> has one caller: <b>-t</b>.",
             "vocābis": "<i>Vocābis</i> is the future, but <b>-s</b> means “you (sg.)”. Keep the <b>-t</b> of <i>vocat</i>."
           },
@@ -213,12 +214,12 @@
             { say: "The future’s sign is <b>-bi-</b>. <b>-bā-</b> belongs to the imperfect.", eliminates: "vocābat" },
             { say: "Keep the person: <i>vocat</i> ends in <b>-t</b>, so the new form ends in <b>-t</b> too.", eliminates: "vocābunt" }
           ],
-          why: "Same person, new tense: <i>vocat</i>, “he / she / it calls, is calling, does call”, becomes <b>vocābit</b>, “he / she / it will call”: <i>vocā</i> + <b>-bi-</b> + <b>-t</b>." },
+          why: "Keep the ending, add the sign: <i>vocat</i> keeps its <b>-t</b>, “he / she / it”, and takes the future’s <b>-bi-</b> after the stem <i>vocā-</i>: <b>vocābit</b>, “he / she / it will call”." },
         { id: "c5-tense-4", type: "choice", shuffle: true,
           prompt: "Put <i>vident</i> into the <b>imperfect</b>. Keep the person: “they”.",
           options: forms(["vidēbant", "vidēbunt", "vidēbat", "vidēbātis"]), answer: "vidēbant",
           whyNot: {
-            "vidēbunt": "<i>Vidēbunt</i> is the future, “they will see”. <b>-bunt</b> is the future’s <b>-bi-</b> in disguise.",
+            "vidēbunt": "<i>Vidēbunt</i> is the future, “they will see”: its <b>-bu-</b> is the future’s <b>-bi-</b> in disguise. The imperfect’s sign has an <b>a</b>.",
             "vidēbat": "<i>Vidēbat</i> is the imperfect, but <b>-t</b> means one person. <i>Vident</i> has <b>-nt</b>: “they”.",
             "vidēbātis": "<i>Vidēbātis</i> is the imperfect, but <b>-tis</b> means “you (pl.)”. Keep the <b>-nt</b> of <i>vident</i>."
           },
@@ -226,20 +227,20 @@
             { say: "The imperfect’s sign has an <b>a</b>. <b>-bunt</b>, with a u, belongs to the future.", eliminates: "vidēbunt" },
             { say: "Keep the person: <i>vident</i> ends in <b>-nt</b>, “they”.", eliminates: "vidēbat" }
           ],
-          why: "Same person, new tense: <i>vident</i>, “they see, are seeing, do see”, becomes <b>vidēbant</b>, “they were seeing” or “used to see”." },
+          why: "Keep the ending, add the sign: <i>vident</i> keeps its <b>-nt</b>, “they”, and takes the imperfect’s <b>-bā-</b> after <i>vidē-</i>: <b>vidēbant</b>, “they were seeing” or “used to see”." },
         { id: "c5-tense-5", type: "choice", shuffle: true,
           prompt: "What does <i>servābunt</i> mean?",
           options: meanings([["fut.3p", "they will save"], ["impf.3p", "they were saving"], ["pres.3p", "they save"], ["fut.3s", "he / she / it will save"]]), answer: "fut.3p",
           whyNot: {
             "impf.3p": "“They were saving” would be <i>servābant</i>, with an a. <b>-bunt</b> belongs to the future.",
-            "pres.3p": "“They save” would be <i>servant</i>, with no sign at all.",
+            "pres.3p": "“They save” would be <i>servant</i>, with no sign. <i>Servābunt</i> has a b after the stem <i>servā-</i>: a tense sign.",
             "fut.3s": "“He / she / it will save” would be <i>servābit</i>, with <b>-t</b>. <b>-nt</b> means “they”."
           },
           clues: [
             { say: "There is a <b>b</b> after the stem <i>servā-</i>, so this is not the present.", eliminates: "pres.3p" },
             { say: "The ending is <b>-nt</b>: more than one person does it.", eliminates: "fut.3s" }
           ],
-          why: "<b>-bunt</b> is the future: before <b>-nt</b> the i of <b>-bi-</b> turns into a u. <b>servābunt</b> means “they will save”." },
+          why: "Read the sign and the ending: <b>-bunt</b>. Before <b>-nt</b>, “they”, the future’s <b>-bi-</b> turns its i into a u. So <b>servābunt</b> is “they will save”." },
         { id: "c5-tense-6", type: "choice", shuffle: true, gap: true,
           prompt: "“Tomorrow the farmer <u>will give</u> roses to the girl.” Which form fills the gap?",
           words: [CRAS(true), n("agricola", "nom", "agricola"), n("puellae", "dat", "puella"), n("rosās", "acc", "rosa"), T(P(v("dabit", "dō", "will give"), "."))],
@@ -254,33 +255,33 @@
             { say: "<i>Crās</i> means “tomorrow”. Pick a verb with the future’s sign, <b>-bi-</b>.", eliminates: "dabat" },
             { say: "One farmer does the giving, so the verb ends in <b>-t</b>.", eliminates: "dabunt" }
           ],
-          why: "<i>Crās</i>, “tomorrow”, calls for the future: <b>dabit</b>, “he / she / it will give”. <i>Dō</i> has a short a: <i>dare</i>, <i>dabam</i>, <i>dabō</i>." },
+          why: "Ask when and who: <i>crās</i>, “tomorrow”, needs the future’s <b>-bi-</b>, and one farmer needs <b>-t</b>. So <b>dabit</b>, “he / she / it will give”. <i>Dō</i> has a short a: <i>dabam</i>, <i>dabō</i>." },
         { id: "c5-tense-7", type: "choice", shuffle: false, prompt: TENSE_PROMPT,
           words: [TUM(true), n("puerī", "nom", "puer"), IN(), n("agrīs", "abl", "ager", { tag: "after in" }), P(VT("errābant", "errō", "wander", "imperfect"), ".")],
           translation: "At that time the boys <b>were wandering</b> in the fields.",
           options: tenses({ pres: "wander, are wandering", impf: "were wandering, used to wander", fut: "will wander" }), answer: "impf",
           whyNot: {
-            pres: "The present would be <i>errant</i>, with nothing between the stem and <b>-nt</b>.",
+            pres: "The present would be <i>errant</i>, with nothing between the stem and <b>-nt</b>. Here a b comes after <i>errā-</i>.",
             fut: "The future would be <i>errābunt</i>, with <b>-bunt</b>. Here it is <b>-bant</b>."
           },
           clues: [
             { say: "Look between the stem <i>errā-</i> and <b>-nt</b>: there is a b, so it is not the present.", eliminates: "pres" },
             { say: "<i>Tum</i> means “then, at that time”. Is the letter after the b an a or a u?" }
           ],
-          why: "<b>errābant</b> is the imperfect: the sign with an a, then <b>-nt</b>. The boys <b>were wandering</b> in the fields, or used to wander there." },
+          why: "Look at the letter after the b: an <b>a</b>, so the sign is <b>-bā-</b>, the imperfect: <b>errābant</b>. The boys <b>were wandering</b>, or used to wander." },
         { id: "c5-tense-8", type: "choice", shuffle: true,
           prompt: "Which form means “we <b>used to</b> dine”?",
           options: forms(["cēnābāmus", "cēnābimus", "cēnāmus", "cēnābant"]), answer: "cēnābāmus",
           whyNot: {
-            "cēnābimus": "<i>Cēnābimus</i> has <b>-bi-</b>: “we will dine”, the future.",
-            "cēnāmus": "<i>Cēnāmus</i> is the present, “we dine”, with no sign.",
+            "cēnābimus": "<i>Cēnābimus</i> has <b>-bi-</b>: “we will dine”, the future. “Used to” is the imperfect, with <b>-bā-</b>.",
+            "cēnāmus": "<i>Cēnāmus</i> is the present, “we dine”, with no sign. “Used to” needs the imperfect’s sign, <b>-bā-</b>.",
             "cēnābant": "<i>Cēnābant</i> is the imperfect, but <b>-nt</b> means “they”. “We” is <b>-mus</b>."
           },
           clues: [
             { say: "“Used to” is the imperfect, and its sign is <b>-bā-</b>. <b>-bi-</b> belongs to the future.", eliminates: "cēnābimus" },
             { say: "“We” ends in <b>-mus</b>.", eliminates: "cēnābant" }
           ],
-          why: "“Used to dine” is the imperfect: <b>cēnābāmus</b>, with <b>-bā-</b> and <b>-mus</b>, “we”. It can also mean “we were dining”." },
+          why: "Build it in two steps: “used to” is the imperfect, with the sign <b>-bā-</b>, and “we” is <b>-mus</b>. Together: <b>cēnābāmus</b>, “we used to dine” or “we were dining”." },
         { id: "c5-tense-9", type: "choice", shuffle: false,
           prompt: "Which tense is <i>terrēbō</i>?",
           options: tenses({ pres: "frighten, am frightening", impf: "was frightening, used to frighten", fut: "will frighten" }), answer: "fut",
@@ -292,20 +293,20 @@
             { say: "There is a b after the stem <i>terrē-</i>. The present has no sign.", eliminates: "pres" },
             { say: "“I” in the imperfect ends in <b>-bam</b>. What ends in <b>-bō</b>?" }
           ],
-          why: "<b>terrēbō</b> is the future: “I will frighten”. Before the <b>-ō</b> of “I”, the sign <b>-bi-</b> loses its i, so the future’s “I” ends in <b>-bō</b>." },
+          why: "Read the end: <b>-bō</b>. Before the <b>-ō</b> of “I”, the future’s <b>-bi-</b> loses its i. So <b>terrēbō</b> is the future, “I will frighten”." },
         { id: "c5-tense-10", type: "choice", shuffle: false, prompt: TENSE_PROMPT,
           words: [n("Amīcī", "nom", "amīcus"), n("meī", "nom", "meus", { tag: "describes amīcī" }), n("glōriam", "acc", "glōria"), n("patriae", "gen", "patria"), P(VT("cōnservābunt", "cōnservō", "preserve", "future"), ".")],
           translation: "My friends <b>will preserve</b> the country’s glory.",
           options: tenses({ pres: "preserve, are preserving", impf: "were preserving, used to preserve", fut: "will preserve" }), answer: "fut",
           whyNot: {
-            pres: "The present would be <i>cōnservant</i>, with no sign before <b>-nt</b>.",
-            impf: "The imperfect would be <i>cōnservābant</i>, with <b>-bant</b>."
+            pres: "The present would be <i>cōnservant</i>, with no sign before <b>-nt</b>. Here a b follows the stem.",
+            impf: "The imperfect would be <i>cōnservābant</i>, with <b>-bant</b>. Here the letter after the b is a u."
           },
           clues: [
             { say: "There is a b after the stem <i>cōnservā-</i>, so it is not the present.", eliminates: "pres" },
             { say: "<b>-bant</b> or <b>-bunt</b>? Look at the letter after the b." }
           ],
-          why: "<b>-bunt</b> is the future: before <b>-nt</b> the i of <b>-bi-</b> turns into a u." }
+          why: "Look at the letter after the b: a <b>u</b>. Before <b>-nt</b> the future’s <b>-bi-</b> turns its i into a u. So <b>cōnservābunt</b> is the future: “they will preserve”." }
       ]
     },
 
@@ -370,74 +371,74 @@
           prompt: "Which form means “you (pl.) will help”?",
           options: forms(["iuvābitis", "iuvābātis", "iuvātis", "iuvābimus"]), answer: "iuvābitis",
           whyNot: {
-            "iuvābātis": "<i>Iuvābātis</i> has <b>-bā-</b>: “you (pl.) were helping”, the imperfect.",
-            "iuvātis": "<i>Iuvātis</i> is the present, “you (pl.) help”, with no sign.",
+            "iuvābātis": "<i>Iuvābātis</i> has <b>-bā-</b>: “you (pl.) were helping”, the imperfect. “Will help” needs the future’s <b>-bi-</b>.",
+            "iuvātis": "<i>Iuvātis</i> is the present, “you (pl.) help”, with no sign. “Will help” needs the future’s <b>-bi-</b>.",
             "iuvābimus": "<i>Iuvābimus</i> is the future, but <b>-mus</b> means “we”. “You (pl.)” is <b>-tis</b>."
           },
           clues: [
             { say: "“Will help” is the future: look for <b>-bi-</b>.", eliminates: "iuvābātis" },
             { say: "“You (pl.)” ends in <b>-tis</b>.", eliminates: "iuvābimus" }
           ],
-          why: "<b>iuvābitis</b>: the stem <i>iuvā-</i>, the future’s sign <b>-bi-</b>, and <b>-tis</b>, “you (pl.)”." },
+          why: "Build it from the English: “will” asks for the future’s <b>-bi-</b>, and “you (pl.)” for <b>-tis</b>. Stem, sign, ending: <b>iuvābitis</b>." },
         { id: "c5-who-2", type: "choice", shuffle: true,
           prompt: "Which form means “I was dining”?",
           options: forms(["cēnābam", "cēnābō", "cēnō", "cēnābat"]), answer: "cēnābam",
           whyNot: {
-            "cēnābō": "<i>Cēnābō</i> is “I will dine”, the future. “Was dining” is the imperfect.",
-            "cēnō": "<i>Cēnō</i> is the present, “I dine”, with no sign.",
-            "cēnābat": "<i>Cēnābat</i> is the imperfect, but <b>-t</b> means “he / she / it”."
+            "cēnābō": "<i>Cēnābō</i> ends in <b>-bō</b>: “I will dine”, the future. Here the imperfect’s “I” ends in <b>-bam</b>.",
+            "cēnō": "<i>Cēnō</i> is the present, “I dine”, with no sign. “Was dining” is the imperfect, with its sign <b>-bā-</b>.",
+            "cēnābat": "<i>Cēnābat</i> is the imperfect, but <b>-t</b> means “he / she / it”. In the imperfect, “I” ends in <b>-m</b>."
           },
           clues: [
             { say: "In the imperfect, “I” ends in <b>-bam</b>. <b>-bō</b> is the future’s “I”.", eliminates: "cēnābō" },
             { say: "“I” is <b>-m</b> or <b>-ō</b>, never <b>-t</b>.", eliminates: "cēnābat" }
           ],
-          why: "<b>cēnābam</b>: the stem <i>cēnā-</i>, the imperfect’s sign, and <b>-m</b>, “I”. It means “I was dining” or “I used to dine”." },
+          why: "“Was dining” is the imperfect, with the sign <b>-bā-</b>. There “I” ends in <b>-m</b>, not <b>-ō</b>: <b>cēnābam</b>, “I was dining” or “I used to dine”." },
         { id: "c5-who-3", type: "choice", shuffle: true,
           prompt: "What does <i>vidēbimus</i> mean?",
           options: meanings([["fut.1p", "we will see"], ["impf.1p", "we were seeing"], ["fut.2p", "you (pl.) will see"], ["pres.1p", "we see"]]), answer: "fut.1p",
           whyNot: {
-            "impf.1p": "“We were seeing” would be <i>vidēbāmus</i>, with <b>-bā-</b>.",
-            "fut.2p": "“You (pl.) will see” would be <i>vidēbitis</i>, with <b>-tis</b>.",
-            "pres.1p": "“We see” would be <i>vidēmus</i>, with no sign."
+            "impf.1p": "“We were seeing” would be <i>vidēbāmus</i>, with <b>-bā-</b>. <i>Vidēbimus</i> has <b>-bi-</b>: the future.",
+            "fut.2p": "“You (pl.) will see” would be <i>vidēbitis</i>, with <b>-tis</b>. <i>Vidēbimus</i> ends in <b>-mus</b>: “we”.",
+            "pres.1p": "“We see” would be <i>vidēmus</i>, with no sign. <i>Vidēbimus</i> has the sign <b>-bi-</b> after the stem."
           },
           clues: [
             { say: "The sign is <b>-bi-</b>, so this is the future.", eliminates: "impf.1p" },
             { say: "<b>-mus</b> is “we”.", eliminates: "fut.2p" }
           ],
-          why: "<b>vidēbimus</b>: the future’s sign <b>-bi-</b> and <b>-mus</b>, “we”: “we will see”." },
+          why: "Read the sign, then the ending: <b>-bi-</b> is the future, and <b>-mus</b> is “we”. So <b>vidēbimus</b> is “we will see”." },
         { id: "c5-who-4", type: "choice", shuffle: true,
           prompt: "What does <i>dabās</i> mean?",
           options: meanings([["impf.2s", "you (sg.) were giving"], ["fut.2s", "you (sg.) will give"], ["impf.3s", "he / she / it was giving"], ["impf.2p", "you (pl.) were giving"]]), answer: "impf.2s",
           whyNot: {
-            "fut.2s": "“You (sg.) will give” would be <i>dabis</i>, with the future’s <b>-bi-</b>.",
-            "impf.3s": "“He / she / it was giving” would be <i>dabat</i>, with <b>-t</b>.",
-            "impf.2p": "“You (pl.) were giving” would be <i>dabātis</i>, with <b>-tis</b>."
+            "fut.2s": "“You (sg.) will give” would be <i>dabis</i>, with the future’s <b>-bi-</b>. <i>Dabās</i> has <b>-bā-</b>: the imperfect.",
+            "impf.3s": "“He / she / it was giving” would be <i>dabat</i>, with <b>-t</b>. <i>Dabās</i> ends in a lone <b>-s</b>: “you (sg.)”.",
+            "impf.2p": "“You (pl.) were giving” would be <i>dabātis</i>, with <b>-tis</b>. A lone <b>-s</b> is one person."
           },
           clues: [
             { say: "The sign is <b>-bā-</b>: the imperfect, not the future.", eliminates: "fut.2s" },
             { say: "A lone <b>-s</b> is “you (sg.)”: one person.", eliminates: "impf.2p" }
           ],
-          why: "<b>dabās</b>: the imperfect’s sign and <b>-s</b>, “you (sg.)”. <i>Dō</i> has a short a: <i>dare</i>, <i>dabās</i>, <i>dabis</i>." },
+          why: "Read the sign, then the ending: <b>-bā-</b> is the imperfect, a lone <b>-s</b> is “you (sg.)”. So <b>dabās</b> is “you (sg.) were giving”. <i>Dabās</i> has a short a in <i>da-</i>, like <i>dabis</i>." },
         { id: "c5-who-5", type: "choice", shuffle: true,
           prompt: "What is <i>superābit</i>?",
           options: cells([["fut.3s", "he / she / it will overcome"], ["impf.3s", "he / she / it was overcoming"], ["fut.3p", "they will overcome"], ["fut.2s", "you (sg.) will overcome"]]), answer: "fut.3s",
           whyNot: {
-            "impf.3s": "The imperfect would be <i>superābat</i>, with <b>-bā-</b>.",
-            "fut.3p": "“They will overcome” would be <i>superābunt</i>, with <b>-nt</b>.",
-            "fut.2s": "“You (sg.) will overcome” would be <i>superābis</i>, with <b>-s</b>."
+            "impf.3s": "The imperfect would be <i>superābat</i>, with <b>-bā-</b>. Here the sign is <b>-bi-</b>: the future.",
+            "fut.3p": "“They will overcome” would be <i>superābunt</i>, with <b>-nt</b>. A lone <b>-t</b> is one person.",
+            "fut.2s": "“You (sg.) will overcome” would be <i>superābis</i>, with <b>-s</b>. <i>Superābit</i> ends in <b>-t</b>."
           },
           clues: [
             { say: "The sign is <b>-bi-</b>: the future.", eliminates: "impf.3s" },
             { say: "The ending is a lone <b>-t</b>: one person, “he / she / it”.", eliminates: "fut.3p" }
           ],
-          why: "<b>superābit</b>: the future’s sign <b>-bi-</b>, then <b>-t</b> for one person, “he / she / it”." },
+          why: "The sign tells the tense, the ending the person: <b>-bi-</b> is the future, a lone <b>-t</b> is “he / she / it”: 3rd singular, future." },
         { id: "c5-who-6", type: "choice", shuffle: true, gap: true,
           prompt: "“My friends often <u>used to call</u> me.” Which form fills the gap?",
           words: [n("Amīcī", "nom", "amīcus"), n("meī", "nom", "meus", { tag: "describes amīcī" }), ME(), x("saepe", "saepe", "often"), T(P(v("vocābant", "vocō", "used to call"), "."))],
           translation: "My friends often <b>used to call</b> me.",
           options: forms(["vocābant", "vocābunt", "vocābat", "vocābāmus"]), answer: "vocābant",
           whyNot: {
-            "vocābunt": "<i>Vocābunt</i> is the future, “they will call”. “Used to call” needs the imperfect.",
+            "vocābunt": "<i>Vocābunt</i> has <b>-bu-</b>: the future, “they will call”. “Used to call” needs the imperfect’s <b>-bā-</b>.",
             "vocābat": "<i>Vocābat</i> has <b>-t</b>: one person. <i>Amīcī</i> is plural: “they”.",
             "vocābāmus": "<i>Vocābāmus</i> is “we used to call”. The friends are “they”: <b>-nt</b>."
           },
@@ -445,63 +446,63 @@
             { say: "“Used to call” is the imperfect: its sign has an <b>a</b>, not a <b>u</b>.", eliminates: "vocābunt" },
             { say: "<i>Amīcī</i> is plural, so the verb ends in <b>-nt</b>.", eliminates: "vocābat" }
           ],
-          why: "The friends are “they”, and “used to call” is the imperfect: <b>vocābant</b>. It can also mean “they were calling”." },
+          why: "Ask who and when: <i>amīcī</i> is plural, “they”, so <b>-nt</b>. “Used to” is the imperfect, so <b>-bā-</b>: <b>vocābant</b>. It can also mean “they were calling”." },
         { id: "c5-who-7", type: "choice", shuffle: true, gap: true,
           prompt: "“Tomorrow I <u>will save</u> your money.” Which form fills the gap?",
           words: [CRAS(true), n("pecūniam", "acc", "pecūnia"), n("tuam", "acc", "tuus", { tag: "describes pecūniam" }), T(P(v("servābō", "servō", "I will save"), "."))],
           translation: "Tomorrow I <b>will save</b> your money.",
           options: forms(["servābō", "servābam", "servābis", "servābit"]), answer: "servābō",
           whyNot: {
-            "servābam": "<i>Servābam</i> is the imperfect, “I was saving”. <i>Crās</i> needs the future.",
-            "servābis": "<i>Servābis</i> is “you (sg.) will save”. The speaker means “I”.",
-            "servābit": "<i>Servābit</i> is “he / she / it will save”. “I” ends in <b>-ō</b>."
+            "servābam": "<i>Servābam</i> ends in <b>-bam</b>: the imperfect, “I was saving”. <i>Crās</i> needs the future.",
+            "servābis": "<i>Servābis</i> ends in <b>-s</b>: “you (sg.) will save”. The English says “I”.",
+            "servābit": "<i>Servābit</i> ends in <b>-t</b>: “he / she / it will save”. The English says “I”: here the future’s “I” ends in <b>-bō</b>."
           },
           clues: [
             { say: "<i>Crās</i>, “tomorrow”, needs the future. <b>-bam</b> is the imperfect’s “I”.", eliminates: "servābam" },
             { say: "“I” ends in <b>-ō</b> or <b>-m</b>, never <b>-t</b>.", eliminates: "servābit" }
           ],
-          why: "“I will save” is <b>servābō</b>. Before the <b>-ō</b> of “I”, the future’s sign <b>-bi-</b> loses its i." },
+          why: "Ask who and when: “I”, tomorrow. Here the future’s “I” ends in <b>-bō</b>: before the <b>-ō</b>, the sign <b>-bi-</b> loses its i. So <b>servābō</b>, “I will save”." },
         { id: "c5-who-8", type: "choice", shuffle: true, prompt: FORM_PROMPT,
           words: [O(), P(n("puerī", "voc", "puer"), ","), n("multōs", "acc", "multus", { tag: "describes amīcōs" }), n("amīcōs", "acc", "amīcus"), P(VT("habēbitis", "habeō", "have", "future"), ".")],
           translation: "O boys, <b>you (pl.) will have</b> many friends.",
           options: cells([["fut.2p", "you (pl.) will have"], ["impf.2p", "you (pl.) used to have"], ["fut.1p", "we will have"], ["fut.3p", "they will have"]]), answer: "fut.2p",
           whyNot: {
-            "impf.2p": "The imperfect would be <i>habēbātis</i>, with <b>-bā-</b>.",
-            "fut.1p": "“We will have” would be <i>habēbimus</i>, with <b>-mus</b>.",
+            "impf.2p": "The imperfect would be <i>habēbātis</i>, with <b>-bā-</b>. Here the sign is <b>-bi-</b>: the future.",
+            "fut.1p": "“We will have” would be <i>habēbimus</i>, with <b>-mus</b>. Here the ending is <b>-tis</b>.",
             "fut.3p": "“They will have” would be <i>habēbunt</i>, with <b>-nt</b>. The boys are talked to."
           },
           clues: [
             { say: "The sign is <b>-bi-</b>: the future.", eliminates: "impf.2p" },
             { say: "<b>-tis</b> is “you (pl.)”. Someone is talking to the boys: <i>Ō puerī</i>.", eliminates: "fut.3p" }
           ],
-          why: "<b>habēbitis</b>: the future’s sign <b>-bi-</b>, then <b>-tis</b>. The boys are spoken to: “you (pl.)”." },
+          why: "Read the sign, then the ending: <b>-bi-</b>, the future, and <b>-tis</b>, “you (pl.)”. <i>Ō puerī</i> shows the boys are spoken to: <b>habēbitis</b>." },
         { id: "c5-who-9", type: "choice", shuffle: true,
           prompt: "Make <i>amābat</i> plural. Keep the person and the tense.",
           options: forms(["amābant", "amābunt", "amābāmus", "amant"]), answer: "amābant",
           whyNot: {
             "amābunt": "<i>Amābunt</i> is plural, but future: “they will love”. Keep the imperfect’s sign, with its a.",
             "amābāmus": "<i>Amābāmus</i> is “we used to love”: another person. The plural of “he / she / it” is “they”.",
-            "amant": "<i>Amant</i> is plural, but present: “they love”. Keep the tense."
+            "amant": "<i>Amant</i> is plural, but present: “they love”, with no sign. Keep the imperfect’s <b>-bā-</b>."
           },
           clues: [
             { say: "Keep the tense: the imperfect’s sign has an <b>a</b>, not a <b>u</b>.", eliminates: "amābunt" },
             { say: "The plural of “he / she / it” is “they”: <b>-nt</b>.", eliminates: "amābāmus" }
           ],
-          why: "<i>amābat</i>, “he / she / it used to love”, becomes <b>amābant</b>, “they used to love”. Only <b>-t</b> becomes <b>-nt</b>." },
+          why: "To make it plural, change only the ending: <b>-t</b>, “he / she / it”, becomes <b>-nt</b>, “they”. The sign stays: <b>amābant</b>, “they used to love”." },
         { id: "c5-who-10", type: "choice", shuffle: true, prompt: "What does the highlighted verb mean here?",
           words: [x("Saepe", "saepe", "often"), ME(), P(VT("laudābās", "laudō", "praise", "imperfect"), ".")],
           translation: "You (sg.) often <b>used to praise</b> me.",
           options: meanings([["impf.2s", "you (sg.) used to praise"], ["fut.2s", "you (sg.) will praise"], ["impf.3s", "he / she / it used to praise"], ["impf.2p", "you (pl.) used to praise"]]), answer: "impf.2s",
           whyNot: {
-            "fut.2s": "“You (sg.) will praise” would be <i>laudābis</i>, with <b>-bi-</b>.",
-            "impf.3s": "“He / she / it used to praise” would be <i>laudābat</i>, with <b>-t</b>.",
-            "impf.2p": "“You (pl.) used to praise” would be <i>laudābātis</i>, with <b>-tis</b>."
+            "fut.2s": "“You (sg.) will praise” would be <i>laudābis</i>, with <b>-bi-</b>. <i>Laudābās</i> has <b>-bā-</b>: the imperfect.",
+            "impf.3s": "“He / she / it used to praise” would be <i>laudābat</i>, with <b>-t</b>. <i>Laudābās</i> ends in <b>-s</b>.",
+            "impf.2p": "“You (pl.) used to praise” would be <i>laudābātis</i>, with <b>-tis</b>. A lone <b>-s</b> is one person."
           },
           clues: [
             { say: "The sign is <b>-bā-</b>: the imperfect, “was praising” or “used to praise”.", eliminates: "fut.2s" },
             { say: "A lone <b>-s</b> is “you (sg.)”: one person.", eliminates: "impf.2p" }
           ],
-          why: "<b>laudābās</b>: the imperfect’s sign and <b>-s</b>, “you (sg.)”. With <i>saepe</i>, “often”, “used to praise” sounds best." }
+          why: "Read the sign, then the ending: <b>-bā-</b>, the imperfect, and a lone <b>-s</b>, “you (sg.)”: <b>laudābās</b>. With <i>saepe</i>, “often”, “used to praise” sounds best." }
       ]
     },
 
@@ -539,7 +540,7 @@
             { say: "Look at the word list: <i>pulcher, pulchra, pulchrum</i>. Is the e still there?", eliminates: "pulcher" },
             { say: "“Our country” is <i>patria nostra</i>. Where did the e of <i>noster</i> go?" }
           ],
-          why: "<b>līber</b> keeps its e in every form: <i>lībera</i>, <i>līberum</i>, <i>līberī</i>, just as <i>puer</i> keeps it in <i>puerī</i>." },
+          why: "Look at the word list: <i>līber, lībera, līberum</i>. The e stays in every form, just as <i>puer</i> keeps it in <i>puerī</i>: <b>līber</b>." },
         { id: "c5-er-2", type: "choice", shuffle: true, gap: true,
           prompt: "How do you say “a <u>beautiful</u> rose”?",
           words: [n("rosa", "nom", "rosa"), T(n("pulchra", "nom", "pulcher", { tag: "describes rosa" }))],
@@ -547,14 +548,14 @@
           options: forms(["pulchra", "pulcher", "pulchrum", "pulchrae"]), answer: "pulchra",
           whyNot: {
             "pulcher": "<i>Pulcher</i> is masculine: <i>puer pulcher</i>. <i>Rosa</i> is feminine.",
-            "pulchrum": "<i>Pulchrum</i> goes with a neuter noun, <i>dōnum pulchrum</i>, or a masculine direct object.",
+            "pulchrum": "<i>Pulchrum</i> goes with a neuter noun, <i>dōnum pulchrum</i>, or a masculine direct object. <i>Rosa</i> is feminine.",
             "pulchrae": "<i>Pulchrae</i> is feminine, but it means “of” or “to”, or more than one: <i>rosae pulchrae</i>."
           },
           clues: [
             { say: "<i>Rosa</i> is feminine, and <b>-a</b> is the feminine’s plain ending, as in <i>magna</i>.", eliminates: "pulchrum" },
             { say: "One rose, and nothing “of” or “to” it.", eliminates: "pulchrae" }
           ],
-          why: "<i>Rosa</i> is feminine, singular, nominative, so its partner is <b>pulchra</b>. The e of <i>pulcher</i> drops out, as in <i>ager</i>, <i>agrī</i>." },
+          why: "Find the noun: <i>rosa</i> is feminine, singular, nominative. A describing word copies all three: <b>pulchra</b>. The e of <i>pulcher</i> drops out, as in <i>agrī</i>." },
         { id: "c5-er-3", type: "choice", shuffle: true, gap: true,
           prompt: "“<u>Our</u> sailors were praising the poet.” Which form is “our”?",
           words: [n("Nautae", "nom", "nauta"), T(n("nostrī", "nom", "noster", { tag: "describes nautae" })), n("poētam", "acc", "poēta"), P(v("laudābant", "laudō", "(they) were praising"), ".")],
@@ -569,7 +570,7 @@
             { say: "<i>Nauta</i> looks feminine, but sailors are <b>masculine</b>, like <i>poēta</i> and <i>agricola</i>.", eliminates: "nostrae" },
             { say: "<i>Laudābant</i> ends in <b>-nt</b>: more than one sailor is the subject.", eliminates: "noster" }
           ],
-          why: "<i>Nautae</i> is masculine, plural, nominative here, so its partner is <b>nostrī</b>. The endings look different, but they agree." },
+          why: "Find the noun: <i>nautae</i>, masculine, plural, nominative here. A describing word copies all three, not the letters: <b>nostrī</b>." },
         { id: "c5-er-4", type: "choice", shuffle: true, gap: true,
           prompt: "“I will give <u>beautiful</u> gifts to my daughter.” Which form is “beautiful”?",
           words: [n("Fīliae", "dat", "fīlia"), n("meae", "dat", "meus", { tag: "describes fīliae" }), n("dōna", "acc", "dōnum"), T(n("pulchra", "acc", "pulcher", { tag: "describes dōna" })), P(v("dabō", "dō", "I will give"), ".")],
@@ -584,7 +585,7 @@
             { say: "<i>Dōnum</i> is <b>neuter</b>. A neuter plural ends in <b>-a</b>, as subject or as object.", eliminates: "pulchrās" },
             { say: "More than one gift: the word is plural.", eliminates: "pulchram" }
           ],
-          why: "<i>Dōna</i> is neuter plural, so its partner is <b>pulchra</b>. That <b>-a</b> is not feminine here!" },
+          why: "Find the noun: <i>dōna</i>, neuter, plural. A neuter plural ends in <b>-a</b>, so its partner is <b>pulchra</b>. That <b>-a</b> is not feminine here!" },
         { id: "c5-er-5", type: "choice", shuffle: true, gap: true,
           prompt: "“A <u>free</u> people will overcome the danger.” Which form is “free”?",
           words: [n("Populus", "nom", "populus"), T(n("līber", "nom", "līber", { tag: "describes populus" })), n("perīculum", "acc", "perīculum"), P(v("superābit", "superō", "will overcome"), ".")],
@@ -599,7 +600,7 @@
             { say: "<i>Populus</i> is masculine, so its partner is not feminine.", eliminates: "lībera" },
             { say: "<i>Superābit</i> ends in <b>-t</b>: one subject, singular.", eliminates: "līberī" }
           ],
-          why: "<i>Populus</i> is masculine, singular, nominative, so its partner is <b>līber</b>. Like <i>puer</i>, it has no <b>-us</b> in the nominative." },
+          why: "Find the noun: <i>populus</i>, masculine, singular, nominative. Its partner copies all three: <b>līber</b>. Like <i>puer</i>, it has no <b>-us</b> in the nominative." },
         { id: "c5-er-6", type: "choice", shuffle: true, gap: true,
           prompt: "“We will always love <u>our</u> country.” Which form is “our”?",
           words: [n("Patriam", "acc", "patria"), T(n("nostram", "acc", "noster", { tag: "describes patriam" })), x("semper", "semper", "always"), P(v("amābimus", "amō", "we will love"), ".")],
@@ -614,21 +615,21 @@
             { say: "<i>Patria</i> is feminine.", eliminates: "nostrum" },
             { say: "<i>Patriam</i> ends in <b>-am</b>: the direct object. Its partner ends the same way.", eliminates: "nostrae" }
           ],
-          why: "<i>Patriam</i> is feminine, accusative, singular, and so is <b>nostram</b>: the country we will love." },
+          why: "Find the noun: <i>patriam</i>, feminine, singular, accusative, the direct object. Its partner copies all three: <b>nostram</b>, the country we will love." },
         { id: "c5-er-7", type: "choice", shuffle: true,
           prompt: "Which word does the highlighted <i>pulchrae</i> describe?",
           words: [n("Fēminae", "dat", "fēmina"), n("puer", "nom", "puer"), T(n("pulchrae", "dat", "pulcher", { tag: "describes fēminae" })), n("rosam", "acc", "rosa"), P(v("dabat", "dō", "was giving"), ".")],
           translation: "The boy was giving a rose to the <b>beautiful</b> woman.",
           options: forms(["fēminae", "puer", "rosam"]), answer: "fēminae",
           whyNot: {
-            "puer": "<i>Puer</i> is masculine, and <i>pulchrae</i> is feminine.",
-            "rosam": "<i>Rosam</i>’s partner would be <i>pulchram</i>."
+            "puer": "<i>Puer</i> is masculine, and <i>pulchrae</i> is feminine. A describing word and its noun share their gender.",
+            "rosam": "<i>Rosam</i> is feminine, but accusative, with <b>-am</b>. Its partner would be <i>pulchram</i>, not <i>pulchrae</i>."
           },
           clues: [
             { say: "<i>Pulchrae</i> is feminine. Is a boy feminine?", eliminates: "puer" },
             { say: "Partners share gender, number and case. Which feminine word ends in <b>-ae</b> too?" }
           ],
-          why: "<i>Pulchrae</i> and <i>fēminae</i> are both feminine, dative, singular." },
+          why: "Look for the noun with the same gender, number and case: <b>fēminae</b>. Both words are feminine, dative, singular: “to the beautiful woman”." },
         { id: "c5-er-8", type: "choice", shuffle: true, gap: true,
           prompt: "How do you say “the fame of a <u>free</u> country”?",
           words: [n("fāma", "nom", "fāma"), n("patriae", "gen", "patria"), T(n("līberae", "gen", "līber", { tag: "describes patriae" }))],
@@ -636,14 +637,14 @@
           options: forms(["līberae", "līberī", "lībera", "līberā"]), answer: "līberae",
           whyNot: {
             "līberī": "<i>Līberī</i> is masculine or neuter. <i>Patria</i> is feminine.",
-            "lībera": "<i>Lībera</i> is the subject form. You need “<b>of</b> a free country”.",
+            "lībera": "With a feminine noun, <i>lībera</i> is the nominative: the subject. You need “<b>of</b> a free country”: the genitive.",
             "līberā": "<i>Līberā</i> is the ablative: “by, with, from”. You need “<b>of</b>”."
           },
           clues: [
             { say: "<i>Patria</i> is feminine.", eliminates: "līberī" },
             { say: "“Of” is the genitive. The feminine genitive singular ends in <b>-ae</b>, as in <i>patriae</i>.", eliminates: "līberā" }
           ],
-          why: "<i>Patriae</i> is feminine, genitive, singular, and so is <b>līberae</b>. <i>Līber</i> keeps its e in every form." },
+          why: "Find the noun: <i>patriae</i>, “of a country”, feminine, genitive, singular. Its partner copies all three: <b>līberae</b>. <i>Līber</i> keeps its e." },
         { id: "c5-er-9", type: "choice", shuffle: true, gap: true,
           prompt: "“The sky is <u>beautiful</u>.” Which form is “beautiful”?",
           words: [n("Caelum", "nom", "caelum"), T(n("pulchrum", "nom", "pulcher", { tag: "describes caelum" })), P(v("est", "sum", "is"), ".")],
@@ -658,7 +659,7 @@
             { say: "<i>Caelum</i> ends in <b>-um</b>: a neuter noun, like <i>dōnum</i> and <i>bellum</i>.", eliminates: "pulcher" },
             { say: "One sky, and <i>est</i> is singular.", eliminates: "pulchra" }
           ],
-          why: "<i>Caelum</i> is neuter, singular, nominative, so its describing word is <b>pulchrum</b>. With <i>est</i>, it tells what the sky is like." },
+          why: "Find the noun: <i>caelum</i>, neuter, singular, nominative. Its describing word copies all three: <b>pulchrum</b>. With <i>est</i>, it tells what the sky is like." },
         { id: "c5-er-10", type: "choice", shuffle: true, gap: true,
           prompt: "“We will dine in <u>our</u> field.” Which form is “our”?",
           words: [IN(true), n("agrō", "abl", "ager", { tag: "after in" }), T(n("nostrō", "abl", "noster", { tag: "describes agrō" })), P(v("cēnābimus", "cēnō", "we will dine"), ".")],
@@ -666,14 +667,14 @@
           options: forms(["nostrō", "nostrum", "nostrā", "noster"]), answer: "nostrō",
           whyNot: {
             "nostrum": "<i>Nostrum</i> goes with a direct object or a neuter noun. After <i>in</i>, <i>agrō</i> is ablative.",
-            "nostrā": "<i>Nostrā</i> is feminine. <i>Ager</i> is masculine.",
-            "noster": "<i>Noster</i> is the subject form. After <i>in</i>, the words are ablative."
+            "nostrā": "<i>Nostrā</i> is ablative, but feminine. <i>Ager</i> is masculine, like <i>puer</i>.",
+            "noster": "<i>Noster</i> is the subject form. Here <i>in</i> means “in”, and <i>agrō</i> is ablative: its partner must be too."
           },
           clues: [
             { say: "<i>In</i> takes the ablative: <i>agrō</i>. Its partner is ablative too.", eliminates: "noster" },
             { say: "<i>Ager</i> is masculine: <i>ager</i>, <i>agrī</i>.", eliminates: "nostrā" }
           ],
-          why: "After <i>in</i>, <i>agrō</i> is masculine, ablative, singular, and so is <b>nostrō</b>. Both drop their e: <i>agrō</i>, <i>nostrō</i>." }
+          why: "Find the noun: after <i>in</i>, <i>agrō</i> is masculine, ablative, singular. Its partner copies all three: <b>nostrō</b>. Both drop their e: <i>agrō</i>, <i>nostrō</i>." }
       ]
     },
 
@@ -714,7 +715,7 @@
             { say: "<b>Dabunt</b> is a giving verb, and giving needs a receiver.", eliminates: "gen" },
             { say: "<i>Rosās</i>, with <b>-ās</b>, is what gets given.", eliminates: "acc" }
           ],
-          why: "<i>Dabunt</i>, “they will give”: the girls give, the roses are given, and <b>poētae</b> receives them. Indirect object, dative." },
+          why: "Ask who receives. With a giving verb like <i>dabunt</i>, the receiver is the dative: <b>poētae</b>, “to the poet”, the indirect object." },
         { id: "c5-fin-2", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [T(n("Fīliī", "nom", "fīlius")), n("nostrī", "nom", "noster", { tag: "describes fīliī" }), n("agricolam", "acc", "agricola"), P(v("iuvābant", "iuvō", "(they) were helping"), ".")],
           translation: "<b>Our sons</b> were helping the farmer.",
@@ -728,34 +729,34 @@
             { say: "<i>Iuvābant</i> ends in <b>-nt</b>: “they were helping”. Who are they?", eliminates: "gen" },
             { say: "No <i>Ō</i> and no comma, so nobody is being called.", eliminates: "voc" }
           ],
-          why: "<i>Iuvābant</i>, “they were helping”, needs a plural subject: <b>Fīliī</b>, with <i>nostrī</i> describing them. The farmer gets the help." },
+          why: "Ask who does it: <i>iuvābant</i> ends in <b>-nt</b>, so a plural subject, in the nominative: <b>Fīliī</b>, with <i>nostrī</i>. The farmer gets the help." },
         { id: "c5-fin-3", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Magister", "nom", "magister"), T(n("verba", "acc", "verbum")), n("pulchra", "acc", "pulcher", { tag: "describes verba" }), P(v("laudābit", "laudō", "will praise"), ".")],
           translation: "The teacher will praise the beautiful <b>words</b>.",
           options: jobs(["acc", "nom", "gen", "dat"]), answer: "acc",
           whyNot: {
             nom: "<i>Laudābit</i> has one doer: <i>Magister</i>, the teacher. <i>Verba</i> ends in <b>-a</b> because it is neuter plural.",
-            gen: "“Of the words” would be <i>verbōrum</i>, with the long ending.",
+            gen: "“Of the words” would be <i>verbōrum</i>, with the long ending. The teacher praises the words themselves.",
             dat: "“To the words” would be <i>verbīs</i>. And praising is not giving."
           },
           clues: [
             { say: "<i>Laudābit</i> ends in <b>-t</b>: one doer. That is <i>Magister</i>, the teacher.", eliminates: "nom" },
             { say: "Praising is not giving, so nobody receives anything.", eliminates: "dat" }
           ],
-          why: "<b>Verba</b> is neuter plural: its <b>-a</b> fits the subject or the direct object. The teacher praises the words: direct object." },
+          why: "Ask who does it, then what gets it: <i>Magister</i> praises, so <b>verba</b> gets the praise. A neuter plural <b>-a</b> fits either job: here, direct object." },
         { id: "c5-fin-4", type: "choice", shuffle: false, prompt: TENSE_PROMPT,
           words: [TUM(true), n("nautae", "nom", "nauta"), n("fortūnam", "acc", "fortūna"), x("semper", "semper", "always"), P(VT("culpābant", "culpō", "blame", "imperfect"), ".")],
           translation: "At that time the sailors <b>were</b> always <b>blaming</b> fortune.",
           options: tenses({ pres: "blame, are blaming", impf: "were blaming, used to blame", fut: "will blame" }), answer: "impf",
           whyNot: {
-            pres: "The present would be <i>culpant</i>, with no sign.",
-            fut: "The future would be <i>culpābunt</i>, with a u: <b>-bunt</b>."
+            pres: "The present would be <i>culpant</i>, with no sign. Here a b follows the stem <i>culpā-</i>.",
+            fut: "The future would be <i>culpābunt</i>, with a u: <b>-bunt</b>. Here the letter after the b is an a."
           },
           clues: [
             { say: "There is a b after the stem <i>culpā-</i>: not the present.", eliminates: "pres" },
             { say: "<i>Tum</i> means “then, at that time”. Now look at the letter after the b." }
           ],
-          why: "<b>culpābant</b> is the imperfect: the sailors <b>were</b> always <b>blaming</b> fortune, or used to blame it." },
+          why: "Look at the letter after the b: an <b>a</b>, the imperfect’s sign, then <b>-nt</b>: <b>culpābant</b>. The sailors <b>were</b> always <b>blaming</b> fortune." },
         { id: "c5-fin-5", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [O(), P(n("amīce", "voc", "amīcus"), ","), T(n("tē", "acc", "tē")), CRAS(), P(v("vocābimus", "vocō", "we will call"), ".")],
           translation: "O friend, we will call <b>you</b> tomorrow.",
@@ -769,7 +770,7 @@
             { say: "<i>Vocābimus</i> ends in <b>-mus</b>: “we” do the calling. So <i>tē</i> is not the subject.", eliminates: "nom" },
             { say: "Calling is not giving: nobody receives.", eliminates: "dat" }
           ],
-          why: "<b>Tē</b>, “you” (one person), is the one we will call: the direct object, like <i>mē</i>. <i>Ō amīce</i> is the friend we talk to." },
+          why: "Ask who gets the action: we call, and <b>tē</b>, “you (sg.)”, is the one called. That is the direct object, like <i>mē</i>." },
         { id: "c5-fin-6", type: "choice", shuffle: true, gap: true,
           prompt: "“Tomorrow <u>you (pl.) will see</u> our fields.” Which form fills the gap?",
           words: [CRAS(true), n("agrōs", "acc", "ager"), n("nostrōs", "acc", "noster", { tag: "describes agrōs" }), T(P(v("vidēbitis", "videō", "you (pl.) will see"), "."))],
@@ -777,27 +778,27 @@
           options: forms(["vidēbitis", "vidēbātis", "vidētis", "vidēbimus"]), answer: "vidēbitis",
           whyNot: {
             "vidēbātis": "<i>Vidēbātis</i> is the imperfect, “you (pl.) were seeing”. <i>Crās</i> needs the future.",
-            "vidētis": "<i>Vidētis</i> is the present, “you (pl.) see”, with no sign.",
+            "vidētis": "<i>Vidētis</i> is the present, “you (pl.) see”, with no sign. <i>Crās</i> needs the future’s <b>-bi-</b>.",
             "vidēbimus": "<i>Vidēbimus</i> is “we will see”. “You (pl.)” ends in <b>-tis</b>."
           },
           clues: [
             { say: "<i>Crās</i>, “tomorrow”: the future, with <b>-bi-</b>.", eliminates: "vidēbātis" },
             { say: "“You (pl.)” ends in <b>-tis</b>.", eliminates: "vidēbimus" }
           ],
-          why: "<b>vidēbitis</b>: the future’s sign <b>-bi-</b> and <b>-tis</b>, “you (pl.)”. <i>Nostrōs</i> agrees with <i>agrōs</i>: masculine, accusative, plural." },
+          why: "Ask when and who: <i>crās</i> calls for the future’s <b>-bi-</b>, “you (pl.)” for <b>-tis</b>: <b>vidēbitis</b>. <i>Nostrōs</i> agrees with <i>agrōs</i>: masculine, accusative, plural." },
         { id: "c5-fin-7", type: "sentence", shuffle: false, prompt: AE_PROMPT,
           words: [n("Poēta", "nom", "poēta"), n("glōriam", "acc", "glōria"), T(n("patriae", "gen", "patria")), n("nostrae", "gen", "noster", { tag: "describes patriae" }), P(v("laudābat", "laudō", "was praising"), ".")],
           translation: "The poet was praising the glory <b>of our country</b>.",
           options: aeSuspects(), answer: "gen",
           whyNot: {
-            dat: "Praising is not giving: nobody receives anything.",
+            dat: "The dative is the one who <b>receives</b>. Praising is not giving: nobody receives anything.",
             nom: "<i>Laudābat</i> has one doer: <i>Poēta</i>. Countries as subject would need <b>-nt</b>."
           },
           clues: [
             { say: "<i>Laudābat</i> has one doer: <i>Poēta</i>. So <i>patriae</i> is not a plural subject.", eliminates: "nom" },
             { say: "Praising is not giving. Does anyone receive anything?" }
           ],
-          why: "<b>patriae</b> tells whose glory: genitive, “of our country”." },
+          why: "Ask “whose glory?” The country’s. A word that tells whose is the genitive: <b>patriae</b>, “of our country”." },
         { id: "c5-fin-8", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Puerī", "nom", "puer"), SINE(), T(n("magistrō", "abl", "magister", { tag: "after sine" })), NON(), P(v("errābunt", "errō", "(they) will wander"), ".")],
           translation: "The boys will not wander without <b>the teacher</b>.",
@@ -805,40 +806,40 @@
           whyNot: {
             dat: "<b>-ō</b> can be dative, but <i>sine</i>, “without”, takes the ablative, and nobody receives anything.",
             acc: "A teacher as direct object would be <i>magistrum</i>, with <b>-um</b>.",
-            gen: "“Of the teacher” would be <i>magistrī</i>, with <b>-ī</b>."
+            gen: "“Of the teacher” would be <i>magistrī</i>, with <b>-ī</b>. <i>Sine</i> takes the ablative."
           },
           clues: [
             { say: "Look at the little word in front: <i>sine</i>, “without”. Which case does it take?", eliminates: "dat" },
             { say: "<b>-ō</b> is never the direct object’s ending. That is <b>-um</b>.", eliminates: "acc" }
           ],
-          why: "<i>Sine</i> takes the ablative: <b>magistrō</b>, “without the teacher”. <i>Magister</i> drops its e, like <i>ager</i> and <i>noster</i>." },
+          why: "Look at the little word in front: <i>sine</i>, “without”, takes the ablative: <b>magistrō</b>. <i>Magister</i> drops its e, like <i>ager</i> and <i>noster</i>." },
         { id: "c5-fin-9", type: "choice", shuffle: true, prompt: FORM_PROMPT,
           words: [O(), n("fīlia", "voc", "fīlia"), P(n("mea", "voc", "meus", { tag: "describes fīlia" }), ","), CRAS(), ME(), P(VT("iuvābis", "iuvō", "help", "future"), ".")],
           translation: "O my daughter, tomorrow <b>you (sg.) will help</b> me.",
           options: cells([["fut.2s", "you (sg.) will help"], ["impf.2s", "you (sg.) were helping"], ["fut.3s", "he / she / it will help"], ["fut.2p", "you (pl.) will help"]]), answer: "fut.2s",
           whyNot: {
-            "impf.2s": "The imperfect would be <i>iuvābās</i>, with <b>-bā-</b>.",
-            "fut.3s": "“He / she / it will help” would be <i>iuvābit</i>, with <b>-t</b>.",
-            "fut.2p": "“You (pl.) will help” would be <i>iuvābitis</i>, with <b>-tis</b>."
+            "impf.2s": "The imperfect would be <i>iuvābās</i>, with <b>-bā-</b>. Here the sign is <b>-bi-</b>: the future.",
+            "fut.3s": "“He / she / it will help” would be <i>iuvābit</i>, with <b>-t</b>. A lone <b>-s</b> is “you (sg.)”.",
+            "fut.2p": "“You (pl.) will help” would be <i>iuvābitis</i>, with <b>-tis</b>. One daughter: a lone <b>-s</b>."
           },
           clues: [
             { say: "The sign is <b>-bi-</b>, and <i>crās</i> means “tomorrow”.", eliminates: "impf.2s" },
             { say: "Someone talks to one daughter: <i>Ō fīlia</i>. A lone <b>-s</b> is “you (sg.)”.", eliminates: "fut.2p" }
           ],
-          why: "<b>iuvābis</b>: the future’s sign <b>-bi-</b> and <b>-s</b>, “you (sg.)”. One daughter is talked to." },
+          why: "Read the sign, then the ending: <b>-bi-</b> is the future, a lone <b>-s</b> is “you (sg.)”: <b>iuvābis</b>. One daughter is talked to." },
         { id: "c5-fin-10", type: "sentence", shuffle: false, prompt: AE_PROMPT,
           words: [T(n("Agricolae", "dat", "agricola")), n("nostrō", "dat", "noster", { tag: "describes agricolae" }), n("dōnum", "acc", "dōnum"), P(v("dabāmus", "dō", "we were giving"), ".")],
           translation: "We were giving a gift <b>to our farmer</b>.",
           options: aeSuspects(), answer: "dat",
           whyNot: {
-            gen: "“Of our farmer” would be <i>agricolae nostrī</i>, with <b>-ī</b>.",
+            gen: "“Of our farmer” would be <i>agricolae nostrī</i>, with <b>-ī</b>. Here <i>nostrō</i> ends in <b>-ō</b>.",
             nom: "<i>Dabāmus</i> ends in <b>-mus</b>: “we” are giving, not the farmer."
           },
           clues: [
             { say: "<i>Dabāmus</i> ends in <b>-mus</b>: “we” do the giving.", eliminates: "nom" },
             { say: "<i>Nostrō</i> goes with <i>Agricolae</i>. Which jobs can <b>-ō</b> have?" }
           ],
-          why: "Giving needs a receiver: <b>Agricolae</b>, dative. <i>Nostrō</i> agrees: masculine, dative." }
+          why: "Let the partner decide: <i>nostrō</i> can be dative, not genitive or nominative, and giving needs a receiver: <b>Agricolae</b>, dative." }
       ]
     }
   ];
