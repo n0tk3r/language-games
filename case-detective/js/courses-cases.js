@@ -26,8 +26,10 @@
  *            {name} the rogue's real name, {hook} the rogue's hook, {lit} and {lamps} the lamps lit and all
  *            the lamps of the case, {Count} the number of files as a word (“Four”), {rank}, {Drawn} and
  *            {say} the picture and the words on a rogue's calling card, {n} a number (a case, a file, a
- *            lamp), {chapter}, {title} the case's title, {state} a state line, {what} the words for a
- *            picture of evidence, {caught} and {total} the rogues caught and all the rogues of the grade.
+ *            lamp), {first} the number of the case's first file (2.13: files are numbered through their
+ *            chapter, so a chapter's second case does not begin at File 1), {chapter}, {title} the case's
+ *            title, {state} a state line, {what} the words for a picture of evidence, {caught} and {total}
+ *            the rogues caught and all the rogues of the grade.
  *            home: his lines on the casebook, lists of bubbles (first: a new player; (2.8) firstOwn: a new
  *            player whose class's own chapter has no case, so that the main button opens that chapter's first file:
  *            {chapter}, {n} and {title} are that file's chapter, number and title; back: a case is open;
@@ -90,7 +92,7 @@
         ]
       },
       sealed: "Catch {alias} to open this case.",
-      opening: "{Count} files stand between us and {alias}. Each file we solve lights a lamp on this street. Shall we open File 1?",
+      opening: "{Count} files stand between us and {alias}. Each file we solve lights a lamp on this street. Shall we open File {first}?",
       results: {
         "0": "The trail is still warm. Read my notes below, then try again.",
         "1": "We found part of the trail. One more look will find the evidence.",
@@ -122,9 +124,10 @@
       ui: {
         caseN: "Case {n}",
         nextLead: "Next lead",
-        extra: "Extra files",
         gallery: "Rogues’ Gallery",
         galleryCount: "Rogues’ Gallery: {caught} of {total} caught",
+        galleryN: "{caught} of {total}",
+        galleryCaught: "caught",
         openFile: "Open File {n}",
         theCase: "The case",
         knock: "Knock on the door",

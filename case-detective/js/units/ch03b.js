@@ -445,6 +445,8 @@
     /* ============================ FILE 3 ============================ */
     {
       id: "c3-test", n: 7, title: "Mock Test: Chapters 2 and 3",
+      /* (2.13) a test paper: the casebook lists it under Tests */
+      group: "test",
       blurb: "Three parts, just like a class test, with nouns of both declensions.",
       /* the points of each question in order, as the class's paper scores its three parts */
       marks: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2],

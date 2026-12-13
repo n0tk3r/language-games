@@ -571,6 +571,31 @@
   function fileChapter(f) { return f && own(FILE_CH, f.id) ? FILE_CH[f.id] : 2; }
   /* "File 2", or "Ch. 3 · File 2" where the casebook holds more than one chapter */
   function fileName(f, always) { return (always || BOOK.units.length > 1 ? "Ch. " + fileChapter(f) + " · " : "") + "File " + numOf(f); }
+  /* (2.13) The casebook lists the files of a chapter in four groups, in this order: the case files (the chapter's
+     grammar), Say It (every question a tile question), the drills (Every noun, Every verb) and the tests (a file
+     whose data says group: "test": a mock test, a review for a final). A file of a rogue's case is listed with
+     its case, whatever its group. */
+  var GROUPS = ["case", "say", "drill", "test"];
+  function fileGroup(f) {
+    if (!f) { return "case"; }
+    if (f.nounDrill || f.verbDrill) { return "drill"; }
+    if (f.group === "test") { return "test"; }
+    return arr(f.questions).length > 0 && f.questions.every(function (q) { return !!q && q.kind === "translate"; }) ? "say" : "case";
+  }
+  /* the files of a unit group by group, each group in the unit's own order */
+  function byGroup(files) {
+    var out = [];
+    GROUPS.forEach(function (g) { files.forEach(function (f) { if (fileGroup(f) === g) { out.push(f); } }); });
+    return out;
+  }
+  /* (2.13) The number of a file is its place in its chapter on the casebook: the leads of the chapter's cases
+     first, case after case, then its other files group by group (FILES is in that order: useCasebook, useCases).
+     So a number names one file of its chapter: on its row, on the main button and in the bar of its round. */
+  function numberFiles() {
+    var at = {};
+    FILE_N = {};
+    FILES.forEach(function (f) { var c = fileChapter(f); at[c] = (at[c] || 0) + 1; FILE_N[f.id] = at[c]; });
+  }
   /* ------------------------------------------------------- the "Every noun" drill
      Every chapter of the casebook's course, from the course's first chapter to the class's own, ends with a
      file "Every noun": ten questions a round on the forms of the nouns of the book up to that chapter, drawn anew
@@ -922,8 +947,11 @@
     var ids = {};
     BOOK = { units: units, locked: plan.locked, ahead: plan.ahead, failed: failed, nouns: nouns || 0, verbs: plan.verbs || 0, course: plan.course || null };
     FILES = []; FILE_CH = {}; JOBS = {};
+    /* (2.13) a casebook opened anew has its class's chapter open and the others folded */
+    FOLD = null;
     units.forEach(function (u) {
-      u.files.forEach(function (f) { if (!ids[f.id]) { ids[f.id] = true; FILES.push(f); FILE_CH[f.id] = u.chapter; } });
+      /* (2.13) a chapter's files group by group: the order of its page, of its numbers and of the main button */
+      byGroup(u.files).forEach(function (f) { if (!ids[f.id]) { ids[f.id] = true; FILES.push(f); FILE_CH[f.id] = u.chapter; } });
       for (var k in u.jobs) { if (own(u.jobs, k)) { JOBS[k] = u.jobs[k]; } }
     });
     jobStyles();
@@ -933,6 +961,7 @@
     CHARTS = CHARTS.map(function (id) { return byId[id]; });
     LATIN = null;
     useCases(p);
+    numberFiles();
     buildNotebook();
   }
   /* (2.3) the rogues of the casebook's grade (courses-cases.js: villains) and their pictures: the kit
@@ -972,6 +1001,8 @@
   /* ---------------------------------------------------------------- DOM */
   var app = $("app"), desk = $("desk"), stage = $("stage"), tbMid = $("tbMid");
   var homeBtn = $("homeBtn"), soundBtn = $("soundBtn"), musicBtn = $("musicBtn"), nbBtn = $("nbBtn"), streakEl = $("streak"), streakN = $("streakN");
+  /* (2.13) the one sound button of the top bar and its menu, where the two switches (soundBtn, musicBtn) now are */
+  var audioBtn = $("audioBtn"), audioMenu = $("audioMenu"), audioScrim = $("audioScrim");
   var gamesLink = $("gamesLink"), chip = $("playerChip");
   var inspFig = $("inspFig"), bubble = $("bubble"), bText = $("bText"), bName = $("bName"), bNext = $("bNext");
   var live = $("live"), fx = $("fx");
@@ -1411,12 +1442,11 @@
     for (var c = tbMid.firstElementChild; c; c = c.nextElementSibling) { if (c !== box && c.getClientRects().length) { room -= c.offsetWidth + used; } }
     /* (the pip of the question on show is drawn a little larger: 4 px of air for it) */
     var size = Math.floor((room - 4 - gap * (n - 1)) / n);
-    /* still no room at the smallest size (ten pips, the streak and the music button on a 360 px phone):
+    /* still no room at the smallest size (many pips with the streak counter out on a small phone):
        the gaps between the pips close up as well */
     if (size < 5 && gap > 2) { gap = 2; box.style.gap = "2px"; size = Math.floor((room - 4 - gap * (n - 1)) / n); }
     /* (fifteen pips with the streak out on a 320 px phone: even that is not enough, and the gaps close to 1 px;
-       with the music button as well, 360 px wide, five pixels a pip and 1 px gaps are still wider than their
-       place, and there the pips stand side by side) */
+       where five pixels a pip and 1 px gaps are still wider than their place, the pips stand side by side) */
     if (size < 5 && gap > 1) { gap = 1; box.style.gap = "1px"; size = Math.floor((room - 4 - gap * (n - 1)) / n); }
     if (size < 5 && gap > 0 && 5 * n + gap * (n - 1) > room) { gap = 0; box.style.gap = "0px"; size = Math.floor((room - 4) / n); }
     if (size < full) { box.style.setProperty("--pip", Math.max(5, size) + "px"); }
@@ -1435,17 +1465,34 @@
     soundBtn.setAttribute("aria-pressed", save.sound ? "true" : "false");
     soundBtn.setAttribute("aria-label", "Sound effects");
     soundBtn.setAttribute("title", save.sound ? "Sound effects are on" : "Sound effects are off");
+    syncAudio();
+  }
+  /* (2.13) The one sound button of the top bar shows the crossed-out speaker while nothing can sound: the sound
+     effects off, and the music off (or no music at all). */
+  function syncAudio() {
+    if (!audioBtn) { return; }
+    var off = !save.sound && !(MUSIC && save.music);
+    audioBtn.classList.toggle("off", off);
+    audioBtn.setAttribute("title", off ? "The sound is off" : "Sound");
   }
   /* the background music: js/music.js plays it, the game remembers whether it is on and which piece it was */
-  /* (music/list.js names the pieces; while it names none, the game shows no music button and stays silent) */
-  /* no pieces, or a browser that cannot make sound: no music button, no music block */
+  /* (music/list.js names the pieces; while it names none, the sound menu has no music switch and the game stays
+     silent) */
+  /* no pieces, or a browser that cannot make sound: no music switch, no music block */
   var MUSIC = window.Music && typeof window.Music.count === "function" && window.Music.count() > 0 && (window.AudioContext || window.webkitAudioContext) ? window.Music : null;
+  /* what the music is doing, in two parts (the sound menu shows them on two lines): a line, and the piece's title
+     where the line is about a piece */
+  function musicWords(m) {
+    if (!save.music) { return { line: "The music is switched off.", title: "" }; }
+    if (m && m.failed) { return { line: "The music could not be loaded. Tap Next piece to try again.", title: "" }; }
+    if (m && m.title && m.playing) { return { line: "Now playing", title: m.title, marking: m.marking || "" }; }
+    if (m && m.title) { return { line: "Coming up", title: m.title }; }
+    return { line: "The music starts with your first tap.", title: "" };
+  }
+  /* (the same in one line, for the Notebook: "Now playing: The Lark, the slow movement (Adagio cantabile)") */
   function musicLine(m) {
-    if (!save.music) { return "The music is switched off."; }
-    if (m && m.failed) { return "The music could not be loaded. Tap Next piece to try again."; }
-    if (m && m.title && m.playing) { return "Now playing: " + m.title + (m.marking ? " (" + m.marking + ")" : ""); }
-    if (m && m.title) { return "Coming up: " + m.title; }
-    return "The music starts with your first tap.";
+    var w = musicWords(m);
+    return w.title ? w.line + ": " + w.title + (w.marking ? " (" + w.marking + ")" : "") : w.line;
   }
   function syncMusic() {
     var m = null, line, t = $("muTitle"), b = $("muToggle"), nx = $("muNext"), ab = $("muAbout"), about;
@@ -1467,7 +1514,58 @@
     }
     if (b) { b.setAttribute("aria-pressed", save.music ? "true" : "false"); b.textContent = save.music ? "Music: on" : "Music: off"; }
     if (nx) { nx.disabled = !save.music; }
+    /* (2.13) the sound menu: under its two switches, the piece that is playing and the way to the next one; "About
+       this piece" opens the Notebook at the music's block, where the note on the piece is (while there is a note,
+       and a Notebook to open) */
+    var sNow = $("sndNow"), sLab = $("sndLab"), sTitle = $("sndTitle"), sLinks = $("sndLinks"), sAbout = $("sndAbout"), w;
+    if (sNow && sLab && sTitle && sLinks && sAbout) {
+      w = musicWords(m);
+      if (sLab.textContent !== w.line) { sLab.textContent = w.line; }
+      if (sTitle.textContent !== w.title) { sTitle.textContent = w.title; }
+      sTitle.hidden = !w.title;
+      sNow.hidden = !MUSIC;
+      sLinks.hidden = !MUSIC || !save.music;
+      sAbout.hidden = !(save.music && m && !m.failed && m.note && player && !nbBtn.hidden);
+    }
+    syncAudio();
   }
+  /* (2.13) The sound menu, under the one sound button of the top bar: two switches (Music, Sound effects), the
+     piece that is playing and "Next piece". It opens at a tap on the button; a tap on the button again or beside
+     the menu, Esc, or a change of screen closes it. A tap beside it only closes it: it never answers a question
+     that lies under it. */
+  var audioOn = false;
+  function audioOpen() {
+    if (audioOn || !audioBtn || !audioMenu || nbOpen || cfOpen) { return; }
+    audioOn = true;
+    syncSound();
+    syncMusic();
+    audioMenu.hidden = false;
+    if (audioScrim) { audioScrim.hidden = false; }
+    audioBtn.setAttribute("aria-expanded", "true");
+    audioPlace();
+    if (kb) { var f = audioMenu.querySelector("button:not([hidden])"); try { if (f) { f.focus({ preventScroll: true }); } } catch (e) { /* ignore */ } }
+  }
+  /* (the menu hangs under the button, its pointer under the button's middle: the bar is taller or lower and the
+     button nearer the edge or farther from it with the size of the window: game.css, .snd) */
+  function audioPlace() {
+    if (!audioOn) { return; }
+    var r = audioBtn.getBoundingClientRect(), w = document.documentElement.clientWidth;
+    audioMenu.style.setProperty("--snd-r", Math.max(6, Math.round(w - r.right)) + "px");
+    audioMenu.style.setProperty("--snd-t", Math.round(r.bottom + 10) + "px");
+    audioMenu.style.setProperty("--snd-p", Math.max(10, Math.round(r.width / 2 - 7)) + "px");
+  }
+  window.addEventListener("resize", audioPlace);
+  function audioClose(refocus) {
+    if (!audioOn) { return; }
+    audioOn = false;
+    audioMenu.hidden = true;
+    if (audioScrim) { audioScrim.hidden = true; }
+    audioBtn.setAttribute("aria-expanded", "false");
+    if (refocus) { try { audioBtn.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  }
+  /* (the tap that closes the menu is remembered like a tap on a button: the second tap of a double tap, which
+     would land on the screen under the menu, is held back as after any other press: strayTap) */
+  if (audioScrim) { audioScrim.addEventListener("click", function (e) { lastTap = { t: now(), x: e.clientX, y: e.clientY, el: audioScrim }; audioClose(false); }); }
 
   /* ----------------------------------------------------------- views */
   var CAM = { players: 0, setup: 0, home: 0, claim: 0, briefing: 1, training: 2, play: 2, results: 3, "case": 1, finale: 3 };
@@ -1475,6 +1573,7 @@
   var LOOK = { claim: "home" };
   function setView(name, node, opts) {
     violinOff();
+    audioClose(false);
     /* (2.3) leaving the arrest destroys it (its figures, timers and keys), and the case screen lets go */
     finStop();
     if (name !== "case") { CV = null; }
@@ -2607,6 +2706,10 @@
      drill the chapter of the noun on the desk is the open one, and that noun is marked and in view (his
      clue may send the player here: "Check its table in your Notebook."). */
   var AN_SIZES = [18, 17, 16, 15, 14];
+  /* (2.13) a chart's forms may step on to 13.5 and 13 px: three verbs side by side in the imperfect (audiēbāmus,
+     capiēbāmus) were still wider than the smallest phone's Notebook at 14 px. A noun's table in All nouns keeps 14 px
+     as its last step; no text of the Notebook goes under 12.5 px. */
+  var RC_SIZES = AN_SIZES.concat([13.5, 13]);
   function nounGroups() {
     var nd = drill(), out = [];
     if (!nd || !BOOK.nouns || typeof nd.groups !== "function" || typeof nd.chart !== "function") { return out; }
@@ -2762,7 +2865,7 @@
     if (!RCS.length) { return ""; }
     var h = '<section class="nb-sec nb-rc"><h3 id="rcTitle"></h3>';
     if (RCS.length > 1) {
-      h += '<div class="dc-tabs rc-tabs" role="group" aria-label="Charts of verbs and adjectives">';
+      h += '<div class="dc-tabs rc-tabs" role="group" aria-label="Charts of verbs, adjectives and pronouns">';
       RCS.forEach(function (c, i) { h += '<button type="button" class="dc-tab" data-rc="' + i + '" aria-pressed="false"><small>Ch. ' + (+c.ch) + "</small> <span class=\"rc-tt\">" + rcWords("titles", c, "title") + "</span></button>"; });
       h += "</div>";
     }
@@ -2810,17 +2913,27 @@
     fitRcTables();
   }
   /* (as a noun's table in All nouns: a chart's table is never wider than the Notebook; its cells close up,
-     then the forms step down in size, 18 to 14 px) */
+     then the forms step down in size, 18 to 14 px; (2.13) and on to 13.5 and 13 px, RC_SIZES) */
   function fitRcTables() {
     var box = $("rcTables"), i = 0;
     if (!box) { return; }
     var ts = box.querySelectorAll("table");
-    function wide() { for (var k = 0; k < ts.length; k++) { if (ts[k].offsetWidth > box.clientWidth + 1) { return true; } } return false; }
+    /* (2.13) measured to a part of a pixel: offsetWidth is a whole number, and with its pixel of grace a table 1.4 px
+       wider than the Notebook passed for fitting (chapter 10's imperfect of three verbs at 320 px). The two widths
+       are read as the screen shows them, and "px" is one pixel of the page there, for on a wide screen the Notebook
+       is still scaling in as it opens. */
+    function wide() {
+      var bw = box.getBoundingClientRect().width, cw = box.clientWidth, px = cw ? bw / cw : 1;
+      for (var k = 0; k < ts.length; k++) {
+        if (bw > 1 ? ts[k].getBoundingClientRect().width - bw > px : ts[k].offsetWidth > cw + 1) { return true; }
+      }
+      return false;
+    }
     box.style.removeProperty("--rc-fs");
     box.classList.remove("close");
     if (!box.clientWidth) { return; }
     if (wide()) { box.classList.add("close"); }
-    while (wide() && i < AN_SIZES.length) { box.style.setProperty("--rc-fs", AN_SIZES[i++] + "px"); }
+    while (wide() && i < RC_SIZES.length) { box.style.setProperty("--rc-fs", RC_SIZES[i++] + "px"); }
   }
   function rcChart(i) { if (!RCS[i] || i === nbRc.i) { return; } nbRc.i = i; nbRc.open = {}; rcShow(); }
   /* (2.7) the file at hand: the briefing's or the round's */
@@ -2850,6 +2963,9 @@
     if (i >= 0) { return i; }
     ch = fileChapter(f);
     for (i = 0; i < RCS.length; i++) { if (+RCS[i].ch === ch && RCS[i].kind === "verb") { return i; } }
+    /* (2.13) then the first chart of the file's chapter of any kind: a 7th grader on chapter 10 who opens one of
+       chapter 9's files gets chapter 9's chart (c09-hic), not chapter 10's (chapter 9 has no verb chart) */
+    for (i = 0; i < RCS.length; i++) { if (+RCS[i].ch === ch) { return i; } }
     return rcHome();
   }
   function rcSwitch() { nbRc.test = !nbRc.test; nbRc.open = {}; rcShow(); }
@@ -3001,7 +3117,7 @@
     if (MUSIC) {
       var muC = "";
       try { muC = typeof MUSIC.credit === "function" ? String(MUSIC.credit() || "") : ""; } catch (e) { muC = ""; }
-      h += '<section class="nb-sec nb-music"><h3>The music</h3>' +
+      h += '<section class="nb-sec nb-music" id="nbMusic"><h3>The music</h3>' +
         "<p>In the background you hear real musicians playing calm music by <b>Haydn</b>, <b>Mozart</b>, <b>Beethoven</b>, <b>Schubert</b>, <b>Dvořák</b> and <b>Bach</b>: string quartets (two violins, a viola and a cello) and piano pieces. <b>Sherlock Holmes</b> loved music like this. He played the violin himself, and in the stories he hurries off to concerts in London to hear great violinists.</p>" +
         "<p>When the Inspector takes out his own violin, you hear lively music where the violin leads.</p>" +
         "<p>Every piece is a real recording that its players gave to everyone to use. While a piece plays, you can read about it below. Tap <b>Next piece</b> to hear a different one.</p>" +
@@ -3027,9 +3143,10 @@
       if (on) { app.setAttribute("aria-hidden", "true"); app.inert = true; } else { app.removeAttribute("aria-hidden"); app.inert = false; }
     } catch (e) { /* ignore */ }
   }
-  /* to: "gallery" opens it at the Rogues' Gallery (the strip on the casebook, the end of an arrest) */
+  /* to: "gallery" opens it at the Rogues' Gallery (the card on the casebook, the end of an arrest) */
   function openNotebook(to) {
     if (nbOpen || cfOpen || !player || nbBtn.hidden) { return; }
+    audioClose(false);
     refreshGallery();
     nbOpen = true;
     violinOff();
@@ -3049,7 +3166,8 @@
     nbPages.scrollTop = 0;
     /* in a round of the noun drill the Notebook opens at the noun on the desk (a keyboard starts there too) */
     if (noun) { nbPages.scrollTop = Math.max(0, Math.round(noun.getBoundingClientRect().top - nbPages.getBoundingClientRect().top) - 64); }
-    var gal = to === "gallery" ? $("nbGal") : null;
+    /* ((2.13) to: "music", from the sound menu's "About this piece": at the music's block) */
+    var gal = to === "gallery" ? $("nbGal") : (to === "music" ? $("nbMusic") : null);
     if (gal) { nbPages.scrollTop = Math.max(0, Math.round(gal.getBoundingClientRect().top - nbPages.getBoundingClientRect().top) - 12); }
     /* (2.7) opened while his line points at a chart ("Both charts are in your Notebook."): at that chart, its pressed
        tab 12 px from the top (the section's top where there are no tabs); where the chart's tables would still end
@@ -3177,25 +3295,107 @@
     var src = kind === "first" ? (only2 ? L.homeFirst : H.first || L.homeFirst) : kind === "done" ? (only2 ? L.homeDone : H.done || L.homeDone) : (only2 ? L.homeBack : H.back || L.homeBack);
     return src.map(function (s) { return fill(s, map); });
   }
-  function chapterHead(u) {
-    var here = u.chapter === player.chapter;
-    /* (the heading is a flex row: the spaces between its parts are for a screen reader) */
-    return '<h3 class="ch-h" id="ch-' + u.chapter + '"><b>Chapter ' + u.chapter + "</b>" + (u.title ? ' <span class="ch-t">' + rich(u.title) + "</span>" : "") + (here ? ' <em class="ch-here">Your class is here</em>' : "") + "</h3>";
+  /* (2.13) The folding casebook. A chapter is one line: its number, its title, the stars won of those it holds and
+     a thin bar of them. The line is a button that opens the chapter and folds it again; the class's own chapter is
+     open when the casebook opens (while it has no files of its own, the chapter before it). An open chapter lists
+     its files as slim numbered rows (rowHtml): the leads of a rogue's case under the case's street, then its
+     other files group by group, each group under a small heading (fileGroup). The rows of a folded chapter stay
+     in the page, hidden, so nothing is drawn anew when it opens. One chapter is open at a time: opening another
+     folds the one that was open, and the page stays short. FOLD keeps the chapter the player opened (0: every
+     chapter folded; null: nothing chosen yet, the class's chapter is open) until the casebook is opened anew
+     (another player, another chapter). */
+  var FOLD = null;
+  var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>';
+  /* the group headings: a name and a few words on what the group holds */
+  var SECTIONS = { "case": ["Case files", "the chapter’s grammar"], say: ["Say It", "whole sentences"], drill: ["Drills", ""], test: ["Tests", "mock tests and reviews"] };
+  function sectionWords(g, list, more) {
+    var name = more && g === "case" ? "More case files" : SECTIONS[g][0], sub = SECTIONS[g][1];
+    /* (the drills of a chapter: "Every noun", "Every verb", or both) */
+    if (g === "drill") { sub = list.map(function (f) { return f.nounDrill ? "every noun" : "every verb"; }).filter(function (s, i, all) { return all.indexOf(s) === i; }).join(", "); }
+    return { name: name, sub: sub };
   }
-  /* kind "lead" (2.3): a file in a case. Its flag is "Next lead" where 2.2 says "Start here" or "Next up", and a
-     solved file is stamped EVIDENCE FOUND: CASE CLOSED waits for the arrest. Extra files keep 2.2's folder. */
-  function folderHtml(f, nf, first, done, left, kind) {
+  function chapterStars(list) {
+    var got = 0;
+    list.forEach(function (f) { got += save.stars[f.id] || 0; });
+    return { got: got, max: list.length * 3 };
+  }
+  /* the line of a chapter: list, its files; open, whether it is open now */
+  function chapterHead(u, list, open) {
+    var here = u.chapter === player.chapter, st = chapterStars(list);
+    /* (the heading holds one button; the spaces between its parts are for a screen reader) */
+    return '<h3 class="ch-h" id="ch-' + u.chapter + '"><button type="button" class="cb-fold" data-fold="' + u.chapter + '" aria-expanded="' + (open ? "true" : "false") + '" aria-controls="chb-' + u.chapter + '">' +
+      '<span class="cb-ftx"><span class="cb-fn"><b>Chapter ' + u.chapter + "</b>" + (here ? ' <em class="ch-here">Your class is here</em>' : "") + "</span>" + (u.title ? ' <span class="ch-t">' + rich(u.title) + "</span>" : "") + "</span> " +
+      '<span class="cb-fst' + (st.max && st.got === st.max ? " full" : "") + '">' + STAR_SVG + "<span>" + st.got + " of " + st.max + '</span><span class="sr"> stars</span></span>' +
+      '<span class="cb-chev" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span>' +
+      '<span class="cb-bar" aria-hidden="true"><i style="width:' + (st.max ? Math.round(100 * st.got / st.max) : 0) + '%"></i></span></button></h3>';
+  }
+  /* a tap on a chapter's line: the chapter opens, or folds again */
+  function setFold(sec, open) {
+    var b = sec.querySelector(".cb-fold"), body = sec.querySelector(".cb-body");
+    if (!b || !body) { return; }
+    b.setAttribute("aria-expanded", open ? "true" : "false");
+    sec.classList.toggle("open", open);
+    body.hidden = !open;
+  }
+  function foldChapter(t) {
+    var sec = t.closest(".cb-ch"), n = +t.getAttribute("data-fold");
+    if (!sec || !sec.querySelector(".cb-body") || view !== "home") { return; }
+    var open = t.getAttribute("aria-expanded") !== "true", y = t.getBoundingClientRect().top;
+    if (open) { Array.prototype.forEach.call(desk.querySelectorAll(".v-home .cb-ch.open"), function (o) { if (o !== sec) { setFold(o, false); } }); }
+    setFold(sec, open);
+    FOLD = open ? n : 0;
+    /* (a chapter above this one folded: the line stays where it was tapped) */
+    var dy = t.getBoundingClientRect().top - y;
+    if (Math.abs(dy) > 1) { try { window.scrollBy(0, dy); } catch (e) { /* ignore */ } }
+    /* (the page is longer or shorter now: the main button's place at the foot of a wide window) */
+    homeDock();
+  }
+  /* What a file shows on its row (the casebook) and on its folder (the case screen): its stars, its ribbon,
+     whether it is the file to open next and under which flag, and its name for a screen reader. kind "lead"
+     (2.3): a file in a case. Its flag is "Next lead" where 2.2 says "Start here" or "Next up", and a solved file
+     is EVIDENCE FOUND: CASE CLOSED waits for the arrest. */
+  function fileMarks(f, nf, first, done, left, kind) {
     var s = save.stars[f.id] || 0, solo = !!save.solo[f.id], inCase = kind === "lead" && !!LC;
     var isPaused = !!(paused && paused.file.id === f.id);
     var isNext = paused ? isPaused : (f === nf && (!done || left > 0));
     var closed = s >= 2;
-    var go = isPaused ? "Resume" : (s ? "Replay" : "Open");
     var flag = isNext ? (isPaused ? "In progress" : (inCase ? (done ? "Win the ribbon" : LC.ui.nextLead) : (first ? "Start here" : (done ? "Win the ribbon" : "Next up")))) : "";
     var stampTxt = inCase ? LC.stamp.found : L.stamp.closed;
-    var tab = fileName(f, true), label = tab + ": " + f.title + (/[?!.]$/.test(f.title) ? " " : ". ") + s + " of 3 stars." + (closed ? " " + stampWords(stampTxt) : "") + (solo ? " " + L.solo : "") + (isPaused ? " In progress." : (isNext ? " " + flag + "." : ""));
+    var label = fileName(f, true) + ": " + f.title + (/[?!.]$/.test(f.title) ? " " : ". ") + s + " of 3 stars." + (closed ? " " + stampWords(stampTxt) : "") + (solo ? " " + L.solo : "") + (isPaused ? " In progress." : (isNext ? " " + flag + "." : ""));
+    return { s: s, solo: solo, isPaused: isPaused, isNext: isNext, closed: closed, flag: flag, stampTxt: stampTxt, label: label };
+  }
+  var RIBBON_SVG = '<svg class="fl-ribbon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ribbon"></use></svg>';
+  /* (2.13) A file on the casebook: a slim row with its number, its title and its stars. A solved file (2 stars or
+     more) has a stamp's double ring around its number; the file to open next glows, its number is red and it wears
+     its flag; a no-clue ribbon sits over the stars. What the folder of 2.2 printed besides (its tab, the stamp's
+     words) is in the row's name for a screen reader, word for word. */
+  function rowHtml(f, nf, first, done, left, kind) {
+    var m = fileMarks(f, nf, first, done, left, kind);
+    return '<li><button type="button" class="fl' + (m.isNext ? " next" : "") + (m.closed ? " closed" : "") + '" data-file="' + esc(f.id) + '" aria-label="' + esc(m.label) + '">' +
+      '<span class="fl-no"><b>' + numOf(f) + '</b></span><span class="fl-t">' + txt(f.title) + "</span>" +
+      '<span class="fl-r">' + (m.flag || m.solo ? '<span class="fl-top">' + (m.solo ? RIBBON_SVG : "") + (m.flag ? '<span class="fl-flag">' + m.flag + "</span>" : "") + "</span>" : "") + starsHtml(m.s) + "</span></button></li>";
+  }
+  /* the files of a chapter outside its cases, group by group, each group under its heading (more: the chapter
+     has a case, so its other case files are "More case files") */
+  function groupsHtml(list, more, nf, first, done, left) {
+    var h = "";
+    GROUPS.forEach(function (g) {
+      var fs = list.filter(function (f) { return fileGroup(f) === g; });
+      if (!fs.length) { return; }
+      var w = sectionWords(g, fs, more);
+      h += '<h4 class="cb-sec">' + esc(w.name) + (w.sub ? " <small>" + esc(w.sub) + "</small>" : "") + '</h4><ul class="fl-list">';
+      fs.forEach(function (f) { h += rowHtml(f, nf, first, done, left); });
+      h += "</ul>";
+    });
+    return h;
+  }
+  /* The folder of a file on the case screen (2.3), as in 2.2: its tab, its title, its blurb, its stars and its
+     stamp. (The casebook has had rows since 2.13: rowHtml.) */
+  function folderHtml(f, nf, first, done, left, kind) {
+    var m = fileMarks(f, nf, first, done, left, kind), s = m.s, solo = m.solo, isPaused = m.isPaused, isNext = m.isNext, closed = m.closed, flag = m.flag, stampTxt = m.stampTxt, label = m.label;
+    var go = isPaused ? "Resume" : (s ? "Replay" : "Open");
     return '<li><button type="button" class="folder' + (isNext ? " next" : "") + (closed ? " closed" : "") + '" data-file="' + esc(f.id) + '" aria-label="' + esc(label) + '">' +
-      /* (the tab's chapter gives way to the bookmark ribbon on a narrow folder: the chapter's heading, or the
-         class line of a casebook of one chapter, says it there) */
+      /* (the tab's chapter gives way to the bookmark ribbon on a narrow folder) */
       '<span class="f-tab"><span class="f-ch">Ch. ' + fileChapter(f) + " · </span>File " + numOf(f) + '</span><span class="f-title">' + txt(f.title) + '</span><span class="f-blurb">' + txt(f.blurb) + "</span>" +
       '<span class="f-foot">' + starsHtml(s) + (closed && !isNext ? '<span class="f-stamp">' + esc(stampTxt) + "</span>" : '<span class="f-go">' + go + "</span>") + "</span>" +
       (solo ? '<svg class="f-ribbon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ribbon"></use></svg>' : "") +
@@ -3308,10 +3508,9 @@
       else if (sug && sug.file && fileById(sug.file)) { nf = fileById(sug.file); }
       else if (nf && !shownFile(nf)) { nf = null; FILES.forEach(function (f) { if (shownFile(f)) { nf = f; } }); }
     }
-    /* (the row of the way to the next rank: "many", more than 15 stars, wraps; "long", more than the three of a
-       first rank, keeps its own row beside the Rogues' Gallery strip on a laptop, where the rank's one row has
-       no room for it: game.css) */
-    var toNext = rank.next ? rank.next.min - won : 0, rowN = rankWay(won).n, many = rowN > 15;
+    /* (2.13) the way to the next rank is a thin bar on the rank's card: the stars won of the stretch from the
+       player's rank to the next one (rankWay; the row of stars keeps its place in the gold box of a promotion) */
+    var toNext = rank.next ? rank.next.min - won : 0, way = rankWay(won);
     /* (the line under the rank: the stars to the next rank; with every star of the casebook won, the no-clue
        ribbons still to win come first, as they are what can be won now; with every ribbon won as well, the line
        says where the next stars come from: "9 more stars to Chief Inspector in the chapters to come", but on the
@@ -3327,26 +3526,37 @@
     if (BOOK.failed.length) {
       h += '<p class="cb-fail" role="status">The case files of ' + (BOOK.failed.length > 1 ? "chapters " : "chapter ") + BOOK.failed.join(" and ") + " could not be opened. Reload the page to try again.</p>";
     }
-    if (any) {
-      if (cs) { h += '<div class="rank-line">'; }
-      h += '<section class="rank' + (many ? " many" : rowN > 3 ? " long" : "") + '" aria-label="Your rank">' + '<svg class="rank-badge" viewBox="0 0 48 52" aria-hidden="true" focusable="false"><use href="#i-badge"></use></svg>' +
-        '<div class="rank-txt"><b class="rank-title">' + esc(rank.title) + '</b><span class="rank-next">' + nextLine + "</span></div>" +
-        '<div class="rank-count" role="img" aria-label="' + total + " of " + max + ' stars"><b>' + total + "</b><span>/" + max + "</span></div>";
-      h += rankRowHtml(won) + "</section>";
+    /* (2.13) The main button comes first on the casebook, under the class line: on a phone it is the first thing
+       on the page, and from 900 px wide it stays at the foot of the window (game.css: .cs-stick), as on the case
+       screen. */
+    var target = any ? (paused ? paused.file : nf) : null;
+    if (knockC && !paused) {
+      h += '<div class="dock cs-stick"><button type="button" class="btn primary" data-primary data-knock="' + esc(knockC.id) + '"><span>' + esc(LC.ui.knock) + "<small>" + txt(villain(knockC).caseTitle) + "</small></span>" + icon("next") + "</button></div>";
+    } else if (target) {
+      var verb = paused ? "Resume" : (first ? "Open" : (done ? "Replay" : "Continue:"));
+      h += '<div class="dock cs-stick"><button type="button" class="btn primary" data-primary data-open="' + esc(target.id) + '"><span>' + verb + " " + esc(fileName(target)) + "<small>" + txt(target.title) + "</small></span>" + icon("next") + "</button></div>";
     }
-    if (cs) { h += galleryStripHtml() + "</div>"; }
+    /* (2.13) the rank and the Rogues' Gallery share one row, a card each (a casebook with no cases: the rank's
+       card alone). The count of the casebook's stars is still there for a screen reader. */
+    if (any) {
+      h += '<div class="rank-line' + (cs ? "" : " one") + '"><section class="rank" aria-label="Your rank">' + '<svg class="rank-badge" viewBox="0 0 48 52" aria-hidden="true" focusable="false"><use href="#i-badge"></use></svg>' +
+        '<div class="rank-txt"><b class="rank-title">' + esc(rank.title) + '</b><span class="rank-next">' + nextLine + "</span>" +
+        '<span class="rank-bar" aria-hidden="true"><i style="width:' + Math.round(100 * way.lit / Math.max(1, way.n)) + '%"></i></span></div>' +
+        '<div class="rank-count sr" role="img" aria-label="' + total + " of " + max + ' stars"><b>' + total + "</b><span>/" + max + "</span></div></section>" +
+        (cs ? galleryStripHtml() : "") + "</div>";
+    }
     if (up && up.next) { h += upHtml(up); }
     h += '<h2 class="sr">Case files</h2>';
     /* the files chapter by chapter: the class's own chapter first, then the earlier chapters of the course,
-       the most recent first (chapter 5: 5, 4, 3, 2). Nothing is folded away, and the main button still opens
-       the next file in book order. A casebook of the class's own chapter alone has one group: its heading
-       is there for a screen reader, and the eye has the class line and the tabs ("Ch. 2 · File 1"). */
+       the most recent first (chapter 5: 5, 4, 3, 2). (2.13) The class's chapter is open and the others are
+       folded, a line each; the main button still opens the next file in book order. */
     var groups = BOOK.units.filter(function (u) { return FILES.some(function (f) { return fileChapter(f) === u.chapter; }); })
       .sort(function (a, b) { return (b.chapter === player.chapter) - (a.chapter === player.chapter) || b.chapter - a.chapter; });
     var classGroup = null;
     groups.forEach(function (u) { if (u.chapter === player.chapter) { classGroup = u; } });
     var classUnit = !!classGroup;
-    var solo = groups.length === 1 && classUnit && !BOOK.ahead;
+    /* (the chapter that is open when the casebook opens: the class's own, or the first of the list) */
+    var openCh = classUnit ? player.chapter : (groups.length ? groups[0].chapter : 0);
     /* The class's chapter has no case files yet: a note says so. With the noun drill the chapter still has
        its "Every noun" file, and the note names it. A course with no case files at all yet (a class still on
        an earlier chapter, one of Latin IB) has the drill files alone, and the note says that. (A chapter whose
@@ -3366,16 +3576,19 @@
           (groups.length > 1 ? " The other files are from the chapters before it." : "") + "</p>";
       }
     }
+    /* (the chapters stand in a list of their own, closer together than the casebook's other parts) */
+    if (groups.length) { h += '<div class="cb-list">'; }
     groups.forEach(function (u) {
       var list = FILES.filter(function (f) { return fileChapter(f) === u.chapter; }), x = cs ? planChapter(u.chapter) : null;
-      h += '<section class="cb-ch' + (u.chapter === player.chapter ? " here" : "") + (solo ? " solo" : "") + (x && x.cases.some(shownCase) ? " has-cases" : "") + '" aria-labelledby="ch-' + u.chapter + '">' + chapterHead(u) +
+      var withCases = !!(x && x.cases.some(shownCase)), open = u.chapter === (FOLD === null ? openCh : FOLD);
+      h += '<section class="cb-ch' + (u.chapter === player.chapter ? " here" : "") + (open ? " open" : "") + (withCases ? " has-cases" : "") + '" aria-labelledby="ch-' + u.chapter + '">' + chapterHead(u, list, open) +
+        '<div class="cb-body" id="chb-' + u.chapter + '"' + (open ? "" : " hidden") + ">" +
         (BOOK.ahead === u.chapter ? '<p class="ch-note">Your class meets this in chapter ' + u.chapter + ".</p>" : "");
-      /* (2.3) a chapter with cases: each case's header and its folders, then the chapter's extra files */
-      if (x && x.cases.some(shownCase)) { h += chapterCasesHtml(x, nf, first, done, left, "lead") + "</section>"; return; }
-      h += '<ul class="files' + (list.length === 5 ? " n5" : "") + '">';
-      list.forEach(function (f) { h += folderHtml(f, nf, first, done, left); });
-      h += "</ul></section>";
+      /* (2.3) a chapter with cases: each case's header and its leads, then the chapter's other files; (2.13) a
+         chapter with none: its files group by group */
+      h += (withCases ? chapterCasesHtml(x, nf, first, done, left, "lead") : groupsHtml(list, false, nf, first, done, left)) + "</div></section>";
     });
+    if (groups.length) { h += "</div>"; }
     if (BOOK.locked.length) {
       h += '<section class="cb-locked" aria-labelledby="ch-later"><h3 class="ch-h" id="ch-later"><b>Later chapters</b></h3><ul class="lk-list">';
       BOOK.locked.forEach(function (e) {
@@ -3383,13 +3596,6 @@
         h += '<li class="lk">' + icon("files", "ic lk-ic") + "<b>Chapter " + e.chapter + "</b> · " + (short ? '<span class="lk-t">' + rich(short) + "</span> · " : "") + '<span class="lk-n">Opens at chapter ' + e.chapter + " (change your chapter at the top)</span></li>";
       });
       h += "</ul></section>";
-    }
-    var target = any ? (paused ? paused.file : nf) : null;
-    if (knockC && !paused) {
-      h += '<div class="dock' + (cs ? " cs-stick" : "") + '"><button type="button" class="btn primary" data-primary data-knock="' + esc(knockC.id) + '"><span>' + esc(LC.ui.knock) + "<small>" + txt(villain(knockC).caseTitle) + "</small></span>" + icon("next") + "</button></div>";
-    } else if (target) {
-      var verb = paused ? "Resume" : (first ? "Open" : (done ? "Replay" : "Continue:"));
-      h += '<div class="dock' + (cs ? " cs-stick" : "") + '"><button type="button" class="btn primary" data-primary data-open="' + esc(target.id) + '"><span>' + verb + " " + esc(fileName(target)) + "<small>" + txt(target.title) + "</small></span>" + icon("next") + "</button></div>";
     }
     /* the foot: the way to the other games (on the games site only) and the reset, with the sources page
        between them in the same row. Where the players are chosen on the home page, this is the link for
@@ -3441,7 +3647,12 @@
     if (first && BOOK.verbs) { setFlag("news:verbs"); }
     if (nv) { lines.splice(lines.length - 1, 0, nv); moods.splice(lines.length - 2, 0, "point"); }
     greeted = true;
-    var nextEl = (up && up.next ? v.querySelector(".mv-up") : null) || v.querySelector(".cs-case.due .cs-head") || v.querySelector(".folder.next");
+    /* (2.13) what he looks at with his last line: the offer to move up, the case whose knock is due, the row of
+       the next file; while that is in a folded chapter, the main button, which names it */
+    var nextEl = null;
+    [up && up.next ? v.querySelector(".mv-up") : null, v.querySelector(".cs-case.due .cs-head"), v.querySelector(".fl.next"), v.querySelector(".dock .btn.primary")].forEach(function (n) {
+      if (!nextEl && n && n.getClientRects().length) { nextEl = n; }
+    });
     runSequence(lines, moods, function (n) { if (n === lines.length - 1 && nextEl) { lookAtNode(nextEl, 2000); } });
     reserveStage(lines.map(function (s) { return [{ html: s }]; }), lines.length > 1 ? { dots: [0, lines.length] } : null);
     homeDock();
@@ -6012,7 +6223,7 @@
   var CASES = window.CaseLogic && typeof window.CaseLogic.plan === "function" ? window.CaseLogic : null;
   var LC = CL.cases && typeof CL.cases === "object" && CL.cases.ui && CL.cases.state && CL.cases.stamp ? CL.cases : null;
   var CB = null;          /* the cases of the casebook: { plan (CaseLogic.plan), cases, grade } */
-  var FILE_N = {};        /* file id -> its number on the folder: its place in its case (extra files after them) */
+  var FILE_N = {};        /* file id -> its number: (2.13) its place in its chapter on the casebook (numberFiles) */
   var TRIES = {};         /* file id -> rounds played on this visit without 2 stars (after three: the stuck line) */
   var CV = null;          /* the case screen */
   var FIN = null;         /* the arrest on show (Finale.play) */
@@ -6042,10 +6253,11 @@
     for (k in more || {}) { if (own(more, k)) { m[k] = more[k]; } }
     return m;
   }
-  /* the casebook's cases, worked out when it opens (useCasebook): the plan, the files in case order, their
-     numbers, and the flag caught: of every case whose files are all solved already (old stars from 2.2) */
+  /* the casebook's cases, worked out when it opens (useCasebook): the plan, the files in case order (a chapter's
+     cases first, then its other files; (2.13) their numbers follow that order, numberFiles), and the flag caught:
+     of every case whose files are all solved already (old stars from 2.2) */
   function useCases(p) {
-    CB = null; FILE_N = {};
+    CB = null;
     if (!CASES || !LC || !p) { return; }
     var g = BOOK.course && +BOOK.course.grade ? +BOOK.course.grade : +p.grade, pl = null;
     var reg = { cases: arr(C.cases).filter(function (c) { return !!villain(c); }), units: C.units };
@@ -6057,11 +6269,6 @@
     pl.files.forEach(function (id) { var f = fileById(id); if (f && !had[id]) { had[id] = true; list.push(f); } });
     FILES.forEach(function (f) { if (!had[f.id]) { list.push(f); } });
     FILES = list;
-    pl.chapters.forEach(function (x) {
-      var n = 0;
-      x.cases.filter(shownCase).forEach(function (c) { c.files.forEach(function (id, i) { FILE_N[id] = i + 1; }); n += c.files.length; });
-      x.extra.forEach(function (id, i) { FILE_N[id] = n + i + 1; });
-    });
     var got = CASES.newlyCaught(pl.cases, save).filter(function (id) { return setFlag("caught:" + id); });
     if (got.length) { persist(); }
   }
@@ -6100,7 +6307,7 @@
     return fill(S.lamps, caseMap(c, st));
   }
   /* a case on the casebook: its header (a button to the case screen; a covered one while the case before it is
-     open), then its folders as in 2.2 */
+     open), then (2.13) its leads, a row each */
   function caseHtml(c, nf, first, done, left, kind) {
     var r = villain(c), st = caseState(c), U = LC.ui, A = LC.a11y || {}, n = esc(fill(U.caseN, { n: c.n }));
     var shut = closedCase(st), h = '<div class="cs-case' + (shut ? " caught" : "") + (st.due ? " due" : "") + (st.status !== "open" ? " sealed" : "") + '">';
@@ -6113,24 +6320,17 @@
     h += '<button type="button" class="cs-head" data-case="' + esc(c.id) + '" aria-label="' + esc(plain(label)) + '"><span class="cs-bust">' + bustHtml(c, !shut) + "</span>" +
       '<span class="cs-txt"><span class="cs-n">' + n + '</span><b class="cs-title">' + txt(r.caseTitle) + '</b><span class="cs-alias">' + txt(r.alias) + "</span></span>" +
       '<span class="cs-strip"></span>' + (shut ? '<span class="cs-stamp">' + esc(LC.stamp.closed) + "</span>" : '<span class="cs-state">' + esc(state) + "</span>") + "</button>";
-    h += '<ul class="files cs-files">';
-    c.files.forEach(function (id) { var f = fileById(id); if (f) { h += folderHtml(f, nf, first, done, left, kind); } });
+    h += '<ul class="fl-list cs-leads">';
+    c.files.forEach(function (id) { var f = fileById(id); if (f) { h += rowHtml(f, nf, first, done, left, kind); } });
     return h + "</ul></div>";
   }
-  /* a chapter with cases: its cases, then its extra files. (2.3) A chapter of one open case of
-     four files and one extra file is a row of five folders from 900 px wide, as the five folders of a chapter of
-     2.2: the extra file beside the case's folders, under its own label (css4-cases.css, .cs-row) */
+  /* a chapter with cases: its cases, each with its leads, then (2.13) its other files group by group, as in a
+     chapter with no case (groupsHtml; its other case files are "More case files") */
   function chapterCasesHtml(x, nf, first, done, left, kind) {
     var shown = x.cases.filter(shownCase), extra = x.extra.map(fileById).filter(Boolean);
-    var row = shown.length === 1 && extra.length === 1 && caseState(shown[0]).status === "open" && shown[0].files.filter(function (id) { return !!fileById(id); }).length === 4;
-    var h = '<div class="cs-list' + (row ? " cs-row" : "") + '">';
+    var h = '<div class="cs-list">';
     shown.forEach(function (c) { h += caseHtml(c, nf, first, done, left, kind); });
-    if (extra.length) {
-      h += '<h4 class="cs-extra">' + esc(LC.ui.extra) + '</h4><ul class="files">';
-      extra.forEach(function (f) { h += folderHtml(f, nf, first, done, left); });
-      h += "</ul>";
-    }
-    return h + "</div>";
+    return h + "</div>" + groupsHtml(extra, true, nf, first, done, left);
   }
   /* the streets of the headers go in once the casebook is on the page (the kit gives elements) */
   function fillStrips(v) {
@@ -6139,16 +6339,20 @@
       if (s) { slot.appendChild(s); } else { slot.parentNode.removeChild(slot); }
     });
   }
-  /* the strip above the chapters: Rogues' Gallery: 1 of 2 caught, with a small frame for each rogue of the grade */
+  /* the Rogues' Gallery beside the rank: a small frame for each rogue of the grade and how many are caught, "1 of 2
+     caught" ((2.13) a card, a button to the gallery as the strip was; its name, for a screen reader and on a wide
+     screen, is the strip's line: "Rogues' Gallery: 1 of 2 caught") */
   function galleryStripHtml() {
-    var caught = 0, fr = "";
+    var caught = 0, fr = "", U = LC.ui;
     CB.cases.forEach(function (c) {
       var st = caseState(c);
       var shut = closedCase(st);
       if (shut) { caught++; }
       fr += '<span class="gs-f">' + frameHtml({ who: c.villain, shadow: !shut, covered: !shut && st.status !== "open" }) + "</span>";
     });
-    return '<button type="button" class="gal-strip" data-action="gallery"><span class="gs-t">' + esc(fill(LC.ui.galleryCount, { caught: caught, total: CB.cases.length })) + '</span><span class="gs-fr" aria-hidden="true">' + fr + "</span></button>";
+    var w = { caught: caught, total: CB.cases.length };
+    return '<button type="button" class="gal-strip" data-action="gallery" aria-label="' + esc(fill(U.galleryCount, w)) + '"><span class="gs-lb">' + esc(U.gallery) + '</span><span class="gs-fr" aria-hidden="true">' + fr + "</span>" +
+      '<span class="gs-t"><b>' + esc(fill(U.galleryN || "{caught} of {total}", w)) + "</b><small>" + esc(U.galleryCaught || "caught") + "</small></span></button>";
   }
   /* "Welcome back, detective." begins the line of a case still open: he says it once a visit, and a line that
      says how the player came (the games' home page) takes its place, as his hello does in 2.2 */
@@ -6248,7 +6452,10 @@
   /* the opening: five beats of the rogue's record and the plan, Next and Skip on each */
   function caseOpening() {
     var c = CV.c, r = villain(c), beats = arr(r.opening).filter(function (b) { return b && typeof b.say === "string" && b.say; }).slice(0, 5);
-    beats.push({ mood: "point", say: fill(LC.opening, caseMap(c)) });
+    /* (2.13) {first}: the number of the case's first file (a chapter's second case does not begin at File 1) */
+    var f1 = null;
+    c.files.forEach(function (id) { if (!f1) { f1 = fileById(id); } });
+    beats.push({ mood: "point", say: fill(LC.opening, caseMap(c, null, { first: f1 ? numOf(f1) : 1 })) });
     clearViewTimers();
     CV.beats = beats; CV.i = 0; CV.opening = true;
     if (CV.shown) { drawCase(0, false); }
@@ -6469,7 +6676,9 @@
      the foot's links as the casebook's gap and the foot's margin say. */
   function homeDock() {
     if (view !== "home") { return; }
-    var d = desk.querySelector(".v-home > .dock.cs-stick"), end = d && d.nextElementSibling, on = false;
+    /* ((2.13) the button is the casebook's first part in the page and its last on a wide screen, by the stylesheet:
+       the foot's links are found by their name) */
+    var d = desk.querySelector(".v-home > .dock.cs-stick"), end = d && d.parentNode.querySelector(".home-end"), on = false;
     if (!d) { return; }
     if (end && getComputedStyle(d).position !== "static") {
       var gap = parseFloat(getComputedStyle(d.parentNode).rowGap) || 0, mt = parseFloat(getComputedStyle(end).marginTop) || 0;
@@ -6738,6 +6947,9 @@
     sound: toggleSound,
     music: toggleMusic,
     "music-next": nextPiece,
+    /* (2.13) the sound button opens its menu and closes it; the menu's "About this piece" */
+    audio: function () { if (audioOn) { audioClose(false); } else { audioOpen(); } },
+    "music-about": function () { audioClose(false); openNotebook("music"); },
     clue: askClue,
     "tr-check": trCheck,
     reset: function () { openConfirm("reset"); },
@@ -6869,6 +7081,8 @@
     /* (2.8) the button after the first "Also right" line of a tile question's answer: the other lines, in place */
     if (t.hasAttribute("data-also")) { Sfx.play("tap"); trAlsoOpen(t, t.getAttribute("aria-expanded") !== "true"); return; }
     if (t.hasAttribute("data-primary")) { primary(t); return; }
+    /* (2.13) the line of a chapter on the casebook: the chapter opens, or folds again */
+    if (t.hasAttribute("data-fold")) { Sfx.play("tap"); foldChapter(t); return; }
     /* (2.3) a case header on the casebook: the case screen; "Watch the arrest again" in the gallery */
     if (t.hasAttribute("data-case")) { Sfx.play("tap"); showCase(t.getAttribute("data-case")); return; }
     if (t.hasAttribute("data-arrest")) { Sfx.play("tap"); arrestFrom(t.getAttribute("data-arrest")); return; }
@@ -6912,6 +7126,14 @@
     }
     if (nbOpen) {
       if (k === "Escape" || k === "n" || k === "N") { e.preventDefault(); closeNotebook(); } else if (k === "Tab") { trapTab(e, nb); }
+      return;
+    }
+    /* (2.13) the sound menu is open: Esc closes it, Tab stays in it, M still switches the sound effects; no other
+       key reaches the screen under it (Enter and Space press the menu's own button) */
+    if (audioOn) {
+      if (k === "Escape") { e.preventDefault(); audioClose(true); }
+      else if (k === "Tab") { trapTab(e, audioMenu); }
+      else if (k === "m" || k === "M") { e.preventDefault(); toggleSound(); }
       return;
     }
     if (k === "Escape") { if (upAsk && view === "home") { e.preventDefault(); upShow(false); return; } hideGloss(); return; }

@@ -89,6 +89,8 @@
     /* ============================ FILE 7: THE WORDS ============================ */
     {
       id: "c6-fwords", n: 7, title: "Semester Final: The Words",
+      /* (2.13) a test paper: the casebook lists it under Tests */
+      group: "test",
       blurb: "The words of chapters 1 to 6, the way your vocabulary quizzes ask them.",
       briefing: [
         { mood: "wave",
@@ -323,6 +325,8 @@
     /* ============================ FILE 8: THE MOCK PAPER ============================ */
     {
       id: "c6-fmock", n: 8, title: "Semester Final: Mock Paper A",
+      /* (2.13) a test paper: the casebook lists it under Tests */
+      group: "test",
       blurb: "A practice final on chapters 1 to 5 and chapter 6’s words, in five parts.",
       /* the points of each question in order: 1 in parts 1 to 4, 2 in part 5 */
       marks: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2],
@@ -939,6 +943,8 @@
     /* ============================ FILE 9: MOCK PAPER B ============================ */
     {
       id: "c6-fmockb", n: 9, title: "Semester Final: Mock Paper B",
+      /* (2.13) a test paper: the casebook lists it under Tests */
+      group: "test",
       blurb: "A second practice final, with new questions: the same five parts as Paper A.",
       /* the points of each question in order: 1 in parts 1 to 4, 2 in part 5 */
       marks: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2],

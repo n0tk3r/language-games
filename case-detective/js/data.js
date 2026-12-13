@@ -24,7 +24,11 @@
  *   starRules: [{ min, stars }],                    // share of first-try answers -> stars
  *   inspector: { name, shortName, nameNote, lines:{...} },
  *   files: [{
- *     id, n, title, blurb,
+ *     id, n, title, blurb,                          // n: its number in its own data file. (2.13) The casebook numbers the
+ *                                                   // files of a chapter by their place on its page (game.js, numberFiles)
+ *     group?: "test",                               // (2.13) a test paper (a mock test, a review for a final): the casebook
+ *                                                   // lists it under Tests. Without it the game tells: a drill, a Say It file
+ *                                                   // (every question a tile question), else a case file
  *     briefing: [{ mood, say, show?, lesson?, point? }], // dialogue beats, in order
  *                                                   // show = "recap" (the file's recap card) or "chart" (the
  *                                                   // declension chart, the same one as in the Notebook)

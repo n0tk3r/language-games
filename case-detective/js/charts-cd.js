@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of seventeen charts of the game Row the Endings (window.CD_ROW_CHARTS).
+ * Case Detective: its own copy of twenty-one charts of the game Row the Endings (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
  * "Every verb" scripts and draws these charts in the Notebook, each in its chapter's Notebook and in the later
@@ -7,7 +7,9 @@
  * its orders beside laudō's and moneō's. Of Row the Endings' verb charts of chapters 1 to 8 one is left out,
  * c08-dic-duc-fac: it shows dīcō, faciō and ferō, verbs of later chapters (the note of c08-imperative names their
  * short orders). (2.12) Seventeen: chapter 9's hic, ille and iste and the nine words like sōlus (UNUS NAUTA), drawn
- * as magnus is, the three genders side by side.
+ * as magnus is, the three genders side by side. (2.13) Twenty-one: chapter 10's present, imperfect, future and orders
+ * of audiō (the fourth family) and capiō (the third with a borrowed i), side by side with agō as in chapter 8's
+ * future and orders.
  *
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file). { id, ch, kind: "verb" | "noun" | "pronoun", title, sub,
@@ -24,7 +26,8 @@
  *   other chart joins the entries and meanings of its first block's columns.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
- *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun".
+ *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
+ *   those of chapter 10's four: they teach audīs against capis, audit against audiet, and the short orders.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -45,7 +48,11 @@ window.CD_ROW_CHARTS = {
   "c09-hic",
   "c09-ille",
   "c09-iste",
-  "c09-solus"
+  "c09-solus",
+  "c10-present",
+  "c10-imperfect",
+  "c10-future",
+  "c10-imperative"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -64,7 +71,11 @@ window.CD_ROW_CHARTS = {
   "c09-hic": "<i>hic, haec, hoc</i>",
   "c09-ille": "<i>ille, illa, illud</i>",
   "c09-iste": "<i>iste, ista, istud</i>",
-  "c09-solus": "<i>sōlus, sōla, sōlum</i>"
+  "c09-solus": "<i>sōlus, sōla, sōlum</i>",
+  "c10-present": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the present",
+  "c10-imperfect": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the imperfect",
+  "c10-future": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the future",
+  "c10-imperative": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: orders and the infinitive"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -83,7 +94,11 @@ window.CD_ROW_CHARTS = {
   "c09-hic": "This: with a noun (<i>hic locus</i>, this place) or alone (he, she, it)",
   "c09-ille": "That: with a noun (<i>ille locus</i>, that place) or alone (he, she, it)",
   "c09-iste": "That of yours: it goes exactly like <i>ille</i>",
-  "c09-solus": "The nine <b>-īus</b> words: genitive <b>-īus</b> and dative <b>-ī</b> in every gender"
+  "c09-solus": "The nine <b>-īus</b> words: genitive <b>-īus</b> and dative <b>-ī</b> in every gender",
+  "c10-present": "The third family, the fourth, and the third with a borrowed <b>i</b>",
+  "c10-imperfect": "Imperfect active: <b>-ēbā-</b> in <i>agō</i>, <b>-iēbā-</b> in <i>audiō</i> and <i>capiō</i>",
+  "c10-future": "Future active: <b>-am, -ēs, -et</b>, with an <b>i</b> before them in <i>audiō</i> and <i>capiō</i>",
+  "c10-imperative": "The orders and the infinitive of the three verbs"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -102,7 +117,11 @@ window.CD_ROW_CHARTS = {
   "c09-hic": "<i>Huius</i> and <i>huic</i> serve all three genders. Mind the long marks: <i>hōc</i> and <i>hāc</i> are ablatives; <i>hoc</i> is the neuter nominative and accusative.",
   "c09-ille": "Like <i>magnus</i>, except <i>ille</i>, the neuter <i>illud</i>, the genitive <i>illīus</i> and the dative <i>illī</i> in all three genders.",
   "c09-iste": "<i>Iste</i> points to something near the person you are talking to, and it can sound scornful: <i>iste tyrannus</i>, that tyrant of yours.",
-  "c09-solus": "UNUS NAUTA: <i>ūnus, nūllus, ūllus, sōlus, neuter, alius, uter, tōtus, alter</i>. Apart from <b>-īus</b> and <b>-ī</b> they go like <i>magnus</i> (<i>alius</i> has <i>aliud</i>, and borrows <i>alterīus</i> for “of another”)."
+  "c09-solus": "UNUS NAUTA: <i>ūnus, nūllus, ūllus, sōlus, neuter, alius, uter, tōtus, alter</i>. Apart from <b>-īus</b> and <b>-ī</b> they go like <i>magnus</i> (<i>alius</i> has <i>aliud</i>, and borrows <i>alterīus</i> for “of another”).",
+  "c10-present": "<i>Audiō</i> keeps a long <b>ī</b>: <i>audīs, audīmus, audītis</i>. <i>Capiō</i> has a short i, like <i>agis</i>: <i>capis, capimus, capitis</i>. But <i>capiō</i> and <i>capiunt</i> have the i of <i>audiō</i> and <i>audiunt</i>.",
+  "c10-imperfect": "Was hearing, was taking: <b>-iēbā-</b> in both.",
+  "c10-future": "One letter apart: <i>audit</i> hears, <i>audiet</i> will hear; <i>capiunt</i> they take, <i>capient</i> they will take.",
+  "c10-imperative": "Short orders: <i>dīc</i>, <i>dūc</i>, <i>fac</i>. Their plurals are regular: <i>dīcite</i>, <i>dūcite</i>, <i>facite</i>."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -4180,6 +4199,681 @@ window.CD_ROW_CHARTS = {
    ],
    "vocOn": false,
    "note": "UNUS NAUTA: ūnus, nūllus, ūllus, sōlus, neuter, alius, uter, tōtus, alter. Apart from -īus and -ī, they go like magnus (alius has aliud)."
+  },
+  {
+   "id": "c10-present",
+   "ch": 10,
+   "kind": "verb",
+   "title": "agō, audiō, capiō: the present",
+   "sub": "The fourth conjugation and the -iō verbs of the third, beside agō",
+   "blocks": [
+    {
+     "label": "Present active",
+     "cols": [
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "agō",
+        "src": "ref",
+        "s": "ag",
+        "e": "ō"
+        },
+        {
+        "f": "audiō",
+        "src": "ref",
+        "s": "aud",
+        "e": "iō"
+        },
+        {
+        "f": "capiō",
+        "src": "ref",
+        "s": "cap",
+        "e": "iō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "agis",
+        "src": "ref",
+        "s": "ag",
+        "e": "is"
+        },
+        {
+        "f": "audīs",
+        "src": "ref",
+        "s": "aud",
+        "e": "īs"
+        },
+        {
+        "f": "capis",
+        "src": "ref",
+        "s": "cap",
+        "e": "is"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "agit",
+        "src": "ref",
+        "s": "ag",
+        "e": "it"
+        },
+        {
+        "f": "audit",
+        "src": "ref",
+        "s": "aud",
+        "e": "it"
+        },
+        {
+        "f": "capit",
+        "src": "ref",
+        "s": "cap",
+        "e": "it"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "agimus",
+        "src": "ref",
+        "s": "ag",
+        "e": "imus"
+        },
+        {
+        "f": "audīmus",
+        "src": "ref",
+        "s": "aud",
+        "e": "īmus"
+        },
+        {
+        "f": "capimus",
+        "src": "ref",
+        "s": "cap",
+        "e": "imus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "agitis",
+        "src": "ref",
+        "s": "ag",
+        "e": "itis"
+        },
+        {
+        "f": "audītis",
+        "src": "ref",
+        "s": "aud",
+        "e": "ītis"
+        },
+        {
+        "f": "capitis",
+        "src": "ref",
+        "s": "cap",
+        "e": "itis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "agunt",
+        "src": "ref",
+        "s": "ag",
+        "e": "unt"
+        },
+        {
+        "f": "audiunt",
+        "src": "ref",
+        "s": "aud",
+        "e": "iunt"
+        },
+        {
+        "f": "capiunt",
+        "src": "ref",
+        "s": "cap",
+        "e": "iunt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "audiō keeps a long ī: audīs, audīmus, audītis. capiō is third conjugation, with a short i: capis, capimus, capitis. Both keep the i in -iō and -iunt."
+  },
+  {
+   "id": "c10-imperfect",
+   "ch": 10,
+   "kind": "verb",
+   "title": "agō, audiō, capiō: the imperfect",
+   "sub": "audiō and capiō put -iē- before the -bam endings",
+   "blocks": [
+    {
+     "label": "Imperfect active",
+     "cols": [
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "agēbam",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbam"
+        },
+        {
+        "f": "audiēbam",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēbam"
+        },
+        {
+        "f": "capiēbam",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēbam"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "agēbās",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbās"
+        },
+        {
+        "f": "audiēbās",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēbās"
+        },
+        {
+        "f": "capiēbās",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēbās"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "agēbat",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbat"
+        },
+        {
+        "f": "audiēbat",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēbat"
+        },
+        {
+        "f": "capiēbat",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēbat"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "agēbāmus",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbāmus"
+        },
+        {
+        "f": "audiēbāmus",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēbāmus"
+        },
+        {
+        "f": "capiēbāmus",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēbāmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "agēbātis",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbātis"
+        },
+        {
+        "f": "audiēbātis",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēbātis"
+        },
+        {
+        "f": "capiēbātis",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēbātis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "agēbant",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbant"
+        },
+        {
+        "f": "audiēbant",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēbant"
+        },
+        {
+        "f": "capiēbant",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēbant"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "agēbam, but audiēbam and capiēbam: the i stays, then -ēbam, -ēbās, -ēbat."
+  },
+  {
+   "id": "c10-future",
+   "ch": 10,
+   "kind": "verb",
+   "title": "agō, audiō, capiō: the future",
+   "sub": "Like agō: -am, -ēs, -et, with no -bi-",
+   "blocks": [
+    {
+     "label": "Future active",
+     "cols": [
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "agam",
+        "src": "ref",
+        "s": "ag",
+        "e": "am"
+        },
+        {
+        "f": "audiam",
+        "src": "ref",
+        "s": "aud",
+        "e": "iam"
+        },
+        {
+        "f": "capiam",
+        "src": "ref",
+        "s": "cap",
+        "e": "iam"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "agēs",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēs"
+        },
+        {
+        "f": "audiēs",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēs"
+        },
+        {
+        "f": "capiēs",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "aget",
+        "src": "ref",
+        "s": "ag",
+        "e": "et"
+        },
+        {
+        "f": "audiet",
+        "src": "ref",
+        "s": "aud",
+        "e": "iet"
+        },
+        {
+        "f": "capiet",
+        "src": "ref",
+        "s": "cap",
+        "e": "iet"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "agēmus",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēmus"
+        },
+        {
+        "f": "audiēmus",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēmus"
+        },
+        {
+        "f": "capiēmus",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "agētis",
+        "src": "ref",
+        "s": "ag",
+        "e": "ētis"
+        },
+        {
+        "f": "audiētis",
+        "src": "ref",
+        "s": "aud",
+        "e": "iētis"
+        },
+        {
+        "f": "capiētis",
+        "src": "ref",
+        "s": "cap",
+        "e": "iētis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "agent",
+        "src": "ref",
+        "s": "ag",
+        "e": "ent"
+        },
+        {
+        "f": "audient",
+        "src": "ref",
+        "s": "aud",
+        "e": "ient"
+        },
+        {
+        "f": "capient",
+        "src": "ref",
+        "s": "cap",
+        "e": "ient"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "audiam, audiēs, audiet and capiam, capiēs, capiet go like agam, agēs, aget, with the i kept. audiēs is the future; audīs is the present."
+  },
+  {
+   "id": "c10-imperative",
+   "ch": 10,
+   "kind": "verb",
+   "title": "agō, audiō, capiō: imperative and infinitive",
+   "sub": "Commands and the infinitive",
+   "blocks": [
+    {
+     "label": "Imperative",
+     "cols": [
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "imps",
+       "label": "Sg.",
+       "name": "imperative singular",
+       "cells": [
+        {
+        "f": "age",
+        "src": "ref",
+        "s": "ag",
+        "e": "e"
+        },
+        {
+        "f": "audī",
+        "src": "ref",
+        "s": "aud",
+        "e": "ī"
+        },
+        {
+        "f": "cape",
+        "src": "ref",
+        "s": "cap",
+        "e": "e"
+        }
+       ]
+      },
+      {
+       "k": "impp",
+       "label": "Pl.",
+       "name": "imperative plural",
+       "cells": [
+        {
+        "f": "agite",
+        "src": "ref",
+        "s": "ag",
+        "e": "ite"
+        },
+        {
+        "f": "audīte",
+        "src": "ref",
+        "s": "aud",
+        "e": "īte"
+        },
+        {
+        "f": "capite",
+        "src": "ref",
+        "s": "cap",
+        "e": "ite"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "inf",
+       "label": "Inf.",
+       "name": "present active infinitive",
+       "cells": [
+        {
+        "f": "agere",
+        "src": "ref",
+        "s": "ag",
+        "e": "ere"
+        },
+        {
+        "f": "audīre",
+        "src": "ref",
+        "s": "aud",
+        "e": "īre"
+        },
+        {
+        "f": "capere",
+        "src": "ref",
+        "s": "cap",
+        "e": "ere"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "audiō keeps its ī: audī, audīte, audīre. capiō goes like agō here: cape, capite, capere."
   }
  ]
 };

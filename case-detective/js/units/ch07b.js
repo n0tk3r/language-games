@@ -443,6 +443,8 @@
     /* ============================ FILE 3 ============================ */
     {
       id: "c7-test", n: 7, title: "Mock Test: Chapters 5 to 7",
+      /* (2.13) a test paper: the casebook lists it under Tests */
+      group: "test",
       blurb: "A class paper on chapters 5 to 7: verbs, words and two sentences.",
       /* the points of each question in order, as the class's paper scores its three parts */
       marks: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2],

@@ -25,8 +25,9 @@
  *            its first chapter up to the player's chapter (js/noundrill.js with the nouns of js/nouns.js), as
  *            the last file of a chapter that has case files and as the only file of a chapter that has none yet.
  *            (2.6) The “Every verb” file is added the same way, after “Every noun”, in the chapters the verb drill
- *            has a file for (js/verbdrill.js with the verbs of js/verbs.js, its FILES: chapters 1, 4, 5, 6, 7 and 8;
- *            (2.9) 7 and 8 came with their “Every verb” files, and 6, there since 2.7, had not been named here);
+ *            has a file for (js/verbdrill.js with the verbs of js/verbs.js, its FILES: chapters 1, 4, 5, 6, 7, 8 and
+ *            10; (2.9) 7 and 8 came with their “Every verb” files, and 6, there since 2.7, had not been named here;
+ *            (2.13) 10 came with its “Every verb” file, on the fourth conjugation and the -iō verbs);
  *            chapter 1, with no noun to drill, has it alone.
  * jobColors  { key: { color, ink, tint } }  the colors of the job keys that units add to the six cases and the
  *            verb. color: stripes, borders and chips; ink: text on parchment and on the tint; tint: pale fill
@@ -129,6 +130,7 @@ window.CD_COURSES = {
     { chapter: 7, grade: 6, src: "js/units/ch07.js", more: ["js/units/ch07b.js", "js/units/ch07t.js", "js/units/ch07l.js"] },
     { chapter: 8, grade: 6, src: "js/units/ch08.js", more: ["js/units/ch08t.js", "js/units/ch08l.js"] },
     { chapter: 9, grade: 7, src: "js/units/ch09.js", more: ["js/units/ch09t.js", "js/units/ch09l.js"] },
+    { chapter: 10, grade: 7, src: "js/units/ch10.js", more: ["js/units/ch10t.js", "js/units/ch10l.js"] },
     { chapter: 18, grade: 8, src: "js/units/ch18.js" },
     { chapter: 20, grade: 8, src: "js/units/ch20.js" },
     { chapter: 22, grade: 8, src: "js/units/ch22.js" }

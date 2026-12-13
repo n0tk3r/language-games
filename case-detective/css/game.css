@@ -130,9 +130,28 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .tb-cname { display: none; min-width: 0; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; font: 800 16px/1.2 var(--f-ui); unicode-bidi: isolate; }
 .tb-lab { display: none; }
 .tb-sound .ic-off { display: none; }
-.tb-sound[aria-pressed="false"] .ic-on { display: none; }
-.tb-sound[aria-pressed="false"] .ic-off { display: block; }
-.tb-sound[aria-pressed="false"] { color: var(--cream-2); }
+/* (2.13) the one sound button shows the crossed-out speaker while nothing can sound (game.js, syncAudio) */
+.tb-sound.off .ic-on { display: none; }
+.tb-sound.off .ic-off { display: block; }
+.tb-sound.off { color: var(--cream-2); }
+/* (2.13) The menu of the sound button: a small card that hangs under it, with a switch for the music and one for
+   the sound effects, the piece that is playing and the way to the next one. The game puts it under the button
+   (--snd-t, --snd-r) and its pointer under the button's middle (--snd-p): game.js, audioPlace. A clear sheet lies
+   under it over the whole screen: a tap beside the menu closes it and goes no further. */
+.snd-scrim { position: fixed; z-index: 46; top: 0; right: 0; bottom: 0; left: 0; }
+.snd { position: fixed; z-index: 47; right: var(--snd-r, 8px); top: var(--snd-t, calc(var(--bar) + 4px)); width: 230px; max-width: calc(100vw - 16px); padding: 10px 12px 6px; border-radius: 14px; background: var(--parch); color: var(--ink); box-shadow: 0 0 0 2px #6b4a22, 0 10px 24px rgba(10, 5, 2, .5); }
+.snd::before { content: ""; position: absolute; right: var(--snd-p, 15px); top: -9px; width: 14px; height: 14px; background: var(--parch); box-shadow: -2px -2px 0 #6b4a22; transform: rotate(45deg); }
+.snd-h { margin: 0 0 6px; font: 800 18px/1.2 var(--f-serif); }
+.snd-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 44px; padding: 7px 0; border: 0; border-top: 1px solid var(--parch-3); background: none; color: var(--ink); font: 700 15px/1.2 var(--f-ui); text-align: left; cursor: pointer; }
+/* (the switch: green with its knob on the right while on, gray with its knob on the left while off) */
+.snd-sw { position: relative; flex: none; width: 44px; height: 26px; border-radius: 13px; background: #17906a; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .18); }
+.snd-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .35); transform: translateX(18px); transition: transform .15s ease; }
+.snd-row[aria-pressed="false"] .snd-sw { background: #857667; }
+.snd-row[aria-pressed="false"] .snd-sw::after { transform: none; }
+.snd-now { padding: 8px 0; border-top: 1px solid var(--parch-3); color: var(--ink-2); font: 700 14px/1.25 var(--f-ui); }
+.snd-now b { display: block; color: var(--ink); font-size: 15px; }
+.snd-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; border-top: 1px solid var(--parch-3); }
+.snd-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--red-dk); font: 800 15px/1.2 var(--f-ui); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 /* the music block in the Notebook */
 .mu-now { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .6); font-weight: 800; line-height: 1.3; }
 .mu-now .ic { flex: none; width: 22px; height: 22px; color: var(--red-dk); }
@@ -276,13 +295,33 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .c-pic { flex: none; width: 34px; height: 34px; }
 
 /* ------------------------------------------------------------------- home */
-.rank { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 10px; row-gap: 7px; padding: 8px 12px 9px; border-radius: 14px; background: rgba(24, 12, 5, .4); box-shadow: inset 0 0 0 1px rgba(255, 220, 150, .3); }
-.rank-badge { width: 36px; height: 39px; }
-.rank-title { display: block; font: 800 21px/1.1 var(--f-serif); color: #fff; }
-.rank-next { display: block; margin-top: 1px; font-size: 14px; line-height: 1.2; color: var(--cream-2); }
-.rank-count { display: flex; align-items: baseline; font: 800 23px/1 var(--f-ui); color: var(--brass-lt); }
-.rank-count span { font-size: 15px; color: var(--cream-2); }
-/* every star there is to win: three to a rank */
+/* (2.13) The rank is a card: the badge, the rank's name, the way to the next rank in words and as a thin bar (the
+   stars won of the stretch from this rank to the next one: game.js, home). On a casebook with cases the Rogues'
+   Gallery is a second card beside it (.gal-strip, with the cases' styles); under 360 px wide the two stand one
+   above the other, and a casebook with no cases has the rank's card alone (.one). */
+.rank-line { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 8px; min-width: 0; }
+.rank-line.one { grid-template-columns: minmax(0, 1fr); }
+.rank { display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 58px; padding: 7px 10px; border-radius: 12px; background: rgba(24, 12, 5, .42); box-shadow: inset 0 0 0 1px rgba(255, 220, 150, .3); color: var(--cream); }
+.rank-badge { flex: none; width: 30px; height: 33px; }
+.rank-txt { flex: 1 1 auto; min-width: 0; }
+.rank-title { display: block; font: 800 17px/1.1 var(--f-serif); color: #fff; }
+.rank-next { display: block; margin-top: 1px; font: 700 12px/1.2 var(--f-ui); color: var(--cream-2); }
+.rank-bar { display: block; height: 5px; margin-top: 5px; border-radius: 3px; background: rgba(0, 0, 0, .4); overflow: hidden; }
+.rank-bar i, .cb-bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #f4b730, #ffe39a); }
+@media (max-width: 359.98px) {
+  .rank-line { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 900px) {
+  .rank-line { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .rank-line.one { grid-template-columns: minmax(0, 1fr); }
+}
+/* (2.13) the main button is the first part of the casebook, right under the class line; from 900 px wide it stands
+   at the foot of the window (.cs-stick, with the cases' styles) */
+@media (max-width: 899.98px) {
+  .v-home > .dock { margin-top: 0; }
+}
+/* every star there is to win, three to a rank: the row of the gold box of a promotion ((2.13) on the casebook the
+   way to the next rank is the bar above) */
 /* (A row that does not wrap never pushes the page wide: its groups share the width by their stars (--n,
    rankRowHtml) and its stars may shrink, all alike. Twelve stars have their full size from 320 px on; the
    fifteen of a casebook of five files have it from 351 px on, and are 16 px wide at 320.) */
@@ -363,15 +402,80 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 @media (min-width: 900px) and (min-height: 620px) {
   .v-home:has(> .dock.cs-stick) .mv-up { scroll-margin-bottom: 7rem; }
 }
+/* (2.13) The chapters, a line each (game.js, chapterHead): the chapter's number, its title, the stars won of those
+   it holds with a thin bar of them, and a round arrow. The line is a button: it opens the chapter and folds it
+   again. An open chapter is a framed box with its line as the box's head; under it stand its files, slim numbered
+   rows under small group headings (Case files, Say It, Drills, Tests). */
+.cb-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .cb-ch, .cb-locked { position: relative; display: flex; flex-direction: column; min-width: 0; }
+/* (the heading of the chapters that open later; a chapter's own heading holds its line) */
 .ch-h { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font: 800 13px/1.35 var(--f-ui); letter-spacing: .8px; text-transform: uppercase; color: var(--brass-lt); }
-.ch-h .ch-t { font: 700 16px/1.25 var(--f-serif); letter-spacing: 0; text-transform: none; color: var(--cream); }
-.ch-here { padding: 1px 8px; border-radius: 8px; background: var(--red); color: #fff; font: 800 12px/1.45 var(--f-ui); letter-spacing: .6px; white-space: nowrap; }
-/* (one group, of the class's own chapter: the heading is for a screen reader) */
-.cb-ch.solo > .ch-h { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.cb-ch > .ch-h { display: block; font: inherit; letter-spacing: 0; text-transform: none; color: inherit; }
+.cb-fold { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px 10px; width: 100%; min-height: 48px; padding: 9px 10px 9px 12px; border: 0; border-radius: 12px; background: rgba(24, 12, 5, .42); box-shadow: inset 0 0 0 1px rgba(255, 220, 150, .26); color: var(--cream); text-align: left; cursor: pointer; }
+.cb-fold:active { transform: translateY(1px); }
+.cb-ftx { display: block; min-width: 0; }
+/* (the number and "Your class is here" side by side; where the line is too narrow for both, one above the other) */
+.cb-fn { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font: 800 12px/1.3 var(--f-ui); letter-spacing: .9px; text-transform: uppercase; color: var(--brass-lt); }
+.cb-fold .ch-t { display: block; font: 700 16px/1.2 var(--f-serif); color: var(--cream); overflow-wrap: break-word; }
+.ch-here { padding: 1px 6px; border-radius: 8px; background: var(--red); color: #fff; font: 800 12px/1.5 var(--f-ui); letter-spacing: 0; white-space: nowrap; }
+.cb-fst { display: inline-flex; align-items: center; gap: 4px; font: 800 13px/1 var(--f-ui); color: var(--cream); white-space: nowrap; }
+.cb-fst svg { width: 16px; height: 16px; fill: #f4b730; stroke: #6b430c; stroke-width: 1.2; }
+.cb-fst.full { color: var(--brass-lt); }
+.cb-chev { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 227, 154, .14); box-shadow: inset 0 0 0 1.5px rgba(255, 227, 154, .45); }
+.cb-chev svg { width: 14px; height: 14px; fill: none; stroke: var(--brass-lt); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cb-bar { grid-column: 1 / -1; display: block; height: 5px; border-radius: 3px; background: rgba(0, 0, 0, .4); overflow: hidden; }
+/* (an open chapter: the arrow points down, and the bar gives way to the rows' own stars) */
+.cb-fold[aria-expanded="true"] .cb-chev svg { transform: rotate(90deg); }
+.cb-fold[aria-expanded="true"] .cb-bar { display: none; }
+.cb-ch.open { gap: 9px; padding: 0 10px 12px; border-radius: 14px; background: rgba(24, 12, 5, .5); box-shadow: inset 0 0 0 2px rgba(255, 227, 154, .5); }
+.cb-ch.open > .ch-h { margin: 0 -10px; }
+.cb-ch.open .cb-fold { padding-top: 11px; border-radius: 14px 14px 0 0; background: rgba(255, 227, 154, .1); box-shadow: none; }
+.cb-body { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
 .ch-note { font-size: 15px; line-height: 1.35; color: var(--cream-2); }
-.cb-ch .ch-note { margin-top: 4px; }
-.cb-ch:not(.solo) > .files { margin-top: 26px; }
+/* the heading of a group of files, with a hairline to the edge of the box */
+.cb-sec { display: flex; align-items: center; gap: 8px; margin: 3px 2px -2px; font: 800 12px/1.2 var(--f-ui); letter-spacing: 1px; text-transform: uppercase; color: var(--brass-lt); }
+.cb-sec::after { content: ""; flex: 1; height: 1px; background: rgba(255, 220, 150, .28); }
+.cb-sec small { font: 700 12px/1.2 var(--f-ui); letter-spacing: 0; text-transform: none; color: var(--cream-2); }
+/* A file: a slim row in the paper of a folder: its number in a box on the left, its title, its stars on the right;
+   over the stars the flag of the file to open next, or the ribbon of a file solved without a clue. As many columns
+   of rows as the desk has room for, each 270 px wide or more (two on a laptop or a tablet, one on a phone). */
+.fl-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 7px; margin: 0; padding: 0; list-style: none; }
+.fl-list > li { display: flex; min-width: 0; }
+.fl { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: stretch; width: 100%; min-height: 54px; padding: 0; border: 2px solid #6b4a22; border-radius: 5px 12px 12px 5px; background: linear-gradient(180deg, #f8e2ae 0%, #ecc983 100%); color: var(--ink); text-align: left; cursor: pointer; box-shadow: 0 2px 0 #4a2f14, 0 5px 9px rgba(20, 10, 4, .28); overflow: hidden; }
+.fl:active { transform: translateY(2px); }
+.fl-no { display: grid; place-items: center; border-right: 2px solid #6b4a22; background: linear-gradient(180deg, #e7c078 0%, #d6a957 100%); color: #5a3a12; font: 800 16px/1 var(--f-ui); }
+.fl-no b { display: grid; place-items: center; width: 28px; height: 28px; font: inherit; }
+.fl-t { align-self: center; padding: 7px 8px 7px 11px; font: 800 17px/1.14 var(--f-serif); overflow-wrap: break-word; }
+.fl-r { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 3px; padding: 0 10px 0 2px; }
+.fl-top { display: flex; align-items: center; gap: 4px; }
+.fl .stars { display: flex; align-items: center; gap: 1px; }
+.fl .stars svg { width: 18px; height: 18px; fill: rgba(255, 246, 220, .25); stroke: #8a6d3b; stroke-width: 1.5; }
+.fl .stars svg.on { fill: #f4b730; stroke: #6b430c; stroke-width: 1.2; }
+.fl-ribbon { width: 17px; height: 17px; margin: -2px 1px -1px 0; }
+.fl-flag { padding: 1px 7px; border-radius: 6px; background: var(--red); color: #fff; font: 800 12px/1.4 var(--f-ui); letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; }
+/* the file to open next glows like a lamp, and its number is red */
+.fl.next { border-color: var(--red-dk); box-shadow: 0 2px 0 #4a2f14, 0 0 0 3px rgba(255, 227, 154, .95), 0 0 18px 4px rgba(255, 206, 110, .5); }
+.fl.next .fl-no { border-right-color: var(--red-dk); background: linear-gradient(180deg, #c8323a, #a01a24); color: #fff; }
+/* a solved file (two stars or more): the double ring of a stamp around its number */
+.fl.closed .fl-no b { border: 3px double var(--stamp); border-radius: 50%; color: var(--stamp); transform: rotate(-9deg); }
+.fl.next.closed .fl-no b { border-color: #fff; color: #fff; }
+@media (max-width: 359.98px) {
+  .fl { grid-template-columns: 34px minmax(0, 1fr) auto; }
+  .fl-t { padding-left: 9px; font-size: 16px; }
+  .fl .stars svg { width: 16px; height: 16px; }
+}
+@media (min-width: 600px) {
+  .fl-list { gap: 9px 12px; }
+}
+@media (min-width: 900px) {
+  .cb-fold { padding: 9px 12px 9px 14px; }
+  /* (the number and the title in one line) */
+  .cb-ftx { display: flex; align-items: baseline; gap: 12px; }
+  .cb-fn { flex: none; }
+  .cb-fold .ch-t { min-width: 0; }
+  .cb-ch.open { padding: 0 12px 14px; }
+  .cb-ch.open > .ch-h { margin: 0 -12px; }
+}
 /* the chapters that open later: a line each, not a button */
 /* (not .locked: that is the class of a question's answers once they are locked) */
 .lk-list { display: grid; gap: 4px; margin: 4px 0 0; padding: 0; list-style: none; }
@@ -1417,6 +1521,11 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .rc-tables.close .rc-t thead th { letter-spacing: 0; font-size: 12.5px; }
 .rc-tables.close .rc-who { font-size: 12.5px; white-space: normal; }
 .rc-tables.close .rc-t tbody th { font-size: 12.5px; }
+/* (2.13) on a phone narrower than 360 px a chart's entry line is 17 px: each of the three entries of chapter 10's
+   charts ("audiō, audīre, audīvī, audītum, hear") keeps to one line there, and more of the chart under them shows */
+@media (max-width: 359.98px) {
+  .nb-rc .rc-entry { font-size: 17px; }
+}
 /* (2.6) a chart's tab: its title is one line of words under the chapter, not one item per word */
 .rc-tt { display: block; text-align: left; }
 
@@ -1451,7 +1560,6 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .cb-switch { margin-right: -9px; }
   .logo { padding-left: 2px; gap: 6px; font-size: 19px; }
   .logo .ic { width: 24px; height: 24px; }
-  .app:not([data-view="home"]):not([data-view="players"]):not([data-view="setup"]) .tb-music { display: none; }
   .tb-btn { padding: 0 8px; }
   .pips { gap: 3px; }
   .pip { width: var(--pip, 11px); height: var(--pip, 11px); }
@@ -1493,7 +1601,7 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .tb-games:not([hidden]) ~ .logo { font-size: 16px; }
 }
 /* With the player chip as well (the casebook, js/game.js marks the app has-chip), a phone held upright has no
-   room for the logo's title in one line beside the six buttons of the bar (with the music button): its title
+   room for the logo's title in one line beside the buttons of the bar: its title
    may take two lines, and its small line gives way (the casebook's head says the grade and the chapter right
    below it). The narrowest phones close the bar up a little more, and the title is a size smaller there. */
 @media (max-width: 419.98px) {
@@ -1688,9 +1796,6 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .f-flag { top: -16px; padding: 4px 10px 8px; font-size: 12px; }
   .f-stamp { width: 70px; font-size: 12px; letter-spacing: .8px; }
   .stars svg { width: 26px; height: 26px; }
-  .rank { padding: 10px 16px 12px; column-gap: 14px; }
-  .rank-title { font-size: 24px; }
-  .rank-badge { width: 44px; height: 48px; }
   .rk-g { padding: 4px 4px; }
   .rk-g svg { width: 24px; height: 24px; }
   .bf-title { font-size: 32px; }
@@ -1721,7 +1826,6 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .nb-case .c-pic { width: 44px; height: 44px; }
   /* the casebook (the players and the steps: css3-players.css) */
   .cb-name { font-size: 22px; }
-  .ch-h .ch-t { font-size: 17px; }
 }
 /* the player chip says the name where the bar has room for it */
 @media (min-width: 900px) {
@@ -1904,33 +2008,9 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .cb-name { font-size: 19px; }
   .cb-class { font-size: 14px; }
   .cb-head .tlink { padding: 0 8px; font-size: 15px; }
-  .rank:not(.many) { column-gap: 12px; }
-  .rank:not(.many) .rk-g svg { width: 20px; height: 20px; }
-  /* (a chapter of five files, the four case files and "Every noun": three and two, so that it takes the two
-     rows that four files take here, and the home screen still fits a tablet on its side) */
-  .files.n5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .files.n5 .f-title { font-size: 20px; }
-}
-/* on a laptop the rank, its stars and their count stand in one row (a casebook of up to 15 stars) */
-@media (min-width: 1000px) and (min-height: 480px) {
-  .rank:not(.many) { grid-template-columns: auto minmax(0, 1fr) auto auto; }
-  .rank:not(.many) .rank-row { grid-column: 3; grid-row: 1; gap: 4px; }
-  .rank:not(.many) .rk-g { flex: none; }
-  .rank:not(.many) .rank-count { grid-column: 4; grid-row: 1; }
 }
 @media (min-width: 1220px) {
   .files { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  /* (a chapter of five files, the four case files and "Every noun", keeps one row) */
-  .files.n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-  /* (2.6: chapter 1's five files, four case files and "Every verb" with no case, stand in such a row. In a folder
-     of 143 px the stars a size smaller and Open a little narrower, as in a case's row of five (.cs-row), so that
-     Open stays inside the folder beside them; a stamp that does not fit beside them takes a line of its own) */
-  .files.n5 .folder { padding-left: 10px; padding-right: 10px; }
-  .files.n5 .f-foot { gap: 4px; flex-wrap: wrap; row-gap: 6px; }
-  .files.n5 .stars { gap: 1px; }
-  .files.n5 .stars svg { width: 20px; height: 20px; }
-  .files.n5 .f-go { padding: 4px 6px; }
-  .files.n5 .f-stamp { width: min-content; min-width: 58px; margin-left: auto; padding: 3px 4px 2px; }
   .folder { min-height: 176px; }
   .f-ch { display: none; }
 }
@@ -1993,7 +2073,6 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .clue-btn { min-height: 46px; }
   .folder { min-height: 104px; }
   .f-blurb { display: none; }
-  .rank { padding-top: 8px; padding-bottom: 9px; }
   .is-sentence.has-clue .method { display: none; }
   /* the recap's place is kept from the first line here, so the cover has one (short) form for all lines */
   .v-brief .bf-blurb, .v-brief .bf-meta { display: none; }
@@ -2116,8 +2195,6 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .f-title { font-size: 19px; }
   .f-blurb { display: none; }
   .files { gap: 26px 12px; margin-top: 20px; }
-  .rank { padding: 7px 12px 8px; }
-  .rank-title { font-size: 20px; }
   .sheet { padding: 8px 14px 10px; }
   .sh-why { margin-top: 5px; font-size: 16px; line-height: 1.34; }
   .btn { min-height: 46px; font-size: 17px; }
@@ -2408,9 +2485,9 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .cs-files .f-foot { flex-wrap: wrap; row-gap: 6px; }
 .cs-files .f-stamp { width: min-content; min-width: 58px; margin-left: auto; padding: 3px 4px 2px; }
 
-/* ---- the casebook: a case's header (a button to the case screen), its folders, the chapter's extra files */
-.cs-list { display: flex; flex-direction: column; gap: 16px; margin-top: 10px; }
-.cs-case { display: flex; flex-direction: column; min-width: 0; }
+/* ---- the casebook: a case's header (a button to the case screen), then (2.13) its leads, a row each */
+.cs-list { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.cs-case { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
 .cs-head {
   display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 7px 10px; width: 100%; min-height: 44px; margin: 0; padding: 8px 10px 10px;
   border: 2px solid rgba(255, 220, 150, .5); border-radius: 14px; background: rgba(24, 12, 5, .5); color: var(--cream);
@@ -2434,18 +2511,15 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 /* a case that is not open yet: who to catch first */
 .cs-covered { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 12px; border: 2px dashed rgba(255, 220, 150, .4); border-radius: 14px; color: var(--cream-2); }
 .cs-seal { font-size: 15px; line-height: 1.35; }
-.cs-list .files { margin-top: 26px; }
-.cs-extra { margin: 4px 0 0; font: 800 13px/1.35 var(--f-ui); letter-spacing: .8px; text-transform: uppercase; color: var(--brass-lt); }
-/* (with the column's gap of 16 px: the 26 px a chapter's heading leaves above its folders, for the folders' tabs) */
-.cs-extra + .files { margin-top: 10px; }
-/* From 900 px wide (a laptop, a tablet on its side) the casebook fits a laptop screen as 2.2's did (2.3).
-   The case's header is one line: the bust, the case's name (its title, then its number and the rogue's
-   alias), its state, and the small street of a phone (drawn across the whole desk the street grew to more than 100
-   px tall). The Rogues' Gallery strip stands in the rank's row (.rank-line, game.js). A chapter of one case of four
-   files and one extra file (.cs-row, game.js) is one row of five folders, as the five folders of a chapter of 2.2:
-   the extra file beside the case's four, under its own label, which stands beside the case's header. Under 900 px
-   wide nothing of this: the box of the rank and the strip is no box there. */
-.rank-line { display: contents; }
+/* Nothing unsolved is red: in a case, the lead to open next wears a brass flag and a brass number, with dark ink.
+   Files in no case keep their red. */
+.cs-leads .fl-flag { background: var(--brass); color: var(--brass-ink); }
+.cs-leads .fl.next { border-color: #6b4a22; }
+.cs-leads .fl.next .fl-no { border-right-color: #6b4a22; background: linear-gradient(180deg, #f6cf6a, #e2a93c); color: var(--brass-ink); }
+.cs-leads .fl.next.closed .fl-no b { border-color: var(--stamp); color: var(--stamp); }
+/* From 900 px wide (a laptop, a tablet on its side) the case's header is one line: the bust, the case's name (its
+   title, then its number and the rogue's alias), its state, and the small street of a phone (drawn across the whole
+   desk the street grew to more than 100 px tall). */
 @media (min-width: 900px) {
   .cs-head { grid-template-columns: 40px minmax(0, max-content) auto minmax(96px, 1fr); grid-template-rows: auto; column-gap: 12px; padding: 5px 12px 5px 8px; }
   .cs-head .cs-bust { grid-row: 1; width: 40px; height: 40px; }
@@ -2458,60 +2532,14 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .cs-head .cs-strip { grid-column: 4; grid-row: 1; justify-self: end; width: 100%; max-width: 230px; }
   /* (without the art a header has no street: no empty column for it) */
   .cs-head:not(:has(.cs-strip)) { grid-template-columns: 40px minmax(0, 1fr) auto; }
-  /* the rank and the strip: the strip's words on two lines where the rank needs the room */
-  .rank-line { display: flex; align-items: stretch; gap: 10px; min-width: 0; }
-  .rank-line > .rank { flex: 1 1 auto; min-width: 0; }
-  .rank-line > .gal-strip { flex: 0 1 auto; width: auto; min-width: 0; max-width: 34%; font-size: 14px; }
-  /* Beside the strip, the one row of a laptop (the rank, its stars, their count) has room for the three stars of a
-     first rank only. A longer row, the nine or twelve stars of the way to a higher rank (.long, game.js), keeps
-     its own row under the rank's words, as on a tablet: beside them it left the words a column too narrow for
-     them, a word to a line or no room at all. */
-  .rank-line > .rank.long { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .rank-line > .rank.long .rank-row { grid-column: 1 / -1; grid-row: auto; gap: 5px; }
-  .rank-line > .rank.long .rk-g { flex: var(--n, 1) 1 0; }
-  .rank-line > .rank.long .rank-count { grid-column: auto; grid-row: auto; }
-  /* the row of five: three columns as 2.2's five here (the case's four folders in two of them, two and two; the
-     extra file in the third, its label above it), four and one from 1220 px wide. The folders stand 24 px under
-     what is above them, as 2.2's: the room of their tabs. */
-  .cs-list.cs-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; row-gap: 0; margin-top: 0; }
-  .cs-row > .cs-case { display: contents; }
-  .cs-row .cs-head { grid-column: 1 / -1; grid-row: 1; }
-  .cs-row > .cs-extra { grid-column: 3; grid-row: 2; margin: 4px 0 0; }
-  .cs-row .cs-files { grid-column: 1 / span 2; grid-row: 3; }
-  .cs-row > .cs-extra + .files { grid-column: 3; grid-row: 3; align-self: stretch; grid-template-columns: minmax(0, 1fr); }
-  .cs-row .cs-files, .cs-row > .cs-extra + .files { margin-top: 24px; }
 }
-@media (min-width: 900px) and (max-width: 1219.98px) {
-  /* (the titles of the five at the size of 2.2's five in three columns) */
-  .cs-row .f-title { font-size: 20px; }
-  /* (the extra file's folder as tall as the case's first row, as LB-03 asks: the two lists share the rows of the
-     chapter's grid where the browser has subgrid; elsewhere the extra folder keeps its own height) */
-  .cs-row .cs-files, .cs-row > .cs-extra + .files { grid-row: 3 / span 2; }
-  .cs-row > .cs-extra + .files { grid-template-rows: auto 1fr; }
-  .cs-row .cs-files, .cs-row > .cs-extra + .files { grid-template-rows: subgrid; }
-  /* (and a little closer together: 24 px between the two rows of the case's folders, the room of their tabs, as
-     above the first; the label a line of its own height) */
-  .cs-row .cs-files, .cs-row > .cs-extra + .files { row-gap: 24px; }
-  .cs-row > .cs-extra { margin-top: 2px; line-height: 1.2; }
-}
-@media (min-width: 1220px) {
-  .cs-list.cs-row { grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 12px; }
-  .cs-row .cs-head { grid-column: 1 / span 4; }
-  .cs-row > .cs-extra { grid-column: 5; grid-row: 1; align-self: end; margin: 0; }
-  .cs-row .cs-files { grid-column: 1 / span 4; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .cs-row > .cs-extra + .files { grid-column: 5; grid-row: 2; }
-  /* (in a folder of 135 to 143 px the stars a size smaller, so that Open stays in one line beside them, where
-     2.2's five folders cut it off or a case's folder took it to a line of its own) */
-  .cs-row .folder { padding-left: 10px; padding-right: 10px; }
-  .cs-row .f-foot { gap: 4px; }
-  .cs-row .stars { gap: 1px; }
-  .cs-row .stars svg { width: 20px; height: 20px; }
-  .cs-row .f-go { padding: 4px 6px; }
-}
-/* Where the casebook with its cases is taller than the window (from 900 px wide, his place above the desk), its
-   main button stays on the screen, as on the case screen: the dock is sticky (.cs-stick, game.js), and while it
-   stands away from its own place a band of the desk's color lies under it (.stuck, game.js). */
+/* Where the casebook is taller than the window (from 900 px wide, his place above the desk), its main button stays
+   on the screen, as on the case screen: the dock is sticky (.cs-stick, game.js), and while it stands away from its
+   own place a band of the desk's color lies under it (.stuck, game.js). (2.13) In the page the button is the
+   casebook's first part, for a phone; here it is shown last, above the links of the foot. */
 @media (min-width: 900px) and (min-height: 620px) {
+  .v-home > .dock.cs-stick { order: 1; }
+  .v-home > .home-end { order: 2; }
   .v-home .dock.cs-stick { position: -webkit-sticky; position: sticky; bottom: 14px; z-index: 4; }
   .v-home .dock.cs-stick.stuck::before {
     content: ""; position: absolute; z-index: -1; left: -22px; right: -22px; top: -14px; bottom: -14px; pointer-events: none;
@@ -2519,16 +2547,29 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   }
 }
 
-/* the strip above the chapters: Rogues' Gallery: 1 of 2 caught, a small frame for each rogue */
-.gal-strip {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px; margin: 0; padding: 6px 12px;
-  border: 2px solid rgba(255, 220, 150, .45); border-radius: 14px; background: rgba(24, 12, 5, .4); color: var(--cream);
-  font: 800 15px/1.25 var(--f-ui); text-align: left; cursor: pointer;
-}
+/* (2.13) the Rogues' Gallery beside the rank: a card like the rank's and a button to the gallery, with a small
+   frame for each rogue and how many are caught; from 1200 px wide, where the card has room for it in one line, it
+   says its name as well */
+.gal-strip { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; min-height: 58px; padding: 7px 8px; border: 0; border-radius: 12px; background: rgba(24, 12, 5, .42); box-shadow: inset 0 0 0 1px rgba(255, 220, 150, .3); color: var(--cream); text-align: left; cursor: pointer; }
 .gal-strip:active { transform: translateY(2px); }
-.gs-t { flex: 1 1 auto; min-width: 0; }
-.gs-fr { display: flex; flex: none; gap: 4px; }
-.gs-f { display: block; width: 30px; }
+.gs-lb { display: none; margin-right: auto; font: 800 17px/1.1 var(--f-serif); color: #fff; }
+.gs-fr { display: flex; flex: 0 1 auto; min-width: 0; gap: 3px; }
+.gs-f { display: block; flex: 0 1 24px; min-width: 0; }
+.gs-f svg { width: 100%; height: auto; }
+.gs-t { flex: none; font: 800 15px/1.15 var(--f-ui); color: #fff; white-space: nowrap; }
+.gs-t b { display: block; font: inherit; }
+.gs-t small { display: block; font: 700 12px/1.2 var(--f-ui); color: var(--cream-2); }
+@media (max-width: 359.98px) {
+  .gal-strip { min-height: 46px; }
+}
+@media (min-width: 900px) {
+  .gal-strip { gap: 10px; }
+  .gs-f { flex-basis: 28px; }
+}
+@media (min-width: 1200px) {
+  .gal-strip { justify-content: flex-end; padding-left: 16px; padding-right: 14px; }
+  .gs-lb { display: block; white-space: nowrap; }
+}
 
 /* ---- the case screen: the case's cover, the large street, the opening's sign and calling card, its folders */
 .cs-cover {
@@ -2560,13 +2601,13 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 @media (min-width: 900px) and (min-height: 620px) and (max-height: 799.98px) {
   .v-case .cs-view { width: 100%; max-width: 480px; margin-left: auto; margin-right: auto; }
 }
-/* (2.3) On a short laptop window (from 900 px wide, under 800 px tall) the case screen and a casebook that holds a
-   case show their folders as 2.2 shows every folder on a short window: without the blurb (the file's title, its
-   stars and its Open button stay) and no taller than their words ask, so that the casebook fits the window and the
-   case screen's folders stand above its main button. The screens of 2.2 are as they were. */
+/* (2.3) On a short laptop window (from 900 px wide, under 800 px tall) the case screen shows its folders as 2.2
+   showed every folder on a short window: without the blurb (the file's title, its stars and its Open button stay)
+   and no taller than their words ask, so that they stand above the screen's main button. ((2.13) The casebook has
+   rows now, at every size.) */
 @media (min-width: 900px) and (max-height: 799.98px) {
-  .v-case .f-blurb, .v-home:has(.cb-ch.has-cases) .f-blurb { display: none; }
-  .v-case .folder, .v-home:has(.cb-ch.has-cases) .folder { min-height: 104px; }
+  .v-case .f-blurb { display: none; }
+  .v-case .folder { min-height: 104px; }
 }
 /* (2.3) Where the row of the main button stays on the screen while the page scrolls under it (the case screen, and
    a casebook with its cases from 900 px wide), a control reached by Tab is brought into view clear of the row, not
