@@ -465,7 +465,7 @@
     }
     if (t === "impf") { return "the stem " + st + ", the sign " + sign("ēbā") + " and the ending " + end(d.end) + (d.short ? "; the " + la("ā") + " is short before " + end(d.end) : ""); }
     if (t === "fut") {
-      if (d.vow === "a") { return "the stem " + st + ", the vowel " + la("a") + " and the ending " + end("m") + ": in the future the 1st person singular has an " + la("a"); }
+      if (d.vow === "a") { return "the stem " + st + ", the vowel " + la("a") + " and the ending " + end("m") + ": in this future the 1st person singular has an " + la("a"); }
       return "the stem " + st + ", the vowel " + la(d.vow) + " and the ending " + end(d.end) + (d.vow === "e" ? "; the " + la("ē") + " of the future is short before " + end(d.end) : "");
     }
     if (cell === "imp.sg") { return d.over ? "" : "the stem " + st + " plus " + la("e"); }
@@ -495,7 +495,7 @@
       } else if (t === "fut") {
         s = "the stem " + st + ", the vowel " + la(d.vow) + " and the ending " + end(d.end);
         notes.push(shortI + (d.vow === "e" ? ", and the " + la("ē") + " of the future is short before " + end(d.end) : ""));
-        if (d.vow === "a") { notes.push("in the future the 1st person singular has an " + la("a")); }
+        if (d.vow === "a") { notes.push("in this future the 1st person singular has an " + la("a")); }
       } else if (cell === "imp.sg") { s = d.over ? "" : "the stem " + st + " alone, with no ending"; }
       else if (cell === "imp.pl") { s = "the stem " + st + " plus " + end("te"); }
       else if (cell === "inf.pres") { s = "the stem " + st + " plus " + end("re"); }
@@ -546,7 +546,9 @@
     return "";
   }
   /* the why of a form: what it is, how it is built, and its English */
-  function whyForm(v, cell, C) {
+  /* (2.13.3) bare: without the form's English (the note of a change of tense or number has given it, a question
+     on the English gives it in its prompt); bare "short": its first English version only (a chart's note) */
+  function whyForm(v, cell, C, bare) {
     var d = build(v, cell), s = la(d.f) + " is the <b>" + cellName(cell) + "</b>";
     if (isSum(v)) {
       s += " of " + la("sum") + (cell === "inf.pres" ? ", the second form of its dictionary entry." : ", which is irregular: learn its forms as words.");
@@ -560,7 +562,8 @@
     var out = [s];
     if (cell === "imp.sg") { out.push("It gives an order to one person: " + qEnd(meaning)); }
     else if (cell === "imp.pl") { out.push("It gives an order to more than one person: " + qEnd(meaning)); }
-    else { out.push("It means " + qEnd(meaning)); }
+    else if (bare === "short") { out.push("It means " + qEnd(en1(v, cell))); }
+    else if (!bare) { out.push("It means " + qEnd(meaning)); }
     var en = erNote(v, cell, C);
     if (en) { out.push(en); }
     var cn = conjNote(v, cell);
@@ -590,6 +593,88 @@
     if (t === "fut") { return " Its " + end(x) + " shows the future."; }
     if (cell === "pres.1s") { return " Its " + end(x) + " shows the present" + (tenseOf(target) === "fut" ? "; the future has " + end("iam") + "." : "."); }
     return " Its " + end(x) + ", with no " + la("e") + " after the " + la("i") + ", shows the present.";
+  }
+
+  /* (2.13.3) A wrong card's text also says, in one short sentence, what the question asks that the card does not
+     have. The person's ending is read off the asked form itself: -mus, -tis, -nt, -t, -s, -m or -ō. */
+  function personEnd(form) {
+    var list = ["mus", "tis", "nt", "t", "s", "m", "ō"], i;
+    for (i = 0; i < list.length; i++) { if (ends(form, list[i])) { return list[i]; } }
+    return "";
+  }
+  /* what a question with Latin cards asks, held against the wrong card: the asked tense where the card is of another
+     tense (tense: true; that sentence comes first, so that the letters of the card's own tense still end the text),
+     else the asked person with its ending; a question on the infinitive or an order says which of them it asks */
+  function asks(v, cell, target, kind) {
+    var right = f(v, target);
+    if (target === "inf.pres") { return { tense: false, say: "The infinitive names no one" + (ends(right, "re") ? ": here it ends in " + end("re") : "") + "." }; }
+    if (!finite(target)) { return { tense: false, say: "The question asks for an order to " + (target === "imp.sg" ? "one person" : "more than one person") + "." }; }
+    var tt = tenseOf(target), pt = personOf(target), who = q(WHO[pt]), e = end(personEnd(right));
+    if (finite(cell) && tenseOf(cell) !== tt) {
+      return { tense: true, say: kind === "en" ? q(cap(en1(v, target))) + " is the " + TENSE[tt] + "." : kind === "chart" ? "This chart is of the " + TENSE[tt] + "." : "The question asks for the " + TENSE[tt] + "." };
+    }
+    if (kind === "chart") { return { tense: false, say: "The empty row is " + who + ": " + e + "." }; }
+    if (kind === "number" && finite(cell) && numberOf(cell) !== numberOf(target)) {
+      return { tense: false, say: "The question asks for the " + (numberOf(target) === "p" ? "plural" : "singular") + ": " + who + ", " + e + "." };
+    }
+    if (kind === "tense" || kind === "number") {
+      /* what the card did not keep: the person (laudās for laudat), the number (laudant for laudat), or both */
+      var sameP = finite(cell) && personOf(cell).charAt(0) === pt.charAt(0), sameN = finite(cell) && numberOf(cell) === numberOf(target);
+      return { tense: false, say: "Keep " + (sameP && !sameN ? "the number" : sameN || !finite(cell) ? "the person" : "the person and the number") + ": " + who + ", " + e + "." };
+    }
+    return { tense: false, say: "Here " + who + " ends in " + e + "." };
+  }
+  /* a wrong Latin card said shortly, by what sets it apart from the asked form: a form of another tense by its tense
+     alone ("laudābat is the imperfect: “he / she / it was praising”."), a form of the same tense by its English
+     ("laudant is “they praise”."), an order or the infinitive by its name */
+  function cardShort(v, cell, target) {
+    var d = build(v, cell);
+    if (!finite(cell)) { return la(d.f) + " is the " + cellName(cell) + ": " + qEnd(en1(v, cell)); }
+    if (finite(target) && tenseOf(cell) !== tenseOf(target)) { return la(d.f) + " is the " + TENSE[tenseOf(cell)] + ": " + qEnd(en1(v, cell)) + tenseLetters(v, cell, target); }
+    return la(d.f) + " is " + qEnd(en1(v, cell));
+  }
+  /* the kinds en and chart say the card shortly (in en an order or the infinitive keeps its whole sentence, which
+     explains the name); a change of tense or number and a question on an order keep the card's whole name */
+  function whyNotLatin(v, cell, target, kind) {
+    var a = asks(v, cell, target, kind);
+    var what = kind === "chart" || (kind === "en" && finite(cell)) ? cardShort(v, cell, target) : whatLatin(v, cell, target);
+    return a.tense ? a.say + " " + what : what + " " + a.say;
+  }
+  /* what sets a form apart from another of its tense: "plural" (the same person in the other number), "3rd person"
+     (another person of the same number), "3rd person plural" (both) */
+  function apartName(cell, target) {
+    var pc = personOf(cell), pt = personOf(target);
+    if (pc.charAt(0) === pt.charAt(0)) { return pc.charAt(1) === "p" ? "plural" : "singular"; }
+    if (pc.charAt(1) === pt.charAt(1)) { return PERSON[pc].split(" ").slice(0, 2).join(" "); }
+    return PERSON[pc];
+  }
+  /* a wrong card of the kind name: the form the card names, said by what sets it apart from the form in the prompt:
+     "The imperfect would be servābant." (another tense), "The singular would be servābit." (the same tense: the
+     other number, another person, or both); the whole name where tense and person both differ, and for an order
+     or the infinitive */
+  function nameCard(v, cell, target) {
+    var form = la(f(v, cell));
+    if (finite(cell) && finite(target)) {
+      var sameT = tenseOf(cell) === tenseOf(target), sameP = personOf(cell) === personOf(target);
+      if (sameP && !sameT) { return "The " + TENSE[tenseOf(cell)] + " would be " + form + "."; }
+      if (sameT && !sameP) { return "The " + apartName(cell, target) + " would be " + form + "."; }
+    }
+    return "The " + cellName(cell) + " is " + form + ".";
+  }
+  /* the same for a card of the kind versions, after "“We will praise” is laudābimus": ", the future." (another tense),
+     "." (another person: the card's English shows it), the whole name where both differ */
+  function versionCard(cell, target) {
+    var sameT = tenseOf(cell) === tenseOf(target), sameP = personOf(cell) === personOf(target);
+    if (sameP && !sameT) { return ", the " + TENSE[tenseOf(cell)] + "."; }
+    if (sameT && !sameP) { return "."; }
+    return ", the " + cellName(cell) + ".";
+  }
+  /* the same for an English card (the kinds name and versions): what the form in the prompt is */
+  function butForm(v, cell, target) {
+    var right = f(v, target);
+    if (!finite(target)) { return " But " + la(right) + " is the " + cellName(target) + "."; }
+    if (finite(cell) && tenseOf(cell) !== tenseOf(target)) { return " But " + la(right) + " is the " + TENSE[tenseOf(target)] + "."; }
+    return " But " + la(right) + " ends in " + end(personEnd(right)) + ": " + q(WHO[personOf(target)]) + ".";
   }
 
   /* ------------------------------------------------------------ cards and clues
@@ -797,8 +882,8 @@
       var hide = right === v.parts[0];
       o = { id: id, type: "choice", shuffle: true,
         prompt: hide ? "Which form means " + q(en1(v, target)) + "?" : "Which form of " + named(v) + " means " + q(en1(v, target)) + "?",
-        options: latinCards([target].concat(ch.wrong), v), answer: target, why: whyForm(v, target, C), whyNot: {} };
-      ch.wrong.forEach(function (c) { o.whyNot[c] = whatLatin(v, c, target); keyOf[c] = c; });
+        options: latinCards([target].concat(ch.wrong), v), answer: target, why: whyForm(v, target, C, true), whyNot: {} };
+      ch.wrong.forEach(function (c) { o.whyNot[c] = whyNotLatin(v, c, target, kind); keyOf[c] = c; });
       return finish(o, v, keyOf, ch.clues, function (c) { return la(f(v, c)); });
     }
     if (kind === "name") {
@@ -809,7 +894,7 @@
         /* (2.6) the headword's own form is asked plainly: "Which form is <i>iuvō</i>?" (not "What form of iuvō is iuvō?") */
         prompt: right === v.headword ? "Which form is " + la(right) + "?" : hideN ? "What form of " + la(v.headword) + " is " + la(right) + "?" : "What form of " + named(v) + " is " + la(right) + "?",
         options: [target].concat(ch.wrong).map(function (c) { return englishCard(v, c, C); }), answer: target, why: whyForm(v, target, C), whyNot: {} };
-      ch.wrong.forEach(function (c) { o.whyNot[c] = "The " + cellName(c) + " is " + la(f(v, c)) + ": " + qEnd(en1(v, c)); keyOf[c] = c; });
+      ch.wrong.forEach(function (c) { o.whyNot[c] = nameCard(v, c, target) + butForm(v, c, target); keyOf[c] = c; });
       return finish(o, v, keyOf, ch.clues, function (c) { return "<b>" + label(c, C) + "</b>"; });
     }
     if (kind === "tense" || kind === "number") {
@@ -820,9 +905,9 @@
         prompt: kind === "tense" ? "Put " + la(from) + " into the <b>" + TENSE[tenseOf(target)] + "</b>. Keep the person and the number." :
           "Make " + la(from) + " <b>" + (personOf(target).charAt(1) === "p" ? "plural" : "singular") + "</b>. Keep the person.",
         options: latinCards([target].concat(ch.wrong), v), answer: target,
-        why: (kind === "tense" ? "Same person and number, new tense: " : "Same person, other number: ") + la(from) + ", " + q(en1(v, src)) + ", becomes " + la(right) + ", " + q(en1(v, target)) + ". " + whyForm(v, target, C),
+        why: (kind === "tense" ? "Same person and number, new tense: " : "Same person, other number: ") + la(from) + ", " + q(en1(v, src)) + ", becomes " + la(right) + ", " + q(en1(v, target)) + ". " + whyForm(v, target, C, true),
         whyNot: {} };
-      ch.wrong.forEach(function (c) { o.whyNot[c] = whatLatin(v, c, target); keyOf[c] = c; });
+      ch.wrong.forEach(function (c) { o.whyNot[c] = whyNotLatin(v, c, target, kind); keyOf[c] = c; });
       return finish(o, v, keyOf, ch.clues, function (c) { return la(f(v, c)); });
     }
     if (kind === "versions") {
@@ -850,7 +935,7 @@
         answer: target + "/" + VK[rightV],
         why: la(right) + " is the <b>" + cellName(target) + "</b>. The " + TENSE[tenseOf(target)] + " has " + (vs.length === 3 ? "three" : "two") + " English versions: " + q(english(v, target)) + "." + (special(v, "short-a") ? " " + doNote(v, C) : ""),
         whyNot: {} };
-      ch.wrong.forEach(function (c) { var k = vkey(c, rightV); o.whyNot[k] = q(cap(cardEnglish(v, c, rightV))) + " is " + la(f(v, c)) + ", the " + cellName(c) + "."; keyOf[c] = k; });
+      ch.wrong.forEach(function (c) { var k = vkey(c, rightV); o.whyNot[k] = q(cap(cardEnglish(v, c, rightV))) + " is " + la(f(v, c)) + versionCard(c, target) + butForm(v, c, target); keyOf[c] = k; });
       return finish(o, v, keyOf, ch.clues, function (c) { return q(cardEnglish(v, c, rightV)); });
     }
     if (kind === "mood") {
@@ -861,7 +946,7 @@
         prompt: target === "inf.pres" ? "Which form is the <b>infinitive</b> of " + la(v.headword) + ", " + q(en1(v, target)) + "?" :
           "Which form of " + la(v.headword) + " gives an order to " + (target === "imp.sg" ? "one person" : "more than one person") + ": " + q(en1(v, target)) + "?",
         options: latinCards([target].concat(ch.wrong), v), answer: target, why: whyForm(v, target, C), whyNot: {} };
-      ch.wrong.forEach(function (c) { o.whyNot[c] = whatLatin(v, c, target); keyOf[c] = c; });
+      ch.wrong.forEach(function (c) { o.whyNot[c] = whyNotLatin(v, c, target, kind); keyOf[c] = c; });
       return finish(o, v, keyOf, ch.clues, function (c) { return la(f(v, c)); });
     }
     if (kind === "chart") {
@@ -889,8 +974,8 @@
         prompt: "Which form fills the empty row of this chart of " + named(v) + ", " + q(v.en.v) + "?",
         chart: { title: title, caption: "The " + TENSE[T] + " of " + v.headword, tense: T, verb: v.id,
           rows: P.map(function (p) { var r = { p: p, who: WHO[p], label: PERSON[p], form: f(v, T + "." + p) }; if (T + "." + p === target) { r.gap = true; } return r; }) },
-        options: latinCards([target].concat(ch.wrong), v), answer: target, why: whyForm(v, target, C), whyNot: {} };
-      ch.wrong.forEach(function (c) { o.whyNot[c] = whatLatin(v, c, target); keyOf[c] = c; });
+        options: latinCards([target].concat(ch.wrong), v), answer: target, why: whyForm(v, target, C, "short"), whyNot: {} };
+      ch.wrong.forEach(function (c) { o.whyNot[c] = whyNotLatin(v, c, target, kind); keyOf[c] = c; });
       return finish(o, v, keyOf, ch.clues, function (c) { return la(f(v, c)); });
     }
     return null;

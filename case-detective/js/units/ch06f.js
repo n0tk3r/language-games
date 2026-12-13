@@ -520,11 +520,11 @@
             }
           ],
           answer: "pres.2p",
-          why: "<i>errātis</i> is the <b>2nd person plural of the present</b>: the stem <i>errā-</i> plus the ending <b>-tis</b>. It means “you (pl.) wander, are wandering, do wander”.",
+          why: "<i>errātis</i> is the <b>2nd person plural of the present</b>: the stem <i>errā-</i> plus the ending <b>-tis</b>. It means “you (pl.) wander”.",
           whyNot: {
-            "imp.pl": "<i>errāte</i> is the imperative plural, an order to more than one person: “wander!”",
-            "imp.sg": "<i>errā</i> is the imperative singular, an order to one person: “wander!”",
-            "inf.pres": "<i>errāre</i> is the infinitive: “to wander”."
+            "imp.pl": "<i>errāte</i> is the imperative plural: “wander!” The empty row is “you (pl.)”: <b>-tis</b>.",
+            "imp.sg": "<i>errā</i> is the imperative singular: “wander!” The empty row is “you (pl.)”: <b>-tis</b>.",
+            "inf.pres": "<i>errāre</i> is the infinitive: “to wander”. The empty row is “you (pl.)”: <b>-tis</b>."
           },
           clues: [
             {
@@ -612,9 +612,9 @@
           answer: "pres.3p",
           why: "<i>sunt</i> is the <b>3rd person plural of the present</b> of <i>sum</i>, which is irregular: learn its forms as words. It means “they are”.",
           whyNot: {
-            "inf.pres": "<i>esse</i> is the infinitive: “to be”.",
-            "pres.3s": "<i>est</i> is the 3rd person singular of the present: “he / she / it is”.",
-            "pres.2p": "<i>estis</i> is the 2nd person plural of the present: “you (pl.) are”."
+            "inf.pres": "<i>esse</i> is the infinitive: “to be”. The empty row is “they”: <b>-nt</b>.",
+            "pres.3s": "<i>est</i> is “he / she / it is”. The empty row is “they”: <b>-nt</b>.",
+            "pres.2p": "<i>estis</i> is “you (pl.) are”. The empty row is “they”: <b>-nt</b>."
           },
           clues: [
             {
@@ -715,9 +715,9 @@
           answer: "fut.3p",
           why: "<i>servābunt</i> is the <b>3rd person plural of the future</b>: the stem <i>servā-</i>, the sign <b>-bi-</b> and the ending <b>-nt</b>; before <b>-nt</b> the <i>i</i> of <b>-bi-</b> becomes <i>u</i>. It means “they will save”.",
           whyNot: {
-            "impf.3p": "The 3rd person plural of the imperfect is <i>servābant</i>: “they were saving”.",
-            "pres.3p": "The 3rd person plural of the present is <i>servant</i>: “they save”.",
-            "fut.3s": "The 3rd person singular of the future is <i>servābit</i>: “he / she / it will save”."
+            "impf.3p": "The imperfect would be <i>servābant</i>. But <i>servābunt</i> is the future.",
+            "pres.3p": "The present would be <i>servant</i>. But <i>servābunt</i> is the future.",
+            "fut.3s": "The singular would be <i>servābit</i>. But <i>servābunt</i> ends in <b>-nt</b>: “they”."
           },
           clues: [
             {
@@ -764,9 +764,9 @@
           answer: "impf.2p",
           why: "<i>habēbātis</i> is the <b>2nd person plural of the imperfect</b>: the stem <i>habē-</i>, the sign <b>-bā-</b> and the ending <b>-tis</b>. It means “you (pl.) used to have”.",
           whyNot: {
-            "fut.2p": "The 2nd person plural of the future is <i>habēbitis</i>: “you (pl.) will have”.",
-            "pres.2p": "The 2nd person plural of the present is <i>habētis</i>: “you (pl.) have”.",
-            "impf.2s": "The 2nd person singular of the imperfect is <i>habēbās</i>: “you (sg.) used to have”."
+            "fut.2p": "The future would be <i>habēbitis</i>. But <i>habēbātis</i> is the imperfect.",
+            "pres.2p": "The present would be <i>habētis</i>. But <i>habēbātis</i> is the imperfect.",
+            "impf.2s": "The singular would be <i>habēbās</i>. But <i>habēbātis</i> ends in <b>-tis</b>: “you (pl.)”."
           },
           clues: [
             {
@@ -813,9 +813,9 @@
           answer: "fut.2s",
           why: "<i>remanēbis</i> is the <b>2nd person singular of the future</b>: the stem <i>remanē-</i>, the sign <b>-bi-</b> and the ending <b>-s</b>. It means “you (sg.) will stay”.",
           whyNot: {
-            "impf.2s": "The 2nd person singular of the imperfect is <i>remanēbās</i>: “you (sg.) were staying”.",
-            "pres.2s": "The 2nd person singular of the present is <i>remanēs</i>: “you (sg.) stay”.",
-            "fut.2p": "The 2nd person plural of the future is <i>remanēbitis</i>: “you (pl.) will stay”."
+            "impf.2s": "The imperfect would be <i>remanēbās</i>. But <i>remanēbis</i> is the future.",
+            "pres.2s": "The present would be <i>remanēs</i>. But <i>remanēbis</i> is the future.",
+            "fut.2p": "The plural would be <i>remanēbitis</i>. But <i>remanēbis</i> ends in <b>-s</b>: “you (sg.)”."
           },
           clues: [
             {
@@ -856,11 +856,11 @@
             }
           ],
           answer: "impf.1p",
-          why: "<i>terrēbāmus</i> is the <b>1st person plural of the imperfect</b>: the stem <i>terrē-</i>, the sign <b>-bā-</b> and the ending <b>-mus</b>. It means “we were frightening, used to frighten”.",
+          why: "<i>terrēbāmus</i> is the <b>1st person plural of the imperfect</b>: the stem <i>terrē-</i>, the sign <b>-bā-</b> and the ending <b>-mus</b>.",
           whyNot: {
-            "fut.1p": "<i>terrēbimus</i> is the 1st person plural of the future: “we will frighten”.",
-            "pres.1p": "<i>terrēmus</i> is the 1st person plural of the present: “we frighten”.",
-            "impf.1s": "<i>terrēbam</i> is the 1st person singular of the imperfect: “I was frightening”."
+            "fut.1p": "“We were frightening” is the imperfect. <i>terrēbimus</i> is the future: “we will frighten”.",
+            "pres.1p": "“We were frightening” is the imperfect. <i>terrēmus</i> is the present: “we frighten”.",
+            "impf.1s": "<i>terrēbam</i> is “I was frightening”. Here “we” ends in <b>-mus</b>."
           },
           clues: [
             {
@@ -1138,11 +1138,11 @@
             }
           ],
           answer: "pres.1p",
-          why: "<i>monēmus</i> is the <b>1st person plural of the present</b>: the stem <i>monē-</i> plus the ending <b>-mus</b>. It means “we warn, are warning, do warn”.",
+          why: "<i>monēmus</i> is the <b>1st person plural of the present</b>: the stem <i>monē-</i> plus the ending <b>-mus</b>. It means “we warn”.",
           whyNot: {
-            "imp.sg": "<i>monē</i> is the imperative singular, an order to one person: “warn!”",
-            "imp.pl": "<i>monēte</i> is the imperative plural, an order to more than one person: “warn!”",
-            "inf.pres": "<i>monēre</i> is the infinitive: “to warn”."
+            "imp.sg": "<i>monē</i> is the imperative singular: “warn!” The empty row is “we”: <b>-mus</b>.",
+            "imp.pl": "<i>monēte</i> is the imperative plural: “warn!” The empty row is “we”: <b>-mus</b>.",
+            "inf.pres": "<i>monēre</i> is the infinitive: “to warn”. The empty row is “we”: <b>-mus</b>."
           },
           clues: [
             {
@@ -1230,9 +1230,9 @@
           answer: "fut.1s",
           why: "<i>habēbō</i> is the <b>1st person singular of the future</b>: the stem <i>habē-</i>, the sign <b>-bi-</b> and the ending <b>-ō</b>; before <b>-ō</b> the <i>i</i> of <b>-bi-</b> drops out. It means “I will have”.",
           whyNot: {
-            "impf.1s": "<i>habēbam</i> is the 1st person singular of the imperfect: “I used to have”.",
-            "pres.1s": "<i>habeō</i> is the 1st person singular of the present: “I have”.",
-            "impf.1p": "<i>habēbāmus</i> is the 1st person plural of the imperfect: “we used to have”."
+            "impf.1s": "This chart is of the future. <i>habēbam</i> is the imperfect: “I used to have”.",
+            "pres.1s": "This chart is of the future. <i>habeō</i> is the present: “I have”.",
+            "impf.1p": "This chart is of the future. <i>habēbāmus</i> is the imperfect: “we used to have”."
           },
           clues: [
             {
@@ -1325,9 +1325,9 @@
           answer: "impf.1p/used",
           why: "<i>cēnābāmus</i> is the <b>1st person plural of the imperfect</b>. The imperfect has two English versions: “we were dining, used to dine”.",
           whyNot: {
-            "fut.1p/will": "“We will dine” is <i>cēnābimus</i>, the 1st person plural of the future.",
-            "pres.1p/ing": "“We are dining” is <i>cēnāmus</i>, the 1st person plural of the present.",
-            "impf.1s/used": "“I used to dine” is <i>cēnābam</i>, the 1st person singular of the imperfect."
+            "fut.1p/will": "“We will dine” is <i>cēnābimus</i>, the future. But <i>cēnābāmus</i> is the imperfect.",
+            "pres.1p/ing": "“We are dining” is <i>cēnāmus</i>, the present. But <i>cēnābāmus</i> is the imperfect.",
+            "impf.1s/used": "“I used to dine” is <i>cēnābam</i>. But <i>cēnābāmus</i> ends in <b>-mus</b>: “we”."
           },
           clues: [
             {
@@ -1374,9 +1374,9 @@
           answer: "fut.1p",
           why: "<i>dabimus</i> is the <b>1st person plural of the future</b>: the stem <i>da-</i>, the sign <b>-bi-</b> and the ending <b>-mus</b>. It means “we will give”. <i>dō</i> has a short <i>a</i>: <i>dare</i>, <i>damus</i>, <i>datis</i>, <i>dabam</i> and <i>dabō</i>. Only <i>dās</i> and <i>dā</i> have a long <i>ā</i>.",
           whyNot: {
-            "impf.1p": "The 1st person plural of the imperfect is <i>dabāmus</i>: “we were giving”.",
-            "pres.1p": "The 1st person plural of the present is <i>damus</i>: “we give”.",
-            "fut.1s": "The 1st person singular of the future is <i>dabō</i>: “I will give”."
+            "impf.1p": "The imperfect would be <i>dabāmus</i>. But <i>dabimus</i> is the future.",
+            "pres.1p": "The present would be <i>damus</i>. But <i>dabimus</i> is the future.",
+            "fut.1s": "The singular would be <i>dabō</i>. But <i>dabimus</i> ends in <b>-mus</b>: “we”."
           },
           clues: [
             {
@@ -1423,9 +1423,9 @@
           answer: "impf.2s",
           why: "<i>vidēbās</i> is the <b>2nd person singular of the imperfect</b>: the stem <i>vidē-</i>, the sign <b>-bā-</b> and the ending <b>-s</b>. It means “you (sg.) were seeing, used to see”.",
           whyNot: {
-            "fut.2s": "The 2nd person singular of the future is <i>vidēbis</i>: “you (sg.) will see”.",
-            "pres.2s": "The 2nd person singular of the present is <i>vidēs</i>: “you (sg.) see”.",
-            "impf.2p": "The 2nd person plural of the imperfect is <i>vidēbātis</i>: “you (pl.) were seeing”."
+            "fut.2s": "The future would be <i>vidēbis</i>. But <i>vidēbās</i> is the imperfect.",
+            "pres.2s": "The present would be <i>vidēs</i>. But <i>vidēbās</i> is the imperfect.",
+            "impf.2p": "The plural would be <i>vidēbātis</i>. But <i>vidēbās</i> ends in <b>-s</b>: “you (sg.)”."
           },
           clues: [
             {
@@ -1466,11 +1466,11 @@
             }
           ],
           answer: "fut.2p",
-          why: "<i>superābitis</i> is the <b>2nd person plural of the future</b>: the stem <i>superā-</i>, the sign <b>-bi-</b> and the ending <b>-tis</b>. It means “you (pl.) will overcome”.",
+          why: "<i>superābitis</i> is the <b>2nd person plural of the future</b>: the stem <i>superā-</i>, the sign <b>-bi-</b> and the ending <b>-tis</b>.",
           whyNot: {
-            "impf.2p": "<i>superābātis</i> is the 2nd person plural of the imperfect: “you (pl.) were overcoming”.",
-            "pres.2p": "<i>superātis</i> is the 2nd person plural of the present: “you (pl.) overcome”.",
-            "fut.2s": "<i>superābis</i> is the 2nd person singular of the future: “you (sg.) will overcome”."
+            "impf.2p": "“You (pl.) will overcome” is the future. <i>superābātis</i> is the imperfect: “you (pl.) were overcoming”.",
+            "pres.2p": "“You (pl.) will overcome” is the future. <i>superātis</i> is the present: “you (pl.) overcome”.",
+            "fut.2s": "<i>superābis</i> is “you (sg.) will overcome”. Here “you (pl.)” ends in <b>-tis</b>."
           },
           clues: [
             {
