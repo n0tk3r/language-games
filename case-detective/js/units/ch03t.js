@@ -36,6 +36,7 @@
  *
  * Words: chapters 1 to 3 of the vocabulary file only. Every lemma is a headword of that file letter for letter.
  * Forms: the present tense; the first and second declensions (masculine); no neuter yet.
+ * (2.13.2) Sentence c3-say-12 uses a word of the chapter that no question used before: numerus.
  */
 (function (root) {
   "use strict";
@@ -253,7 +254,24 @@
       ["order", "Start with the owners, <i>Fīliī meī</i>, and their other name. Then <i>habent</i> and what they have."],
       [{ say: "Look at the verb’s ending: <b>-nt</b>. One owner or more?", eliminates: "number" },
        { say: "<i>Agricolae Rōmānī</i> sits between commas. Someone new, or another name?" }],
-      "<i>Habent</i> ends in <b>-nt</b>: <i>Fīliī meī</i>, my sons, have. <i>Agricolae Rōmānī</i> renames them.")
+      "<i>Habent</i> ends in <b>-nt</b>: <i>Fīliī meī</i>, my sons, have. <i>Agricolae Rōmānī</i> renames them."),
+
+    q(12, [
+      w("Agricola", "nom", "agricola", "farmer", "the farmer", "nom. sg."),
+      w("magnum", "acc", "magnus", "large, great", "great", "acc. sg.", { of: 2 }),
+      w("numerum", "acc", "numerus", "number", "a number", "acc. sg."),
+      w("amīcōrum", "gen", "amīcus", "friend", "of friends", "gen. pl."),
+      w("habet", "verb", "habeō", "have, hold", "has", "3rd sg. pres.", { after: "." })],
+      [["the farmer", 0], ["has", 4], ["a great number", [1, 2]], ["of friends", 3]],
+      "The farmer has a great number of friends.",
+      null,
+      [["the farmers", 0, "number", "That is more than one farmer. <i>Habet</i> ends in <b>-t</b>: one has, <i>Agricola</i>."],
+       ["have", 4, "number", "<i>Habet</i> ends in <b>-t</b>: one has. “Have” would be <i>habent</i>."],
+       ["of a friend", 3, "noun-number", "<i>Amīcōrum</i> ends in <b>-ōrum</b>: “of” more than one friend. “Of a friend” would be <i>amīcī</i>."]],
+      ["who-whom", "<i>Agricola</i> is the one who has. <i>Magnum numerum</i>, with <b>-um</b>, is what he has."],
+      [{ say: "Look at the verb’s ending: <b>-t</b> or <b>-nt</b>? One has, or more?", eliminates: "number" },
+       { say: "<i>Numerus</i> means “number”. <i>Amīcōrum</i> ends in <b>-ōrum</b>: what does that ending say?" }],
+      "<i>Habet</i> ends in <b>-t</b>: one, <i>Agricola</i>. In the second declension <b>-ōrum</b> is “of” for more than one: <i>numerum amīcōrum</i>, <b>a number of friends</b>.")
   ];
 
   root.CD_MORE = root.CD_MORE || {};
@@ -266,6 +284,9 @@
     ],
     wordList: {
       groups: [
+        { title: "Nouns (second declension)", items: [
+          { la: "numerus, numerī", note: "m.", en: "number" }
+        ] },
         { title: "Nouns (first declension)", items: [
           { la: "fāma, fāmae", note: "f.", en: "fame, reputation" }
         ] },

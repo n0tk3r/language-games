@@ -37,6 +37,7 @@
  *
  * Words: chapters 1 to 4 of the vocabulary file only. Every lemma is a headword of that file letter for letter.
  * Forms: the present tense, with the present of sum; the first and second declensions with the neuters.
+ * (2.13.2) Sentences c4-lat-12 and c4-lat-13 use words of the chapter that no question used before: officium, bāsium.
  */
 (function (root) {
   "use strict";
@@ -212,7 +213,37 @@
       "Romans usually put <i>nōn</i> right before <i>sunt</i>, and <i>mala</i> last.",
       [{ say: "“The plans are”: one thing or more? Which form of the verb <i>sum</i>?", eliminates: "number" },
        { say: "Bad says what the plans are. Is <i>cōnsilium</i> masculine or neuter?" }],
-      "“The plans” are the subject: <i>Cōnsilia</i>, neuter plural, with <i>nōn sunt</i>. Whose? <i>fīliī meī</i>. Bad: <i>mala</i>.")
+      "“The plans” are the subject: <i>Cōnsilia</i>, neuter plural, with <i>nōn sunt</i>. Whose? <i>fīliī meī</i>. Bad: <i>mala</i>."),
+
+    q(12, "Duty always calls good teachers.", null, [
+      w("Officium", "nom", "officium", "duty, service", "duty", "nom. sg."),
+      w("magistrōs", "acc", "magister", "teacher", "teachers", "acc. pl."),
+      w("bonōs", "acc", "bonus", "good", "good", "acc. pl.", { of: 1 }),
+      w("semper", null, "semper", "always", "always", "adverb"),
+      w("vocat", "verb", "vocō", "call", "calls", "3rd sg. pres.", { after: "." })],
+      [["vocant", 4, "3rd pl. pres.", "number", "<i>Vocant</i> is “they call”. Duty is one: <i>vocat</i>."],
+       ["magistrī", 1, "nom. pl.", "who-whom", "The teachers are called: they need the object’s ending, <i>magistrōs</i>. <i>Magistrī</i> has a subject’s ending."],
+       ["bonī", 2, "nom. pl.", "describes", "<i>Bonī</i> has a subject’s ending. The teachers are called: <i>magistrōs bonōs</i>, both <b>-ōs</b>."]],
+      ["describes", "<i>Bonōs</i> belongs to <i>magistrōs</i>: keep the two side by side."],
+      "Romans usually put <i>bonōs</i> after its noun, <i>semper</i> before the verb, and the verb last.",
+      [{ say: "“Duty” is one. Which ending does the verb take?", eliminates: "number" },
+       { say: "Duty calls, and the teachers are called. Which two endings say that?" }],
+      "Ask who calls: duty. <i>Officium</i> is neuter, so its <b>-um</b> can be the subject. The teachers are called, the object: <b>magistrōs bonōs</b>."),
+
+    q(13, "The woman gives the son many kisses.", null, [
+      w("Fēmina", "nom", "fēmina", "woman", "the woman", "nom. sg."),
+      w("fīliō", "dat", "fīlius", "son", "the son", "dat. sg."),
+      w("multa", "acc", "multus", "much, many", "many", "acc. pl.", { of: 3 }),
+      w("bāsia", "acc", "bāsium", "kiss", "kisses", "acc. pl."),
+      w("dat", "verb", "dō", "give", "gives", "3rd sg. pres.", { after: "." })],
+      [["multam", 2, "acc. sg.", "neuter", "<i>Bāsia</i> ends in <b>-a</b>, but it is neuter plural, not one thing like <i>fēmina</i>: <i>multa</i>."],
+       ["fīlium", 1, "acc. sg.", "to-whom", "The son is the one given to: the dative, <i>fīliō</i>. <i>Fīlium</i> would be given himself."],
+       ["dant", 4, "3rd pl. pres.", "number", "<i>Dant</i> is “they give”. The woman is one: <i>dat</i>."]],
+      ["describes", "<i>Multa</i> belongs to <i>bāsia</i>: keep the two side by side."],
+      "Romans often put <i>multa</i> before its noun, and the verb last.",
+      [{ say: "“The woman” is one. Which ending does the verb take?", eliminates: "number" },
+       { say: "<i>Bāsium</i> is neuter. How do a neuter plural and its describing word end?" }],
+      "Find who gives: <i>Fēmina</i>, with <i>dat</i>. The son is given to: <i>fīliō</i>. A neuter plural object and its describing word end in <b>-a</b>: <b>multa bāsia</b>.")
   ];
 
   root.CD_MORE = root.CD_MORE || {};
@@ -226,8 +257,13 @@
     wordList: {
       groups: [
         { title: "Other nouns", items: [
+          { la: "bāsium, bāsiī", note: "n.", en: "kiss" },
           { la: "bellum, bellī", note: "n.", en: "war" },
+          { la: "officium, officiī", note: "n.", en: "duty, service" },
           { la: "vir, virī", note: "m.", en: "man, hero" }
+        ] },
+        { title: "More verbs", items: [
+          { la: "vocō, vocāre, vocāvī, vocātum", en: "to call, to summon" }
         ] },
         { title: "More describing words", items: [
           { la: "avārus, avāra, avārum", en: "greedy, avaricious" },

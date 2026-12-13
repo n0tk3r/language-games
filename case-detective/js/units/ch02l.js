@@ -45,6 +45,7 @@
  * Words: chapters 1 and 2 of the vocabulary file only. Nouns of the first declension in every case; the
  * describing words in their -a forms, with feminine nouns; the verbs of chapter 1 in the present. Every lemma
  * and every decoy is a form of that file, letter for letter.
+ * (2.13.2) Sentence c2-lat-13 uses a word of the chapter that no question used before: fortūna.
  */
 (function (root) {
   "use strict";
@@ -238,7 +239,23 @@
       "Romans usually put the subject first and the verb last: <i>Poētae sine pecūniā nōn valent</i>.",
       [{ say: "“The poets” are more than one. Which ending does the verb take?", eliminates: "number" },
         { say: "<i>Sine</i>, “without”: which case comes after it? And where does <i>nōn</i> stand?" }],
-      "“The poets” are the subject: <i>Poētae</i>, with <i>nōn valent</i>. <i>Sine</i> takes the ablative: <i>pecūniā</i>.")
+      "“The poets” are the subject: <i>Poētae</i>, with <i>nōn valent</i>. <i>Sine</i> takes the ablative: <i>pecūniā</i>."),
+
+    Q(13, "Fortune often saves the sailor’s life.", null,
+      [W("Fortūna", "nom", "fortūna", "fortune, luck", "fortune", "nom. sg."),
+        W("vītam", "acc", "vīta", "life", "life", "acc. sg."),
+        W("nautae", "gen", "nauta", "sailor", "the sailor’s", "gen. sg.", { of: 1 }),
+        W("saepe", null, "saepe", "often", "often", "adverb"),
+        W("servat", "verb", "servō", "save", "saves", "3rd sg. pres.", { after: "." })],
+      [["servant", 4, "3rd pl. pres.", "number", "<i>Servant</i> ends in <b>-nt</b>: “they save”. Fortune is one: <b>-t</b>, <i>servat</i>."],
+        ["vīta", 1, "nom. sg.", "who-whom", "<i>Vīta</i> is a subject’s ending. The life gets saved: it needs the object’s ending, <i>vītam</i>."],
+        ["nautam", 2, "acc. sg.", "whose", "<i>Nautam</i> is the object’s ending. “The sailor’s” says whose life: the genitive, <i>nautae</i>."],
+        ["nautārum", 2, "gen. pl.", "noun-number", "<i>Nautārum</i> is “of the sailors”, more than one. “The sailor’s” is one: <i>nautae</i>."]],
+      ["order", "<i>Nautae</i> stays right by <i>vītam</i>, the life it owns: <i>vītam nautae</i>."],
+      "Romans usually put <i>saepe</i> right before the verb, and the verb last.",
+      [{ say: "Fortune is one. Which ending does the verb take?", eliminates: "number" },
+        { say: "“The sailor’s”: which case says whose? And the life gets saved: which ending?" }],
+      "Find the doer: <i>Fortūna</i>, fortune, is one, so <i>servat</i>. The life gets saved: <i>vītam</i>. “The sailor’s” says whose: the genitive, <b>nautae</b>.")
   ];
 
   var FILES = [

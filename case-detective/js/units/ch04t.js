@@ -39,6 +39,7 @@
  *
  * Words: chapters 1 to 4 of the vocabulary file only. Every lemma is a headword of that file letter for letter.
  * Forms: the present tense, with the present of sum; the first and second declensions with the neuters.
+ * (2.13.2) Sentences c4-say-12 to c4-say-14 use words of the chapter that no question used before: oculus, exitium, nihil.
  */
 (function (root) {
   "use strict";
@@ -243,7 +244,57 @@
       ["if", "<i>Sī</i> starts the “if” part: <i>Sī vir monet</i>. The other half says what happens then."],
       [{ say: "Look at the verbs, <i>monet</i> and <i>vident</i>. Which one is in the part with <i>Sī</i>?" },
        { say: "<i>Perīcula</i> comes from <i>perīculum</i>. One danger or more?", eliminates: "neuter" }],
-      "<i>Sī</i> goes with <i>monet</i>: if the man warns. Then <i>vident</i>, <b>-nt</b>: the boys see the dangers.")
+      "<i>Sī</i> goes with <i>monet</i>: if the man warns. Then <i>vident</i>, <b>-nt</b>: the boys see the dangers."),
+
+    q(12, [
+      w("Oculī", "nom", "oculus", "eye", "eyes", "nom. pl."),
+      w("puellae", "gen", "puella", "girl", "the girl’s", "gen. sg."),
+      w("bellī", "pred", "bellus", "pretty, handsome, charming", "pretty", "nom. pl.", { of: 0 }),
+      w("sunt", "verb", "sum", "be", "(they) are", "3rd pl. pres.", { after: "." })],
+      [["the girl’s", 1], ["eyes", 0], ["are", 3], ["pretty", 2]],
+      "The girl’s eyes are pretty.",
+      null,
+      [["of war", 2, "meaning", "<i>Bellī</i> of <i>bellum</i> would be “of war”. But this <i>bellī</i> stands with <i>sunt</i> and ends like <i>Oculī</i>: pretty."],
+       ["eye", 0, "number", "<i>Oculī</i> ends in <b>-ī</b>, and <i>sunt</i> is “are”: more than one eye. One eye is <i>oculus</i>."],
+       ["is", 3, "number", "<i>Sunt</i> is “are”: more than one. “Is” would be <i>est</i>."]],
+      ["order", "Say whose eyes first, <i>puellae</i>, then <i>Oculī</i> and <i>sunt</i>. Last, what the eyes are: pretty."],
+      [{ say: "Look at the verb: <i>sunt</i>, “are”. One eye, or more?", eliminates: "number" },
+       { say: "<i>Bellī</i> ends like <i>Oculī</i>. Does it say what the eyes are?" }],
+      "Find the word <i>bellī</i> matches: <i>Oculī</i>, eyes, masculine plural. Here, with <i>sunt</i>, it says what the eyes are: <b>pretty</b>."),
+
+    q(13, [
+      w("Mora", "nom", "mora", "delay", "delay", "nom. sg."),
+      w("est", "verb", "sum", "be", "is", "3rd sg. pres."),
+      w("exitium", "pred", "exitium", "destruction, ruin", "the ruin", "nom. sg."),
+      w("cōnsiliī", "gen", "cōnsilium", "plan, advice", "of a plan", "gen. sg."),
+      w("bonī", "gen", "bonus", "good, kind", "good", "gen. sg.", { of: 3, after: "." })],
+      [["delay", 0], ["is", 1], ["the ruin", 2], ["of a good plan", [3, 4]]],
+      "Delay is the ruin of a good plan.",
+      ["The ruin of a good plan is delay."],
+      [["are", 1, "number", "<i>Est</i> is “is”: one subject, <i>Mora</i>. “Are” would be <i>sunt</i>."],
+       ["the good ruin", [2, 4], "describes", "<i>Bonī</i> ends like <i>cōnsiliī</i>: a good plan. A good ruin would be <i>exitium bonum</i>."],
+       ["of good plans", [3, 4], "noun-number", "<i>Cōnsiliī bonī</i> ends in <b>-ī</b>: one plan. “Of good plans” would be <i>cōnsiliōrum bonōrum</i>."]],
+      ["order", "Say the subject first: <i>Mora</i>, delay, then <i>est</i>. After it, what delay is: the ruin of a good plan."],
+      [{ say: "Look at the verb: <i>est</i>, “is”. One subject, or more?", eliminates: "number" },
+       { say: "<i>Bonī</i> ends like which word: <i>exitium</i> or <i>cōnsiliī</i>?" }],
+      "Start with <i>est</i>: its subject is <i>Mora</i>. The noun that says what <i>Mora</i> is stays nominative: <i>exitium</i>, <b>the ruin</b>."),
+
+    q(14, [
+      w("Nihil", "nom", "nihil", "nothing", "nothing", "nom. sg."),
+      w("sine", null, "sine", "without", "without", "preposition"),
+      w("cūrā", "abl", "cūra", "care, attention", "care", "abl. sg."),
+      w("bonum", "pred", "bonus", "good, kind", "good", "nom. sg.", { of: 0 }),
+      w("est", "verb", "sum", "be", "is", "3rd sg. pres.", { after: "." })],
+      [["nothing", 0], ["is", 4], ["good", 3], ["without care", [1, 2]]],
+      "Nothing is good without care.",
+      ["Without care nothing is good.", "Nothing without care is good.", "Nothing good is without care."],
+      [["with care", [1, 2], "preposition", "<i>Sine</i> is “without”: nothing is good <u>without</u> care."],
+       ["without cares", [1, 2], "noun-number", "<i>Cūrā</i> ends in <b>-ā</b>: one care. “Without cares” would be <i>sine cūrīs</i>."],
+       ["are", 4, "number", "<i>Est</i> is “is”: one subject, <i>Nihil</i>. “Are” would be <i>sunt</i>."]],
+      ["order", "Say the subject first, <i>Nihil</i>, then <i>est</i> and what nothing is: good. <i>Sine cūrā</i> may stand in more than one place."],
+      [{ say: "Look at the verb: <i>est</i>, “is”. One subject, or more?", eliminates: "number" },
+       { say: "<i>Nihil</i> never changes its form, and it is neuter. Which word matches it?" }],
+      "Find what <i>bonum</i> matches: <i>Nihil</i>, “nothing”, a neuter that never changes its form. A describing word takes its noun’s gender: <b>is good</b>.")
   ];
 
   root.CD_MORE = root.CD_MORE || {};
@@ -258,6 +309,10 @@
       groups: [
         { title: "Other nouns", items: [
           { la: "bellum, bellī", note: "n.", en: "war" },
+          { la: "exitium, exitiī", note: "n.", en: "destruction, ruin" },
+          { la: "mora, morae", note: "f.", en: "delay" },
+          { la: "nihil", note: "n.", en: "nothing (its form never changes)" },
+          { la: "oculus, oculī", note: "m.", en: "eye" },
           { la: "patria, patriae", note: "f.", en: "fatherland, native land, (one’s) country" },
           { la: "vir, virī", note: "m.", en: "man, hero" }
         ] },
@@ -266,6 +321,7 @@
           { la: "moneō, monēre, monuī, monitum", en: "to remind, to advise, to warn" }
         ] },
         { title: "More describing words", items: [
+          { la: "bellus, bella, bellum", en: "pretty, handsome, charming" },
           { la: "paucī, paucae, pauca", en: "few, a few (usually plural; paucī alone: few people)" },
           { la: "stultus, stulta, stultum", en: "foolish; (as a noun) a fool" }
         ] },

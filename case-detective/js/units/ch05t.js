@@ -39,6 +39,8 @@
  * Words: chapters 1 to 5 of the vocabulary file only. Every lemma is a headword of that file letter for letter.
  * Forms: the present, imperfect and future of the first and second conjugations, with the present of sum;
  * the first and second declensions.
+ * (2.13.2) Sentences c5-say-13 to c5-say-15 use words of the chapter that no question used before: -ne, satis, sī quandō,
+ * quandō, adulēscentia, igitur.
  */
 (function (root) {
   "use strict";
@@ -260,7 +262,55 @@
       ["who-whom", "<i>Patriam nostram</i> ends in <b>-am</b>: our country gets the help. The helpers are <i>Virī līberī</i>."],
       [{ say: "Look at the verb: <i>iuvābunt</i>. <b>-bu-</b> or <b>-bā-</b>? Was it, or will it be?", eliminates: "tense" },
        { say: "<i>Virī līberī</i> ends in <b>-ī</b>, <i>iuvābunt</i> in <b>-nt</b>. One man or more?" }],
-      "<i>Iuvābunt</i>: the future, <b>-nt</b> more than one, <i>Virī līberī</i>. <i>Patriam nostram</i> gets the help.")
+      "<i>Iuvābunt</i>: the future, <b>-nt</b> more than one, <i>Virī līberī</i>. <i>Patriam nostram</i> gets the help."),
+
+    q(13, [
+      w("Valēbitisne", "verb", "valeō", "be strong, be well", "will you (pl.) be well", "2nd pl. fut.", { ne: true }),
+      w("satis", null, "satis", "enough", "enough", "adverb"),
+      w("crās", null, "crās", "tomorrow", "tomorrow", "adverb", { after: "?" })],
+      [["will you (pl.) be well", 0], ["enough", 1], ["tomorrow", 2]],
+      "Will you (pl.) be well enough tomorrow?",
+      ["Tomorrow will you (pl.) be well enough?"],
+      [["will you (sg.) be well", 0, "number", "<i>Valēbitis</i> ends in <b>-tis</b>: more than one, “you (pl.)”. “Will you (sg.) be well” would be <i>valēbisne</i>."],
+       ["were you (pl.) well", 0, "tense", "<i>Valēbitis</i> has <b>-bi-</b>: the future, “will”. “Were you (pl.) well” would be <i>valēbātisne</i>, with <b>-bā-</b>."]],
+      ["order", "Keep “will you (pl.) be well” and <i>satis</i>, “enough”, together. <i>Crās</i>, “tomorrow”, goes at one end."],
+      [{ say: "Take <i>-ne</i> off the verb: <i>valēbitis</i>. Read its sign and its ending.", eliminates: "tense" },
+       { say: "The first word ends in <i>-ne</i>, the sentence in a question mark. What kind of sentence is it?" }],
+      "<i>-ne</i> on the first word makes a yes-or-no question. Take it off: <i>valēbitis</i>, <b>-bi-</b> and <b>-tis</b>, “will you (pl.) be well”. <i>Satis</i>: “enough”."),
+
+    q(14, [
+      w("Sī", null, "sī", "if", "if", "conjunction"),
+      w("quandō", null, "quandō", "when", "ever", "adverb"),
+      w("errās", "verb", "errō", "wander; err, make a mistake", "you (sg.) err", "2nd sg. pres.", { after: "," }),
+      w("tē", "acc", "tē", "you, yourself", "you (sg.)", "acc. sg."),
+      w("moneō", "verb", "moneō", "warn, advise", "I warn", "1st sg. pres.", { after: "." })],
+      [["if", 0], ["ever", 1], ["you (sg.) err", 2], ["I warn", 4], ["you (sg.)", 3]],
+      "If ever you (sg.) err, I warn you (sg.).",
+      ["I warn you (sg.) if ever you (sg.) err."],
+      [["I err", 2, "person", "<i>Errās</i> ends in a lone <b>-s</b>: “you (sg.)”. “I err” would be <i>errō</i>, with <b>-ō</b>."],
+       ["you (pl.) err", 2, "number", "<i>Errās</i> ends in a lone <b>-s</b>: one person, “you (sg.)”. “You (pl.) err” would be <i>errātis</i>."],
+       ["we warn", 4, "number", "<i>Moneō</i> ends in <b>-ō</b>: one person, “I”. “We warn” would be <i>monēmus</i>, with <b>-mus</b>."]],
+      ["if", "<i>Sī quandō</i>, “if ever”, opens its part: “if ever you (sg.) err”. <i>Tē moneō</i> is “I warn you (sg.)”."],
+      [{ say: "Look at the two verbs: <i>errās</i> ends in <b>-s</b>, <i>moneō</i> in <b>-ō</b>. Who does each?", eliminates: "person" },
+       { say: "<i>Sī</i> is “if”. What does <i>quandō</i> add right after it?" }],
+      "Read <i>sī quandō</i> together: “if ever”. A verb’s lone <b>-s</b> is “you (sg.)”, its <b>-ō</b> “I”: <i>errās</i>, you (sg.) err, make a mistake; <i>moneō</i>, I warn."),
+
+    /* igitur never stands first in its sentence */
+    q(15, [
+      w("Adulēscentia", "nom", "adulēscentia", "youth, youthfulness", "youth", "nom. sg."),
+      w("igitur", null, "igitur", "therefore, consequently", "therefore", "conjunction"),
+      w("nōn", null, "nōn", "not", "not", "adverb"),
+      w("manēbit", "verb", "maneō", "remain, stay", "will remain", "3rd sg. fut.", { after: "." })],
+      [["therefore", 1], ["youth", 0], ["will not remain", [2, 3]]],
+      "Therefore youth will not remain.",
+      ["Youth, therefore, will not remain."],
+      [["was not remaining", [2, 3], "tense", "<i>Manēbit</i> has <b>-bi-</b>: the future, “will”. “Was not remaining” would be <i>nōn manēbat</i>, with <b>-bā-</b>."],
+       ["I will not remain", [2, 3], "person", "<i>Manēbit</i> ends in <b>-t</b>: it is <i>Adulēscentia</i> that will not remain. “I will not remain” would be <i>nōn manēbō</i>."],
+       ["of youth", 0, "whose", "<i>Adulēscentia</i> ends in <b>-a</b>: the subject. “Of youth” would be <i>adulēscentiae</i>."]],
+      ["order", "In English “therefore” often comes first: “Therefore youth …”. In Latin <i>igitur</i> never stands first."],
+      [{ say: "Look at the verb: <i>manēbit</i>. <b>-bi-</b> or <b>-bā-</b>? Was it, or will it be?", eliminates: "tense" },
+       { say: "<i>Igitur</i> means “therefore”. In Latin it never stands first. Where does English put it?" }],
+      "<i>Igitur</i>, “therefore”, never stands first in Latin; English often starts with it. <i>Manēbit</i>: <b>-bi-</b>, the future, and <b>-t</b>, one: <i>Adulēscentia</i>, youth.")
   ];
 
   root.CD_MORE = root.CD_MORE || {};
@@ -275,7 +325,8 @@
       groups: [
         { title: "More nouns", items: [
           { la: "vīta, vītae", note: "f.", en: "life; mode of life" },
-          { la: "vir, virī", note: "m.", en: "man, hero" }
+          { la: "vir, virī", note: "m.", en: "man, hero" },
+          { la: "adulēscentia, adulēscentiae", note: "f.", en: "youth, young manhood; youthfulness" }
         ] },
         { title: "More verbs", items: [
           { la: "maneō, manēre, mānsī, mānsum", en: "to remain, stay, abide, continue" },
@@ -286,7 +337,13 @@
         ] },
         { title: "More words", items: [
           { la: "propter", note: "preposition (takes the accusative)", en: "because of, on account of" },
-          { la: "et", en: "and; even" }
+          { la: "et", en: "and; even" },
+          { la: "-ne", note: "added to the first word", en: "makes a yes-or-no question" },
+          { la: "satis", note: "indecl.", en: "enough, sufficient, sufficiently (its form never changes)" },
+          { la: "quandō", en: "when" },
+          { la: "sī", en: "if" },
+          { la: "sī quandō", en: "if ever" },
+          { la: "igitur", note: "never the first word", en: "therefore, consequently" }
         ] }
       ]
     },
@@ -297,6 +354,7 @@
         { mood: "wave", say: "A sentence in Latin, and English words to build it with. Some of the words are traps." },
         { mood: "point", show: "recap", say: "My method: the verb first, its sign and its ending, then the subject that matches it, then the rest." },
         { mood: "think", say: "<b>-bā-</b> is the past: <i>laudābat</i>, “was praising” or “used to praise”. <b>-bi-</b> is the future: <i>laudābit</i>, “will praise”." },
+        { mood: "think", say: "Your class’s “you all” is my “you (pl.)”. And <b>-ne</b> on the end of the first word makes the sentence a yes-or-no question." },
         { mood: "search", say: "Let’s read some sentences. If you get stuck, tap <b>Ask the Inspector</b>." }
       ],
       recap: { kind: "questions", items: [

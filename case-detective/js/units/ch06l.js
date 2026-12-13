@@ -40,6 +40,7 @@
  * Words: chapters 1 to 6 of the vocabulary file only. Every lemma is a headword of that file letter for letter.
  * Forms: the present, imperfect and future of the first and second conjugations, of sum and of possum; the
  * present infinitive; the first and second declensions.
+ * (2.13.2) Sentence c6-lat-13 uses a word of the chapter that no question used before: perpetuus.
  */
 (function (root) {
   "use strict";
@@ -235,7 +236,23 @@
       "Romans usually put <i>bonās</i> after its noun, and the verb last.",
       [{ say: "“The farmer ought”: one. Which ending does the verb <i>dēbeō</i> take?", eliminates: "number" },
        { say: "After “ought”, “to praise”: which form, with <b>-re</b>?" }],
-      "“The farmer” is one: <i>Agricola</i>, with <i>dēbet</i>. “To praise” is <i>laudāre</i>. The girls: <i>puellās bonās</i>.")
+      "“The farmer” is one: <i>Agricola</i>, with <i>dēbet</i>. “To praise” is <i>laudāre</i>. The girls: <i>puellās bonās</i>."),
+
+    q(13, "The good poet’s glory will be lasting.", null, [
+      w("Glōria", "nom", "glōria", "glory, fame", "the glory", "nom. sg."),
+      w("poētae", "gen", "poēta", "poet", "the poet’s", "gen. sg.", { of: 0 }),
+      w("bonī", "gen", "bonus", "good, kind", "good", "gen. sg.", { of: 1 }),
+      w("perpetua", "pred", "perpetuus", "perpetual, lasting", "lasting", "nom. sg.", { of: 0 }),
+      w("erit", "verb", "sum", "be, exist", "will be", "3rd sg. fut.", { after: "." })],
+      [["bonae", 2, "gen. sg.", "rhyme", "<i>Poētae</i> ends in <b>-ae</b>, but <i>poēta</i> is masculine. Its describing word takes <b>-ī</b>: <i>bonī</i>."],
+       ["perpetuus", 3, "nom. sg.", "gender", "<i>Perpetuus</i> is masculine. It says what the glory will be, and <i>glōria</i> is feminine: <i>perpetua</i>."],
+       ["perpetuam", 3, "acc. sg.", "predicate", "With <i>erit</i>, the word that says what the glory will be stays nominative: <i>perpetua</i>."],
+       ["erat", 4, "3rd sg. impf.", "tense", "“Will be” is the future: <i>erit</i>, with <b>-i-</b>. <i>Erat</i>, with <b>-a-</b>, is “was”."]],
+      ["describes", "<i>Poētae bonī</i> stays right by <i>Glōria</i>, and <i>bonī</i> by <i>poētae</i>: keep the three side by side."],
+      "Romans often put <i>erit</i> last, and the owner after the thing owned: <i>Glōria poētae bonī</i>.",
+      [{ say: "“Will be” for one: <i>erit</i> or <i>erat</i>? Look at the verb’s middle.", eliminates: "tense" },
+       { say: "<i>Perpetuus</i> means “lasting”. Is <i>poēta</i> masculine or feminine? And <i>glōria</i>?" }],
+      "Whose glory? The poet’s: <i>poētae</i>, masculine, so <i>bonī</i>. With <i>erit</i>, “lasting” says what the glory will be: nominative, feminine, <b>perpetua</b>.")
   ];
 
   root.CD_MORE = root.CD_MORE || {};
@@ -249,7 +266,8 @@
     wordList: {
       groups: [
         { title: "More nouns", items: [
-          { la: "porta, portae", note: "f.", en: "gate, entrance" }
+          { la: "porta, portae", note: "f.", en: "gate, entrance" },
+          { la: "glōria, glōriae", note: "f.", en: "glory, fame" }
         ] },
         { title: "More verbs", items: [
           { la: "maneō, manēre, mānsī, mānsum", en: "to remain, stay, abide, continue" }

@@ -37,6 +37,7 @@
  * Words: chapters 1 to 5 of the vocabulary file only. Every lemma is a headword of that file letter for letter.
  * Forms: the present, imperfect and future of the first and second conjugations, with the present of sum;
  * the first and second declensions.
+ * (2.13.2) Sentence c5-lat-13 uses a word of the chapter that no question used before: quandō.
  */
 (function (root) {
   "use strict";
@@ -222,7 +223,21 @@
       "Romans usually put the verb last: <i>dē perīculō monēbat</i>.",
       [{ say: "“The teacher was”: one, and “was …ing” says when. Which ending and which sign?", eliminates: "tense" },
        { say: "“About danger” is <i>dē</i>. Which case comes after it?" }],
-      "“Was warning” is <i>monēbat</i>: <b>-bā-</b> and <b>-t</b>, with <i>Magister</i>. “About danger”: <i>dē perīculō</i>.")
+      "“Was warning” is <i>monēbat</i>: <b>-bā-</b> and <b>-t</b>, with <i>Magister</i>. “About danger”: <i>dē perīculō</i>."),
+
+    q(13, "When will you (pl.) see our friends?", null, [
+      w("Quandō", null, "quandō", "when", "when", "adverb"),
+      w("amīcōs", "acc", "amīcus", "friend", "friends", "acc. pl."),
+      w("nostrōs", "acc", "noster", "our, ours", "our", "acc. pl.", { of: 1 }),
+      w("vidēbitis", "verb", "videō", "see", "you (pl.) will see", "2nd pl. fut.", { after: "?" })],
+      [["vidēbis", 3, "2nd sg. fut.", "number", "<i>Vidēbis</i> is “you (sg.) will see”, one person. “You (pl.)” takes <b>-tis</b>: <i>vidēbitis</i>."],
+       ["vidēbātis", 3, "2nd pl. impf.", "tense", "“Will” is the future, <b>-bi-</b>: <i>vidēbitis</i>. <i>Vidēbātis</i>, with <b>-bā-</b>, is “you (pl.) used to see”."],
+       ["amīcī", 1, "nom. pl.", "who-whom", "The friends get seen: they need the object’s ending, <i>amīcōs</i>. <i>Amīcī</i> would be a subject."]],
+      ["order", "<i>Quandō</i>, “when”, asks the question: it stands first. Keep <i>nostrōs</i> beside <i>amīcōs</i>."],
+      "Romans usually put <i>nostrōs</i> after its noun, and the verb last.",
+      [{ say: "“You (pl.) will”: which ending says “you (pl.)”, and which sign says “will”?", eliminates: "tense" },
+       { say: "“When” asks a question. Which Latin word asks it, and where does it stand?" }],
+      "“When” is <i>quandō</i>, and it starts the question. “You (pl.) will see” is <i>vidēbitis</i>: <b>-bi-</b> and <b>-tis</b>. The friends: <i>amīcōs nostrōs</i>.")
   ];
 
   root.CD_MORE = root.CD_MORE || {};

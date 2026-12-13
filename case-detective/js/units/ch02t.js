@@ -43,6 +43,7 @@
  * Words: chapters 1 and 2 of the vocabulary file only. Nouns of the first declension in every case; the
  * describing words in their -a forms, with feminine nouns; the verbs of chapter 1 in the present. Every lemma
  * is a headword of that file letter for letter, and every word-list entry is its full dictionary entry.
+ * (2.13.2) Sentence c2-say-13 uses words of the chapter that no question used before: fortūna, et... et.
  */
 (function (root) {
   "use strict";
@@ -271,7 +272,26 @@
       ["order", "Start with the call, <i>Ō puella</i>. Then the doers, <i>poētae</i>, and <i>laudant</i>, then your fame."],
       [{ say: ENDING, eliminates: "number" },
         { say: "<i>Ō</i> calls out to someone. Who is spoken to, and who does the praising?" }],
-      "<i>Ō puella</i> calls to the girl. <i>Laudant</i> ends in <b>-nt</b>: <i>poētae</i>, the poets, praise. <i>Tuam</i> goes with <i>fāmam</i>.")
+      "<i>Ō puella</i> calls to the girl. <i>Laudant</i> ends in <b>-nt</b>: <i>poētae</i>, the poets, praise. <i>Tuam</i> goes with <i>fāmam</i>."),
+
+    /* et ... et: both ... and */
+    Q(13,
+      [W("Fortūna", "nom", "fortūna", "fortune, luck", "fortune", "nom. sg."),
+        W("et", null, "et... et", "both... and", "both", "conjunction"),
+        W("nautās", "acc", "nauta", "sailor", "sailors", "acc. pl."),
+        W("et", null, "et... et", "both... and", "and", "conjunction"),
+        W("poētās", "acc", "poēta", "poet", "poets", "acc. pl."),
+        W("servat", "verb", "servō", "save, keep", "saves", "3rd sg. pres.", { after: "." })],
+      [["fortune", 0], ["saves", 5], ["both", 1], ["sailors", 2], ["and", 3], ["poets", 4]],
+      "Fortune saves both sailors and poets.",
+      ["Fortune saves both poets and sailors."],
+      [["save", 5, "number", "<i>Servat</i> ends in <b>-t</b>: one doer, so “saves”. “Save” would be <i>servant</i>, with <b>-nt</b>."],
+        ["sailor", 2, "noun-number", "<i>Nautās</i> ends in <b>-ās</b>: more than one sailor. One sailor would be <i>nautam</i>."],
+        ["poet", 4, "noun-number", "<i>Poētās</i> ends in <b>-ās</b>: more than one poet. One poet would be <i>poētam</i>."]],
+      ["who-whom", "<i>Nautās</i> and <i>poētās</i> end in <b>-ās</b>: they get saved. The one who saves is <i>Fortūna</i>."],
+      [{ say: ENDING, eliminates: "number" },
+        { say: "<i>Et</i> stands twice: before <i>nautās</i> and before <i>poētās</i>. What do the two together say?" }],
+      "<i>Servat</i> ends in <b>-t</b>: one doer, <i>Fortūna</i>, fortune. When <i>et</i> stands twice, <i>et … et</i> means “both … and”: <b>both sailors and poets</b>.")
   ];
 
   var FILES = [
@@ -311,6 +331,9 @@
     /* the entries the word list of chapter 2 lacks; the game joins them to that list, group by group */
     wordList: {
       groups: [
+        { title: "Nouns (first declension)", items: [
+          { la: "fortūna, fortūnae", note: "f.", en: "fortune, luck" }
+        ] },
         { title: "More verbs", items: [
           { la: "moneō, monēre, monuī, monitum", en: "to remind, to advise, to warn" },
           { la: "vocō, vocāre, vocāvī, vocātum", en: "to call, to summon" }
@@ -318,6 +341,7 @@
         { title: "Other words", items: [
           { la: "antīquus, antīqua, antīquum", en: "ancient, old-time" },
           { la: "et", en: "and; even" },
+          { la: "et... et", en: "both... and" },
           { la: "meus, mea, meum", en: "my" },
           { la: "multus, multa, multum", en: "much, many" },
           { la: "nōn", en: "not" },

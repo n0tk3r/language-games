@@ -41,6 +41,7 @@
  * Words: chapters 1 to 6 of the vocabulary file only. Every lemma is a headword of that file letter for letter.
  * Forms: the present, imperfect and future of the first and second conjugations, of sum and of possum; the
  * present infinitive; the first and second declensions.
+ * (2.13.2) Sentence c6-say-13 uses a word of the chapter that no question used before: perpetuus.
  */
 (function (root) {
   "use strict";
@@ -261,7 +262,25 @@
       ["who-whom", "<i>Caelum</i> is what they cannot see. The ones who cannot see it are <i>nautae</i>."],
       [{ say: "Look at the verb with a person ending: <i>possunt</i>. How many, and when?", eliminates: "number" },
        { say: "Which little word stands right before <i>possunt</i>?" }],
-      "<i>Nōn possunt</i>, <b>-nt</b>: the sailors cannot. <i>Vidēre</i>, <b>-re</b>, says what: see the sky.")
+      "<i>Nōn possunt</i>, <b>-nt</b>: the sailors cannot. <i>Vidēre</i>, <b>-re</b>, says what: see the sky."),
+
+    q(13, [
+      w("Discipulī", "nom", "discipulus", "student, pupil", "the students", "nom. pl."),
+      w("ōtium", "acc", "ōtium", "leisure, peace", "leisure", "acc. sg."),
+      w("perpetuum", "acc", "perpetuus", "perpetual, lasting", "lasting", "acc. sg.", { of: 1 }),
+      w("habēre", "verb", "habeō", "have, hold", "have", "infinitive"),
+      w("nōn", null, "nōn", "not", "not", "adverb"),
+      w("possunt", "verb", "possum", "be able, can", "(they) can", "3rd pl. pres.", { after: "." })],
+      [["the students", 0], ["cannot", [4, 5]], ["have", 3], ["lasting leisure", [1, 2]]],
+      "The students cannot have lasting leisure.",
+      null,
+      [["the student", 0, "number", "That is one student. <i>Possunt</i> ends in <b>-nt</b>: more than one, so <i>Discipulī</i> is plural."],
+       ["could not", [4, 5], "tense", "<i>Possunt</i> is the present: “can”. “Could not” would be <i>nōn poterant</i>."],
+       ["they have", 3, "infinitive", "<i>Habēre</i>, with <b>-re</b>, has no person: it goes with <i>possunt</i>. They cannot have."]],
+      ["who-whom", "<i>Ōtium perpetuum</i> is what they cannot have. The ones who cannot have it are <i>Discipulī</i>."],
+      [{ say: "Look at the verb with a person ending: <i>possunt</i>. How many, and when?", eliminates: "number" },
+       { say: "<i>Perpetuum</i> means “lasting”. Which noun does it end like?" }],
+      "Read the verb: <i>nōn possunt</i>, “(they) cannot”. A describing word takes its noun’s gender, number and case: <i>ōtium perpetuum</i>, <b>lasting leisure</b>.")
   ];
 
   root.CD_MORE = root.CD_MORE || {};
@@ -280,15 +299,18 @@
           { la: "fēmina, fēminae", note: "f.", en: "woman" },
           { la: "vir, virī", note: "m.", en: "man, hero" },
           { la: "caelum, caelī", note: "n.", en: "sky, heaven" },
-          { la: "perīculum, perīculī", note: "n.", en: "danger, risk" }
+          { la: "perīculum, perīculī", note: "n.", en: "danger, risk" },
+          { la: "ōtium, ōtiī", note: "n.", en: "leisure, peace" }
         ] },
         { title: "More verbs", items: [
           { la: "amō, amāre, amāvī, amātum", en: "to love, like" },
-          { la: "laudō, laudāre, laudāvī, laudātum", en: "to praise" }
+          { la: "laudō, laudāre, laudāvī, laudātum", en: "to praise" },
+          { la: "habeō, habēre, habuī, habitum", en: "to have, to hold, to possess; to consider, to regard" }
         ] },
         { title: "More describing words", items: [
           { la: "bonus, bona, bonum", en: "good, kind" },
-          { la: "Rōmānus, Rōmāna, Rōmānum", en: "Roman" }
+          { la: "Rōmānus, Rōmāna, Rōmānum", en: "Roman" },
+          { la: "perpetuus, perpetua, perpetuum", en: "perpetual, lasting, uninterrupted, continuous" }
         ] },
         { title: "More words", items: [
           { la: "tē", en: "you, yourself" },

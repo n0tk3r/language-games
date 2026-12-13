@@ -36,6 +36,7 @@
  *
  * Words: chapters 1 to 3 of the vocabulary file only. Every lemma is a headword of that file letter for letter.
  * Forms: the present tense; est; the first and second declensions (masculine); no neuter yet.
+ * (2.13.2) Sentence c3-lat-13 uses a word of the chapter that no question used before: numerus.
  */
 (function (root) {
   "use strict";
@@ -229,7 +230,23 @@
       "Romans usually put <i>nōn</i> right before the verb, and the verb last.",
       [{ say: "“The sailors” are more than one. Which ending does the verb take?", eliminates: "number" },
        { say: "Is <i>nauta</i> masculine or feminine? Its describing word follows that." }],
-      "“The greedy sailors” are the subject: <i>Nautae avārī</i>, with <i>nōn laudant</i>. The poets are the object: <i>poētās</i>.")
+      "“The greedy sailors” are the subject: <i>Nautae avārī</i>, with <i>nōn laudant</i>. The poets are the object: <i>poētās</i>."),
+
+    q(13, "Today we see a great number of men.", null, [
+      w("Hodiē", null, "hodiē", "today", "today", "adverb"),
+      w("magnum", "acc", "magnus", "large, great", "great", "acc. sg.", { of: 2 }),
+      w("numerum", "acc", "numerus", "number", "a number", "acc. sg."),
+      w("virōrum", "gen", "vir", "man", "of men", "gen. pl.", { of: 2 }),
+      w("vidēmus", "verb", "videō", "see", "we see", "1st pl. pres.", { after: "." })],
+      [["numerus", 2, "nom. sg.", "who-whom", "<i>Numerus</i> is a subject’s ending. The number is what we see: it needs the object’s ending, <i>numerum</i>."],
+       ["virōs", 3, "acc. pl.", "whose", "<i>Virōs</i> is the object’s ending. “Of men” says whose number: the genitive, <i>virōrum</i>."],
+       ["virī", 3, "gen. sg.", "noun-number", "<i>Virī</i> is “of the man”, one. “Of men” is more than one: <i>virōrum</i>."],
+       ["videō", 4, "1st sg. pres.", "number", "<i>Videō</i> is “I see”, one person. “We” are more than one: <b>-mus</b>, <i>vidēmus</i>."]],
+      ["order", "<i>Magnum</i> and <i>virōrum</i> stay right by <i>numerum</i>: a great number of men."],
+      "Romans usually put <i>Hodiē</i> first and the verb last.",
+      [{ say: "“We see”: which ending says “we”?", eliminates: "number" },
+       { say: "<i>Numerus</i> means “number”. Here the number gets seen: which ending? And which case says “of men”?" }],
+      "“We see” takes <b>-mus</b>: <i>vidēmus</i>. The number gets seen: <i>magnum numerum</i>. In the second declension “of” more than one is <b>-ōrum</b>: <b>virōrum</b>.")
   ];
 
   root.CD_MORE = root.CD_MORE || {};
