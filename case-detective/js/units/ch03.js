@@ -276,7 +276,7 @@
           },
           clues: [
             { say: "Count the letters of the ending: <b>-um</b> is short. The genitive plural has the long one, <b>-ōrum</b>.", eliminates: "gen" },
-            { say: "“To the boy” would end in <b>-ō</b>. Think of <i>puellam</i>: the m marks the one who gets the action.", eliminates: "dat" }
+            { say: "“To the boy” would end in <b>-ō</b>. Think of <i>puellam</i>: like its <b>-am</b>, this <b>-um</b> marks the one who gets the action.", eliminates: "dat" }
           ],
           why: "Read the ending: <b>-um</b>. On these masculine nouns it is accusative singular, like -am in <i>puellam</i>: the direct object." }
       ]
@@ -289,7 +289,7 @@
       briefing: [
         { mood: "think", say: "This chapter has its own masters of disguise, detective. Three endings, and each one can hide <b>more than one</b> suspect." },
         { mood: "point", show: "recap",
-          say: "<b>-ī</b> is genitive singular (of the friend) or nominative plural (the friends). The vocative plural, “O friends!”, wears it too." },
+          say: "On <i>amīcus</i>, <b>-ī</b> is genitive singular (of the friend) or nominative plural (the friends). The vocative plural, “O friends!”, wears it too." },
         { mood: "point", say: "<b>-ō</b> is dative or ablative singular. <b>-īs</b> is dative or ablative plural, just as in <i>porta</i>’s chart." },
         { mood: "search", say: "The ending alone cannot tell you. The <b>rest of the sentence</b> gives it away: the verb, a giving verb, or a little word like <i>in</i>, <i>dē</i> or <i>sine</i>. Watch my method on a training case." }
       ],
@@ -629,7 +629,7 @@
             acc: "What gets had is <i>quid</i>, “what”. A son who gets the action would be <i>fīlium</i>."
           },
           clues: [
-            { say: "<i>Habēs</i> ends in -s, so its subject is “you”, already in the verb. And a subject would be <i>fīlius</i>, with -us.", eliminates: "nom" },
+            { say: "<i>Habēs</i> ends in -s, so its subject is “you (sg.)”, already in the verb. And a subject would be <i>fīlius</i>, with -us.", eliminates: "nom" },
             { say: "“Of the son” ends in two i’s: <i>fīliī</i>. How many i’s does this word end in?", eliminates: "gen" }
           ],
           why: "Someone asks the son a question: <b>direct address</b>, the vocative. A noun in <b>-ius</b> calls with one long <b>-ī</b>: <b>fīlī</b>." },
@@ -741,7 +741,7 @@
             gen: "“Of the friend” would be <i>amīcī</i>. The ending <b>-e</b> turns up in only one row of the chart: the vocative."
           },
           clues: [
-            { say: "<i>Cōgitās</i> ends in -s, so its subject is “you”, already in the verb. A subject would be <i>amīcus</i>, with -us.", eliminates: "nom" },
+            { say: "<i>Cōgitās</i> ends in -s, so its subject is “you (sg.)”, already in the verb. A subject would be <i>amīcus</i>, with -us.", eliminates: "nom" },
             { say: "The ending <b>-e</b> turns up in only one row of the chart. Check your <b>Notebook</b>.", eliminates: "gen" }
           ],
           why: "Someone asks a friend a question: <b>direct address</b>, the vocative. A noun in <b>-us</b> calls with <b>-e</b>: <b>amīce</b>!" },
@@ -846,8 +846,8 @@
              of: null }
     },
     method: [
-      { title: "Find the verb", text: "Ends in -t? One doer. Ends in -nt? Many, so look for a plural subject in -ī or -ae. Ends in -ō, -s or -mus? The doer is I, you or we." },
-      { title: "Giving verb?", text: "If the verb is dat or dant, someone receives: the dative (-ae, -ō, -īs). A word after in, dē or sine is ablative." },
+      { title: "Find the verb", text: "Ends in -t? One doer. Ends in -nt? Many, so look for a plural subject in -ī or -ae. Ends in -ō, -s or -mus? The doer is I, you (sg.) or we." },
+      { title: "Giving verb?", text: "If the verb is dat or dant, someone receives: the dative (-ae, -ō, -īs). A word after in (in, on), dē or sine is ablative." },
       { title: "Jobs all taken?", text: "No Ō and no comma, so nobody is called? Then an -ī or -ae word tells you whose. That is the genitive." }
     ],
     /* the chart of the book's chapter 3: amīcus is the model noun; puer keeps its e, ager drops it */

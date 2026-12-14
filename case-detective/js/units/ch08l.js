@@ -84,7 +84,7 @@
        ["discēbam", 1, "1st sg. impf.", "tense", "<i>Discēbam</i>, with <b>-ēbā-</b>, is “I used to learn”. “I will learn” is <i>discam</i>."],
        ["discēmus", 1, "1st pl. fut.", "number", "<i>Discēmus</i> is “we will learn”. “I” is one: <i>discam</i>."]],
       null,
-      "Romans usually put <i>tamen</i> first: <i>tamen discam</i>.",
+      "Romans often put <i>tamen</i> first: <i>tamen discam</i>.",
       [{ say: "“I will learn”: in the third family, which ending says “I will”?", eliminates: "tense" },
        { say: "“I” is one person. Which ending, <b>-am</b> or <b>-ēmus</b>?" }],
       "“I will learn”: the third family’s future says “I will” with <b>-am</b>: <i>discam</i>, not <i>discō</i>. “Nevertheless” is <i>tamen</i>."),
@@ -171,7 +171,7 @@
       w("cōpia", "nom", "cōpia", "abundance, supply", "supply", "nom. sg."),
       w("librōrum", "gen", "liber", "book", "of books", "gen. pl.", { of: 1 })],
       [["cōpiae", 1, "nom. pl.", "meaning", "<i>Cōpiae</i>, a plural, are troops or supplies. One supply is <i>cōpia</i>.", "cōpiae"],
-       ["librōs", 2, "acc. pl.", "whose", "“Of books” says whose: the genitive, <i>librōrum</i>."],
+       ["librōs", 2, "acc. pl.", "whose", "“Of books” is the genitive: <i>librōrum</i>. <i>Librōs</i> would get the action."],
        ["librī", 2, "gen. sg.", "noun-number", "<i>Librī</i> is “of the book”, one. “Of books” is more than one: <i>librōrum</i>."]],
       null,
       "Romans often put <i>magna</i> first, and the books after the supply: <i>magna cōpia librōrum</i>.",
@@ -186,7 +186,7 @@
       [["poēta", 0, "nom. sg.", "number", "“The poets” are more than one: <i>Poētae</i>. <i>Poēta</i> is one poet."],
        ["laudābat", 2, "3rd sg. impf.", "number", "<i>Laudābat</i> is for one. The poets are more than one: <i>laudābant</i>."],
        ["laudābunt", 2, "3rd pl. fut.", "tense", "“Used to” is the imperfect, <b>-bā-</b>: <i>laudābant</i>. <i>Laudābunt</i> is “they will praise”."],
-       ["victōria", 1, "nom. sg.", "who-whom", "The victory is praised: it needs the object’s ending, <i>victōriam</i>."]],
+       ["victōria", 1, "nom. sg.", "who-whom", "<i>Victōria</i> has a subject’s ending. The victory is praised: it needs the object’s ending, <i>victōriam</i>."]],
       null,
       "Romans usually put the verb last: <i>victōriam laudābant</i>.",
       [{ say: "“The poets used to praise”: more than one, and in the past. Which sign and which ending?", eliminates: "tense" },
@@ -219,7 +219,7 @@
        ["dūcet", 4, "3rd sg. fut.", "lookalike", "<i>Dūcet</i>, with <b>ū</b>, is “will lead”. “Teaches” is <i>docet</i>, from <i>doceō</i>.", "dūcō"]],
       ["if", "<i>Sī</i> starts its part, and the part stays together: <i>sī scrīptor sorōrēs meās docet</i>."],
       "Romans usually put the <i>sī</i> part first, as the English does.",
-      [{ say: "“They write” is now. Which form of the verb? In the third family <b>-e-</b> says “will”.", eliminates: "tense" },
+      [{ say: "“They write” is now. Which form of the verb? <i>Scrībent</i>, with its <b>-e-</b>, says “will”.", eliminates: "tense" },
        { say: "The sisters are taught. Which case does <i>doceō</i> want for them?" }],
       "<i>Sī scrīptor sorōrēs meās docet</i>: one writer, now, and the ones taught as the object. Then <i>scrībunt</i>, with no <b>-e-</b>: they write, now."),
 
@@ -233,7 +233,7 @@
        ["trahe", 1, "imperative sg.", "number", "<i>Trahe</i> is an order to one person. The boys are more than one: <i>trahite</i>."],
        ["rēgīnā", 4, "abl. sg.", "preposition", "<i>Ad</i> takes the accusative: <i>ad rēgīnam</i>, not <i>rēgīnā</i>."]],
       ["preposition", "<i>Ad</i> goes right before <i>rēgīnam</i>, and <i>Puerī</i> stands before or after <i>trahite dōna ad rēgīnam</i>."],
-      "Romans usually call the person first, and put the order right after: <i>Puerī, trahite</i>.",
+      "Romans often call the person first, and put the order right after: <i>Puerī, trahite</i>.",
       [{ say: "“Drag!” is an order to the boys, more than one. Which form of the verb <i>trahō</i>?", eliminates: "command" },
        { say: "“To the queen” is <i>ad</i>. Which case comes after it?" }],
       "An order to more than one: <i>trahite</i>, for the boys, <i>Puerī</i>. <i>Ad</i> takes the accusative: <i>ad rēgīnam</i>.")
@@ -243,7 +243,7 @@
   root.CD_MORE["8l"] = {
     chapter: 8, grade: 6,
     method: [
-      { title: "Find the doer", text: "Who does it, how many, and when? Third family: -i- now, -e- will (agit, aget), -am I will, -ēbā- used to." },
+      { title: "Find the doer", text: "Who does it, how many, when? Third family: agit, agunt now; aget, agent will (e before the person ending); -am I will; -ēbā- used to." },
       { title: "Give each its job", text: "ad takes the accusative, ex and ē the ablative (ē only before a consonant). doceō takes the ones taught as its object." },
       { title: "Match the endings", text: "A describing word takes its noun’s gender, number and case. An order: dūc or age to one, dūcite or agite to more." }
     ],
@@ -274,7 +274,7 @@
       briefing: [
         { mood: "wave", say: "Now the other way round: English, as on your quizzes, and Latin words to build it with. Some of the Latin words are traps. Your class’s “you all” is my “you (pl.)”." },
         { mood: "point", show: "recap", say: "My method: find who does it and when, give each word the ending of its job, then check that the words match." },
-        { mood: "think", say: "A phrase is nominative unless the English says otherwise: “of” is the genitive, “to” or “for” the dative." },
+        { mood: "think", say: "A lone phrase is nominative unless the English says otherwise: “of” is the genitive, “to” or “for” the dative. But going “to” a person or place is usually <i>ad</i> with the accusative." },
         { mood: "think", say: "“Will” in the third family has no <b>-bi-</b>: <i>aget</i>, <i>agent</i>, and <i>agam</i> for “I will”. An order is <i>age</i> to one person, <i>agite</i> to more." },
         { mood: "search", say: "Let’s write some Latin. If you get stuck, tap <b>Ask the Inspector</b>." }
       ],

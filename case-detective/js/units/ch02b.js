@@ -249,7 +249,7 @@
     /* the three steps of this file's own method */
     method: [
       { title: "Read the entry", text: "Nominative, genitive, gender: puella, puellae, f." },
-      { title: "Find the base", text: "Drop -ae from the genitive: puellae leaves puell-." },
+      { title: "Find the base", text: "Drop the genitive’s ending: puellae leaves puell-." },
       { title: "Add the ending", text: "Base plus ending makes the form: puell- and -am, puellam." }
     ],
     /* the entries the word list of chapter 2 lacks; the game joins them to that list, group by group */

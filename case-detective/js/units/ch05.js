@@ -212,7 +212,7 @@
           },
           clues: [
             { say: "The future’s sign is <b>-bi-</b>. <b>-bā-</b> belongs to the imperfect.", eliminates: "vocābat" },
-            { say: "Keep the person: <i>vocat</i> ends in <b>-t</b>, so the new form ends in <b>-t</b> too.", eliminates: "vocābunt" }
+            { say: "Keep the person: <i>vocat</i> ends in a lone <b>-t</b>, and so must the new form.", eliminates: "vocābunt" }
           ],
           why: "Keep the ending, add the sign: <i>vocat</i> keeps its <b>-t</b>, “he / she / it”, and takes the future’s <b>-bi-</b> after the stem <i>vocā-</i>: <b>vocābit</b>, “he / she / it will call”." },
         { id: "c5-tense-4", type: "choice", shuffle: true,
@@ -642,7 +642,7 @@
           },
           clues: [
             { say: "<i>Patria</i> is feminine.", eliminates: "līberī" },
-            { say: "“Of” is the genitive. The feminine genitive singular ends in <b>-ae</b>, as in <i>patriae</i>.", eliminates: "līberā" }
+            { say: "“Of” is the genitive. Here the feminine genitive ends in <b>-ae</b>, as in <i>patriae</i>.", eliminates: "līberā" }
           ],
           why: "Find the noun: <i>patriae</i>, “of a country”, feminine, genitive, singular. Its partner copies all three: <b>līberae</b>. <i>Līber</i> keeps its e." },
         { id: "c5-er-9", type: "choice", shuffle: true, gap: true,
@@ -671,7 +671,7 @@
             "noster": "<i>Noster</i> is the subject form. Here <i>in</i> means “in”, and <i>agrō</i> is ablative: its partner must be too."
           },
           clues: [
-            { say: "<i>In</i> takes the ablative: <i>agrō</i>. Its partner is ablative too.", eliminates: "noster" },
+            { say: "<i>In</i>, “in”, takes the ablative: <i>agrō</i>. Its partner is ablative too.", eliminates: "noster" },
             { say: "<i>Ager</i> is masculine: <i>ager</i>, <i>agrī</i>.", eliminates: "nostrā" }
           ],
           why: "Find the noun: after <i>in</i>, <i>agrō</i> is masculine, ablative, singular. Its partner copies all three: <b>nostrō</b>. Both drop their e: <i>agrō</i>, <i>nostrō</i>." }

@@ -282,7 +282,7 @@
           },
           clues: [
             { say: "The future has <b>ō</b>, <b>i</b> or <b>u</b> after <b>er-</b>, never an a.", eliminates: "erat" },
-            { say: "Keep the <b>-t</b> of <i>est</i>.", eliminates: "erunt" }
+            { say: "Keep the lone <b>-t</b> of <i>est</i>.", eliminates: "erunt" }
           ],
           why: "Keep the ending, change the tense. <i>Est</i> ends in <b>-t</b>, “he / she / it”. The future puts <b>er-</b> and an <b>i</b> before it: <b>erit</b>, “he / she / it will be”." },
         { id: "c6-sum-10", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
@@ -452,7 +452,7 @@
           },
           clues: [
             { say: "The imperfect has an <b>a</b> after <b>er-</b>, like <i>erat</i>.", eliminates: "poterit" },
-            { say: "Keep the <b>-t</b> of <i>potest</i>.", eliminates: "poterant" }
+            { say: "Keep the lone <b>-t</b> of <i>potest</i>.", eliminates: "poterant" }
           ],
           why: "Keep the ending, change the tense: <b>pot-</b> + <i>erat</i>, the imperfect of <i>est</i>. So <i>potest</i> becomes <b>poterat</b>, “he / she / it could”." },
         { id: "c6-possum-8", type: "choice", shuffle: true,
@@ -570,7 +570,7 @@
             dat: "“To the books” would be <i>librīs</i>. Saving is not giving: nobody receives anything."
           },
           clues: [
-            { say: "<b>-ōs</b> is the ending of a direct object, as in <i>puerōs</i>.", eliminates: "nom" },
+            { say: "Here <b>-ōs</b> marks a direct object, as in <i>puerōs</i>.", eliminates: "nom" },
             { say: "Saving is not giving: nobody receives anything.", eliminates: "dat" }
           ],
           why: "Ask what gets the action of <i>servāre</i>: the books. A direct object is accusative, after an infinitive too: <b>librōs</b>, with <b>-ōs</b>." },

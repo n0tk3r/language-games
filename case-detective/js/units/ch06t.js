@@ -155,7 +155,7 @@
       [["the women", 0], ["ought", 3], ["to praise", 2], ["the goddess", 1]],
       "The women ought to praise the goddess.",
       null,
-      [["praise", 2, "infinitive", "<i>Laudāre</i>, with <b>-re</b>, is “to praise”. The verb with a person ending is <i>dēbent</i>, “ought”."],
+      [["praise", 2, "infinitive", "<i>Laudāre</i>, with <b>-re</b>, has no person. <i>Dēbent</i> is “ought”, and after “ought” English says “to praise”."],
        ["the woman", 0, "number", "That is one woman. <i>Dēbent</i> ends in <b>-nt</b>: more than one, so <i>Fēminae</i> is plural."],
        ["the goddesses", 1, "noun-number", "<i>Deam</i> ends in <b>-am</b>: one goddess. More than one would be <i>deās</i>."]],
       ["who-whom", "<i>Deam</i> ends in <b>-am</b>: the goddess gets the praise. The ones who ought to praise are <i>Fēminae</i>."],

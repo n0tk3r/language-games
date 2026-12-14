@@ -221,7 +221,7 @@
       ["if", "“If” goes with <i>nōn valētis</i>: “if you (pl.) are not well”. <i>Mē vocāte</i> is the order."],
       [{ say: "Look at the verb <i>vocāte</i>: <b>-te</b>, not <b>-tis</b>. An order, or a statement?", eliminates: "command" },
         { say: "<i>Valētis</i> ends in <b>-tis</b>. One person or more than one?" }],
-      "<i>Valētis</i> ends in <b>-tis</b>: “you (pl.) are”. <i>Vocāte</i>, with <b>-te</b>, is an order to more than one.")
+      "<i>Valētis</i> ends in <b>-tis</b>: “you (pl.) are well”. <i>Vocāte</i>, with <b>-te</b>, is an order to more than one.")
 
   ];
 
@@ -243,7 +243,7 @@
         items: [
           { k: "verb", text: "Its ending: who and how many? -ō I, -s you (sg.), -t he / she / it." },
           { k: "verb", text: "More than one: -mus we, -tis you (pl.), -nt they." },
-          { k: "verb", text: "An order has no person ending: vocā “call (sg.)”, vocāte “call (pl.)”." },
+          { k: "verb", text: "An order: vocā “call (sg.)” has no ending; vocāte “call (pl.)” has -te." },
           { k: "acc", text: "Mē gets the action: it is “me”, never “I”." }
         ]
       },

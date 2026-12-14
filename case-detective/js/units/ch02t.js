@@ -164,7 +164,7 @@
       "The sailor praises the opinion of the girl.",
       null,
       [["of the girls", 2, "noun-number", "“Of the girls” would be <i>puellārum</i>. Here <i>puellae</i> is “of the girl”, just one."],
-        ["to the girl", 2, "whose", "<i>Puellae</i> stands by <i>sententiam</i> and says whose opinion: of the girl."]],
+        ["to the girl", 2, "whose", "<i>Puellae</i> can be “to the girl”, but here it stands by <i>sententiam</i> and says whose opinion: of the girl."]],
       ["order", "Start with the doer, <i>Nauta</i>, and <i>laudat</i>. Then the opinion, then whose it is."],
       [{ say: "Look at the verb’s ending: <b>-t</b>. Which word is its one doer?" },
         { say: "<i>Puellae</i> stands next to <i>sententiam</i>: whose opinion? One girl or more?", eliminates: "whose" }],

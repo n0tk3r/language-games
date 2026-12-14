@@ -171,7 +171,7 @@
       [["life", 0], ["on the farm", [1, 2]], ["is", 3], ["good", 4]],
       "Life on the farm is good.",
       ["Life is good on the farm.", "On the farm life is good."],
-      [["a good life", [0, 4], "predicate", "<i>Bona</i> comes after <i>est</i>: it says what life on the farm is. Life there is good."],
+      [["a good life", [0, 4], "predicate", "<i>Bona</i> stands apart from <i>Vīta</i>, after <i>est</i>: it says what life on the farm is. Life there is good."],
        ["on the farms", [1, 2], "noun-number", "<i>Agrō</i> ends in <b>-ō</b>: one farm. On the farms would be <i>in agrīs</i>."]],
       ["describes", "<i>Bona</i> stands after <i>est</i>: it says what life is. Say “is good”, not “good life”."],
       [{ say: "Look at the verb: <i>est</i>, “is”. What comes after it?", eliminates: "predicate" },
@@ -205,7 +205,7 @@
       null,
       [["the good teachers", [2, 3], "number", "<i>Magister bonus</i> is one good teacher, and <i>iuvat</i> ends in <b>-t</b>: one helps."],
        ["help", 4, "number", "<i>Iuvat</i> ends in <b>-t</b>: he helps. “Help” would be <i>iuvant</i>."],
-       ["to the farmer", 1, "whose", "<i>Agricolae</i> stands by <i>Fīliam</i> and says whose daughter: the farmer’s."]],
+       ["to the farmer", 1, "whose", "<i>Agricolae</i> can be “to the farmer”, but next to <i>Fīliam</i> it means “the farmer’s”."]],
       ["who-whom", "<i>Fīliam</i> ends in <b>-am</b>: the daughter gets the help. The one who helps is <i>magister bonus</i>."],
       [{ say: "Look at the verb’s ending: <b>-t</b>. Does one help, or more than one?", eliminates: "number" },
        { say: "<i>Fīliam</i> ends in <b>-am</b>. Does she help, or get help?" }],
@@ -222,7 +222,7 @@
       "The plan about the war is not bad.",
       null,
       [["is", 4, "not", "<i>Nōn</i> stands right before <i>est</i>: the plan is <u>not</u> bad."],
-       ["the bad plan", [0, 5], "predicate", "<i>Malum</i> comes after <i>est</i>: it says what the plan is not. The plan is not bad."],
+       ["the bad plan", [0, 5], "predicate", "<i>Malum</i> stands apart from <i>Cōnsilium</i>, after <i>nōn est</i>: it says what the plan is not. The plan is not bad."],
        ["from the war", [1, 2], "meaning", "<i>Dē</i> here is “about”: a plan about the war. Nothing comes down from the war."]],
       ["describes", "<i>Malum</i> stands after <i>est</i>: it says what the plan is not. Say “is not bad” at the end."],
       [{ say: "Look at the verb, <i>est</i>, and the little word just before it.", eliminates: "not" },
@@ -294,7 +294,7 @@
       ["order", "Say the subject first, <i>Nihil</i>, then <i>est</i> and what nothing is: good. <i>Sine cūrā</i> may stand in more than one place."],
       [{ say: "Look at the verb: <i>est</i>, “is”. One subject, or more?", eliminates: "number" },
        { say: "<i>Nihil</i> never changes its form, and it is neuter. Which word matches it?" }],
-      "Find what <i>bonum</i> matches: <i>Nihil</i>, “nothing”, a neuter that never changes its form. A describing word takes its noun’s gender: <b>is good</b>.")
+      "Find what <i>bonum</i> matches: <i>Nihil</i>, “nothing”, a neuter that never changes its form. So <i>bonum</i> is neuter too: <b>is good</b>.")
   ];
 
   root.CD_MORE = root.CD_MORE || {};

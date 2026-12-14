@@ -93,12 +93,12 @@
       "You (sg.) will dare to warn the tyrant.",
       null,
       [["he / she / it will dare", 2, "person", "<i>Audēbis</i> ends in <b>-s</b>: “you (sg.)”. “He / she / it will dare” would be <i>audēbit</i>, with <b>-t</b>."],
-       ["you (sg.) warn", 1, "infinitive", "<i>Monēre</i>, with <b>-re</b>, has no person: it says what you will dare to do. To warn."],
+       ["you (sg.) warn", 1, "infinitive", "<i>Monēre</i>, with <b>-re</b>, has no person: it says what you (sg.) will dare to do. To warn."],
        ["you (sg.) dare", 2, "tense", "<i>Audēbis</i> has <b>-bi-</b>: the future, “you (sg.) will dare”. “You (sg.) dare” would be <i>audēs</i>."]],
       ["who-whom", "<i>Tyrannum</i>, with <b>-um</b>, is the one warned. The one who dares is in the verb: <i>audēbis</i>, you (sg.)."],
       [{ say: "Look at the verb with a person ending: <i>audēbis</i>. Who dares, and when?", eliminates: "person" },
        { say: "<i>Monēre</i> ends in <b>-re</b>. Can it have a person of its own?" }],
-      "<i>Audēbis</i>: <b>-bi-</b> is “will”, <b>-s</b> “you (sg.)”. <i>Monēre</i>, with <b>-re</b>, says what you will dare to do. <i>Tyrannum</i> is warned."),
+      "<i>Audēbis</i>: <b>-bi-</b> is “will”, <b>-s</b> “you (sg.)”. <i>Monēre</i>, with <b>-re</b>, says what you (sg.) will dare to do. <i>Tyrannum</i> is warned."),
 
     q(3, [
       w("Rēgī", "dat", "rēx", "king", "to the king", "dat. sg."),
@@ -273,7 +273,7 @@
     method: [
       { title: "Read the verb", text: "Its ending tells who and how many: -t one, -nt more than one. A noun in -ēs can be the subject or the object." },
       { title: "Find the subject", text: "The subject matches the ending. Find the base in the genitive: rēx, rēgis, so rēg-." },
-      { title: "Say it in English", text: "Who, does what, to whom, in plain English. Watch the look-alikes: in the third declension -ī is “to” and -is is “of”." }
+      { title: "Say it in English", text: "Who, does what, to whom, in plain English. Watch the look-alikes: rēgī is “to the king”, rēgis “of the king”." }
     ],
     wordList: {
       groups: [

@@ -148,7 +148,7 @@
           },
           clues: [
             { say: "“To ___” is the second principal part, the one in <b>-re</b>. “I ___” is the first.", eliminates: "remanēre" },
-            { say: "“I” ends in <b>-ō</b>, but without the future’s <b>-b-</b>.", eliminates: "remanēbō" }
+            { say: "“I remain” ends in <b>-ō</b>, but without the future’s <b>-b-</b>.", eliminates: "remanēbō" }
           ],
           why: "Find the person in the English: “I”. The present has no sign, and “I” ends in <b>-ō</b>: the first principal part, <b>remaneō</b>, “I remain, I stay”." },
         { id: "c6-fwords-4", type: "choice", shuffle: true,
@@ -160,7 +160,7 @@
             "superābat": "<i>Superābat</i> has <b>-bā-</b> and <b>-t</b>: “he / she / it was overcoming”, the imperfect. The “to” form never says who or when."
           },
           clues: [
-            { say: "“To ___” is the second principal part: it ends in <b>-re</b>.", eliminates: "superō" },
+            { say: "“To ___” is the second principal part: here it ends in <b>-re</b>.", eliminates: "superō" },
             { say: "“To ___” names no person, so it has no <b>-t</b>.", eliminates: "superat" }
           ],
           why: "The “to” form is the infinitive, the second principal part, and it ends in <b>-re</b>. It never says who or when: <b>superāre</b>, “to overcome”." },
@@ -291,7 +291,7 @@
           },
           clues: [
             { say: "This noun is always plural.", eliminates: "īnsidia, īnsidiae, f." },
-            { say: "It goes like <i>puellae, puellārum</i>: the first declension.", eliminates: "īnsidiae, īnsidiārum, m. pl." }
+            { say: "Like most nouns of the first declension, it is feminine.", eliminates: "īnsidiae, īnsidiārum, m. pl." }
           ],
           why: "Watch for the nouns that are always plural. <b>īnsidiae, īnsidiārum, f. pl.</b> is “ambush, plot, treachery”, plural in form even for one ambush." },
         { id: "c6-fwords-15", type: "choice", shuffle: true,
@@ -415,7 +415,7 @@
             "culpat": "<i>Culpat</i> ends in <b>-t</b>: “he / she / it blames”. The “to” form never says who: it ends in <b>-re</b>."
           },
           clues: [
-            { say: "“To ___” ends in <b>-re</b>.", eliminates: "culpō" },
+            { say: "Here “to ___” ends in <b>-re</b>.", eliminates: "culpō" },
             { say: "A noun in -a is no verb.", eliminates: "culpa" }
           ],
           why: "Look for <b>-re</b>: the “to” form, the second principal part. So “to blame” is <b>culpāre</b>, “to blame, to censure”." },
@@ -1281,7 +1281,7 @@
           },
           clues: [
             { say: "“Many gifts” is more than one.", eliminates: "dōnum multum" },
-            { say: "A neuter’s nominative plural ends in <b>-a</b>, never <b>-ī</b>.", eliminates: "dōnī multī" }
+            { say: "A neuter noun’s nominative plural ends in <b>-a</b>, never <b>-ī</b>.", eliminates: "dōnī multī" }
           ],
           why: "“Many gifts” is a plural subject. A neuter plural subject ends in <b>-a</b>, and its describing word matches it: <b>dōna multa</b>." },
         { id: "c6-fmockb-13", type: "choice", shuffle: true,

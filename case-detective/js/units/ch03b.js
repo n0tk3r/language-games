@@ -271,7 +271,7 @@
             "paucārum": "<i>Paucārum</i> is genitive: “of few …s”. The girls do not tell whose. They are the ones who have roses."
           },
           clues: [
-            { say: "Girls are <b>feminine</b>. A feminine partner does not end in <b>-ī</b>.", eliminates: "paucī" },
+            { say: "Girls are <b>feminine</b>. Here a feminine partner does not end in <b>-ī</b>.", eliminates: "paucī" },
             { say: "The English says <b>few girls</b>, not few roses. The girls do the having, so their partner does not end in <b>-ās</b>.", eliminates: "paucās" }
           ],
           why: "Ask what the girls do: they have roses, so nominative, plural, feminine. A partner copies all three: <b>paucae</b>, <i>puellae paucae</i>. This time even the endings match!" }

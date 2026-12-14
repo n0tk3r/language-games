@@ -220,7 +220,7 @@
           },
           clues: [
             { say: "“I” ends in <b>-ō</b>.", eliminates: "cōgitant" },
-            { say: "<b>-s</b> means “you”, not “I”.", eliminates: "cōgitās" }
+            { say: "<b>-s</b> means “you (sg.)”, not “I”.", eliminates: "cōgitās" }
           ],
           why: "Find the doer in the English: “I”. “I” ends in <b>-ō</b>: <b>cōgitō</b>. In the first family the ā of the stem melts into the <b>-ō</b>: <i>cōgitō</i>, <i>laudō</i>." },
         { id: "c1-who-7", type: "choice", shuffle: true,
@@ -491,7 +491,7 @@
           },
           clues: [
             { say: "An order to more than one adds <b>-te</b> to the stem.", eliminates: "monē" },
-            { say: "<b>-tis</b> tells what you do. <b>-te</b> gives the order.", eliminates: "monētis" }
+            { say: "<b>-tis</b> tells what you (pl.) do. <b>-te</b> gives the order.", eliminates: "monētis" }
           ],
           why: "To order more than one person, add <b>-te</b> to the stem: <i>monē-</i> and -te make <b>monēte</b>, “warn!”. One person gets the bare stem, <i>monē</i>." },
         { id: "c1-orders-3", type: "sentence", shuffle: true, prompt: WHO_PROMPT,
@@ -587,7 +587,7 @@
           },
           clues: [
             { say: "More than one person, so add <b>-te</b> to the stem.", eliminates: "cōgitā" },
-            { say: "An order ends in <b>-te</b>, with no s.", eliminates: "cōgitātis" }
+            { say: "Here the order ends in <b>-te</b>, with no s.", eliminates: "cōgitātis" }
           ],
           why: "More than one person gets the order, so add <b>-te</b> to the stem: <b>cōgitāte</b>, “think!”. <i>Saepe</i> stands before the verb." },
         { id: "c1-orders-10", type: "choice", shuffle: true,
@@ -653,7 +653,7 @@
           },
           clues: [
             { say: "A lone <b>-s</b> is one person.", eliminates: "pres.2p" },
-            { say: "<b>-s</b> is “you”, not “he / she / it”.", eliminates: "pres.3s" }
+            { say: "<b>-s</b> is “you (sg.)”, not “he / she / it”.", eliminates: "pres.3s" }
           ],
           why: "Read the ending: a lone <b>-s</b> is “you (sg.)”: <b>vidēs</b>. A question likes “do” in English: “What do you (sg.) see?”" },
         { id: "c1-three-3", type: "sentence", shuffle: true, prompt: SAY_PROMPT,
@@ -763,7 +763,7 @@
           },
           clues: [
             { say: "Read the ending of the highlighted verb: a lone <b>-s</b>.", eliminates: "pres.2p" },
-            { say: "<b>-s</b> is “you”, the one I talk to.", eliminates: "pres.3p" }
+            { say: "<b>-s</b> is “you (sg.)”, the one I talk to.", eliminates: "pres.3p" }
           ],
           why: "Each verb has its own doer. <i>Errō</i> ends in -ō, “I wander”, and <i>vocās</i> in a lone <b>-s</b>, “you (sg.) call”: <b>“If I wander, you (sg.) call me.”</b>" }
       ]

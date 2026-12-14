@@ -492,7 +492,7 @@
       blurb: "One ending, three suspects. Use the sentence to crack it.",
       briefing: [
         { mood: "think", say: "This is the big one, detective. The ending <b>-ae</b> is a master of disguise." },
-        { mood: "point", say: "<i>Puellae</i> could be three different suspects: <b>genitive</b> (of the girl), <b>dative</b> (to the girl) or <b>nominative plural</b> (the girls).", show: "recap" },
+        { mood: "point", say: "<i>Puellae</i> has three usual suspects: <b>genitive</b> (of the girl), <b>dative</b> (to the girl) or <b>nominative plural</b> (the girls).", show: "recap" },
         { mood: "search", say: "The ending alone cannot tell you. The <b>rest of the sentence</b> gives it away. Watch my method on a training case." }
       ],
       recap: {
@@ -743,7 +743,7 @@
           },
           clues: [
             { say: "Who does the loving? <i>Puella</i>, so the doer’s job is taken. What does the love land on?", eliminates: "nom" },
-            { say: "<b>-am</b> is the sign of the word that gets the action." }
+            { say: "Here <b>-am</b> marks the word that gets the action." }
           ],
           why: "<b>-am</b> is accusative singular. The rose gets the action: direct object." },
         { id: "fin-6", type: "sentence", shuffle: true, prompt: CASE_PROMPT,

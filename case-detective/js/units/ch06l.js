@@ -90,7 +90,7 @@
       w("vocābāmus", "verb", "vocō", "call, summon", "we used to call", "1st pl. impf.", { after: "." })],
       [["vocābimus", 2, "1st pl. fut.", "tense", "“Used to” is the imperfect, <b>-bā-</b>: <i>vocābāmus</i>. <i>Vocābimus</i>, with <b>-bi-</b>, is “we will call”."],
        ["vocābant", 2, "3rd pl. impf.", "person", "<i>Vocābant</i> is “they used to call”. “We” takes <b>-mus</b>: <i>vocābāmus</i>."],
-       ["nautaque", 1, "nom. sg.", "who-whom", "The sailor gets called too: he needs the object’s ending, <i>nautam</i>, and then <b>-que</b>."]],
+       ["nautaque", 1, "nom. sg.", "who-whom", "<i>Nauta</i> has a subject’s ending. The sailor gets called too: he needs the object’s ending, <i>nautam</i>, and then <b>-que</b>."]],
       ["order", "<b>-que</b> joins <i>nautam</i> to the word right before it: <i>poētam nautamque</i>, the poet and the sailor."],
       "Romans usually put the verb last: <i>poētam nautamque vocābāmus</i>.",
       [{ say: "“We used to”: which ending says “we”, and which sign says “used to”?", eliminates: "person" },
@@ -113,7 +113,7 @@
       w("Tyrannus", "nom", "tyrannus", "tyrant, absolute ruler", "the tyrant", "nom. sg."),
       w("malus", "pred", "malus", "bad, wicked", "bad", "nom. sg.", { of: 0 }),
       w("erat", "verb", "sum", "be, exist", "used to be", "3rd sg. impf.", { after: "." })],
-      [["malum", 1, "acc. sg.", "predicate", "After <i>erat</i>, the word that says what the subject is stays nominative: <i>malus</i>."],
+      [["malum", 1, "acc. sg.", "predicate", "<i>Malum</i> has the object’s ending, and <i>erat</i> takes no object. What the tyrant was stays nominative: <i>malus</i>."],
        ["erit", 2, "3rd sg. fut.", "tense", "“Used to be” is the past: <i>erat</i>, with <b>-a-</b>. <i>Erit</i> is “will be”."],
        ["erant", 2, "3rd pl. impf.", "number", "<i>Erant</i> is “they used to be”. One tyrant: <i>erat</i>, with <b>-t</b>."]],
       null,
@@ -141,13 +141,13 @@
       w("līberī", "pred", "līber", "free", "free", "nom. pl."),
       w("eritis", "verb", "sum", "be, exist", "you (pl.) will be", "2nd pl. fut.", { after: "." })],
       [["librī", 2, "nom. pl.", "lookalike", "<i>Librī</i> are books. “Free” is <i>līber</i>, with a long <b>ī</b> and its <b>e</b>: <i>līberī</i>.", "liber"],
-       ["līberōs", 2, "acc. pl.", "predicate", "After <i>eritis</i>, the word that says what you will be stays nominative: <i>līberī</i>."],
+       ["līberōs", 2, "acc. pl.", "predicate", "<i>Līberōs</i> has the object’s ending, and <i>eritis</i> takes no object. What you (pl.) will be stays nominative: <i>līberī</i>."],
        ["erātis", 3, "2nd pl. impf.", "tense", "“Will be” is the future: <i>eritis</i>, with <b>-i-</b>. <i>Erātis</i> is “you (pl.) were”."],
        ["eris", 3, "2nd sg. fut.", "number", "<i>Eris</i> is “you (sg.) will be”. The boys are more than one: <i>eritis</i>."]],
       ["address", "<i>Ō</i> goes right before <i>puerī</i>, and <i>Ō puerī</i> stays whole, before or after <i>līberī eritis</i>."],
       "Romans usually put the person called first, and the verb last: <i>līberī eritis</i>.",
       [{ say: "“You (pl.) will be”: which ending says “you (pl.)”, and which form of <i>sum</i> says “will be”?", eliminates: "tense" },
-       { say: "After “will be”, the word that says what you will be: which case?" }],
+       { say: "After “will be”, the word that says what you (pl.) will be: which case?" }],
       "“You (pl.) will be” is <i>eritis</i>. What the boys will be stays nominative: <i>līberī</i>, long <b>ī</b>, free."),
 
     q(7, "The girl can see the gate.", null, [
@@ -155,7 +155,7 @@
       w("portam", "acc", "porta", "gate, entrance", "the gate", "acc. sg."),
       w("vidēre", "verb", "videō", "see", "see", "infinitive"),
       w("potest", "verb", "possum", "be able, can", "can", "3rd sg. pres.", { after: "." })],
-      [["videt", 2, "3rd sg. pres.", "infinitive", "After <i>potest</i>, “see” is the infinitive: <i>vidēre</i>, with <b>-re</b>."],
+      [["videt", 2, "3rd sg. pres.", "infinitive", "<i>Videt</i> is “she sees”. <i>Potest</i> needs the infinitive, “see”: <i>vidēre</i>, with <b>-re</b>."],
        ["possunt", 3, "3rd pl. pres.", "number", "<i>Possunt</i> is “they can”. One girl can: <i>potest</i>."],
        ["poterat", 3, "3rd sg. impf.", "tense", "<i>Poterat</i> is “could”, the past. “Can” is now: <i>potest</i>."]],
       null,
@@ -169,7 +169,7 @@
       w("poētae", "pred", "poēta", "poet", "poets", "nom. pl."),
       w("bonī", "pred", "bonus", "good, kind", "good", "nom. pl.", { of: 1 }),
       w("erunt", "verb", "sum", "be, exist", "(they) will be", "3rd pl. fut.", { after: "." })],
-      [["poētās", 1, "acc. pl.", "predicate", "After <i>erunt</i>, the word that says what the boys will be stays nominative: <i>poētae</i>."],
+      [["poētās", 1, "acc. pl.", "predicate", "<i>Poētās</i> has the object’s ending, and <i>erunt</i> takes no object. What the boys will be stays nominative: <i>poētae</i>."],
        ["bonae", 2, "nom. pl.", "rhyme", "<i>Poētae</i> ends in <b>-ae</b>, but it is masculine. Its describing word takes <b>-ī</b>: <i>bonī</i>."],
        ["erant", 3, "3rd pl. impf.", "tense", "“Will be” is the future: <i>erunt</i>, with <b>-u-</b>. <i>Erant</i>, with <b>-a-</b>, is “were”."]],
       ["predicate", "Say who first: <i>Puerī</i>. Then what they will be: <i>poētae bonī</i>."],
@@ -183,7 +183,7 @@
       w("ibi", null, "ibi", "there", "there", "adverb"),
       w("manēre", "verb", "maneō", "remain, stay", "stay", "infinitive"),
       w("possumus", "verb", "possum", "be able, can", "we can", "1st pl. pres.", { after: "." })],
-      [["manēmus", 2, "1st pl. pres.", "infinitive", "After <i>possumus</i>, “stay” is the infinitive: <i>manēre</i>, with <b>-re</b>."],
+      [["manēmus", 2, "1st pl. pres.", "infinitive", "<i>Manēmus</i> is “we stay”. <i>Possumus</i> needs the infinitive, “stay”: <i>manēre</i>, with <b>-re</b>."],
        ["poterāmus", 3, "1st pl. impf.", "tense", "<i>Poterāmus</i> is “we could”, the past. “Can” is now: <i>possumus</i>."],
        ["possunt", 3, "3rd pl. pres.", "person", "<i>Possunt</i> is “they can”. “We” takes <b>-mus</b>: <i>possumus</i>."]],
       null,
@@ -197,7 +197,7 @@
       w("tuōs", "acc", "tuus", "your", "your (sg.)", "acc. pl.", { of: 0 }),
       w("servāre", "verb", "servō", "save, guard", "to save", "infinitive"),
       w("dēbēs", "verb", "dēbeō", "ought, must", "you (sg.) ought", "2nd sg. pres.", { after: "." })],
-      [["servās", 2, "2nd sg. pres.", "infinitive", "After <i>dēbēs</i>, “to save” is the infinitive: <i>servāre</i>, with <b>-re</b>."],
+      [["servās", 2, "2nd sg. pres.", "infinitive", "<i>Servās</i> is “you (sg.) save”. <i>Dēbēs</i> needs the infinitive, “to save”: <i>servāre</i>, with <b>-re</b>."],
        ["dēbētis", 3, "2nd pl. pres.", "number", "<i>Dēbētis</i> is “you (pl.) ought”. One person, “you (sg.)”, takes <b>-s</b>: <i>dēbēs</i>."],
        ["līberōs", 0, "acc. pl.", "lookalike", "<i>Līberōs</i>, with a long <b>ī</b>, means “free”. Books are <i>librōs</i>.", "līber"]],
       ["describes", "<i>Tuōs</i> belongs to <i>Librōs</i>: keep the two side by side."],
@@ -228,9 +228,9 @@
       w("bonās", "acc", "bonus", "good, kind", "good", "acc. pl.", { of: 1 }),
       w("laudāre", "verb", "laudō", "praise", "to praise", "infinitive"),
       w("dēbet", "verb", "dēbeō", "ought, must", "ought", "3rd sg. pres.", { after: "." })],
-      [["laudat", 3, "3rd sg. pres.", "infinitive", "After <i>dēbet</i>, “to praise” is the infinitive: <i>laudāre</i>, with <b>-re</b>."],
+      [["laudat", 3, "3rd sg. pres.", "infinitive", "<i>Laudat</i> is “he praises”. <i>Dēbet</i> needs the infinitive, “to praise”: <i>laudāre</i>, with <b>-re</b>."],
        ["dēbent", 4, "3rd pl. pres.", "number", "<i>Dēbent</i> is “they ought”. One farmer: <i>dēbet</i>, with <b>-t</b>."],
-       ["puellae", 1, "nom. pl.", "who-whom", "The girls get the praise: they need the object’s ending, <i>puellās</i>. <i>Puellae</i> is a subject."],
+       ["puellae", 1, "nom. pl.", "who-whom", "The girls get the praise: they need the object’s ending, <i>puellās</i>. <i>Puellae</i> has a subject’s ending."],
        ["bonae", 2, "nom. pl.", "who-whom", "The good girls get the praise, so “good” takes the object’s ending too: <i>bonās</i>, like <i>puellās</i>."]],
       ["describes", "<i>Bonās</i> belongs to <i>puellās</i>: keep the two side by side."],
       "Romans usually put <i>bonās</i> after its noun, and the verb last.",
@@ -246,13 +246,13 @@
       w("erit", "verb", "sum", "be, exist", "will be", "3rd sg. fut.", { after: "." })],
       [["bonae", 2, "gen. sg.", "rhyme", "<i>Poētae</i> ends in <b>-ae</b>, but <i>poēta</i> is masculine. Its describing word takes <b>-ī</b>: <i>bonī</i>."],
        ["perpetuus", 3, "nom. sg.", "gender", "<i>Perpetuus</i> is masculine. It says what the glory will be, and <i>glōria</i> is feminine: <i>perpetua</i>."],
-       ["perpetuam", 3, "acc. sg.", "predicate", "With <i>erit</i>, the word that says what the glory will be stays nominative: <i>perpetua</i>."],
+       ["perpetuam", 3, "acc. sg.", "predicate", "<i>Perpetuam</i> has the object’s ending, and <i>erit</i> takes no object. What the glory will be stays nominative: <i>perpetua</i>."],
        ["erat", 4, "3rd sg. impf.", "tense", "“Will be” is the future: <i>erit</i>, with <b>-i-</b>. <i>Erat</i>, with <b>-a-</b>, is “was”."]],
       ["describes", "<i>Poētae bonī</i> stays right by <i>Glōria</i>, and <i>bonī</i> by <i>poētae</i>: keep the three side by side."],
       "Romans often put <i>erit</i> last, and the owner after the thing owned: <i>Glōria poētae bonī</i>.",
       [{ say: "“Will be” for one: <i>erit</i> or <i>erat</i>? Look at the verb’s middle.", eliminates: "tense" },
        { say: "<i>Perpetuus</i> means “lasting”. Is <i>poēta</i> masculine or feminine? And <i>glōria</i>?" }],
-      "Whose glory? The poet’s: <i>poētae</i>, masculine, so <i>bonī</i>. With <i>erit</i>, “lasting” says what the glory will be: nominative, feminine, <b>perpetua</b>.")
+      "Whose glory? The poet’s: <i>poētae</i>, masculine, so <i>bonī</i>. With <i>erit</i>, “lasting” says what the glory will be: nominative, feminine, <i>perpetua</i>.")
   ];
 
   root.CD_MORE = root.CD_MORE || {};
@@ -260,7 +260,7 @@
     chapter: 6, grade: 6,
     method: [
       { title: "Find the doer", text: "Who, how many, and when? sum: erat “was”, erit “will be”. possum: potest “can”, poterat “could”." },
-      { title: "Give each its job", text: "After possum and dēbeō, the second verb is the infinitive, -re. After sum, what the subject is stays nominative." },
+      { title: "Give each its job", text: "After possum and dēbeō, the second verb is the infinitive: servāre, esse. After sum, what the subject is stays nominative." },
       { title: "Match the endings", text: "A describing word takes its noun’s gender, number and case. liber is a book, līber is free." }
     ],
     wordList: {
@@ -288,8 +288,8 @@
       briefing: [
         { mood: "wave", say: "Now the other way round: English, as on your quizzes, and Latin words to build it with. Some of the Latin words are traps. Your class’s “you all” is my “you (pl.)”." },
         { mood: "point", show: "recap", say: "My method: find who does it and when, give each word the ending of its job, then check that the words match." },
-        { mood: "think", say: "A phrase is nominative unless the English says otherwise: “of” is the genitive, “to” or “for” the dative." },
-        { mood: "think", say: "“Were” is <i>erant</i>, “will be” is <i>erunt</i>: one letter. And a book is <i>liber</i>, but “free” is <i>līber</i>, with a long <b>ī</b>." },
+        { mood: "think", say: "A phrase is nominative unless the English says otherwise: “of” is the genitive, “to” or “for” someone the dative." },
+        { mood: "think", say: "“They were” is <i>erant</i>, “they will be” is <i>erunt</i>: one letter. And a book is <i>liber</i>, but “free” is <i>līber</i>, with a long <b>ī</b>." },
         { mood: "search", say: "Let’s write some Latin. If you get stuck, tap <b>Ask the Inspector</b>." }
       ],
       recap: { kind: "questions", items: [

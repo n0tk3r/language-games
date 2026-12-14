@@ -196,7 +196,7 @@
             "esse, sum, fuī, futūrum": "The parts are right, but out of order. An entry starts with “I am”, <i>sum</i>, just as <i>laudō, laudāre</i> starts with “I praise”."
           },
           clues: [
-            { say: "A dictionary entry starts with “I”, like <i>laudō, laudāre</i>.", eliminates: "esse, sum, fuī, futūrum" },
+            { say: "A verb’s dictionary entry starts with “I”, like <i>laudō, laudāre</i>.", eliminates: "esse, sum, fuī, futūrum" },
             { say: "The second part is always the infinitive: <i>laudāre</i>, <i>monēre</i>, <i>esse</i>.", eliminates: "sum, es, est, sumus" }
           ],
           why: "Read the order: first “I am”, then the infinitive, “to be”, as in <i>laudō, laudāre</i>. So the entry starts <b>sum, esse</b>." },
@@ -303,7 +303,7 @@
         { mood: "think",
           say: "Rule one: a neuter’s subject and its direct object look the same. <i>Dōnum</i> can be either, and so can the plural. The verb and the other words decide." },
         { mood: "point", show: "recap",
-          say: "Rule two: the plural ends in <b>-a</b>. <i>Dōna</i> is many gifts, not one girl like <i>puella</i>, and not <i>puellā</i> with a long ā. Three suspects!" },
+          say: "Rule two: as subject or object, the plural ends in <b>-a</b>. <i>Dōna</i> is many gifts, not one girl like <i>puella</i>, and not <i>puellā</i> with a long ā. Three suspects!" },
         { mood: "search", say: "Watch my method on a training case first." }
       ],
       recap: {
@@ -559,7 +559,7 @@
             "amīcō": "<i>Amīcō</i> is “to” or “by” a friend. My son <b>is</b> the friend: no “to” or “by”."
           },
           clues: [
-            { say: "<i>Est</i> takes no direct object: not <b>-um</b>.", eliminates: "amīcum" },
+            { say: "<i>Est</i> takes no object: not <i>amīcum</i>.", eliminates: "amīcum" },
             { say: "My son is one person: one friend.", eliminates: "amīcī" }
           ],
           why: "After <i>est</i>, ask: the subject is what? Your friend. That word is nominative, like <i>Fīlius</i>: <b>amīcus</b>, the predicate nominative." },
@@ -588,7 +588,7 @@
             "bonī": "<i>Bonī</i> is masculine plural, as in <i>puerī bonī</i>. <i>Puellae</i> are girls: feminine."
           },
           clues: [
-            { say: "<i>Sunt</i> is plural: more than one girl.", eliminates: "bona" },
+            { say: "<i>Sunt</i> is plural: more than one girl. One girl is <i>bona</i>.", eliminates: "bona" },
             { say: "<i>Sunt</i> takes no direct object: not <b>-ās</b>.", eliminates: "bonās" }
           ],
           why: "Find the subject: <i>Puellae</i>, feminine, plural, nominative. A predicate adjective matches its subject in all three: <b>bonae</b>." },
@@ -850,7 +850,7 @@
     jobs: JOBS,
     method: [
       { title: "Find the verb", text: "A form of sum, like est or sunt? It takes no direct object: the word that says what the subject is stays nominative." },
-      { title: "Check for n.", text: "A neuter looks the same as subject and object: -um, and -a in the plural. Its -a is never one girl." },
+      { title: "Check for n.", text: "A neuter looks the same as subject and object: dōnum, and dōna in the plural. Its -a is never one girl." },
       { title: "Match the partner", text: "A describing word takes its noun’s gender, number and case. With no noun, bonī means good people." }
     ],
     /* the Notebook's word list: every word of the Latin sentences with its full dictionary entry */

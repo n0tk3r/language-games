@@ -276,7 +276,7 @@
   root.CD_MORE["8t"] = {
     chapter: 8, grade: 6,
     method: [
-      { title: "Read the verb", text: "Third family: agit drives, aget will drive. The -e- says will, -ēbā- says was (agēbat), and agam is a future too." },
+      { title: "Read the verb", text: "Third family: agit drives, aget will drive; here an e before the person ending says will (agent); -ēbā- says was; agam is future too." },
       { title: "Find the subject", text: "The subject matches the ending. A word in -is may be a verb (agis, “you (sg.) drive”) or a noun (laudis, “of praise”)." },
       { title: "Say it in English", text: "Who, does what, to whom, and when, in plain English. An order: dūc or age to one, dūcite or agite to more." }
     ],

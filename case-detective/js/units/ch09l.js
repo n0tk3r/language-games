@@ -237,8 +237,8 @@
   root.CD_MORE["9l"] = {
     chapter: 9, grade: 7,
     method: [
-      { title: "Find the doer", text: "Who does it, and how many? One with -t, more with -nt. The former is ille, the latter hic." },
-      { title: "Give each its job", text: "“Of” is -īus in the nine and in ille (alterīus, illīus); “to” is -ī (sōlī, illī). in with the accusative is “into”." },
+      { title: "Find the doer", text: "Who does it, and how many? He / she / it with -t, they with -nt. The former is ille, the latter hic." },
+      { title: "Give each its job", text: "In the singular of the nine and of ille, “of” is -īus (alterīus, illīus), “to” -ī (sōlī, illī). “Into” is in with the accusative." },
       { title: "Match the endings", text: "A pointing word takes its noun’s gender from the entry, not its look: hic poēta, ille agricola, illud corpus, haec loca." }
     ],
     wordList: {

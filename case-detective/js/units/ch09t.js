@@ -116,7 +116,7 @@
       [["they give", 3], ["a gift", 0], ["to one sister", [1, 2]]],
       "They give a gift to one sister.",
       null,
-      [["of one sister", [1, 2], "to-whom", "<i>Ūnī</i> ends in <b>-ī</b>: in the nine words like <i>ūnus</i> that is “to”. “Of one sister” would be <i>ūnīus sorōris</i>."],
+      [["of one sister", [1, 2], "to-whom", "<i>Ūnī</i> ends in <b>-ī</b>: in the singular of the nine words like <i>ūnus</i> that is “to”. “Of one sister” would be <i>ūnīus sorōris</i>."],
        ["you (pl.) give", 3, "person", "<i>Dant</i> ends in <b>-nt</b>: they give. “You (pl.) give” would be <i>datis</i>."]],
       ["who-whom", "The givers are in the verb, <i>dant</i>. <i>Dōnum</i> is what they give, and <i>ūnī sorōrī</i> gets it."],
       [{ say: "Look at the verb’s ending: <i>dant</i>. Who gives?", eliminates: "person" },
@@ -271,7 +271,7 @@
       "I cannot give any gift without money.",
       ["Without money I cannot give any gift."],
       [["no gift", [2, 3], "meaning", "<i>Ūllum</i> is “any”. “No gift” would be <i>nūllum dōnum</i>; here <i>nōn</i> says the “not”."],
-       ["we cannot", [5, 6], "number", "<i>Possum</i> ends in <b>-m</b>: I can. “We can” would be <i>possumus</i>."],
+       ["we cannot", [5, 6], "number", "<i>Possum</i> ends in <b>-m</b>: I can. “We cannot” would be <i>nōn possumus</i>."],
        ["with money", [0, 1], "preposition", "<i>Sine</i> means “without”, and it takes the ablative <i>pecūniā</i>."]],
       ["order", "Start with who: <i>nōn possum</i>, “I cannot”. Then <i>dare</i>, then what, <i>ūllum dōnum</i>, and how: without money."],
       [{ say: "Look at the verb: <i>possum</i>. Who can, and is it “can” or “cannot”?", eliminates: "number" },
@@ -285,7 +285,7 @@
     method: [
       { title: "Read the verb", text: "Its ending tells who and how many: -t one, -nt more than one. No noun? A pointing word alone can be the subject: illī, those men." },
       { title: "Find the subject", text: "A pointing word agrees with its noun: hic puer, this boy. Alone it is a person or a thing: hunc this man, haec these things." },
-      { title: "Say it in English", text: "Hic this, ille that, iste that of yours. Ending -īus is “of” (illīus, tōtīus), -ī “to” (ūnī, alterī). Then say it plainly." }
+      { title: "Say it in English", text: "Hic this, ille that, iste that of yours. Singular of ille, ūnus, sōlus, tōtus: -īus “of” (illīus), -ī “to” (ūnī). Say it plainly." }
     ],
     wordList: {
       groups: [
@@ -301,7 +301,7 @@
         { mood: "wave", say: "A sentence in Latin, and English words to build it with. Some of the words are traps. Your class’s “you all” is my “you (pl.)”." },
         { mood: "point", show: "recap", say: "My method: the verb first and its ending, then the subject that matches it, then the rest." },
         { mood: "think", say: "A pointing word goes with its noun: <i>hic puer</i>, this boy. Without a noun it stands for a person or a thing: <i>illī</i>, those men; <i>haec</i>, these things." },
-        { mood: "think", say: "Two endings to watch: <b>-īus</b> is “of” (<i>illīus</i>, <i>tōtīus</i>) and <b>-ī</b> is “to” (<i>ūnī</i>, <i>alterī</i>), in every gender." },
+        { mood: "think", say: "Two singular endings to watch in these words: <b>-īus</b> is “of” (<i>illīus</i>, <i>tōtīus</i>) and <b>-ī</b> is “to” (<i>ūnī</i>, <i>alterī</i>), in every gender." },
         { mood: "search", say: "Let’s read some sentences. If you get stuck, tap <b>Ask the Inspector</b>." }
       ],
       recap: { kind: "questions", items: [

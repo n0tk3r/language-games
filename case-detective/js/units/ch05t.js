@@ -189,7 +189,7 @@
       "Your words will not frighten the girl.",
       null,
       [["your word", [0, 1], "neuter", "<i>Verba</i> comes from <i>verbum</i>: here <b>-a</b> is more than one word. One would be <i>verbum tuum</i>."],
-       ["do not frighten", [3, 4], "tense", "<i>Terrēbunt</i> has <b>-bu-</b>: the future, “will not frighten”. “Do not frighten” would be <i>nōn terrent</i>."],
+       ["do not frighten", [3, 4], "tense", "<i>Nōn terrēbunt</i> has <b>-bu-</b>: the future, “will not frighten”. “Do not frighten” would be <i>nōn terrent</i>."],
        ["the girls", 2, "noun-number", "<i>Puellam</i> ends in <b>-am</b>: one girl. More than one would be <i>puellās</i>."]],
       ["who-whom", "<i>Puellam</i> ends in <b>-am</b>: the girl is the one not frightened. What does not frighten her is <i>Verba tua</i>."],
       [{ say: "Look at the verb: <i>terrēbunt</i>. <b>-bu-</b> or <b>-bā-</b>? Now, or later?", eliminates: "tense" },
@@ -239,7 +239,7 @@
       "Then your friends used to have much money.",
       ["Your friends used to have much money then.", "Your friends then used to have much money."],
       [["your friend", [1, 2], "number", "That is one friend. <i>Habēbant</i> ends in <b>-nt</b>: more than one, <i>amīcī tuī</i>."],
-       ["of your friend", [1, 2], "whose", "<i>Amīcī tuī</i> matches <i>habēbant</i>, with <b>-nt</b>: your friends. Nothing here says whose."],
+       ["of your friend", [1, 2], "whose", "<i>Amīcī tuī</i> looks like “of your friend”, but <i>habēbant</i>, with <b>-nt</b>, needs a subject: your friends."],
        ["will have", 5, "tense", "<i>Habēbant</i> has <b>-bā-</b>: the past, “used to have”. “Will have” would be <i>habēbunt</i>."]],
       ["who-whom", "<i>Pecūniam</i> ends in <b>-am</b>: the money is what they had. The ones who had it are <i>amīcī tuī</i>."],
       [{ say: "Look at the verb: <i>habēbant</i>. <b>-bā-</b> or <b>-bi-</b>? Was it, or will it be?", eliminates: "tense" },
@@ -318,7 +318,7 @@
     chapter: 5, grade: 6,
     method: [
       { title: "Read the verb", text: "Its sign tells when: -bā- was or used to, -bi- will. Its ending tells who and how many." },
-      { title: "Find the subject", text: "The subject matches the ending: one with -t, more than one with -nt. Then the object, then the rest." },
+      { title: "Find the subject", text: "The subject matches the ending: amīcus with -t, amīcī with -nt. Then the object, then the rest." },
       { title: "Say it in English", text: "Who, does what, to whom, and when, in plain English." }
     ],
     wordList: {
@@ -359,7 +359,7 @@
       ],
       recap: { kind: "questions", items: [
         { k: "verb", text: "Its sign: -bā- was or used to, -bi- will. Its ending: who and how many?" },
-        { k: "nom", text: "The subject matches the ending: one with -t, more than one with -nt." },
+        { k: "nom", text: "The subject matches the ending: amīcus with -t, amīcī with -nt." },
         { k: "acc", text: "Then what gets the action, then whose and to whom." }
       ] },
       questions: QUESTIONS

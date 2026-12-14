@@ -136,7 +136,7 @@
       [["audītis", 1, "2nd pl. pres.", "command", "<i>Audītis</i> says that you (pl.) listen. The order to more than one is <i>audīte</i>."],
        ["audī", 1, "imperative sg.", "number", "<i>Audī</i> is an order to one person. The boys are more than one: <i>audīte</i>."]],
       ["order", "<i>Audīte magistrum</i> stays together, and <i>Puerī</i> stands before or after it."],
-      "Romans usually call the person first, and put the order right after: <i>Puerī, audīte</i>.",
+      "Romans often call the person first, and put the order right after: <i>Puerī, audīte</i>.",
       [{ say: "Look at the verb: “listen!” is an order to the boys, more than one. Which form of <i>audiō</i>?", eliminates: "command" },
        { say: "To one person, or to more? <i>Audī</i> or <i>audīte</i>?" }],
       "An order to more than one: <i>audīte</i>, with long <b>ī</b> and <b>-te</b>, for the boys, <i>Puerī</i>."),
@@ -253,12 +253,12 @@
       briefing: [
         { mood: "wave", say: "Now the other way round: English, as on your quizzes, and Latin words to build it with. Some of the Latin words are traps. Your class’s “you all” is my “you (pl.)”." },
         { mood: "point", show: "recap", say: "My method: find who does it and when, give each word the ending of its job, then check that the words match." },
-        { mood: "think", say: "“Will” in <i>audiō</i> and <i>capiō</i> has an <b>e</b>: <i>audiet</i>, <i>capient</i>. Without it, <i>audit</i> and <i>capiunt</i> are now." },
+        { mood: "think", say: "“Will” in <i>audiō</i> and <i>capiō</i>: <i>audiam</i> for “I”, then an <b>e</b>: <i>audiet</i>, <i>capient</i>. Without the e, <i>audit</i> and <i>capiunt</i> are now." },
         { mood: "think", say: "<i>Cum</i> takes the ablative: <i>cum poētā</i>. And the new nouns in <b>-tās</b> and <b>-tūs</b> are feminine; <i>timor</i> is masculine." },
         { mood: "search", say: "Let’s write some Latin. If you get stuck, tap <b>Ask the Inspector</b>." }
       ],
       recap: { kind: "questions", items: [
-        { k: "verb", text: "“Will” has an e: audiet, capient. audit, capiunt are now; -iēbā- used to." },
+        { k: "verb", text: "“Will”: audiam, then e: audiet, capient. Now: audit, capiunt. -iēbā- used to." },
         { k: "verb", text: "An order: audī, dīc to one; audīte, dīcite to more. Not audītis, dīcis." },
         { k: "abl", text: "cum takes the ablative: cum fīliīs vestrīs, cum poētā." }
       ] },

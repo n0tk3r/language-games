@@ -156,7 +156,7 @@
       ["order", "Start with <i>dīcēbam</i>, I was telling. Then what, <i>vēritātem</i>, and to whom: <i>Sorōrī tuae</i>."],
       [{ say: "Look at the verb’s ending: <i>dīcēbam</i>. Who tells?", eliminates: "person" },
        { say: "<i>Sorōrī</i> ends in <b>-ī</b>. Is that “to” or “of”?" }],
-      "<i>Dīcēbam</i>: <b>-ēbā-</b> is “was …ing”, <b>-m</b> is “I”. <i>Dīcō</i> goes like <i>agō</i>. <i>Sorōrī tuae</i> is to whom."),
+      "<i>Dīcēbam</i>: <b>-ēbā-</b> is “was …ing”, <b>-m</b> is “I”. <i>Dīcō</i> goes like <i>agō</i>. <i>Sorōrī</i>, with <b>-ī</b>, is to whom, and <i>tuae</i> matches."),
 
     q(7, [
       w("Sorōrēs", "nom", "soror", "sister", "the sisters", "nom. pl."),
@@ -261,8 +261,8 @@
   root.CD_MORE["10t"] = {
     chapter: 10, grade: 7,
     method: [
-      { title: "Read the verb", text: "Find the family: -īre fourth (audīre), -ere third; capiō has an i. Now -it, -iunt; will -iet, -ient, -iam; was -iēbā-." },
-      { title: "Find the subject", text: "The subject matches the ending: one with -t, more than one with -nt. After cum the ablative: cum amīcō, with a friend." },
+      { title: "Read the verb", text: "Find the family: -īre fourth (audīre), -ere third. With an i (audiō, capiō): now -it, -iunt; will -iam (I), -iet, -ient; was -iēbā-." },
+      { title: "Find the subject", text: "The subject matches the ending: he / she / it with -t, they with -nt. Cum, “with”, takes the ablative: cum amīcō." },
       { title: "Say it in English", text: "Who, does what, to whom, and when, in plain English. An order: audī, cape, fac to one; audīte, capite to more." }
     ],
     wordList: {
@@ -293,7 +293,7 @@
         { mood: "search", say: "Let’s read some sentences. If you get stuck, tap <b>Ask the Inspector</b>." }
       ],
       recap: { kind: "questions", items: [
-        { k: "verb", text: "Now -it, -iunt; will -iet, -ient, and -iam is I will; was -iēbā-." },
+        { k: "verb", text: "audiō, capiō: now -it, -iunt; will -iam (I), -iet, -ient; was -iēbā-." },
         { k: "verb", text: "An order: audī, cape, fac to one; audīte, capite, facite to more." },
         { k: "abl", text: "cum takes the ablative: cum amīcō, with a friend. quoniam is since." }
       ] },
