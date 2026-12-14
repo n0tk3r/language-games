@@ -23,6 +23,7 @@
  * Strings named say / prompt / translation / why / hook / note / intro / en, the texts in whyNot and the
  * clues may contain the inline tags <b>, <i> and <u> only. Everything else is plain text.
  * Word: { w, r, lemma, g, t?, after?, tag? } as in data.js; r may be a job key. A preposition has r: null.
+ * (2.13.4) The alibis (whyNot) and case notes (why) teach the step and the rule, not the answer alone.
  */
 (function (root) {
   "use strict";
@@ -227,10 +228,10 @@
             "senātuum": "<i>Senātuum</i> is genitive, but plural: “of the <b>senates</b>”. Rome had just one senate."
           },
           clues: [
-            { say: "“Of” means <b>whose</b>: the genitive. A lone <b>-ū</b> is the ablative singular, “by” or “with the senate”.", eliminates: "senātū" },
+            { say: "“Of” means <b>whose</b>: the genitive. On <i>senātus</i> a lone <b>-ū</b> is the ablative singular, “by” or “with the senate”.", eliminates: "senātū" },
             { say: "<b>-uum</b> is the genitive <b>plural</b>, “of the senates”. One senate needs the long <b>-ūs</b>.", eliminates: "senātuum" }
           ],
-          why: "<b>senātūs</b> is genitive singular, with a long <b>-ūs</b>: “of the senate”. The short <i>senātus</i> is the subject form." },
+          why: "Read the English: “of the senate” is genitive singular. In the fourth declension that ending is <b>-ūs</b>, with a long ū: <b>senātūs</b>. The short <i>senātus</i> is the subject form." },
         { id: "c20-fourth-2", type: "choice", shuffle: true,
           prompt: "Which case and number is <i>frūctuum</i>?",
           options: [
@@ -241,27 +242,27 @@
           ], answer: "gen",
           whyNot: {
             acc: "The accusative singular <i>frūctum</i> ends in <b>-um</b>. <i>Frūctuum</i> ends in <b>-uum</b>.",
-            nom: "The nominative plural is <i>frūctūs</i>, with a long <b>-ūs</b>.",
-            dat: "The dative plural is <i>frūctibus</i>, with <b>-ibus</b>, as in the third declension."
+            nom: "The nominative plural is <i>frūctūs</i>, with a long <b>-ūs</b>. <i>Frūctuum</i> ends in <b>-uum</b>.",
+            dat: "The dative plural is <i>frūctibus</i>, with <b>-ibus</b>, as in the third declension. <i>Frūctuum</i> ends in <b>-uum</b>."
           },
           clues: [
             { say: "The ending has two u’s, then an m. <i>Frūctum</i> ends in just <b>-um</b>.", eliminates: "acc" },
             { say: "The dative plural ends in <b>-ibus</b>, just as in the third declension: <i>frūctibus</i>, like <i>rēgibus</i>.", eliminates: "dat" }
           ],
-          why: "<b>-uum</b> is the genitive plural: <i>frūctuum</i>, “of the fruits”." },
+          why: "Read the last letters: <b>-uum</b>, not a lone -um. In the fourth declension <b>-uum</b> is the genitive plural: <b>frūctuum</b>, “of the fruits”." },
         { id: "c20-fourth-3", type: "choice", shuffle: false, prompt: US_PROMPT,
           words: [T(n("Frūctūs", "nom", "frūctus")), v("sunt", "sum", "are"), P(A(n("dulcēs", "nom", "dulcis"), "Frūctūs"), ".")],
           translation: "<b>The fruits</b> are sweet.",
           options: usSuspects(), answer: "nom",
           whyNot: {
             gen: "If <i>Frūctūs</i> meant “of the fruit”, nothing would be left to be sweet. <i>Sunt</i> needs a plural subject.",
-            acc: "<i>Sunt</i>, “are”, takes no direct object: nothing gets an action here. The fruits are what the sentence is about."
+            acc: "The accusative plural is a direct object, but <i>sunt</i>, “are”, takes none. The fruits are the subject."
           },
           clues: [
             { say: "The verb is <b>sunt</b>, “are”. It is plural, so look for a plural subject." },
             { say: "<i>Sunt</i> is not an action that lands on anything, so there is no direct object.", eliminates: "acc" }
           ],
-          why: "<i>Sunt</i> is plural and needs a plural subject: <b>Frūctūs</b>, “the fruits”, nominative plural. <i>Dulcēs</i> agrees with it." },
+          why: "<b>-ūs</b> can be singular or plural, so find the verb: <i>sunt</i> is plural and needs a plural subject: <b>Frūctūs</b>, nominative plural, “the fruits”." },
         { id: "c20-fourth-4", type: "choice", shuffle: true, gap: true,
           prompt: "“The boy writes with his right <u>hand</u>.” Which form is “hand”?",
           words: [n("Puer", "nom", "puer"), A(n("dextrā", "abl", "dexter"), "manū"), T(n("manū", "means", "manus")), P(v("scrībit", "scrībō", "writes"), ".")],
@@ -270,52 +271,52 @@
           whyNot: {
             manum: "<i>Manum</i> is accusative, a direct object. The boy does not write a hand: he writes <b>with</b> it.",
             "manūs": "<i>Manūs</i> is “of the hand”, or “hands”. <i>Dextrā</i> is ablative singular, and so is its noun.",
-            manibus: "<i>Manibus</i> is plural: “with the hands”. <i>Dextrā</i> is singular: one right hand."
+            manibus: "<i>Manibus</i> is dative or ablative <b>plural</b>: “to” or “with the hands”. <i>Dextrā</i> is singular: one right hand."
           },
           clues: [
             { say: "<i>Dextrā</i> ends in a long <b>-ā</b>: feminine, ablative, <b>singular</b>. One right hand, so not a plural form.", eliminates: "manibus" },
             { say: "The boy does not write a hand. The hand is what he writes <b>with</b>, so it is not a direct object.", eliminates: "manum" }
           ],
-          why: "He writes <b>with</b> his hand: ablative singular, <b>manū</b>. <i>Dextrā</i> is feminine because <i>manus</i> is." },
+          why: "Ask what he writes with: his hand, a tool, so the ablative. <i>Dextrā</i> is singular and feminine, like <i>manus</i>. Here the ablative singular is a lone <b>-ū</b>: <b>manū</b>." },
         { id: "c20-fourth-5", type: "choice", shuffle: false, prompt: US_PROMPT,
           words: [n("Agricola", "nom", "agricola"), T(n("frūctūs", "acc", "frūctus")), n("cīvibus", "dat", "cīvis"), P(v("dat", "dō", "gives"), ".")],
           translation: "The farmer gives <b>fruits</b> to the citizens.",
           options: usSuspects(), answer: "acc",
           whyNot: {
             gen: "If <i>frūctūs</i> meant “of the fruit”, the farmer would have nothing to give. <i>Dat</i> needs something that gets given.",
-            nom: "<i>Dat</i> ends in <b>-t</b>: only one giver, and that is <i>Agricola</i>. So <i>frūctūs</i> is not the subject."
+            nom: "The nominative plural would make the fruits the givers. <i>Dat</i> ends in <b>-t</b>: one giver, <i>Agricola</i>."
           },
           clues: [
             { say: "The verb is <b>dat</b>, “gives”, with one giver: <i>Agricola</i>. So the fruits are not the subject.", eliminates: "nom" },
             { say: "The receivers are <i>cīvibus</i>, “to the citizens”. A giving verb also needs something that gets given." }
           ],
-          why: "The farmer gives, the citizens receive, and the fruits are what gets given: accusative plural <b>frūctūs</b>." },
+          why: "Ask what gets given: not <i>Agricola</i>, the giver, nor <i>cīvibus</i>, the receivers. The fruits are the direct object, so accusative plural: <b>frūctūs</b>." },
         { id: "c20-fourth-6", type: "choice", shuffle: true,
           prompt: "Which one is <b>ablative singular</b>?",
           options: forms(["frūctū", "frūctūs", "frūctum", "frūctuī"]), answer: "frūctū",
           whyNot: {
             "frūctūs": "<i>Frūctūs</i> is genitive singular, or nominative or accusative plural. It is never ablative.",
-            "frūctum": "<i>Frūctum</i> is accusative singular: the fruit as <b>direct object</b>.",
-            "frūctuī": "<i>Frūctuī</i> is dative singular: “<b>to</b> the fruit”."
+            "frūctum": "<i>Frūctum</i> ends in <b>-um</b>: accusative singular, the fruit as <b>direct object</b>. Here the ablative singular ends in a lone <b>-ū</b>.",
+            "frūctuī": "<i>Frūctuī</i> ends in <b>-uī</b>: dative singular, “<b>to</b> the fruit”. The ablative singular stops at the <b>-ū</b>."
           },
           clues: [
-            { say: "<b>-um</b> is the direct object’s ending, just as in <i>amīcum</i>.", eliminates: "frūctum" },
+            { say: "On a noun like <i>frūctus</i>, <b>-um</b> is the direct object’s ending, as in <i>amīcum</i>.", eliminates: "frūctum" },
             { say: "<i>Frūctuī</i> is the dative singular, “<b>to</b> the fruit”, like <i>rēgī</i>, “to the king”.", eliminates: "frūctuī" }
           ],
-          why: "<b>-ū</b>, a single long u, is the ablative singular: <b>frūctū</b>, “by” or “with the fruit”." },
+          why: "Read the last letters. On <i>frūctus</i> a lone long <b>-ū</b>, with nothing after it, is the ablative singular: <b>frūctū</b>, “by” or “with the fruit”." },
         { id: "c20-fourth-7", type: "choice", shuffle: false, prompt: US_PROMPT,
           words: [n("Cōpia", "nom", "cōpia"), T(n("frūctūs", "gen", "frūctus")), A(n("magna", "nom", "magnus"), "Cōpia"), P(v("est", "sum", "is"), ".")],
           translation: "The supply <b>of fruit</b> is large.",
           options: usSuspects(), answer: "gen",
           whyNot: {
             nom: "<i>Est</i> is singular, so its subject is singular: <i>Cōpia</i>. “The fruits” as subject would need <i>sunt</i>.",
-            acc: "<i>Est</i>, “is”, takes no direct object. Nothing gets an action here."
+            acc: "The accusative plural would be a direct object, but <i>est</i>, “is”, takes none. Nothing gets an action here."
           },
           clues: [
             { say: "The verb is <b>est</b>, “is”: singular. Its subject is <i>Cōpia</i>, “the supply”.", eliminates: "nom" },
             { say: "<i>Est</i> is not an action that lands on anything. So ask: a supply <b>of</b> what?" }
           ],
-          why: "<i>Est</i> is singular, and its subject is <i>Cōpia</i>. <i>Est</i> has no object. So <b>frūctūs</b> tells what the supply is <b>of</b>: genitive singular." },
+          why: "<i>Est</i> is singular, with the subject <i>Cōpia</i>, and takes no object. So ask: a supply <b>of</b> what? That “of” is the genitive: <b>frūctūs</b>, singular." },
         { id: "c20-fourth-8", type: "choice", shuffle: true, gap: true,
           prompt: "“The poet recites <u>lines of verse</u>.” Which form is “lines of verse”?",
           words: [n("Poēta", "nom", "poēta"), T(n("versūs", "acc", "versus")), P(v("recitat", "recitō", "recites"), ".")],
@@ -328,22 +329,22 @@
           },
           clues: [
             { say: "The lines <b>get the action</b>: the poet recites them. Nobody gives them anything, and they are not a tool.", eliminates: "versibus" },
-            { say: "<i>Versum</i> is just <b>one</b> line. For many, the fourth declension uses the long <b>-ūs</b>.", eliminates: "versum" }
+            { say: "<i>Versum</i> is just <b>one</b> line. For many, a noun like <i>versus</i> uses the long <b>-ūs</b>.", eliminates: "versum" }
           ],
-          why: "The lines get the action, and there are many: accusative plural <b>versūs</b>. Yes, the same <b>-ūs</b> as the genitive singular!" },
+          why: "Ask what the poet recites: many lines, the direct object. A noun like <i>versus</i> makes its accusative plural with a long <b>-ūs</b>: <b>versūs</b>, the same as its genitive singular." },
         { id: "c20-fourth-9", type: "choice", shuffle: true,
           prompt: "Which one is the <b>nominative plural</b> of <i>cornū</i>, “horn”?",
           options: forms(["cornua", "cornūs", "cornū", "cornuum"]), answer: "cornua",
           whyNot: {
             "cornūs": "<i>Cornūs</i> is only genitive singular, “of the horn”. A neuter plural never ends in -ūs.",
             "cornū": "<i>Cornū</i> is singular: just <b>one</b> horn. It is almost every singular form.",
-            cornuum: "<i>Cornuum</i> is genitive plural: “<b>of</b> the horns”."
+            cornuum: "<i>Cornuum</i> ends in <b>-uum</b>: genitive plural, “<b>of</b> the horns”. You need the nominative, the subject form."
           },
           clues: [
             { say: "<i>Cornū</i> with nothing added is <b>singular</b>: one horn. You need many horns.", eliminates: "cornū" },
             { say: "<b>-uum</b> means “of the …s”, just like <i>frūctuum</i>.", eliminates: "cornuum" }
           ],
-          why: "<i>Cornū</i> is neuter, and a neuter ends in <b>-a</b> in the nominative and accusative plural: <b>cornua</b>, “horns”." },
+          why: "Check the gender first: <i>cornū</i> is neuter. A neuter’s nominative and accusative plural end in <b>-a</b>: <b>cornua</b>, “horns”." },
         { id: "c20-fourth-10", type: "choice", shuffle: true,
           prompt: "Which case and number is the highlighted <b>-ibus</b> word?",
           words: [S(n("Puerī", "nom", "puer")), T(n("frūctibus", "means", "frūctus")), P(pv("satiantur", "satiō", "(they) are satisfied"), ".")],
@@ -361,7 +362,7 @@
             { say: "The accusative plural is <i>frūctūs</i>. <b>-ibus</b> is only dative or ablative.", eliminates: "acc" },
             { say: "<i>Satiantur</i> is passive: the boys <b>are satisfied</b>. With what? Is anything handed <b>to</b> the fruits?" }
           ],
-          why: "<b>-ibus</b> is dative or ablative plural. Nothing is given to the fruits: they are what satisfies the boys, the means. So <b>frūctibus</b> is ablative plural, “with fruits”." }
+          why: "<b>-ibus</b> is dative or ablative plural. Nothing is given to the fruits: they fill the boys up. So <b>frūctibus</b> is ablative plural, “with fruits”." }
       ]
     },
     /* ============================ FILE 2 ============================ */
@@ -403,7 +404,7 @@
             { say: "<i>Discēdunt</i>, “they go away”, is active: the citizens do it themselves. No passive verb, no agent.", eliminates: "agent" },
             { say: "A preposition, <b>Ab</b>, stands in front of <i>urbe</i>. Means never has one.", eliminates: "means" }
           ],
-          why: "The citizens <b>move away</b> from a <b>place</b>: <i>ab urbe</i>, “from the city”." },
+          why: "Find the verb: <i>discēdunt</i>, “they go away”, is motion. After a verb of motion, <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i> + a place tells from where: <b>place from which</b>." },
         { id: "c20-from-2", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Caesar", "nom", "Caesar"), n("cīvēs", "acc", "cīvis"), AB("ā"), T(n("tyrannō", "sep", "tyrannus", { tag: "from whom" })), P(v("līberāvit", "līberō", "freed"), ".")],
           translation: "Caesar freed the citizens <b>from the tyrant</b>.",
@@ -417,7 +418,7 @@
             { say: "Who did the freeing? <i>Caesar</i>: <i>līberāvit</i> is active. So nobody did it “by” anyone else.", eliminates: "agent" },
             { say: "Is <i>tyrannō</i> a place? No, a tyrant is a person. And nobody is going anywhere.", eliminates: "from" }
           ],
-          why: "<i>Līberāvit</i> is a verb of <b>freeing</b>, and <b>ā</b> + a person says from whom." },
+          why: "Find the verb: <i>līberāvit</i>, “freed”. Freeing takes the <b>ablative of separation</b>, and a person usually keeps the <i>ā</i>: <i>ā tyrannō</i>." },
         { id: "c20-from-3", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [AB("Ab"), T(n("hostibus", "agent", "hostēs")), S(n("urbs", "nom", "urbs")), v("capta", "capiō", "taken", { tag: "passive" }), P(v("est", "sum", "is (with capta: was taken)", { tag: "passive" }), ".")],
           translation: "The city was taken <b>by the enemy</b>.",
@@ -431,49 +432,49 @@
             { say: "<i>Capta est</i>, “was taken”, is <b>passive</b> (chapter 19). Is taking a city a way of setting it free?", eliminates: "sep" },
             { say: "The enemy are <b>people</b>, not a place, and nobody moves away from them.", eliminates: "from" }
           ],
-          why: "<i>Capta est</i> is passive, and <b>ab</b> + people says who took the city." },
+          why: "Find the verb: <i>capta est</i>, “was taken”, is <b>passive</b>. With a passive verb, <i>ā</i> or <i>ab</i> + a person is the <b>agent</b>: the enemy took the city." },
         { id: "c20-from-4", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Hominēs", "nom", "homō"), A(n("bonī", "nom", "bonus"), "Hominēs"), T(n("culpā", "sep", "culpa")), P(v("carent", "careō", "(they) lack, are free from"), ".")],
           translation: "Good people are free <b>from blame</b>.",
           options: opts(["sep", "means", "from", "agent"]), answer: "sep",
           whyNot: {
             means: "Blame is not a tool here: good people <b>lack</b> it. <i>Careō</i> takes separation.",
-            from: "Place from which needs a <b>place</b> and a preposition. Blame is not a place, and nobody moves.",
+            from: "Here place from which would need a <b>place</b> and a preposition. Blame is not a place, and nobody moves.",
             agent: "An agent needs a passive verb and <i>ā</i> or <i>ab</i>. <i>Carent</i> is active, with no preposition."
           },
           clues: [
             { say: "No preposition at all, and no passive verb. So there is no agent here.", eliminates: "agent" },
             { say: "<i>Careō</i> means “lack, be free from”. Is blame a place someone walks away from?", eliminates: "from" }
           ],
-          why: "<i>Careō</i>, “be free from”, takes separation. Blame is a <b>thing</b>: no preposition." },
+          why: "Find the verb: <i>carent</i>, “they are free from”. Lacking takes the <b>ablative of separation</b>, and a thing like blame has no preposition: <i>culpā</i>." },
         { id: "c20-from-5", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [T(n("Verbīs", "means", "verbum")), n("puerum", "acc", "puer"), n("metū", "sep", "metus"), P(v("līberat", "līberō", "(he) frees"), ".")],
           translation: "<b>With words</b> he frees the boy from fear.",
           options: opts(["means", "sep", "from", "agent"]), answer: "means",
           whyNot: {
             sep: "The boy is freed from <i>metū</i>, fear. <i>Verbīs</i> is what he frees him <b>with</b>.",
-            from: "Place from which needs a <b>place</b> and a preposition. Words are not a place.",
+            from: "Here place from which would need a <b>place</b> and a preposition. Words are not a place.",
             agent: "An agent needs a <b>passive</b> verb and <i>ā</i> or <i>ab</i>. <i>Līberat</i> is active."
           },
           clues: [
             { say: "<i>Līberat</i>, “he frees”, is active. No passive verb, no agent.", eliminates: "agent" },
             { say: "The boy is freed from <i>metū</i>, fear: that word answers “from what?” So what does <i>Verbīs</i> do?", eliminates: "sep" }
           ],
-          why: "Two ablatives! <i>Metū</i> tells <b>from what</b>. <b>Verbīs</b> tells <b>with what</b>: his words are his tool." },
+          why: "Two ablatives! Ask what each answers. <i>Metū</i>: “from what?” <b>Verbīs</b>: “with what?” A tool with no preposition is the <b>ablative of means</b>." },
         { id: "c20-from-6", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Verbīs", "means", "verbum"), n("puerum", "acc", "puer"), T(n("metū", "sep", "metus")), P(v("līberat", "līberō", "(he) frees"), ".")],
           translation: "With words he frees the boy <b>from fear</b>.",
           options: opts(["sep", "means", "from", "agent"]), answer: "sep",
           whyNot: {
             means: "His tool is <i>Verbīs</i>, his words. Fear is what the boy is freed <b>from</b>.",
-            from: "Place from which needs a <b>place</b> and a preposition. Fear is not a place.",
+            from: "Here place from which would need a <b>place</b> and a preposition. Fear is not a place.",
             agent: "An agent needs a passive verb and a person. <i>Līberat</i> is active, and fear is not a person."
           },
           clues: [
             { say: "Fear is not a place, and no <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i> stands in front of it.", eliminates: "from" },
             { say: "<i>Līberat</i> is a verb of <b>freeing</b>. Freed with what? With <i>Verbīs</i>. Then freed from what?", eliminates: "means" }
           ],
-          why: "A verb of freeing: from what? From fear, <b>metū</b>, a thing, so no preposition." },
+          why: "Find the verb: <i>līberat</i>, “he frees”. Freeing takes the <b>ablative of separation</b>, and a thing like fear has no preposition: <i>metū</i>." },
         { id: "c20-from-7", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [DE("Dē"), T(n("monte", "from", "mōns")), n("puerī", "nom", "puer"), P(v("currunt", "currō", "(they) run"), ".")],
           translation: "The boys run down <b>from the mountain</b>.",
@@ -487,7 +488,7 @@
             { say: "<i>Currunt</i>, “they run”, is active, and a mountain is not a person.", eliminates: "agent" },
             { say: "<b>Dē</b> is a preposition, “down from”. Means never has one.", eliminates: "means" }
           ],
-          why: "The boys <b>move</b> away from a <b>place</b>. <i>Dē</i> means “down from”." },
+          why: "Find the verb: <i>currunt</i>, “they run”, is motion. After a verb of motion, <i>dē</i> + a place tells from where: <b>place from which</b>, <i>Dē monte</i>." },
         { id: "c20-from-8", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [AB("Ā"), T(n("cīvibus", "agent", "cīvis")), S(n("Caesar", "nom", "Caesar")), P(pv("laudātur", "laudō", "is praised"), ".")],
           translation: "Caesar is praised <b>by the citizens</b>.",
@@ -501,7 +502,7 @@
             { say: "<b>Ā</b> stands in front of <i>cīvibus</i>, and citizens are people. Means is a thing, with no preposition.", eliminates: "means" },
             { say: "Citizens are <b>people</b>, not a place, and nobody moves away from them.", eliminates: "from" }
           ],
-          why: "<i>Laudātur</i> is passive, and <b>ā</b> + people says who praises Caesar." },
+          why: "Find the verb: <i>laudātur</i>, “is praised”, is <b>passive</b>. With a passive verb, <i>ā</i> or <i>ab</i> + a person is the <b>agent</b>: the citizens praise Caesar." },
         { id: "c20-from-9", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [EX("Ex"), T(n("Graeciā", "from", "Graecia")), IN(), n("Italiam", "acc", "Italia", { tag: "after in" }), P(v("nāvigāvit", "nāvigō", "(he) sailed"), ".")],
           translation: "He sailed <b>from Greece</b> to Italy.",
@@ -515,14 +516,14 @@
             { say: "<i>Nāvigāvit</i>, “he sailed”, is active: no agent.", eliminates: "agent" },
             { say: "<b>Ex</b> stands in front of <i>Graeciā</i>. Means never has a preposition.", eliminates: "means" }
           ],
-          why: "He <b>moves</b> out of a <b>place</b>: <i>ex Graeciā</i>, the <b>ablative of place from which</b>." },
+          why: "Find the verb: <i>nāvigāvit</i>, “he sailed”, is motion. After a verb of motion, <i>ex</i> + a place tells from where: <i>Ex Graeciā</i>, <b>place from which</b>." },
         { id: "c20-from-10", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Patriam", "acc", "patria"), T(n("servitūte", "sep", "servitūs")), P(v("līberāvērunt", "līberō", "(they) freed"), ".")],
           translation: "They freed the fatherland <b>from slavery</b>.",
           options: opts(["sep", "means", "from", "agent"]), answer: "sep",
           whyNot: {
             means: "Means is a tool used to do something. Slavery is not their tool: it is what the fatherland is freed <b>from</b>.",
-            from: "Place from which needs a <b>place</b> and a preposition. Slavery is not a place, and nobody moves away.",
+            from: "Here place from which would need a <b>place</b> and a preposition. Slavery is not a place, and nobody moves.",
             agent: "An agent needs a passive verb and <i>ā</i> or <i>ab</i> + a person. <i>Līberāvērunt</i> is active."
           },
           clues: [
@@ -567,7 +568,7 @@
             { say: "<i>Prohibet</i>, “keeps away”, is active. No passive verb, no agent.", eliminates: "agent" },
             { say: "The little word is <b>Ā</b>, not <i>cum</i>. Nobody is keeping the citizens company.", eliminates: "accomp" }
           ],
-          why: "<i>Prohibeō</i>, “keep away”, takes separation, and a <b>person</b> keeps the <b>ā</b>." },
+          why: "Find the verb: <i>prohibet</i>, “he keeps away”. Keeping away takes the <b>ablative of separation</b>, and a person usually keeps the <i>ā</i>: <i>Ā cīvibus</i>." },
         { id: "c20-final-2", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Poēta", "nom", "poēta"), n("versūs", "acc", "versus"), CUM(), T(n("cūrā", "manner", "cūra")), P(v("scrīpsit", "scrībō", "wrote"), ".")],
           translation: "The poet wrote verses <b>with care</b>.",
@@ -581,7 +582,7 @@
             { say: "There is a <b>cum</b>, so it cannot be means: means never has one.", eliminates: "means" },
             { say: "<i>Scrīpsit</i>, “wrote”, is not a verb of freeing or lacking.", eliminates: "sep" }
           ],
-          why: "<i>Cum cūrā</i> tells <b>how</b> the poet wrote: the <b>ablative of manner</b>." },
+          why: "Look in front of the ablative: <i>cum</i>. Then ask: a person, or a way? Care is a way, so <i>cum cūrā</i> tells <b>how</b> he wrote: the <b>ablative of manner</b>." },
         { id: "c20-final-3", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [AB("Ā"), T(n("senātū", "agent", "senātus")), S(n("populus", "nom", "populus")), P(pv("monētur", "moneō", "is warned"), ".")],
           translation: "The people are warned <b>by the senate</b>.",
@@ -595,7 +596,7 @@
             { say: "<i>Monētur</i> ends in <b>-tur</b>: passive, “is warned”. Is warning a way of setting someone free?", eliminates: "sep" },
             { say: "<i>Senātū</i>, a fourth-declension ablative in <b>-ū</b>, comes right after <b>Ā</b>. Means never has a preposition.", eliminates: "means" }
           ],
-          why: "<i>Monētur</i> is passive, and <b>ā</b> + the senate, a body of people, says who warns." },
+          why: "Find the verb: <i>monētur</i>, “is warned”, is <b>passive</b>. With a passive verb, <i>ā</i> + a person or a group of people is the <b>agent</b>: the senate warns." },
         { id: "c20-final-4", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [EX("Ex"), T(n("agrīs", "from", "ager")), n("agricolae", "nom", "agricola"), P(v("vēnērunt", "veniō", "(they) came"), ".")],
           translation: "The farmers came <b>from the fields</b>.",
@@ -609,35 +610,35 @@
             { say: "<i>Vēnērunt</i>, “they came”, is active. No passive verb, no agent.", eliminates: "agent" },
             { say: "<b>Ex</b> stands in front of <i>agrīs</i>. Means never has a preposition.", eliminates: "means" }
           ],
-          why: "The farmers <b>move</b> out of a <b>place</b>: <i>ex agrīs</i>, “from the fields”." },
+          why: "Find the verb: <i>vēnērunt</i>, “they came”, is motion. After a verb of motion, <i>ex</i> + a place tells from where: <b>place from which</b>, “from the fields”." },
         { id: "c20-final-5", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [A(n("Paucīs", "abl", "paucī"), "hōrīs"), T(n("hōrīs", "time", "hōra")), S(n("urbs", "nom", "urbs")), v("capta", "capiō", "taken", { tag: "passive" }), P(v("est", "sum", "is (with capta: was taken)", { tag: "passive" }), ".")],
           translation: "<b>In a few hours</b> the city was taken.",
           options: opts(["time", "means", "manner", "agent"]), answer: "time",
           whyNot: {
             means: "Means is a <b>tool</b>. Hours are not a tool: they tell <b>within what time</b>.",
-            manner: "An adjective and no <i>cum</i>, but manner is a <b>way</b>, like care. Hours tell <b>when</b>.",
+            manner: "Manner can drop <i>cum</i> when an adjective comes along. But manner is a <b>way</b>, like care. Hours tell <b>when</b>.",
             agent: "The agent is <i>ā</i> or <i>ab</i> + a person. <i>Hōrīs</i> has no preposition, and hours are not people."
           },
           clues: [
             { say: "There is no <b>ā</b> or <b>ab</b> here, and hours are not people.", eliminates: "agent" },
             { say: "<i>Hōra</i> means “hour”. Is an hour a tool?", eliminates: "means" }
           ],
-          why: "<i>Paucīs hōrīs</i>, “within a few hours”, is a <b>time</b> phrase with no preposition." },
+          why: "Ask what <i>hōrīs</i> names: a time. A time in the ablative, with no preposition, tells when or within what time: <i>Paucīs hōrīs</i>, “in a few hours”." },
         { id: "c20-final-6", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Frūctum", "acc", "frūctus"), A(n("dextrā", "abl", "dexter"), "manū"), T(n("manū", "means", "manus")), P(v("capit", "capiō", "(he) takes"), ".")],
           translation: "He takes fruit <b>with his right hand</b>.",
           options: opts(["means", "manner", "sep", "from"]), answer: "means",
           whyNot: {
-            manner: "An adjective and no <i>cum</i>, but a hand is not a way like care. It is a <b>tool</b>.",
+            manner: "Manner can drop <i>cum</i> when an adjective comes along. But a hand is not a way like care: it is a <b>tool</b>.",
             sep: "Separation goes with freeing or lacking. He does not lack a hand: he takes <b>with</b> it.",
-            from: "Place from which needs a <b>place</b> and a preposition like <i>ex</i>. A hand is neither."
+            from: "Here place from which would need a <b>place</b> and a preposition like <i>ex</i>. A hand is neither."
           },
           clues: [
             { say: "No <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>, and a hand is not a place.", eliminates: "from" },
             { say: "<i>Capit</i>, “takes”, is not a verb of freeing or lacking.", eliminates: "sep" }
           ],
-          why: "The hand is his <b>tool</b>, with no preposition. <i>Dextrā</i> is feminine, like <i>manus</i>." },
+          why: "Ask what he takes the fruit with: his hand, a <b>tool</b>. A tool in the ablative, with no preposition, is the <b>ablative of means</b>: <i>dextrā manū</i>." },
         { id: "c20-final-7", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Senex", "nom", "senex"), T(n("metū", "sep", "metus")), n("mortis", "gen", "mors"), P(v("caret", "careō", "is free from, lacks"), ".")],
           translation: "The old man is free <b>from the fear</b> of death.",
@@ -645,41 +646,41 @@
           whyNot: {
             means: "Fear is not his tool: he is free <b>from</b> it. <i>Careō</i> takes separation.",
             manner: "Manner tells <b>how</b> someone does something, often with <i>cum</i>. He lacks fear.",
-            from: "Place from which needs a <b>place</b> and a preposition like <i>ex</i>. Fear is not a place."
+            from: "Here place from which would need a <b>place</b> and a preposition like <i>ex</i>. Fear is not a place."
           },
           clues: [
             { say: "No <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>, and fear is not a place.", eliminates: "from" },
             { say: "There is no <i>cum</i>, and no adjective goes with <i>metū</i>: it is not a way of doing something.", eliminates: "manner" }
           ],
-          why: "<i>Caret</i>, “is free from”: from what? From fear, a <b>thing</b>, so no preposition." },
+          why: "Find the verb: <i>caret</i>, “is free from”. Lacking takes the <b>ablative of separation</b>, and a thing like fear has no preposition: <i>metū</i>." },
         { id: "c20-final-8", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [CUM("Cum"), T(n("sorōre", "accomp", "soror")), IN(), n("Italiam", "acc", "Italia", { tag: "after in" }), P(v("nāvigāvī", "nāvigō", "I sailed"), ".")],
           translation: "I sailed to Italy <b>with my sister</b>.",
           options: opts(["accomp", "agent", "manner", "from"]), answer: "accomp",
           whyNot: {
             agent: "An agent needs a <b>passive</b> verb and <i>ā</i> or <i>ab</i>. <i>Nāvigāvī</i> is active.",
-            manner: "Manner is <i>cum</i> + a <b>way</b>, like care. A sister is a person who comes along.",
-            from: "Place from which needs <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i> and a <b>place</b>. A sister is a person."
+            manner: "Manner is a <b>way</b>, like care, often with <i>cum</i>. A sister is a person who comes along.",
+            from: "Here place from which would need <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i> and a <b>place</b>. A sister is a person."
           },
           clues: [
             { say: "<i>Nāvigāvī</i>, “I sailed”, is active. No passive verb, no agent.", eliminates: "agent" },
             { say: "The little word is <b>Cum</b>, not <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. And a sister is not a place.", eliminates: "from" }
           ],
-          why: "<i>Cum</i> + a person: with whom did I sail? With my sister." },
+          why: "Look in front of the ablative: <i>Cum</i>. A sister is a person who comes along, and <i>cum</i> + a person is the <b>ablative of accompaniment</b>." },
         { id: "c20-final-9", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [A(n("Eō", "abl", "is"), "annō"), T(n("annō", "time", "annus")), n("cīvēs", "nom", "cīvis"), P(v("fūgērunt", "fugiō", "(they) fled"), ".")],
           translation: "<b>In that year</b> the citizens fled.",
           options: opts(["time", "means", "from", "sep"]), answer: "time",
           whyNot: {
             means: "Means is a <b>tool</b>. A year is not a tool: it tells <b>when</b> they fled.",
-            from: "Place from which needs a <b>place</b> and <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. A year is not a place.",
+            from: "Here place from which would need a <b>place</b> and <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. A year is not a place.",
             sep: "Separation goes with freeing or lacking. Nobody is freed from a year here."
           },
           clues: [
             { say: "Is a year a place to run away from? And no <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i> stands before it.", eliminates: "from" },
             { say: "<i>Annus</i> means “year”. Is a year a tool?", eliminates: "means" }
           ],
-          why: "<i>Eō annō</i>, “in that year”, tells <b>when</b>, with no preposition: the <b>ablative of time when</b>." },
+          why: "Ask what <i>annō</i> names: a year, a time. A time in the ablative, with no preposition, tells when: <i>Eō annō</i>, the <b>ablative of time when</b>." },
         { id: "c20-final-10", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [AB("Ā"), T(n("portā", "from", "porta")), n("puer", "nom", "puer"), P(v("cucurrit", "currō", "(he) ran"), ".")],
           translation: "The boy ran <b>from the gate</b>.",
@@ -693,7 +694,7 @@
             { say: "<i>Cucurrit</i>, “he ran”, is active. No passive verb, no agent.", eliminates: "agent" },
             { say: "Is a gate a time, like an hour or a year?", eliminates: "time" }
           ],
-          why: "The boy <b>moves</b> away from a <b>place</b>: <i>ā portā</i>, “from the gate”." }
+          why: "Find the verb: <i>cucurrit</i>, “he ran”, is motion. After a verb of motion, <i>ā</i> + a place tells from where: <i>Ā portā</i>, <b>place from which</b>." }
       ]
     }
   ];

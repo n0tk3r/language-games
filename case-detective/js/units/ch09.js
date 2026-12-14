@@ -49,6 +49,7 @@
  * Word: { w, r, lemma, g, t?, after?, tag? } as in data.js. Tags: "describes X" (a describing or pointing word
  * and its noun), "says what X is / are / were" (a predicate word and its subject), "after X" (a noun after in,
  * sine or dē). A pointing word that stands alone has the role of its own case and no tag.
+ * (2.13.4) The alibis (whyNot) and case notes (why) teach the step and the rule, not the answer alone.
  */
 (function (root) {
   "use strict";
@@ -163,7 +164,7 @@
           translation: "<b>This</b> farmer has many fields.",
           options: forms(["hic", "haec", "hoc", "hunc"]), answer: "hic",
           whyNot: {
-            "haec": "<i>Haec</i> is feminine. <i>Agricola</i> ends in <b>-a</b>, but a farmer is masculine: the entry says m.",
+            "haec": "<i>Haec</i> is feminine, or neuter plural. <i>Agricola</i> ends in <b>-a</b>, but a farmer is masculine: the entry says m.",
             "hoc": "<i>Hoc</i> is neuter, as in <i>hoc dōnum</i>. A farmer is masculine.",
             "hunc": "<i>Hunc</i> is the object form. The farmer is the subject: he has the fields."
           },
@@ -186,7 +187,7 @@
             { say: "<i>Carmen, carminis</i> is <b>n.</b>, neuter.", eliminates: "hic" },
             { say: "One song: singular.", eliminates: "haec" }
           ],
-          why: "<i>Carmen</i> is neuter, so “this song” is <b>hoc carmen</b>. <i>Novum</i> is neuter too: <i>Hoc carmen novum est</i>." },
+          why: "Look at the entry: <i>carmen, carminis</i>, n. A pointing word takes its noun’s gender: <b>hoc carmen</b>, “this song”. <i>Novum</i> is neuter too." },
         { id: "c9-hic-4", type: "choice", shuffle: true, gap: true,
           prompt: "“The teacher praises <u>this</u> book.”" + GAP_PROMPT,
           words: [n("Magister", "nom", "magister"), T(A(n("hunc", "acc", "hic"), "librum")), n("librum", "acc", "liber"), P(v("laudat", "laudō", "praises"), ".")],
@@ -198,7 +199,7 @@
             "hoc": "<i>Hoc</i> is neuter. <i>Liber, librī</i> is masculine."
           },
           clues: [
-            { say: "<i>Librum</i> is the object: its partner is accusative too.", eliminates: "hic" },
+            { say: "<i>Librum</i> is the object: the pointing word that goes with it is accusative too.", eliminates: "hic" },
             { say: "<i>Liber, librī</i> is <b>m.</b>", eliminates: "hanc" }
           ],
           why: "<i>Librum</i> is masculine, singular, accusative, and so is <b>hunc</b>, “this book”. Like <i>bonum</i>, <i>hunc</i> ends in <b>-m</b> for the object." },
@@ -208,7 +209,7 @@
           translation: "The poet loves <b>this</b> land.",
           options: forms(["hanc", "haec", "hunc", "hās"]), answer: "hanc",
           whyNot: {
-            "haec": "<i>Haec</i> is the subject form. The land is loved: it is the object.",
+            "haec": "With a feminine noun, <i>haec</i> is the subject form. The land is loved: it is the object.",
             "hunc": "<i>Hunc</i> is masculine. <i>Terra</i> is feminine.",
             "hās": "<i>Hās</i> is plural, “these”. One land is singular."
           },
@@ -224,7 +225,7 @@
           whyNot: {
             nom: "<i>Hoc</i> can be the subject form too, but <i>Rēx</i> is the subject: the king praises.",
             abl: "The ablative is <i>hōc</i>, with a long ō. <i>Hoc</i> has a short o.",
-            gen: "“Of this” would be <i>huius</i>."
+            gen: "The genitive is “of”, and “of this” would be <i>huius</i>. Here the gift itself is praised."
           },
           clues: [
             { say: "The king does the praising: <i>Rēx</i> is the subject.", eliminates: "nom" },
@@ -263,7 +264,7 @@
           prompt: "Which is “these gifts”?",
           options: forms(["haec dōna", "hae dōna", "hoc dōna", "hī dōna"]), answer: "haec dōna",
           whyNot: {
-            "hae dōna": "<i>Hae</i> is feminine plural. <i>Dōnum</i> is neuter: its plural partner is <i>haec</i>.",
+            "hae dōna": "<i>Hae</i> is feminine plural, as in <i>hae puellae</i>. <i>Dōna</i> is neuter: as subject or object it takes <i>haec</i>.",
             "hoc dōna": "<i>Hoc</i> is one thing, “this”. <i>Dōna</i> is plural.",
             "hī dōna": "<i>Hī</i> is masculine. <i>Dōnum</i> is neuter."
           },
@@ -271,7 +272,7 @@
             { say: "<i>Dōnum, dōnī</i> is <b>n.</b>", eliminates: "hī dōna" },
             { say: "<i>Dōna</i> is plural.", eliminates: "hoc dōna" }
           ],
-          why: "The neuter plural of <i>hic</i> is <b>haec</b>: <b>haec dōna</b>, “these gifts”. So <i>haec</i> does two jobs: <i>haec puella</i>, <i>haec dōna</i>." },
+          why: "As subject or object, the neuter plural of <i>hic</i> is <b>haec</b>: <b>haec dōna</b>, “these gifts”. So <i>haec</i> does two jobs: <i>haec puella</i>, <i>haec dōna</i>." },
         { id: "c9-hic-10", type: "choice", shuffle: true, gap: true,
           prompt: "“We praise <u>these</u> queens.”" + GAP_PROMPT,
           words: [T(A(n("Hās", "acc", "hic"), "rēgīnās")), n("rēgīnās", "acc", "rēgīna"), P(v("laudāmus", "laudō", "we praise"), ".")],
@@ -286,7 +287,7 @@
             { say: "<i>Laudāmus</i>: we do the praising. The queens get the action.", eliminates: "hae" },
             { say: "<i>Rēgīnās</i> is plural.", eliminates: "hanc" }
           ],
-          why: "Feminine plural object: <b>hās rēgīnās</b>, “these queens”. <i>Hās</i> ends in <b>-ās</b>, like <i>rēgīnās</i>." }
+          why: "Ask who praises: we do, <i>laudāmus</i>, so the queens are the object. Feminine plural object: <b>hās rēgīnās</b>, “these queens”. <i>Hās</i> ends in <b>-ās</b>, like <i>rēgīnās</i>." }
       ]
     },
 
@@ -373,14 +374,14 @@
             { say: "<i>Nauta, nautae</i> is <b>m.</b>", eliminates: "illam" },
             { say: "The sailor gets the help: the object.", eliminates: "ille" }
           ],
-          why: "<i>Nautam</i> is masculine, singular, accusative, and so is <b>illum</b>, “that sailor”. Partners agree; they do not have to look alike." },
+          why: "<i>Nautam</i> is masculine, singular, accusative, and so is <b>illum</b>, “that sailor”. A pointing word agrees with its noun, but need not look like it." },
         { id: "c9-ille-5", type: "choice", shuffle: true, gap: true,
           prompt: "“We see <u>that</u> queen.”" + GAP_PROMPT,
           words: [T(A(n("Illam", "acc", "ille"), "rēgīnam")), n("rēgīnam", "acc", "rēgīna"), P(v("vidēmus", "videō", "we see"), ".")],
           translation: "We see <b>that</b> queen.",
           options: forms(["illam", "illa", "illum", "illās"]), answer: "illam",
           whyNot: {
-            "illa": "<i>Illa</i> is the subject form. We see: the queen is the object.",
+            "illa": "With a feminine noun, <i>illa</i> is the subject form. We see: the queen is the object.",
             "illum": "<i>Illum</i> is masculine. A queen is feminine.",
             "illās": "<i>Illās</i> is plural, “those”. One queen is singular."
           },
@@ -388,7 +389,7 @@
             { say: "<i>Vidēmus</i>: we do the seeing. The queen is seen.", eliminates: "illa" },
             { say: "<i>Rēgīnam</i> is singular.", eliminates: "illās" }
           ],
-          why: "Feminine singular object: <b>illam rēgīnam</b>, “that queen”. Here <i>ille</i> ends like <i>magnam</i>." },
+          why: "Ask who sees: we do, <i>vidēmus</i>, so the queen is the object. Feminine singular object: <b>illam rēgīnam</b>, “that queen”. Here <i>ille</i> ends like <i>magnam</i>." },
         { id: "c9-ille-6", type: "choice", shuffle: true, gap: true,
           prompt: "“<u>Those</u> sailors have money.”" + GAP_PROMPT,
           words: [T(A(n("Illī", "nom", "ille"), "nautae")), n("nautae", "nom", "nauta"), n("pecūniam", "acc", "pecūnia"), P(v("habent", "habeō", "(they) have"), ".")],
@@ -418,28 +419,28 @@
             { say: "<i>Monent</i>: more than one woman.", eliminates: "illa" },
             { say: "The women do the advising: the subject.", eliminates: "illās" }
           ],
-          why: "Feminine plural subject: <b>illae fēminae</b>, “those women”. The girls get the advice: <i>puellās</i>." },
+          why: "Ask who advises: <i>monent</i>, the women, so they are the subject. Feminine plural subject: <b>illae fēminae</b>, “those women”." },
         { id: "c9-ille-8", type: "sentence", shuffle: true, prompt: CASE_PROMPT,
           words: [n("Magister", "nom", "magister"), T(A(n("illa", "acc", "ille"), "nōmina")), n("nōmina", "acc", "nōmen"), P(v("scrībit", "scrībō", "writes"), ".")],
           translation: "The teacher writes <b>those</b> names.",
           options: cases(["acc", "nom", "abl", "gen"]), answer: "acc",
           whyNot: {
             nom: "<i>Illa</i> looks like <i>illa puella</i>, but it goes with <i>nōmina</i>, neuter plural, and the teacher is the subject.",
-            abl: "The ablative is <i>illā</i>, with a long ā, and it is singular.",
-            gen: "“Of those” would be <i>illōrum</i>."
+            abl: "The ablative <i>illā</i> has a long ā, and it is feminine singular. <i>Nōmina</i> is neuter plural.",
+            gen: "The genitive is “of”, and “of those” would be <i>illōrum</i>. The names are what the teacher writes."
           },
           clues: [
             { say: "<i>Magister</i> is the subject: the teacher writes.", eliminates: "nom" },
             { say: "<i>Illa</i> has no long mark: it is not <i>illā</i>.", eliminates: "abl" }
           ],
-          why: "<i>Illa</i> goes with <i>nōmina</i>, neuter plural: the names the teacher writes, <b>accusative</b>. The neuter plural ends in <b>-a</b> as subject and as object." },
+          why: "<i>Illa</i> goes with <i>nōmina</i>, neuter plural: the names the teacher writes, <b>accusative</b>. Like <i>nōmina</i>, it is the same as subject and object." },
         { id: "c9-ille-9", type: "choice", shuffle: true, gap: true,
           prompt: "“The teacher teaches <u>those</u> pupils.”" + GAP_PROMPT,
           words: [n("Magister", "nom", "magister"), T(A(n("illōs", "acc", "ille"), "discipulōs")), n("discipulōs", "acc", "discipulus"), P(v("docet", "doceō", "teaches"), ".")],
           translation: "The teacher teaches <b>those</b> pupils.",
           options: forms(["illōs", "illī", "illās", "illum"]), answer: "illōs",
           whyNot: {
-            "illī": "<i>Illī</i> is the subject form. The pupils are taught: they are the object.",
+            "illī": "<i>Illī</i> is the plural subject form, or “to that”. The pupils are taught: they are the object.",
             "illās": "<i>Illās</i> is feminine. <i>Discipulōs</i> is masculine.",
             "illum": "<i>Illum</i> is one pupil. <i>Discipulōs</i> is plural."
           },
@@ -447,7 +448,7 @@
             { say: "The teacher teaches; the pupils get the action.", eliminates: "illī" },
             { say: "<i>Discipulōs</i> is plural.", eliminates: "illum" }
           ],
-          why: "Masculine plural object: <b>illōs discipulōs</b>, “those pupils”. <i>Illōs</i> ends like <i>discipulōs</i>." },
+          why: "Ask who teaches: the teacher, so the pupils are the object. Masculine plural object: <b>illōs discipulōs</b>, “those pupils”. <i>Illōs</i> ends like <i>discipulōs</i>." },
         { id: "c9-ille-10", type: "choice", shuffle: true, gap: true,
           prompt: "“This man dines; <u>that</u> man thinks.”" + GAP_PROMPT,
           words: [A(n("Hic", "nom", "hic"), "vir"), n("vir", "nom", "vir"), P(v("cēnat", "cēnō", "dines"), ","), T(A(n("ille", "nom", "ille"), "vir")), n("vir", "nom", "vir"), P(v("cōgitat", "cōgitō", "thinks"), ".")],
@@ -500,7 +501,7 @@
           options: forms(["huius", "huic", "hunc", "hic"]), answer: "huius",
           whyNot: {
             "huic": "<i>Huic</i> means “to this”. “Of this” is <i>huius</i>.",
-            "hunc": "<i>Hunc</i> is the object form, “this” as the object.",
+            "hunc": "<i>Hunc</i> is the masculine object form. The poet owns the fame: “of this”.",
             "hic": "<i>Hic</i> is the subject form. The poet here is the owner: “of”."
           },
           clues: [
@@ -575,10 +576,10 @@
           whyNot: {
             "illī": "<i>Magnī</i> would have <b>-ī</b> here, but in <i>ille</i> an <b>-ī</b> is “to”, or “those”. “Of that” is <i>illīus</i>.",
             "illud": "<i>Illud</i> is the subject or object form, “that”. The war is the owner: “of”.",
-            "illō": "<i>Illō</i> means “by, with, from that”."
+            "illō": "<i>Illō</i> means “by, with, from that”. The danger belongs to the war: “of”."
           },
           clues: [
-            { say: "In <i>ille</i>, “of” ends in <b>-īus</b>, not <b>-ī</b>.", eliminates: "illī" },
+            { say: "In <i>ille</i>, “of that” ends in <b>-īus</b>, not <b>-ī</b>.", eliminates: "illī" },
             { say: "The danger belongs to the war: “of”.", eliminates: "illud" }
           ],
           why: "“Of that” is <b>illīus</b> in every gender: <i>illīus bellī</i>, “of that war”. <i>Bellī</i> ends in <b>-ī</b>; <i>ille</i> does not copy it." },
@@ -590,7 +591,7 @@
           whyNot: {
             "hoc": "<i>Hoc</i>, with a short o, is the neuter subject or object form. After <i>in</i>, “in”, comes the ablative <i>hōc</i>.",
             "hāc": "<i>Hāc</i> is feminine. <i>Ager</i> is masculine.",
-            "huic": "<i>Huic</i> means “to this”. <i>In</i> takes the ablative."
+            "huic": "<i>Huic</i> means “to this”. Here <i>in</i> means “in”, and that <i>in</i> takes the ablative."
           },
           clues: [
             { say: "<i>In</i>, “in”, takes the ablative: look for the long mark.", eliminates: "hoc" },
@@ -603,7 +604,7 @@
           translation: "There are many roses in <b>this</b> land.",
           options: forms(["hāc", "haec", "hanc", "hōc"]), answer: "hāc",
           whyNot: {
-            "haec": "<i>Haec</i> is the subject form. After <i>in</i>, “in”, comes the ablative.",
+            "haec": "With a feminine noun, <i>haec</i> is the subject form. After <i>in</i>, “in”, comes the ablative.",
             "hanc": "<i>Hanc</i> is the object form. <i>In</i> with it would mean “into”.",
             "hōc": "<i>Hōc</i> is masculine or neuter. <i>Terra</i> is feminine."
           },
@@ -618,7 +619,7 @@
           translation: "We cannot dine without <b>that</b> money.",
           options: forms(["illā", "illa", "illam", "illō"]), answer: "illā",
           whyNot: {
-            "illa": "<i>Illa</i>, with a short a, is the subject form. <i>Sine</i> takes the ablative, <i>illā</i>.",
+            "illa": "<i>Illa</i>, with a short a, is a feminine subject or a neuter plural. <i>Sine</i> takes the ablative, <i>illā</i>.",
             "illam": "<i>Illam</i> is the object form. <i>Sine</i> takes the ablative.",
             "illō": "<i>Illō</i> is masculine or neuter. <i>Pecūnia</i> is feminine."
           },
@@ -626,7 +627,7 @@
             { say: "<i>Sine</i> takes the ablative: look for the long mark.", eliminates: "illa" },
             { say: "<i>Pecūnia</i> is feminine.", eliminates: "illō" }
           ],
-          why: "<i>Sine</i>, “without”, takes the ablative: <b>sine illā pecūniā</b>. The long ā tells: <i>illā</i> is the ablative, <i>illa</i> the subject." },
+          why: "<i>Sine</i>, “without”, takes the ablative: <b>sine illā pecūniā</b>. Read the last vowel: the long ā of <i>illā</i> marks the ablative; <i>illa</i> has a short a." },
         { id: "c9-odd-10", type: "choice", shuffle: true, gap: true,
           prompt: "“The teacher gives books <u>to those</u> pupils.”" + GAP_PROMPT,
           words: [n("Magister", "nom", "magister"), T(A(n("illīs", "dat", "ille"), "discipulīs")), n("discipulīs", "dat", "discipulus"), n("librōs", "acc", "liber"), P(v("dat", "dō", "gives"), ".")],
@@ -635,7 +636,7 @@
           whyNot: {
             "illī": "<i>Illī</i> is “to that” for one pupil, or “those” as the subject. <i>Discipulīs</i> is “to” more than one.",
             "illōs": "<i>Illōs</i> is the object form. The books are the object.",
-            "illōrum": "<i>Illōrum</i> means “of those”."
+            "illōrum": "<i>Illōrum</i> means “of those”. The pupils receive the books: “to”."
           },
           clues: [
             { say: "Many pupils receive: the plural.", eliminates: "illī" },
@@ -678,8 +679,8 @@
           translation: "<b>She</b> (this woman) is my sister.",
           options: forms(["haec", "hic", "hoc", "hae"]), answer: "haec",
           whyNot: {
-            "hic": "<i>Hic</i> alone is “he”, this man.",
-            "hoc": "<i>Hoc</i> alone is “it”, this thing.",
+            "hic": "<i>Hic</i> alone is “he”, this man. Here a woman is meant: my sister.",
+            "hoc": "<i>Hoc</i> alone is “it”, this thing. Here a woman is meant: my sister.",
             "hae": "<i>Hae</i> is “these women”: more than one. <i>Est</i> has one subject."
           },
           clues: [
@@ -693,8 +694,8 @@
           translation: "I see <b>him</b> (that man).",
           options: forms(["illum", "illam", "illud", "ille"]), answer: "illum",
           whyNot: {
-            "illam": "<i>Illam</i> alone is “her”, that woman.",
-            "illud": "<i>Illud</i> alone is “it”, that thing.",
+            "illam": "<i>Illam</i> alone is “her”, that woman. Here a man is meant: “him”.",
+            "illud": "<i>Illud</i> alone is “it”, that thing. Here a man is meant: “him”.",
             "ille": "<i>Ille</i> is the subject form, “he”. Here he is seen: the object."
           },
           clues: [
@@ -708,8 +709,8 @@
           options: cases(["acc", "nom", "abl", "gen"]), answer: "acc",
           whyNot: {
             nom: "<i>Haec</i> can be “she”, but Cicero is the subject: he writes these things.",
-            abl: "The ablative would be <i>hāc</i> or <i>hīs</i>.",
-            gen: "“Of this” would be <i>huius</i>; “of these”, <i>hōrum</i> or <i>hārum</i>."
+            abl: "The ablative would be <i>hāc</i> or <i>hīs</i>, with a long mark. <i>Haec</i> is what Cicero writes.",
+            gen: "“Of these” would be <i>hōrum</i> or <i>hārum</i>. <i>Haec</i> is what Cicero writes, not an owner."
           },
           clues: [
             { say: "<i>Cicerō</i> is the subject: he writes.", eliminates: "nom" },
@@ -745,7 +746,7 @@
             { say: "“Them” means the roses: <i>rosa</i> is feminine.", eliminates: "illōs" },
             { say: "The boy does the loving: “them” is the object.", eliminates: "illae" }
           ],
-          why: "“Them” stands for <i>rosās</i>: feminine plural, the object, so <b>illās</b>." },
+          why: "“Them” stands for <i>rosās</i>: feminine plural. “Them” gets the action: <b>illās</b>." },
         { id: "c9-alone-6", type: "choice", shuffle: true, gap: true,
           prompt: "“The king praises the poet: <u>the latter</u> writes songs.”" + GAP_PROMPT,
           words: [n("Rēx", "nom", "rēx"), n("poētam", "acc", "poēta"), P(v("laudat", "laudō", "praises"), ":"), T(n("hic", "nom", "hic")), n("carmina", "acc", "carmen"), P(v("scrībit", "scrībō", "writes"), ".")],
@@ -817,7 +818,7 @@
             "istōrum": "<i>Istōrum</i> is plural, “of those tyrants”. Here there is one tyrant."
           },
           clues: [
-            { say: "In <i>iste</i>, “of” ends in <b>-īus</b>, as in <i>illīus</i>.", eliminates: "istī" },
+            { say: "In <i>iste</i>, “of that” ends in <b>-īus</b>, as in <i>illīus</i>.", eliminates: "istī" },
             { say: "One tyrant: singular.", eliminates: "istōrum" }
           ],
           why: "<i>Iste</i> goes like <i>ille</i>: “of that” is <b>istīus</b> in every gender. <i>Istīus tyrannī</i>, “of that tyrant of yours”." }
@@ -857,26 +858,26 @@
           options: forms(["tōtīus", "tōtae", "tōtī", "tōtam"]), answer: "tōtīus",
           whyNot: {
             "tōtae": "<i>Magnae</i> would be right for “of”, but <i>tōtus</i> is one of the nine: “of” is <i>tōtīus</i>.",
-            "tōtī": "<i>Tōtī</i> means “to the whole”, in every gender.",
-            "tōtam": "<i>Tōtam</i> is the object form."
+            "tōtī": "<i>Tōtī</i> is “to the whole”, in every gender, or a masculine plural subject. The state owns the courage: “of”.",
+            "tōtam": "<i>Tōtam</i> is the object form. The state owns the courage: “of”."
           },
           clues: [
-            { say: "The nine have <b>-īus</b> for “of”, in every gender.", eliminates: "tōtae" },
+            { say: "In the singular the nine have <b>-īus</b> for “of”, in every gender.", eliminates: "tōtae" },
             { say: "The state is the owner: “of”, not “to”.", eliminates: "tōtī" }
           ],
-          why: "<i>Tōtus</i> is one of the nine: “of” is <b>tōtīus</b> in every gender, <i>tōtīus cīvitātis</i>. Everything else goes like <i>magnus</i>." },
+          why: "<i>Tōtus</i> is one of the nine: in the singular “of” is <b>tōtīus</b> in every gender, <i>tōtīus cīvitātis</i>. “To” is <i>tōtī</i>, and the rest goes like <i>magnus</i>." },
         { id: "c9-solus-2", type: "choice", shuffle: true, gap: true,
           prompt: "“I give the book <u>to one</u> girl.”" + GAP_PROMPT,
           words: [T(A(n("Ūnī", "dat", "ūnus"), "puellae")), n("puellae", "dat", "puella"), n("librum", "acc", "liber"), P(v("dō", "dō", "I give"), ".")],
           translation: "I give the book <b>to one</b> girl.",
           options: forms(["ūnī", "ūnae", "ūnīus", "ūnam"]), answer: "ūnī",
           whyNot: {
-            "ūnae": "<i>Ūnae</i> copies <i>magnae</i>, but the nine have <b>-ī</b> for “to”, in every gender.",
-            "ūnīus": "<i>Ūnīus</i> means “of one”.",
+            "ūnae": "<i>Ūnae</i> copies <i>magnae</i>, but in the singular the nine have <b>-ī</b> for “to”, in every gender.",
+            "ūnīus": "<i>Ūnīus</i> means “of one”. The girl receives the book: “to”.",
             "ūnam": "<i>Ūnam</i> is the object form. The book is the object."
           },
           clues: [
-            { say: "In the nine, “to” ends in <b>-ī</b>, not <b>-ae</b>.", eliminates: "ūnae" },
+            { say: "In the singular of the nine, “to” ends in <b>-ī</b>, not <b>-ae</b>.", eliminates: "ūnae" },
             { say: "The girl receives: “to”, not “of”.", eliminates: "ūnīus" }
           ],
           why: "<i>Ūnus</i> is one of the nine: “to one” is <b>ūnī</b> in every gender, <i>ūnī puellae</i>. <i>Puellae</i> ends in <b>-ae</b>; <i>ūnus</i> does not copy it." },
@@ -887,38 +888,38 @@
           options: forms(["nūllī", "nūllō", "nūllīus", "nūllum"]), answer: "nūllī",
           whyNot: {
             "nūllō": "<i>Magnō</i> would be “to”, but in the nine <b>-ō</b> is only “by, with, from”. “To” is <i>nūllī</i>.",
-            "nūllīus": "<i>Nūllīus</i> means “of no”.",
+            "nūllīus": "<i>Nūllīus</i> means “of no”. The tyrant would receive the money: “to”.",
             "nūllum": "<i>Nūllum</i> is the object form. The money is the object."
           },
           clues: [
-            { say: "In the nine, “to” ends in <b>-ī</b>.", eliminates: "nūllō" },
+            { say: "In the singular of the nine, “to” ends in <b>-ī</b>.", eliminates: "nūllō" },
             { say: "The tyrant would receive: “to”, not “of”.", eliminates: "nūllīus" }
           ],
-          why: "“To no tyrant” is <b>nūllī tyrannō</b>: the nine have <b>-ī</b> for “to” in every gender. <i>Nūllō tyrannō</i> could only be “by, with, from no tyrant”." },
+          why: "“To no tyrant” is <b>nūllī tyrannō</b>: in the singular the nine have <b>-ī</b> for “to”, in every gender. <i>Nūllō tyrannō</i> could only be “by, with, from no tyrant”." },
         { id: "c9-solus-4", type: "choice", shuffle: true, gap: true,
           prompt: "“The dangers <u>of another</u> war were great.”" + GAP_PROMPT,
           words: [n("Perīcula", "nom", "perīculum"), T(A(n("alterīus", "gen", "alter"), "bellī")), n("bellī", "gen", "bellum"), PR(n("magna", "pred", "magnus"), "Perīcula", "were"), P(v("erant", "sum", "were"), ".")],
           translation: "The dangers <b>of another</b> war were great.",
           options: forms(["alterīus", "aliī", "aliud", "aliō"]), answer: "alterīus",
           whyNot: {
-            "aliī": "In the nine <b>-ī</b> is “to”: <i>aliī</i>, “to another”. “Of” borrows <i>alterīus</i>.",
-            "aliud": "<i>Aliud</i> is the subject or object form, “another”.",
-            "aliō": "<i>Aliō</i> means “by, with, from another”."
+            "aliī": "<i>Aliī</i> is “to another”, or “others” as the subject. “Of another” borrows <i>alterīus</i>.",
+            "aliud": "<i>Aliud</i> is the subject or object form, “another”. The dangers belong to the war: “of”.",
+            "aliō": "<i>Aliō</i> means “by, with, from another”. The dangers belong to the war: “of”."
           },
           clues: [
-            { say: "The nine have <b>-īus</b> for “of”.", eliminates: "aliī" },
+            { say: "In the singular the nine have <b>-īus</b> for “of”.", eliminates: "aliī" },
             { say: "The dangers belong to the war: “of”.", eliminates: "aliud" }
           ],
-          why: "<i>Alius</i> borrows its “of” from <i>alter</i>: <b>alterīus</b>, “of another” or “of the other”." },
+          why: "In the singular the nine have <b>-īus</b> for “of”, and <i>alius</i> borrows it from <i>alter</i>: <b>alterīus</b>, “of another” or “of the other”." },
         { id: "c9-solus-5", type: "choice", shuffle: true, gap: true,
           prompt: "“<u>Neither</u> brother has money.”" + GAP_PROMPT,
           words: [T(A(n("Neuter", "nom", "neuter"), "frāter")), n("frāter", "nom", "frāter"), n("pecūniam", "acc", "pecūnia"), P(v("habet", "habeō", "has"), ".")],
           translation: "<b>Neither</b> brother has money.",
           options: forms(["neuter", "uter", "nūllus", "alter"]), answer: "neuter",
           whyNot: {
-            "uter": "<i>Uter</i> asks “which of the two?”. <i>Neuter</i> is “neither”.",
-            "nūllus": "<i>Nūllus</i> is “no”, of any number. Of two, Latin says <i>neuter</i>, “neither”.",
-            "alter": "<i>Alter</i> is “the other” of two."
+            "uter": "<i>Uter</i> asks “which of the two?”. This sentence asks nothing: it says “neither”.",
+            "nūllus": "<i>Nūllus</i> is “no”, “not any”. When there are two, Latin says <i>neuter</i>, “neither”.",
+            "alter": "<i>Alter</i> is “the other” of two. The English says “neither”: not one of the two."
           },
           clues: [
             { say: "This is a statement, not a question.", eliminates: "uter" },
@@ -933,7 +934,7 @@
           whyNot: {
             "alium": "<i>Alium</i> is masculine. <i>Perīculum</i> is neuter, and <i>alius</i> has the neuter <i>aliud</i>, like <i>illud</i>.",
             "alia": "<i>Alia</i> is feminine, or neuter plural. One danger is singular.",
-            "alius": "<i>Alius</i> is the masculine subject form."
+            "alius": "<i>Alius</i> is the masculine subject form. <i>Perīculum</i> is neuter."
           },
           clues: [
             { say: "<i>Perīculum, perīculī</i> is <b>n.</b>", eliminates: "alius" },
@@ -958,9 +959,9 @@
           prompt: "Which pair means “not only … but also”?",
           options: forms(["nōn sōlum … sed etiam", "et … et", "aliī … aliī", "alter … alter"]), answer: "nōn sōlum … sed etiam",
           whyNot: {
-            "et … et": "<i>Et … et</i> means “both … and”.",
-            "aliī … aliī": "<i>Aliī … aliī</i> means “some … others”.",
-            "alter … alter": "<i>Alter … alter</i> means “the one … the other”."
+            "et … et": "<i>Et … et</i> means “both … and”. Look for <i>sōlum</i>, “only”, in the pair.",
+            "aliī … aliī": "<i>Aliī … aliī</i> means “some … others”. Look for <i>sōlum</i>, “only”, in the pair.",
+            "alter … alter": "<i>Alter … alter</i> means “the one … the other”. Look for <i>sōlum</i>, “only”, in the pair."
           },
           clues: [
             { say: "“Both … and” is <i>et … et</i>.", eliminates: "et … et" },
@@ -973,27 +974,27 @@
           options: cases(["dat", "nom", "gen", "abl"]), answer: "dat",
           whyNot: {
             nom: "<i>Tōtī</i> can be “whole” for a plural subject, but <i>populō</i> is dative singular and <i>dabit</i> has one doer.",
-            gen: "“Of the whole” would be <i>tōtīus</i>.",
-            abl: "The ablative would be <i>tōtō</i>."
+            gen: "“Of the whole” would be <i>tōtīus</i>. The people receive peace: “to”.",
+            abl: "The ablative would be <i>tōtō</i>. The people receive peace: “to”."
           },
           clues: [
             { say: "<i>Populō</i> is singular, and the people receive.", eliminates: "nom" },
-            { say: "In the nine, “of” ends in <b>-īus</b>.", eliminates: "gen" }
+            { say: "In the singular of the nine, “of” ends in <b>-īus</b>.", eliminates: "gen" }
           ],
-          why: "<i>Tōtī</i> goes with <i>populō</i>, the people who receive peace: <b>dative</b>. The nine have <b>-ī</b> for “to” in every gender." },
+          why: "<i>Tōtī</i> goes with <i>populō</i>, the people who receive peace: <b>dative</b>. In the singular the nine have <b>-ī</b> for “to”, in every gender." },
         { id: "c9-solus-10", type: "choice", shuffle: true,
           prompt: "<i>sōlus, sōla, sōlum</i>: which form is “of … alone”, in every gender?",
           options: forms(["sōlīus", "sōlī", "sōlae", "sōlōrum"]), answer: "sōlīus",
           whyNot: {
-            "sōlī": "<i>Magnī</i> is “of”, but in the nine <i>sōlī</i> is “to … alone”, or more than one as the subject.",
-            "sōlae": "<i>Sōlae</i> copies <i>magnae</i>. In the nine, “of” is <b>-īus</b> in every gender.",
+            "sōlī": "With <i>magnus</i>, <b>-ī</b> can be “of”. In the nine, <i>sōlī</i> is “to … alone”, or a plural subject.",
+            "sōlae": "<i>Sōlae</i> copies <i>magnae</i>. In the singular the nine have <b>-īus</b> for “of”, in every gender.",
             "sōlōrum": "<i>Sōlōrum</i> is plural: “of … alone” for more than one."
           },
           clues: [
-            { say: "In the nine, “of” ends in <b>-īus</b>.", eliminates: "sōlae" },
+            { say: "In the singular of the nine, “of” ends in <b>-īus</b>.", eliminates: "sōlae" },
             { say: "One form for all genders: the singular.", eliminates: "sōlōrum" }
           ],
-          why: "The nine have <b>-īus</b> for “of” in every gender: <b>sōlīus</b>. And <b>-ī</b> for “to”: <i>sōlī</i>. All the rest goes like <i>magnus</i>." }
+          why: "In the singular the nine have <b>-īus</b> for “of”, in every gender: <b>sōlīus</b>. And <b>-ī</b> for “to”: <i>sōlī</i>. The rest of <i>sōlus</i> goes like <i>magnus</i>." }
       ]
     },
 
@@ -1059,7 +1060,7 @@
           whyNot: {
             "illum": "<i>In illum locum</i> would be “into that place”. Staying is “in”: the ablative.",
             "illā": "<i>Illā</i> is feminine. <i>Locus</i> is masculine.",
-            "illud": "<i>Illud</i> is neuter, and it is not the ablative."
+            "illud": "<i>Illud</i> is neuter, and it is not the ablative. <i>Locus</i> is masculine."
           },
           clues: [
             { say: "They stay: “in”, the ablative.", eliminates: "illum" },
@@ -1072,9 +1073,9 @@
           translation: "The girl is well, <b>for</b> she has a good friend.",
           options: forms(["enim", "igitur", "tamen", "sed"]), answer: "enim",
           whyNot: {
-            "igitur": "<i>Igitur</i> means “therefore”.",
-            "tamen": "<i>Tamen</i> means “nevertheless”.",
-            "sed": "<i>Sed</i> means “but”, and it stands first in its part of the sentence."
+            "igitur": "<i>Igitur</i> means “therefore”: it gives a result. Here the second part gives a reason.",
+            "tamen": "<i>Tamen</i> means “nevertheless”. Here the second part gives the reason the girl is well.",
+            "sed": "<i>Sed</i> means “but”, and it stands first in its part. The English says “for”, and the gap is second in its part."
           },
           clues: [
             { say: "“Therefore” is <i>igitur</i>.", eliminates: "igitur" },
@@ -1088,8 +1089,8 @@
           options: forms(["nimis", "satis", "numquam", "semper"]), answer: "nimis",
           whyNot: {
             "satis": "<i>Satis</i> means “enough”: not too much.",
-            "numquam": "<i>Numquam</i> means “never”.",
-            "semper": "<i>Semper</i> means “always”."
+            "numquam": "<i>Numquam</i> means “never”. The English says how much you think: “too much”.",
+            "semper": "<i>Semper</i> means “always”. The English says how much you think: “too much”."
           },
           clues: [
             { say: "“Enough” is <i>satis</i>.", eliminates: "satis" },
@@ -1100,9 +1101,9 @@
           prompt: "Which word means “eagerness, zeal, study”?",
           options: forms(["studium", "cōnsilium", "officium", "ōtium"]), answer: "studium",
           whyNot: {
-            "cōnsilium": "<i>Cōnsilium</i> means “plan, advice”.",
-            "officium": "<i>Officium</i> means “duty, service”.",
-            "ōtium": "<i>Ōtium</i> means “leisure, peace”."
+            "cōnsilium": "<i>Cōnsilium</i> means “plan, advice”. Look for the word English “study” comes from.",
+            "officium": "<i>Officium</i> means “duty, service”. Look for the word English “study” comes from.",
+            "ōtium": "<i>Ōtium</i> means “leisure, peace”. Look for the word English “study” comes from."
           },
           clues: [
             { say: "“Plan” is <i>cōnsilium</i>.", eliminates: "cōnsilium" },
@@ -1145,21 +1146,21 @@
           translation: "The roses <b>of these</b> girls are beautiful.",
           options: forms(["hārum", "hōrum", "hās", "huius"]), answer: "hārum",
           whyNot: {
-            "hōrum": "<i>Hōrum</i> is masculine or neuter, not feminine.",
-            "hās": "<i>Hās</i> is the object form, not “of”.",
+            "hōrum": "<i>Hōrum</i> is masculine or neuter. <i>Puella</i> is feminine.",
+            "hās": "<i>Hās</i> is the object form. The girls own the roses: “of”.",
             "huius": "<i>Huius</i> is one girl. <i>Puellārum</i> is plural."
           },
           clues: [
             { say: "Girls are feminine.", eliminates: "hōrum" },
             { say: "<i>Puellārum</i> is plural.", eliminates: "huius" }
           ],
-          why: "Feminine genitive plural: <b>hārum puellārum</b>. <i>Hārum</i> ends like <i>puellārum</i>." },
+          why: "Look at <i>puellārum</i>: feminine genitive plural. Its pointing word agrees: <b>hārum</b>." },
         { id: "c9-fin-10", type: "choice", shuffle: true,
           prompt: "Which is “of those writers”?",
           options: forms(["illōrum scrīptōrum", "illārum scrīptōrum", "illōs scrīptōrēs", "illīus scrīptōris"]), answer: "illōrum scrīptōrum",
           whyNot: {
             "illārum scrīptōrum": "<i>Illārum</i> is feminine. <i>Scrīptor</i> is masculine.",
-            "illōs scrīptōrēs": "<i>Illōs scrīptōrēs</i> is the object form, “those writers”.",
+            "illōs scrīptōrēs": "<i>Illōs scrīptōrēs</i> is the object form, “those writers”. The prompt asks for “of”.",
             "illīus scrīptōris": "<i>Illīus scrīptōris</i> is one writer, “of that writer”."
           },
           clues: [
@@ -1196,7 +1197,7 @@
             { say: "The queen calls; the sons are called.", eliminates: "hī" },
             { say: "<i>Fīliōs</i> is plural.", eliminates: "hunc" }
           ],
-          why: "Masculine plural object: <b>hōs fīliōs</b>, “these sons”. <i>Hōs</i> ends like <i>fīliōs</i>." },
+          why: "Ask who calls: the queen, so the sons are the object. Masculine plural object: <b>hōs fīliōs</b>, “these sons”. <i>Hōs</i> ends like <i>fīliōs</i>." },
         { id: "c9-fin-13", type: "choice", shuffle: true, gap: true,
           prompt: "“Do you (sg.) have <u>any</u> money?”" + GAP_PROMPT,
           words: [v("Habēsne", "habeō", "do you (sg.) have?"), T(A(n("ūllam", "acc", "ūllus"), "pecūniam")), P(n("pecūniam", "acc", "pecūnia"), "?")],
@@ -1204,8 +1205,8 @@
           options: forms(["ūllam", "nūllam", "ūlla", "ūllīus"]), answer: "ūllam",
           whyNot: {
             "nūllam": "<i>Nūllam</i> means “no”: the opposite of “any”.",
-            "ūlla": "<i>Ūlla</i> is the subject form. The money is the object of <i>habēs</i>.",
-            "ūllīus": "<i>Ūllīus</i> means “of any”."
+            "ūlla": "With a feminine noun, <i>ūlla</i> is the subject form. The money is the object of <i>habēs</i>.",
+            "ūllīus": "<i>Ūllīus</i> means “of any”. The money is the object of <i>habēs</i>."
           },
           clues: [
             { say: "“No” is <i>nūllus</i>; “any” is <i>ūllus</i>.", eliminates: "nūllam" },
@@ -1233,12 +1234,12 @@
           options: cases(["dat", "nom", "gen", "acc"]), answer: "dat",
           whyNot: {
             nom: "<i>Alterī</i> could be “the others”, but <i>fīliō</i> is dative singular, and <i>dat</i> has one doer.",
-            gen: "“Of the other” would be <i>alterīus</i>.",
+            gen: "“Of the other” would be <i>alterīus</i>. The son receives the field: “to”.",
             acc: "The object form would be <i>alterum</i>. The field is the object."
           },
           clues: [
             { say: "<i>Fīliō</i> is singular, and the son receives.", eliminates: "nom" },
-            { say: "In the nine, “of” ends in <b>-īus</b>.", eliminates: "gen" }
+            { say: "In the singular of the nine, “of” ends in <b>-īus</b>.", eliminates: "gen" }
           ],
           why: "<i>Alter … alter</i>: “the one … the other”. <i>Alterī</i> goes with <i>fīliō</i>, the son who receives the field: <b>dative</b>, with the <b>-ī</b> of the nine." }
       ]
@@ -1255,7 +1256,7 @@
     method: [
       { title: "Find its noun", text: "A pointing word agrees with its noun in gender, number and case. The noun’s entry gives the gender: hic poēta, illa virtūs, hoc carmen." },
       { title: "No noun?", text: "hic he, haec she, hoc it, hī they, haec these things. Two people named: ille … hic, the former … the latter." },
-      { title: "Odd endings", text: "-ius or -īus is “of” (huius, illīus, tōtīus); huic and -ī are “to” (illī, ūnī), in every gender." }
+      { title: "Odd endings", text: "In the singular -ius or -īus is “of” (huius, illīus, tōtīus); huic and -ī are “to” (illī, ūnī), in every gender." }
     ],
     /* the Notebook's word list: every word of chapter 9, and every older word of the sentences and questions */
     wordList: {

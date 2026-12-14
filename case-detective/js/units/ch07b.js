@@ -42,6 +42,7 @@
  * tells the tense or the person; its tag, shown after the answer, names the tense.
  * A word's tag: "describes X" (a describing word and its noun X); "after sine", "after dē", "after sub" (an
  * ablative after its preposition).
+ * (2.13.4) The alibis (whyNot) and case notes (why) teach the step and the rule, not the answer alone.
  */
 (function (root) {
   "use strict";
@@ -144,7 +145,7 @@
             { say: "The entry of <i>animus</i> is <i>animus, animī</i>: a genitive in <b>-ī</b>. Second declension.", eliminates: "animus" },
             { say: "<i>Populus</i> has the genitive <i>populī</i>: second declension too.", eliminates: "populus" }
           ],
-          why: "<b>tempus</b> looks like <i>amīcus</i>, but its entry is <i>tempus, temporis</i>, neuter. The genitive in <b>-is</b> makes it third declension." },
+          why: "Read the genitive in the entry, not the <b>-us</b>. A genitive in <b>-ī</b> is second declension, one in <b>-is</b> third: <i>tempus, temporis</i>, so <b>tempus</b>." },
         { id: "c7-three-2", type: "choice", shuffle: true,
           prompt: "All four end in <b>-a</b>. Which one is <b>plural</b>?",
           options: forms(["corpora", "poēta", "rēgīna", "terra"]), answer: "corpora",
@@ -157,7 +158,7 @@
             { say: "<i>Rēgīna</i> is a word of chapter 7, but first declension, like <i>puella</i>. Its <b>-a</b> is one queen.", eliminates: "rēgīna" },
             { say: "<i>Terra</i> is first declension too. Its plural is <i>terrae</i>.", eliminates: "terra" }
           ],
-          why: "<b>corpora</b> is the plural of <i>corpus</i>, “bodies”. A neuter’s plural ends in <b>-a</b> as the subject and as the object: <i>corpus</i>, <i>corpora</i>." },
+          why: "Ask which declension each word is. In the first declension a short <b>-a</b> is one: <i>terra</i>. As subject or object, a neuter’s plural ends in <b>-a</b>: <b>corpora</b>, “bodies”." },
         { id: "c7-three-3", type: "choice", shuffle: true,
           prompt: "<i>Hominibus</i> can be two cases. One is the dative plural. Which is the other?",
           options: casesPl(["abl", "gen", "acc", "nom"]), answer: "abl",
@@ -170,35 +171,35 @@
             { say: "“Of people” would end in <b>-um</b>: <i>hominum</i>.", eliminates: "gen" },
             { say: "The subject in the plural ends in <b>-ēs</b>: <i>hominēs</i>.", eliminates: "nom" }
           ],
-          why: "<b>-ibus</b> does two jobs, like <b>-īs</b> in <i>puellīs</i>: dative, “to people”, and ablative, “by, with, from people”." },
+          why: "Read the ending: <b>-ibus</b>. It is always the dative or ablative plural, like <b>-īs</b> in <i>puellīs</i>: “to people” or “by, with, from people”." },
         { id: "c7-three-4", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Fīlius", "nom", "fīlius"), n("amīcī", "gen", "amīcus"), T(n("rēgī", "dat", "rēx")), n("rosam", "acc", "rosa"), P(v("dat", "dō", "gives"), ".")],
           translation: "The friend’s son gives a rose <b>to the king</b>.",
           options: jobs(["dat", "gen", "nom", "acc"]), answer: "dat",
           whyNot: {
-            gen: "“Of the king” would be <i>rēgis</i>, with <b>-is</b>. In the third declension, <b>-ī</b> is “to”.",
-            nom: "The giver is <i>Fīlius</i>: <i>dat</i> has one doer. Kings as doers would be <i>rēgēs</i>.",
+            gen: "“Of the king” would be <i>rēgis</i>, with <b>-is</b>. On <i>rēx</i>, <b>-ī</b> is the dative: “to the king”.",
+            nom: "The subject is the giver, <i>Fīlius</i>: <i>dat</i> has one doer. The king as the subject would be <i>rēx</i>.",
             acc: "What gets given is the rose, <i>rosam</i>. The king as the object would be <i>rēgem</i>."
           },
           clues: [
             { say: "“Of the king” would be <i>rēgis</i>. This word ends in <b>-ī</b>.", eliminates: "gen" },
             { say: "<i>Dat</i> has one giver: <i>Fīlius</i>.", eliminates: "nom" }
           ],
-          why: "<b>Rēgī</b> is dative: “to the king”. <i>Dat</i> is a giving verb, and the king receives the rose. The <b>-ī</b> of <i>amīcī</i> means “of the friend”: the same letter, another declension." },
+          why: "Find the declension first: <i>rēx, rēgis</i> is third, and <b>rēgī</b> is its dative, “to the king”. In <i>amīcī</i>, second declension, <b>-ī</b> is “of” here." },
         { id: "c7-three-5", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Agricolae", "nom", "agricola"), SUB(), T(n("rēge", "abl", "rēx", { tag: "after sub" })), A(n("bonō", "abl", "bonus"), "rēge"), P(v("valent", "valeō", "(they) are strong"), ".")],
           translation: "Farmers are strong <b>under a good king</b>.",
           options: jobs(["abl", "voc", "dat", "nom"]), answer: "abl",
           whyNot: {
             voc: "Nobody is spoken to: no <i>Ō</i> and no comma. A king you call is <i>rēx</i>, like the subject.",
-            dat: "“To the king” would be <i>rēgī</i>, with <b>-ī</b>. After <i>sub</i>, the king is in the ablative.",
-            nom: "The ones who are strong are <i>Agricolae</i>: <i>valent</i> needs more than one doer."
+            dat: "“To the king” would be <i>rēgī</i>, with <b>-ī</b>. Here <i>sub</i>, “under”, takes the ablative: nobody moves.",
+            nom: "The ones who are strong are <i>Agricolae</i>: <i>valent</i> has more than one doer. The king as subject is <i>rēx</i>."
           },
           clues: [
             { say: "Nobody is called here: no <i>Ō</i> and no comma.", eliminates: "voc" },
             { say: "<i>Valent</i> needs more than one doer: <i>Agricolae</i>.", eliminates: "nom" }
           ],
-          why: "<b>Rēge</b> is ablative, after <i>sub</i>, “under”. In the third declension, <b>-e</b> is “by, with, from”: here, “under the king”. It is not a call, like <i>amīce</i>." },
+          why: "Look at the word in front: <i>sub</i>, “under”, with nobody moving, takes the ablative. On <i>rēx</i>, that is <b>rēge</b>. On <i>amīcus</i>, <b>-e</b> is the vocative: <i>amīce</i>." },
         { id: "c7-three-6", type: "choice", shuffle: true,
           prompt: "In which word is <b>-is</b> the genitive singular?",
           options: forms(["rēgis", "portīs", "amīcīs", "fīliīs"]), answer: "rēgis",
@@ -211,13 +212,13 @@
             { say: "Look at the i of <i>portīs</i>: it is long, with a line on top. That is a plural ending.", eliminates: "portīs" },
             { say: "<i>Amīcīs</i> has the long <b>-īs</b> too: more than one friend.", eliminates: "amīcīs" }
           ],
-          why: "<b>rēgis</b> is the base <i>rēg-</i> and <b>-is</b>, with a short i: “of the king”. One king, though the s at the end looks like an English plural." },
+          why: "Look at the i. <b>rēgis</b> is the third declension base <i>rēg-</i> and a short <b>-is</b>: “of the king”, one king. The others have a long <b>-īs</b>: many." },
         { id: "c7-three-7", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [T(n("Homō", "nom", "homō")), A(n("bonus", "nom", "bonus"), "homō"), n("amīcōs", "acc", "amīcus"), P(v("iuvat", "iuvō", "helps"), ".")],
           translation: "A good <b>person</b> helps friends.",
           options: jobs(["nom", "dat", "abl", "acc"]), answer: "nom",
           whyNot: {
-            dat: "In <i>amīcō</i>, <b>-ō</b> is “to the friend”. But <i>homō</i> is a nominative: “to a person” is <i>hominī</i>.",
+            dat: "In <i>amīcō</i>, <b>-ō</b> is “to” or “by, with, from”. On <i>homō</i>, <b>-ō</b> is the nominative: “to a person” is <i>hominī</i>.",
             abl: "“By, with, from a person” would be <i>homine</i>. <i>Homō</i> is the first word of its entry: the nominative.",
             acc: "What gets the help is <i>amīcōs</i>, the friends. A person as the object would be <i>hominem</i>."
           },
@@ -225,7 +226,7 @@
             { say: "<i>Homō</i> is the first word of the entry <i>homō, hominis</i>: the nominative, not “to”.", eliminates: "dat" },
             { say: "The friends, <i>amīcōs</i>, get the help: they are the object.", eliminates: "acc" }
           ],
-          why: "<b>Homō</b> is nominative: the subject, the one who helps. In the third declension, <b>-ō</b> can be a nominative (<i>homō</i>, <i>virgō</i>), not only “to” or “by” as in <i>amīcō</i>." },
+          why: "Ask who helps: <b>Homō</b>, the subject, the first word of its entry. On <i>homō</i> and <i>virgō</i>, <b>-ō</b> is nominative; in <i>amīcō</i>, “to” or “by, with, from”." },
         { id: "c7-three-8", type: "choice", shuffle: true,
           prompt: "Which entry is written right?",
           options: forms(["pāx, pācis, f.", "amor, amōris, f.", "labor, labōrī, m.", "mōs, mōrēs, m."]), answer: "pāx, pācis, f.",
@@ -238,7 +239,7 @@
             { say: "The second word of an entry is the genitive <b>singular</b>. <i>Mōrēs</i> is a plural.", eliminates: "mōs, mōrēs, m." },
             { say: "In this declension <b>-ī</b> is “to”. The genitive ends in <b>-is</b>.", eliminates: "labor, labōrī, m." }
           ],
-          why: "<b>pāx, pācis, f.</b>: the nominative, the genitive and the gender. The x turns into c in the base, <i>pāc-</i>, and <i>pāx</i> is feminine." },
+          why: "Check each entry’s three parts: nominative, genitive singular, gender. Only <b>pāx, pācis, f.</b> has all three right: the base is <i>pāc-</i>, and <i>pāx</i> is feminine." },
         { id: "c7-three-9", type: "choice", shuffle: true,
           prompt: "<i>Uxor</i> ends like <i>amor</i> and <i>labor</i>. Which phrase means “a good wife”?",
           options: forms(["uxor bona", "uxor bonus", "uxor bonum", "uxor bonī"]), answer: "uxor bona",
@@ -251,7 +252,7 @@
             { say: "Check the entry: <i>uxor, uxōris</i>, <b>f.</b> A wife is feminine.", eliminates: "uxor bonus" },
             { say: "<b>-ī</b> on <i>bonus</i> is masculine: “of a good man” or “good men”.", eliminates: "uxor bonī" }
           ],
-          why: "<b>uxor bona</b>: <i>uxor</i> is feminine, so its partner takes the feminine <b>-a</b>. Partners match in gender, not in the look of the ending." },
+          why: "Check the gender in the entry: <i>uxor, uxōris</i>, <b>f.</b> So its partner takes the feminine <b>-a</b>: <b>uxor bona</b>. Partners match in gender, not in the look of the ending." },
         { id: "c7-three-10", type: "choice", shuffle: true, gap: true,
           prompt: "“The people are strong without <u>great</u> kings.” Which form fills the gap?",
           words: [SINE(true), T(A(n("magnīs", "abl", "magnus"), "rēgibus")), n("rēgibus", "abl", "rēx", { tag: "after sine" }), n("populus", "nom", "populus"), P(v("valet", "valeō", "is strong"), ".")],
@@ -266,7 +267,7 @@
             { say: "After <i>sine</i> comes the ablative: not the object’s <b>-ōs</b>.", eliminates: "magnōs" },
             { say: "<i>Rēgibus</i> is plural: more than one king.", eliminates: "magnō" }
           ],
-          why: "<b>magnīs</b>: ablative plural, after <i>sine</i>. <i>Magnus</i> has no <b>-ibus</b>. Its partner <i>rēgibus</i> keeps the third declension’s ending, and <i>magnīs</i> keeps its own." }
+          why: "Find the noun’s case and number: <i>rēgibus</i>, ablative plural after <i>sine</i>. <i>Magnus</i> has no <b>-ibus</b>: its own ablative plural is <b>magnīs</b>. Partners agree, but do not copy." }
       ]
     },
 
@@ -298,15 +299,15 @@
           translation: "<b>The kings</b> save the state.",
           options: jobs(["nom", "acc", "gen", "voc"]), answer: "nom",
           whyNot: {
-            acc: "<b>-ēs</b> can be the object too. But <i>servant</i> needs more than one doer, and <i>cīvitātem</i> is the object.",
-            gen: "“Of the kings” would be <i>rēgum</i>, with <b>-um</b>.",
+            acc: "<i>Rēgēs</i> can be the object too. But <i>servant</i> needs more than one doer, and <i>cīvitātem</i> is the object.",
+            gen: "“Of the kings” would be <i>rēgum</i>, with <b>-um</b>. Here the kings own nothing: they do the saving.",
             voc: "Nobody is called: no <i>Ō</i> and no comma. The kings do the saving."
           },
           clues: [
             { say: "<i>Servant</i> ends in <b>-nt</b>: more than one doer. <i>Cīvitātem</i> is one state.", eliminates: "acc" },
             { say: "No <i>Ō</i> and no comma: nobody is being called.", eliminates: "voc" }
           ],
-          why: "<b>Rēgēs</b> is nominative plural: the subject. <i>Servant</i> needs more than one doer, and the state, <i>cīvitātem</i>, gets the saving." },
+          why: "Ask who saves. <i>Servant</i> ends in <b>-nt</b>: more than one doer. <i>Cīvitātem</i> is one state, so <b>Rēgēs</b> is the subject, nominative plural." },
         { id: "c7-pair-2", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Cīvitās", "nom", "cīvitās"), T(n("rēgēs", "acc", "rēx")), P(v("laudat", "laudō", "praises"), ".")],
           translation: "The state praises <b>the kings</b>.",
@@ -320,7 +321,7 @@
             { say: "<i>Laudat</i> ends in <b>-t</b>: one doer, <i>Cīvitās</i>.", eliminates: "nom" },
             { say: "“Of the kings” would end in <b>-um</b>: <i>rēgum</i>.", eliminates: "gen" }
           ],
-          why: "<b>Rēgēs</b> is accusative plural here: the kings get the praise. <b>-ēs</b> is the subject’s ending too, so the verb decides: <i>laudat</i> has one doer, <i>Cīvitās</i>." },
+          why: "Ask who praises: <i>laudat</i> has one doer, <i>Cīvitās</i>. So <b>rēgēs</b> is the object, accusative plural. Its <b>-ēs</b> fits the subject too: the verb decides." },
         /* the pair rēgis and rēgī: whose, then to whom */
         { id: "c7-pair-3", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Uxor", "nom", "uxor"), T(n("rēgis", "gen", "rēx")), n("carmina", "acc", "carmen"), P(v("amat", "amō", "loves"), ".")],
@@ -335,21 +336,21 @@
             { say: "“To the king” would end in <b>-ī</b>: <i>rēgī</i>.", eliminates: "dat" },
             { say: "<i>Amat</i> has one doer: <i>Uxor</i>, the wife.", eliminates: "nom" }
           ],
-          why: "<b>Rēgis</b> is genitive singular: “of the king”. It tells whose wife. In the third declension, <b>-is</b> is “of”, and <b>-ī</b> is “to”." },
+          why: "Ask whose wife: the king’s. In the third declension the genitive singular ends in <b>-is</b>: <b>rēgis</b>, “of the king”. “To the king” is <i>rēgī</i>." },
         { id: "c7-pair-4", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Uxor", "nom", "uxor"), T(n("rēgī", "dat", "rēx")), n("carmina", "acc", "carmen"), P(v("dat", "dō", "gives"), ".")],
           translation: "The wife gives songs <b>to the king</b>.",
           options: jobs(["dat", "gen", "nom", "acc"]), answer: "dat",
           whyNot: {
             gen: "“Of the king” would be <i>rēgis</i>, with <b>-is</b>. Here the king receives the songs.",
-            nom: "<i>Dat</i> has one giver, the wife, <i>Uxor</i>.",
+            nom: "The subject is the giver, <i>Uxor</i>: <i>dat</i> has one doer. The king as the subject would be <i>rēx</i>.",
             acc: "What gets given is <i>carmina</i>, the songs. The king receives them."
           },
           clues: [
             { say: "“Of the king” would end in <b>-is</b>: <i>rēgis</i>.", eliminates: "gen" },
             { say: "The songs, <i>carmina</i>, are what gets given.", eliminates: "acc" }
           ],
-          why: "<b>Rēgī</b> is dative singular: “to the king”. <i>Dat</i> is a giving verb, and the king receives the songs." },
+          why: "Ask who receives the songs: the king. The one who receives is dative, and on <i>rēx</i> the dative singular ends in <b>-ī</b>: <b>rēgī</b>, “to the king”." },
         /* the pair carmen: subject, then object */
         { id: "c7-pair-5", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [T(n("Carmen", "nom", "carmen")), n("puellās", "acc", "puella"), P(v("iuvat", "iuvō", "pleases"), ".")],
@@ -357,28 +358,28 @@
           options: jobs(["nom", "acc", "gen", "abl"]), answer: "nom",
           whyNot: {
             acc: "<i>Carmen</i> could be the object: a neuter looks the same. But the girls, <i>puellās</i>, get the pleasing.",
-            gen: "“Of the song” would be <i>carminis</i>.",
+            gen: "“Of the song” would be <i>carminis</i>, with <b>-is</b>. Here the song owns nothing: it does the pleasing.",
             abl: "No <i>sine</i>, <i>dē</i> or <i>sub</i> here. “By, with, from the song” would be <i>carmine</i>."
           },
           clues: [
             { say: "The girls, <i>puellās</i>, end in <b>-ās</b>: they get the pleasing.", eliminates: "acc" },
             { say: "“Of the song” would be <i>carminis</i>, with <b>-is</b>.", eliminates: "gen" }
           ],
-          why: "<b>Carmen</b> is the subject: the song does the pleasing, and the girls are the object. A neuter looks the same as subject and as object, so the other words decide." },
+          why: "Find the object: <i>puellās</i>, with <b>-ās</b>. So <b>Carmen</b>, “the song”, is the subject: it pleases. A neuter looks the same as subject and object." },
         { id: "c7-pair-6", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [T(n("Carmen", "acc", "carmen")), n("puella", "nom", "puella"), P(v("laudat", "laudō", "praises"), ".")],
           translation: "The girl praises <b>the song</b>.",
           options: jobs(["acc", "nom", "gen", "dat"]), answer: "acc",
           whyNot: {
             nom: "The praiser is <i>puella</i>, the girl: <i>laudat</i> has one doer. A neuter looks the same as subject and object.",
-            gen: "“Of the song” would be <i>carminis</i>.",
+            gen: "“Of the song” would be <i>carminis</i>, with <b>-is</b>. Here the song owns nothing: it gets the praise.",
             dat: "Praising is not giving. “To the song” would be <i>carminī</i>."
           },
           clues: [
             { say: "<i>Puella</i>, with its plain <b>-a</b>, does the praising: <i>laudat</i> has one doer.", eliminates: "nom" },
             { say: "Praising is not giving, so nobody receives.", eliminates: "dat" }
           ],
-          why: "<b>Carmen</b> is accusative: the song gets the praise. It stands first, but <i>puella</i> is the subject. A neuter looks the same as subject and object, so the other words decide." },
+          why: "Find the subject: <i>puella</i>, “the girl”. So <b>Carmen</b> is accusative, though it stands first. A neuter looks the same as subject and object." },
         /* the pair virginēs: spoken to, then subject */
         { id: "c7-pair-7", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [P(T(n("Virginēs", "voc", "virgō")), ","), n("rēgīnam", "acc", "rēgīna"), P(v("vocāte", "vocō", "call! (to more than one)"), "!")],
@@ -386,28 +387,28 @@
           options: jobs(["voc", "nom", "acc", "gen"]), answer: "voc",
           whyNot: {
             nom: "<i>Vocāte</i> is an order, “call!”, given to the maidens. They are spoken to: that is direct address.",
-            acc: "The one who gets called is the queen, <i>rēgīnam</i>.",
+            acc: "<i>Virginēs</i> can look like an object. But the one who gets called is the queen, <i>rēgīnam</i>.",
             gen: "“Of the maidens” would be <i>virginum</i>, with <b>-um</b>."
           },
           clues: [
             { say: "<i>Vocāte</i> is an order, “call!”. It speaks to the maidens.", eliminates: "nom" },
             { say: "The queen, <i>rēgīnam</i>, is the one called.", eliminates: "acc" }
           ],
-          why: "<b>Virginēs</b> is vocative: direct address. The comma and the order <i>vocāte</i> show that someone speaks to the maidens. The vocative looks like the nominative." },
+          why: "Look for a comma and an order: <i>vocāte</i>, “call!”, speaks to the maidens. So <b>Virginēs</b> is vocative, the same form as the nominative." },
         { id: "c7-pair-8", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [T(n("Virginēs", "nom", "virgō")), n("rēgīnam", "acc", "rēgīna"), P(v("vocant", "vocō", "(they) call"), ".")],
           translation: "<b>The maidens</b> call the queen.",
           options: jobs(["nom", "voc", "acc", "gen"]), answer: "nom",
           whyNot: {
             voc: "No comma and no order here: <i>vocant</i> tells what the maidens do.",
-            acc: "The one who gets called is the queen, <i>rēgīnam</i>.",
-            gen: "“Of the maidens” would be <i>virginum</i>."
+            acc: "<i>Virginēs</i> can look like an object. But the one who gets called is the queen, <i>rēgīnam</i>.",
+            gen: "“Of the maidens” would be <i>virginum</i>, with <b>-um</b>. Here the maidens do the calling."
           },
           clues: [
             { say: "No comma, no <i>Ō</i>, no order: nobody is spoken to.", eliminates: "voc" },
             { say: "The queen, <i>rēgīnam</i>, gets the call.", eliminates: "acc" }
           ],
-          why: "<b>Virginēs</b> is nominative plural: the subject. <i>Vocant</i> ends in <b>-nt</b>: more than one doer, the maidens." },
+          why: "Ask who calls. <i>Vocant</i> ends in <b>-nt</b>: more than one doer. With no comma and no order, <b>Virginēs</b> is the subject, nominative plural." },
         /* the pair hominibus: to whom, then after dē */
         { id: "c7-pair-9", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Rēgīna", "nom", "rēgīna"), T(n("hominibus", "dat", "homō")), n("pecūniam", "acc", "pecūnia"), P(v("dat", "dō", "gives"), ".")],
@@ -415,14 +416,14 @@
           options: jobs(["dat", "abl", "gen", "acc"]), answer: "dat",
           whyNot: {
             abl: "<b>-ibus</b> can be ablative too. But no <i>sine</i>, <i>dē</i> or <i>sub</i> comes first, and <i>dat</i> needs a receiver.",
-            gen: "“Of the people” would be <i>hominum</i>, with <b>-um</b>.",
-            acc: "What gets given is the money, <i>pecūniam</i>."
+            gen: "“Of the people” would be <i>hominum</i>, with <b>-um</b>. Here the people receive the money.",
+            acc: "What gets given is the money, <i>pecūniam</i>. People as the object would be <i>hominēs</i>."
           },
           clues: [
             { say: "<i>Dat</i> is a giving verb, and no <i>sine</i>, <i>dē</i> or <i>sub</i> comes first.", eliminates: "abl" },
             { say: "The money, <i>pecūniam</i>, is what gets given.", eliminates: "acc" }
           ],
-          why: "<b>Hominibus</b> is dative plural: “to the people”. A giving verb needs a receiver. <b>-ibus</b> can be dative or ablative: here the verb decides." },
+          why: "Look at the verb: <i>dat</i> gives, so someone receives. <b>-ibus</b> is dative or ablative; here no <i>sine</i>, <i>dē</i> or <i>sub</i> comes first, so <b>hominibus</b> is dative." },
         { id: "c7-pair-10", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Rēx", "nom", "rēx"), DE(), T(n("hominibus", "abl", "homō", { tag: "after dē" })), P(v("cōgitat", "cōgitō", "thinks"), ".")],
           translation: "The king is thinking <b>about the people</b>.",
@@ -430,13 +431,13 @@
           whyNot: {
             dat: "<b>-ibus</b> can be dative too. But <i>dē</i> comes first, and <i>dē</i> takes the ablative.",
             acc: "People as the object would be <i>hominēs</i>. After <i>dē</i>, “about”, comes the ablative.",
-            nom: "The thinker is <i>Rēx</i>: <i>cōgitat</i> has one doer."
+            nom: "The thinker is <i>Rēx</i>: <i>cōgitat</i> has one doer. People as the subject would be <i>hominēs</i>."
           },
           clues: [
             { say: "<i>Dē</i>, “about”, comes first. It takes the ablative.", eliminates: "dat" },
             { say: "<i>Cōgitat</i> has one doer: <i>Rēx</i>.", eliminates: "nom" }
           ],
-          why: "<b>Hominibus</b> is ablative plural, after <i>dē</i>: “about the people”. It has the same <b>-ibus</b> as “to the people”: the little word in front decides." }
+          why: "Look at the word in front: <i>dē</i>, “about”, takes the ablative. So <b>hominibus</b> is ablative plural, “about the people”. The same <b>-ibus</b> can be “to”." }
       ]
     },
 
@@ -477,67 +478,67 @@
           options: forms(["monēbunt", "monēbant", "monent", "monēbit"]), answer: "monēbunt",
           whyNot: {
             "monēbant": "<i>Monēbant</i> has <b>-bā-</b>: the imperfect, “they were warning”.",
-            "monent": "<i>Monent</i> is the present, “they warn”.",
-            "monēbit": "<i>Monēbit</i> is “he / she / it will warn”: one person."
+            "monent": "<i>Monent</i> has no tense sign: the present, “they warn”. “Will” asks for the future.",
+            "monēbit": "<i>Monēbit</i> ends in <b>-t</b>: “he / she / it will warn”, one person. “They” takes <b>-nt</b>."
           },
           clues: [
-            { say: "“Will” is the future: <b>-bi-</b> or <b>-bunt</b>, not the imperfect’s <b>-bā-</b>.", eliminates: "monēbant" },
+            { say: "Here “will” is the future: <b>-bi-</b> or <b>-bunt</b>, not the imperfect’s <b>-bā-</b>.", eliminates: "monēbant" },
             { say: "“They” ends in <b>-nt</b>.", eliminates: "monēbit" }
           ],
-          why: "<b>monēbunt</b>: <i>monē-</i> and the future’s <b>-bunt</b>, “they will warn”. The future of <i>moneō</i> goes <i>monēbō</i>, <i>monēbis</i>, <i>monēbit</i> … <i>monēbunt</i>." },
+          why: "Find the sign, then the person. In verbs like <i>moneō</i>, “will” is the future: <b>-bi-</b>, and <b>-bunt</b> for “they”. So <b>monēbunt</b>, “they will warn”." },
         { id: "c7-test-2", type: "choice", shuffle: true,
           prompt: "Put <i>vocat</i> into the <b>imperfect</b>. Keep the person.",
           options: forms(["vocābat", "vocābit", "vocābant", "vocat"]), answer: "vocābat",
           whyNot: {
             "vocābit": "<i>Vocābit</i> has <b>-bi-</b>: the future, “he / she / it will call”.",
-            "vocābant": "<i>Vocābant</i> is “they were calling”: the person changed.",
-            "vocat": "<i>Vocat</i> is the present: nothing has changed."
+            "vocābant": "<i>Vocābant</i> ends in <b>-nt</b>: “they were calling”. <i>Vocat</i> has one doer, so the person changed.",
+            "vocat": "<i>Vocat</i> is still the present: it has no <b>-bā-</b>, the imperfect’s sign."
           },
           clues: [
             { say: "The imperfect’s sign is <b>-bā-</b>, not the future’s <b>-bi-</b>.", eliminates: "vocābit" },
             { say: "Keep the person: <i>vocat</i> ends in <b>-t</b>, one person.", eliminates: "vocābant" }
           ],
-          why: "<b>vocābat</b>: <i>vocā-</i>, the sign <b>-bā-</b> and <b>-t</b>, “he / she / it was calling”. The same person as <i>vocat</i>, a new tense." },
+          why: "Keep the person, change the tense: <i>vocā-</i>, the imperfect’s sign <b>-bā-</b>, and the <b>-t</b> of <i>vocat</i>. So <b>vocābat</b>, “he / she / it was calling”." },
         { id: "c7-test-3", type: "choice", shuffle: true,
           prompt: "What does <i>poterant</i> mean?",
           options: meanings([["impf.3p", "they could / were able"], ["fut.3p", "they will be able"], ["pres.3p", "they can / are able"], ["impf.3s", "he / she / it could"]]), answer: "impf.3p",
           whyNot: {
-            "fut.3p": "“They will be able” would be <i>poterunt</i>, with a u.",
-            "pres.3p": "“They can” would be <i>possunt</i>.",
+            "fut.3p": "“They will be able” would be <i>poterunt</i>, with a u, like <i>erunt</i>. <i>Poterant</i> has <i>erant</i>, with an a.",
+            "pres.3p": "“They can” would be <i>possunt</i>, with <i>sunt</i>. <i>Poterant</i> has <i>erant</i>, “they were”.",
             "impf.3s": "“He / she / it could” would be <i>poterat</i>, with <b>-t</b>."
           },
           clues: [
             { say: "Cover <b>pot-</b>: <i>erant</i> is left, with an a.", eliminates: "fut.3p" },
             { say: "<b>-nt</b> means “they”.", eliminates: "impf.3s" }
           ],
-          why: "<b>poterant</b> is <i>pot-</i> and <i>erant</i>: the imperfect, “they could” or “they were able”." },
+          why: "Cover <i>pot-</i> and read the rest: <i>erant</i>, “they were”, the imperfect of <i>sum</i>. So <b>poterant</b> is the imperfect too: “they could” or “they were able”." },
         { id: "c7-test-4", type: "choice", shuffle: true,
           prompt: "Which form means “we <b>used to dare</b>”?",
           options: forms(["audēbāmus", "audēbimus", "audēmus", "audēbātis"]), answer: "audēbāmus",
           whyNot: {
             "audēbimus": "<i>Audēbimus</i> has <b>-bi-</b>: the future, “we will dare”.",
-            "audēmus": "<i>Audēmus</i> is the present, “we dare”.",
-            "audēbātis": "<i>Audēbātis</i> is “you (pl.) used to dare”: <b>-tis</b>."
+            "audēmus": "<i>Audēmus</i> has no tense sign: the present, “we dare”. “Used to” asks for the imperfect’s <b>-bā-</b>.",
+            "audēbātis": "<i>Audēbātis</i> ends in <b>-tis</b>: “you (pl.) used to dare”. “We” takes <b>-mus</b>."
           },
           clues: [
             { say: "“Used to” is the imperfect: <b>-bā-</b>.", eliminates: "audēbimus" },
             { say: "“We” ends in <b>-mus</b>.", eliminates: "audēbātis" }
           ],
-          why: "<b>audēbāmus</b>: <i>audē-</i>, the sign <b>-bā-</b> and <b>-mus</b>, “we used to dare” or “we were daring”. <i>Audeō</i> goes like <i>moneō</i>." },
+          why: "Find the sign, then the person: <i>audē-</i>, the imperfect’s <b>-bā-</b>, and <b>-mus</b> for “we”. So <b>audēbāmus</b>, “we used to dare”. <i>Audeō</i> goes like <i>moneō</i>." },
         { id: "c7-test-5", type: "choice", shuffle: true, prompt: "What is the highlighted verb?",
           words: [TUM(true), n("rēx", "nom", "rēx"), DE(), n("pāce", "abl", "pāx", { tag: "after dē" }), P(VT("cōgitābat", "cōgitō", "think", "imperfect"), ".")],
           translation: "Then the king <b>was thinking</b> about peace.",
           options: cells([["impf.3s", "he / she / it was thinking"], ["fut.3s", "he / she / it will think"], ["pres.3s", "he / she / it thinks"], ["impf.3p", "they were thinking"]]), answer: "impf.3s",
           whyNot: {
-            "fut.3s": "The future would be <i>cōgitābit</i>, with <b>-bi-</b>.",
-            "pres.3s": "The present would be <i>cōgitat</i>, with no sign.",
+            "fut.3s": "The future would be <i>cōgitābit</i>, with <b>-bi-</b>. This verb has <b>-bā-</b>.",
+            "pres.3s": "The present would be <i>cōgitat</i>, with no sign. This verb has <b>-bā-</b>.",
             "impf.3p": "“They were thinking” would be <i>cōgitābant</i>. One king was thinking."
           },
           clues: [
             { say: "<i>Tum</i> means “then, at that time”, and the verb has <b>-bā-</b>.", eliminates: "fut.3s" },
             { say: "<b>-t</b>: one doer, the king.", eliminates: "impf.3p" }
           ],
-          why: "<b>cōgitābat</b> is 3rd singular, imperfect: <b>-bā-</b> and <b>-t</b>. At that time the king <b>was thinking</b> about peace." },
+          why: "Read the sign, then the ending: <b>-bā-</b> marks the imperfect, and a lone <b>-t</b> one doer: 3rd singular, imperfect." },
 
         /* part 2: chapter 7's words (five questions, 1 point each) */
         { id: "c7-test-6", type: "choice", shuffle: true,
@@ -552,7 +553,7 @@
             { say: "A noun in <b>-men</b>, like <i>carmen</i>, is neuter.", eliminates: "nōmen, nōminis, m." },
             { say: "The second part of an entry is the genitive <b>singular</b>, not a plural.", eliminates: "nōmen, nōmina, n." }
           ],
-          why: "<b>nōmen, nōminis, n.</b>: the nominative, the genitive and the gender. The base comes from the genitive: <i>nōmin-</i>." },
+          why: "Check the three parts: nominative, genitive singular, gender. A noun in <b>-men</b>, like <i>carmen</i>, is neuter: <b>nōmen, nōminis, n.</b> The base is <i>nōmin-</i>." },
         { id: "c7-test-7", type: "choice", shuffle: true,
           prompt: "Which verb means “kill”?",
           options: forms(["necō", "audeō", "tolerō", "cēnō"]), answer: "necō",
@@ -578,7 +579,7 @@
             { say: "<i>Bonus</i> says “of” in the plural with <b>-ārum</b> or <b>-ōrum</b>, never with <b>-um</b>.", eliminates: "bonum uxōrum" },
             { say: "“Wives” is more than one: not the singular <b>-is</b>.", eliminates: "bonae uxōris" }
           ],
-          why: "<b>bonārum uxōrum</b>: genitive, plural, feminine. <i>Bonus</i> takes <b>-ārum</b>, and <i>uxor</i> keeps its own <b>-um</b>. Partners agree, but they do not copy." },
+          why: "Find gender, number, case: <i>uxōrum</i> is feminine genitive plural. <i>Bonus</i> says that with its own <b>-ārum</b>: <b>bonārum uxōrum</b>. Partners agree, but do not copy." },
         { id: "c7-test-9", type: "choice", shuffle: true,
           prompt: "Which word means “wife”?",
           options: forms(["uxor, uxōris, f.", "virgō, virginis, f.", "rēgīna, rēgīnae, f.", "amor, amōris, m."]), answer: "uxor, uxōris, f.",
@@ -604,7 +605,7 @@
             { say: "An entry starts with “I dare”, not with the infinitive “to dare”.", eliminates: "audēre, audeō, ausus sum" },
             { say: "Principal parts are not the persons of one tense: <i>audēs</i> is “you (sg.) dare”.", eliminates: "audeō, audēs, audet" }
           ],
-          why: "<b>audeō, audēre, ausus sum</b>: three parts, not four. Learn the third part by heart." },
+          why: "In order: <b>audeō, audēre, ausus sum</b>. <i>Audeō</i> has three parts, not four." },
 
         /* part 3: two sentences that share rēgēs (five questions, 2 points each)
            A. Rēgēs carmen virginum laudābunt.          B. Rēgīna bona rēgēs monēbat. */
@@ -614,7 +615,7 @@
           translation: "<b>The kings</b> will praise the maidens’ song.",
           options: casesPl(["nom", "acc", "gen", "voc"]), answer: "nom",
           whyNot: {
-            acc: "<i>Laudābunt</i> needs more than one doer, and <i>carmen</i> is one song. So <i>Rēgēs</i> do the praising.",
+            acc: "<i>Rēgēs</i> can be accusative too. But <i>laudābunt</i> needs more than one doer, and <i>carmen</i> is one song.",
             gen: "“Of the kings” would be <i>rēgum</i>, with <b>-um</b>.",
             voc: "Nobody is called: no <i>Ō</i> and no comma."
           },
@@ -622,7 +623,7 @@
             { say: "<i>Laudābunt</i> ends in <b>-nt</b>: more than one doer. <i>Carmen</i> is one song.", eliminates: "acc" },
             { say: "No <i>Ō</i> and no comma: nobody is being called.", eliminates: "voc" }
           ],
-          why: "<b>Rēgēs</b> is nominative plural: the kings will do the praising. <i>Laudābunt</i> needs more than one doer, and only <i>Rēgēs</i> can be it." },
+          why: "Ask who will praise. <i>Laudābunt</i> ends in <b>-nt</b>: more than one doer, and <i>carmen</i> is one. So <b>Rēgēs</b> is nominative plural, the subject." },
         { id: "c7-test-12", type: "choice", shuffle: true,
           prompt: "Sentence B: which case is <i>rēgēs</i>?",
           words: sentenceB(2),
@@ -630,14 +631,14 @@
           options: casesPl(["acc", "nom", "gen", "dat"]), answer: "acc",
           whyNot: {
             nom: "<i>Monēbat</i> has one doer, <i>Rēgīna</i>. So the kings are not the subject here.",
-            gen: "“Of the kings” would be <i>rēgum</i>.",
+            gen: "“Of the kings” would be <i>rēgum</i>, with <b>-um</b>. Nobody owns anything here.",
             dat: "“To the kings” would be <i>rēgibus</i>, with <b>-ibus</b>."
           },
           clues: [
             { say: "<i>Monēbat</i> ends in <b>-t</b>: one doer, <i>Rēgīna</i>.", eliminates: "nom" },
             { say: "“To the kings” would end in <b>-ibus</b>.", eliminates: "dat" }
           ],
-          why: "<b>rēgēs</b> is accusative plural here: the queen was warning the kings. It is the same form as in sentence A, in another case. The verb decides." },
+          why: "Ask who warns: <i>monēbat</i> has one doer, <i>Rēgīna</i>. So <b>rēgēs</b> gets the warning: accusative plural. Same form as in sentence A: the verb decides." },
         { id: "c7-test-13", type: "sentence", shuffle: true,
           prompt: "Sentence A: what job does <i>carmen</i> do?",
           words: sentenceA(1),
@@ -652,7 +653,7 @@
             { say: "<i>Laudābunt</i> ends in <b>-nt</b>: more than one doer. <i>Carmen</i> is one.", eliminates: "nom" },
             { say: "Praising is not giving, so nobody receives.", eliminates: "dat" }
           ],
-          why: "<b>Carmen</b> is neuter: its subject form and object form look the same. The kings do the praising, so the song gets it: the direct object." },
+          why: "Find the subject: <i>laudābunt</i> needs more than one doer, <i>Rēgēs</i>. <b>Carmen</b>, a neuter, looks the same as subject and object: here it is the object." },
         { id: "c7-test-14", type: "sentence", shuffle: true,
           prompt: "Sentence A: what job does <i>virginum</i> do?",
           words: sentenceA(2),
@@ -661,28 +662,28 @@
           whyNot: {
             acc: "In <i>amīcum</i>, <b>-um</b> is an object. In the third declension, <b>-um</b> is “of the …s”: <i>virginum</i>.",
             nom: "The doers are <i>Rēgēs</i>. Maidens as the subject would be <i>virginēs</i>.",
-            dat: "“To the maidens” would be <i>virginibus</i>."
+            dat: "“To the maidens” would be <i>virginibus</i>. Praising is not giving: nobody receives."
           },
           clues: [
             { say: "The song, <i>carmen</i>, gets the praise. That job is taken.", eliminates: "acc" },
             { say: "The doers are <i>Rēgēs</i>: that job is taken too.", eliminates: "nom" }
           ],
-          why: "<b>Virginum</b> ends in <b>-um</b>, the third declension’s genitive plural: “of the maidens”. It tells whose song." },
+          why: "Read the declension first: <i>virgō, virginis</i> is third, where <b>-um</b> is the genitive plural. So <b>virginum</b>, “of the maidens”, tells whose song." },
         { id: "c7-test-15", type: "choice", shuffle: true,
           prompt: "Sentence B: what is the highlighted verb?",
           words: sentenceB(3),
           translation: "The good queen <b>was warning</b> the kings.",
           options: cells([["impf.3s", "he / she / it was warning"], ["fut.3s", "he / she / it will warn"], ["pres.3s", "he / she / it warns"], ["impf.3p", "they were warning"]]), answer: "impf.3s",
           whyNot: {
-            "fut.3s": "The future would be <i>monēbit</i>, with <b>-bi-</b>.",
-            "pres.3s": "The present would be <i>monet</i>.",
+            "fut.3s": "The future would be <i>monēbit</i>, with <b>-bi-</b>. This verb has <b>-bā-</b>, the imperfect’s sign.",
+            "pres.3s": "The present would be <i>monet</i>, with no sign. This verb has <b>-bā-</b>, the imperfect’s sign.",
             "impf.3p": "“They were warning” would be <i>monēbant</i>. One queen was warning."
           },
           clues: [
             { say: "The sign <b>-bā-</b> marks the imperfect, not the future’s <b>-bi-</b>.", eliminates: "fut.3s" },
             { say: "<b>-t</b>: one doer, the queen.", eliminates: "impf.3p" }
           ],
-          why: "<b>monēbat</b>: <i>monē-</i>, the sign <b>-bā-</b> and <b>-t</b>. 3rd singular, imperfect: the good queen <b>was warning</b> the kings." }
+          why: "Read the sign, then the ending: <b>-bā-</b> is the imperfect, a lone <b>-t</b> one doer. <b>monēbat</b>: 3rd singular, imperfect, “was warning”." }
       ]
     }
   ];

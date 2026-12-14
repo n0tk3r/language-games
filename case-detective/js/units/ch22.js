@@ -27,6 +27,7 @@
  * Strings named say / prompt / translation / why / hook / note / intro / en, the texts in whyNot and the
  * clues may contain the inline tags <b>, <i> and <u> only. Everything else is plain text.
  * Word: { w, r, lemma, g, t?, after?, tag? } as in data.js; r may be a job key. A preposition has r: null.
+ * (2.13.4) The alibis (whyNot) and case notes (why) teach the step and the rule, not the answer alone.
  */
 (function (root) {
   "use strict";
@@ -72,7 +73,7 @@
   var JOBS = {
     where: { key: "where", name: "Ablative of place where", abbr: "Abl. place where", question: "Where?",
              job: "the place where someone or something is, or where something happens (in + the ablative)", tag: "where",
-             hook: "<b>In</b> + the ablative tells <b>where</b>: <i>in urbe</i>, “in the city”; <i>in monte</i>, “on the mountain”. With the accusative, <i>in</i> means “<b>into</b>”: <i>in urbem</i>, “into the city”.", of: "abl" }
+             hook: "<b>In</b> + the ablative tells <b>where</b>: <i>in urbe</i>, “in the city”; <i>in monte</i>, “on the mountain”. With the accusative, <i>in</i> usually means “<b>into</b>”: <i>in urbem</i>, “into the city”.", of: "abl" }
   };
   /* the jobs of chapters 18 and 20 (js/units/ch18.js, ch20.js), named exactly as there, for the options */
   var EARLIER = {
@@ -195,7 +196,7 @@
   /* ----------------------------------------------------------------- method */
   var METHOD = [
     { title: "Find the verb", text: "Is someone staying in a place, moving into it, or going away from it? Is the verb passive?" },
-    { title: "Look in front", text: "in, ā or ab, dē, ex, cum, or nothing? in + ablative says where; in + accusative says into." },
+    { title: "Look in front", text: "in, ā or ab, dē, ex, cum, or nothing? in + ablative says where; in + accusative mostly says into." },
     { title: "Read the ending", text: "Fifth declension: -ē is ablative, -em accusative, -eī or -ēī genitive or dative. -ēs needs the sentence." }
   ];
 
@@ -275,36 +276,36 @@
             "rērum": "<i>Rērum</i> is genitive, but plural: “of the <b>things</b>”. Here there is one thing."
           },
           clues: [
-            { say: "“Of” means <b>whose</b>: the genitive. A lone <b>-ē</b> is the ablative singular, “by” or “with the thing”.", eliminates: "rē" },
+            { say: "“Of” means <b>whose</b>: the genitive. In the fifth declension a lone <b>-ē</b> is the ablative singular, “by” or “with the thing”.", eliminates: "rē" },
             { say: "<b>-ērum</b> is the genitive <b>plural</b>, “of the things”. One thing needs the singular.", eliminates: "rērum" }
           ],
-          why: "<b>reī</b> is genitive singular: “of the thing”. After a consonant, like the r of <i>rēs</i>, its e is short." },
+          why: "“Of” asks for the genitive, and one thing for the singular. In the fifth declension that is <b>-eī</b>, its e short after a consonant like r: <b>reī</b>, “of the thing”." },
         { id: "c22-fifth-2", type: "choice", shuffle: true,
           prompt: "Which one is the <b>genitive singular</b> of <i>spēs</i>, “hope”?",
           options: forms(["speī", "spēs", "spē", "spem"]), answer: "speī",
           whyNot: {
             "spēs": "<i>Spēs</i> is nominative, one hope or many, or accusative plural. It is never genitive.",
-            "spē": "<i>Spē</i> is ablative singular: “by” or “with hope”.",
-            spem: "<i>Spem</i> is accusative singular: hope as <b>direct object</b>."
+            "spē": "<i>Spē</i> is ablative singular: “by” or “with hope”. You need the genitive, “<b>of</b> hope”.",
+            spem: "<i>Spem</i> is accusative singular: hope as <b>direct object</b>. You need the genitive, “<b>of</b> hope”."
           },
           clues: [
             { say: "<b>-em</b> is the direct object’s ending, just as in <i>rem</i> and <i>diem</i>.", eliminates: "spem" },
             { say: "A lone <b>-ē</b> is the ablative singular, like <i>rē</i> and <i>diē</i>.", eliminates: "spē" }
           ],
-          why: "<b>speī</b> is genitive singular, “of hope”. Its e is short, as in <i>reī</i>: a consonant comes before it. After a vowel it is long: <i>diēī</i>." },
+          why: "Look for <b>-eī</b>, the fifth declension’s genitive singular: <b>speī</b>, “of hope”. After a consonant like p its e is short; after a vowel it is long: <i>diēī</i>." },
         { id: "c22-fifth-3", type: "choice", shuffle: false, prompt: ES_PROMPT,
           words: [T(n("Spēs", "nom", "spēs")), A(n("nostra", "nom", "noster"), "Spēs"), A(n("magna", "nom", "magnus"), "Spēs"), P(v("est", "sum", "is"), ".")],
           translation: "<b>Our hope</b> is great.",
           options: esSuspects("hope", "hopes"), answer: "nom",
           whyNot: {
             gen: "The genitive of <i>spēs</i> is <i>speī</i>. In the fifth declension, <b>-ēs</b> is never genitive.",
-            acc: "<i>Est</i>, “is”, takes no direct object. Hope is what the sentence is about."
+            acc: "The accusative plural is hopes that <b>get the action</b>. But <i>est</i>, “is”, takes no direct object."
           },
           clues: [
             { say: "Check the chart: the genitive singular ends in <b>-eī</b>, not <b>-ēs</b>.", eliminates: "gen" },
             { say: "The verb is <b>est</b>, “is”. It needs a subject, and it is singular: one hope." }
           ],
-          why: "<i>Est</i> needs a subject: <b>Spēs</b>, one hope, nominative singular. <i>Nostra</i> and <i>magna</i> agree with it." },
+          why: "Find the verb: <i>est</i>, “is”, is singular and needs a subject. So the <b>-ēs</b> word is one hope as subject: <b>Spēs</b>, nominative singular." },
         { id: "c22-fifth-4", type: "choice", shuffle: true, gap: true,
           prompt: "“The things are <u>new</u>.” Which form is “new”?",
           words: [n("Rēs", "nom", "rēs"), T(A(n("novae", "nom", "novus"), "Rēs")), P(v("sunt", "sum", "are"), ".")],
@@ -317,9 +318,9 @@
           },
           clues: [
             { say: "The verb is <b>sunt</b>, “are”: plural. So <i>Rēs</i> is more than one thing.", eliminates: "nova" },
-            { say: "<i>Rēs</i> is <b>feminine</b>, like most fifth-declension nouns. Its partner is feminine too.", eliminates: "novī" }
+            { say: "<i>Rēs</i> is <b>feminine</b>, like most fifth-declension nouns. So is its describing word.", eliminates: "novī" }
           ],
-          why: "<i>Sunt</i> is plural, so <i>Rēs</i> is nominative plural, “the things”. Its partner is feminine nominative plural: <b>novae</b>." },
+          why: "Find the verb: <i>sunt</i> is plural, so <i>Rēs</i> is “the things”, nominative plural. A describing word copies its noun’s gender, number and case: <b>novae</b>, “new”." },
         { id: "c22-fifth-5", type: "choice", shuffle: false, prompt: ES_PROMPT,
           words: [n("Agricola", "nom", "agricola"), T(n("diēs", "acc", "diēs")), A(n("longōs", "acc", "longus"), "diēs"), P(v("amat", "amō", "loves"), ".")],
           translation: "The farmer loves <b>long days</b>.",
@@ -332,40 +333,40 @@
             { say: "Who loves? <i>Agricola</i>. <i>Amat</i> has one subject, and that job is taken.", eliminates: "nom" },
             { say: "Look at <i>longōs</i>, which goes with <i>diēs</i>. <b>-ōs</b> is masculine, accusative and plural." }
           ],
-          why: "The farmer is the subject. The days get the action, and <i>longōs</i> agrees: <b>diēs</b> is accusative plural. <i>Diēs</i> is masculine!" },
+          why: "In the fifth declension <b>-ēs</b> can be subject or direct object. Find the subject: <i>Agricola</i>. The days get the action: <b>diēs</b>, accusative plural." },
         { id: "c22-fifth-6", type: "choice", shuffle: true,
           prompt: "Which one is <b>ablative singular</b>?",
           options: forms(["rē", "rēs", "rem", "reī"]), answer: "rē",
           whyNot: {
             "rēs": "<i>Rēs</i> is nominative, one thing or many, or accusative plural. It is never ablative.",
-            rem: "<i>Rem</i> is accusative singular: the thing as <b>direct object</b>.",
-            "reī": "<i>Reī</i> is genitive or dative singular: “<b>of</b>” or “<b>to</b> the thing”."
+            rem: "<i>Rem</i> is accusative singular: the thing as <b>direct object</b>. The ablative has no m after the e.",
+            "reī": "<i>Reī</i> is genitive or dative singular: “<b>of</b>” or “<b>to</b> the thing”. The ablative has no ī after the e."
           },
           clues: [
             { say: "<b>-em</b> is the direct object’s ending, just as in <i>diem</i>.", eliminates: "rem" },
             { say: "<b>-eī</b> means “of” or “to”, like <b>-ēī</b> in <i>diēī</i>: genitive or dative.", eliminates: "reī" }
           ],
-          why: "A lone <b>-ē</b> is the ablative singular: <b>rē</b>, “by” or “with the thing”. <i>Diē</i> works the same way." },
+          why: "Read the last letters. In the fifth declension a lone <b>-ē</b> is the ablative singular: <b>rē</b>, “by” or “with the thing”. <i>Diē</i> works the same way." },
         { id: "c22-fifth-7", type: "choice", shuffle: false, prompt: ES_PROMPT,
           words: [T(n("Diēs", "nom", "diēs")), A(n("longī", "nom", "longus"), "Diēs"), P(v("sunt", "sum", "are"), ".")],
           translation: "<b>The days</b> are long.",
           options: esSuspects("day", "days"), answer: "nom",
           whyNot: {
             gen: "The genitive of <i>diēs</i> is <i>diēī</i>. And <i>sunt</i> needs a subject: the days.",
-            acc: "<i>Sunt</i>, “are”, takes no direct object. The days are what the sentence is about."
+            acc: "The accusative plural is days that <b>get the action</b>. But <i>sunt</i>, “are”, takes no direct object."
           },
           clues: [
             { say: "<i>Sunt</i> is not an action that lands on anything, so there is no direct object.", eliminates: "acc" },
             { say: "The verb is <b>sunt</b>, “are”. It is plural, so look for a plural subject." }
           ],
-          why: "<i>Sunt</i> is plural and needs a plural subject: <b>Diēs</b>, “the days”, nominative plural. <i>Longī</i> agrees with it." },
+          why: "Find the verb: <i>sunt</i> is plural and needs a plural subject: <b>Diēs</b>, “the days”, nominative plural. <i>Longī</i> agrees with it." },
         { id: "c22-fifth-8", type: "choice", shuffle: true, gap: true,
           prompt: "“A friend keeps <u>faith</u>.” Which form is “faith”?",
           words: [n("Amīcus", "nom", "amīcus"), T(n("fidem", "acc", "fidēs")), P(v("servat", "servō", "keeps"), ".")],
           translation: "A friend keeps <b>faith</b>.",
           options: forms(["fidem", "fidēs", "fideī", "fidē"]), answer: "fidem",
           whyNot: {
-            "fidēs": "<i>Fidēs</i> is the subject form. The friend is the subject here, and faith gets the action.",
+            "fidēs": "<i>Fidēs</i> ends in <b>-ēs</b>: here it would be the subject. But the friend is the subject, and faith is what he keeps.",
             "fideī": "<i>Fideī</i> means “of faith” or “to faith”. Here faith is what the friend keeps.",
             "fidē": "<i>Fidē</i> is ablative: “by” or “with faith”. The friend keeps it: a direct object."
           },
@@ -373,7 +374,7 @@
             { say: "Nothing here belongs to faith, and nothing is given <b>to</b> it. So not <b>-eī</b>.", eliminates: "fideī" },
             { say: "Faith is not a tool or a way here: the friend <b>keeps</b> it. So not the ablative.", eliminates: "fidē" }
           ],
-          why: "Faith gets the action: accusative singular, <b>fidem</b>, with <b>-em</b>, like <i>rem</i> and <i>diem</i>." },
+          why: "Ask what the friend keeps: faith, the direct object. In the fifth declension the accusative singular ends in <b>-em</b>, like <i>rem</i> and <i>diem</i>: <b>fidem</b>." },
         { id: "c22-fifth-9", type: "choice", shuffle: true,
           prompt: "Which case and number is the highlighted <b>-ēbus</b> word?",
           words: [n("Puella", "nom", "puella"), DE("dē"), T(n("rēbus", "abl", "rēs", { tag: "after dē" })), A(n("novīs", "abl", "novus"), "rēbus"), P(v("cōgitat", "cōgitō", "thinks"), ".")],
@@ -391,7 +392,7 @@
             { say: "The accusative plural is <i>rēs</i>, the same as the nominative. <b>-ēbus</b> is only dative or ablative.", eliminates: "acc" },
             { say: "Look at the little word right before it: <i>dē</i>, “about”. Which case does <i>dē</i> take?" }
           ],
-          why: "<b>-ēbus</b> is dative or ablative plural. <i>Dē</i>, “about”, takes the ablative: <b>rēbus</b>, ablative plural." },
+          why: "Look at the little word in front: <i>dē</i>, “about”, takes the ablative. <b>-ēbus</b> is dative or ablative plural, so <b>rēbus</b> is ablative plural here." },
         { id: "c22-fifth-10", type: "choice", shuffle: true,
           prompt: "Which case and number is the highlighted <b>-ēī</b> word?",
           words: [n("Fīnem", "acc", "fīnis"), T(n("diēī", "gen", "diēs")), P(v("exspectāmus", "exspectō", "we wait for"), ".")],
@@ -421,7 +422,7 @@
         { mood: "point", say: "<b>Where?</b> <b>In</b> + the ablative tells where someone or something <b>is</b>: in a place, or on it.",
           lesson: { k: "where", words: [n("Cīvēs", "nom", "cīvis"), IN(), T(n("urbe", "where", "urbs")), P(v("labōrant", "labōrō", "(they) work"), ".")],
             translation: "The citizens work <b>in the city</b>." } },
-        { mood: "think", say: "Careful, detective! With the <b>accusative</b>, <i>in</i> means “<b>into</b>”: someone is moving in. The ending tells you which.",
+        { mood: "think", say: "Careful, detective! With the <b>accusative</b>, <i>in</i> usually means “<b>into</b>”: someone is moving in. The ending tells you which.",
           lesson: { k: "acc", words: [n("Cīvēs", "nom", "cīvis"), IN(), T(n("urbem", "acc", "urbs", { tag: "after in" })), P(v("veniunt", "veniō", "(they) come"), ".")],
             translation: "The citizens come <b>into the city</b>." } },
         { mood: "search", say: "And remember chapter 20: <b>ā</b>/<b>ab</b>, <b>dē</b> and <b>ex</b> + the ablative tell <b>from where</b>. So look at the little word first, then at the ending.", show: "recap" }
@@ -440,7 +441,7 @@
           translation: "The woman dines <b>in the city</b>.",
           options: opts(["where", "from", "acc", "means"]), answer: "where",
           whyNot: {
-            from: "Place from which needs <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. Here the word is <i>in</i>: she stays in the city.",
+            from: "Here place from which would need <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. But the word is <i>in</i>: she stays in the city.",
             acc: "“Into the city” would be <i>in urbem</i>, accusative. <i>Urbe</i> ends in <b>-e</b>: ablative.",
             means: "Means is a tool, with <b>no</b> preposition. Here <i>in</i> stands in front of a place."
           },
@@ -448,27 +449,27 @@
             { say: "The little word is <b>in</b>, not <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. Nobody leaves the city.", eliminates: "from" },
             { say: "<i>Urbe</i> ends in <b>-e</b>, the ablative. “Into the city” would need the accusative, <i>urbem</i>.", eliminates: "acc" }
           ],
-          why: "<b>In</b> + the ablative <i>urbe</i> tells <b>where</b> she dines: the <b>ablative of place where</b>." },
+          why: "Look in front: <i>in</i>. Then read the ending: <i>urbe</i> is ablative. <i>In</i> + the ablative tells <b>where</b>: the <b>ablative of place where</b>." },
         { id: "c22-where-2", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Puerī", "nom", "puer"), IN(), T(n("agrum", "acc", "ager", { tag: "after in" })), P(v("currunt", "currō", "(they) run"), ".")],
           translation: "The boys run <b>into the field</b>.",
           options: opts(["acc", "where", "from", "means"]), answer: "acc",
           whyNot: {
             where: "“In the field” would be <i>in agrō</i>, ablative. <i>Agrum</i> ends in <b>-um</b>: the boys run <b>into</b> it.",
-            from: "Place from which needs <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. The boys run into the field, not away.",
+            from: "Here place from which would need <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. The boys run into the field, not away.",
             means: "Means is a tool, with no preposition. A field is a place, after <i>in</i>."
           },
           clues: [
             { say: "<i>Agrum</i> ends in <b>-um</b>, the accusative. “In the field” would be <i>agrō</i>.", eliminates: "where" },
             { say: "A preposition, <b>in</b>, stands in front of <i>agrum</i>. Means never has one.", eliminates: "means" }
           ],
-          why: "<b>In</b> + the accusative <i>agrum</i> means “<b>into</b> the field”: the boys are moving in." },
+          why: "Look in front: <i>in</i>. Then read the ending: <i>agrum</i> is <b>accusative</b>. With a verb of motion, <i>in</i> + the accusative means “into”." },
         { id: "c22-where-3", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Puerī", "nom", "puer"), EX("ex"), T(n("lūdō", "from", "lūdus")), IN(), n("urbem", "acc", "urbs", { tag: "after in" }), P(v("vēnērunt", "veniō", "(they) came"), ".")],
           translation: "The boys came <b>from school</b> into the city.",
           options: opts(["from", "where", "acc", "sep"]), answer: "from",
           whyNot: {
-            where: "Place where needs <i>in</i>. Here <i>ex</i> stands before <i>lūdō</i>: they <b>leave</b> the school.",
+            where: "Place where tells where someone <b>is</b>. Here <i>ex</i> stands before <i>lūdō</i>: they <b>leave</b> the school.",
             acc: "<i>Lūdō</i> ends in <b>-ō</b>: ablative, not accusative. The accusative is <i>urbem</i>, after <i>in</i>.",
             sep: "Separation goes with freeing or lacking. <i>Vēnērunt</i>, “they came”, is <b>motion</b> from a place."
           },
@@ -476,7 +477,7 @@
             { say: "The little word before <i>lūdō</i> is <b>ex</b>, “out of”, not <i>in</i>.", eliminates: "where" },
             { say: "<i>Vēnērunt</i>, “they came”, is not a verb of freeing or lacking.", eliminates: "sep" }
           ],
-          why: "<b>Ex</b> + the ablative <i>lūdō</i> tells where the boys came <b>from</b>: the <b>ablative of place from which</b>." },
+          why: "Look in front: <i>ex</i>, with <i>vēnērunt</i>, a verb of motion. <i>Ex</i> + the ablative <i>lūdō</i> tells where from: the <b>ablative of place from which</b>." },
         { id: "c22-where-4", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Puellae", "nom", "puella"), AB("ā"), n("casā", "from", "casa"), IN(), T(n("urbem", "acc", "urbs", { tag: "after in" })), P(v("currunt", "currō", "(they) run"), ".")],
           translation: "The girls run from the house <b>into the city</b>.",
@@ -490,21 +491,21 @@
             { say: "<i>Urbem</i> ends in <b>-em</b>, the accusative. “In the city” would be <i>urbe</i>.", eliminates: "where" },
             { say: "Is a city a time, like a day or an hour?", eliminates: "time" }
           ],
-          why: "<b>In</b> + the accusative <i>urbem</i>: the girls move <b>into</b> the city. The place they left is <i>ā casā</i>." },
+          why: "Read the ending after <i>in</i>: <i>urbem</i> is <b>accusative</b>. With a verb of motion, <i>in</i> + the accusative means “into”. They left <i>ā casā</i>." },
         { id: "c22-where-5", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Puella", "nom", "puella"), IN(), T(n("casā", "where", "casa")), P(v("legit", "legō", "reads"), ".")],
           translation: "The girl reads <b>in the house</b>.",
           options: opts(["where", "acc", "from", "means"]), answer: "where",
           whyNot: {
             acc: "“Into the house” would be <i>in casam</i>. <i>Casā</i> ends in a long <b>-ā</b>: ablative.",
-            from: "Place from which needs <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. The girl stays in the house and reads.",
+            from: "Here place from which would need <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. The girl stays in the house and reads.",
             means: "Means is a tool, with no preposition. A house is a place, after <i>in</i>."
           },
           clues: [
             { say: "<i>Casā</i> ends in a long <b>-ā</b>, the ablative. “Into the house” would be <i>casam</i>.", eliminates: "acc" },
             { say: "The little word is <b>in</b>, not <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>.", eliminates: "from" }
           ],
-          why: "<b>In</b> + the ablative <i>casā</i> tells <b>where</b> the girl reads: the <b>ablative of place where</b>." },
+          why: "Look in front: <i>in</i>. Then read the ending: <i>casā</i>, with a long -ā, is ablative. <i>In</i> + the ablative tells where: the <b>ablative of place where</b>." },
         { id: "c22-where-6", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Poēta", "nom", "poēta"), IN(), T(n("monte", "where", "mōns")), n("carmina", "acc", "carmen"), P(v("scrībit", "scrībō", "writes"), ".")],
           translation: "The poet writes poems <b>on the mountain</b>.",
@@ -518,41 +519,41 @@
             { say: "The little word is <b>in</b>, not <i>dē</i>. The poet is not coming down.", eliminates: "from" },
             { say: "A preposition, <b>in</b>, stands before <i>monte</i>. Means never has one.", eliminates: "means" }
           ],
-          why: "<b>In</b> + the ablative can mean “in” or “<b>on</b>”: <i>in monte</i>, “on the mountain”. That is <b>where</b> he writes." },
+          why: "Read the ending after <i>in</i>: <i>monte</i> is ablative. <i>In</i> + the ablative means “in” or “<b>on</b>”: “on the mountain”, the <b>ablative of place where</b>." },
         { id: "c22-where-7", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Puer", "nom", "puer"), IN(), T(n("casam", "acc", "casa", { tag: "after in" })), P(v("currit", "currō", "runs"), ".")],
           translation: "The boy runs <b>into the house</b>.",
           options: opts(["acc", "where", "from", "sep"]), answer: "acc",
           whyNot: {
             where: "“In the house” would be <i>in casā</i>, ablative. <i>Casam</i> ends in <b>-am</b>: he runs <b>into</b> it.",
-            from: "Place from which needs <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. The boy runs into the house, not away.",
+            from: "Here place from which would need <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. The boy runs into the house, not away.",
             sep: "Separation goes with freeing or lacking. Running into a house is <b>motion</b> into a place."
           },
           clues: [
             { say: "<i>Casam</i> ends in <b>-am</b>, the accusative. “In the house” would be <i>casā</i>.", eliminates: "where" },
             { say: "<i>Currit</i>, “runs”, is not a verb of freeing or lacking.", eliminates: "sep" }
           ],
-          why: "<b>In</b> + the accusative <i>casam</i>: the boy moves <b>into</b> the house." },
+          why: "Read the ending after <i>in</i>: <i>casam</i> is <b>accusative</b>. With a verb of motion, <i>in</i> + the accusative means “into”: he runs into the house." },
         { id: "c22-where-8", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [A(n("Eō", "abl", "is"), "diē"), n("diē", "time", "diēs"), n("puerī", "nom", "puer"), IN(), T(n("lūdō", "where", "lūdus")), P(v("erant", "sum", "were"), ".")],
           translation: "On that day the boys were <b>at school</b>.",
           options: opts(["where", "time", "from", "acc"]), answer: "where",
           whyNot: {
-            time: "The time word is <i>diē</i>, “on that day”. A school is a place, after <i>in</i>.",
-            from: "Place from which needs <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. The boys are at school, not leaving it.",
+            time: "The time words are <i>Eō diē</i>, “on that day”. A school is a place, after <i>in</i>.",
+            from: "Here place from which would need <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. The boys are at school, not leaving it.",
             acc: "<i>Lūdō</i> ends in <b>-ō</b>: ablative. “Into the school” would be <i>in lūdum</i>."
           },
           clues: [
             { say: "The time is told by <i>Eō diē</i>, “on that day”. Is a school a time?", eliminates: "time" },
             { say: "<i>Lūdō</i> ends in <b>-ō</b>, the ablative. “Into the school” would be <i>lūdum</i>.", eliminates: "acc" }
           ],
-          why: "<i>Eō diē</i> tells when. <b>In</b> + the ablative <i>lūdō</i> tells <b>where</b> the boys were." },
+          why: "Look in front: <i>in</i>, and <i>lūdō</i> is ablative. <i>In</i> + the ablative tells where: the <b>ablative of place where</b>. <i>Eō diē</i> tells when." },
         { id: "c22-where-9", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [DE("Dē"), T(n("monte", "from", "mōns")), IN(), n("agrōs", "acc", "ager", { tag: "after in" }), P(v("currunt", "currō", "(they) run"), ".")],
           translation: "They run <b>down from the mountain</b> into the fields.",
           options: opts(["from", "where", "acc", "sep"]), answer: "from",
           whyNot: {
-            where: "Place where needs <i>in</i>. Here <i>Dē</i>, “down from”, stands before <i>monte</i>.",
+            where: "Place where tells where someone <b>is</b>. Here <i>Dē</i>, “down from”, stands before <i>monte</i>: they leave it.",
             acc: "<i>Monte</i> ends in <b>-e</b>: ablative. The accusative is <i>agrōs</i>, after <i>in</i>.",
             sep: "Separation goes with freeing or lacking. Running down a mountain is <b>motion</b> from a place."
           },
@@ -560,21 +561,21 @@
             { say: "The little word before <i>monte</i> is <b>Dē</b>, “down from”, not <i>in</i>.", eliminates: "where" },
             { say: "<i>Monte</i> ends in <b>-e</b>, the ablative. The accusative would be <i>montem</i>.", eliminates: "acc" }
           ],
-          why: "<b>Dē</b> + the ablative <i>monte</i>: they move <b>away</b> from a place. Then <i>in agrōs</i>, into the fields." },
+          why: "<i>Dē</i>, “down from”, with a verb of motion: <i>Dē monte</i> tells where from, the <b>ablative of place from which</b>." },
         { id: "c22-where-10", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Agricola", "nom", "agricola"), IN(), T(n("agrō", "where", "ager")), n("manibus", "means", "manus"), P(v("labōrat", "labōrō", "works"), ".")],
           translation: "The farmer works <b>in the field</b> with his hands.",
           options: opts(["where", "means", "from", "acc"]), answer: "where",
           whyNot: {
             means: "His tools are <i>manibus</i>, his hands, with no preposition. The field is a place, after <i>in</i>.",
-            from: "Place from which needs <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. The farmer stays in the field.",
+            from: "Here place from which would need <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. The farmer stays in the field.",
             acc: "<i>Agrō</i> ends in <b>-ō</b>: ablative. “Into the field” would be <i>in agrum</i>."
           },
           clues: [
             { say: "The tool is <i>manibus</i>, with no preposition. <i>Agrō</i> has <b>in</b> in front of it.", eliminates: "means" },
             { say: "<i>Agrō</i> ends in <b>-ō</b>, the ablative. “Into the field” would be <i>agrum</i>.", eliminates: "acc" }
           ],
-          why: "Two ablatives! <i>Manibus</i> tells <b>with what</b>. <b>In agrō</b> tells <b>where</b> he works." }
+          why: "Two ablatives: look in front. <i>Manibus</i> has no preposition: a tool. <i>In agrō</i> tells where: the <b>ablative of place where</b>." }
       ]
     },
     /* ============================ FILE 3 ============================ */
@@ -607,14 +608,14 @@
           options: opts(["time", "means", "where", "manner"]), answer: "time",
           whyNot: {
             means: "Means is a <b>tool</b>. A day is not a tool: it tells <b>when</b> the boys dine.",
-            where: "Place where needs <i>in</i> and a <b>place</b>. <i>Diē</i> has no preposition, and a day is a time.",
+            where: "Place where needs a <b>place</b>, like <i>in urbe</i>. <i>Diē</i> has no preposition, and a day is a time.",
             manner: "Manner tells <b>how</b>, like “with care”. Midday tells <b>when</b>."
           },
           clues: [
             { say: "No <i>in</i> stands before <i>diē</i>, and a day is not a place.", eliminates: "where" },
             { say: "<i>Diēs</i> means “day”. Is a day a tool?", eliminates: "means" }
           ],
-          why: "<i>Mediō diē</i>, “at midday”, tells <b>when</b>, with no preposition: the <b>ablative of time when</b>." },
+          why: "Ask what the phrase tells. <i>Mediō diē</i>, “at midday”, tells <b>when</b>. A time, with no preposition: the <b>ablative of time when</b>." },
         { id: "c22-final-2", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [T(n("Rēbus", "means", "rēs")), A(n("novīs", "abl", "novus"), "Rēbus"), n("puerōs", "acc", "puer"), P(v("dēlectat", "dēlectō", "(she) delights"), ".")],
           translation: "<b>With new things</b> she delights the boys.",
@@ -628,7 +629,7 @@
             { say: "No <i>cum</i>, and things are not people. Nobody keeps her company.", eliminates: "accomp" },
             { say: "<i>Dēlectat</i>, “delights”, is not a verb of freeing or lacking.", eliminates: "sep" }
           ],
-          why: "New things are what she delights the boys <b>with</b>: her tools, with no preposition. <b>Rēbus</b> is the <b>ablative of means</b>." },
+          why: "Ask what the new things are: something she uses, a <b>tool</b>. A tool with no preposition is the <b>ablative of means</b>: <i>Rēbus</i>, “with things”." },
         { id: "c22-final-3", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [A(n("Magnā", "abl", "magnus"), "spē"), CUM(), T(n("spē", "manner", "spēs")), n("diem", "acc", "diēs"), P(v("exspectant", "exspectō", "(they) wait for"), ".")],
           translation: "They wait for the day <b>with great hope</b>.",
@@ -642,7 +643,7 @@
             { say: "There is a <b>cum</b>, so it cannot be means: means never has one.", eliminates: "means" },
             { say: "<i>Cum</i> + a person would be a companion. Is hope a person?", eliminates: "accomp" }
           ],
-          why: "<i>Magnā cum spē</i> tells <b>how</b> they wait: the <b>ablative of manner</b>, with an adjective and <i>cum</i>." },
+          why: "Look in front: <i>cum</i>. Is hope a person? No: <i>Magnā cum spē</i> tells <b>how</b> they wait. <i>Cum</i> with a way is the <b>ablative of manner</b>." },
         { id: "c22-final-4", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Puer", "nom", "puer"), T(n("spē", "sep", "spēs")), NON(), P(v("caret", "careō", "lacks, is without"), ".")],
           translation: "The boy is not <b>without hope</b>.",
@@ -650,7 +651,7 @@
           whyNot: {
             means: "Hope is not a tool here. <i>Careō</i>, “lack, be without”, takes the ablative of separation.",
             manner: "Manner tells <b>how</b> someone does something, often with <i>cum</i>. Here no <i>cum</i>, no adjective.",
-            from: "Place from which needs a <b>place</b> and <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. Hope is not a place."
+            from: "Here place from which would need a <b>place</b> and <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. Hope is not a place."
           },
           clues: [
             { say: "No <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>, and hope is not a place.", eliminates: "from" },
@@ -670,7 +671,7 @@
             { say: "The little word is <b>Ab</b>, not <i>cum</i>. Nobody keeps anyone company here.", eliminates: "accomp" },
             { say: "Friends are <b>people</b>, not a place, and nobody moves away from them.", eliminates: "from" }
           ],
-          why: "<i>Servātur</i> is passive, “is kept”, and <b>ab</b> + people says who keeps it: the <b>ablative of personal agent</b>." },
+          why: "Find the verb: <i>servātur</i>, “is kept”, is passive. <i>Ā</i> or <i>ab</i> + a person with a passive verb says who does it: the <b>ablative of personal agent</b>." },
         { id: "c22-final-6", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [CUM("Cum"), T(n("sorōre", "accomp", "soror")), n("diem", "acc", "diēs"), P(v("exspectō", "exspectō", "I wait for"), ".")],
           translation: "I wait for the day <b>with my sister</b>.",
@@ -678,7 +679,7 @@
           whyNot: {
             manner: "Manner is <i>cum</i> + a <b>way</b>, like care or hope. A sister is a person who waits with me.",
             agent: "An agent needs a <b>passive</b> verb and <i>ā</i> or <i>ab</i>. <i>Exspectō</i> is active.",
-            where: "Place where needs <i>in</i> and a <b>place</b>. A sister is a person, after <i>Cum</i>."
+            where: "Place where needs a <b>place</b>, like <i>in urbe</i>. A sister is a person, after <i>Cum</i>."
           },
           clues: [
             { say: "<i>Exspectō</i>, “I wait for”, is active. No passive verb, no agent.", eliminates: "agent" },
@@ -690,7 +691,7 @@
           translation: "On that day they went away <b>from the city</b>.",
           options: opts(["from", "where", "time", "sep"]), answer: "from",
           whyNot: {
-            where: "Place where needs <i>in</i>. Here <i>ex</i>, “out of”, stands before <i>urbe</i>: they <b>leave</b>.",
+            where: "Place where tells where someone <b>is</b>. Here <i>ex</i>, “out of”, stands before <i>urbe</i>: they <b>leave</b>.",
             time: "The time is <i>Eō diē</i>, “on that day”. A city is a place, after <i>ex</i>.",
             sep: "Separation goes with freeing or lacking. Going away is <b>motion</b> from a place."
           },
@@ -698,13 +699,13 @@
             { say: "The little word before <i>urbe</i> is <b>ex</b>, not <i>in</i>.", eliminates: "where" },
             { say: "<i>Discessērunt</i>, “they went away”, is not a verb of freeing or lacking.", eliminates: "sep" }
           ],
-          why: "They <b>move</b> out of a <b>place</b>: <i>ex urbe</i>, the <b>ablative of place from which</b>. <i>Eō diē</i> tells when." },
+          why: "Find the verb: <i>discessērunt</i>, “they went away”, is motion. <i>Ex</i> + the ablative <i>urbe</i> tells where from: the <b>ablative of place from which</b>." },
         { id: "c22-final-8", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [A(n("Multās", "acc", "multus"), "rēs"), n("rēs", "acc", "rēs"), IN(), T(n("casā", "where", "casa")), P(v("invēnit", "inveniō", "(she) found"), ".")],
           translation: "She found many things <b>in the house</b>.",
           options: opts(["where", "from", "means", "time"]), answer: "where",
           whyNot: {
-            from: "Place from which needs <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. She finds the things in the house.",
+            from: "Here place from which would need <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i>. She finds the things in the house.",
             means: "Means is a tool, with no preposition. A house is a place, after <i>in</i>.",
             time: "A house is not a time, like a day or an hour. It is a place."
           },
@@ -712,7 +713,7 @@
             { say: "A preposition, <b>in</b>, stands before <i>casā</i>. Means never has one.", eliminates: "means" },
             { say: "Is a house a time, like a day or an hour?", eliminates: "time" }
           ],
-          why: "<b>In</b> + the ablative <i>casā</i> tells <b>where</b> she found them: the <b>ablative of place where</b>." },
+          why: "Look in front: <i>in</i>. Then read the ending: <i>casā</i> is ablative. <i>In</i> + the ablative tells where: the <b>ablative of place where</b>." },
         { id: "c22-final-9", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [A(n("Paucīs", "abl", "paucī"), "diēbus"), T(n("diēbus", "time", "diēs")), n("librum", "acc", "liber"), P(v("scrīpsit", "scrībō", "(he) wrote"), ".")],
           translation: "<b>Within a few days</b> he wrote a book.",
@@ -720,7 +721,7 @@
           whyNot: {
             means: "Means is a <b>tool</b>. Days are not a tool: they tell <b>within what time</b>.",
             manner: "Manner is a <b>way</b> of doing something, like care. <i>Paucīs diēbus</i> tells <b>within what time</b>.",
-            where: "Place where needs <i>in</i> and a <b>place</b>. Days are a time, with no preposition."
+            where: "Place where needs a <b>place</b>, like <i>in urbe</i>. Days are a time, with no preposition."
           },
           clues: [
             { say: "No <i>in</i> stands before <i>diēbus</i>, and days are not a place.", eliminates: "where" },
@@ -733,7 +734,7 @@
           options: opts(["sep", "means", "from", "agent"]), answer: "sep",
           whyNot: {
             means: "Fear is not a tool: the citizens are freed <b>from</b> it. <i>Līberat</i> takes separation.",
-            from: "Place from which needs a <b>place</b> and a preposition. Fear is not a place.",
+            from: "Here place from which would need a <b>place</b> and a preposition. Fear is not a place.",
             agent: "An agent needs a passive verb and <i>ā</i> or <i>ab</i>. <i>Līberat</i> is active."
           },
           clues: [

@@ -26,6 +26,7 @@
  * Strings named say / prompt / translation / why / hook / note / intro / en, the texts in whyNot and the
  * clues may contain the inline tags <b>, <i> and <u> only. Everything else is plain text.
  * Word: { w, r, lemma, g, t?, after?, tag? } as in data.js; r may be a job key. A preposition has r: null.
+ * (2.13.4) The alibis (whyNot) and case notes (why) teach the step and the rule, not the answer alone.
  */
 (function (root) {
   "use strict";
@@ -72,7 +73,7 @@
   var JOBS = {
     agent: { key: "agent", name: "Ablative of personal agent", abbr: "Abl. agent", question: "By whom?",
              job: "the person who does the action of a passive verb (ā or ab + the ablative)", tag: "by whom",
-             hook: "A passive verb hides its doer in the ablative, after <b>ā</b> or <b>ab</b>: <i>ā poētā</i>, “by the poet”. Only a <b>person</b> gets the preposition.", of: "abl" },
+             hook: "A passive verb hides its doer in the ablative, after <b>ā</b> or <b>ab</b>: <i>ā poētā</i>, “by the poet”. A person who does it gets <b>ā</b> or <b>ab</b>; a tool gets none.", of: "abl" },
     means: { key: "means", name: "Ablative of means", abbr: "Abl. means", question: "By what? With what?",
              job: "the thing used to do the action (no preposition)", tag: "by what",
              hook: "The <b>tool</b>: a thing, and never a preposition. <i>Pecūniā</i>, “with money”; <i>verbīs</i>, “by words”.", of: "abl" },
@@ -236,7 +237,7 @@
   /* ----------------------------------------------------------------- method */
   var METHOD = [
     { title: "Find the verb", text: "Ends in -r, -ris, -tur, -mur, -minī or -ntur? It is passive: the subject gets the action." },
-    { title: "Person or thing?", text: "ā or ab + a person, with a passive verb: the agent. A thing with no preposition: the means." },
+    { title: "Person or thing?", text: "ā or ab + a person, with a passive verb: the agent. A tool with no preposition: the means." },
     { title: "cum or a time?", text: "cum + a person: with whom. cum + care or anger: how. A time word alone: when." }
   ];
 
@@ -262,7 +263,7 @@
         kind: "questions",
         items: [
           { k: "agent", text: "By whom? ā or ab + a person, with a passive verb." },
-          { k: "means", text: "By what? With what? A thing, with no preposition." }
+          { k: "means", text: "By what? With what? A tool, with no preposition." }
         ]
       },
       questions: [
@@ -273,27 +274,27 @@
           whyNot: {
             means: "Means is a <b>thing</b>, with no preposition. A teacher is a person, and <i>ā</i> stands before him.",
             accomp: "Accompaniment needs <i>cum</i>. There is no <i>cum</i>: the teacher is the one who praises.",
-            nom: "The subject is <i>Puer</i>. <i>Magistrō</i> ends in <b>-ō</b> after <i>ā</i>: it is ablative."
+            nom: "The nominative is the subject: here <i>Puer</i>, who gets the praise. <i>Magistrō</i>, after <i>ā</i>, is ablative."
           },
           clues: [
             { say: "<i>Laudātur</i> ends in <b>-tur</b>: it is passive. The boy, <i>Puer</i>, is the subject, and he gets the praise.", eliminates: "nom" },
             { say: "The little word in front is <b>ā</b>, not <i>cum</i>. Nobody is going along <b>with</b> the boy.", eliminates: "accomp" }
           ],
-          why: "<i>Laudātur</i> is passive, and <b>ā</b> + a person says who praises: the teacher." },
+          why: "<i>Laudātur</i> ends in <b>-tur</b>: passive. With a passive verb, <b>ā</b> or <b>ab</b> + a person tells by whom: the <b>ablative of personal agent</b>." },
         { id: "c18-agent-2", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [S(n("Puer", "nom", "puer")), T(n("verbīs", "means", "verbum")), n("magistrī", "gen", "magister"), P(pv("terrētur", "terreō", "is frightened"), ".")],
           translation: "The boy is frightened <b>by the words</b> of the teacher.",
           options: opts(["means", "agent", "accomp", "dat"]), answer: "means",
           whyNot: {
-            agent: "An agent is a <b>person</b> after <i>ā</i> or <i>ab</i>. <i>Magistrī</i> only says whose words: “of the teacher”.",
-            accomp: "Accompaniment needs <i>cum</i> and a <b>person</b>. Words are not companions.",
+            agent: "The agent is <i>ā</i> or <i>ab</i> + a person. There is no <i>ā</i> here, and <i>magistrī</i> only says whose words.",
+            accomp: "Accompaniment needs <i>cum</i> and a <b>person</b>. There is no <i>cum</i> here, and words are not people.",
             dat: "<b>-īs</b> can be dative, “to the words”, but nothing is given here. The words frighten the boy."
           },
           clues: [
             { say: "<i>Terrētur</i> means “is frightened”. Nothing is handed to anyone, so nobody receives anything.", eliminates: "dat" },
             { say: "No <b>ā</b> or <b>ab</b> stands in front of <i>verbīs</i>. And are words people or things?", eliminates: "agent" }
           ],
-          why: "Words are a <b>thing</b>, with no preposition: the <b>ablative of means</b>. The teacher only owns them." },
+          why: "Look in front of <i>verbīs</i>: no <i>ā</i> or <i>ab</i>. Words are a thing, not people. A <b>tool</b> in the ablative, with no preposition, is the <b>ablative of means</b>." },
         { id: "c18-agent-3", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [S(n("Urbs", "nom", "urbs")), AB("ā"), T(n("cīvibus", "agent", "cīvis")), P(pv("servātur", "servō", "is saved"), ".")],
           translation: "The city is saved <b>by the citizens</b>.",
@@ -307,27 +308,27 @@
             { say: "<b>-ibus</b> can be dative or ablative plural. But a word right after <b>ā</b> is always ablative.", eliminates: "dat" },
             { say: "<i>Servātur</i> ends in <b>-tur</b>: the city <b>is saved</b>. Are the citizens a tool, or the ones who save it?", eliminates: "means" }
           ],
-          why: "<i>Servātur</i> is passive, and <b>ā</b> + people says who saves the city." },
+          why: "<i>Servātur</i> ends in <b>-tur</b>: passive. With a passive verb, <b>ā</b> or <b>ab</b> + a person tells by whom: the <b>ablative of personal agent</b>." },
         { id: "c18-agent-4", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [S(n("Cīvitās", "nom", "cīvitās")), T(n("sapientiā", "means", "sapientia")), P(pv("servābātur", "servō", "was being saved"), ".")],
           translation: "The state was being saved <b>by wisdom</b>.",
           options: opts(["means", "agent", "nom", "accomp"]), answer: "means",
           whyNot: {
             agent: "The agent is a <b>person</b> after <i>ā</i> or <i>ab</i>. Wisdom is a thing, with no preposition.",
-            nom: "The subject is <i>Cīvitās</i>. <i>Sapientiā</i> ends in a long <b>-ā</b>: the ablative.",
-            accomp: "Accompaniment needs <i>cum</i> and a person. Wisdom is not a companion."
+            nom: "The nominative is the subject, <i>Cīvitās</i>. In the first declension a long <b>-ā</b>, as in <i>sapientiā</i>, is ablative.",
+            accomp: "Accompaniment needs <i>cum</i> and a person. There is no <i>cum</i>, and wisdom is not a person."
           },
           clues: [
             { say: "Look at the end of <i>sapientiā</i>: a long <b>-ā</b>, the ablative. The subject is <i>Cīvitās</i>.", eliminates: "nom" },
             { say: "Is there a <b>cum</b> anywhere? No. So nobody goes along with anyone.", eliminates: "accomp" }
           ],
-          why: "Wisdom is a <b>thing</b>, like a tool, and there is no preposition: the <b>ablative of means</b>." },
+          why: "Ask: is <i>sapientiā</i> a person or a thing? Wisdom is a thing that saves. A <b>tool</b> in the ablative, with no preposition, is the <b>ablative of means</b>." },
         { id: "c18-agent-5", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [AB("Ā"), T(n("tyrannō", "agent", "tyrannus")), P(pv("terreor", "terreō", "I am frightened"), ".")],
           translation: "I am frightened <b>by the tyrant</b>.",
           options: opts(["agent", "dat", "means", "accomp"]), answer: "agent",
           whyNot: {
-            dat: "<b>-ō</b> can be dative, but a word after <i>Ā</i> is never dative.",
+            dat: "<b>-ō</b> can be dative or ablative singular. A word right after <i>Ā</i> is always ablative.",
             means: "Means is a <b>thing</b>, with no preposition. A tyrant is a person, after <i>Ā</i>.",
             accomp: "Accompaniment needs <i>cum</i>. The tyrant does not keep me company: he frightens me."
           },
@@ -335,27 +336,27 @@
             { say: "The first word is <b>Ā</b>. The word after it is ablative, never dative.", eliminates: "dat" },
             { say: "<i>Terreor</i> ends in <b>-r</b>: “I am frightened”. Is a tyrant a thing or a person?", eliminates: "means" }
           ],
-          why: "<i>Terreor</i> is passive, and <b>ā</b> + a person says who frightens me." },
+          why: "<i>Terreor</i> ends in <b>-r</b>: “I am frightened”, passive. With a passive verb, <b>ā</b> or <b>ab</b> + a person tells by whom: the <b>ablative of personal agent</b>." },
         { id: "c18-agent-6", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [S(n("Lībertās", "nom", "lībertās")), A(n("nostra", "nom", "noster"), "Lībertās"), T(n("pecūniā", "means", "pecūnia")), NON(), P(pv("servātur", "servō", "is saved"), ".")],
           translation: "Our liberty is not saved <b>by money</b>.",
           options: opts(["means", "agent", "nom", "acc"]), answer: "means",
           whyNot: {
             agent: "The agent is a <b>person</b> after <i>ā</i> or <i>ab</i>. Money is a thing, and nothing stands in front of it.",
-            nom: "The subject is <i>Lībertās</i>, the thing that gets saved. A nominative <i>pecūnia</i> would end in a plain -a. This one has a long <b>-ā</b>.",
-            acc: "A passive verb has no direct object: what gets the action is the subject, <i>Lībertās</i>. And the accusative would be <i>pecūniam</i>."
+            nom: "The nominative is the subject, <i>Lībertās</i>. A nominative <i>pecūnia</i> has a short -a; this one has a long <b>-ā</b>.",
+            acc: "<i>Servātur</i> is passive, so it has no direct object: <i>Lībertās</i> gets the action. The accusative is <i>pecūniam</i>."
           },
           clues: [
             { say: "<i>Servātur</i> is passive, so what gets the action is the subject, <i>Lībertās</i>. There is no direct object.", eliminates: "acc" },
             { say: "Nothing stands in front of <i>pecūniā</i>: no <b>ā</b>, no <b>ab</b>. And money is not a person.", eliminates: "agent" }
           ],
-          why: "Money is a <b>thing</b>, a tool, and there is no preposition: the <b>ablative of means</b>. Our liberty is not saved <b>by money</b>." },
+          why: "Look in front of <i>pecūniā</i>: no <i>ā</i> or <i>ab</i>, and money is not a person. A <b>tool</b> in the ablative, with no preposition, is the <b>ablative of means</b>." },
         { id: "c18-agent-7", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [S(n("Carmina", "nom", "carmen")), AB("ā"), T(n("puellīs", "agent", "puella")), P(pv("amantur", "amō", "(they) are loved"), ".")],
           translation: "The poems are loved <b>by the girls</b>.",
           options: opts(["agent", "dat", "means", "accomp"]), answer: "agent",
           whyNot: {
-            dat: "<b>-īs</b> can be dative, but a word after <i>ā</i> is always ablative.",
+            dat: "<b>-īs</b> can be dative or ablative plural. A word right after <i>ā</i> is always ablative.",
             means: "Means is a <b>thing</b>, with no preposition. Girls are people, and <i>ā</i> stands before them.",
             accomp: "Accompaniment needs <i>cum</i>. The girls do not go along with the poems: they love them."
           },
@@ -363,7 +364,7 @@
             { say: "<i>Amantur</i> ends in <b>-ntur</b>: the poems <b>are loved</b>. Who loves them: a tool, or people?", eliminates: "means" },
             { say: "The word before <i>puellīs</i> is <b>ā</b>, not <i>cum</i>. Nobody is keeping anyone company.", eliminates: "accomp" }
           ],
-          why: "<i>Amantur</i> is passive, and <b>ā</b> + people says who loves the poems." },
+          why: "<i>Amantur</i> ends in <b>-ntur</b>: passive. With a passive verb, <b>ā</b> or <b>ab</b> + a person tells by whom: the <b>ablative of personal agent</b>." },
         { id: "c18-agent-8", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [S(n("Discipulī", "nom", "discipulus")), T(n("librīs", "means", "liber")), A(n("bonīs", "abl", "bonus"), "librīs"), P(pv("iuvantur", "iuvō", "(they) are helped"), ".")],
           translation: "Students are helped <b>by good books</b>.",
@@ -377,7 +378,7 @@
             { say: "Is anything given <b>to</b> the books? No. They are what helps the students.", eliminates: "dat" },
             { say: "There is no <b>cum</b> in this sentence, so nobody goes along with anyone.", eliminates: "accomp" }
           ],
-          why: "Books are <b>things</b>, and there is no preposition: the <b>ablative of means</b>. What helps the students? Good books." },
+          why: "Look in front of <i>librīs</i>: no preposition, and books are not people. A <b>tool</b> in the ablative, with no preposition, is the <b>ablative of means</b>." },
         { id: "c18-agent-9", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [AB("Ab"), T(n("hostibus", "agent", "hostēs")), P(pv("superābimur", "superō", "we shall be overcome"), ".")],
           translation: "We shall be overcome <b>by the enemy</b>.",
@@ -385,27 +386,27 @@
           whyNot: {
             means: "Means is a <b>thing</b>, with no preposition. The enemy are people, after <i>Ab</i>.",
             accomp: "Accompaniment needs <i>cum</i>. The enemy would not keep us company: they would beat us.",
-            dat: "<b>-ibus</b> can be dative, but a word after <i>ab</i> is always ablative."
+            dat: "<b>-ibus</b> can be dative or ablative plural. A word right after <i>Ab</i> is always ablative."
           },
           clues: [
             { say: "<b>Ab</b> is the same word as <i>ā</i>: Latin uses <i>ab</i> before a vowel or <i>h</i>. The word after it is ablative.", eliminates: "dat" },
             { say: "<i>Superābimur</i> ends in <b>-bimur</b>: “we shall be overcome”. And there is no <i>cum</i>.", eliminates: "accomp" }
           ],
-          why: "<i>Superābimur</i> is passive, and <b>ab</b> + people says who will overcome us." },
+          why: "<i>Superābimur</i> ends in <b>-mur</b>: passive. With a passive verb, <b>ā</b> or <b>ab</b> + a person tells by whom: the <b>ablative of personal agent</b>." },
         { id: "c18-agent-10", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [S(n("Hostēs", "nom", "hostēs")), T(n("virtūte", "means", "virtūs")), A(n("nostrā", "abl", "noster"), "virtūte"), P(pv("superābuntur", "superō", "(they) will be overcome"), ".")],
           translation: "The enemy will be overcome <b>by our courage</b>.",
           options: opts(["means", "agent", "nom", "accomp"]), answer: "means",
           whyNot: {
             agent: "The agent is a <b>person</b> after <i>ā</i> or <i>ab</i>. Courage is a thing, with no preposition.",
-            nom: "The subject is <i>Hostēs</i>. <i>Virtūte</i> ends in <b>-e</b>: ablative singular.",
-            accomp: "Accompaniment needs <i>cum</i> and a person. Courage is not a companion."
+            nom: "The nominative is the subject, <i>Hostēs</i>. <i>Virtūte</i> is not <i>virtūs</i>: its <b>-e</b> is the ablative singular.",
+            accomp: "Accompaniment needs <i>cum</i> and a person. There is no <i>cum</i>, and courage is not a person."
           },
           clues: [
             { say: "<i>Superābuntur</i> is plural, “they will be overcome”, and its subject is <i>Hostēs</i>, the enemy.", eliminates: "nom" },
             { say: "Nothing stands in front of <i>virtūte</i>: no <b>ā</b>, no <b>ab</b>.", eliminates: "agent" }
           ],
-          why: "Courage is a <b>thing</b>, with no preposition: the <b>ablative of means</b>." }
+          why: "Look in front of <i>virtūte</i>: no <i>ā</i> or <i>ab</i>, and courage is not a person. A <b>tool</b> in the ablative, with no preposition, is the <b>ablative of means</b>." }
       ]
     },
     /* ============================ FILE 2 ============================ */
@@ -426,12 +427,12 @@
         { mood: "point", say: "<b>When? Within what time?</b> A <b>time</b> word with no preposition: the <b>ablative of time when or within which</b>.",
           lesson: { k: "time", words: [A(n("Paucīs", "abl", "paucī"), "hōrīs"), T(n("hōrīs", "time", "hōra")), n("urbem", "acc", "urbs"), P(v("vidēbimus", "videō", "we shall see"), ".")],
             translation: "<b>Within a few hours</b> we shall see the city." } },
-        { mood: "search", say: "Two of them use <i>cum</i>: is the word after it a <b>person</b> or a <b>way</b> of doing things? Two have no preposition: is the word a <b>tool</b> or a <b>time</b>?", show: "recap" }
+        { mood: "search", say: "Two of them use <i>cum</i>: is the word after it a <b>person</b> or a <b>way</b> of doing things? Two never take a preposition: is the word a <b>tool</b> or a <b>time</b>?", show: "recap" }
       ],
       recap: {
         kind: "questions",
         items: [
-          { k: "means", text: "By what? A thing, no preposition." },
+          { k: "means", text: "By what? A tool, no preposition." },
           { k: "accomp", text: "With whom? cum + a person." },
           { k: "manner", text: "How? cum + care or anger." },
           { k: "time", text: "When? A time word, no preposition." }
@@ -445,13 +446,13 @@
           whyNot: {
             manner: "Manner also uses <i>cum</i>, but with a <b>way</b> of doing things, like care. A brother is a person.",
             means: "Means is a <b>tool</b>, with no preposition. Here <i>Cum</i> stands in front.",
-            time: "A brother is not a time word like <i>hōra</i>. He tells who comes along."
+            time: "The time job is a time word like <i>hōra</i>, with no preposition. A brother is a person, after <i>Cum</i>."
           },
           clues: [
             { say: "There is a preposition: <b>Cum</b>, “with”. Means never has one.", eliminates: "means" },
             { say: "Is <i>frātre</i> a time word, like hour or year? No, a brother is a person.", eliminates: "time" }
           ],
-          why: "<i>Cum</i> + a <b>person</b>: with whom do I come? With my brother." },
+          why: "Read the word after <i>Cum</i>: a brother, a person. <i>Cum</i> + a person who goes along is the <b>ablative of accompaniment</b>: “with my brother”." },
         { id: "c18-uses-2", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Magister", "nom", "magister"), A(n("magnā", "abl", "magnus"), "cūrā"), CUM(), T(n("cūrā", "manner", "cūra")), P(v("recitat", "recitō", "recites"), ".")],
           translation: "The teacher recites <b>with great care</b>.",
@@ -465,21 +466,21 @@
             { say: "Is care a person who comes along? No. So this <i>cum</i> is not about company.", eliminates: "accomp" },
             { say: "There is a preposition, <b>cum</b>, so it cannot be means: means never has one.", eliminates: "means" }
           ],
-          why: "<i>Magnā cum cūrā</i> tells <b>how</b>: the <b>ablative of manner</b>. Note the order: adjective, <i>cum</i>, noun." },
+          why: "After <i>cum</i> comes <i>cūrā</i>, care: not a person but a way of doing things. That tells <b>how</b>: the <b>ablative of manner</b>." },
         { id: "c18-uses-3", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [A(n("Ūnā", "abl", "ūnus"), "hōrā"), T(n("hōrā", "time", "hōra")), n("urbem", "acc", "urbs"), P(v("vidēbimus", "videō", "we shall see"), ".")],
           translation: "<b>Within one hour</b> we shall see the city.",
           options: opts(["time", "means", "manner", "accomp"]), answer: "time",
           whyNot: {
             means: "Means is a <b>tool</b> you use. An hour is not a tool: it tells <b>within what time</b> we shall see the city.",
-            manner: "Manner tells <b>how</b>, usually with <i>cum</i>, as in <i>cum cūrā</i>. An hour tells <b>when</b>.",
+            manner: "Manner tells <b>how</b>, like <i>magnā cūrā</i>. <i>Ūnā hōrā</i> looks alike, but an hour tells <b>within what time</b>.",
             accomp: "Accompaniment needs <i>cum</i> and a <b>person</b>. There is no <i>cum</i> here, and an hour is not a companion."
           },
           clues: [
             { say: "There is no <b>cum</b> in this sentence, so nobody comes along.", eliminates: "accomp" },
             { say: "<i>Hōra</i> means “hour”. Is an hour a tool, or a stretch of time?", eliminates: "means" }
           ],
-          why: "<i>Hōrā</i> is a <b>time</b> word with no preposition: the <b>ablative of time within which</b>. Within one hour we shall see the city." },
+          why: "Ask what <i>hōrā</i> is: an hour, a <b>time</b> word. A time word in the ablative, with no preposition, is the <b>ablative of time when or within which</b>." },
         { id: "c18-uses-4", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Pater", "nom", "pater"), n("fīlium", "acc", "fīlius"), T(n("litterīs", "means", "litterae")), P(v("monet", "moneō", "warns"), ".")],
           translation: "The father warns his son <b>by letter</b>.",
@@ -493,7 +494,7 @@
             { say: "No <b>cum</b> anywhere: nobody goes along with anyone.", eliminates: "accomp" },
             { say: "<i>Litterae</i> in the plural means “a letter”, a message. Is a letter a time, like an hour or a year?", eliminates: "time" }
           ],
-          why: "A letter is the <b>tool</b> the father warns with, and there is no preposition: the <b>ablative of means</b>. (<i>Litterīs</i> is plural, but it means one letter.)" },
+          why: "Ask what the letter does: it is the thing the father warns with. A <b>tool</b> in the ablative, with no preposition, is the <b>ablative of means</b>." },
         { id: "c18-uses-5", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Caesar", "nom", "Caesar"), CUM(), T(n("cīvibus", "accomp", "cīvis")), P(v("venit", "veniō", "comes"), ".")],
           translation: "Caesar comes <b>with the citizens</b>.",
@@ -507,21 +508,21 @@
             { say: "Means never has a preposition, and here is <b>cum</b>.", eliminates: "means" },
             { say: "After <i>cum</i> comes <i>cīvibus</i>: people, not a way of doing things like care or anger.", eliminates: "manner" }
           ],
-          why: "<i>Cum</i> + people: with whom does Caesar come? With the citizens." },
+          why: "Read the word after <i>cum</i>: <i>cīvibus</i>, people. <i>Cum</i> + a person who goes along is the <b>ablative of accompaniment</b>." },
         { id: "c18-uses-6", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Rēx", "nom", "rēx"), n("verba", "acc", "verbum"), n("cōnsulis", "gen", "cōnsul"), CUM(), T(n("īrā", "manner", "īra")), P(v("audit", "audiō", "hears"), ".")],
           translation: "The king hears the consul’s words <b>with anger</b>.",
           options: opts(["manner", "accomp", "means", "time"]), answer: "manner",
           whyNot: {
             accomp: "Accompaniment is <i>cum</i> + a <b>person</b>. Anger is a feeling, not a companion: it tells <b>how</b> the king listens.",
-            means: "Means has <b>no</b> preposition, and here <i>cum</i> stands right before <i>īrā</i>. Anger is not the tool he hears with: he hears with his ears!",
+            means: "Means has <b>no</b> preposition, and here <i>cum</i> stands before <i>īrā</i>. He hears through his ears; anger tells <b>how</b>.",
             time: "Anger is not a time word. It tells <b>how</b> he hears, not when."
           },
           clues: [
             { say: "<i>Īra</i> means “anger”, a feeling. Is a feeling a person who comes along?", eliminates: "accomp" },
             { say: "No time word here: no hour, no year, no age.", eliminates: "time" }
           ],
-          why: "<i>Cum</i> + a feeling, <i>īrā</i>, tells <b>how</b> the king hears the words: the <b>ablative of manner</b>." },
+          why: "Read the word after <i>cum</i>: <i>īrā</i>, anger, a feeling, not a person. <i>Cum</i> + a feeling tells <b>how</b>: the <b>ablative of manner</b>." },
         { id: "c18-uses-7", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [A(n("Eō", "abl", "is"), "tempore"), T(n("tempore", "time", "tempus")), n("Cicerō", "nom", "Cicerō"), n("cōnsul", "nom", "cōnsul", { tag: "predicate nominative" }), P(v("erat", "sum", "was"), ".")],
           translation: "<b>At that time</b> Cicero was consul.",
@@ -535,49 +536,49 @@
             { say: "Is there a <b>cum</b>? No. So nobody comes along with Cicero.", eliminates: "accomp" },
             { say: "<i>Tempus, temporis</i> means “time”. Can a time be a tool?", eliminates: "means" }
           ],
-          why: "<i>Tempore</i> is a <b>time</b> word in the ablative, with no preposition: the <b>ablative of time when</b>. At that time Cicero was consul." },
+          why: "Ask what <i>tempore</i> is: “time”, a <b>time</b> word. A time word in the ablative, with no preposition, tells <b>when</b>: the <b>ablative of time when</b>." },
         { id: "c18-uses-8", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Animōs", "acc", "animus"), T(n("librīs", "means", "liber")), A(n("bonīs", "abl", "bonus"), "librīs"), P(v("alimus", "alō", "we nourish"), ".")],
           translation: "We nourish our minds <b>with good books</b>.",
           options: opts(["means", "manner", "accomp", "time"]), answer: "means",
           whyNot: {
             manner: "Manner is a <b>way</b> of doing things, like care. Books are <b>things</b> we use: tools.",
-            accomp: "Accompaniment needs <i>cum</i> and a <b>person</b>. Books are not people.",
+            accomp: "Accompaniment needs <i>cum</i> and a <b>person</b>. There is no <i>cum</i>, and books are not people.",
             time: "Books are not a time. They tell <b>with what</b> we nourish our minds."
           },
           clues: [
             { say: "No <b>cum</b> anywhere: nobody comes along.", eliminates: "accomp" },
             { say: "Is a book a time, like an hour or a year?", eliminates: "time" }
           ],
-          why: "Books are the <b>tool</b> we feed our minds with, with no preposition: the <b>ablative of means</b>." },
+          why: "Ask what the books do: they are the thing we feed our minds with. A <b>tool</b> in the ablative, with no preposition, is the <b>ablative of means</b>." },
         { id: "c18-uses-9", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [A(n("Prīmā", "abl", "prīmus"), "hōrā"), T(n("hōrā", "time", "hōra")), n("discipulī", "nom", "discipulus"), P(v("veniunt", "veniō", "(they) come"), ".")],
           translation: "<b>At the first hour</b> the students come.",
           options: opts(["time", "manner", "means", "accomp"]), answer: "time",
           whyNot: {
             manner: "Manner tells <b>how</b>: with care, with anger. <i>Prīmā hōrā</i> tells <b>when</b>.",
-            means: "The first hour is not a <b>tool</b>: it tells when.",
+            means: "Means is a <b>tool</b> you use. The first hour is a time, not a tool: it tells <b>when</b>.",
             accomp: "Accompaniment needs <i>cum</i> and a person. There is no <i>cum</i> here."
           },
           clues: [
             { say: "An adjective and no <i>cum</i>: that could look like manner. But is an hour a way of doing things, like care?", eliminates: "manner" },
             { say: "Nobody comes along <b>with</b> the students: there is no <i>cum</i>.", eliminates: "accomp" }
           ],
-          why: "<i>Prīmā hōrā</i> tells <b>when</b>: the <b>ablative of time when</b>. Roman hours began at sunrise." },
+          why: "<i>Hōrā</i> is a <b>time</b> word. In the ablative, with no preposition, a time word tells <b>when</b>: the <b>ablative of time when</b>. Roman hours began at sunrise." },
         { id: "c18-uses-10", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Discipulī", "nom", "discipulus"), A(n("magnō", "abl", "magnus"), "studiō"), T(n("studiō", "manner", "studium")), P(v("discunt", "discō", "(they) learn"), ".")],
           translation: "Students learn <b>with great eagerness</b>.",
           options: opts(["manner", "means", "accomp", "time"]), answer: "manner",
           whyNot: {
-            means: "Eagerness is not a tool you hold: it tells <b>how</b> they learn. With <i>magnō</i>, <i>cum</i> can drop out.",
-            accomp: "Accompaniment is <i>cum</i> + a <b>person</b>. Eagerness is a feeling, not a person.",
+            means: "Means is a <b>tool</b>. Eagerness is a feeling: it tells <b>how</b>. With <i>magnō</i>, <i>cum</i> can drop out.",
+            accomp: "Accompaniment is <i>cum</i> + a <b>person</b>. There is no <i>cum</i>, and eagerness is a feeling.",
             time: "Eagerness is not a time. It tells <b>how</b> they learn, not when."
           },
           clues: [
             { say: "<i>Studium</i> means “eagerness, zeal”. Is that a time?", eliminates: "time" },
             { say: "Nobody comes along: eagerness is a feeling, not a person.", eliminates: "accomp" }
           ],
-          why: "Eagerness tells <b>how</b> they learn: the <b>ablative of manner</b>. With an adjective, <i>cum</i> can drop out." }
+          why: "Ask what <i>studiō</i> is: eagerness, a feeling. It tells <b>how</b>: the <b>ablative of manner</b>. With an adjective, <i>cum</i> can drop out." }
       ]
     },
     /* ============================ FILE 3 ============================ */
@@ -585,7 +586,7 @@
       id: "c18-mixed", n: 3, title: "The Ablative Line-Up",
       blurb: "All five jobs at once. Check the verb, then the little word in front.",
       briefing: [
-        { mood: "wave", say: "Last file of chapter 18, detective. All five ablative jobs are on the loose: agent, means, accompaniment, manner and time." },
+        { mood: "wave", say: "Last file of chapter 18, detective. All five ablative jobs of this chapter are on the loose: agent, means, accompaniment, manner and time." },
         { mood: "think", say: "Use the method. Find the verb first: is it passive? Then look in front of the ablative: <b>ā</b>, <b>ab</b>, <b>cum</b>, or nothing at all? Some sentences hide two ablatives!", show: "recap" },
         { mood: "proud", say: "Close these and chapter 18 is yours. Let’s go!" }
       ],
@@ -613,13 +614,13 @@
             { say: "<i>Vocantur</i> ends in <b>-ntur</b>: the boys <b>are called</b>. The little word before <i>mātre</i> is <b>ā</b>, not <i>cum</i>.", eliminates: "accomp" },
             { say: "A mother is a person, not a time like an hour or a year.", eliminates: "time" }
           ],
-          why: "<i>Vocantur</i> is passive, and <b>ā</b> + a person says who calls them." },
+          why: "<i>Vocantur</i> ends in <b>-ntur</b>: passive. With a passive verb, <b>ā</b> or <b>ab</b> + a person tells by whom: the <b>ablative of personal agent</b>." },
         { id: "c18-mixed-2", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [CUM("Cum"), T(n("mātre", "accomp", "māter")), n("puerī", "nom", "puer"), P(v("veniunt", "veniō", "(they) come"), ".")],
           translation: "The boys come <b>with their mother</b>.",
           options: opts(["accomp", "agent", "manner", "means"]), answer: "accomp",
           whyNot: {
-            agent: "The agent needs a <b>passive</b> verb and <i>ā</i> or <i>ab</i>. <i>Veniunt</i> is active.",
+            agent: "The agent needs a <b>passive</b> verb and <i>ā</i> or <i>ab</i>. <i>Veniunt</i> is active, and the word in front is <i>Cum</i>.",
             manner: "Manner is <i>cum</i> + a <b>way</b> of doing things, like care. A mother is a person.",
             means: "Means has <b>no</b> preposition, and here <i>Cum</i> stands in front."
           },
@@ -627,13 +628,13 @@
             { say: "<i>Veniunt</i>, “they come”, is active: the boys do the coming. And there is no <i>ā</i> or <i>ab</i>.", eliminates: "agent" },
             { say: "Means never has a preposition, and this sentence starts with <b>Cum</b>.", eliminates: "means" }
           ],
-          why: "<i>Cum</i> + a person: with whom do the boys come? With their mother." },
+          why: "A mother is a person, but the word in front is <i>Cum</i>, not <i>ā</i>. <i>Cum</i> + a person who goes along is the <b>ablative of accompaniment</b>." },
         { id: "c18-mixed-3", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [S(n("Carmina", "nom", "carmen")), A(n("magnā", "abl", "magnus"), "laude"), CUM(), T(n("laude", "manner", "laus")), P(pv("recitantur", "recitō", "(they) are recited"), ".")],
           translation: "Poems are recited <b>with great praise</b>.",
           options: opts(["manner", "agent", "means", "accomp"]), answer: "manner",
           whyNot: {
-            agent: "The verb is passive, but the agent is <i>ā</i> or <i>ab</i> + a person. Praise is not a person.",
+            agent: "The verb is passive, but the agent is <i>ā</i> or <i>ab</i> + a person. Here it is <i>cum</i>, and praise is not a person.",
             means: "Means has <b>no</b> preposition, and here <i>cum</i> stands right before <i>laude</i>.",
             accomp: "Accompaniment is <i>cum</i> + a <b>person</b>. Praise is not a person who comes along."
           },
@@ -641,7 +642,7 @@
             { say: "There is a <b>cum</b>, so it cannot be means: means never has one.", eliminates: "means" },
             { say: "<i>Laus</i> means “praise”. Is praise a person who could keep someone company?", eliminates: "accomp" }
           ],
-          why: "<i>Magnā cum laude</i>, “with great praise”, tells <b>how</b>: the <b>ablative of manner</b>. Some diplomas still say it!" },
+          why: "After <i>cum</i> comes <i>laude</i>, praise, not a person: it tells <b>how</b> the poems are recited, the <b>ablative of manner</b>. Some diplomas still say it!" },
         { id: "c18-mixed-4", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [A(n("Paucīs", "abl", "paucī"), "annīs"), T(n("annīs", "time", "annus")), P(pv("laudāberis", "laudō", "you will be praised"), ".")],
           translation: "<b>In a few years</b> you will be praised.",
@@ -649,27 +650,27 @@
           whyNot: {
             means: "Years are not a <b>tool</b>: they tell <b>within what time</b> it will happen.",
             agent: "The agent is <i>ā</i> or <i>ab</i> + a person. <i>Annīs</i> has no preposition, and years are not people.",
-            manner: "Manner tells <b>how</b>, with a word like care. Years tell <b>when</b>."
+            manner: "Manner tells <b>how</b>, like <i>magnā cūrā</i>. <i>Paucīs annīs</i> looks alike, but years tell <b>when</b>."
           },
           clues: [
             { say: "There is no <b>ā</b> or <b>ab</b> here, and years are not people.", eliminates: "agent" },
             { say: "<i>Annus</i> means “year”. Is a year a tool?", eliminates: "means" }
           ],
-          why: "<i>Paucīs annīs</i>, “within a few years”, is a <b>time</b> phrase with no preposition: <b>time within which</b>." },
+          why: "Ask what <i>annīs</i> is: years, a <b>time</b> word. A time word in the ablative, with no preposition, is the <b>ablative of time when or within which</b>." },
         { id: "c18-mixed-5", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Rēgīna", "nom", "rēgīna"), n("cīvēs", "acc", "cīvis"), T(n("dōnīs", "means", "dōnum")), P(v("iuvat", "iuvō", "helps"), ".")],
           translation: "The queen helps the citizens <b>with gifts</b>.",
           options: opts(["means", "accomp", "agent", "time"]), answer: "means",
           whyNot: {
             accomp: "Accompaniment needs <i>cum</i> and a <b>person</b>. Gifts are things, and there is no <i>cum</i>.",
-            agent: "The agent needs a <b>passive</b> verb and <i>ā</i> or <i>ab</i> + a person. <i>Iuvat</i> is active: the queen does the helping herself.",
+            agent: "The agent needs a <b>passive</b> verb and <i>ā</i> or <i>ab</i> + a person. <i>Iuvat</i> is active: the queen helps.",
             time: "Gifts are not a time. They tell <b>with what</b> the queen helps."
           },
           clues: [
             { say: "<i>Iuvat</i>, “helps”, is active, and the queen is its subject. No passive verb, no agent.", eliminates: "agent" },
             { say: "There is no <b>cum</b>, so nobody goes along with anyone.", eliminates: "accomp" }
           ],
-          why: "Gifts are <b>things</b> the queen helps with, and there is no preposition: the <b>ablative of means</b>." },
+          why: "Ask what the gifts do: they are the thing the queen helps with. A <b>tool</b> in the ablative, with no preposition, is the <b>ablative of means</b>." },
         { id: "c18-mixed-6", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Māter", "nom", "māter"), CUM(), T(n("amōre", "manner", "amor")), n("fīliam", "acc", "fīlia"), P(v("monet", "moneō", "advises"), ".")],
           translation: "The mother advises her daughter <b>with love</b>.",
@@ -683,13 +684,13 @@
             { say: "<i>Monet</i>, “advises”, is active: the mother does it herself. No agent.", eliminates: "agent" },
             { say: "<i>Amor</i> means “love”, a feeling. Is a feeling a person who comes along?", eliminates: "accomp" }
           ],
-          why: "<i>Cum</i> + a feeling, <i>amōre</i>, tells <b>how</b> the mother advises: the <b>ablative of manner</b>." },
+          why: "Read the word after <i>cum</i>: <i>amōre</i>, love, a feeling, not a person. <i>Cum</i> + a feeling tells <b>how</b>: the <b>ablative of manner</b>." },
         { id: "c18-mixed-7", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [S(n("Philosophia", "nom", "philosophia")), AB("ā"), T(n("Cicerōne", "agent", "Cicerō")), P(pv("amātur", "amō", "is loved"), ".")],
           translation: "Philosophy is loved <b>by Cicero</b>.",
           options: opts(["agent", "time", "means", "accomp"]), answer: "agent",
           whyNot: {
-            time: "Cicero is a person, not a time. And <i>ā</i> stands before him.",
+            time: "The time job is a time word with no preposition. Cicero is a person, and <i>ā</i> stands before him.",
             means: "Means is a <b>thing</b>, with no preposition. Cicero is a person, after <i>ā</i>.",
             accomp: "Accompaniment needs <i>cum</i>. Cicero does not go along with philosophy: he loves it."
           },
@@ -697,7 +698,7 @@
             { say: "Is Cicero a time, like an hour or a year? No, he is a person.", eliminates: "time" },
             { say: "<i>Amātur</i> ends in <b>-tur</b>: passive. The word before <i>Cicerōne</i> is <b>ā</b>, not <i>cum</i>.", eliminates: "accomp" }
           ],
-          why: "<i>Amātur</i> is passive, and <b>ā</b> + a person says who loves philosophy." },
+          why: "<i>Amātur</i> ends in <b>-tur</b>: passive. With a passive verb, <b>ā</b> or <b>ab</b> + a person tells by whom: the <b>ablative of personal agent</b>." },
         { id: "c18-mixed-8", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [AB("Ab"), n("amīcīs", "agent", "amīcus"), T(n("pecūniā", "means", "pecūnia")), P(pv("iuvor", "iuvō", "I am helped"), ".")],
           translation: "I am helped by friends <b>with money</b>.",
@@ -711,7 +712,7 @@
             { say: "Who helps me? <i>Ab amīcīs</i>, “by friends”. That job is taken.", eliminates: "agent" },
             { say: "<i>Pecūnia</i> means “money”. Is money a time, like an hour or a year?", eliminates: "time" }
           ],
-          why: "People get <i>ā</i> or <i>ab</i>; things do not. <i>Ab amīcīs</i> is the agent, and <b>pecūniā</b> is the <b>ablative of means</b>." }
+          why: "Ask which word is a person: <i>Ab amīcīs</i>, with the passive <i>iuvor</i>, is the agent. <b>Pecūniā</b> is a tool with no preposition: the <b>ablative of means</b>." }
       ]
     }
   ];

@@ -56,6 +56,7 @@
  * A question's chart (c10-impf-10, c10-fin-8, c10-fin-9): the shape of the Every verb file's chart questions
  * (js/verbdrill.js), as in js/units/ch08.js: one row empty (gap: true), and its form is the right card. The
  * wrong cards are forms outside the chart, as the drill's are.
+ * (2.13.4) The alibis (whyNot) and case notes (why) teach the step and the rule, not the answer alone.
  */
 (function (root) {
   "use strict";
@@ -175,15 +176,15 @@
           prompt: "Which verb is in the <b>fourth</b> family, like <i>audiō, audīre</i>?",
           options: forms(["veniō, venīre", "capiō, capere", "moneō, monēre", "vīvō, vīvere"]), answer: "veniō, venīre",
           whyNot: {
-            "capiō, capere": "<i>Capiō</i> ends in <b>-iō</b> like <i>audiō</i>, but <i>capere</i> has a short e: the third family.",
-            "moneō, monēre": "<i>Monēre</i> has a long <b>ē</b>: the second family.",
-            "vīvō, vīvere": "<i>Vīvere</i> has a short e: the third family, like <i>agere</i>."
+            "capiō, capere": "<i>Capiō</i> ends in <b>-iō</b> like <i>audiō</i>, but the infinitive decides: <i>capere</i> has a short e, the third family.",
+            "moneō, monēre": "<i>Monēre</i> has a long <b>ē</b>: the second family. The fourth family’s infinitive has a long ī: <b>-īre</b>.",
+            "vīvō, vīvere": "<i>Vīvere</i> has a short e: the third family, like <i>agere</i>. The fourth family has <b>-īre</b>, like <i>audīre</i>."
           },
           clues: [
             { say: "Look at the infinitive: <i>capiō</i> ends in <b>-iō</b> too, but <i>capere</i> has <b>-ere</b>.", eliminates: "capiō, capere" },
             { say: "<b>-ēre</b>, with a long ē, is the second family.", eliminates: "moneō, monēre" }
           ],
-          why: "<i>Venīre</i> ends in <b>-īre</b>, with a long ī, as <i>audīre</i> does: the fourth family. <i>Capere</i> and <i>vīvere</i> are third family; <i>monēre</i> is second." },
+          why: "Look at the infinitive, not the first part. <b>-īre</b>, with a long ī, is the fourth family: <i>venīre</i>, like <i>audīre</i>. So <b>veniō, venīre</b>." },
         { id: "c10-pres-2", type: "choice", shuffle: false,
           prompt: "<i>audiō, audīre</i>: take <b>-re</b> off the infinitive. What is the stem?",
           options: forms(["aud-", "audī-", "audīr-", "audiō-"]), answer: "audī-",
@@ -201,44 +202,44 @@
           prompt: "Which form means “they hear”?",
           options: forms(["audiunt", "audient", "audit", "audītis"]), answer: "audiunt",
           whyNot: {
-            "audient": "<i>Audient</i> has an <b>e</b> before <b>-nt</b>: the future, “they will hear”.",
-            "audit": "<i>Audit</i> is “he / she / it hears”: one person.",
-            "audītis": "<i>Audītis</i> is “you (pl.) hear”: <b>-tis</b>."
+            "audient": "<i>Audient</i> has an <b>e</b> before <b>-nt</b>: the future, “they will hear”. “They hear” is now.",
+            "audit": "<i>Audit</i> ends in <b>-t</b>: “he / she / it hears”, one person. “They” takes <b>-nt</b>.",
+            "audītis": "<i>Audītis</i> ends in <b>-tis</b>: “you (pl.) hear”. “They” takes <b>-nt</b>."
           },
           clues: [
-            { say: "In the present, “they” has <b>-iunt</b>: a u before <b>-nt</b>.", eliminates: "audient" },
+            { say: "In <i>audiō</i>’s present, “they” has <b>-iunt</b>: a u before <b>-nt</b>.", eliminates: "audient" },
             { say: "<b>-nt</b> means “they”.", eliminates: "audit" }
           ],
-          why: "The fourth family has <b>-iunt</b> in the present: <b>audiunt</b>, “they hear”. With an <b>e</b>, <i>audient</i>, it is the future, “they will hear”." },
+          why: "“They” takes <b>-nt</b>. In the present of the fourth family a <b>u</b> comes before it: <b>audiunt</b>, “they hear”. With an e, <i>audient</i>, it is the future." },
         { id: "c10-pres-4", type: "sentence", shuffle: true, prompt: FORM_PROMPT,
           words: [HODIE(true), AD(), n("agrum", "acc", "ager", { tag: "after ad" }), P(VT("venīmus", "veniō", "come", "present"), ".")],
           translation: "Today <b>we are coming</b> to the field.",
           options: cells([["pres.1p", "we come, are coming"], ["fut.1p", "we will come"], ["impf.1p", "we were coming"], ["pres.3p", "they come, are coming"]]), answer: "pres.1p",
           whyNot: {
-            "fut.1p": "The future would be <i>veniēmus</i>, with <b>-iē-</b>.",
-            "impf.1p": "The imperfect would be <i>veniēbāmus</i>, with <b>-iēbā-</b>.",
-            "pres.3p": "“They” would be <i>veniunt</i>, with <b>-nt</b>."
+            "fut.1p": "The future would be <i>veniēmus</i>, with <b>-iē-</b>. <i>Venīmus</i> has a long ī and no e.",
+            "impf.1p": "The imperfect would be <i>veniēbāmus</i>, with <b>-iēbā-</b>. <i>Venīmus</i> has no <b>-bā-</b>.",
+            "pres.3p": "“They” would be <i>veniunt</i>, with <b>-nt</b>. <i>Venīmus</i> ends in <b>-mus</b>: “we”."
           },
           clues: [
             { say: "A long <b>ī</b> right before <b>-mus</b>: the present.", eliminates: "fut.1p" },
             { say: "<b>-mus</b> means “we”.", eliminates: "pres.3p" }
           ],
-          why: "<i>venī-</i> + <b>-mus</b>: <b>venīmus</b>, “we come, we are coming”, the present. The long ī of <i>venīre</i> stays." },
+          why: "Read the end: <b>-mus</b> is “we”. Before it the long ī of <i>venīre</i>, with no e and no <b>-bā-</b>: the present, <b>venīmus</b>, “we come”." },
         { id: "c10-pres-5", type: "choice", shuffle: true, gap: true,
           prompt: "“The boy <u>hears</u> the teacher.”" + GAP_PROMPT,
           words: [n("Puer", "nom", "puer"), n("magistrum", "acc", "magister"), T(P(v("audit", "audiō", "hears"), "."))],
           translation: "The boy <b>hears</b> the teacher.",
           options: forms(["audit", "audiet", "audiunt", "audīs"]), answer: "audit",
           whyNot: {
-            "audiet": "<i>Audiet</i> has an <b>e</b> before <b>-t</b>: the future, “he / she / it will hear”.",
-            "audiunt": "<i>Audiunt</i> is “they hear”. One boy: <b>-t</b>.",
-            "audīs": "<i>Audīs</i> is “you (sg.) hear”. The boy is “he”: <b>-t</b>."
+            "audiet": "<i>Audiet</i> has an <b>e</b> before <b>-t</b>: the future, “he / she / it will hear”. “Hears” is now.",
+            "audiunt": "<i>Audiunt</i> ends in <b>-nt</b>: “they hear”. <i>Puer</i> is one boy, so <b>-t</b>.",
+            "audīs": "<i>Audīs</i> ends in <b>-s</b>: “you (sg.) hear”. No one is spoken to: the boy is “he”, so <b>-t</b>."
           },
           clues: [
-            { say: "“Hears” is the present: no <b>e</b> before <b>-t</b>.", eliminates: "audiet" },
+            { say: "“Hears” is the present: here no <b>e</b> before <b>-t</b>.", eliminates: "audiet" },
             { say: "One boy: <b>-t</b>.", eliminates: "audiunt" }
           ],
-          why: "“Hears” is the present: <b>audit</b>. Its i is short before the final <b>-t</b>. With an e, <i>audiet</i>, it would be the future." },
+          why: "Ask who hears: <i>Puer</i>, one boy, and “he / she / it” ends in <b>-t</b>. “Hears” is now, and <i>audiō</i>’s present has no e before it: <b>audit</b>." },
         { id: "c10-pres-6", type: "choice", shuffle: true, gap: true,
           prompt: "“<u>Listen (sg.)</u>, my son!”" + GAP_PROMPT,
           words: [T(P(v("Audī", "audiō", "listen!"), ",")), A(n("mī", "voc", "meus"), "fīlī"), P(n("fīlī", "voc", "fīlius"), "!")],
@@ -247,13 +248,13 @@
           whyNot: {
             "audīte": "<i>Audīte</i> is an order to more than one person. “Listen (sg.)” speaks to one.",
             "audīs": "<i>Audīs</i> is a statement, “you (sg.) hear”. An order has no <b>-s</b>.",
-            "audīre": "<i>Audīre</i> is the infinitive, “to hear”. An order is not “to”."
+            "audīre": "<i>Audīre</i> is the infinitive, “to hear”. Here the son is told what to do: that is an order."
           },
           clues: [
             { say: "One person: the singular order.", eliminates: "audīte" },
             { say: "An order has no <b>-s</b> at the end.", eliminates: "audīs" }
           ],
-          why: "The order to one person is the stem alone: <b>audī</b>, with its long ī. To more than one: <i>audīte</i>. <i>Mī fīlī</i> is the vocative: the son is spoken to." },
+          why: "Count who is told: one son, <i>mī fīlī</i>. In the fourth family the order to one person is the stem alone: <b>audī</b>, with its long ī. To more: <i>audīte</i>." },
         { id: "c10-pres-7", type: "choice", shuffle: true, gap: true,
           prompt: "“<u>Come (pl.)</u> to the gate, friends!”" + GAP_PROMPT,
           words: [T(v("Venīte", "veniō", "come!")), AD(), P(n("portam", "acc", "porta", { tag: "after ad" }), ","), P(n("amīcī", "voc", "amīcus"), "!")],
@@ -262,13 +263,13 @@
           whyNot: {
             "venītis": "<i>Venītis</i> is a statement, “you (pl.) come”. The order to more than one ends in <b>-te</b>.",
             "venī": "<i>Venī</i> is an order to one person. The friends are many.",
-            "venīre": "<i>Venīre</i> is the infinitive, “to come”."
+            "venīre": "<i>Venīre</i> is the infinitive, “to come”. Here the friends are told what to do: that is an order."
           },
           clues: [
             { say: "<b>-te</b>: an order to more than one. <b>-tis</b> is a statement.", eliminates: "venītis" },
             { say: "<i>Amīcī</i>: many friends.", eliminates: "venī" }
           ],
-          why: "An order to more than one person: <i>venī-</i> + <b>-te</b>, <b>venīte</b>. <i>Venītis</i>, “you (pl.) come”, only says what they do." },
+          why: "Count who is told: <i>amīcī</i>, many friends. In the fourth family an order to more than one is the stem + <b>-te</b>: <b>venīte</b>. <i>Venītis</i> only says what they do." },
         { id: "c10-pres-8", type: "choice", shuffle: true, gap: true,
           prompt: "“We ought <u>to hear</u> the truth.”" + GAP_PROMPT,
           words: [n("Vēritātem", "acc", "vēritās"), T(INF("audīre", "audiō", "to hear")), P(v("dēbēmus", "dēbeō", "we ought"), ".")],
@@ -276,8 +277,8 @@
           options: forms(["audīre", "audīmus", "audī", "audīte"]), answer: "audīre",
           whyNot: {
             "audīmus": "<i>Audīmus</i> is “we hear”. <i>Dēbēmus</i> already says “we”: it needs an infinitive.",
-            "audī": "<i>Audī</i> is an order to one person, “listen!”.",
-            "audīte": "<i>Audīte</i> is an order to more than one, “listen!”."
+            "audī": "<i>Audī</i> is an order to one person, “listen!”. After <i>dēbēmus</i> comes the infinitive, “to hear”.",
+            "audīte": "<i>Audīte</i> is an order to more than one, “listen!”. After <i>dēbēmus</i> comes the infinitive, “to hear”."
           },
           clues: [
             { say: "After <i>dēbēmus</i> comes the infinitive, “to …”.", eliminates: "audīmus" },
@@ -290,30 +291,30 @@
           translation: "You <b>find</b> the money in the field.",
           options: forms(["invenīs", "invenītis", "invenit", "inveniēs"]), answer: "invenīs",
           whyNot: {
-            "invenītis": "<i>Invenītis</i> is “you (pl.) find”: <b>-tis</b> is more than one.",
-            "invenit": "<i>Invenit</i> is “he / she / it finds”: <b>-t</b>.",
-            "inveniēs": "<i>Inveniēs</i> has <b>-iē-</b>: the future, “you (sg.) will find”."
+            "invenītis": "<i>Invenītis</i> ends in <b>-tis</b>: “you (pl.) find”. The prompt says “you (sg.)”: one person, a lone <b>-s</b>.",
+            "invenit": "<i>Invenit</i> ends in <b>-t</b>: “he / she / it finds”. Here one person is spoken to, “you (sg.)”: <b>-s</b>.",
+            "inveniēs": "<i>Inveniēs</i> has <b>-iē-</b> and no <b>-bā-</b>: the future, “you (sg.) will find”. “Find” is now."
           },
           clues: [
             { say: "“You (sg.)”: a lone <b>-s</b>.", eliminates: "invenītis" },
             { say: "“Find” is now: a long <b>ī</b> before <b>-s</b>, not <b>-iē-</b>.", eliminates: "inveniēs" }
           ],
-          why: "<i>invenī-</i> + <b>-s</b>: <b>invenīs</b>, “you (sg.) find”. The long ī stays; <i>inveniēs</i>, with <b>-iē-</b>, is “you will find”." },
+          why: "Ask who finds: “you (sg.)”, a lone <b>-s</b>. “Find” is now, so <b>-s</b> goes on the stem with its long ī: <i>invenī-</i> + <b>-s</b>, <b>invenīs</b>." },
         { id: "c10-pres-10", type: "choice", shuffle: true, gap: true,
           prompt: "“You (pl.) <u>hear</u> the good poet.”" + GAP_PROMPT,
           words: [n("Poētam", "acc", "poēta"), A(n("bonum", "acc", "bonus"), "poētam"), T(P(v("audītis", "audiō", "you (pl.) hear"), "."))],
           translation: "You <b>hear</b> the good poet.",
           options: forms(["audītis", "audīs", "audīte", "audiētis"]), answer: "audītis",
           whyNot: {
-            "audīs": "<i>Audīs</i> is “you (sg.) hear”: one person.",
-            "audīte": "<i>Audīte</i> is an order, “listen (pl.)!”. A statement ends in <b>-tis</b>.",
-            "audiētis": "<i>Audiētis</i> has <b>-iē-</b>: the future, “you (pl.) will hear”."
+            "audīs": "<i>Audīs</i> ends in a lone <b>-s</b>: “you (sg.) hear”. The prompt says “you (pl.)”: <b>-tis</b>.",
+            "audīte": "<i>Audīte</i> is an order, “listen (pl.)!”. The sentence only says what you (pl.) do, so <b>-tis</b>.",
+            "audiētis": "<i>Audiētis</i> has <b>-iē-</b> and no <b>-bā-</b>: the future, “you (pl.) will hear”. “Hear” is now."
           },
           clues: [
             { say: "A statement to more than one ends in <b>-tis</b>; <b>-te</b> is an order.", eliminates: "audīte" },
             { say: "“Hear” is now: no <b>-iē-</b>.", eliminates: "audiētis" }
           ],
-          why: "<i>audī-</i> + <b>-tis</b>: <b>audītis</b>, “you (pl.) hear”, with the long ī. The order is <i>audīte</i>; the future is <i>audiētis</i>." }
+          why: "Find who: “you (pl.)”, and its ending is <b>-tis</b>. “Hear” is now: <i>audī-</i> + <b>-tis</b>, <b>audītis</b>, with the long ī. The order is <i>audīte</i>." }
       ]
     },
 
@@ -347,55 +348,55 @@
           whyNot: {
             "audiō, audīre": "<i>Audīre</i> has a long <b>ī</b>: the fourth family. The -iō verbs of the third have <b>-ere</b>.",
             "dīcō, dīcere": "<i>Dīcere</i> is third family, but <i>dīcō</i> has no i before the <b>-ō</b>: it goes like <i>agō</i>.",
-            "veniō, venīre": "<i>Venīre</i> has a long <b>ī</b>: the fourth family, like <i>audīre</i>."
+            "veniō, venīre": "<i>Veniō</i> ends in <b>-iō</b> too, but <i>venīre</i> has a long <b>ī</b>: the fourth family, like <i>audīre</i>."
           },
           clues: [
             { say: "The infinitive must have a short <b>-ere</b>.", eliminates: "audiō, audīre" },
             { say: "The first part must end in <b>-iō</b>.", eliminates: "dīcō, dīcere" }
           ],
-          why: "<i>Faciō, facere</i>: <b>-iō</b> in the first part, a short <b>-ere</b> in the second. That is an -iō verb of the third family, like <i>capiō, capere</i>." },
+          why: "Look at both parts: <b>-iō</b> in the first and a short <b>-ere</b> in the second make an -iō verb of the third family. <b>Faciō, facere</b> has both, like <i>capiō, capere</i>." },
         { id: "c10-io-2", type: "choice", shuffle: true,
           prompt: "Which form means “they take”?",
           options: forms(["capiunt", "capient", "capit", "capitis"]), answer: "capiunt",
           whyNot: {
-            "capient": "<i>Capient</i> has an <b>e</b> before <b>-nt</b>: the future, “they will take”.",
-            "capit": "<i>Capit</i> is “he / she / it takes”: one person.",
-            "capitis": "<i>Capitis</i> is “you (pl.) take”: <b>-tis</b>."
+            "capient": "<i>Capient</i> has an <b>e</b> before <b>-nt</b>: the future, “they will take”. “They take” is now.",
+            "capit": "<i>Capit</i> ends in <b>-t</b>: “he / she / it takes”, one person. “They” has <b>-nt</b>.",
+            "capitis": "<i>Capitis</i> ends in <b>-tis</b>: “you (pl.) take”. “They” has <b>-nt</b>."
           },
           clues: [
-            { say: "In the present, “they” has <b>-iunt</b>.", eliminates: "capient" },
+            { say: "In <i>capiō</i>’s present, “they” has <b>-iunt</b>.", eliminates: "capient" },
             { say: "<b>-nt</b> means “they”.", eliminates: "capit" }
           ],
-          why: "<b>capiunt</b>, “they take”: like <i>audiunt</i>, with <b>-iunt</b>. The future, <i>capient</i>, has an e." },
+          why: "“They” has <b>-nt</b>. In the present an -iō verb of the third family keeps its i and puts a <b>u</b> before it, like <i>audiunt</i>: <b>capiunt</b>." },
         { id: "c10-io-3", type: "sentence", shuffle: true, prompt: FORM_PROMPT,
           words: [n("Perīculum", "acc", "perīculum"), A(n("magnum", "acc", "magnus"), "perīculum"), P(VT("fugitis", "fugiō", "flee", "present"), ".")],
           translation: "<b>You are fleeing</b> a great danger.",
           options: cells([["pres.2p", "you (pl.) flee"], ["fut.2p", "you (pl.) will flee"], ["pres.2s", "you (sg.) flee"], ["impf.2p", "you (pl.) were fleeing"]]), answer: "pres.2p",
           whyNot: {
-            "fut.2p": "The future would be <i>fugiētis</i>, with <b>-iē-</b>.",
-            "pres.2s": "One person would be <i>fugis</i>, with a lone <b>-s</b>.",
-            "impf.2p": "The imperfect would be <i>fugiēbātis</i>, with <b>-iēbā-</b>."
+            "fut.2p": "The future would be <i>fugiētis</i>, with <b>-iē-</b>. <i>Fugitis</i> has a short i and no e.",
+            "pres.2s": "One person would be <i>fugis</i>, with a lone <b>-s</b>. <i>Fugitis</i> ends in <b>-tis</b>: more than one.",
+            "impf.2p": "The imperfect would be <i>fugiēbātis</i>, with <b>-iēbā-</b>. <i>Fugitis</i> has no <b>-bā-</b>."
           },
           clues: [
             { say: "No <b>-iē-</b> after <i>fug-</i>: the present.", eliminates: "fut.2p" },
             { say: "<b>-tis</b>: more than one, “you (pl.)”.", eliminates: "pres.2s" }
           ],
-          why: "<i>fug-</i> + <b>-itis</b>: <b>fugitis</b>, “you (pl.) flee, are fleeing”. A short i, as in <i>agitis</i>: <i>fugiō</i> is third family." },
+          why: "Read the end: <b>-tis</b>, “you (pl.)”. Before it a short i, no e, no <b>-bā-</b>: the present, <b>fugitis</b>, “you (pl.) flee”, like <i>agitis</i>." },
         { id: "c10-io-4", type: "choice", shuffle: true, gap: true,
           prompt: "“The farmer <u>takes</u> the money.”" + GAP_PROMPT,
           words: [n("Agricola", "nom", "agricola"), n("pecūniam", "acc", "pecūnia"), T(P(v("capit", "capiō", "takes"), "."))],
           translation: "The farmer <b>takes</b> the money.",
           options: forms(["capit", "capiet", "capiunt", "capis"]), answer: "capit",
           whyNot: {
-            "capiet": "<i>Capiet</i> has an <b>e</b> before <b>-t</b>: the future, “he / she / it will take”.",
-            "capiunt": "<i>Capiunt</i> is “they take”. One farmer: <b>-t</b>.",
-            "capis": "<i>Capis</i> is “you (sg.) take”. The farmer is “he”: <b>-t</b>."
+            "capiet": "<i>Capiet</i> has an <b>e</b> before <b>-t</b>: the future, “he / she / it will take”. “Takes” is now.",
+            "capiunt": "<i>Capiunt</i> ends in <b>-nt</b>: “they take”. <i>Agricola</i> is one farmer, so <b>-t</b>.",
+            "capis": "<i>Capis</i> ends in <b>-s</b>: “you (sg.) take”. No one is spoken to: the farmer is “he”, so <b>-t</b>."
           },
           clues: [
-            { say: "“Takes” is now: no <b>e</b> before <b>-t</b>.", eliminates: "capiet" },
+            { say: "“Takes” is the present: here no <b>e</b> before <b>-t</b>.", eliminates: "capiet" },
             { say: "One farmer: <b>-t</b>.", eliminates: "capiunt" }
           ],
-          why: "“Takes” is the present: <b>capit</b>, like <i>agit</i>. With an e, <i>capiet</i>, it would be “will take”." },
+          why: "Ask who takes: <i>Agricola</i>, one farmer, and “he / she / it” ends in <b>-t</b>. “Takes” is now: <b>capit</b>, with a short i like <i>agit</i>." },
         { id: "c10-io-5", type: "choice", shuffle: true, gap: true,
           prompt: "“<u>Take (sg.)</u> the book, boy!”" + GAP_PROMPT,
           words: [T(v("Cape", "capiō", "take!")), P(n("librum", "acc", "liber"), ","), P(n("puer", "voc", "puer"), "!")],
@@ -404,13 +405,13 @@
           whyNot: {
             "capite": "<i>Capite</i> is an order to more than one person. One boy is told.",
             "capis": "<i>Capis</i> is a statement, “you (sg.) take”. An order has no <b>-s</b>.",
-            "capere": "<i>Capere</i> is the infinitive, “to take”."
+            "capere": "<i>Capere</i> is the infinitive, “to take”. Here the boy is told what to do: that is an order."
           },
           clues: [
             { say: "<i>Puer</i>: one boy, the singular order.", eliminates: "capite" },
             { say: "An order has no <b>-s</b> at the end.", eliminates: "capis" }
           ],
-          why: "<i>Capiō</i> goes like <i>agō</i> here: <b>cape</b>, like <i>age</i>. Not like <i>audī</i>: the infinitive is <i>capere</i>, with a short e." },
+          why: "Look at the infinitive: <i>capere</i>, with a short e, the third family. Its order to one person goes like <i>age</i>: <b>cape</b>, not like <i>audī</i>." },
         { id: "c10-io-6", type: "choice", shuffle: true, gap: true,
           prompt: "“<u>Do (sg.)</u> your duty, friend!”" + GAP_PROMPT,
           words: [T(v("Fac", "faciō", "do!")), P(n("officium", "acc", "officium"), ","), P(n("amīce", "voc", "amīcus"), "!")],
@@ -419,13 +420,13 @@
           whyNot: {
             "facite": "<i>Facite</i> is an order to more than one person. One friend is told.",
             "facis": "<i>Facis</i> is a statement, “you (sg.) do”. An order has no <b>-s</b>.",
-            "facere": "<i>Facere</i> is the infinitive, “to do”."
+            "facere": "<i>Facere</i> is the infinitive, “to do”. Here the friend is told what to do: that is an order."
           },
           clues: [
             { say: "<i>Amīce</i>: one friend, the singular order.", eliminates: "facite" },
             { say: "An order is not a statement: no <b>-s</b>.", eliminates: "facis" }
           ],
-          why: "<b>Fac</b> is one of the short orders, with no e at the end, like <i>dūc</i> and <i>dīc</i>. To more than one: <i>facite</i>." },
+          why: "Count who is told: <i>amīce</i>, one friend. <i>Faciō</i> has a short order to one person, with no e: <b>fac</b>, like <i>dīc</i> and <i>dūc</i>. To more: <i>facite</i>." },
         { id: "c10-io-7", type: "choice", shuffle: true, gap: true,
           prompt: "“<u>Tell (sg.)</u> the truth!”" + GAP_PROMPT,
           words: [T(v("Dīc", "dīcō", "tell!")), P(n("vēritātem", "acc", "vēritās"), "!")],
@@ -434,43 +435,43 @@
           whyNot: {
             "dīcite": "<i>Dīcite</i> is an order to more than one person. “Tell (sg.)” speaks to one.",
             "dīcis": "<i>Dīcis</i> is a statement, “you (sg.) tell”. An order has no <b>-s</b>.",
-            "dīcere": "<i>Dīcere</i> is the infinitive, “to tell”."
+            "dīcere": "<i>Dīcere</i> is the infinitive, “to tell”. Here someone is told what to do: that is an order."
           },
           clues: [
             { say: "One person: the singular order.", eliminates: "dīcite" },
             { say: "An order has no <b>-s</b> at the end.", eliminates: "dīcis" }
           ],
-          why: "<b>Dīc</b>, “say, tell!”, is a short order, like <i>dūc</i> and <i>fac</i>. Its plural is regular: <i>dīcite</i>." },
+          why: "“Tell (sg.)” is an order to one person. <i>Dīcō</i> has a short one, with no e: <b>dīc</b>, like <i>dūc</i> and <i>fac</i>. To more than one: <i>dīcite</i>." },
         { id: "c10-io-8", type: "choice", shuffle: true, gap: true,
           prompt: "“We <u>make</u> a good road.”" + GAP_PROMPT,
           words: [n("Viam", "acc", "via"), A(n("bonam", "acc", "bonus"), "viam"), T(P(v("facimus", "faciō", "(we) make"), "."))],
           translation: "We <b>make</b> a good road.",
           options: forms(["facimus", "faciēmus", "facitis", "faciunt"]), answer: "facimus",
           whyNot: {
-            "faciēmus": "<i>Faciēmus</i> has <b>-iē-</b>: the future, “we will make”.",
-            "facitis": "<i>Facitis</i> is “you (pl.) make”: <b>-tis</b>.",
-            "faciunt": "<i>Faciunt</i> is “they make”: <b>-nt</b>."
+            "faciēmus": "<i>Faciēmus</i> has <b>-iē-</b> and no <b>-bā-</b>: the future, “we will make”. “Make” is now.",
+            "facitis": "<i>Facitis</i> ends in <b>-tis</b>: “you (pl.) make”. The English says “we”: <b>-mus</b>.",
+            "faciunt": "<i>Faciunt</i> ends in <b>-nt</b>: “they make”. The English says “we”: <b>-mus</b>."
           },
           clues: [
             { say: "“Make” is now: no <b>-iē-</b>.", eliminates: "faciēmus" },
             { say: "“We”: <b>-mus</b>.", eliminates: "facitis" }
           ],
-          why: "<i>fac-</i> + <b>-imus</b>: <b>facimus</b>, “we make”, with a short i like <i>agimus</i>. The fourth family would have a long ī: <i>audīmus</i>." },
+          why: "Find who: “we”, so <b>-mus</b>. “Make” is now: <i>fac-</i> + <b>-imus</b>, <b>facimus</b>, with a short i like <i>agimus</i>. The fourth family has a long ī: <i>audīmus</i>." },
         { id: "c10-io-9", type: "choice", shuffle: true, gap: true,
           prompt: "“Girls, <u>flee (pl.)</u> the danger!”" + GAP_PROMPT,
           words: [P(n("Puellae", "voc", "puella"), ","), T(v("fugite", "fugiō", "flee!")), P(n("perīculum", "acc", "perīculum"), "!")],
           translation: "Girls, <b>flee</b> the danger!",
           options: forms(["fugite", "fugitis", "fuge", "fugere"]), answer: "fugite",
           whyNot: {
-            "fugitis": "<i>Fugitis</i> is a statement, “you (pl.) flee”. The order ends in <b>-ite</b>.",
+            "fugitis": "<i>Fugitis</i> is a statement, “you (pl.) flee”. The girls are told what to do: an order, and it ends in <b>-te</b>.",
             "fuge": "<i>Fuge</i> is an order to one person. The girls are many.",
-            "fugere": "<i>Fugere</i> is the infinitive, “to flee”."
+            "fugere": "<i>Fugere</i> is the infinitive, “to flee”. Here the girls are told what to do: that is an order."
           },
           clues: [
             { say: "<b>-ite</b>: an order. <b>-itis</b> is a statement.", eliminates: "fugitis" },
             { say: "<i>Puellae</i>: many girls.", eliminates: "fuge" }
           ],
-          why: "An order to more than one: <i>fug-</i> + <b>-ite</b>, <b>fugite</b>, like <i>agite</i>. <i>Fugiō</i> takes a direct object: <i>perīculum</i>, the danger that is fled." },
+          why: "Count who is told: <i>Puellae</i>, many girls. In the third family the order to more than one ends in <b>-ite</b>: <b>fugite</b>, like <i>agite</i>." },
         { id: "c10-io-10", type: "choice", shuffle: true, gap: true,
           prompt: "“We ought <u>to flee</u> danger.”" + GAP_PROMPT,
           words: [n("Perīculum", "acc", "perīculum"), T(INF("fugere", "fugiō", "to flee")), P(v("dēbēmus", "dēbeō", "we ought"), ".")],
@@ -478,8 +479,8 @@
           options: forms(["fugere", "fugimus", "fuge", "fugite"]), answer: "fugere",
           whyNot: {
             "fugimus": "<i>Fugimus</i> is “we flee”. <i>Dēbēmus</i> already says “we”: it needs an infinitive.",
-            "fuge": "<i>Fuge</i> is an order to one person, “flee!”.",
-            "fugite": "<i>Fugite</i> is an order to more than one, “flee!”."
+            "fuge": "<i>Fuge</i> is an order to one person, “flee!”. After <i>dēbēmus</i> comes the infinitive, “to flee”.",
+            "fugite": "<i>Fugite</i> is an order to more than one, “flee!”. After <i>dēbēmus</i> comes the infinitive, “to flee”."
           },
           clues: [
             { say: "After <i>dēbēmus</i> comes the infinitive, “to …”.", eliminates: "fugimus" },
@@ -498,7 +499,7 @@
             { say: "The endings go on the second part, the infinitive, without its ending.", eliminates: "capiō-" },
             { say: "Take off all of <b>-ere</b>, not just the <b>-e</b>.", eliminates: "caper-" }
           ],
-          why: "Take off all of <b>-ere</b> from <i>capere</i>: <b>cap-</b>. The endings go on it: <i>capis</i>, <i>capit</i>, like <i>agis</i>, <i>agit</i>; <i>capiō</i> and <i>capiunt</i> borrow an i. Your book writes the stem <i>cape-</i>: its e turns into i. Both ways give the same forms." }
+          why: "Take all of <b>-ere</b> off <i>capere</i>: <b>cap-</b>. Then <i>capis</i>, <i>capit</i>, like <i>agis</i>, <i>agit</i>; <i>capiō</i> and <i>capiunt</i> borrow an i. Your book writes the stem <i>cape-</i>: same forms." }
       ]
     },
 
@@ -512,9 +513,9 @@
         { mood: "point", point: "notebook", chart: "c10-future",
           say: "All three futures stand side by side in your <b>Notebook</b>: <i>aget</i>, <i>audiet</i>, <i>capiet</i>." },
         { mood: "think", show: "recap",
-          say: "So read the letters before the ending. <b>-it</b> is now, <b>-iet</b> is later; <b>-iunt</b> is now, <b>-ient</b> is later. And <b>-iam</b> is “I will”: the present is <i>audiō</i>." },
+          say: "So read the letters before the ending. In these verbs <b>-it</b> is now, <b>-iet</b> is later; <b>-iunt</b> is now, <b>-ient</b> is later. And <b>-iam</b> is “I will”: the present is <i>audiō</i>." },
         { mood: "point",
-          say: "Mind the long ī: <i>audīs</i>, “you hear”, but <i>audiēs</i>, “you will hear”." },
+          say: "Mind the long ī: <i>audīs</i>, “you (sg.) hear”, but <i>audiēs</i>, “you (sg.) will hear”." },
         { mood: "search", say: "Now or later? Let’s find out." }
       ],
       recap: {
@@ -532,79 +533,79 @@
           prompt: "Which form means “he / she / it will hear”?",
           options: forms(["audiet", "audit", "audiēbat", "audient"]), answer: "audiet",
           whyNot: {
-            "audit": "<i>Audit</i> has no e: the present, “he / she / it hears”.",
-            "audiēbat": "<i>Audiēbat</i> has <b>-iēbā-</b>: the imperfect, “he / she / it was hearing”.",
+            "audit": "<i>Audit</i> has no e before <b>-t</b>: the present, “he / she / it hears”. “Will hear” needs <b>-iet</b>.",
+            "audiēbat": "<i>Audiēbat</i> has <b>-iēbā-</b>: the imperfect, “he / she / it was hearing”. The future has no <b>-bā-</b>.",
             "audient": "<i>Audient</i> is the future too, but <b>-nt</b> means “they”."
           },
           clues: [
             { say: "“Will” here: <b>-iet</b>, an e before <b>-t</b>.", eliminates: "audit" },
             { say: "One person: <b>-t</b>, not <b>-nt</b>.", eliminates: "audient" }
           ],
-          why: "<b>audiet</b>, “he / she / it will hear”: like <i>aget</i>, with an i before it. No <b>-bi-</b>." },
+          why: "Find who: “he / she / it”, <b>-t</b>. In the fourth family the future goes like <i>aget</i>, with an i before it: <b>audiet</b>, “he / she / it will hear”." },
         { id: "c10-fut-2", type: "choice", shuffle: true,
           prompt: "What does <i>capiēs</i> mean?",
           options: meanings([["fut.2s", "you (sg.) will take"], ["pres.2s", "you (sg.) take"], ["impf.2s", "you (sg.) were taking"], ["fut.2p", "you (pl.) will take"]]), answer: "fut.2s",
           whyNot: {
-            "pres.2s": "“You (sg.) take” would be <i>capis</i>, with a short i and no e.",
-            "impf.2s": "“You (sg.) were taking” would be <i>capiēbās</i>, with <b>-iēbā-</b>.",
-            "fut.2p": "“You (pl.) will take” would be <i>capiētis</i>, with <b>-tis</b>."
+            "pres.2s": "“You (sg.) take” would be <i>capis</i>, with a short i. <i>Capiēs</i> has <b>-iē-</b>: the future.",
+            "impf.2s": "“You (sg.) were taking” would be <i>capiēbās</i>, with <b>-iēbā-</b>. <i>Capiēs</i> has no <b>-bā-</b>.",
+            "fut.2p": "“You (pl.) will take” would be <i>capiētis</i>, with <b>-tis</b>. <i>Capiēs</i> ends in a lone <b>-s</b>: one person."
           },
           clues: [
             { say: "<b>-iēs</b>: the future. The present is <i>capis</i>.", eliminates: "pres.2s" },
             { say: "A lone <b>-s</b> is one person.", eliminates: "fut.2p" }
           ],
-          why: "<i>cap-</i> + <b>-iēs</b>: <b>capiēs</b>, “you (sg.) will take”. The present is <i>capis</i>." },
+          why: "Read the end: a lone <b>-s</b> is “you (sg.)”. Before it, <b>-iē-</b> with no <b>-bā-</b>: the future. So <i>capiēs</i> is <b>“you (sg.) will take”</b>." },
         { id: "c10-fut-3", type: "choice", shuffle: false,
           prompt: "Which tense is <i>veniam</i>?",
           options: tenses({ pres: "I come, am coming", impf: "I was coming, used to come", fut: "I will come" }), answer: "fut",
           whyNot: {
-            pres: "The present’s “I” ends in <b>-ō</b>: <i>veniō</i>. <i>Veniam</i> is not the present.",
+            pres: "The present would be <i>veniō</i>, with <b>-ō</b>. <i>Veniam</i> ends in <b>-am</b>.",
             impf: "The imperfect would be <i>veniēbam</i>, with <b>-iēbā-</b>. <i>Veniam</i> has no <b>-bā-</b>."
           },
           clues: [
-            { say: "The present’s “I” ends in <b>-ō</b>: <i>veniō</i>.", eliminates: "pres" },
+            { say: "Here the present’s “I” is <b>-ō</b>: <i>veniō</i>.", eliminates: "pres" },
             { say: "Is there <b>-ēbā-</b> in <i>veniam</i>?" }
           ],
-          why: "<b>veniam</b> is the future: “I will come”. Like <i>agam</i>, “I will” ends in <b>-am</b>, here with an i: <b>-iam</b>. The present is <i>veniō</i>." },
+          why: "Look before the <b>-m</b>: no <b>-bā-</b>. In the third and fourth families <b>-am</b> is the future’s “I”, like <i>agam</i>: <b>future</b>, “I will come”." },
         { id: "c10-fut-4", type: "choice", shuffle: true,
           prompt: "Three of these say “now”. Which one says “later”?",
           options: forms(["faciet", "facit", "venit", "audit"]), answer: "faciet",
           whyNot: {
-            "facit": "<i>Facit</i> is the present, “he / she / it makes”: no e before <b>-t</b>.",
-            "venit": "<i>Venit</i> is the present, “he / she / it comes”.",
-            "audit": "<i>Audit</i> is the present, “he / she / it hears”."
+            "facit": "<i>Facit</i> has only an i before <b>-t</b>: the present, “he / she / it makes”. Later would be <b>-iet</b>.",
+            "venit": "<i>Venit</i> has only an i before <b>-t</b>: the present, “he / she / it comes”. Later would be <i>veniet</i>.",
+            "audit": "<i>Audit</i> has only an i before <b>-t</b>: the present, “he / she / it hears”. Later would be <i>audiet</i>."
           },
           clues: [
             { say: "<i>Facit</i> has only an i before <b>-t</b>: now.", eliminates: "facit" },
             { say: "<i>Audit</i> has no e either.", eliminates: "audit" }
           ],
-          why: "<b>faciet</b>, “he / she / it will make”: <b>-iet</b> is the future. <i>Facit</i>, <i>venit</i> and <i>audit</i> have no e: the present." },
+          why: "Read the letters before <b>-t</b>. In these new kinds of verbs <b>-iet</b> is the future and <b>-it</b> the present: <b>faciet</b>, “he / she / it will make”." },
         { id: "c10-fut-5", type: "choice", shuffle: true,
           prompt: "Put <i>audiunt</i> into the <b>future</b>. Keep the person.",
           options: forms(["audient", "audiēbant", "audiet", "audiēmus"]), answer: "audient",
           whyNot: {
-            "audiēbant": "<i>Audiēbant</i> has <b>-iēbā-</b>: the imperfect, “they were hearing”.",
+            "audiēbant": "<i>Audiēbant</i> has <b>-iēbā-</b>: the imperfect, “they were hearing”. The future has no <b>-bā-</b>.",
             "audiet": "<i>Audiet</i> is the future, but <b>-t</b> is one person. Keep the <b>-nt</b>.",
-            "audiēmus": "<i>Audiēmus</i> is “we will hear”. Keep “they”."
+            "audiēmus": "<i>Audiēmus</i> ends in <b>-mus</b>: “we will hear”. Keep “they”, <b>-nt</b>."
           },
           clues: [
             { say: "The future: <b>-ient</b>. <b>-iēbā-</b> is the imperfect.", eliminates: "audiēbant" },
             { say: "Keep the <b>-nt</b> of <i>audiunt</i>.", eliminates: "audiet" }
           ],
-          why: "<i>audiunt</i>, “they hear”, becomes <b>audient</b>, “they will hear”: the u turns into an e. No <b>-bi-</b>." },
+          why: "Keep the <b>-nt</b> and change the u before it to <b>e</b>: <i>audiunt</i>, “they hear”, becomes <b>audient</b>, “they will hear”. The fourth family’s future has no <b>-bi-</b>." },
         { id: "c10-fut-6", type: "choice", shuffle: true,
           prompt: "<i>capiō</i>, 3rd plural: present <i>capiunt</i>, imperfect <i>capiēbant</i>, future ___?",
           options: forms(["capient", "capiunt", "capiet", "capiam"]), answer: "capient",
           whyNot: {
-            "capiunt": "<i>Capiunt</i> is the present again: a <b>u</b> before <b>-nt</b>.",
+            "capiunt": "<i>Capiunt</i> is the present again: a <b>u</b> before <b>-nt</b>. The future has an <b>e</b> there.",
             "capiet": "<i>Capiet</i> is the future, but <b>-t</b> is one person. The row is “they”.",
-            "capiam": "<i>Capiam</i> is the future of “I”, with <b>-am</b>."
+            "capiam": "<i>Capiam</i> is the future’s “I”, with <b>-am</b>. The row is “they”: <b>-nt</b>."
           },
           clues: [
             { say: "The future has an <b>e</b> before <b>-nt</b>, not a u.", eliminates: "capiunt" },
             { say: "3rd plural: “they”, <b>-nt</b>.", eliminates: "capiet" }
           ],
-          why: "Same person, three tenses: <i>capiunt</i>, <i>capiēbant</i>, <b>capient</b>. Like <i>agent</i>, with an i before it." },
+          why: "Keep “they”, <b>-nt</b>. The future of an -iō verb goes like <i>agent</i>, with an i before it: <b>capient</b>. The present, <i>capiunt</i>, has a u." },
         { id: "c10-fut-7", type: "choice", shuffle: true, gap: true,
           prompt: "“Tomorrow we <u>will find</u> the road.”" + GAP_PROMPT,
           words: [CRAS(true), n("viam", "acc", "via"), T(P(v("inveniēmus", "inveniō", "we will find"), "."))],
@@ -612,7 +613,7 @@
           options: forms(["inveniēmus", "invenīmus", "inveniēbāmus", "inveniam"]), answer: "inveniēmus",
           whyNot: {
             "invenīmus": "<i>Invenīmus</i> has a long <b>ī</b> and no e: the present, “we find”. <i>Crās</i> needs the future.",
-            "inveniēbāmus": "<i>Inveniēbāmus</i> has <b>-iēbā-</b>: the imperfect, “we were finding”.",
+            "inveniēbāmus": "<i>Inveniēbāmus</i> has <b>-iēbā-</b>: the imperfect, “we were finding”. <i>Crās</i>, “tomorrow”, needs the future.",
             "inveniam": "<i>Inveniam</i> is a future, but it means “I will find”. Here “we” find: <b>-mus</b>."
           },
           clues: [
@@ -627,41 +628,41 @@
           options: forms(["fugiētis", "fugitis", "fugiēbātis", "fugiēs"]), answer: "fugiētis",
           whyNot: {
             "fugitis": "<i>Fugitis</i> is the present, “you (pl.) flee”. <i>Crās</i> needs the future.",
-            "fugiēbātis": "<i>Fugiēbātis</i> has <b>-iēbā-</b>: the imperfect, “you (pl.) were fleeing”.",
-            "fugiēs": "<i>Fugiēs</i> is the future, but a lone <b>-s</b> is one person."
+            "fugiēbātis": "<i>Fugiēbātis</i> has <b>-iēbā-</b>: the imperfect, “you (pl.) were fleeing”. <i>Crās</i> needs the future.",
+            "fugiēs": "<i>Fugiēs</i> is the future, but a lone <b>-s</b> is one person. The prompt says “you (pl.)”: <b>-tis</b>."
           },
           clues: [
             { say: "<i>Crās</i>: the future, <b>-iē-</b>.", eliminates: "fugitis" },
             { say: "“You (pl.)”: <b>-tis</b>.", eliminates: "fugiēs" }
           ],
-          why: "<i>fug-</i> + <b>-iētis</b>: <b>fugiētis</b>, “you (pl.) will flee”. <i>Fugitis</i>, with no e, is now." },
+          why: "<i>Crās</i>, “tomorrow”, asks for the future, and “you (pl.)” for <b>-tis</b>: <i>fug-</i> + <b>-iētis</b>, <b>fugiētis</b>. <i>Fugitis</i>, with no e, is now." },
         { id: "c10-fut-9", type: "sentence", shuffle: true, prompt: FORM_PROMPT,
           words: [CUM(true), n("sorōre", "abl", "soror", { tag: "after cum" }), A(n("tuā", "abl", "tuus"), "sorōre"), P(VT("veniēs", "veniō", "come", "future"), ".")],
           translation: "<b>You will come</b> with your sister.",
           options: cells([["fut.2s", "you (sg.) will come"], ["pres.2s", "you (sg.) come"], ["impf.2s", "you (sg.) were coming"], ["fut.2p", "you (pl.) will come"]]), answer: "fut.2s",
           whyNot: {
-            "pres.2s": "The present would be <i>venīs</i>, with a long ī and no e.",
-            "impf.2s": "The imperfect would be <i>veniēbās</i>, with <b>-iēbā-</b>.",
-            "fut.2p": "More than one would be <i>veniētis</i>, with <b>-tis</b>."
+            "pres.2s": "The present would be <i>venīs</i>, with a long ī and no e. <i>Veniēs</i> has <b>-iē-</b>.",
+            "impf.2s": "The imperfect would be <i>veniēbās</i>, with <b>-iēbā-</b>. <i>Veniēs</i> has no <b>-bā-</b>.",
+            "fut.2p": "More than one would be <i>veniētis</i>, with <b>-tis</b>. <i>Veniēs</i> ends in a lone <b>-s</b>."
           },
           clues: [
             { say: "<b>-iēs</b>: the future. The present is <i>venīs</i>.", eliminates: "pres.2s" },
             { say: "A lone <b>-s</b>: one person.", eliminates: "fut.2p" }
           ],
-          why: "<b>veniēs</b>, “you (sg.) will come”: <b>-iēs</b>, the future. Mind the difference: <i>venīs</i>, “you come”." },
+          why: "Read the end: a lone <b>-s</b>, “you (sg.)”. Before it, <b>-iē-</b> with no <b>-bā-</b>: the <b>future</b>, “you (sg.) will come”. <i>Venīs</i> is now." },
         { id: "c10-fut-10", type: "choice", shuffle: true,
           prompt: "Which form means “I will make”?",
           options: forms(["faciam", "faciō", "faciēbam", "faciēmus"]), answer: "faciam",
           whyNot: {
-            "faciō": "<i>Faciō</i> is the present, “I make”.",
-            "faciēbam": "<i>Faciēbam</i> has <b>-iēbā-</b>: the imperfect, “I was making”.",
+            "faciō": "<i>Faciō</i> ends in <b>-ō</b>: the present, “I make”. The future’s “I” of an -iō verb is <b>-iam</b>.",
+            "faciēbam": "<i>Faciēbam</i> has <b>-iēbā-</b>: the imperfect, “I was making”. The future has no <b>-bā-</b>.",
             "faciēmus": "<i>Faciēmus</i> is the future, but <b>-mus</b> means “we”."
           },
           clues: [
-            { say: "“I will” ends in <b>-am</b>, not <b>-ō</b>.", eliminates: "faciō" },
+            { say: "Here “I will” ends in <b>-am</b>, not <b>-ō</b>.", eliminates: "faciō" },
             { say: "<b>-iēbā-</b> is “I was …”, not “I will”.", eliminates: "faciēbam" }
           ],
-          why: "<i>fac-</i> + <b>-iam</b>: <b>faciam</b>, “I will make”. It ends like <i>eram</i>, but it is the future. The present is <i>faciō</i>." }
+          why: "In the third and fourth families the future’s “I” ends in <b>-am</b>: <i>fac-</i> + <b>-iam</b>, <b>faciam</b>, “I will make”. With <b>-bam</b>, <i>faciēbam</i> is the imperfect." }
       ]
     },
 
@@ -693,75 +694,75 @@
           prompt: "Which form means “they were coming”?",
           options: forms(["veniēbant", "venient", "veniunt", "veniēbat"]), answer: "veniēbant",
           whyNot: {
-            "venient": "<i>Venient</i> has no <b>-bā-</b>: the future, “they will come”.",
-            "veniunt": "<i>Veniunt</i> is the present, “they come”.",
-            "veniēbat": "<i>Veniēbat</i> is “he / she / it was coming”: one person."
+            "venient": "<i>Venient</i> has no <b>-bā-</b>: the future, “they will come”. “Were coming” needs <b>-iēbā-</b>.",
+            "veniunt": "<i>Veniunt</i> has a u before <b>-nt</b>: the present, “they come”. “Were coming” needs <b>-iēbā-</b>.",
+            "veniēbat": "<i>Veniēbat</i> ends in <b>-t</b>: “he / she / it was coming”, one person. “They” has <b>-nt</b>."
           },
           clues: [
             { say: "“Were coming” needs <b>-iēbā-</b>.", eliminates: "venient" },
             { say: "<b>-nt</b> means “they”.", eliminates: "veniēbat" }
           ],
-          why: "<b>veniēbant</b>, “they were coming”: <b>-iēbā-</b>, then <b>-nt</b>. Without <b>-bā-</b>, <i>venient</i> is the future." },
+          why: "“Were coming” is the imperfect: in the fourth family, <b>-iēbā-</b>. Then “they”, <b>-nt</b>: <b>veniēbant</b>. Without <b>-bā-</b>, <i>venient</i> is the future." },
         { id: "c10-impf-2", type: "choice", shuffle: true,
           prompt: "What does <i>capiēbās</i> mean?",
           options: meanings([["impf.2s", "you (sg.) were taking"], ["fut.2s", "you (sg.) will take"], ["pres.2s", "you (sg.) take"], ["impf.2p", "you (pl.) were taking"]]), answer: "impf.2s",
           whyNot: {
-            "fut.2s": "“You (sg.) will take” would be <i>capiēs</i>, with no <b>-bā-</b>.",
-            "pres.2s": "“You (sg.) take” would be <i>capis</i>.",
-            "impf.2p": "“You (pl.) were taking” would be <i>capiēbātis</i>, with <b>-tis</b>."
+            "fut.2s": "“You (sg.) will take” would be <i>capiēs</i>, with no <b>-bā-</b>. <i>Capiēbās</i> has <b>-iēbā-</b>: the imperfect.",
+            "pres.2s": "“You (sg.) take” would be <i>capis</i>, with no e. <i>Capiēbās</i> has <b>-iēbā-</b>: the imperfect.",
+            "impf.2p": "“You (pl.) were taking” would be <i>capiēbātis</i>, with <b>-tis</b>. <i>Capiēbās</i> ends in a lone <b>-s</b>."
           },
           clues: [
             { say: "<b>-iēbā-</b>: the imperfect.", eliminates: "fut.2s" },
             { say: "A lone <b>-s</b> is one person.", eliminates: "impf.2p" }
           ],
-          why: "<i>cap-</i> + <b>-iēbā-</b> + <b>-s</b>: <b>capiēbās</b>, “you (sg.) were taking”." },
+          why: "Take it apart: <i>cap-</i> + <b>-iēbā-</b> + <b>-s</b>. In these new kinds <b>-iēbā-</b> is the imperfect, and a lone <b>-s</b> is “you (sg.)”: <b>you (sg.) were taking</b>." },
         { id: "c10-impf-3", type: "choice", shuffle: false,
           prompt: "Which tense is <i>fugiēbam</i>?",
           options: tenses({ pres: "I flee, am fleeing", impf: "I was fleeing, used to flee", fut: "I will flee" }), answer: "impf",
           whyNot: {
-            pres: "The present’s “I” ends in <b>-ō</b>: <i>fugiō</i>.",
-            fut: "The future would be <i>fugiam</i>, with no <b>-bā-</b>."
+            pres: "The present would be <i>fugiō</i>, with <b>-ō</b>. <i>Fugiēbam</i> ends in <b>-bam</b>.",
+            fut: "The future would be <i>fugiam</i>, with no <b>-bā-</b>. <i>Fugiēbam</i> has <b>-iēbā-</b>."
           },
           clues: [
-            { say: "The present’s “I” ends in <b>-ō</b>: <i>fugiō</i>.", eliminates: "pres" },
+            { say: "Here the present’s “I” is <i>fugiō</i>.", eliminates: "pres" },
             { say: "Is there <b>-ēbā-</b> in <i>fugiēbam</i>?" }
           ],
-          why: "<b>fugiēbam</b> has <b>-iēbā-</b>: the imperfect, “I was fleeing”. The present is <i>fugiō</i>, the future <i>fugiam</i>." },
+          why: "Look before the <b>-m</b>: <b>-iēbā-</b>, the sign of the imperfect. So <i>fugiēbam</i> is the <b>imperfect</b>, “I was fleeing”. The future is <i>fugiam</i>." },
         { id: "c10-impf-4", type: "choice", shuffle: true, gap: true,
           prompt: "“The girl <u>was hearing</u> the poet.”" + GAP_PROMPT,
           words: [n("Puella", "nom", "puella"), n("poētam", "acc", "poēta"), T(P(v("audiēbat", "audiō", "was hearing"), "."))],
           translation: "The girl <b>was hearing</b> the poet.",
           options: forms(["audiēbat", "audiet", "audit", "audiēbant"]), answer: "audiēbat",
           whyNot: {
-            "audiet": "<i>Audiet</i> has no <b>-bā-</b>: the future, “he / she / it will hear”.",
-            "audit": "<i>Audit</i> is the present, “he / she / it hears”.",
-            "audiēbant": "<i>Audiēbant</i> is “they were hearing”. One girl: <b>-t</b>."
+            "audiet": "<i>Audiet</i> has no <b>-bā-</b>: the future, “he / she / it will hear”. “Was hearing” needs <b>-iēbā-</b>.",
+            "audit": "<i>Audit</i> is the present, “he / she / it hears”. “Was hearing” needs <b>-iēbā-</b>.",
+            "audiēbant": "<i>Audiēbant</i> ends in <b>-nt</b>: “they were hearing”. <i>Puella</i> is one girl: <b>-t</b>."
           },
           clues: [
             { say: "“Was hearing”: <b>-iēbā-</b>.", eliminates: "audiet" },
             { say: "One girl: <b>-t</b>.", eliminates: "audiēbant" }
           ],
-          why: "“Was hearing” is the imperfect: <b>audiēbat</b>, with <b>-iēbā-</b> and then <b>-t</b>." },
+          why: "Ask who hears: <i>Puella</i>, one girl, so <b>-t</b>. “Was hearing” is the imperfect, <b>-iēbā-</b> in the fourth family: <b>audiēbat</b>." },
         { id: "c10-impf-5", type: "choice", shuffle: true, gap: true,
           prompt: "“We <u>were making</u> a big gate.”" + GAP_PROMPT,
           words: [n("Portam", "acc", "porta"), A(n("magnam", "acc", "magnus"), "portam"), T(P(v("faciēbāmus", "faciō", "we were making"), "."))],
           translation: "We <b>were making</b> a big gate.",
           options: forms(["faciēbāmus", "faciēmus", "facimus", "faciēbam"]), answer: "faciēbāmus",
           whyNot: {
-            "faciēmus": "<i>Faciēmus</i> has no <b>-bā-</b>: the future, “we will make”.",
-            "facimus": "<i>Facimus</i> is the present, “we make”.",
-            "faciēbam": "<i>Faciēbam</i> is “I was making”. “We”: <b>-mus</b>."
+            "faciēmus": "<i>Faciēmus</i> has no <b>-bā-</b>: the future, “we will make”. “Were making” needs <b>-iēbā-</b>.",
+            "facimus": "<i>Facimus</i> is the present, “we make”. “Were making” needs <b>-iēbā-</b>.",
+            "faciēbam": "<i>Faciēbam</i> ends in <b>-m</b>: “I was making”. The English says “we”: <b>-mus</b>."
           },
           clues: [
             { say: "“Were making”: <b>-iēbā-</b>.", eliminates: "faciēmus" },
             { say: "“We”: <b>-mus</b>.", eliminates: "faciēbam" }
           ],
-          why: "<i>fac-</i> + <b>-iēbā-</b> + <b>-mus</b>: <b>faciēbāmus</b>, “we were making”. Mind the long ā before <b>-mus</b>." },
+          why: "Build it: “were making” is the imperfect, and “we” is <b>-mus</b>. <i>fac-</i> + <b>-iēbā-</b> + <b>-mus</b>: <b>faciēbāmus</b>, with the long ā before <b>-mus</b>." },
         { id: "c10-impf-6", type: "choice", shuffle: true,
           prompt: "Put <i>venīs</i> into the <b>imperfect</b>. Keep the person.",
           options: forms(["veniēbās", "veniēs", "veniēbat", "veniēbātis"]), answer: "veniēbās",
           whyNot: {
-            "veniēs": "<i>Veniēs</i> has no <b>-bā-</b>: the future, “you (sg.) will come”.",
+            "veniēs": "<i>Veniēs</i> has no <b>-bā-</b>: the future, “you (sg.) will come”. The imperfect needs <b>-iēbā-</b>.",
             "veniēbat": "<i>Veniēbat</i> is “he / she / it was coming”. Keep the <b>-s</b> of <i>venīs</i>.",
             "veniēbātis": "<i>Veniēbātis</i> is “you (pl.) were coming”. <i>Venīs</i> is one person."
           },
@@ -775,37 +776,37 @@
           translation: "The farmers <b>were fleeing</b> the danger.",
           options: cells([["impf.3p", "they were fleeing"], ["fut.3p", "they will flee"], ["pres.3p", "they flee"], ["impf.3s", "he / she / it was fleeing"]]), answer: "impf.3p",
           whyNot: {
-            "fut.3p": "The future would be <i>fugient</i>, with no <b>-bā-</b>.",
-            "pres.3p": "The present would be <i>fugiunt</i>.",
-            "impf.3s": "One person would be <i>fugiēbat</i>, with <b>-t</b>."
+            "fut.3p": "The future would be <i>fugient</i>, with no <b>-bā-</b>. <i>Fugiēbant</i> has <b>-iēbā-</b>.",
+            "pres.3p": "The present would be <i>fugiunt</i>, with a u before <b>-nt</b>. <i>Fugiēbant</i> has <b>-iēbā-</b>.",
+            "impf.3s": "One person would be <i>fugiēbat</i>, with <b>-t</b>. <i>Agricolae</i> are many farmers: <b>-nt</b>."
           },
           clues: [
             { say: "<b>-iēbā-</b>: the imperfect.", eliminates: "fut.3p" },
             { say: "<b>-nt</b>: more than one farmer.", eliminates: "impf.3s" }
           ],
-          why: "<b>fugiēbant</b>, “they were fleeing”: <b>-iēbā-</b> and <b>-nt</b>. <i>Perīculum</i> is the danger that is fled: the direct object." },
+          why: "Take it apart: <i>fug-</i> + <b>-iēbā-</b>, the imperfect, + <b>-nt</b>, “they”: <b>3rd plural, imperfect</b>, “they were fleeing”." },
         { id: "c10-impf-8", type: "choice", shuffle: true, gap: true,
           prompt: "“You (pl.) often <u>used to come</u> to the gate.”" + GAP_PROMPT,
           words: [SAEPE(true), AD(), n("portam", "acc", "porta", { tag: "after ad" }), T(P(v("veniēbātis", "veniō", "you (pl.) used to come"), "."))],
           translation: "You often <b>used to come</b> to the gate.",
           options: forms(["veniēbātis", "veniētis", "venītis", "veniēbās"]), answer: "veniēbātis",
           whyNot: {
-            "veniētis": "<i>Veniētis</i> has no <b>-bā-</b>: the future, “you (pl.) will come”.",
-            "venītis": "<i>Venītis</i> is the present, “you (pl.) come”.",
-            "veniēbās": "<i>Veniēbās</i> is “you (sg.) were coming”: one person."
+            "veniētis": "<i>Veniētis</i> has no <b>-bā-</b>: the future, “you (pl.) will come”. “Used to come” needs <b>-iēbā-</b>.",
+            "venītis": "<i>Venītis</i> is the present, “you (pl.) come”. “Used to come” needs <b>-iēbā-</b>.",
+            "veniēbās": "<i>Veniēbās</i> ends in a lone <b>-s</b>: “you (sg.) were coming”. The prompt says “you (pl.)”: <b>-tis</b>."
           },
           clues: [
             { say: "“Used to come”: the imperfect, <b>-iēbā-</b>.", eliminates: "veniētis" },
             { say: "“You (pl.)”: <b>-tis</b>.", eliminates: "veniēbās" }
           ],
-          why: "“Used to” is the imperfect too: <b>veniēbātis</b>, “you (pl.) used to come, were coming”." },
+          why: "“Used to” is the imperfect too, like “was”: <b>-iēbā-</b>. “You (pl.)” is <b>-tis</b>: <b>veniēbātis</b>, “you (pl.) used to come”." },
         { id: "c10-impf-9", type: "choice", shuffle: true,
           prompt: "Which form means “I was hearing”?",
           options: forms(["audiēbam", "audiam", "audiō", "audiēbāmus"]), answer: "audiēbam",
           whyNot: {
-            "audiam": "<i>Audiam</i> is the future, “I will hear”: no <b>-bā-</b>.",
-            "audiō": "<i>Audiō</i> is the present, “I hear”.",
-            "audiēbāmus": "<i>Audiēbāmus</i> is “we were hearing”: <b>-mus</b>."
+            "audiam": "<i>Audiam</i> has no <b>-bā-</b>: the future, “I will hear”. “Was hearing” needs <b>-iēbā-</b>.",
+            "audiō": "<i>Audiō</i> is the present, “I hear”. “Was hearing” needs <b>-iēbā-</b>.",
+            "audiēbāmus": "<i>Audiēbāmus</i> ends in <b>-mus</b>: “we were hearing”. The imperfect’s “I” ends in <b>-m</b>."
           },
           clues: [
             { say: "“Was hearing”: <b>-iēbā-</b>.", eliminates: "audiam" },
@@ -818,15 +819,15 @@
             { caption: "The imperfect of capiō", tense: "impf", verb: "ch10-capio" }),
           options: forms(["capiēbat", "capiet", "capit", "capiunt"]), answer: "capiēbat",
           whyNot: {
-            "capiet": "<i>Capiet</i> has no <b>-bā-</b>: the future, “he / she / it will take”.",
-            "capit": "<i>Capit</i> is the present, “he / she / it takes”.",
+            "capiet": "<i>Capiet</i> has no <b>-bā-</b>: the future. Every row of this chart has <b>-iēbā-</b>.",
+            "capit": "<i>Capit</i> is the present, “he / she / it takes”. Each row here has <b>-iēbā-</b>.",
             "capiunt": "<i>Capiunt</i> is the present, “they take”. The empty row is “he / she / it”."
           },
           clues: [
             { say: "Every row of this chart has <b>-iēbā-</b>.", eliminates: "capiet" },
             { say: "The empty row is one person: <b>-t</b>.", eliminates: "capiunt" }
           ],
-          why: "<b>capiēbat</b>, “he / she / it was taking”: <b>-iēbā-</b> and <b>-t</b>." }
+          why: "Every full row has <b>-iēbā-</b>, the imperfect. “He / she / it” ends in <b>-t</b>: <b>capiēbat</b>." }
       ]
     },
 
@@ -859,15 +860,15 @@
           translation: "The girl comes <b>with</b> her friend.",
           options: forms(["cum", "sine", "ad", "ex"]), answer: "cum",
           whyNot: {
-            "sine": "<i>Sine</i> means “without”: the opposite.",
-            "ad": "<i>Ad</i> means “to”, and it takes the accusative, <i>amīcam</i>.",
-            "ex": "<i>Ex</i> means “out of, from”."
+            "sine": "<i>Sine</i> means “without”: the opposite. The girl comes with her friend.",
+            "ad": "<i>Ad</i> means “to”, and it takes the accusative, <i>amīcam</i>. Here <i>amīcā</i> is ablative.",
+            "ex": "<i>Ex</i> means “out of, from”. The English says “with”."
           },
           clues: [
             { say: "<i>Sine</i> is the opposite of “with”.", eliminates: "sine" },
             { say: "<i>Amīcā</i> is ablative, and <i>ad</i> takes the accusative.", eliminates: "ad" }
           ],
-          why: "<b>cum</b>, “with”, takes the ablative: <i>cum amīcā</i>, “with her friend”." },
+          why: "Read the English: “with”, and that is <b>cum</b>. It takes the ablative: <i>amīcā</i>, with its long ā." },
         { id: "c10-words-2", type: "choice", shuffle: true, gap: true,
           prompt: "“The king lives with <u>the queen</u>.”" + GAP_PROMPT,
           words: [n("Rēx", "nom", "rēx"), CUM(), T(n("rēgīnā", "abl", "rēgīna", { tag: "after cum" })), P(v("vīvit", "vīvō", "lives"), ".")],
@@ -875,22 +876,22 @@
           options: forms(["rēgīnā", "rēgīnam", "rēgīnae", "rēgīna"]), answer: "rēgīnā",
           whyNot: {
             "rēgīnam": "<i>Rēgīnam</i> is the object form, the accusative. <i>Cum</i> takes the ablative.",
-            "rēgīnae": "<i>Rēgīnae</i> means “of the queen”, “to the queen” or “queens”.",
+            "rēgīnae": "<i>Rēgīnae</i> means “of the queen”, “to the queen” or “queens”. <i>Cum</i>, “with”, takes the ablative.",
             "rēgīna": "<i>Rēgīna</i>, with a short a, is the subject form. The ablative has a long <b>ā</b>."
           },
           clues: [
             { say: "<i>Cum</i> takes the ablative, not the accusative.", eliminates: "rēgīnam" },
             { say: "The king is the subject; the queen is not.", eliminates: "rēgīna" }
           ],
-          why: "<i>Cum</i>, “with”, takes the ablative: <b>rēgīnā</b>, with a long ā at the end." },
+          why: "Look at the word before the gap: <i>cum</i>, “with”. It takes the ablative, and the ablative of words like <i>rēgīna</i> ends in a long <b>-ā</b>: <b>rēgīnā</b>." },
         { id: "c10-words-3", type: "sentence", shuffle: true, prompt: CASE_PROMPT,
           words: [CUM(true), T(n("amīcīs", "abl", "amīcus", { tag: "after cum" })), P(v("venīmus", "veniō", "we are coming"), ".")],
           translation: "We are coming with <b>friends</b>.",
           options: cases(["abl", "dat", "acc", "gen"]), answer: "abl",
           whyNot: {
             dat: "<i>Amīcīs</i> can be the dative, “to friends”. But <i>cum</i> takes the ablative.",
-            acc: "The accusative would be <i>amīcōs</i>.",
-            gen: "“Of friends” would be <i>amīcōrum</i>."
+            acc: "The accusative would be <i>amīcōs</i>. <i>Amīcīs</i> ends in <b>-īs</b>, and <i>Cum</i> takes the ablative.",
+            gen: "“Of friends” would be <i>amīcōrum</i>. The English says “with friends”."
           },
           clues: [
             { say: "<b>-īs</b> is dative or ablative: the little word <i>cum</i> decides.", eliminates: "dat" },
@@ -909,14 +910,14 @@
             { say: "<i>Cupiditās</i> goes like <i>lībertās</i>. Which gender is <i>lībertās</i>?", eliminates: "cupiditās, cupiditātis, m." },
             { say: "<i>Timor</i> goes like <i>amor</i>.", eliminates: "timor, timōris, f." }
           ],
-          why: "<b>vēritās, vēritātis, f.</b>: nouns in <b>-tās</b> and <b>-tūs</b> are feminine. <i>Timor</i> is masculine. Learn the gender with the entry." },
+          why: "Look at the first part: nouns in <b>-tās</b> and <b>-tūs</b> are feminine, so <b>vēritās, vēritātis, f.</b> is right. <i>Timor</i>, like <i>amor</i>, is masculine." },
         { id: "c10-words-5", type: "choice", shuffle: true, gap: true,
           prompt: "“The people’s fear was <u>great</u>.”" + GAP_PROMPT,
           words: [n("Timor", "nom", "timor"), n("populī", "gen", "populus"), T(PR(n("magnus", "pred", "magnus"), "timor", "was")), P(v("erat", "sum", "was"), ".")],
           translation: "The people’s fear was <b>great</b>.",
           options: forms(["magnus", "magna", "magnum", "magnī"]), answer: "magnus",
           whyNot: {
-            "magna": "<i>Timor</i> ends in <b>-or</b>, and it is masculine: <i>magnus</i>, not <i>magna</i>.",
+            "magna": "Here <i>magna</i> would go with a feminine noun. <i>Timor</i> is masculine: its entry says <i>timor, timōris</i>, m.",
             "magnum": "<i>Magnum</i> is neuter, or the object form. <i>Timor</i> is a masculine subject.",
             "magnī": "<i>Magnī</i> would go with <i>populī</i>, “of the great people”. Here the fear is great."
           },
@@ -924,7 +925,7 @@
             { say: "<i>Timor, timōris</i> is <b>m.</b>", eliminates: "magna" },
             { say: "The fear is great, not the people.", eliminates: "magnī" }
           ],
-          why: "<i>Timor</i> is masculine, and after <i>erat</i> the describing word is nominative, like the subject: <b>magnus</b>." },
+          why: "Find the noun it describes: <i>Timor</i>. Its entry, <i>timor, timōris</i>, m., says masculine. With <i>erat</i>, <b>magnus</b> says what the subject was: nominative." },
         { id: "c10-words-6", type: "choice", shuffle: true, gap: true,
           prompt: "“Old age can be <u>happy</u>.”" + GAP_PROMPT,
           words: [n("Senectūs", "nom", "senectūs"), T(PR(n("beāta", "pred", "beātus"), "senectūs", "can be")), INF("esse", "sum", "to be"), P(v("potest", "possum", "can"), ".")],
@@ -932,36 +933,36 @@
           options: forms(["beāta", "beātus", "beātum", "beātae"]), answer: "beāta",
           whyNot: {
             "beātus": "<b>-ūs</b> looks masculine, but <i>senectūs</i> is feminine: <i>senectūs, senectūtis</i>, f.",
-            "beātum": "<i>Beātum</i> is neuter, or the object form.",
-            "beātae": "<i>Beātae</i> is “of” or “to”, or more than one."
+            "beātum": "<i>Beātum</i> is neuter, or the object form. <i>Senectūs</i> is a feminine subject.",
+            "beātae": "<i>Beātae</i> is “of” or “to”, or more than one. Here one old age is the subject: nominative singular."
           },
           clues: [
             { say: "<i>Senectūs</i> is <b>f.</b>, like <i>virtūs</i>.", eliminates: "beātus" },
             { say: "One old age, the subject: nominative singular.", eliminates: "beātae" }
           ],
-          why: "<i>Senectūs, senectūtis</i> is feminine: <i>senectūs</i> <b>beāta</b>. After <i>esse</i> the describing word agrees with the subject." },
+          why: "Find the noun it describes: <i>Senectūs</i>, f. in its entry. Here, with <i>esse potest</i>, the describing word copies the subject: nominative, so <b>beāta</b>." },
         { id: "c10-words-7", type: "choice", shuffle: true, gap: true,
           prompt: "“<u>Since</u> you are coming, I am happy.”" + GAP_PROMPT,
           words: [T(x("Quoniam", "quoniam", "since")), P(v("venīs", "veniō", "you (sg.) are coming"), ","), PR(n("beātus", "pred", "beātus"), "I", "am"), P(v("sum", "sum", "(I) am"), ".")],
           translation: "<b>Since</b> you are coming, I am happy.",
           options: forms(["quoniam", "cum", "sed", "sī"]), answer: "quoniam",
           whyNot: {
-            "cum": "<i>Cum</i> means “with”, and it needs a noun in the ablative.",
-            "sed": "<i>Sed</i> means “but”.",
+            "cum": "Here <i>cum</i> would mean “with”, and it needs a noun in the ablative. A verb follows the gap: <i>venīs</i>.",
+            "sed": "<i>Sed</i> means “but”. The English begins with “Since”: a reason.",
             "sī": "<i>Sī</i> means “if”: “if you are coming”. Here it is a reason."
           },
           clues: [
             { say: "<i>Cum</i> is “with”, and a noun would follow it.", eliminates: "cum" },
             { say: "“If” is not “since”.", eliminates: "sī" }
           ],
-          why: "<b>Quoniam</b>, “since”, gives a reason: since you are coming, I am happy." },
+          why: "Read the English: “Since” gives a reason. <b>Quoniam</b>, “since”, starts a reason: you are coming, so I am happy." },
         { id: "c10-words-8", type: "choice", shuffle: true,
           prompt: "Which word means “road”?",
           options: forms(["via", "vīta", "hōra", "nātūra"]), answer: "via",
           whyNot: {
             "vīta": "<i>Vīta</i>, with a long ī and a t, means “life”.",
-            "hōra": "<i>Hōra</i> means “hour”.",
-            "nātūra": "<i>Nātūra</i> means “nature”."
+            "hōra": "<i>Hōra</i> means “hour”: a time, not a place to walk.",
+            "nātūra": "<i>Nātūra</i> means “nature”, not a road."
           },
           clues: [
             { say: "<i>Vīta</i> looks like it, but it means “life”.", eliminates: "vīta" },
@@ -988,14 +989,14 @@
           options: forms(["invenit", "venit", "vīvit", "vincit"]), answer: "invenit",
           whyNot: {
             "venit": "<i>Venit</i> means “comes”. With <b>in-</b> in front, <i>invenit</i> means “finds”.",
-            "vīvit": "<i>Vīvit</i> means “lives”.",
-            "vincit": "<i>Vincit</i> means “conquers”."
+            "vīvit": "<i>Vīvit</i> means “lives”. The boy does something to the money: he finds it.",
+            "vincit": "<i>Vincit</i> means “conquers”. It looks like <i>invenit</i>, but no one conquers money."
           },
           clues: [
             { say: "<i>Venit</i> is “comes”: the money is found, not come.", eliminates: "venit" },
             { say: "<i>Vincit</i>, “conquers”, looks alike but means something else.", eliminates: "vincit" }
           ],
-          why: "<b>invenit</b>, “finds”: <b>in-</b> + <i>venit</i>, “comes upon”. That is how a thing is found." },
+          why: "Take it apart: <b>in-</b> + <i>venit</i>, “comes upon”: <b>invenit</b>, “finds”. <i>Venit</i> alone is only “comes”." },
         { id: "c10-words-11", type: "choice", shuffle: true,
           prompt: "Which verb says “they …” with a plain <b>-unt</b>, like <i>agunt</i>, and no i?",
           options: forms(["vīvō, vīvere", "fugiō, fugere", "faciō, facere", "veniō, venīre"]), answer: "vīvō, vīvere",
@@ -1024,7 +1025,7 @@
         { mood: "think",
           say: "The signs: <b>-iēbā-</b> was; <b>-iet</b>, <b>-ient</b>, <b>-iam</b> will; <b>-it</b>, <b>-iunt</b> now. Orders: <i>audī</i>, <i>cape</i>, <i>fac</i>, <i>dīc</i>." },
         { mood: "point", point: "notebook", chart: "c10-present",
-          say: "Every chart of the chapter is in your <b>Notebook</b>. And remember: after <i>cum</i> comes the ablative." },
+          say: "Every chart of the chapter is in your <b>Notebook</b>. And remember: <i>cum</i>, “with”, takes the ablative." },
         { mood: "search", show: "recap",
           say: "Fifteen questions. Take your time, and ask the Inspector when you need a hint." }
       ],
@@ -1044,58 +1045,58 @@
           prompt: "Which form means “I come”?",
           options: forms(["veniō", "veniam", "veniēbam", "venīmus"]), answer: "veniō",
           whyNot: {
-            "veniam": "<i>Veniam</i> is the future, “I will come”: <b>-iam</b>.",
-            "veniēbam": "<i>Veniēbam</i> has <b>-iēbā-</b>: “I was coming”.",
-            "venīmus": "<i>Venīmus</i> is “we come”: <b>-mus</b>."
+            "veniam": "<i>Veniam</i>, with <b>-iam</b>, is the future, “I will come”. The present would be <i>veniō</i>.",
+            "veniēbam": "<i>Veniēbam</i> has <b>-iēbā-</b>: the imperfect, “I was coming”. “I come” is now.",
+            "venīmus": "<i>Venīmus</i> ends in <b>-mus</b>: “we come”. The English says “I”."
           },
           clues: [
-            { say: "The present’s “I” ends in <b>-ō</b>, not <b>-am</b>.", eliminates: "veniam" },
+            { say: "Here the present’s “I” ends in <b>-ō</b>, not <b>-am</b>.", eliminates: "veniam" },
             { say: "“I”, not “we”.", eliminates: "venīmus" }
           ],
-          why: "<b>veniō</b>, “I come, I am coming”: the present ends in <b>-ō</b>, like <i>audiō</i>. <i>Veniam</i> is the future." },
+          why: "Find who: “I”. In the four families the present’s “I” ends in <b>-ō</b>, like <i>audiō</i>: <b>veniō</b>, “I come”. With <b>-am</b>, <i>veniam</i> is the future." },
         { id: "c10-fin-2", type: "choice", shuffle: true, gap: true,
           prompt: "“I <u>take</u> the new book.”" + GAP_PROMPT,
           words: [n("Librum", "acc", "liber"), A(n("novum", "acc", "novus"), "librum"), T(P(v("capiō", "capiō", "(I) take"), "."))],
           translation: "I <b>take</b> the new book.",
           options: forms(["capiō", "capiam", "capiēbam", "capimus"]), answer: "capiō",
           whyNot: {
-            "capiam": "<i>Capiam</i> is the future, “I will take”.",
-            "capiēbam": "<i>Capiēbam</i> has <b>-iēbā-</b>: “I was taking”.",
-            "capimus": "<i>Capimus</i> is “we take”: <b>-mus</b>."
+            "capiam": "<i>Capiam</i>, with <b>-iam</b>, is the future, “I will take”. “Take” is now.",
+            "capiēbam": "<i>Capiēbam</i> has <b>-iēbā-</b>: the imperfect, “I was taking”. “Take” is now.",
+            "capimus": "<i>Capimus</i> ends in <b>-mus</b>: “we take”. The English says “I”."
           },
           clues: [
-            { say: "“Take” is now: the present’s “I” ends in <b>-ō</b>.", eliminates: "capiam" },
+            { say: "“Take” is now: here the “I” ends in <b>-ō</b>.", eliminates: "capiam" },
             { say: "“I”: not <b>-mus</b>.", eliminates: "capimus" }
           ],
-          why: "<b>capiō</b>, “I take”: the i of the first part stays, as in <i>audiō</i>. With <b>-am</b>, <i>capiam</i>, it is “I will take”." },
+          why: "Find who: “I”, and “take” is now. In the four families the present’s “I” ends in <b>-ō</b>; the i stays, as in <i>audiō</i>: <b>capiō</b>." },
         { id: "c10-fin-3", type: "choice", shuffle: true, gap: true,
           prompt: "“You (sg.) <u>take</u> the beautiful roses.”" + GAP_PROMPT,
           words: [n("Rosās", "acc", "rosa"), A(n("pulchrās", "acc", "pulcher"), "rosās"), T(P(v("capis", "capiō", "you (sg.) take"), "."))],
           translation: "You <b>take</b> the beautiful roses.",
           options: forms(["capis", "capiēs", "capitis", "capit"]), answer: "capis",
           whyNot: {
-            "capiēs": "<i>Capiēs</i> has <b>-iē-</b>: the future, “you (sg.) will take”.",
-            "capitis": "<i>Capitis</i> is “you (pl.) take”: <b>-tis</b>.",
-            "capit": "<i>Capit</i> is “he / she / it takes”: <b>-t</b>."
+            "capiēs": "<i>Capiēs</i> has <b>-iē-</b> and no <b>-bā-</b>: the future, “you (sg.) will take”. “Take” is now.",
+            "capitis": "<i>Capitis</i> ends in <b>-tis</b>: “you (pl.) take”. The prompt says “you (sg.)”: a lone <b>-s</b>.",
+            "capit": "<i>Capit</i> ends in <b>-t</b>: “he / she / it takes”. The prompt says “you (sg.)”: a lone <b>-s</b>."
           },
           clues: [
             { say: "“Take” is now: no <b>-iē-</b>.", eliminates: "capiēs" },
             { say: "“You (sg.)”: a lone <b>-s</b>.", eliminates: "capitis" }
           ],
-          why: "<b>capis</b>, “you (sg.) take”, with a short i like <i>agis</i>. The fourth family has a long ī: <i>audīs</i>." },
+          why: "Find who: “you (sg.)”, a lone <b>-s</b>. In the present of the third family the i is short: <b>capis</b>, like <i>agis</i>. The fourth family has a long ī: <i>audīs</i>." },
         { id: "c10-fin-4", type: "choice", shuffle: true,
           prompt: "What does <i>audiētis</i> mean?",
           options: meanings([["fut.2p", "you (pl.) will hear"], ["pres.2p", "you (pl.) hear"], ["impf.2p", "you (pl.) were hearing"], ["fut.2s", "you (sg.) will hear"]]), answer: "fut.2p",
           whyNot: {
-            "pres.2p": "“You (pl.) hear” would be <i>audītis</i>, with a long ī and no e.",
-            "impf.2p": "“You (pl.) were hearing” would be <i>audiēbātis</i>, with <b>-iēbā-</b>.",
-            "fut.2s": "“You (sg.) will hear” would be <i>audiēs</i>, with a lone <b>-s</b>."
+            "pres.2p": "“You (pl.) hear” would be <i>audītis</i>, with a long ī and no e. <i>Audiētis</i> has <b>-iē-</b>.",
+            "impf.2p": "“You (pl.) were hearing” would be <i>audiēbātis</i>, with <b>-iēbā-</b>. <i>Audiētis</i> has no <b>-bā-</b>.",
+            "fut.2s": "“You (sg.) will hear” would be <i>audiēs</i>, with a lone <b>-s</b>. <i>Audiētis</i> ends in <b>-tis</b>."
           },
           clues: [
             { say: "<i>Audītis</i> has a long ī; <i>audiētis</i> has <b>-iē-</b>: the future.", eliminates: "pres.2p" },
             { say: "<b>-tis</b>: more than one.", eliminates: "fut.2s" }
           ],
-          why: "<b>audiētis</b>, “you (pl.) will hear”: <b>-iē-</b> and <b>-tis</b>. Mind <i>audītis</i>, “you (pl.) hear”." },
+          why: "Read the end: <b>-tis</b>, “you (pl.)”. Before it, <b>-iē-</b> with no <b>-bā-</b>: the future. So <b>you (pl.) will hear</b>. Mind <i>audītis</i>, which is now." },
         { id: "c10-fin-5", type: "choice", shuffle: true, gap: true,
           prompt: "“Tomorrow we <u>will take</u> the books.”" + GAP_PROMPT,
           words: [CRAS(true), n("librōs", "acc", "liber"), T(P(v("capiēmus", "capiō", "we will take"), "."))],
@@ -1103,73 +1104,73 @@
           options: forms(["capiēmus", "capimus", "capiēbāmus", "capiam"]), answer: "capiēmus",
           whyNot: {
             "capimus": "<i>Capimus</i> is the present, “we take”. <i>Crās</i> needs the future.",
-            "capiēbāmus": "<i>Capiēbāmus</i> has <b>-iēbā-</b>: “we were taking”.",
+            "capiēbāmus": "<i>Capiēbāmus</i> has <b>-iēbā-</b>: the imperfect, “we were taking”. <i>Crās</i> needs the future.",
             "capiam": "<i>Capiam</i> is “I will take”. Here “we” take: <b>-mus</b>."
           },
           clues: [
             { say: "<i>Crās</i>: the future, <b>-iēmus</b>.", eliminates: "capimus" },
             { say: "“We”: <b>-mus</b>.", eliminates: "capiam" }
           ],
-          why: "Tomorrow, so the future: <b>capiēmus</b>, “we will take”, like <i>agēmus</i> with an i before it." },
+          why: "<i>Crās</i>, “tomorrow”, asks for the future, and “we” for <b>-mus</b>. The future of an -iō verb goes like <i>agēmus</i>, with an i: <b>capiēmus</b>." },
         { id: "c10-fin-6", type: "choice", shuffle: true, gap: true,
           prompt: "“We <u>were hearing</u> the songs of nature.”" + GAP_PROMPT,
           words: [n("Carmina", "acc", "carmen"), n("nātūrae", "gen", "nātūra"), T(P(v("audiēbāmus", "audiō", "we were hearing"), "."))],
           translation: "We <b>were hearing</b> the songs of nature.",
           options: forms(["audiēbāmus", "audiēmus", "audīmus", "audiēbam"]), answer: "audiēbāmus",
           whyNot: {
-            "audiēmus": "<i>Audiēmus</i> has no <b>-bā-</b>: the future, “we will hear”.",
-            "audīmus": "<i>Audīmus</i> is the present, “we hear”.",
-            "audiēbam": "<i>Audiēbam</i> is “I was hearing”."
+            "audiēmus": "<i>Audiēmus</i> has no <b>-bā-</b>: the future, “we will hear”. “Were hearing” needs <b>-iēbā-</b>.",
+            "audīmus": "<i>Audīmus</i> is the present, “we hear”. “Were hearing” needs <b>-iēbā-</b>.",
+            "audiēbam": "<i>Audiēbam</i> ends in <b>-m</b>: “I was hearing”. The English says “we”: <b>-mus</b>."
           },
           clues: [
             { say: "“Were hearing”: <b>-iēbā-</b>.", eliminates: "audiēmus" },
             { say: "“We”: <b>-mus</b>.", eliminates: "audiēbam" }
           ],
-          why: "<b>audiēbāmus</b>, “we were hearing”: <b>-iēbā-</b>, then <b>-mus</b>." },
+          why: "Build it: “were hearing” is the imperfect, <b>-iēbā-</b> in the fourth family, and “we” is <b>-mus</b>: <b>audiēbāmus</b>." },
         { id: "c10-fin-7", type: "sentence", shuffle: true, prompt: FORM_PROMPT,
           words: [TUM(true), A(n("aliōs", "acc", "alius"), "librōs"), n("librōs", "acc", "liber"), P(VT("capiēbātis", "capiō", "take", "imperfect"), ".")],
           translation: "Then <b>you were taking</b> other books.",
           options: cells([["impf.2p", "you (pl.) were taking"], ["fut.2p", "you (pl.) will take"], ["pres.2p", "you (pl.) take"], ["impf.2s", "you (sg.) were taking"]]), answer: "impf.2p",
           whyNot: {
-            "fut.2p": "The future would be <i>capiētis</i>, with no <b>-bā-</b>.",
-            "pres.2p": "The present would be <i>capitis</i>.",
-            "impf.2s": "One person would be <i>capiēbās</i>, with a lone <b>-s</b>."
+            "fut.2p": "The future would be <i>capiētis</i>, with no <b>-bā-</b>. <i>Capiēbātis</i> has <b>-iēbā-</b>.",
+            "pres.2p": "The present would be <i>capitis</i>, with a short i. <i>Capiēbātis</i> has <b>-iēbā-</b>.",
+            "impf.2s": "One person would be <i>capiēbās</i>, with a lone <b>-s</b>. <i>Capiēbātis</i> ends in <b>-tis</b>."
           },
           clues: [
             { say: "<b>-iēbā-</b>: the imperfect.", eliminates: "fut.2p" },
             { say: "<b>-tis</b>: more than one.", eliminates: "impf.2s" }
           ],
-          why: "<b>capiēbātis</b>, “you (pl.) were taking”: <b>-iēbā-</b> and <b>-tis</b>. <i>Tum</i>, “then”, fits a story in the past." },
+          why: "Take it apart: <i>cap-</i> + <b>-iēbā-</b>, the imperfect, + <b>-tis</b>, “you (pl.)”: <b>2nd plural, imperfect</b>. <i>Tum</i>, “then”, fits the past." },
         { id: "c10-fin-8", type: "choice", shuffle: true,
           prompt: "Which form fills the empty row of this chart of <i>audiō, audīre</i>, “hear”?",
           chart: chart("The <b>future</b> of <i>audiō</i>", ["audiam", "audiēs", "audiet", "audiēmus", "audiētis", "audient"], "3s",
             { caption: "The future of audiō", tense: "fut", verb: "ch10-audio" }),
           options: forms(["audiet", "audit", "audiēbat", "audiunt"]), answer: "audiet",
           whyNot: {
-            "audit": "<i>Audit</i> is the present, “he / she / it hears”: no e before <b>-t</b>.",
-            "audiēbat": "<i>Audiēbat</i> has <b>-iēbā-</b>: the imperfect, “he / she / it was hearing”.",
+            "audit": "<i>Audit</i> is the present: no e before <b>-t</b>. The chart’s title says <b>future</b>.",
+            "audiēbat": "<i>Audiēbat</i> has <b>-iēbā-</b>: the imperfect. The chart’s title says <b>future</b>.",
             "audiunt": "<i>Audiunt</i> is the present, “they hear”. The empty row is “he / she / it”."
           },
           clues: [
-            { say: "The future has an <b>e</b> before <b>-t</b>.", eliminates: "audit" },
+            { say: "This future has an <b>e</b> before <b>-t</b>.", eliminates: "audit" },
             { say: "The empty row is one person: <b>-t</b>.", eliminates: "audiunt" }
           ],
-          why: "<b>audiet</b>, “he / she / it will hear”: <b>-iet</b>." },
+          why: "The title says future: <b>-iam</b>, <b>-iēs</b>, then <b>-iet</b> for “he / she / it”: <b>audiet</b>." },
         { id: "c10-fin-9", type: "choice", shuffle: true,
           prompt: "Which form fills the empty row of this chart of <i>capiō, capere</i>, “take”?",
           chart: chart("The <b>present</b> of <i>capiō</i>", ["capiō", "capis", "capit", "capimus", "capitis", "capiunt"], "3p",
             { caption: "The present of capiō", tense: "pres", verb: "ch10-capio" }),
           options: forms(["capiunt", "capient", "capiet", "capiēbant"]), answer: "capiunt",
           whyNot: {
-            "capient": "<i>Capient</i> has an <b>e</b> before <b>-nt</b>: the future, “they will take”.",
-            "capiet": "<i>Capiet</i> is the future, “he / she / it will take”.",
-            "capiēbant": "<i>Capiēbant</i> has <b>-iēbā-</b>: the imperfect, “they were taking”."
+            "capient": "<i>Capient</i> has an <b>e</b> before <b>-nt</b>: the future. The title says <b>present</b>.",
+            "capiet": "<i>Capiet</i> is the future, and <b>-t</b> is not “they”. The title says <b>present</b>.",
+            "capiēbant": "<i>Capiēbant</i> has <b>-iēbā-</b>: the imperfect. The title says <b>present</b>."
           },
           clues: [
-            { say: "The present has a <b>u</b> before <b>-nt</b>, not an e.", eliminates: "capient" },
+            { say: "Here the present has a <b>u</b> before <b>-nt</b>, not an e.", eliminates: "capient" },
             { say: "The empty row is “they”: <b>-nt</b>.", eliminates: "capiet" }
           ],
-          why: "<b>capiunt</b>, “they take”: short i’s in the other rows, but <b>-iunt</b> in “they”, like <i>audiunt</i>." },
+          why: "Read the title: the present. Its “they” has <b>-iunt</b>, like <i>audiunt</i>: <b>capiunt</b>." },
         { id: "c10-fin-10", type: "choice", shuffle: true,
           prompt: "Which are the principal parts of <i>veniō</i>, “come”?",
           options: forms(["veniō, venīre, vēnī, ventum", "veniō, venīre, veniēbam, ventum", "veniō, venīs, venit", "venīre, veniō, vēnī, ventum"]), answer: "veniō, venīre, vēnī, ventum",
@@ -1189,9 +1190,9 @@
           translation: "They <b>live</b> in our country.",
           options: forms(["vīvunt", "vīvent", "vīvit", "vīvēbant"]), answer: "vīvunt",
           whyNot: {
-            "vīvent": "<i>Vīvent</i> has an <b>e</b> before <b>-nt</b>: the future, “they will live”.",
-            "vīvit": "<i>Vīvit</i> is “he / she / it lives”: one person.",
-            "vīvēbant": "<i>Vīvēbant</i> has <b>-ēbā-</b>: the imperfect, “they were living”."
+            "vīvent": "<i>Vīvent</i> has an <b>e</b> before <b>-nt</b>: the future, “they will live”. “Live” is now.",
+            "vīvit": "<i>Vīvit</i> ends in <b>-t</b>: “he / she / it lives”. The English says “they”: <b>-nt</b>.",
+            "vīvēbant": "<i>Vīvēbant</i> has <b>-ēbā-</b>: the imperfect, “they were living”. “Live” is now."
           },
           clues: [
             { say: "“Live” is now: a <b>u</b> before <b>-nt</b>.", eliminates: "vīvent" },
@@ -1204,9 +1205,9 @@
           translation: "The teacher <b>will tell</b> the truth.",
           options: forms(["dīcet", "dīcit", "dīcēbat", "dīcent"]), answer: "dīcet",
           whyNot: {
-            "dīcit": "<i>Dīcit</i> has an <b>i</b>: the present, “he / she / it tells”.",
-            "dīcēbat": "<i>Dīcēbat</i> has <b>-ēbā-</b>: the imperfect, “he / she / it was telling”.",
-            "dīcent": "<i>Dīcent</i> is the future too, but <b>-nt</b> means “they”."
+            "dīcit": "<i>Dīcit</i> has an <b>i</b> before <b>-t</b>: the present, “he / she / it tells”. “Will tell” is later.",
+            "dīcēbat": "<i>Dīcēbat</i> has <b>-ēbā-</b>: the imperfect, “he / she / it was telling”. “Will tell” is later.",
+            "dīcent": "<i>Dīcent</i> is the future too, but <b>-nt</b> means “they”. <i>Magister</i> is one teacher: <b>-t</b>."
           },
           clues: [
             { say: "“Will tell”: an <b>e</b> before <b>-t</b>.", eliminates: "dīcit" },
@@ -1220,26 +1221,26 @@
           options: forms(["rēge", "rēgem", "rēgī", "rēgis"]), answer: "rēge",
           whyNot: {
             "rēgem": "<i>Rēgem</i> is the object form, the accusative. <i>Cum</i> takes the ablative.",
-            "rēgī": "<i>Rēgī</i> is the dative, “to the king”.",
-            "rēgis": "<i>Rēgis</i> means “of the king”."
+            "rēgī": "<i>Rēgī</i> is the dative, “to the king”. <i>Cum</i>, “with”, takes the ablative.",
+            "rēgis": "<i>Rēgis</i> means “of the king”. <i>Cum</i>, “with”, takes the ablative."
           },
           clues: [
             { say: "<i>Cum</i> takes the ablative, not the accusative.", eliminates: "rēgem" },
             { say: "“With the king”, not “of the king”.", eliminates: "rēgis" }
           ],
-          why: "<i>Cum</i>, “with”, takes the ablative: <i>rēg-</i> + <b>-e</b>, <b>rēge</b>." },
+          why: "Look before the gap: <i>cum</i>, “with”, takes the ablative. Words like <i>rēx, rēgis</i> make it with <b>-e</b>: <i>rēg-</i> + <b>-e</b>, <b>rēge</b>." },
         { id: "c10-fin-14", type: "choice", shuffle: true, gap: true,
           prompt: "“Friendship is a great <u>pleasure</u>.”" + GAP_PROMPT,
           words: [n("Amīcitia", "nom", "amīcitia"), A(n("magna", "pred", "magnus"), "voluptās"), T(PR(n("voluptās", "pred", "voluptās"), "amīcitia", "is")), P(v("est", "sum", "is"), ".")],
           translation: "Friendship is a great <b>pleasure</b>.",
           options: forms(["voluptās", "voluptātem", "voluptātis", "voluptāte"]), answer: "voluptās",
           whyNot: {
-            "voluptātem": "<i>Voluptātem</i> is the object form. After <i>est</i> comes the subject form, the nominative.",
-            "voluptātis": "<i>Voluptātis</i> means “of pleasure”.",
-            "voluptāte": "<i>Voluptāte</i> is the ablative, “by” or “with pleasure”."
+            "voluptātem": "<i>Voluptātem</i> is the object form, the accusative. With <i>est</i>, what the subject is stands in the nominative.",
+            "voluptātis": "<i>Voluptātis</i> means “of pleasure”. Friendship is a pleasure itself.",
+            "voluptāte": "<i>Voluptāte</i> is the ablative, “by” or “with pleasure”. Friendship is the pleasure: with <i>est</i>, the nominative."
           },
           clues: [
-            { say: "After <i>est</i>, the nominative, as for the subject.", eliminates: "voluptātem" },
+            { say: "With <i>est</i>, the nominative, as for the subject.", eliminates: "voluptātem" },
             { say: "“A pleasure”, not “of pleasure”.", eliminates: "voluptātis" }
           ],
           why: "<i>Sum</i> works like an equals sign: friendship = a great pleasure. So <b>voluptās</b> is nominative, like <i>amīcitia</i>." },
@@ -1248,9 +1249,9 @@
           translation: "The hours of our life <b>flee</b>.",
           options: cells([["pres.3p", "they flee"], ["fut.3p", "they will flee"], ["impf.3p", "they were fleeing"], ["pres.3s", "he / she / it flees"]]), answer: "pres.3p",
           whyNot: {
-            "fut.3p": "The future would be <i>fugient</i>, with an <b>e</b> before <b>-nt</b>.",
-            "impf.3p": "The imperfect would be <i>fugiēbant</i>, with <b>-iēbā-</b>.",
-            "pres.3s": "One would be <i>fugit</i>, with <b>-t</b>."
+            "fut.3p": "The future would be <i>fugient</i>, with an <b>e</b> before <b>-nt</b>. <i>Fugiunt</i> has a <b>u</b>.",
+            "impf.3p": "The imperfect would be <i>fugiēbant</i>, with <b>-iēbā-</b>. <i>Fugiunt</i> has no <b>-bā-</b>.",
+            "pres.3s": "One would be <i>fugit</i>, with <b>-t</b>. <i>Hōrae</i>, the hours, are many: <b>-nt</b>."
           },
           clues: [
             { say: "<b>-iunt</b>: the present. The future has <b>-ient</b>.", eliminates: "fut.3p" },
@@ -1270,8 +1271,8 @@
     jobs: JOBS,
     method: [
       { title: "Find the family", text: "The infinitive tells: -īre is the fourth family, -ere the third. An entry in -iō, -ere is the third family with a borrowed i." },
-      { title: "Read the tense", text: "-iēbā- is “was”; -iet, -ient and -iam are “will”; -it and -iunt are now." },
-      { title: "Who does it?", text: "The last letters say who: -ō or -m I, -s you (sg.), -t he / she / it, -mus we, -tis you (pl.), -nt they. After cum comes the ablative." }
+      { title: "Read the tense", text: "In these verbs -iēbā- is “was”; -iet, -ient and -iam are “will”; -it and -iunt are now." },
+      { title: "Who does it?", text: "The last letters say who: -ō or -m I, -s you (sg.), -t he / she / it, -mus we, -tis you (pl.), -nt they. Cum, “with”, takes the ablative." }
     ],
     /* the Notebook's word list: every word of chapter 10, and every older word of the sentences and questions */
     wordList: {

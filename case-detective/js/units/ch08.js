@@ -58,6 +58,7 @@
  * its caption (the title as plain text), the tense, the verb's id, and six rows 1st singular to 3rd plural, each
  * with who, label and form; one row is empty (gap: true), and its form is the right card. The wrong cards are
  * forms outside the chart, as the drill's are.
+ * (2.13.4) The alibis (whyNot) and case notes (why) teach the step and the rule, not the answer alone.
  */
 (function (root) {
   "use strict";
@@ -187,14 +188,14 @@
           options: forms(["scrībō, scrībere", "doceō, docēre", "dēmōnstrō, dēmōnstrāre", "videō, vidēre"]), answer: "scrībō, scrībere",
           whyNot: {
             "doceō, docēre": "<i>Docēre</i> has a long <b>ē</b>: the second family, like <i>monēre</i>. The third family has a short e.",
-            "dēmōnstrō, dēmōnstrāre": "<b>-āre</b> is the first family, like <i>laudāre</i>.",
-            "videō, vidēre": "<i>Vidēre</i> has a long <b>ē</b>: the second family, like <i>monēre</i>."
+            "dēmōnstrō, dēmōnstrāre": "<i>Dēmōnstrāre</i> ends in <b>-āre</b>: the first family, like <i>laudāre</i>. The third family’s infinitive ends in <b>-ere</b>, with a short e.",
+            "videō, vidēre": "<i>Vidēre</i> has a long <b>ē</b>: the second family, like <i>monēre</i>. The third family has a short e."
           },
           clues: [
             { say: "The third family’s infinitive ends in <b>-ere</b> with a short e, not <b>-ēre</b>.", eliminates: "doceō, docēre" },
             { say: "<b>-āre</b> is the first family.", eliminates: "dēmōnstrō, dēmōnstrāre" }
           ],
-          why: "<i>Scrībere</i> ends in <b>-ere</b> with a short e, as <i>agere</i> does: the third family. <i>Docēre</i> and <i>vidēre</i> have a long <b>ē</b>: the second." },
+          why: "Read the infinitive, the second part. A short <b>-ere</b> is the third family, <b>-ēre</b> the second, <b>-āre</b> the first. So <b>scrībō, scrībere</b> is third, like <i>agere</i>." },
         { id: "c8-third-2", type: "choice", shuffle: false,
           prompt: "<i>dūcō, dūcere</i>: take off all of <b>-ere</b> from <i>dūcere</i>. What is left for the endings?",
           options: forms(["dūcere-", "dūcer-", "dūc-", "dūcō-"]), answer: "dūc-",
@@ -207,20 +208,20 @@
             { say: "The endings go on the second part, the infinitive, without its ending.", eliminates: "dūcō-" },
             { say: "Take off all of <b>-ere</b>, not just the <b>-e</b>.", eliminates: "dūcer-" }
           ],
-          why: "Take off all of <b>-ere</b> from <i>dūcere</i>: <b>dūc-</b>. The endings go on it: <i>dūcō</i>, <i>dūcis</i>, <i>dūcit</i>. Your book writes the stem <i>dūce-</i>: its e turns into i (<i>dūcit</i>) or u (<i>dūcunt</i>). Both ways give the same forms." },
+          why: "In the third family, take all of <b>-ere</b> off the infinitive: <b>dūc-</b>. The endings go on it: <i>dūcō</i>, <i>dūcis</i>. Your book writes <i>dūce-</i>: its e turns into i (<i>dūcit</i>) or u (<i>dūcunt</i>)." },
         { id: "c8-third-3", type: "choice", shuffle: true,
           prompt: "Which form means “they lead”?",
           options: forms(["dūcunt", "dūcent", "dūcit", "dūcēbant"]), answer: "dūcunt",
           whyNot: {
             "dūcent": "<i>Dūcent</i> is the future, “they will lead”. It looks like <i>monent</i>, but <i>dūcere</i> is the third family.",
-            "dūcit": "<i>Dūcit</i> is “he / she / it leads”: one person.",
-            "dūcēbant": "<i>Dūcēbant</i> has <b>-ēbā-</b>: the imperfect, “they were leading”."
+            "dūcit": "<i>Dūcit</i> ends in <b>-t</b>: “he / she / it leads”, one person. “They” ends in <b>-nt</b>.",
+            "dūcēbant": "<i>Dūcēbant</i> has <b>-ēbā-</b>: the imperfect, “they were leading”. “They lead” is the present, with no sign."
           },
           clues: [
             { say: "In the third family “they” ends in <b>-unt</b> in the present.", eliminates: "dūcent" },
             { say: "<b>-nt</b> means “they”.", eliminates: "dūcit" }
           ],
-          why: "<i>dūc-</i> + <b>-unt</b>: <b>dūcunt</b>, “they lead”. In the present the third family has a <b>u</b> before <b>-nt</b>; the future has an e: <i>dūcent</i>." },
+          why: "“They lead” is the present. In the third family the present has a <b>u</b> before <b>-nt</b>, the future an e (<i>dūcent</i>): <i>dūc-</i> + <b>-unt</b>, <b>dūcunt</b>." },
         { id: "c8-third-4", type: "sentence", shuffle: true, prompt: FORM_PROMPT,
           words: [n("Fīliae", "nom", "fīlia"), A(n("meae", "nom", "meus"), "fīliae"), n("nōmina", "acc", "nōmen"), n("rēgum", "gen", "rēx"), P(VT("discunt", "discō", "learn", "present"), ".")],
           translation: "My daughters <b>learn</b> the names of the kings.",
@@ -228,25 +229,25 @@
           whyNot: {
             "fut.3p": "The future would be <i>discent</i>, with an e before <b>-nt</b>. <i>Discunt</i> has a u: the present.",
             "pres.3s": "One person would be <i>discit</i>, with <b>-t</b>. <b>-nt</b> means “they”.",
-            "impf.3p": "The imperfect would be <i>discēbant</i>, with <b>-ēbā-</b>."
+            "impf.3p": "The imperfect would be <i>discēbant</i>, with <b>-ēbā-</b>. <i>Discunt</i> has no sign."
           },
           clues: [
-            { say: "A <b>u</b> before <b>-nt</b>: the present. The future has an e.", eliminates: "fut.3p" },
+            { say: "In this family a <b>u</b> before <b>-nt</b> is the present. The future has an e.", eliminates: "fut.3p" },
             { say: "<b>-nt</b>: more than one daughter.", eliminates: "pres.3s" }
           ],
-          why: "<i>disc-</i> + <b>-unt</b>: <b>discunt</b>, “they learn”, the present, 3rd plural. My daughters are learning the names of the kings." },
+          why: "Read the letter before <b>-nt</b>: in the third family a <b>u</b> is the present, an e the future. <i>disc-</i> + <b>-unt</b>: <b>discunt</b>, “they learn”." },
         { id: "c8-third-5", type: "choice", shuffle: true, gap: true,
           prompt: "“My sister <u>is writing</u> a letter.”" + GAP_PROMPT,
           words: [n("Soror", "nom", "soror"), A(n("mea", "nom", "meus"), "soror"), n("litterās", "acc", "litterae"), T(P(v("scrībit", "scrībō", "is writing"), "."))],
           translation: "My sister <b>is writing</b> a letter.",
           options: forms(["scrībit", "scrībet", "scrībunt", "scrībēbat"]), answer: "scrībit",
           whyNot: {
-            "scrībet": "<i>Scrībet</i> has an e before <b>-t</b>: the future, “he / she / it will write”.",
-            "scrībunt": "<i>Scrībunt</i> is “they write”. One sister writes: <b>-t</b>.",
-            "scrībēbat": "<i>Scrībēbat</i> has <b>-ēbā-</b>: the imperfect, “he / she / it was writing”."
+            "scrībet": "<i>Scrībet</i> has an e before <b>-t</b>: the future, “he / she / it will write”. “Is writing” is happening now.",
+            "scrībunt": "<i>Scrībunt</i> ends in <b>-nt</b>: “they write”. One sister writes: <b>-t</b>.",
+            "scrībēbat": "<i>Scrībēbat</i> has <b>-ēbā-</b>: the imperfect, “he / she / it was writing”. The English says “is writing”."
           },
           clues: [
-            { say: "“Is writing” is the present: an <b>i</b> before <b>-t</b>.", eliminates: "scrībet" },
+            { say: "“Is writing” is the present: here an <b>i</b> before <b>-t</b>.", eliminates: "scrībet" },
             { say: "One sister: <b>-t</b>.", eliminates: "scrībunt" }
           ],
           why: "“Is writing” is the present. The third family has an <b>i</b> before <b>-t</b>: <b>scrībit</b>. With an e, <i>scrībet</i>, it would be the future." },
@@ -264,22 +265,22 @@
             { say: "One person: the singular order.", eliminates: "dūcite" },
             { say: "An order has no <b>-s</b> at the end.", eliminates: "dūcis" }
           ],
-          why: "<b>Dūc</b> is a short order, with no e at the end. To more than one person: <i>dūcite</i>. Your book has four short orders: <i>dīc</i>, “say!”, <i>dūc</i>, “lead!”, <i>fac</i>, “do, make!”, <i>fer</i>, “bring!”. You know <i>dūcō</i> now; the other three verbs come later." },
+          why: "One person is told, and <i>dūcō</i>’s order to one is short: <b>dūc</b>, “lead!”, with no e. Your book has four short orders: <i>dīc</i>, <i>dūc</i>, <i>fac</i>, <i>fer</i>. The other three verbs come later." },
         { id: "c8-third-7", type: "choice", shuffle: true, gap: true,
           prompt: "“Pupils, <u>write</u> your names!”" + GAP_PROMPT,
           words: [P(n("Discipulī", "voc", "discipulus"), ","), T(v("scrībite", "scrībō", "write!")), n("nōmina", "acc", "nōmen"), P(A(n("vestra", "acc", "vester"), "nōmina"), "!")],
           translation: "Pupils, <b>write</b> your names!",
           options: forms(["scrībite", "scrībitis", "scrībe", "scrībere"]), answer: "scrībite",
           whyNot: {
-            "scrībitis": "<i>Scrībitis</i> is a statement, “you (pl.) write”. The order to more than one ends in <b>-ite</b>.",
+            "scrībitis": "<i>Scrībitis</i> is a statement, “you (pl.) write”. Here the order to more than one ends in <b>-ite</b>.",
             "scrībe": "<i>Scrībe</i> is an order to one person. Here many pupils are told.",
-            "scrībere": "<i>Scrībere</i> is the infinitive, “to write”."
+            "scrībere": "<i>Scrībere</i> is the infinitive, “to write”. The pupils are spoken to and told what to do: an order."
           },
           clues: [
-            { say: "An order to more than one ends in <b>-ite</b>, not <b>-itis</b>.", eliminates: "scrībitis" },
+            { say: "Here an order to more than one ends in <b>-ite</b>, not <b>-itis</b>.", eliminates: "scrībitis" },
             { say: "The pupils are many.", eliminates: "scrībe" }
           ],
-          why: "An order to more than one person: <i>scrīb-</i> + <b>-ite</b>, <b>scrībite</b>. To one person it is <i>scrībe</i>. <i>Scrībitis</i>, “you (pl.) write”, only says what they do." },
+          why: "The pupils are told to write: an order to more than one, <i>scrīb-</i> + <b>-ite</b>, <b>scrībite</b>. To one person: <i>scrībe</i>. <i>Scrībitis</i> only says what they do." },
         { id: "c8-third-8", type: "choice", shuffle: true, gap: true,
           prompt: "“We can <u>overcome</u> great toil.”" + GAP_PROMPT,
           words: [A(n("Magnum", "acc", "magnus"), "labōrem"), n("labōrem", "acc", "labor"), T(INF("vincere", "vincō", "to overcome")), P(v("possumus", "possum", "we can"), ".")],
@@ -287,19 +288,19 @@
           options: forms(["vincere", "vincimus", "vince", "vincēmus"]), answer: "vincere",
           whyNot: {
             "vincimus": "<i>Vincimus</i> is “we overcome”. <i>Possumus</i> already says “we”: it needs an infinitive.",
-            "vince": "<i>Vince</i> is an order to one person, “overcome!”.",
-            "vincēmus": "<i>Vincēmus</i> is the future, “we will overcome”."
+            "vince": "<i>Vince</i> is an order to one person, “overcome!”. <i>Possumus</i> needs an infinitive, “to overcome”.",
+            "vincēmus": "<i>Vincēmus</i> is the future, “we will overcome”. <i>Possumus</i> already says “we”: it needs an infinitive."
           },
           clues: [
             { say: "After <i>possumus</i> comes the infinitive, “to …”.", eliminates: "vincimus" },
-            { say: "The infinitive ends in <b>-ere</b>.", eliminates: "vince" }
+            { say: "This verb’s infinitive ends in <b>-ere</b>.", eliminates: "vince" }
           ],
           why: "<i>Possumus</i>, “we can”, needs an infinitive: <b>vincere</b>, “to overcome”. The third family’s infinitive ends in <b>-ere</b>, with a short e." },
         { id: "c8-third-9", type: "choice", shuffle: false,
           prompt: "<i>vincō, vincere, vīcī, victum</i>: which part tells you the family?",
           options: forms(["vincō", "vincere", "vīcī", "victum"]), answer: "vincere",
           whyNot: {
-            "vincō": "Every family’s first part ends in <b>-ō</b>: <i>laudō</i>, <i>moneō</i>, <i>vincō</i>. It does not tell.",
+            "vincō": "<i>Vincō</i> ends in <b>-ō</b> like <i>laudō</i>: the first part cannot tell the first family from the third. The infinitive can.",
             "vīcī": "The third part is for tenses of later chapters. The family shows in the infinitive.",
             "victum": "The fourth part is for tenses of later chapters. The family shows in the infinitive."
           },
@@ -321,7 +322,7 @@
             { say: "“Of the sister” would be <i>sorōris</i>, with <b>-is</b>.", eliminates: "gen" },
             { say: "<i>Librum</i> gets the action: the book is shown.", eliminates: "acc" }
           ],
-          why: "My brother shows a book <b>to his sister</b>: she receives it, so <b>sorōrī</b> is dative, the indirect object. In the third declension <b>-ī</b> means “to”: <i>sorōr-</i> + <b>-ī</b>." }
+          why: "Ask who receives the book: his sister. Who receives is dative, and the third declension’s dative singular ends in <b>-ī</b>: <b>sorōrī</b>." }
       ]
     },
 
@@ -335,7 +336,7 @@
         { mood: "point", point: "notebook", chart: "c08-future",
           say: "Compare: <i>laudābit</i>, <i>monēbit</i>, but <i>aget</i>. All three futures stand side by side in your <b>Notebook</b>." },
         { mood: "think", show: "recap",
-          say: "So read the vowel before the ending. <b>i</b>: the present, <i>agit</i>. <b>e</b> or <b>ē</b>: the future, <i>aget</i>, <i>agēs</i>. And <i>agam</i>, with an <b>a</b>, is a future too: the present is <i>agō</i>." },
+          say: "So in this family read the vowel before the ending. <b>i</b>: the present, <i>agit</i>. <b>e</b> or <b>ē</b>: the future, <i>aget</i>, <i>agēs</i>. And <i>agam</i>, with an <b>a</b>, is a future too: the present is <i>agō</i>." },
         { mood: "point",
           say: "The imperfect is the easy one: <b>-ēbā-</b>, <i>agēbam</i>, <i>agēbat</i>. Present, imperfect and future together are the <b>present system</b>: all three are made from the present stem, <i>ag-</i>." },
         { mood: "search",
@@ -392,27 +393,27 @@
           options: forms(["dūcet", "dūcit", "dūcēbat", "dūcent"]), answer: "dūcet",
           whyNot: {
             "dūcit": "<i>Dūcit</i> has an <b>i</b>: the present, “he / she / it leads”. The future has an e.",
-            "dūcēbat": "<i>Dūcēbat</i> has <b>-ēbā-</b>: the imperfect, “he / she / it was leading”.",
+            "dūcēbat": "<i>Dūcēbat</i> has <b>-ēbā-</b>: the imperfect, “he / she / it was leading”. “Will lead” is the future.",
             "dūcent": "<i>Dūcent</i> is the future too, but <b>-nt</b> means “they”."
           },
           clues: [
-            { say: "“Will” in the third family: an <b>e</b> before the ending, not an i.", eliminates: "dūcit" },
+            { say: "“Will” in the third family: an <b>e</b> before <b>-t</b>, not an i.", eliminates: "dūcit" },
             { say: "One person: <b>-t</b>, not <b>-nt</b>.", eliminates: "dūcent" }
           ],
-          why: "<i>dūc-</i> + <b>-et</b>: <b>dūcet</b>, “he / she / it will lead”. No <b>-bi-</b> in the third family’s future." },
+          why: "“Will” is the future. The third family’s future has no <b>-bi-</b>: it puts an <b>e</b> before <b>-t</b>. So <i>dūc-</i> + <b>-et</b> is <b>dūcet</b>, “he / she / it will lead”." },
         { id: "c8-future-2", type: "choice", shuffle: true,
           prompt: "What does <i>agēs</i> mean?",
           options: meanings([["fut.2s", "you (sg.) will drive"], ["pres.2s", "you (sg.) drive"], ["impf.2s", "you (sg.) were driving"], ["fut.2p", "you (pl.) will drive"]]), answer: "fut.2s",
           whyNot: {
-            "pres.2s": "“You (sg.) drive” would be <i>agis</i>, with an <b>i</b>.",
-            "impf.2s": "“You (sg.) were driving” would be <i>agēbās</i>, with <b>-ēbā-</b>.",
-            "fut.2p": "“You (pl.) will drive” would be <i>agētis</i>, with <b>-tis</b>."
+            "pres.2s": "“You (sg.) drive” would be <i>agis</i>, with an <b>i</b>. <i>Agēs</i> has an <b>ē</b>: the future.",
+            "impf.2s": "“You (sg.) were driving” would be <i>agēbās</i>, with <b>-ēbā-</b>. <i>Agēs</i> has no <b>-ēbā-</b>.",
+            "fut.2p": "“You (pl.) will drive” would be <i>agētis</i>, with <b>-tis</b>. A lone <b>-s</b> is one person."
           },
           clues: [
-            { say: "An <b>ē</b> before <b>-s</b>: the future. The present has an i.", eliminates: "pres.2s" },
+            { say: "In this family an <b>ē</b> before <b>-s</b> is the future. The present has an i.", eliminates: "pres.2s" },
             { say: "A lone <b>-s</b> is one person.", eliminates: "fut.2p" }
           ],
-          why: "<i>ag-</i> + <b>-ēs</b>: <b>agēs</b>, “you (sg.) will drive”. The present is <i>agis</i>, with an i." },
+          why: "No <b>-ēbā-</b>, so read the vowel before <b>-s</b>: in the third family <b>ē</b> is the future, i the present (<i>agis</i>). So <b>agēs</b> is “you (sg.) will drive”." },
         { id: "c8-future-3", type: "choice", shuffle: false,
           prompt: "Which tense is <i>agam</i>?",
           options: tenses({ pres: "I drive, am driving", impf: "I was driving, used to drive", fut: "I will drive" }), answer: "fut",
@@ -424,60 +425,60 @@
             { say: "The present’s “I” ends in <b>-ō</b>: <i>agō</i>.", eliminates: "pres" },
             { say: "Is there <b>-ēbā-</b> in <i>agam</i>?" }
           ],
-          why: "<b>agam</b> is the future: “I will drive”. In the third family “I will” ends in <b>-am</b>. It looks like <i>eram</i>, but the present is <i>agō</i>, and the imperfect is <i>agēbam</i>." },
+          why: "Ask what the present’s “I” is: <i>agō</i>. In the third family “I will” ends in <b>-am</b>: <b>agam</b>, the future, “I will drive”. It only looks like <i>eram</i>." },
         { id: "c8-future-4", type: "choice", shuffle: true,
           prompt: "All four have an e before the ending. Which one is a <b>future</b>?",
           options: forms(["dūcet", "docet", "monet", "videt"]), answer: "dūcet",
           whyNot: {
             "docet": "<i>Docēre</i> has a long <b>ē</b>: the second family. Its e is the stem’s, so <i>docet</i> is the present. Its future is <i>docēbit</i>.",
-            "monet": "<i>Monēre</i> is the second family: <i>monet</i> is the present, “he / she / it warns”.",
-            "videt": "<i>Vidēre</i> is the second family: <i>videt</i> is the present, “he / she / it sees”."
+            "monet": "<i>Monēre</i> has a long <b>ē</b>: the second family. Its e is the stem’s, so <i>monet</i> is the present, “he / she / it warns”.",
+            "videt": "<i>Vidēre</i> has a long <b>ē</b>: the second family. Its e is the stem’s, so <i>videt</i> is the present, “he / she / it sees”."
           },
           clues: [
             { say: "<i>Docēre</i> has a long <b>ē</b>: its e belongs to the stem.", eliminates: "docet" },
             { say: "<i>Monēre</i> is the same: second family.", eliminates: "monet" }
           ],
-          why: "<i>Dūcere</i> is the third family, whose future has an <b>e</b>: <b>dūcet</b>, “he / she / it will lead”. In <i>docet</i>, <i>monet</i> and <i>videt</i> the e belongs to the stem: the present." },
+          why: "Read each infinitive. <i>Dūcere</i>, short e, is the third family: an <b>e</b> before <b>-t</b> is its future, <b>dūcet</b>, “he / she / it will lead”. In the second family the e is the stem’s." },
         { id: "c8-future-5", type: "choice", shuffle: true,
           prompt: "Put <i>docet</i> into the <b>future</b>. Keep the person.",
           options: forms(["docēbit", "dūcet", "docēbat", "docēbunt"]), answer: "docēbit",
           whyNot: {
             "dūcet": "<i>Dūcet</i> is the future of <i>dūcō</i>, a third-family verb. <i>Doceō</i> is second family: its future has <b>-bi-</b>.",
-            "docēbat": "<i>Docēbat</i> has <b>-ēbā-</b>: the imperfect, “he / she / it was teaching”.",
+            "docēbat": "<i>Docēbat</i> has <b>-ēbā-</b>: the imperfect, “he / she / it was teaching”. The second family’s future has <b>-bi-</b>.",
             "docēbunt": "<i>Docēbunt</i> is the future, but <b>-nt</b> means “they”. Keep the <b>-t</b> of <i>docet</i>."
           },
           clues: [
             { say: "<i>Doceō</i> is second family: its future has <b>-bi-</b>, like <i>monēbit</i>.", eliminates: "dūcet" },
             { say: "<b>-bi-</b> is the future; <b>-ēbā-</b> is the imperfect.", eliminates: "docēbat" }
           ],
-          why: "<i>Doceō, docēre</i> is the second family, like <i>moneō</i>: its future has <b>-bi-</b>, <b>docēbit</b>, “he / she / it will teach”. Only the third family makes its future with an e: <i>dūcet</i>." },
+          why: "<i>Doceō, docēre</i> is the second family, like <i>moneō</i>: its future has <b>-bi-</b>, <b>docēbit</b>, “he / she / it will teach”. The third family’s future puts <b>e</b> before <b>-t</b>: <i>dūcet</i>." },
         { id: "c8-future-6", type: "choice", shuffle: true,
           prompt: "<i>vincō</i>, 3rd plural: present <i>vincunt</i>, imperfect <i>vincēbant</i>, future ___?",
           options: forms(["vincent", "vincunt", "vincet", "vincam"]), answer: "vincent",
           whyNot: {
-            "vincunt": "<i>Vincunt</i> is the present again: a <b>u</b> before <b>-nt</b>.",
+            "vincunt": "<i>Vincunt</i> is the present again: a <b>u</b> before <b>-nt</b>. The row asks for the future.",
             "vincet": "<i>Vincet</i> is the future, but <b>-t</b> is one person. The row is “they”.",
-            "vincam": "<i>Vincam</i> is the future of “I”, with <b>-am</b>."
+            "vincam": "<i>Vincam</i> is the future of “I”, with <b>-am</b>. The row is “they”: <b>-nt</b>."
           },
           clues: [
-            { say: "The future has an <b>e</b> before <b>-nt</b>, not a u.", eliminates: "vincunt" },
+            { say: "The third family’s future has an <b>e</b> before <b>-nt</b>, not a u.", eliminates: "vincunt" },
             { say: "3rd plural: “they”, <b>-nt</b>.", eliminates: "vincet" }
           ],
-          why: "Same person, three tenses: <i>vincunt</i>, <i>vincēbant</i>, <b>vincent</b>. The third family’s future has no <b>-bi-</b>." },
+          why: "Keep <b>-nt</b> for “they” and change the vowel: in the third family the present has a u, the future an <b>e</b>: <b>vincent</b>, “they will conquer”. No <b>-bi-</b>." },
         { id: "c8-future-7", type: "sentence", shuffle: true, prompt: FORM_PROMPT,
           words: [TUM(true), n("discipulī", "nom", "discipulus"), n("philosophiam", "acc", "philosophia"), P(VT("discēbant", "discō", "learn", "imperfect"), ".")],
           translation: "Then the pupils <b>were learning</b> philosophy.",
           options: cells([["impf.3p", "they were learning"], ["fut.3p", "they will learn"], ["pres.3p", "they learn"], ["impf.3s", "he / she / it was learning"]]), answer: "impf.3p",
           whyNot: {
-            "fut.3p": "The future would be <i>discent</i>, with no <b>-ēbā-</b>.",
-            "pres.3p": "The present would be <i>discunt</i>, with no sign.",
-            "impf.3s": "One person would be <i>discēbat</i>, with <b>-t</b>."
+            "fut.3p": "The future would be <i>discent</i>, with no sign. <i>Discēbant</i> has <b>-ēbā-</b>: the imperfect.",
+            "pres.3p": "The present would be <i>discunt</i>, with no sign. <i>Discēbant</i> has <b>-ēbā-</b>.",
+            "impf.3s": "One person would be <i>discēbat</i>, with <b>-t</b>. <i>Discēbant</i> ends in <b>-nt</b>: the pupils."
           },
           clues: [
             { say: "<b>-ēbā-</b> between the stem and the ending: the imperfect.", eliminates: "fut.3p" },
             { say: "<b>-ēbā-</b> and then <b>-nt</b>: more than one pupil.", eliminates: "impf.3s" }
           ],
-          why: "<i>disc-</i> + <b>-ēbā-</b> + <b>-nt</b>: <b>discēbant</b>, “they were learning”, the imperfect. <i>Tum</i>, “then”, fits a story in the past." },
+          why: "Find the sign between the stem and the ending: <b>-ēbā-</b> is the imperfect. <i>disc-</i> + <b>-ēbā-</b> + <b>-nt</b>: <b>discēbant</b>, “they were learning”." },
         { id: "c8-future-8", type: "choice", shuffle: true, gap: true,
           prompt: "“Tomorrow we <u>will thank</u> my sister.”" + GAP_PROMPT,
           words: [CRAS(true), n("sorōrī", "dat", "soror"), A(n("meae", "dat", "meus"), "sorōrī"), GRATIAS(), T(P(v("agēmus", "grātiās agere", "we will thank"), "."))],
@@ -485,7 +486,7 @@
           options: forms(["agēmus", "agimus", "agēbāmus", "agam"]), answer: "agēmus",
           whyNot: {
             "agimus": "<i>Agimus</i> has an <b>i</b>: the present, “we thank”. <i>Crās</i> needs the future.",
-            "agēbāmus": "<i>Agēbāmus</i> has <b>-ēbā-</b>: the imperfect, “we were thanking”.",
+            "agēbāmus": "<i>Agēbāmus</i> has <b>-ēbā-</b>: the imperfect, “we were thanking”. <i>Crās</i>, “tomorrow”, needs the future.",
             "agam": "<i>Agam</i> is a future, but it means “I will”. Here “we” thank: <b>-mus</b>."
           },
           clues: [
@@ -499,27 +500,27 @@
           options: cells([["pres.3s", "he / she / it teaches"], ["fut.3s", "he / she / it will teach"], ["impf.3s", "he / she / it was teaching"], ["pres.3p", "they teach"]]), answer: "pres.3s",
           whyNot: {
             "fut.3s": "The future of <i>doceō</i> would be <i>docēbit</i>, with <b>-bi-</b>. Its e is the stem’s: <i>docēre</i>.",
-            "impf.3s": "The imperfect would be <i>docēbat</i>, with <b>-ēbā-</b>.",
-            "pres.3p": "More than one would be <i>docent</i>, with <b>-nt</b>."
+            "impf.3s": "The imperfect would be <i>docēbat</i>, with <b>-ēbā-</b>. <i>Docet</i> has no sign.",
+            "pres.3p": "More than one would be <i>docent</i>, with <b>-nt</b>. One sister teaches: <b>-t</b>."
           },
           clues: [
             { say: "<i>Docēre</i> is the second family: the e of <i>docet</i> is the stem’s, not the future’s.", eliminates: "fut.3s" },
             { say: "One sister: <b>-t</b>.", eliminates: "pres.3p" }
           ],
-          why: "<b>docet</b> is the present, “he / she / it teaches”: <i>doceō</i>, <i>docēre</i> is the second family, and its e belongs to the stem." },
+          why: "Read the infinitive: <i>docēre</i>, long ē, the second family. There the e is the stem’s, so <b>docet</b> is the present, “he / she / it teaches”." },
         { id: "c8-future-10", type: "choice", shuffle: true,
           prompt: "Which form means “I will conquer”?",
           options: forms(["vincam", "vincō", "vincēbam", "vincēmus"]), answer: "vincam",
           whyNot: {
-            "vincō": "<i>Vincō</i> is the present, “I conquer”.",
-            "vincēbam": "<i>Vincēbam</i> has <b>-ēbā-</b>: the imperfect, “I was conquering”.",
+            "vincō": "<i>Vincō</i> is the present, “I conquer”. In the third family “I will” ends in <b>-am</b>.",
+            "vincēbam": "<i>Vincēbam</i> has <b>-ēbā-</b>: the imperfect, “I was conquering”. “Will” asks for the future.",
             "vincēmus": "<i>Vincēmus</i> is the future, but <b>-mus</b> means “we”."
           },
           clues: [
             { say: "In the third family’s future, “I” ends in <b>-am</b>, not <b>-ō</b>.", eliminates: "vincō" },
             { say: "<b>-ēbā-</b> is the imperfect, “I was …”, not “I will”.", eliminates: "vincēbam" }
           ],
-          why: "<i>vinc-</i> + <b>-am</b>: <b>vincam</b>, “I will conquer”. It ends like <i>eram</i>, but it is the future. The present is <i>vincō</i>." }
+          why: "In the third family “I will” ends in <b>-am</b>: <i>vinc-</i> + <b>-am</b>, <b>vincam</b>, “I will conquer”. It ends like <i>eram</i>, but it is the future." }
       ]
     },
 
@@ -559,7 +560,7 @@
             { say: "<i>Ad</i> takes the accusative: <b>-em</b> in the third declension.", eliminates: "ad rēge" },
             { say: "“Of the king” would be <i>rēgis</i>.", eliminates: "ad rēgis" }
           ],
-          why: "<i>Ad</i>, “to”, takes the accusative: <b>ad rēgem</b>, “to the king”. The base <i>rēg-</i> comes from <i>rēgis</i>." },
+          why: "“To” is <i>ad</i>, and <i>ad</i> takes the accusative. Put <b>-em</b> on the base <i>rēg-</i> from <i>rēgis</i>: <b>ad rēgem</b>, “to the king”." },
         { id: "c8-prep-2", type: "choice", shuffle: true,
           prompt: "Which is “out of the field”?",
           options: forms(["ex agrō", "ē agrō", "ex agrum", "ad agrum"]), answer: "ex agrō",
@@ -578,15 +579,15 @@
           translation: "The queen spends her life in <b>peace</b>.",
           options: cases(["abl", "acc", "nom", "gen"]), answer: "abl",
           whyNot: {
-            acc: "<i>In</i>, “in, on”, takes the ablative. The accusative would be <i>pācem</i>.",
+            acc: "Here <i>in</i> means “in, on”, and then it takes the ablative. The accusative would be <i>pācem</i>.",
             nom: "The subject is <i>Rēgīna</i>. The nominative would be <i>pāx</i>.",
-            gen: "“Of peace” would be <i>pācis</i>, the second word of the entry."
+            gen: "“Of peace” would be <i>pācis</i>, the second word of the entry. The English says “in peace”."
           },
           clues: [
-            { say: "<i>In</i>, “in, on”, takes the ablative.", eliminates: "acc" },
+            { say: "Here <i>in</i>, “in, on”, takes the ablative.", eliminates: "acc" },
             { say: "The subject is <i>Rēgīna</i>.", eliminates: "nom" }
           ],
-          why: "<i>In</i>, “in, on”, takes the ablative: <b>pāce</b>, “in peace”, <i>pāc-</i> + <b>-e</b>. And <i>vītam agere</i> means “to spend a life”." },
+          why: "Find the little word: <i>in</i>. Here it means “in, on”, so it takes the ablative: <i>pāc-</i> + <b>-e</b>, <b>pāce</b>, “in peace”. <i>Vītam agere</i>: “to spend a life”." },
         { id: "c8-prep-4", type: "sentence", shuffle: true, prompt: CASE_PROMPT,
           words: [n("Puellae", "nom", "puella"), n("rosās", "acc", "rosa"), EX(), T(n("agrō", "abl", "ager", { tag: "after ex" })), P(v("gerunt", "gerō", "(they) carry"), ".")],
           translation: "The girls carry roses out of <b>the field</b>.",
@@ -594,13 +595,13 @@
           whyNot: {
             dat: "<b>-ō</b> can be the dative too, “to the field”. But <i>ex</i> takes the ablative.",
             acc: "<i>Ex</i> does not take the accusative. That would be <i>agrum</i>.",
-            gen: "“Of the field” would be <i>agrī</i>."
+            gen: "“Of the field” would be <i>agrī</i>. The English says “out of the field”: <i>ex</i>."
           },
           clues: [
             { say: "<i>Ex</i> takes the ablative, never the accusative.", eliminates: "acc" },
-            { say: "<b>-ō</b> is dative or ablative: the little word <i>ex</i> decides.", eliminates: "dat" }
+            { say: "On <i>agrō</i>, <b>-ō</b> is dative or ablative: the little word <i>ex</i> decides.", eliminates: "dat" }
           ],
-          why: "<i>Ex</i>, “out of”, takes the ablative: <b>agrō</b>. Before the vowel <b>a</b> it must be <i>ex</i>, not <i>ē</i>." },
+          why: "Look at the little word before it: <i>ex</i>, “out of”. <i>Ex</i> always takes the ablative: <b>agrō</b>. Before the vowel a it must be <i>ex</i>, not <i>ē</i>." },
         { id: "c8-prep-5", type: "choice", shuffle: true, gap: true,
           prompt: "“The writer was writing a book <u>about liberty</u>.”" + GAP_PROMPT,
           words: [n("Scrīptor", "nom", "scrīptor"), n("librum", "acc", "liber"), DE(), T(n("lībertāte", "abl", "lībertās", { tag: "after dē" })), P(v("scrībēbat", "scrībō", "was writing"), ".")],
@@ -615,7 +616,7 @@
             { say: "<i>Dē</i> takes the ablative: <b>-e</b> in the third declension.", eliminates: "lībertātem" },
             { say: "“About liberty” is not “of liberty”.", eliminates: "lībertātis" }
           ],
-          why: "<i>Dē</i>, “about”, takes the ablative: <i>lībertāt-</i> + <b>-e</b>, <b>lībertāte</b>. The base comes from the genitive, <i>lībertātis</i>." },
+          why: "Look at the little word: <i>dē</i>, “about”, takes the ablative. Take the base from <i>lībertātis</i> and add <b>-e</b>: <b>lībertāte</b>." },
         { id: "c8-prep-6", type: "choice", shuffle: true, gap: true,
           prompt: "“The poet teaches the boys <u>under the gate</u>.”" + GAP_PROMPT,
           words: [n("Poēta", "nom", "poēta"), SUB(), T(n("portā", "abl", "porta", { tag: "after sub" })), n("puerōs", "acc", "puer"), P(v("docet", "doceō", "teaches"), ".")],
@@ -623,7 +624,7 @@
           options: forms(["portā", "portam", "portae", "porta"]), answer: "portā",
           whyNot: {
             "portam": "<i>Sub</i> takes the accusative only when someone moves under something. Here the poet teaches in one place.",
-            "portae": "<i>Portae</i> means “of the gate”, “to the gate” or “gates”.",
+            "portae": "<i>Portae</i> means “of the gate”, “to the gate” or “gates”. After <i>sub</i> comes the ablative here.",
             "porta": "<i>Porta</i> is the nominative, with a short a. The ablative has a long <b>ā</b>."
           },
           clues: [
@@ -638,13 +639,13 @@
           whyNot: {
             nom: "The subject is <i>pāx</i>. <i>Victōriam</i> ends in <b>-am</b>: not the nominative.",
             abl: "<i>Post</i> takes the accusative. The ablative would be <i>victōriā</i>.",
-            gen: "“Of the victory” would be <i>victōriae</i>."
+            gen: "“Of the victory” would be <i>victōriae</i>. After <i>post</i> comes the accusative."
           },
           clues: [
             { say: "<i>Post</i> takes the accusative, as <i>ad</i> and <i>propter</i> do.", eliminates: "abl" },
             { say: "The subject is <i>pāx</i>: there was peace.", eliminates: "nom" }
           ],
-          why: "<i>Post</i>, “after”, takes the accusative: <b>victōriam</b>. After the victory there was peace." },
+          why: "Look at the little word before it: <i>post</i>, “after”, takes the accusative: <b>victōriam</b>. After the victory there was peace." },
         { id: "c8-prep-8", type: "choice", shuffle: true, gap: true,
           prompt: "“They praise the queen <u>because of her courage</u>.”" + GAP_PROMPT,
           words: [PROPTER(true), T(n("virtūtem", "acc", "virtūs", { tag: "after propter" })), n("rēgīnam", "acc", "rēgīna"), P(v("laudant", "laudō", "(they) praise"), ".")],
@@ -653,13 +654,13 @@
           whyNot: {
             "virtūte": "<i>Virtūte</i> is the ablative. <i>Propter</i> takes the accusative.",
             "virtūtis": "<i>Virtūtis</i> means “of courage”. “Because of” is <i>propter</i> with the accusative.",
-            "virtūs": "<i>Virtūs</i> is the nominative, the subject’s form."
+            "virtūs": "<i>Virtūs</i> is the nominative, the subject’s form. After <i>propter</i> comes the accusative."
           },
           clues: [
             { say: "<i>Propter</i> takes the accusative.", eliminates: "virtūte" },
             { say: "“Because of” is not “of”: no genitive here.", eliminates: "virtūtis" }
           ],
-          why: "<i>Propter</i>, “because of”, takes the accusative: <i>virtūt-</i> + <b>-em</b>, <b>virtūtem</b>." },
+          why: "Look at the little word: <i>propter</i>, “because of”, takes the accusative. Put <b>-em</b> on the base <i>virtūt-</i> from <i>virtūtis</i>: <b>virtūtem</b>." },
         { id: "c8-prep-9", type: "choice", shuffle: true, gap: true,
           prompt: "“The queen leads the troops <u>to</u> the gate.” Which little word fills the gap?",
           words: [n("Rēgīna", "nom", "rēgīna"), n("cōpiās", "acc", "cōpiae"), T(AD()), n("portam", "acc", "porta", { tag: "after ad" }), P(v("dūcit", "dūcō", "leads"), ".")],
@@ -667,14 +668,14 @@
           options: forms(["ad", "ex", "dē", "sine"]), answer: "ad",
           whyNot: {
             "ex": "<i>Ex</i> means “out of”, and it takes the ablative: <i>ex portā</i>. <i>Portam</i> is accusative.",
-            "dē": "<i>Dē</i> means “down from, about”, and it takes the ablative: <i>dē portā</i>.",
-            "sine": "<i>Sine</i> means “without”, and it takes the ablative."
+            "dē": "<i>Dē</i> means “down from, about”, and it takes the ablative: <i>dē portā</i>. <i>Portam</i> is accusative.",
+            "sine": "<i>Sine</i> means “without”, and it takes the ablative. <i>Portam</i> is accusative, and the English says “to”."
           },
           clues: [
             { say: "<i>Portam</i> is accusative. Which of these little words takes it?", eliminates: "ex" },
             { say: "<i>Dē</i> means “down from, about”, not “to”.", eliminates: "dē" }
           ],
-          why: "<b>ad</b> <i>portam</i>, “to the gate”: <i>ad</i> takes the accusative. <i>Ex</i>, <i>dē</i> and <i>sine</i> take the ablative." },
+          why: "<i>Portam</i> is accusative, and the English says “to”: <b>ad</b> <i>portam</i>. <i>Ad</i> takes the accusative; <i>ex</i>, <i>dē</i> and <i>sine</i> take the ablative." },
         { id: "c8-prep-10", type: "sentence", shuffle: true, prompt: CASE_PROMPT,
           words: [EX(true), n("librīs", "abl", "liber", { tag: "after ex" }), T(n("Cicerōnis", "gen", "Cicerō")), n("multa", "acc", "multus", { tag: "many things" }), P(v("discimus", "discō", "we learn"), ".")],
           translation: "We learn many things from <b>Cicero’s</b> books.",
@@ -688,7 +689,7 @@
             { say: "“Cicero’s books”: whose books are they?", eliminates: "dat" },
             { say: "The noun after <i>ex</i> is <i>librīs</i>, and it is the ablative.", eliminates: "abl" }
           ],
-          why: "<b>Cicerōnis</b> is the genitive, “of Cicero”: whose books? The ablative after <i>ex</i> is <i>librīs</i>. <i>Multa</i> means “many things”." }
+          why: "Ask whose books: Cicero’s. Whose is the genitive, and the third declension’s genitive singular ends in <b>-is</b>: <b>Cicerōnis</b>. The ablative after <i>ex</i> is <i>librīs</i>." }
       ]
     },
 
@@ -725,21 +726,21 @@
           whyNot: {
             acc: "<b>-ēs</b> can be the accusative plural too. But the describing word is <i>meae</i>, not <i>meās</i>: a subject.",
             voc: "Nobody is spoken to: there is no <i>Ō</i> and no comma.",
-            gen: "“Of the sisters” would be <i>sorōrum</i>."
+            gen: "“Of the sisters” would be <i>sorōrum</i>. Here the sisters do the writing."
           },
           clues: [
             { say: "<i>Meae</i>, not <i>meās</i>: the nominative.", eliminates: "acc" },
             { say: "<i>Scrībunt</i> needs a subject: “they”. Who writes?", eliminates: "gen" }
           ],
-          why: "Who writes? My sisters: <b>Sorōrēs</b> is the subject, nominative plural. <i>Meae</i> agrees with it, and <i>scrībunt</i> ends in <b>-nt</b>." },
+          why: "Ask who writes: my sisters. The one who does it is the subject, nominative: <b>Sorōrēs</b>, plural like <i>meae</i> and <i>scrībunt</i>." },
         { id: "c8-jobs-2", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Rēgīna", "nom", "rēgīna"), T(n("sorōrēs", "acc", "soror")), A(n("meās", "acc", "meus"), "sorōrēs"), P(v("dūcit", "dūcō", "leads"), ".")],
           translation: "The queen leads my <b>sisters</b>.",
           options: jobs(["acc", "nom", "dat", "gen"]), answer: "acc",
           whyNot: {
             nom: "<b>-ēs</b> can be the subject too, but <i>meās</i> is accusative, and the queen does the leading.",
-            dat: "“To my sisters” would be <i>sorōribus</i>.",
-            gen: "“Of my sisters” would be <i>sorōrum</i>."
+            dat: "“To my sisters” would be <i>sorōribus</i>. Nothing is given here.",
+            gen: "“Of my sisters” would be <i>sorōrum</i>. The sisters are the ones led."
           },
           clues: [
             { say: "<i>Meās</i> ends in <b>-ās</b>: accusative.", eliminates: "nom" },
@@ -753,7 +754,7 @@
           whyNot: {
             verb: "<i>Frātris</i> ends in <b>-is</b>, like the verb <i>agis</i>, “you (sg.) drive”. But it comes from <i>frāter, frātris</i>, a noun.",
             nom: "The subject is <i>Liber</i>, the book. “The brother” as the subject would be <i>frāter</i>.",
-            dat: "“To the brother” would be <i>frātrī</i>."
+            dat: "“To the brother” would be <i>frātrī</i>. Nothing is given here."
           },
           clues: [
             { say: "<i>Frātris</i> is the second word of the entry <i>frāter, frātris</i>.", eliminates: "verb" },
@@ -765,8 +766,8 @@
           options: forms(["agis", "laudis", "frātris", "scrīptōris"]), answer: "agis",
           whyNot: {
             "laudis": "<i>Laudis</i> is “of praise”, from <i>laus, laudis</i>. The verb is <i>laudās</i>, “you (sg.) praise”.",
-            "frātris": "<i>Frātris</i> is “of the brother”, from <i>frāter, frātris</i>.",
-            "scrīptōris": "<i>Scrīptōris</i> is “of the writer”, from <i>scrīptor, scrīptōris</i>."
+            "frātris": "<i>Frātris</i> is “of the brother”, the second word of the entry <i>frāter, frātris</i>. It is no verb.",
+            "scrīptōris": "<i>Scrīptōris</i> is “of the writer”, the second word of the entry <i>scrīptor, scrīptōris</i>. It is no verb."
           },
           clues: [
             { say: "A genitive of the third declension ends in <b>-is</b> too: think of <i>laus, laudis</i>.", eliminates: "laudis" },
@@ -777,21 +778,21 @@
           prompt: "Which <b>-ēs</b> word is a <b>verb</b>: “you (sg.) will …”?",
           options: forms(["dūcēs", "frātrēs", "sorōrēs", "rēgēs"]), answer: "dūcēs",
           whyNot: {
-            "frātrēs": "<i>Frātrēs</i> is “brothers”, the plural of <i>frāter</i>.",
-            "sorōrēs": "<i>Sorōrēs</i> is “sisters”, the plural of <i>soror</i>.",
-            "rēgēs": "<i>Rēgēs</i> is “kings”, the plural of <i>rēx</i>."
+            "frātrēs": "<i>Frātrēs</i> is a noun: “brothers”, the plural of <i>frāter</i>. A noun cannot say “you (sg.) will”.",
+            "sorōrēs": "<i>Sorōrēs</i> is a noun: “sisters”, the plural of <i>soror</i>. A noun cannot say “you (sg.) will”.",
+            "rēgēs": "<i>Rēgēs</i> is a noun: “kings”, the plural of <i>rēx</i>. A noun cannot say “you (sg.) will”."
           },
           clues: [
             { say: "<i>Frāter</i> is a noun, and <b>-ēs</b> makes it plural.", eliminates: "frātrēs" },
             { say: "<i>Rēx</i> is a noun too: <b>-ēs</b>, more than one king.", eliminates: "rēgēs" }
           ],
-          why: "<b>dūcēs</b> is a verb: <i>dūc-</i> + <b>-ēs</b>, “you (sg.) will lead”, the future of the third family. The other three are plurals of nouns." },
+          why: "Ask: noun or verb? <i>Dūcō</i> is a verb: <i>dūc-</i> + <b>-ēs</b>, <b>dūcēs</b>, “you (sg.) will lead”, the third family’s future. The other three are nouns, plural." },
         { id: "c8-jobs-6", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Puerī", "nom", "puer"), T(n("frātrī", "dat", "frāter")), A(n("meō", "dat", "meus"), "frātrī"), GRATIAS(), P(v("agunt", "grātiās agere", "(they) thank"), ".")],
           translation: "The boys thank <b>my brother</b>.",
           options: jobs(["dat", "acc", "gen", "abl"]), answer: "dat",
           whyNot: {
-            acc: "In English “thank my brother” has a direct object. In Latin <i>grātiās</i>, the thanks, are given; my brother receives them.",
+            acc: "In English “thank” has a direct object. In Latin <i>grātiās</i>, thanks, are given; my brother receives them.",
             gen: "<b>-ī</b> is the genitive of <i>amīcus</i>, not of <i>frāter</i>. “Of my brother” would be <i>frātris</i>.",
             abl: "There is no little word, and the ablative would be <i>frātre</i>."
           },
@@ -807,7 +808,7 @@
           whyNot: {
             dat: "<i>Doceō</i> takes the ones taught in the accusative, not the dative. The dative would be <i>puerīs</i>.",
             nom: "The subject is <i>Magistra</i>, the teacher. The boys are taught.",
-            gen: "“Of the boys” would be <i>puerōrum</i>."
+            gen: "“Of the boys” would be <i>puerōrum</i>. The boys are the ones taught."
           },
           clues: [
             { say: "<b>-ōs</b>: accusative plural.", eliminates: "dat" },
@@ -821,7 +822,7 @@
           whyNot: {
             nom: "The subject is <i>Cicerō</i>. <i>Scrīptor</i> says what he was.",
             acc: "<i>Erat</i> is a form of <i>sum</i>: it takes no direct object. The accusative would be <i>scrīptōrem</i>.",
-            gen: "“Of the writer” would be <i>scrīptōris</i>."
+            gen: "“Of the writer” would be <i>scrīptōris</i>. <i>Scrīptor</i> says what Cicero was."
           },
           clues: [
             { say: "<i>Erat</i> is a form of <i>sum</i>: no direct object.", eliminates: "acc" },
@@ -833,14 +834,14 @@
           options: forms(["laus, laudis, f.", "laus, laudem, f.", "laus, laudis, m.", "laus, laudī, f."]), answer: "laus, laudis, f.",
           whyNot: {
             "laus, laudem, f.": "<i>Laudem</i> is the accusative, praise as the object. An entry gives the genitive: <i>laudis</i>.",
-            "laus, laudis, m.": "<i>Laus</i> is feminine: <i>magna laus</i>, “great praise”.",
-            "laus, laudī, f.": "<i>Laudī</i> is the dative, “to or for praise”. The second word of an entry is the genitive, with <b>-is</b>."
+            "laus, laudis, m.": "<i>Laus</i> is feminine: <i>magna laus</i>, “great praise”. The entry must end in f.",
+            "laus, laudī, f.": "<i>Laudī</i> is the dative, “to or for praise”. An entry’s second word is the genitive: in the third declension, <b>-is</b>."
           },
           clues: [
             { say: "The second word of an entry is the genitive. In the third declension it ends in <b>-is</b>.", eliminates: "laus, laudī, f." },
             { say: "Its describing words are feminine: <i>magna laus</i>.", eliminates: "laus, laudis, m." }
           ],
-          why: "<b>laus, laudis, f.</b> The base comes from the genitive: <i>laud-</i>, as in <i>laudō</i>." },
+          why: "In the third declension an entry gives the nominative, the genitive in <b>-is</b>, and the gender: <b>laus, laudis, f.</b> The base comes from the genitive: <i>laud-</i>." },
         { id: "c8-jobs-10", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Īra", "nom", "īra"), T(n("ratiōnem", "acc", "ratiō")), NUMQUAM(), P(v("vincit", "vincō", "overcomes"), ".")],
           translation: "Anger never overcomes <b>reason</b>.",
@@ -848,13 +849,13 @@
           whyNot: {
             nom: "The subject is <i>Īra</i>, anger. Reason is what it never overcomes.",
             abl: "There is no little word, and the ablative would be <i>ratiōne</i>.",
-            gen: "“Of reason” would be <i>ratiōnis</i>."
+            gen: "“Of reason” would be <i>ratiōnis</i>. Reason is what anger never overcomes."
           },
           clues: [
             { say: "<b>-em</b>: accusative singular.", eliminates: "abl" },
             { say: "<i>Īra</i> does the overcoming.", eliminates: "nom" }
           ],
-          why: "What does anger never overcome? Reason: <b>ratiōnem</b>, the direct object, <i>ratiōn-</i> + <b>-em</b>. <i>Numquam</i> means “never”." }
+          why: "Ask what anger never overcomes: reason. What gets the action is accusative, here <i>ratiōn-</i> + <b>-em</b>: <b>ratiōnem</b>, the direct object." }
       ]
     },
 
@@ -895,13 +896,13 @@
           whyNot: {
             "servātis": "<i>Servātis</i> is a statement, “you (pl.) save”. An order to more than one ends in <b>-te</b>.",
             "servā": "<i>Servā</i> is an order to one person. The friends are many.",
-            "servāre": "<i>Servāre</i> is the infinitive, “to save”."
+            "servāre": "<i>Servāre</i> is the infinitive, “to save”. The friends are told what to do: an order."
           },
           clues: [
             { say: "<b>-te</b>: an order to more than one. <b>-tis</b> is a statement.", eliminates: "servātis" },
             { say: "<i>Amīcī</i>: many friends.", eliminates: "servā" }
           ],
-          why: "An order to more than one person: <i>servā-</i> + <b>-te</b>, <b>servāte</b>. <i>Amīcī</i> is vocative: the friends are spoken to." },
+          why: "Count who is told: <i>amīcī</i>, many friends. An order to more than one ends in <b>-te</b>: <i>servā-</i> + <b>-te</b>, <b>servāte</b>." },
         { id: "c8-fin-2", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Rosae", "nom", "rosa"), T(n("rēgīnae", "gen", "rēgīna")), PR(n("pulchrae", "pred", "pulcher"), "rosae", "are"), P(v("sunt", "sum", "are"), ".")],
           translation: "<b>The queen’s</b> roses are beautiful.",
@@ -909,13 +910,13 @@
           whyNot: {
             dat: "<b>-ae</b> can be the dative, “to the queen”, but nothing is given here.",
             nom: "<b>-ae</b> can be the nominative plural too, but the subject is <i>Rosae</i>, the roses.",
-            abl: "The ablative of <i>rēgīna</i> would be <i>rēgīnā</i>, with a long ā."
+            abl: "The ablative of <i>rēgīna</i> would be <i>rēgīnā</i>, with a long ā, and no little word stands before it."
           },
           clues: [
             { say: "<i>Rosae</i> is the subject: whose roses?", eliminates: "nom" },
             { say: "Nothing is given to anyone.", eliminates: "dat" }
           ],
-          why: "Three words end in <b>-ae</b>, each in its own way: <i>Rosae</i> is the subject, <i>pulchrae</i> describes it, and <b>rēgīnae</b> says whose: the genitive, “the queen’s”." },
+          why: "Ask whose roses: the queen’s. Whose is the genitive: <b>rēgīnae</b>. <i>Rosae</i>, the subject, and <i>pulchrae</i> end in <b>-ae</b> too, as nominative plurals." },
         { id: "c8-fin-3", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
           words: [n("Fīlius", "nom", "fīlius"), n("agricolae", "gen", "agricola"), T(n("puerō", "dat", "puer")), n("librum", "acc", "liber"), P(v("dat", "dō", "gives"), ".")],
           translation: "The farmer’s son gives <b>the boy</b> a book.",
@@ -929,7 +930,7 @@
             { say: "<i>Dat</i>: a giving verb wants a receiver.", eliminates: "abl" },
             { say: "<i>Librum</i> gets the action: the book is given.", eliminates: "acc" }
           ],
-          why: "Who receives the book? The boy: <b>puerō</b>, the indirect object. <i>Agricolae</i> says whose son." },
+          why: "Ask who receives the book: the boy. The one who receives is dative, the indirect object: <b>puerō</b>. <i>Agricolae</i> says whose son." },
         { id: "c8-fin-4", type: "choice", shuffle: true, gap: true,
           prompt: "“The queen’s <u>gifts</u> are many.”" + GAP_PROMPT,
           words: [T(n("Dōna", "nom", "dōnum")), n("rēgīnae", "gen", "rēgīna"), PR(n("multa", "pred", "multus"), "dōna", "are"), P(v("sunt", "sum", "are"), ".")],
@@ -937,14 +938,14 @@
           options: forms(["dōna", "dōnum", "dōnōrum", "dōnīs"]), answer: "dōna",
           whyNot: {
             "dōnum": "<i>Dōnum</i> is one gift. <i>Sunt</i> needs more than one.",
-            "dōnōrum": "<i>Dōnōrum</i> means “of the gifts”.",
-            "dōnīs": "<i>Dōnīs</i> means “to the gifts” or “by the gifts”."
+            "dōnōrum": "<i>Dōnōrum</i> means “of the gifts”. Here the gifts are the subject: nominative.",
+            "dōnīs": "<i>Dōnīs</i> means “to the gifts” or “by the gifts”. The gifts are the subject: nominative."
           },
           clues: [
             { say: "<i>Sunt</i>: more than one.", eliminates: "dōnum" },
             { say: "The gifts are the subject: nominative, not “of”.", eliminates: "dōnōrum" }
           ],
-          why: "The subject, more than one, neuter: <b>dōna</b>. A neuter plural ends in <b>-a</b>, and <i>multa</i> agrees with it." },
+          why: "Ask what is many: the gifts, the subject. In the plural a neuter nominative ends in <b>-a</b>: <b>dōna</b>, and <i>multa</i> agrees with it." },
         { id: "c8-fin-5", type: "choice", shuffle: true,
           prompt: "Which phrase means “our free country” as the <b>subject</b>?",
           options: forms(["patria nostra lībera", "patria noster līber", "patriam nostram līberam", "patriae nostrae līberae"]), answer: "patria nostra lībera",
@@ -964,15 +965,15 @@
           translation: "The pupils <b>can</b> learn many things.",
           options: forms(["possunt", "poterant", "possumus", "potest"]), answer: "possunt",
           whyNot: {
-            "poterant": "<i>Poterant</i> is the imperfect, “they could” or “they were able”.",
+            "poterant": "<i>Poterant</i> is the imperfect, “they could” or “they were able”. “Can” is the present.",
             "possumus": "<i>Possumus</i> is “we can”. The pupils are “they”.",
-            "potest": "<i>Potest</i> is “he / she / it can”: one person."
+            "potest": "<i>Potest</i> is “he / she / it can”: one person. The pupils are more than one: <b>-nt</b>."
           },
           clues: [
             { say: "“Can” is the present: the present of <i>sum</i> is inside it.", eliminates: "poterant" },
             { say: "The pupils: more than one, “they”, <b>-nt</b>.", eliminates: "potest" }
           ],
-          why: "<b>possunt</b>, “they can”: <b>pos-</b> + <i>sunt</i>. Then the infinitive says what they can do: <i>discere</i>, “to learn”." },
+          why: "Ask who can: the pupils, “they”. Like <i>sunt</i>, “they” ends in <b>-nt</b>: <b>pos-</b> + <i>sunt</i>, <b>possunt</b>, “they can”." },
         { id: "c8-fin-7", type: "choice", shuffle: false,
           prompt: "The entry is <i>frāter, frātris</i>, m. What is the base?",
           options: forms(["frāter-", "frātri-", "frātr-", "frātris-"]), answer: "frātr-",
@@ -985,7 +986,7 @@
             { say: "The base comes from the genitive, not from the nominative.", eliminates: "frāter-" },
             { say: "Take off all of <b>-is</b>, not just the <b>-s</b>.", eliminates: "frātri-" }
           ],
-          why: "<i>frātris</i> without <b>-is</b> is <b>frātr-</b>: the e of <i>frāter</i> drops out. So <i>frātrem</i>, <i>frātrī</i>, <i>frātrēs</i>." },
+          why: "The base comes from the genitive: take <b>-is</b> off <i>frātris</i>, <b>frātr-</b>. The e of <i>frāter</i> drops out: <i>frātrem</i>, <i>frātrī</i>." },
         { id: "c8-fin-8", type: "choice", shuffle: true, gap: true,
           prompt: "“They praise the <u>good</u> sister.”" + GAP_PROMPT,
           words: [n("Sorōrem", "acc", "soror"), T(A(n("bonam", "acc", "bonus"), "sorōrem")), P(v("laudant", "laudō", "(they) praise"), ".")],
@@ -994,13 +995,13 @@
           whyNot: {
             "bonum": "<i>Soror</i> ends in <b>-or</b> like <i>amor</i>, but it is feminine, so its describing word is too.",
             "bona": "<i>Bona</i> is the nominative. The sister gets the praise: accusative.",
-            "bonae": "<i>Bonae</i> would make it “of the good sister” or “to the good sister”."
+            "bonae": "<i>Bonae</i> is “of the good sister”, “to the good sister” or more than one. The sister gets the praise: accusative."
           },
           clues: [
             { say: "<i>Soror</i> is feminine, though it ends in <b>-or</b>.", eliminates: "bonum" },
             { say: "The sister gets the praise: accusative.", eliminates: "bona" }
           ],
-          why: "<i>soror, sorōris</i>, f.: feminine, like <i>uxor</i>. Endings of noun and describing word need not match: <i>sorōrem</i> <b>bonam</b>." },
+          why: "Find the noun it describes: <i>Sorōrem</i>, accusative, and <i>soror</i> is feminine. A describing word copies gender, number and case: <b>bonam</b>. The endings need not look alike." },
         { id: "c8-fin-9", type: "choice", shuffle: true, gap: true,
           prompt: "“The queen has a large <u>supply</u> of money.”" + GAP_PROMPT,
           words: [n("Rēgīna", "nom", "rēgīna"), A(n("magnam", "acc", "magnus"), "cōpiam"), T(n("cōpiam", "acc", "cōpia")), n("pecūniae", "gen", "pecūnia"), P(v("habet", "habeō", "has"), ".")],
@@ -1009,13 +1010,13 @@
           whyNot: {
             "cōpiās": "<i>Cōpiās</i> is the plural, “troops” or “supplies”. <i>Magnam</i> is singular.",
             "cōpia": "<i>Cōpia</i> is the nominative. The queen has it: accusative.",
-            "cōpiae": "<i>Cōpiae</i> is “of the supply”, or the plural, “troops”."
+            "cōpiae": "<i>Cōpiae</i> is “of the supply”, “to the supply” or the plural, “troops”. The queen has it: accusative."
           },
           clues: [
             { say: "<i>Magnam</i> is singular, so its noun is too.", eliminates: "cōpiās" },
             { say: "The queen has it: the direct object, accusative.", eliminates: "cōpia" }
           ],
-          why: "<i>Cōpia</i> in the singular is “supply”: <b>cōpiam</b>, the direct object, with <i>magnam</i>. In the plural, <i>cōpiae</i> means “troops”." },
+          why: "What the queen has gets the action: accusative singular, like <i>magnam</i>: <b>cōpiam</b>, “supply”. In the plural, <i>cōpiae</i> means “troops”." },
         { id: "c8-fin-10", type: "choice", shuffle: true,
           prompt: "Which entry is written right?",
           options: forms(["ratiō, ratiōnis, f.", "lībertās, lībertātis, m.", "scrīptor, scrīptōris, f.", "soror, sorōris, m."]), answer: "ratiō, ratiōnis, f.",
@@ -1041,21 +1042,21 @@
             { say: "The principal parts start with the “I” form, then the infinitive.", eliminates: "scrībere, scrībō, scrīpsī, scrīptum" },
             { say: "<i>Scrībō</i> has four principal parts, not three.", eliminates: "scrībō, scrībis, scrībit" }
           ],
-          why: "Learn all four parts by heart." },
+          why: "In order: “I” form, infinitive, then two to learn by heart: <i>scrīpsī, scrīptum</i>." },
         { id: "c8-fin-12", type: "sentence", shuffle: true, prompt: FORM_PROMPT,
           words: [CRAS(true), n("Cicerō", "nom", "Cicerō"), n("librōs", "acc", "liber"), AD(), n("frātrem", "acc", "frāter", { tag: "after ad" }), P(VT("geret", "gerō", "carry", "future"), ".")],
           translation: "Tomorrow Cicero <b>will carry</b> books to his brother.",
           options: cells([["fut.3s", "he / she / it will carry"], ["pres.3s", "he / she / it carries"], ["impf.3s", "he / she / it was carrying"], ["fut.3p", "they will carry"]]), answer: "fut.3s",
           whyNot: {
-            "pres.3s": "The present would be <i>gerit</i>, with an <b>i</b>.",
-            "impf.3s": "The imperfect would be <i>gerēbat</i>, with <b>-ēbā-</b>.",
-            "fut.3p": "More than one would be <i>gerent</i>, with <b>-nt</b>."
+            "pres.3s": "The present would be <i>gerit</i>, with an <b>i</b>. <i>Geret</i> has an e, and <i>Crās</i> says “tomorrow”.",
+            "impf.3s": "The imperfect would be <i>gerēbat</i>, with <b>-ēbā-</b>. <i>Geret</i> has no sign.",
+            "fut.3p": "More than one would be <i>gerent</i>, with <b>-nt</b>. One Cicero: <b>-t</b>."
           },
           clues: [
-            { say: "An <b>e</b> before <b>-t</b>: the future, and <i>Crās</i> says “tomorrow”.", eliminates: "pres.3s" },
+            { say: "In the third family an <b>e</b> before <b>-t</b> is the future, and <i>Crās</i> says “tomorrow”.", eliminates: "pres.3s" },
             { say: "One Cicero: <b>-t</b>.", eliminates: "fut.3p" }
           ],
-          why: "<i>ger-</i> + <b>-et</b>: <b>geret</b>, “he / she / it will carry”, the future of the third family. <i>Crās</i> fits it." },
+          why: "Read the vowel before <b>-t</b>: in the third family an <b>e</b> is the future. <i>ger-</i> + <b>-et</b>: <b>geret</b>, “he / she / it will carry”. <i>Crās</i> fits it." },
         { id: "c8-fin-13", type: "choice", shuffle: true, gap: true,
           prompt: "“The king will lead the troops out of <u>the state</u>.”" + GAP_PROMPT,
           words: [n("Rēx", "nom", "rēx"), n("cōpiās", "acc", "cōpiae"), E(), T(n("cīvitāte", "abl", "cīvitās", { tag: "after ē" })), P(v("dūcet", "dūcō", "will lead"), ".")],
@@ -1064,7 +1065,7 @@
           whyNot: {
             "cīvitātem": "<i>Cīvitātem</i> is the accusative. <i>Ē</i>, like <i>ex</i>, takes the ablative.",
             "cīvitātis": "<i>Cīvitātis</i> means “of the state”. “Out of” is <i>ē</i> with the ablative.",
-            "cīvitās": "<i>Cīvitās</i> is the nominative."
+            "cīvitās": "<i>Cīvitās</i> is the nominative. After <i>ē</i> comes the ablative."
           },
           clues: [
             { say: "<i>Ē</i> takes the ablative, like <i>ex</i>.", eliminates: "cīvitātem" },
@@ -1077,29 +1078,29 @@
             { caption: "The future of trahō", tense: "fut", verb: "ch08-traho" }),
           options: forms(["trahent", "trahunt", "trahēbant", "trahit"]), answer: "trahent",
           whyNot: {
-            "trahunt": "<i>Trahunt</i> is the present, “they drag”: a <b>u</b> before <b>-nt</b>.",
-            "trahēbant": "<i>Trahēbant</i> has <b>-ēbā-</b>: the imperfect, “they were dragging”.",
+            "trahunt": "<i>Trahunt</i> has <b>u</b> before <b>-nt</b>: the present. The chart is the future.",
+            "trahēbant": "<i>Trahēbant</i> has <b>-ēbā-</b>: the imperfect. The chart is the future.",
             "trahit": "<i>Trahit</i> is the present, “he / she / it drags”. The empty row is “they”."
           },
           clues: [
-            { say: "The future has an <b>e</b> before <b>-nt</b>, not a u.", eliminates: "trahunt" },
+            { say: "The third family’s future has an <b>e</b> before <b>-nt</b>, not a u.", eliminates: "trahunt" },
             { say: "The empty row is “they”: <b>-nt</b>.", eliminates: "trahit" }
           ],
-          why: "<b>trahent</b>, “they will drag”: the future has <b>e</b> before <b>-nt</b>." },
+          why: "Read the title: future. The third family’s future has <b>e</b> before <b>-nt</b>: <b>trahent</b>." },
         { id: "c8-fin-15", type: "sentence", shuffle: true, prompt: FORM_PROMPT,
           words: [n("Puer", "nom", "puer"), A(n("parvus", "nom", "parvus"), "puer"), TAMEN(), n("librōs", "acc", "liber"), P(VT("trahit", "trahō", "drag", "present"), ".")],
           translation: "The small boy nevertheless <b>drags</b> the books.",
           options: cells([["pres.3s", "he / she / it drags"], ["fut.3s", "he / she / it will drag"], ["pres.3p", "they drag"], ["impf.3s", "he / she / it was dragging"]]), answer: "pres.3s",
           whyNot: {
-            "fut.3s": "The future would be <i>trahet</i>, with an <b>e</b>.",
-            "pres.3p": "More than one would be <i>trahunt</i>, with <b>-nt</b>.",
-            "impf.3s": "The imperfect would be <i>trahēbat</i>, with <b>-ēbā-</b>."
+            "fut.3s": "The future would be <i>trahet</i>, with an <b>e</b>. <i>Trahit</i> has an i: the present.",
+            "pres.3p": "More than one would be <i>trahunt</i>, with <b>-nt</b>. One boy: <b>-t</b>.",
+            "impf.3s": "The imperfect would be <i>trahēbat</i>, with <b>-ēbā-</b>. <i>Trahit</i> has no sign."
           },
           clues: [
-            { say: "An <b>i</b> before <b>-t</b>: the present.", eliminates: "fut.3s" },
+            { say: "In the third family an <b>i</b> before <b>-t</b> is the present.", eliminates: "fut.3s" },
             { say: "One boy: <b>-t</b>.", eliminates: "pres.3p" }
           ],
-          why: "<i>trah-</i> + <b>-it</b>: <b>trahit</b>, “he / she / it drags”, the present. <i>Tamen</i>, “nevertheless”: he is small, and still he drags the books." }
+          why: "Read the vowel before <b>-t</b>: in the third family an <b>i</b> is the present. <i>trah-</i> + <b>-it</b>: <b>trahit</b>, “he / she / it drags”." }
       ]
     }
   ];
