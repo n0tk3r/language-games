@@ -728,6 +728,8 @@
     var list = [], d = build(v, target), tt = tenseOf(target), pt = personOf(target), tenses = TENSES.filter(function (t) { return cellFrom(v, t + ".1s") > 0 && cellFrom(v, t + ".1s") <= C; });
     if (finite(target) && tenses.length > 1) {
       var s, sImpf = "";
+      /* (2.13.7) a tense sign is said of the verb in hand ("Here the imperfect has the sign -bā-"): sum has no
+         sign, and each conjugation has its own */
       if (irr(v)) {
         /* (2.7) sum and possum have no tense sign: the letters after er- tell the tense (possum: pot- plus sum) */
         var of = isPossum(v) ? la("possum") + " is " + la("pot-") + (tt === "pres" ? " or " + la("pos-") : "") + " plus the " + TENSE[tt] + " of " + la("sum") + ": " : la("sum") + " has ";
@@ -738,7 +740,7 @@
         /* (2.9) the third conjugation has no -bā- or -bi-: the vowel before the ending tells the present from the future */
         if (tt === "pres" && pt === "1s") { s = "The present’s 1st person singular ends in " + end("ō") + ": " + la(f(v, "pres.1s")) + ". The future’s ends in " + end("am") + ": " + la(f(v, "fut.1s")) + "."; sImpf = "The present has no " + sign("ēbā") + ": its 1st person singular is just the stem plus " + end("ō") + ": " + la(f(v, "pres.1s")) + "."; }
         else if (tt === "pres") { s = "The present of " + la(v.headword) + " has " + la("i") + " before the ending (" + la("u") + " before " + end("nt") + "), and no " + sign("ēbā") + "."; }
-        else if (tt === "impf") { s = "The imperfect has " + sign("ēbā") + " between the stem and the ending."; }
+        else if (tt === "impf") { s = "Here the imperfect has " + sign("ēbā") + " between stem and ending."; }
         else { s = "The future of the third conjugation has " + la("ē") + " before the ending (" + la("e") + " before " + end("t") + " and " + end("nt") + ").";
           /* (2.9) the 1st person singular has no e: its clue says what it ends in, as the present’s does, -am against -ō
              (short enough for a chart question with a clue out on the smallest phone) */
@@ -765,9 +767,9 @@
           sImpf = "The future has no " + sign("iēbā") + ": just " + la(lt) + " after the " + la("i") + ", then the ending.";
         }
       } else if (tt === "pres") { s = "The present has no tense sign: no " + sign("bā") + " and no " + sign("bi") + "."; }
-      else if (tt === "impf") { s = "The imperfect has the sign " + sign("bā") + " between the stem and the ending."; }
+      else if (tt === "impf") { s = "Here the imperfect has the sign " + sign("bā") + " between stem and ending."; }
       else {
-        s = "The future has the sign " + sign("bi") + " between the stem and the ending.";
+        s = "Here the future has the sign " + sign("bi") + " between stem and ending.";
         if (pt === "1s") { s += " Before " + end("ō") + " its " + la("i") + " drops out: " + end("bō") + "."; }
         if (pt === "3p") { s += " Before " + end("nt") + " its " + la("i") + " becomes " + la("u") + ": " + end("bunt") + "."; }
       }

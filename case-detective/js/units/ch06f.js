@@ -721,7 +721,7 @@
           },
           clues: [
             {
-              say: "The future has the sign <b>-bi-</b> between the stem and the ending. Before <b>-nt</b> its <i>i</i> becomes <i>u</i>: <b>-bunt</b>. That rules out <b>3rd person plural, imperfect</b>.",
+              say: "Here the future has the sign <b>-bi-</b> between stem and ending. Before <b>-nt</b> its <i>i</i> becomes <i>u</i>: <b>-bunt</b>. That rules out <b>3rd person plural, imperfect</b>.",
               eliminates: "impf.3p"
             },
             {
@@ -770,7 +770,7 @@
           },
           clues: [
             {
-              say: "The imperfect has the sign <b>-bā-</b> between the stem and the ending. That rules out <b>2nd person plural, future</b>.",
+              say: "Here the imperfect has the sign <b>-bā-</b> between stem and ending. That rules out <b>2nd person plural, future</b>.",
               eliminates: "fut.2p"
             },
             {
@@ -819,7 +819,7 @@
           },
           clues: [
             {
-              say: "The future has the sign <b>-bi-</b> between the stem and the ending. That rules out <b>2nd person singular, imperfect</b>.",
+              say: "Here the future has the sign <b>-bi-</b> between stem and ending. That rules out <b>2nd person singular, imperfect</b>.",
               eliminates: "impf.2s"
             },
             {
@@ -864,7 +864,7 @@
           },
           clues: [
             {
-              say: "“We were frightening” is the imperfect. The imperfect has the sign <b>-bā-</b> between the stem and the ending. That rules out <i>terrēbimus</i>.",
+              say: "“We were frightening” is the imperfect. Here the imperfect has the sign <b>-bā-</b> between stem and ending. That rules out <i>terrēbimus</i>.",
               eliminates: "fut.1p"
             },
             {
@@ -1236,7 +1236,7 @@
           },
           clues: [
             {
-              say: "The future has the sign <b>-bi-</b> between the stem and the ending. Before <b>-ō</b> its <i>i</i> drops out: <b>-bō</b>. That rules out <i>habēbam</i>.",
+              say: "Here the future has the sign <b>-bi-</b> between stem and ending. Before <b>-ō</b> its <i>i</i> drops out: <b>-bō</b>. That rules out <i>habēbam</i>.",
               eliminates: "impf.1s"
             },
             {
@@ -1331,7 +1331,7 @@
           },
           clues: [
             {
-              say: "The imperfect has the sign <b>-bā-</b> between the stem and the ending. That rules out “we will dine”.",
+              say: "Here the imperfect has the sign <b>-bā-</b> between stem and ending. That rules out “we will dine”.",
               eliminates: "fut.1p/will"
             },
             {
@@ -1380,7 +1380,7 @@
           },
           clues: [
             {
-              say: "The future has the sign <b>-bi-</b> between the stem and the ending. That rules out <b>1st person plural, imperfect</b>.",
+              say: "Here the future has the sign <b>-bi-</b> between stem and ending. That rules out <b>1st person plural, imperfect</b>.",
               eliminates: "impf.1p"
             },
             {
@@ -1429,7 +1429,7 @@
           },
           clues: [
             {
-              say: "The imperfect has the sign <b>-bā-</b> between the stem and the ending. That rules out <b>2nd person singular, future</b>.",
+              say: "Here the imperfect has the sign <b>-bā-</b> between stem and ending. That rules out <b>2nd person singular, future</b>.",
               eliminates: "fut.2s"
             },
             {
@@ -1474,7 +1474,7 @@
           },
           clues: [
             {
-              say: "“You (pl.) will overcome” is the future. The future has the sign <b>-bi-</b> between the stem and the ending. That rules out <i>superābātis</i>.",
+              say: "“You (pl.) will overcome” is the future. Here the future has the sign <b>-bi-</b> between stem and ending. That rules out <i>superābātis</i>.",
               eliminates: "impf.2p"
             },
             {
