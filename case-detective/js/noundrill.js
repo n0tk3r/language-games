@@ -265,6 +265,17 @@
     if (alt.length) { s += " It is also found as " + cellPhrase(alt, "and", "the") + "."; }
     return s;
   }
+  /* (2.13.6) the second half of a whyNot: what the question asks that the picked form is not, in the fewest
+     words that are exact. Where every reading the first half names is the asked case, the form is off in number
+     only: "You need the plural." Where every reading named is of the asked number: "You need the genitive."
+     Any other form gets the whole cell, "You need the genitive plural.": puellae is singular and plural, so
+     "the accusative" alone could be taken for the accusative plural. */
+  function need(noun, f, k, n) {
+    var named = noTwins(cellsWith(noun, f)).concat(noTwins(altCellsWith(noun, f)));
+    if (named.every(function (c) { return c.k === k; })) { return "You need the <b>" + NUMBER[n] + "</b>."; }
+    if (named.every(function (c) { return c.n === n; })) { return "You need the <b>" + CASE[k] + "</b>."; }
+    return "You need the <b>" + label(k, n) + "</b>.";
+  }
 
   /* How a cell is built. { f, entryGen, neuter, base+end | two | ius | tail }
      entryGen: the genitive that is the second form of the dictionary entry; neuter: an accusative or
@@ -500,7 +511,7 @@
       pick[size - 1] = out;
     }
     var whyNot = {};
-    pick.forEach(function (x) { whyNot[x] = identity(noun, x); });
+    pick.forEach(function (x) { whyNot[x] = identity(noun, x) + " " + need(noun, x, k, n); });
     return {
       id: "n-" + noun.id + "-" + k + "-" + n,
       type: "choice",
