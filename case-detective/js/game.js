@@ -788,7 +788,13 @@
       if (l === "nōn" && i + 1 < n) { limits.push({ limit: "not", word: i, target: i + 1 }); }
       if (l === "Ō" && i + 1 < n) { limits.push({ limit: "address", word: i, after: unit(i + 1) }); }
       var starter = l === "sī" || l === "ubi" || l === "quandō" || l === "quārē" || (l === "quid" && question) || (l === "uter" && question) || ((l === "et" || l === "sed") && (i === 0 || seg[i - 1] !== seg[i])); /* (2.12) uter in a question starts it, as quid */
-      if (starter) { limits.push({ limit: "first", word: i }); }
+      /* (2.14) a half that begins with et or sed (et first in its half as written, and not the sentence's first half)
+         never stands before the half written just before it: “Viam invenīmus, et eam laudāmus.” may not be built
+         “et eam laudāmus viam invenīmus”, which is not Latin (et joins what comes after to what came before). The
+         first limit of such an et or sed holds the words of that earlier half (before): each must stand before it. */
+      var F = { limit: "first", word: i };
+      if ((l === "et" || l === "sed") && i > 0 && seg[i - 1] !== seg[i]) { F.before = []; for (var h = 0; h < n; h++) { if (seg[h] === seg[i] - 1) { F.before.push(h); } } }
+      if (starter) { limits.push(F); }
       if (joins[i]) {
         var J = joins[i];
         limits.push({ limit: "between", word: i, L: J.inside ? [i - 1] : unit(i - 1), R: J.inside ? [i + 1] : unit(i + 1) });
@@ -836,6 +842,8 @@
       } else if (L.limit === "first") {
         var mine = S.segs[S.seg[L.word]].map(function (w) { return pos[w]; });
         if (p !== Math.min.apply(null, mine)) { bad = [p]; }
+        /* (2.14) an et or sed that begins a later half: every word of the half written before it stands before it */
+        else if (L.before && L.before.some(function (w) { return pos[w] > p; })) { bad = [p]; }
       } else if (L.limit === "between") {
         var at = function (q) { for (var w = 0; w < perm.length; w++) { if (pos[w] === q) { return w; } } return -1; };
         var a = at(p - 1), b = at(p + 1), inL = function (w) { return L.L.indexOf(w) >= 0; }, inR = function (w) { return L.R.indexOf(w) >= 0; };
@@ -2832,11 +2840,16 @@
     return RC.charts.filter(function (c) { return cleanRowChart(c) && +c.ch >= co.first && +c.ch <= hi; });
   }
   var RCS = [];
+  /* (2.14) the chart the Notebook opens at with no file at hand: the first verb chart of the class's top chapter that
+     has charts, else that chapter's FIRST chart. Before, a top chapter without a verb chart gave its LAST chart (a 7th
+     grader on chapter 11 got īdem, c11-idem, not ego and tū, c11-ego-tu); chapter 9 gave c09-hic only because it was
+     also the Notebook's first chart. A top chapter with a verb chart opens as before. */
   function rcHome() {
-    var top = 0, at = 0;
+    var top = 0, i;
     RCS.forEach(function (c) { top = Math.max(top, +c.ch); });
-    for (var i = RCS.length - 1; i >= 0; i--) { if (+RCS[i].ch === top && (RCS[i].kind === "verb" || +RCS[at].ch !== top)) { at = i; } }
-    return at;
+    for (i = 0; i < RCS.length; i++) { if (+RCS[i].ch === top && RCS[i].kind === "verb") { return i; } }
+    for (i = 0; i < RCS.length; i++) { if (+RCS[i].ch === top) { return i; } }
+    return 0;
   }
   function rcWords(map, c, key) { var RC = window.CD_ROW_CHARTS, m = RC && RC[map]; return m && typeof m[c.id] === "string" ? rich(m[c.id]) : txt(c[key] || ""); }
   /* the dictionary entries of a chart's columns, joined where they share a meaning (magnus, magna, magnum, large, great);
@@ -2884,9 +2897,16 @@
       var who = verb && own(RC_WHO, r.k) ? RC_WHO[r.k] : "", ck = !verb && /^(nom|gen|dat|acc|abl|voc)[sp]$/.test(String(r.k)) ? String(r.k).slice(0, 3) : "";
       h += '<tr class="' + (ck ? "c-" + ck : "rc-p") + '"><th scope="row"><span aria-hidden="true">' + esc(r.label) + (who ? '<small class="rc-who">' + esc(who) + "</small>" : "") + '</span><span class="sr">' + esc(r.name || r.label) + (who ? ", " + esc(who) : "") + "</span></th>";
       r.cells.forEach(function (x, ci) {
-        var eye = '<span class="d-f" aria-hidden="true">' + declForm([x.s, x.e]) + "</span>", id = bi + "." + r.k + "." + ci, said = esc(x.f);
+        /* (2.14) a cell's second forms (alts: chapter 11's nostrum or nostrī, eī or iī, eīsdem or īsdem): a second line
+           in small type under the form, inside the form's own box, so Test yourself covers and shows the two together;
+           a screen reader hears "nostrum or nostrī". Two questions of chapter 11 ask nostrī and vestrī, so a child must
+           find them in the Notebook. A cell without one draws as before. */
+        var alts = Array.isArray(x.alts) ? x.alts.filter(function (a) { return typeof a === "string" && a; }) : [];
+        var eye = '<span class="d-f" aria-hidden="true">' + declForm([x.s, x.e]) + (alts.length ? '<small class="rc-alt" lang="en">or <i lang="la">' + alts.map(esc).join('</i>, <i lang="la">') + "</i></small>" : "") + "</span>", id = bi + "." + r.k + "." + ci, said = esc(x.f) + (alts.length ? '<span lang="en"> or </span>' + alts.map(esc).join(", ") : "");
         if (nbRc.test) {
-          var open = nbRc.open[id] === true, what = esc((r.name || r.label) + (b.cols.length > 1 ? ", " + x.w + (verb ? "" : "") : ""));
+          /* (2.14) a chart of several columns names the cell's column (b.cols[ci].w: "genitive plural, ego"); it read
+             the cell's x.w, which a cell has not, and said "genitive plural, undefined" */
+          var open = nbRc.open[id] === true, what = esc((r.name || r.label) + (b.cols.length > 1 ? ", " + b.cols[ci].w : ""));
           h += '<td lang="la"><button type="button" class="d-box' + (open ? " open" : "") + '" data-rcbox="' + esc(id) + '"' + (open ? ' aria-disabled="true"' : "") + ">" +
             '<span class="sr" lang="en"' + (open ? " hidden" : "") + ">" + what + ', covered. Show the form.</span><span class="d-q" aria-hidden="true">?</span>' + eye +
             '<span class="sr"' + (open ? "" : " hidden") + '><span lang="en">' + what + ": </span>" + said + "</span></button></td>";
@@ -2946,6 +2966,10 @@
     if (!f) { return -1; }
     if (view === "briefing" && B && B.lines && B.lines[B.i] && typeof B.lines[B.i].chart === "string") { want = B.lines[B.i].chart; }
     for (i = 0; want && i < RCS.length; i++) { if (RCS[i].id === want) { return i; } }
+    /* (2.14) then the chart the file itself names (notebook: "<chart id>"), when it is one of the Notebook's charts now:
+       a round of "His, Her, Their" (c11-eius) opens the Notebook at is, ea, id, and one of "The Same Ones" (c11-same)
+       at īdem, eadem, idem, not at the chapter's first chart, ego and tū. No file before chapter 11 names one. */
+    for (i = 0; typeof f.notebook === "string" && i < RCS.length; i++) { if (RCS[i].id === f.notebook) { return i; } }
     ch = fileChapter(f); name = String(f.id).replace(/^c\d+-/, "");
     for (i = 0; i < RCS.length; i++) { if (+RCS[i].ch === ch && String(RCS[i].id).replace(/^c\d+-/, "") === name) { return i; } }
     for (i = 0; f.verbDrill && i < RCS.length; i++) { if (+RCS[i].ch === ch && RCS[i].kind === "verb") { return i; } }
@@ -2958,11 +2982,18 @@
      first verb chart of the file's chapter: c5-tense, c05-imperfect); otherwise the newest verb chart of the class's
      chapter (rcHome) */
   function rcStart() {
-    var f = rcFile(), i = rcNamed(), ch;
+    var f = rcFile(), i = rcNamed(), ch, c;
     if (!f) { return rcHome(); }
     if (i >= 0) { return i; }
     ch = fileChapter(f);
     for (i = 0; i < RCS.length; i++) { if (+RCS[i].ch === ch && RCS[i].kind === "verb") { return i; } }
+    /* (2.14) an "Every verb" file whose chapter has charts but no verb chart: the first verb chart of the nearest
+       earlier chapter that has one. Chapter 11's "Every verb" (c11-verbs) asks the verbs of chapters 1 to 11, and
+       chapter 11's charts are pronouns: its round opens at chapter 10's present (c10-present), not at ego and tū. (A
+       chapter with no chart at all, as chapter 7, goes on to rcHome as before.) */
+    for (c = ch - 1; f.verbDrill && c >= 1 && RCS.some(function (x) { return +x.ch === ch; }); c--) {
+      for (i = 0; i < RCS.length; i++) { if (+RCS[i].ch === c && RCS[i].kind === "verb") { return i; } }
+    }
     /* (2.13) then the first chart of the file's chapter of any kind: a 7th grader on chapter 10 who opens one of
        chapter 9's files gets chapter 9's chart (c09-hic), not chapter 10's (chapter 9 has no verb chart) */
     for (i = 0; i < RCS.length; i++) { if (+RCS[i].ch === ch) { return i; } }
@@ -4738,10 +4769,21 @@
     return out + (ids.length ? tr.mark : "");
   }
   /* what he says about a slip: the decoy's own line, the line about a tile not yet on the line, the order line */
+  /* (2.14) Say It in Latin: the missing tile (res.words, one word) is a subject pronoun, a nominative of ego or tū
+     (ego, tū, nōs, vōs) as the subject of a sentence with a verb: the verb's ending already says the person, and the
+     pronoun is there for the stress (c11-lat-4, Ego cēnō, tū scrībis). Returns the word, or null. */
+  function trStressWord(q, res) {
+    var ws = arr(res && res.words), w = ws.length === 1 && q && Array.isArray(q.words) ? q.words[ws[0]] : null;
+    if (!w || w.r !== "nom" || (w.lemma !== "ego" && w.lemma !== "tū") || !/^nom\./.test(String(w.f || ""))) { return null; }
+    return q.words.some(function (x) { return x && x.r === "verb"; }) ? w : null;
+  }
   function trSlipText(q, tr, res) {
     if (!res || res.ok) { return ""; }
     if (res.slip === "decoy") { return res.say || ""; }
     if (res.slip === "missing") {
+      /* (2.14) a subject pronoun left out: not "Your Latin does not say “I” yet" (cēnō says "I"), but the stress line */
+      var sw = tr.la && L.trMissingStressLa ? trStressWord(q, res) : null;
+      if (sw) { return fill(L.trMissingStressLa, { en: esc(res.en || sw.en || ""), la: esc(trTileText(sw)) }); }
       return tr.la ? fill(L.trMissingLa, { en: esc(res.en || "") }) : fill(L.trMissing, { la: esc(arr(res.words).map(function (i) { return q.words[i] ? q.words[i].w : ""; }).join(" ")) });
     }
     return res.say || "";

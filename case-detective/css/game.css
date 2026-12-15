@@ -1450,6 +1450,7 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .rc-t .rc-p { --c: #8a6d3b; --ci: var(--ink); }
 .rc-t tbody th { white-space: nowrap; }
 .rc-who { display: block; color: var(--ink-2); font: 700 12.5px/1.15 var(--f-ui); }
+.rc-alt { display: block; font-size: 12px; font-weight: 400; line-height: 1.15; color: var(--ink-2); }   /* (2.14) a cell's second form, under the form: "or nostrī" */
 .rc-t td { white-space: nowrap; }
 .av-t td { white-space: normal; }
 .av-f { display: block; font-weight: 600; }

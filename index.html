@@ -324,7 +324,7 @@
         <h2>Case Detective</h2>
         <p class="desc">Every noun has a job. Help Inspector Cāsus figure out who does it, who gets it, and whose it is. Then crack the sneaky <span class="ae">-ae</span> ending. Verbs leave clues too: who acts, and when.</p>
         <p class="play"><a class="btn cover" href="case-detective/index.html">Play<span class="vh"> Case Detective</span> <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
-        <p class="course" id="cd-course">Wheelock’s Latin · case files for chapters 1 to 8 (Latin IA), 9 and 10 (Latin IB) and 18, 20 and 22 (Latin II), “Say It in English” and “Say It in Latin” files in chapters 1 to 10, an “Every noun” file in each chapter from 2 to 40, and an “Every verb” file in chapters 1, 4, 5, 6, 7, 8 and 10</p>
+        <p class="course" id="cd-course">Wheelock’s Latin · case files for chapters 1 to 8 (Latin IA), 9 to 11 (Latin IB) and 18, 20 and 22 (Latin II), “Say It in English” and “Say It in Latin” files in chapters 1 to 11, an “Every noun” file in each chapter from 2 to 40, and an “Every verb” file in chapters 1, 4, 5, 6, 7, 8, 10 and 11</p>
         <p class="src"><a href="case-detective/sources.html">Sources for parents</a></p>
       </div>
     </li>
@@ -563,8 +563,9 @@
      chapters have an "Every verb" file: the drill's FILES are 1, 4, 5, 6, 7 and 8. (2.12) Chapter 9's case files are on
      hic, ille, iste and the nine -īus words; it has no "Every verb" file (no new verb). (2.13) Chapter 10's case files
      are on the fourth conjugation and the -iō verbs, and it has an "Every verb" file: the drill's FILES are 1, 4, 5, 6,
-     7, 8 and 10 */
-  var CD_ABOUT = { 1: "on verbs", 2: "on the jobs of the cases and a noun’s gender and base", 4: "on sum, neuter nouns and adjectives", 5: "on verbs and nouns", 6: "on sum, possum and the infinitive", 7: "on the third declension", 8: "on the third conjugation and prepositions", 9: "on hic, ille, iste and the nine -īus words", 10: "on the fourth conjugation and the -iō verbs" }, CD_VERB_FILES = [1, 4, 5, 6, 7, 8, 10];
+     7, 8 and 10. (2.14) Chapter 11's case files are on ego, tū, is and īdem (plain text, as chapter 9's: the line is
+     written as text, so no tags), and it has an "Every verb" file: the drill's FILES are 1, 4, 5, 6, 7, 8, 10 and 11 */
+  var CD_ABOUT = { 1: "on verbs", 2: "on the jobs of the cases and a noun’s gender and base", 4: "on sum, neuter nouns and adjectives", 5: "on verbs and nouns", 6: "on sum, possum and the infinitive", 7: "on the third declension", 8: "on the third conjugation and prepositions", 9: "on hic, ille, iste and the nine -īus words", 10: "on the fourth conjugation and the -iō verbs", 11: "on ego, tū, is and īdem" }, CD_VERB_FILES = [1, 4, 5, 6, 7, 8, 10, 11];
   function cdAbout(c) { return CD_ABOUT[c] || "on the jobs of the cases"; }
   /* (2.8) the chapters with a "Say It in English" and a "Say It in Latin" file: those whose entry in courses.js names
      its js/units/ch0Nt.js (the two come together) */

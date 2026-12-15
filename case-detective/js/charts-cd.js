@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of twenty-one charts of the game Row the Endings (window.CD_ROW_CHARTS).
+ * Case Detective: its own copy of twenty-four charts of the game Row the Endings (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
  * "Every verb" scripts and draws these charts in the Notebook, each in its chapter's Notebook and in the later
@@ -9,7 +9,10 @@
  * short orders). (2.12) Seventeen: chapter 9's hic, ille and iste and the nine words like sōlus (UNUS NAUTA), drawn
  * as magnus is, the three genders side by side. (2.13) Twenty-one: chapter 10's present, imperfect, future and orders
  * of audiō (the fourth family) and capiō (the third with a borrowed i), side by side with agō as in chapter 8's
- * future and orders.
+ * future and orders. (2.14) Twenty-four: chapter 11's ego and tū (a column for each word: ego and tū, then nōs and
+ * vōs), is, ea, id and īdem, eadem, idem (drawn as hic is). Some of their cells have a second form (alts:
+ * nostrī beside nostrum, iī beside eī, īsdem beside eīsdem), the first in the game's charts: the Notebook shows it
+ * under the form.
  *
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file). { id, ch, kind: "verb" | "noun" | "pronoun", title, sub,
@@ -22,12 +25,14 @@
  *   ending" where Row the Endings, whose endings are tiles, says "Present ending tiles are".
  * entries (2.7): the line under the title for the charts whose first block has a column for each tense (c06-sum,
  *   c06-possum): the verb's dictionary entry and meaning, as their Infinitive block has them; (2.9) c08-ago: agō's
- *   dictionary entry and its first meanings (Row's columns there say "I shall lead"; the game says "will"). Every
+ *   dictionary entry and its first meanings (Row's columns there say "I shall lead"; the game says "will"); (2.14)
+ *   c11-ego-tu: its four words ego, nōs, tū, vōs with their meanings (its first block has ego and tū alone). Every
  *   other chart joins the entries and meanings of its first block's columns.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
- *   those of chapter 10's four: they teach audīs against capis, audit against audiet, and the short orders.
+ *   those of chapter 10's four: they teach audīs against capis, audit against audiet, and the short orders. (2.14)
+ *   So are those of chapter 11's three: they teach meī against meus, eius for the owner, and m to n before -dem.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -52,7 +57,10 @@ window.CD_ROW_CHARTS = {
   "c10-present",
   "c10-imperfect",
   "c10-future",
-  "c10-imperative"
+  "c10-imperative",
+  "c11-ego-tu",
+  "c11-is-ea-id",
+  "c11-idem"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -75,7 +83,10 @@ window.CD_ROW_CHARTS = {
   "c10-present": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the present",
   "c10-imperfect": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the imperfect",
   "c10-future": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the future",
-  "c10-imperative": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: orders and the infinitive"
+  "c10-imperative": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: orders and the infinitive",
+  "c11-ego-tu": "<i>ego</i> and <i>tū</i>",
+  "c11-is-ea-id": "<i>is, ea, id</i>",
+  "c11-idem": "<i>īdem, eadem, idem</i>"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -98,7 +109,10 @@ window.CD_ROW_CHARTS = {
   "c10-present": "The third family, the fourth, and the third with a borrowed <b>i</b>",
   "c10-imperfect": "Imperfect active: <b>-ēbā-</b> in <i>agō</i>, <b>-iēbā-</b> in <i>audiō</i> and <i>capiō</i>",
   "c10-future": "Future active: <b>-am, -ēs, -et</b>, with an <b>i</b> before them in <i>audiō</i> and <i>capiō</i>",
-  "c10-imperative": "The orders and the infinitive of the three verbs"
+  "c10-imperative": "The orders and the infinitive of the three verbs",
+  "c11-ego-tu": "I and we, you (sg.) and you (pl.)",
+  "c11-is-ea-id": "He, she, it, they; before a noun, this or that",
+  "c11-idem": "The same: <i>is, ea, id</i> with <b>-dem</b>"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -121,12 +135,16 @@ window.CD_ROW_CHARTS = {
   "c10-present": "<i>Audiō</i> keeps a long <b>ī</b>: <i>audīs, audīmus, audītis</i>. <i>Capiō</i> has a short i, like <i>agis</i>: <i>capis, capimus, capitis</i>. But <i>capiō</i> and <i>capiunt</i> have the i of <i>audiō</i> and <i>audiunt</i>.",
   "c10-imperfect": "Was hearing, was taking: <b>-iēbā-</b> in both.",
   "c10-future": "One letter apart: <i>audit</i> hears, <i>audiet</i> will hear; <i>capiunt</i> they take, <i>capient</i> they will take.",
-  "c10-imperative": "Short orders: <i>dīc</i>, <i>dūc</i>, <i>fac</i>. Their plurals are regular: <i>dīcite</i>, <i>dūcite</i>, <i>facite</i>."
+  "c10-imperative": "Short orders: <i>dīc</i>, <i>dūc</i>, <i>fac</i>. Their plurals are regular: <i>dīcite</i>, <i>dūcite</i>, <i>facite</i>.",
+  "c11-ego-tu": "The genitives <i>meī</i>, <i>tuī</i>, <i>nostrī</i>, <i>nostrum</i>, <i>vestrī</i>, <i>vestrum</i> are not used for owning: my, your, our are <i>meus</i>, <i>tuus</i>, <i>noster</i>, <i>vester</i>. With <i>cum</i>: <i>mēcum</i>, <i>tēcum</i>, <i>nōbīscum</i>, <i>vōbīscum</i>.",
+  "c11-is-ea-id": "<i>Eius</i> is his, her and its; <i>eōrum</i> and <i>eārum</i> are their. They follow the owner, never the thing owned: <i>fīlia eius</i>, his daughter or her daughter.",
+  "c11-idem": "Before <b>-dem</b>, m becomes n: <i>eundem</i>, <i>eandem</i>, <i>eōrundem</i>, <i>eārundem</i>. <i>Īdem</i> with a long ī is masculine; <i>idem</i> is neuter."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
   "c06-possum": "<i>possum, posse, potuī</i>, be able, can",
-  "c08-ago": "<i>agō, agere, ēgī, āctum</i>, drive, lead, do, act"
+  "c08-ago": "<i>agō, agere, ēgī, āctum</i>, drive, lead, do, act",
+  "c11-ego-tu": "<i>ego, meī</i>, I; <i>nōs</i>, we; <i>tū, tuī</i>, you (sg.); <i>vōs</i>, you (pl.)"
  },
  "charts": [
   {
@@ -4874,6 +4892,878 @@ window.CD_ROW_CHARTS = {
     }
    ],
    "note": "audiō keeps its ī: audī, audīte, audīre. capiō goes like agō here: cape, capite, capere."
+  },
+  {
+   "id": "c11-ego-tu",
+   "ch": 11,
+   "kind": "pronoun",
+   "title": "ego and tū",
+   "sub": "The personal pronouns: I, we; you",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "ego",
+       "entry": "ego, meī",
+       "gloss": "I"
+      },
+      {
+       "w": "tū",
+       "entry": "tū, tuī",
+       "gloss": "you"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "ego",
+        "src": "ref",
+        "s": "",
+        "e": "ego"
+        },
+        {
+        "f": "tū",
+        "src": "ref",
+        "s": "",
+        "e": "tū"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "meī",
+        "src": "ref",
+        "s": "",
+        "e": "meī"
+        },
+        {
+        "f": "tuī",
+        "src": "ref",
+        "s": "",
+        "e": "tuī"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "mihi",
+        "src": "ref",
+        "s": "",
+        "e": "mihi"
+        },
+        {
+        "f": "tibi",
+        "src": "ref",
+        "s": "",
+        "e": "tibi"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "mē",
+        "src": "ref",
+        "s": "",
+        "e": "mē"
+        },
+        {
+        "f": "tē",
+        "src": "ref",
+        "s": "",
+        "e": "tē"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "mē",
+        "src": "ref",
+        "s": "",
+        "e": "mē"
+        },
+        {
+        "f": "tē",
+        "src": "ref",
+        "s": "",
+        "e": "tē"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "nōs",
+       "entry": "nōs, nostrum",
+       "gloss": "we"
+      },
+      {
+       "w": "vōs",
+       "entry": "vōs, vestrum",
+       "gloss": "you (pl.)"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "nōs",
+        "src": "ref",
+        "s": "",
+        "e": "nōs"
+        },
+        {
+        "f": "vōs",
+        "src": "ref",
+        "s": "",
+        "e": "vōs"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "nostrum",
+        "src": "ref",
+        "s": "",
+        "e": "nostrum",
+        "alts": [
+        "nostrī"
+        ]
+        },
+        {
+        "f": "vestrum",
+        "src": "ref",
+        "s": "",
+        "e": "vestrum",
+        "alts": [
+        "vestrī"
+        ]
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "nōbīs",
+        "src": "ref",
+        "s": "",
+        "e": "nōbīs"
+        },
+        {
+        "f": "vōbīs",
+        "src": "ref",
+        "s": "",
+        "e": "vōbīs"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "nōs",
+        "src": "ref",
+        "s": "",
+        "e": "nōs"
+        },
+        {
+        "f": "vōs",
+        "src": "ref",
+        "s": "",
+        "e": "vōs"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "nōbīs",
+        "src": "ref",
+        "s": "",
+        "e": "nōbīs"
+        },
+        {
+        "f": "vōbīs",
+        "src": "ref",
+        "s": "",
+        "e": "vōbīs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "These genitives never mean my or your: for that, use meus, tuus, noster, vester. nostrum, vestrum: of us, of you (ūnus nostrum, one of us)."
+  },
+  {
+   "id": "c11-is-ea-id",
+   "ch": 11,
+   "kind": "pronoun",
+   "title": "is, ea, id",
+   "sub": "He, she, it; as an adjective, this or that (ea fēmina, this woman)",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "is",
+       "gloss": "he; this, that"
+      },
+      {
+       "w": "F.",
+       "entry": "ea",
+       "gloss": "she; this, that"
+      },
+      {
+       "w": "N.",
+       "entry": "id",
+       "gloss": "it; this, that"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "is",
+        "src": "ref",
+        "s": "",
+        "e": "is"
+        },
+        {
+        "f": "ea",
+        "src": "ref",
+        "s": "",
+        "e": "ea"
+        },
+        {
+        "f": "id",
+        "src": "ref",
+        "s": "",
+        "e": "id"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "eius",
+        "src": "ref",
+        "s": "",
+        "e": "eius"
+        },
+        {
+        "f": "eius",
+        "src": "ref",
+        "s": "",
+        "e": "eius"
+        },
+        {
+        "f": "eius",
+        "src": "ref",
+        "s": "",
+        "e": "eius"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "eī",
+        "src": "ref",
+        "s": "",
+        "e": "eī"
+        },
+        {
+        "f": "eī",
+        "src": "ref",
+        "s": "",
+        "e": "eī"
+        },
+        {
+        "f": "eī",
+        "src": "ref",
+        "s": "",
+        "e": "eī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "eum",
+        "src": "ref",
+        "s": "",
+        "e": "eum"
+        },
+        {
+        "f": "eam",
+        "src": "ref",
+        "s": "",
+        "e": "eam"
+        },
+        {
+        "f": "id",
+        "src": "ref",
+        "s": "",
+        "e": "id"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "eō",
+        "src": "ref",
+        "s": "",
+        "e": "eō"
+        },
+        {
+        "f": "eā",
+        "src": "ref",
+        "s": "",
+        "e": "eā"
+        },
+        {
+        "f": "eō",
+        "src": "ref",
+        "s": "",
+        "e": "eō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "is",
+       "gloss": "he; this, that"
+      },
+      {
+       "w": "F.",
+       "entry": "ea",
+       "gloss": "she; this, that"
+      },
+      {
+       "w": "N.",
+       "entry": "id",
+       "gloss": "it; this, that"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "eī",
+        "src": "ref",
+        "s": "",
+        "e": "eī",
+        "alts": [
+        "iī"
+        ]
+        },
+        {
+        "f": "eae",
+        "src": "ref",
+        "s": "",
+        "e": "eae"
+        },
+        {
+        "f": "ea",
+        "src": "ref",
+        "s": "",
+        "e": "ea"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "eōrum",
+        "src": "ref",
+        "s": "",
+        "e": "eōrum"
+        },
+        {
+        "f": "eārum",
+        "src": "ref",
+        "s": "",
+        "e": "eārum"
+        },
+        {
+        "f": "eōrum",
+        "src": "ref",
+        "s": "",
+        "e": "eōrum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "eīs",
+        "src": "ref",
+        "s": "",
+        "e": "eīs"
+        },
+        {
+        "f": "eīs",
+        "src": "ref",
+        "s": "",
+        "e": "eīs"
+        },
+        {
+        "f": "eīs",
+        "src": "ref",
+        "s": "",
+        "e": "eīs"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "eōs",
+        "src": "ref",
+        "s": "",
+        "e": "eōs"
+        },
+        {
+        "f": "eās",
+        "src": "ref",
+        "s": "",
+        "e": "eās"
+        },
+        {
+        "f": "ea",
+        "src": "ref",
+        "s": "",
+        "e": "ea"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "eīs",
+        "src": "ref",
+        "s": "",
+        "e": "eīs"
+        },
+        {
+        "f": "eīs",
+        "src": "ref",
+        "s": "",
+        "e": "eīs"
+        },
+        {
+        "f": "eīs",
+        "src": "ref",
+        "s": "",
+        "e": "eīs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "eius means his, her, its; eōrum, eārum their. They follow the owner, not the thing owned: eius vīta, his life."
+  },
+  {
+   "id": "c11-idem",
+   "ch": 11,
+   "kind": "pronoun",
+   "title": "īdem, eadem, idem",
+   "sub": "The same: is, ea, id with -dem",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "īdem",
+       "gloss": "the same"
+      },
+      {
+       "w": "F.",
+       "entry": "eadem",
+       "gloss": "the same"
+      },
+      {
+       "w": "N.",
+       "entry": "idem",
+       "gloss": "the same"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "īdem",
+        "src": "pattern",
+        "s": "",
+        "e": "īdem"
+        },
+        {
+        "f": "eadem",
+        "src": "pattern",
+        "s": "",
+        "e": "eadem"
+        },
+        {
+        "f": "idem",
+        "src": "pattern",
+        "s": "",
+        "e": "idem"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "eiusdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eiusdem"
+        },
+        {
+        "f": "eiusdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eiusdem"
+        },
+        {
+        "f": "eiusdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eiusdem"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "eīdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eīdem"
+        },
+        {
+        "f": "eīdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eīdem"
+        },
+        {
+        "f": "eīdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eīdem"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "eundem",
+        "src": "pattern",
+        "s": "",
+        "e": "eundem"
+        },
+        {
+        "f": "eandem",
+        "src": "pattern",
+        "s": "",
+        "e": "eandem"
+        },
+        {
+        "f": "idem",
+        "src": "pattern",
+        "s": "",
+        "e": "idem"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "eōdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eōdem"
+        },
+        {
+        "f": "eādem",
+        "src": "pattern",
+        "s": "",
+        "e": "eādem"
+        },
+        {
+        "f": "eōdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eōdem"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "īdem",
+       "gloss": "the same"
+      },
+      {
+       "w": "F.",
+       "entry": "eadem",
+       "gloss": "the same"
+      },
+      {
+       "w": "N.",
+       "entry": "idem",
+       "gloss": "the same"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "eīdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eīdem",
+        "alts": [
+        "īdem"
+        ]
+        },
+        {
+        "f": "eaedem",
+        "src": "pattern",
+        "s": "",
+        "e": "eaedem"
+        },
+        {
+        "f": "eadem",
+        "src": "pattern",
+        "s": "",
+        "e": "eadem"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "eōrundem",
+        "src": "pattern",
+        "s": "",
+        "e": "eōrundem"
+        },
+        {
+        "f": "eārundem",
+        "src": "pattern",
+        "s": "",
+        "e": "eārundem"
+        },
+        {
+        "f": "eōrundem",
+        "src": "pattern",
+        "s": "",
+        "e": "eōrundem"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "eīsdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eīsdem",
+        "alts": [
+        "īsdem"
+        ]
+        },
+        {
+        "f": "eīsdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eīsdem",
+        "alts": [
+        "īsdem"
+        ]
+        },
+        {
+        "f": "eīsdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eīsdem",
+        "alts": [
+        "īsdem"
+        ]
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "eōsdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eōsdem"
+        },
+        {
+        "f": "eāsdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eāsdem"
+        },
+        {
+        "f": "eadem",
+        "src": "pattern",
+        "s": "",
+        "e": "eadem"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "eīsdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eīsdem",
+        "alts": [
+        "īsdem"
+        ]
+        },
+        {
+        "f": "eīsdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eīsdem",
+        "alts": [
+        "īsdem"
+        ]
+        },
+        {
+        "f": "eīsdem",
+        "src": "pattern",
+        "s": "",
+        "e": "eīsdem",
+        "alts": [
+        "īsdem"
+        ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Before -dem, m becomes n: eundem, eandem, eōrundem, eārundem. Mind the long marks: īdem is masculine, idem neuter."
   }
  ]
 };

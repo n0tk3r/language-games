@@ -28,7 +28,9 @@
  *   families; (2.13) from chapter 10: the present system of the 4th conjugation (audiō, veniō, inveniō) and of the
  *   -iō verbs of the 3rd (capiō, faciō, fugiō), and the chapter's dīcō and vīvō as verbs of the 3rd conjugation (dīc,
  *   fac and dūc the short orders). Chapter 9 teaches no verb and no verb form: a round of it is a round of chapter 8,
- *   and it has no file. Ready chapters: 1 to 10. Verbs never drilled: salveō (a greeting, in the Notebook only), necō
+ *   and it has no file. (2.14) Chapter 11 teaches three verbs and no new form: intellegō and mittō of the 3rd
+ *   conjugation (like agō), sentiō of the 4th (like audiō), each in the cells of its family, from chapter 11 by its
+ *   own chapter. Ready chapters: 1 to 11. Verbs never drilled: salveō (a greeting, in the Notebook only), necō
  *   (chapter 7) and the other harsh verbs of later chapters.
  *   Two marks of the verb table narrow the English: "imp:no" (dēbeō, habeō, satiō, cēnō, valeō): the imperative
  *   is never asked, as its order would be odd ("owe!") or would mislead (valē is “good-bye” in the book);
@@ -59,7 +61,8 @@
  * of ten (FRESH_VERB_ONLY: one verb that goes like moneō needs no half of every round). Chapter 8: the cells of the
  * 3rd conjugation and every question on a verb of the chapter (dēmōnstrō and doceō too), half the round. (2.13)
  * Chapter 10: the cells of the 4th conjugation and the -iō verbs and every question on a verb of the chapter (dīcō and
- * vīvō too), half the round.
+ * vīvō too), half the round. (2.14) Chapter 11: every question on one of its three verbs, half the round (three verbs
+ * need more than FRESH_VERB_ONLY), at most two on one of them.
  * The cards of a question are the right one and only real forms of the same verb (or their English) that a file
  * of that chapter may ask. Option keys: every card's key is the cell it stands for ("impf.3p"; for the versions
  * kind the cell and the version, "pres.3s/ing"), a Latin card's label is the form (latin: true). A key is never
@@ -110,13 +113,13 @@
   var FRESH_VERB_ONLY = 3;
   /* the chapters whose every form is held against a frozen list of checked forms (a chapter is ready only if every one
      before it is; (2.9) 7 and 8, with their golden lists; (2.13) 9, which teaches no verb form, and 10 with its golden
-     list) */
-  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+     list; (2.14) 11, its three verbs held against their golden list) */
+  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
   var LAST = READY[READY.length - 1];
   /* the chapters with an "Every verb" file in this release (chapters 2 and 3 add no verb grammar; (2.9) chapter 7 has
      one for its new verb audeō, chapter 8 for the 3rd conjugation; (2.13) chapter 9 has none: it teaches no verb;
-     chapter 10 has one for the 4th conjugation and the -iō verbs) */
-  var FILES = [1, 4, 5, 6, 7, 8, 10];
+     chapter 10 has one for the 4th conjugation and the -iō verbs; (2.14) chapter 11 one for its three new verbs) */
+  var FILES = [1, 4, 5, 6, 7, 8, 10, 11];
   /* the book's model verbs: the chart question draws them twice as often ((2.9) agō, the book's model of the 3rd
      conjugation; (2.13) audiō and capiō, the book's models of the 4th conjugation and the -iō verbs) */
   var MODELS = { "ch01-laudo": 1, "ch01-moneo": 1, "ch08-ago": 1, "ch10-audio": 1, "ch10-capio": 1 };
@@ -204,7 +207,8 @@
       return 0;
     }
     /* (2.13) the present system of the 4th conjugation (audiō, audīre) and of the -iō verbs (capiō, capere): every cell
-       from chapter 10, the chapter that teaches them */
+       from chapter 10, the chapter that teaches them. (2.14) A verb of a later chapter (sentiō, chapter 11) comes in by
+       its own chapter: cells() asks no verb before it, as the 3rd conjugation's intellegō and mittō below */
     if (newKind(v)) {
       if (has(TENSES, t) && has(P, personOf(cell))) { return 10; }
       if (cell === "imp.sg" || cell === "imp.pl" || cell === "inf.pres") { return 10; }
@@ -1072,6 +1076,9 @@
     var all = candidates(C), fresh = all.some(function (x) { return x.fresh; }), old = all.some(function (x) { return !x.fresh; });
     if (fresh && !old) { return { all: true, n: count }; }
     if (!fresh) { return { all: false, n: 0 }; }
+    /* (2.14) a chapter whose new things are several verbs and no form (11: intellegō, mittō, sentiō) asks them in half
+       the round, as chapter 10 does its verbs; one such verb alone (7: audeō) keeps FRESH_VERB_ONLY */
+    if (C >= 5 && !newCells(C) && drillable(C).filter(function (v) { return v.chapter === C; }).length > 1) { return { all: false, n: Math.ceil(count / 2) }; }
     return { all: false, n: C < 5 || newCells(C) ? Math.ceil(count / 2) : Math.min(Math.ceil(count / 2), FRESH_VERB_ONLY) };
   }
   function draw(chapter, count, rng) {
@@ -1151,7 +1158,36 @@
     pool.forEach(function (x) { if (x.grade < g && own(GRADE_WORDS, x.grade) && before.indexOf(GRADE_WORDS[x.grade]) < 0) { before.push(GRADE_WORDS[x.grade]); } });
     var size = COUNT, laudo = byId("ch01-laudo"), sum = byId("ch04-sum");
     var blurb, b1, b2, b3, items, heading = "", chart3 = "";
-    if (C >= 10) {
+    if (C >= 11) {
+      /* (2.14) chapter 11: three verbs and no new form. intellegō and mittō go like agō, sentiō like audiō (the family
+         read from each verb's table entry). Beat 2 reads the family from the infinitive and the tense from the letters
+         after the stem; beat 3 names each verb's model and opens the Notebook at the chart of chapter 10 that shows agō
+         and audiō side by side (c10-present). Two recap cards, the presents of mittō and sentiō (intellegō goes like
+         mittō): a third card would not fit beside the bubble on a small phone (as chapter 10's) */
+      var new11 = pool.filter(function (x) { return x.chapter === C; }), mitto = byId("ch11-mitto"), sentio = byId("ch11-sentio");
+      var entry11 = function (v) { return la(v.parts[0] + ", " + v.parts[1]); };
+      var MODEL_OF = { "3": "agō", "4": "audiō", "3-io": "capiō" }, likes = [], models11 = [];
+      ["3", "4", "3-io"].forEach(function (k) {
+        var hs = new11.filter(function (x) { return x.conj === k; }).map(function (x) { return la(x.headword); });
+        if (!hs.length) { return; }
+        likes.push(joinWords(hs, "and") + (hs.length > 1 ? " go" : " goes") + " like " + la(MODEL_OF[k]));
+        models11.push(la(MODEL_OF[k]));
+      });
+      var shortE = new11.filter(function (x) { return x.conj !== "4"; }).map(function (x) { return la(f(x, "inf.pres")); }), longI = new11.filter(function (x) { return x.conj === "4"; }).map(function (x) { return la(f(x, "inf.pres")); });
+      var tense11 = function (c) { return joinWords([mitto, sentio].map(function (x) { return la(f(x, c)); }), "and"); };
+      blurb = "New: " + numWord(new11.length) + " verbs, " + joinWords(new11.map(function (x) { return x.headword; }), "and") + ". " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+      b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to chapter " + C + ". New in chapter " + C + ": " + numWord(new11.length) + " verbs, " + joinWords(new11.map(entry11), "and") + ", with no new forms.";
+      b2 = "Read the infinitive: " + joinWords(shortE, "and") + (shortE.length > 1 ? " have" : " has") + " a short <b>e</b>, " + joinWords(longI, "and") + " a long <b>ī</b>. " +
+        "Then the tense, as before: " + tense11("pres.3s") + " now, " + tense11("fut.3s") + " later, " + tense11("impf.3s") + " back then.";
+      b3 = cap(numWord(size)) + " questions at a time, about half on the new verbs, and one chart with an empty row to fill. " + cap(likes.join("; ")) + ". If one gets tricky, the charts of " + joinWords(models11, "and") + " are in your <b>Notebook</b>.";
+      heading = "New verbs: " + la(mitto.headword) + " and " + la(sentio.headword);
+      /* the Notebook's chart of chapter 10 with agō and audiō side by side, the present (js/charts-cd.js; the tests hold
+         that the game's copy has it) */
+      chart3 = "c10-present";
+      items = [mitto, sentio].map(function (v) {
+        return { sign: "", stem: build(v, "inf.pres").stem + "-", tense: "present of <i>" + v.headword + "</i>", example: f(v, "pres.3p"), meaning: en1(v, "pres.3p"), endings: P.map(function (p) { return f(v, "pres." + p); }).join(", ") };
+      });
+    } else if (C >= 10) {
       /* (2.13) chapter 10: the 4th conjugation (audiō, audīre) and the -iō verbs of the 3rd (capiō, capere), each in
          three tenses, its orders and infinitive; dīcō and vīvō go like agō. Beat 2 reads the family from the
          infinitive and the tense from the letters after the stem; beat 3 points at the Notebook's charts of agō, audiō
@@ -1261,7 +1297,7 @@
         { mood: "point", say: b2, show: "recap" },
         chart3 ? { mood: "wave", say: b3, point: "notebook", chart: chart3 } : { mood: "wave", say: b3, point: "notebook" }
       ],
-      /* heading (2.7, chapter 6; (2.9) chapters 7 and 8; (2.13) 10): the recap's own heading, where its cards are not tense signs */
+      /* heading (2.7, chapter 6; (2.9) chapters 7 and 8; (2.13) 10; (2.14) 11): the recap's own heading, where its cards are not tense signs */
       recap: heading ? { kind: "signs", heading: heading, items: items } : { kind: "signs", items: items },
       questions: [],
       verbDrill: { chapter: C, count: COUNT }

@@ -3,7 +3,7 @@
  * Data only: this file sets window.CD_VERBS and has no other effect. Do not edit it by hand: it is written by a
  * build script from the vocabulary file of the build (wheelock-vocabulary-by-chapter.json) and a short list of
  * overrides, each with its reason (the short a of dō, the irregular and defective verbs, the semi-deponents,
- * the short imperatives, the split of (re)maneō and (cog)nōscō, the glosses of chapters 1 to 10, the verbs
+ * the short imperatives, the split of (re)maneō and (cog)nōscō, the glosses of chapters 1 to 11, the verbs
  * never drilled). The forms are not stored here: js/verbdrill.js makes them from the principal parts, and its
  * tests hold them against the charts of the reference (section 7) and a reviewed list of every form a ready
  * chapter may ask.
@@ -11,7 +11,7 @@
  * Shape: { source, persons, verbs: [ { id, chapter, grade, entry, headword, parts, conj, voice, meaning, gloss,
  *   glossReviewed, en: { v, s, ing }, note?, special?, forms?, idioms?, splitFrom? } ] }
  * conj: 1, 2, 3, 3-io, 4, irregular, defective. voice: active, deponent, semi-deponent, passive.
- * gloss: the English verb the drill's prompts use (reviewed by hand for chapters 1 to 10; by rule after that).
+ * gloss: the English verb the drill's prompts use (reviewed by hand for chapters 1 to 11; by rule after that).
  * forms: single cells that the rule does not give (dō: dās, dā). special: points the drill must know.
  * Counts: 247 verbs (1: 66, 2: 45, 3: 80, 4: 13, irregular: 20, 3-io: 19, defective: 4); voice active: 222, semi-deponent: 3, passive: 1, deponent: 21; by grade 6: 36, 7: 38, 8: 56, 9: 117.
  */
@@ -63,9 +63,9 @@ window.CD_VERBS = {
 {"id":"ch10-venio","chapter":10,"grade":7,"entry":"veniō, venīre, vēnī, ventum","headword":"veniō","parts":["veniō","venīre","vēnī","ventum"],"conj":"4","voice":"active","meaning":"come, arrive","gloss":"come","glossReviewed":true,"en":{"v":"come","s":"comes","ing":"coming"}},
 {"id":"ch10-invenio","chapter":10,"grade":7,"entry":"inveniō, invenīre, invēnī, inventum","headword":"inveniō","parts":["inveniō","invenīre","invēnī","inventum"],"conj":"4","voice":"active","meaning":"come upon, find, discover","gloss":"find","glossReviewed":true,"en":{"v":"find","s":"finds","ing":"finding"}},
 {"id":"ch10-vivo","chapter":10,"grade":7,"entry":"vīvō, vīvere, vīxī, vīctum","headword":"vīvō","parts":["vīvō","vīvere","vīxī","vīctum"],"conj":"3","voice":"active","meaning":"live","gloss":"live","glossReviewed":true,"en":{"v":"live","s":"lives","ing":"living"}},
-{"id":"ch11-intellego","chapter":11,"grade":7,"entry":"intellegō, intellegere, intellēxī, intellēctum","headword":"intellegō","parts":["intellegō","intellegere","intellēxī","intellēctum"],"conj":"3","voice":"active","meaning":"understand","gloss":"understand","glossReviewed":false,"en":{"v":"understand","s":"understands","ing":"understanding"}},
-{"id":"ch11-mitto","chapter":11,"grade":7,"entry":"mittō, mittere, mīsī, missum","headword":"mittō","parts":["mittō","mittere","mīsī","missum"],"conj":"3","voice":"active","meaning":"send, let go","gloss":"send","glossReviewed":false,"en":{"v":"send","s":"sends","ing":"sending"}},
-{"id":"ch11-sentio","chapter":11,"grade":7,"entry":"sentiō, sentīre, sēnsī, sēnsum","headword":"sentiō","parts":["sentiō","sentīre","sēnsī","sēnsum"],"conj":"4","voice":"active","meaning":"feel, perceive, think, experience, sense","gloss":"feel","glossReviewed":false,"en":{"v":"feel","s":"feels","ing":"feeling"}},
+{"id":"ch11-intellego","chapter":11,"grade":7,"entry":"intellegō, intellegere, intellēxī, intellēctum","headword":"intellegō","parts":["intellegō","intellegere","intellēxī","intellēctum"],"conj":"3","voice":"active","meaning":"understand","gloss":"understand","glossReviewed":true,"en":{"v":"understand","s":"understands","ing":"understanding"}},
+{"id":"ch11-mitto","chapter":11,"grade":7,"entry":"mittō, mittere, mīsī, missum","headword":"mittō","parts":["mittō","mittere","mīsī","missum"],"conj":"3","voice":"active","meaning":"send, let go","gloss":"send","glossReviewed":true,"en":{"v":"send","s":"sends","ing":"sending"}},
+{"id":"ch11-sentio","chapter":11,"grade":7,"entry":"sentiō, sentīre, sēnsī, sēnsum","headword":"sentiō","parts":["sentiō","sentīre","sēnsī","sēnsum"],"conj":"4","voice":"active","meaning":"feel, perceive, think, experience, sense","gloss":"feel","glossReviewed":true,"en":{"v":"feel","s":"feels","ing":"feeling"}},
 {"id":"ch12-amitto","chapter":12,"grade":7,"entry":"āmittō, āmittere, āmīsī, āmissum","headword":"āmittō","parts":["āmittō","āmittere","āmīsī","āmissum"],"conj":"3","voice":"active","meaning":"send away; lose, let go","gloss":"send away","glossReviewed":false,"en":{"v":"send away","s":"sends away","ing":"sending away"}},
 {"id":"ch12-cado","chapter":12,"grade":7,"entry":"cadō, cadere, cecidī, cāsūrum","headword":"cadō","parts":["cadō","cadere","cecidī","cāsūrum"],"conj":"3","voice":"active","meaning":"fall","gloss":"fall","glossReviewed":false,"en":{"v":"fall","s":"falls","ing":"falling"},"special":["fut-part-4th"]},
 {"id":"ch12-creo","chapter":12,"grade":7,"entry":"creō, creāre, creāvī, creātum","headword":"creō","parts":["creō","creāre","creāvī","creātum"],"conj":"1","voice":"active","meaning":"create","gloss":"create","glossReviewed":false,"en":{"v":"create","s":"creates","ing":"creating"}},

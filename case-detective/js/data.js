@@ -844,6 +844,10 @@
       trTry: ["Not quite yet.", "Close. Look again.", "Almost. Look closely.", "Not yet, detective."],
       trMissing: "Your English does not say <i>{la}</i> yet.",
       trMissingLa: "Your Latin does not say “{en}” yet.",
+      /* (2.14) in Say It in Latin, when the tile not yet on the line is a subject pronoun (ego, tū, nōs, vōs as the
+         subject): the verb's ending already says the person, so trMissingLa would not be true ({en}: the pronoun's
+         English, {la}: its tile) */
+      trMissingStressLa: "The verb’s ending already says “{en}”. This sentence stresses it, so add <i>{la}</i>.",
       trFull: "The line is full. Tap a word on the line to send it back.",
       trEmpty: "Tap the words below.",
       trEmptyLa: "Tap the Latin words below.",
