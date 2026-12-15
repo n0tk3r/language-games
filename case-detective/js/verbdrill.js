@@ -743,6 +743,10 @@
       } else if (v.conj === "3") {
         /* (2.9) the third conjugation has no -bā- or -bi-: the vowel before the ending tells the present from the future */
         if (tt === "pres" && pt === "1s") { s = "The present’s 1st person singular ends in " + end("ō") + ": " + la(f(v, "pres.1s")) + ". The future’s ends in " + end("am") + ": " + la(f(v, "fut.1s")) + "."; sImpf = "The present has no " + sign("ēbā") + ": its 1st person singular is just the stem plus " + end("ō") + ": " + la(f(v, "pres.1s")) + "."; }
+        /* (2.14.1) the present's clue names the letters of the form in hand, "Here the present has i before -t" (u
+           before -nt), as 2.13.7's "Here the imperfect has ...": true of this verb, and short enough for a versions
+           question with a clue out on the smallest phone */
+        else if (tt === "pres" && d && d.vow && d.end) { s = "Here the present has " + la(d.vow) + " before " + end(d.end) + ", and no " + sign("ēbā") + "."; }
         else if (tt === "pres") { s = "The present of " + la(v.headword) + " has " + la("i") + " before the ending (" + la("u") + " before " + end("nt") + "), and no " + sign("ēbā") + "."; }
         else if (tt === "impf") { s = "Here the imperfect has " + sign("ēbā") + " between stem and ending."; }
         else { s = "The future of the third conjugation has " + la("ē") + " before the ending (" + la("e") + " before " + end("t") + " and " + end("nt") + ").";

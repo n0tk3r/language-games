@@ -423,7 +423,7 @@
           prompt: "What is <i>superābit</i>?",
           options: cells([["fut.3s", "he / she / it will overcome"], ["impf.3s", "he / she / it was overcoming"], ["fut.3p", "they will overcome"], ["fut.2s", "you (sg.) will overcome"]]), answer: "fut.3s",
           whyNot: {
-            "impf.3s": "The imperfect would be <i>superābat</i>, with <b>-bā-</b>. Here the sign is <b>-bi-</b>: the future.",
+            "impf.3s": "That would be <i>superābat</i>, with <b>-bā-</b>. Here the sign is <b>-bi-</b>: the future.",
             "fut.3p": "“They will overcome” would be <i>superābunt</i>, with <b>-nt</b>. A lone <b>-t</b> is one person.",
             "fut.2s": "“You (sg.) will overcome” would be <i>superābis</i>, with <b>-s</b>. <i>Superābit</i> ends in <b>-t</b>."
           },
@@ -431,7 +431,7 @@
             { say: "The sign is <b>-bi-</b>: the future.", eliminates: "impf.3s" },
             { say: "The ending is a lone <b>-t</b>: one person, “he / she / it”.", eliminates: "fut.3p" }
           ],
-          why: "The sign tells the tense, the ending the person: <b>-bi-</b> is the future, a lone <b>-t</b> is “he / she / it”: 3rd singular, future." },
+          why: "Sign <b>-bi-</b>: future. Ending <b>-t</b>: 3rd singular. So “he / she / it will overcome”." },
         { id: "c5-who-6", type: "choice", shuffle: true, gap: true,
           prompt: "“My friends often <u>used to call</u> me.” Which form fills the gap?",
           words: [n("Amīcī", "nom", "amīcus"), n("meī", "nom", "meus", { tag: "describes amīcī" }), ME(), x("saepe", "saepe", "often"), T(P(v("vocābant", "vocō", "used to call"), "."))],

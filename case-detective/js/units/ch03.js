@@ -208,8 +208,8 @@
           translation: "The poet praises the <b>great</b> farmers.",
           options: forms(["magnōs", "magnās", "magnī", "magnōrum"]), answer: "magnōs",
           whyNot: {
-            "magnās": "<i>Magnās</i> ends in <b>-ās</b>, like <i>rosās</i>: it is feminine. In Rome, farmers were men, so the describing word is masculine: <b>-ōs</b>.",
-            "magnī": "<i>Magnī</i> would go with farmers who <b>do</b> something, the subject. These farmers get the praise, so the describing word is accusative too.",
+            "magnās": "<i>Magnās</i> ends in <b>-ās</b>, like <i>rosās</i>: feminine. Roman farmers were men: “great” is masculine, <b>-ōs</b>.",
+            "magnī": "<i>Magnī</i> would go with farmers who <b>do</b> something, the subject. Here they are praised: accusative.",
             "magnōrum": "<i>Magnōrum</i> means “of the great …s”. Nobody owns anything here. The farmers get the praise."
           },
           clues: [
