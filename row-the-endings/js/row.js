@@ -250,10 +250,14 @@
         '<div class="rh-qh"><h2 class="desk-h">The quay</h2><p class="desk-p">Every chart in play. Tap a ship to row it at any step it has open.</p></div>' +
         '<ul class="rh-quay">' + lst.map(function (x) {
           var mine = x.ch === c;
-          return '<li><button type="button" class="qs' + (mine ? " mine" : "") + '" data-id="' + esc(x.id) + '" aria-label="' + esc(cardLabel(x)) + '">' +
+          return "<li" + (x.sub ? ' class="qs-has-i"' : "") + '><button type="button" class="qs' + (mine ? " mine" : "") + '" data-id="' + esc(x.id) + '" aria-label="' + esc(cardLabel(x)) + '">' +
             '<span class="qs-ship">' + A.miniShip() + "</span>" +
-            '<span class="qs-t"><b>' + esc(x.title) + "</b><small>" + (mine ? '<span class="qs-now">Chapter ' + x.ch + "</span> " : "Chapter " + x.ch + " · ") + esc(x.sub || "") + "</small></span>" +
-            '<span class="qs-pens" aria-hidden="true">' + pennants(x.id) + "</span></button></li>";
+            '<span class="qs-t"><b>' + esc(x.title) + "</b><small>" + (mine ? '<span class="qs-now">Chapter ' + x.ch + "</span>" : "Chapter " + x.ch) + "</small></span>" +
+            '<span class="qs-pens" aria-hidden="true">' + pennants(x.id) + "</span></button>" +
+            /* the description waits behind an (i), a sibling of the card's button, and opens in a small note */
+            (x.sub ? '<button type="button" class="qs-i" aria-expanded="false" aria-controls="qn-' + esc(x.id) + '" aria-label="About ' + esc(x.title) + '"><span aria-hidden="true">i</span></button>' +
+              '<div class="qs-note" id="qn-' + esc(x.id) + '" role="region" aria-label="What this chart drills" hidden><b>What this chart drills</b>' + esc(x.sub) + "</div>" : "") +
+            "</li>";
         }).join("") + "</ul>" +
         /* a short quay leaves room on a laptop: how a chart is rowed, step by step (hidden on smaller screens) */
         (lst.length <= 4 ? '<section class="card tabbed rh-steps" aria-label="The three steps"><span class="card-tab">The three steps</span><ol>' +
@@ -270,6 +274,7 @@
     if (again) { again.addEventListener("click", function () { sail(true); }); }
     q('[data-a="settings"]').addEventListener("click", openSettings);
     qa(".qs").forEach(function (b) { b.addEventListener("click", function () { pick(byId(b.getAttribute("data-id"))); }); });
+    quayNotes();
 
     /* the Inspector */
     var lines = [], moods = [];
@@ -295,6 +300,60 @@
     }
     if (how !== "settings") { shell.say(lines, moods); }
   }
+  /* the quay's notes: one at a time; a press on the (i) opens or closes its note, a press elsewhere or Escape
+     closes it; with a mouse the note also opens by pointing, by the same rule as the notes of the games' front page */
+  var qn = { open: null, pinned: false, timer: 0, mute: null };
+  var qnHover = !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  function qnNote(btn) { return doc.getElementById(btn.getAttribute("aria-controls")); }
+  function qnPlace(btn, pop) {
+    var li = btn.parentNode, c = li.getBoundingClientRect(), b = btn.getBoundingClientRect();
+    pop.style.top = Math.round(b.bottom - c.top - 4) + "px";
+    var p = pop.getBoundingClientRect();
+    pop.style.setProperty("--qn-x", Math.round(b.left + b.width / 2 - p.left - 9) + "px");
+  }
+  function qnShut(focus, pressed) {
+    var btn = qn.open;
+    if (!btn) { return; }
+    qn.open = null; qn.pinned = false;
+    if (pressed) { qn.mute = btn; }
+    var pop = qnNote(btn);
+    if (pop) { pop.hidden = true; }
+    btn.setAttribute("aria-expanded", "false");
+    if (btn.parentNode) { btn.parentNode.classList.remove("qs-open"); }
+    if (focus) { try { btn.focus(); } catch (e) { /* ignore */ } }
+  }
+  function qnShow(btn, pin) {
+    var pop = qnNote(btn);
+    if (qn.open && qn.open !== btn) { qnShut(false); }
+    qn.open = btn; qn.pinned = qn.pinned || !!pin;
+    pop.hidden = false; btn.setAttribute("aria-expanded", "true"); btn.parentNode.classList.add("qs-open");
+    qnPlace(btn, pop);
+  }
+  function quayNotes() {
+    qn.open = null; qn.pinned = false; qn.mute = null; clearTimeout(qn.timer);
+    qa(".qs-i").forEach(function (btn) {
+      var pop = qnNote(btn);
+      if (!pop) { return; }
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (qn.open === btn && qn.pinned) { qnShut(false, true); } else { qn.mute = null; qnShow(btn, true); }
+      });
+      pop.addEventListener("click", function (e) { e.stopPropagation(); });
+      if (qnHover) {
+        btn.addEventListener("mousemove", function () { if (qn.open !== btn && qn.mute !== btn) { qnShow(btn, false); } });
+        [btn, pop].forEach(function (el) {
+          el.addEventListener("mouseenter", function () { clearTimeout(qn.timer); });
+          el.addEventListener("mouseleave", function () { clearTimeout(qn.timer); if (el === btn && qn.mute === btn) { qn.mute = null; } qn.timer = setTimeout(function () { if (qn.open === btn && !qn.pinned) { qnShut(false); } }, 220); });
+        });
+      }
+    });
+  }
+  if (qnHover) { doc.addEventListener("mousemove", function (e) { if (qn.mute && !(e.target.closest && e.target.closest(".qs-i") === qn.mute)) { qn.mute = null; } }, true); }
+  doc.addEventListener("keydown", function (e) { if ((e.key === "Escape" || e.key === "Esc") && qn.open && doc.contains(qn.open)) { e.preventDefault(); qnShut(true, true); } });
+  /* (heard on its way down, so that a button that keeps its click to itself closes the note too) */
+  doc.addEventListener("click", function (e) { if (qn.open && !(e.target.closest && e.target.closest(".qs-note, .qs-i"))) { qnShut(false, true); } }, true);
+  window.addEventListener("resize", function () { if (qn.open && doc.contains(qn.open)) { qnPlace(qn.open, qnNote(qn.open)); } });
+
   function anyPlayed() { return Object.keys(prog.charts || {}).length > 0; }
 
   function nightCard(n) {
