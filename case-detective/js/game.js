@@ -1544,6 +1544,7 @@
   var audioOn = false;
   function audioOpen() {
     if (audioOn || !audioBtn || !audioMenu || nbOpen || cfOpen) { return; }
+    whyClose(false);
     audioOn = true;
     syncSound();
     syncMusic();
@@ -1582,6 +1583,7 @@
   function setView(name, node, opts) {
     violinOff();
     audioClose(false);
+    whyDrop();
     /* (2.3) leaving the arrest destroys it (its figures, timers and keys), and the case screen lets go */
     finStop();
     if (name !== "case") { CV = null; }
@@ -3178,6 +3180,7 @@
   function openNotebook(to) {
     if (nbOpen || cfOpen || !player || nbBtn.hidden) { return; }
     audioClose(false);
+    whyClose(false);
     refreshGallery();
     nbOpen = true;
     violinOff();
@@ -5303,25 +5306,24 @@
     btn.setAttribute("aria-expanded", open ? "true" : "false");
     fold.hidden = !open;
   }
-  /* the case note of a tile question: the verdict; the first English (or Latin) if it was wrong, its
-     slipped tiles struck through, and his line about it; the answer and the other right orders; for a right Latin
-     line in another order than the usual, that it is right too and why Romans would usually say it so; why */
+  /* the case note of a tile question: the verdict and the (i) "Why?" button. (2.14.2) In the "Why?" note: the first
+     English (or Latin) if it was wrong, its slipped tiles struck through, and his line about it; the answer; for a
+     right Latin line in another order than the usual, that it is right too and why Romans would usually say it so;
+     why. (The strip above shows the answer and its other right orders.) */
   function trSheet(c) {
     var q = c.q, tr = c.tr, V = L.trVerdict || {}, good = tr.how !== "shown";
     var verdict = tr.how === "right" ? (c.retry ? V.again : V.right) : (tr.how === "fixed" ? V.fixed : V.shown);
-    var s = el("section", "sheet tr-sheet " + (good ? "good" : "bad")), h = "";
+    var s = el("section", "sheet tr-sheet has-why " + (good ? "good" : "bad")), w = "";
     s.setAttribute("aria-label", "What the Inspector found");
-    h += '<div class="sh-head"><div class="sh-insp"></div><span class="sh-ic">' + icon(good ? "check" : "x") + '</span><div class="sh-ttl"><div class="sh-say"></div><p class="sh-line"><b>' + esc(verdict) + "</b></p></div></div>";
     if (tr.first && !tr.first.res.ok) {
-      h += '<p class="sh-first"><b>' + esc(tr.la ? L.trFirstLa : L.trFirst) + "</b> <span" + (tr.la ? ' lang="la"' : "") + ">" + trWrite(tr, tr.first.line, tr.first.res.slip === "decoy" ? tr.first.res.marks : null) + "</span></p>";
-      h += '<p class="sh-wn">' + rich(trSlipText(q, tr, tr.first.res)) + "</p>";
+      w += '<div class="wp-part wp-no"><p class="wp-ask"><b>' + esc(tr.la ? L.trFirstLa : L.trFirst) + '</b></p><p class="wp-line"' + (tr.la ? ' lang="la"' : "") + ">" +
+        trWrite(tr, tr.first.line, tr.first.res.slip === "decoy" ? tr.first.res.marks : null) + '</p><p class="wp-text">' + rich(trSlipText(q, tr, tr.first.res)) + "</p></div>";
     }
-    h += '<p class="sh-ans"><b>' + esc(L.trAnswer) + "</b> " + (tr.la ? '<span lang="la">' + sentenceText(q.words) + "</span>" : esc(q.translation)) + "</p>";
-    if (!tr.la) { arr(q.also).forEach(function (x) { h += '<p class="sh-also">' + esc(fill(L.trAlso, { s: x })) + "</p>"; }); }
-    if (tr.la && good && !tr.usual && q.usual) { h += '<p class="sh-usual">' + esc(L.trOrderOk) + " " + rich(q.usual) + "</p>"; }
-    h += '<p class="sh-why">' + rich(q.why) + "</p>";
-    if (!c.ok && !c.retry) { h += '<p class="sh-note">' + icon("replay") + "<span>" + esc(L.retryNote) + "</span></p>"; }
-    s.innerHTML = h;
+    w += '<div class="wp-part wp-yes"><p class="wp-ask"><b>' + esc(L.trAnswer) + '</b></p><p class="wp-line"' + (tr.la ? ' lang="la">' + sentenceText(q.words) : ">" + esc(q.translation)) + "</p>" +
+      (tr.la && good && !tr.usual && q.usual ? '<p class="wp-text wp-usual">' + esc(L.trOrderOk) + " " + rich(q.usual) + "</p>" : "") + '<p class="wp-text wp-why">' + rich(q.why) + "</p></div>";
+    if (!c.ok && !c.retry) { w += '<p class="wp-note">' + icon("replay") + "<span>" + esc(L.retryNote) + "</span></p>"; }
+    c.why = w;
+    s.innerHTML = '<div class="sh-head"><div class="sh-insp"></div><span class="sh-ic">' + icon(good ? "check" : "x") + '</span><div class="sh-ttl"><div class="sh-say"></div><p class="sh-line"><b>' + esc(verdict) + "</b></p></div>" + whyButton() + "</div>";
     return s;
   }
   /* what a screen reader hears after the answer, in the order of the note */
@@ -5734,25 +5736,211 @@
   }
   /* "Why not Dative?" as data-style text: a Latin form is in italics, as everywhere */
   function alibiAsk(o) { return "Why not " + (o.latin ? "<i>" + plain(o.label) + "</i>" : plain(o.label)) + "?"; }
+  /* ------------------------------------------- the "Why?" note (2.14.2)
+     After an answer the case note holds the verdict and one button, (i) "Why?". What teaches stands in a note
+     of its own that opens from that button: why the picked card is not it, why the right one is, and the
+     reminder that the question comes back (for a tile question: the first line with its slip, the answer, the
+     reason). The texts are the data's, as before; only their place changed, so that the screen is not full of
+     writing before anyone asks for it.
+     - Beside the Inspector (two columns) the note drops down from the case note, as wide as the note; where
+       there is no room under the case note it stands above it. (A case note that shares its row with a picture
+       and Next: as wide as the row, from the end of the case note's lines.) A mouse opens it by pointing at
+       the button, and it goes when the pointer leaves the button; so opened it takes no clicks, and Next is
+       where it was. A click or a tap pins it; then any click or tap closes it, and so does Escape.
+     - On a single-column screen (and where the note has no room beside the case note) it is a sheet that rises
+       from just above the Next bar, which stays in reach. A tap opens it; its Close, a tap beside it, Escape
+       and Next close it. It covers the case note whole or not at all, and scrolls inside only when it is
+       taller than the room between the top bar and the Next bar.
+     Pointing is the pointer moving on the button: the case note comes up where the answer cards were, and a
+     button that appears under a pointer at rest opens nothing. A note that was closed by a press does not open
+     again while the pointer stays on the button.
+     One note for the whole game (.why-pop, made at the first answer): it is filled when a question is answered
+     and closes with every change of screen. Its texts are still announced when the answer is given, as before
+     (announce). The key W opens and closes the note. */
+  var why = { el: null, card: null, body: null, btn: null, sheet: null, on: false, pinned: false, wide: false, up: false, mute: false, flat: false, timer: 0, wait: 0, born: 0, raf: 0, watch: 0 };
+  var whyHover = !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
+  function whyButton() {
+    return '<button type="button" class="why-btn" data-action="why" aria-expanded="false" aria-controls="whyNote" aria-haspopup="dialog" aria-keyshortcuts="W"><span class="why-i" aria-hidden="true">i</span><span class="why-t">Why?</span></button>';
+  }
+  function whyMake() {
+    if (why.el) { return; }
+    var p = el("div", "why-pop");
+    p.id = "whyNote";
+    p.hidden = true;
+    p.setAttribute("role", "dialog");
+    p.setAttribute("aria-label", "Why");
+    p.innerHTML = '<div class="wp-scrim"></div><div class="wp-card" tabindex="-1"><span class="wp-arrow" aria-hidden="true"></span>' +
+      '<p class="wp-h" aria-hidden="true"><span class="why-i">i</span>Why?</p><button type="button" class="wp-x" data-action="why-close" aria-label="Close">' + icon("x") + '</button><div class="wp-body"></div></div>';
+    app.appendChild(p);
+    why.el = p; why.card = p.querySelector(".wp-card"); why.body = p.querySelector(".wp-body");
+    /* (a tap beside the sheet only closes it; it is remembered like a tap on a button: strayTap) */
+    p.querySelector(".wp-scrim").addEventListener("click", function (e) { lastTap = { t: now(), x: e.clientX, y: e.clientY, el: p }; whyClose(false, true); });
+  }
+  /* the case note is on the desk: its button gets the note's texts */
+  function whyArm(sheet, html) {
+    var b = sheet ? sheet.querySelector(".why-btn") : null;
+    whyDrop();
+    if (!b || !html) { return; }
+    whyMake();
+    why.body.innerHTML = html;
+    why.body.classList.toggle("one", why.body.querySelectorAll(".wp-part").length < 2);
+    why.btn = b; why.sheet = sheet; why.born = now();
+    if (whyHover) {
+      b.addEventListener("mousemove", function () { if (!why.on && !why.mute && !why.flat && why.btn === b) { whyOpen(false); } });
+      b.addEventListener("mouseenter", function () { clearTimeout(why.timer); });
+      b.addEventListener("mouseleave", function () { why.mute = false; clearTimeout(why.timer); why.timer = setTimeout(function () { if (why.on && !why.pinned && why.btn === b) { whyClose(false); } }, 160); });
+    }
+  }
+  function whyDrop() {
+    whyClose(false);
+    why.btn = null; why.sheet = null; why.mute = false; why.flat = false;
+    if (why.body) { why.body.textContent = ""; }
+  }
+  function whyFocus() { try { why.card.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  function whyOpen(pin) {
+    var b = why.btn;
+    if (!b || !why.el || !b.isConnected || view !== "play") { return; }
+    /* (the case note is still sliding into place: the note opens where the case note will stand) */
+    var early = reduced() ? 0 : 340 - (now() - why.born);
+    clearTimeout(why.wait);
+    if (early > 0) { why.wait = setTimeout(function () { if (why.btn === b && (pin || b.matches(":hover"))) { whyOpen(pin); } }, early); return; }
+    if (why.on) {
+      if (pin && !why.pinned) { why.pinned = true; why.el.classList.add("pinned"); whyFocus(); }
+      return;
+    }
+    hideGloss();
+    audioClose(false);
+    why.on = true; why.pinned = !!pin;
+    why.el.hidden = false;
+    why.el.classList.toggle("pinned", !!pin);
+    b.setAttribute("aria-expanded", "true");
+    whyPlace();
+    /* pointing opens the note beside the case note only: a sheet over the desk is for a press */
+    if (!pin && !why.wide) { why.flat = true; whyClose(false); return; }
+    if (pin) { whyFocus(); }
+    lookAtNode(why.card, 1500);
+    whyWatch(700);
+  }
+  function whyClose(refocus, pressed) {
+    clearTimeout(why.wait);
+    clearTimeout(why.timer);
+    if (!why.on) { return; }
+    var b = why.btn;
+    why.on = false; why.pinned = false;
+    if (pressed) { why.mute = true; }
+    why.el.hidden = true;
+    why.el.classList.remove("pinned");
+    if (b) { b.setAttribute("aria-expanded", "false"); }
+    if (refocus && b && b.isConnected) { try { b.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  }
+  function whyToggle() { if (why.on && why.pinned) { whyClose(false, true); } else { why.mute = false; whyOpen(true); } }
+  function whyPlace() {
+    var s = why.sheet, b = why.btn, p = why.el, card = why.card;
+    if (!why.on || !s || !b || !s.isConnected) { return; }
+    var cs = card.style, ih = window.innerHeight, iw = document.documentElement.clientWidth;
+    cs.left = cs.right = cs.top = cs.width = cs.minHeight = cs.maxHeight = "";
+    p.style.bottom = p.style.left = "";
+    p.classList.remove("wide"); p.classList.remove("up");
+    var sr = s.getBoundingClientRect(), br = b.getBoundingClientRect(), wide = false, up = false, top = 0, hh;
+    var bar = $("topbar"), floor = bar ? bar.getBoundingClientRect().bottom + 8 : 8;
+    if (wideLayout()) {
+      /* beside the Inspector: under the case note, or above it where there is no room under it. Where the case
+         note shares its row on the desk (a picture of the sentence and Next stand beside it, and the case note
+         is as tall as the two), the note is as wide as the row and hangs from the end of the case note's own
+         lines, over the part of the row that holds no writing: so it does not have to stand on the Latin. */
+      p.classList.add("wide");
+      var nx = primaryBtn(), nb = nx ? nx.getBoundingClientRect() : null, dr = desk.getBoundingClientRect(), x2 = sr.right, foot = sr.bottom;
+      if (nb && nb.left >= sr.right - 1 && nb.left < dr.right - 8 && nb.top < sr.bottom && nb.bottom > sr.top) {
+        var low = sr.top;
+        Array.prototype.forEach.call(s.children, function (k) { if (k.getClientRects().length) { low = Math.max(low, k.getBoundingClientRect().bottom); } });
+        x2 = Math.max(x2, nb.right);
+        foot = Math.min(sr.bottom, low + (parseFloat(getComputedStyle(s).paddingBottom) || 0));
+      }
+      cs.left = Math.round(sr.left) + "px"; cs.width = Math.round(x2 - sr.left) + "px";
+      hh = card.offsetHeight;
+      if (foot + 12 + hh <= ih - 8) { wide = true; top = foot + 12; }
+      else if (sr.top - 12 - hh >= floor) { wide = true; up = true; top = sr.top - 12 - hh; }
+      if (wide) {
+        cs.top = Math.round(top) + "px";
+        cs.setProperty("--ax", Math.round(br.left + br.width / 2 - sr.left) + "px");
+        if (up) { p.classList.add("up"); }
+      } else { p.classList.remove("wide"); cs.left = cs.width = ""; }
+    }
+    if (!wide) {
+      /* a sheet over the desk's column, from just above the Next bar (where Next stands beside the desk, a phone
+         on its side, from the foot of the screen); it may rise as far as the top bar, and scrolls inside past that */
+      var next = primaryBtn(), nr = next ? next.getBoundingClientRect() : null, dk = desk.getBoundingClientRect();
+      var beside = !(nr && nr.right > dk.left + 8 && nr.left < dk.right - 8), nt = beside ? ih + 2 : nr.top, pl = beside ? Math.max(0, Math.round(dk.left)) : 0;
+      p.style.bottom = Math.max(0, Math.round(ih - nt + 10)) + "px";
+      /* (beside the desk Next stays in reach too: the veil lies on the desk's column only) */
+      p.style.left = pl + "px";
+      cs.left = Math.max(8, Math.round(dk.left + 8)) - pl + "px"; cs.right = Math.max(8, Math.round(iw - dk.right + 8)) + "px";
+      var ph = p.getBoundingClientRect().height;
+      cs.maxHeight = Math.max(120, Math.round(ph - floor)) + "px";
+      /* the sheet covers the case note whole or not at all, however high the case note begins (as far up as the
+         sheet may rise), and the veil is deep only around the sheet */
+      var ct = ph - card.offsetHeight, wt = Math.max(floor, sr.top - 6);
+      if (ct < sr.bottom + 6 && ct > wt) { cs.minHeight = Math.round(ph - wt) + "px"; ct = wt; }
+      p.style.setProperty("--wt", Math.round(ct) + "px");
+    }
+    why.wide = wide; why.up = up;
+  }
+  /* the window changed size, or the page moved under the note: it is placed again (a note opened by pointing
+     that has no room beside the case note any more closes) */
+  function whyAgain() {
+    if (!why.on) { return; }
+    if (!why.btn || !why.btn.isConnected) { whyClose(false); return; }
+    whyPlace();
+    if (!why.pinned && !why.wide) { whyClose(false); }
+  }
+  /* While the screen settles the open note follows the case note and the Next bar: a phone that is turned is
+     fitted again in steps (the picture comes back, the page moves), and so is a window that changes size. For
+     that long the two are looked at once a frame, and the note is placed again when one of them has moved. */
+  function whyWatch(ms) {
+    var end = now() + ms, last = "";
+    if (!why.on || !window.requestAnimationFrame) { return; }
+    if (why.watch) { cancelAnimationFrame(why.watch); }
+    (function tick() {
+      why.watch = 0;
+      if (!why.on) { return; }
+      var s = why.sheet, n = primaryBtn(), a = s && s.isConnected ? s.getBoundingClientRect() : null, b = n ? n.getBoundingClientRect() : null;
+      var k = a ? [Math.round(a.left), Math.round(a.top), Math.round(a.width), Math.round(a.height), b ? Math.round(b.left) : 0, b ? Math.round(b.top) : 0, window.innerWidth, window.innerHeight].join() : "";
+      if (last && k !== last) { whyAgain(); }
+      last = k;
+      if (why.on && now() < end) { why.watch = requestAnimationFrame(tick); }
+    })();
+  }
+  window.addEventListener("scroll", function () {
+    if (!why.on || why.raf || !window.requestAnimationFrame) { return; }
+    why.raf = requestAnimationFrame(function () { why.raf = 0; whyAgain(); });
+  }, { passive: true });
+  /* a pinned note beside the case note: any click or tap closes it (and then does what it does elsewhere: Next
+     is one click away; a click on the note itself only closes it) */
+  document.addEventListener("click", function (e) {
+    if (!why.on || !why.pinned || !why.wide) { return; }
+    if (e.target && e.target.closest && e.target.closest(".why-btn")) { return; }
+    whyClose(false, true);
+  }, true);
+  /* (a note closed by a press may open by pointing again once the pointer has moved anywhere but on its button) */
+  if (whyHover) { document.addEventListener("mousemove", function (e) { if (why.mute && !(e.target && e.target.closest && e.target.closest(".why-btn"))) { why.mute = false; } }, true); }
+
   function buildSheet(c, ok) {
     var q = c.q, right = optByKey(c.opts, q.answer), mine = optByKey(c.opts, c.picked), al = alibiOf(c);
-    var s = el("section", "sheet " + (ok ? "good" : "bad") + (al ? " has-wn" : "")), h = "", job = right ? jobOf(right) : "";
+    var s = el("section", "sheet " + (ok ? "good" : "bad")), h = "", w = "", job = right ? jobOf(right) : "";
     s.setAttribute("aria-label", "What the Inspector found");
     var jobHtml = job ? '<span class="sh-job">' + esc(job) + "</span>" : "";
-    /* With an alibi the note has two faces, and the stylesheet shows one of them: "Not X / It is Y" beside
-       the verdict mark while he explains the pick in his bubble; or, when he sits in the note, "Why not X?"
-       beside him, the alibi under it, and then "The answer: Y". */
+    /* (2.14.2) In the "Why?" note: why the picked card is not it (the question's own text for that card, where it
+       has one: request 7), why the right one is, and that the question comes back */
+    if (al) { w += '<div class="wp-part wp-no"><p class="wp-ask"><b>Why not</b><span class="wp-q">' + optionChip(mine, "no") + '<b>?</b></span></p><p class="wp-text">' + rich(al.text) + "</p></div>"; }
+    if (plain(q.why)) { w += '<div class="wp-part wp-yes"><p class="wp-ask"><b>Why</b><span class="wp-q">' + (right ? optionChip(right, "") : "") + '<b>?</b></span></p><p class="wp-text">' + rich(q.why) + "</p></div>"; }
+    if (w && !ok && !c.retry) { w += '<p class="wp-note">' + icon("replay") + "<span>" + esc(L.retryNote) + "</span></p>"; }
+    c.why = w;
+    if (w) { s.classList.add("has-why"); }
+    /* the note: the verdict mark, "Not X / It is Y" (or "Correct Y"), and the (i) "Why?" button */
     h += '<div class="sh-head"><div class="sh-insp"></div><span class="sh-ic">' + icon(ok ? "check" : "x") + '</span><div class="sh-ttl"><div class="sh-say"></div>' +
       (ok ? '<p class="sh-line"><b>' + (c.retry ? "Got it this time" : "Correct") + "</b>" + optionChip(right, "pop") + jobHtml + "</p>"
-        : '<p class="sh-line sh-not"><b>Not</b>' + optionChip(mine, "no") + '</p><p class="sh-line sh-is"><b>It is</b>' + optionChip(right, "pop") + jobHtml + "</p>" +
-          (al ? '<p class="sh-line sh-ask"><b>Why not</b><span class="sh-x">' + optionChip(mine, "no", true) + "<b>?</b></span></p>" : "")) + "</div></div>";
-    if (al) {
-      h += '<p class="sh-wn">' + rich(al.text) + "</p>";
-      h += '<p class="sh-line sh-ans"><span class="sh-ok">' + icon("check") + "</span><b>The answer:</b>" + optionChip(right, "") + jobHtml + "</p>";
-    }
+        : '<p class="sh-line sh-not"><b>Not</b>' + optionChip(mine, "no") + '</p><p class="sh-line sh-is"><b>It is</b>' + optionChip(right, "pop") + jobHtml + "</p>") + "</div>" + (w ? whyButton() : "") + "</div>";
     h += '<p class="sh-q"><b>The question:</b> ' + rich(q.prompt) + "</p>";
-    h += '<p class="sh-why">' + rich(q.why) + "</p>";
-    if (!ok && !c.retry) { h += '<p class="sh-note">' + icon("replay") + "<span>" + esc(L.retryNote) + "</span></p>"; }
     s.innerHTML = h;
     return s;
   }
@@ -5775,14 +5963,12 @@
     setTimeout(function () { if (g.parentNode) { g.parentNode.removeChild(g); } }, 620);
   }
   /* what he says about the answer: in his bubble, above the question he asked, or (when the scene has
-     folded away on a small phone) beside him in the case note */
+     folded away on a small phone) beside him in the case note. (2.14.2: the alibi of a wrong pick is in the
+     "Why?" note, so the question he asked stays in his bubble after a wrong pick too.) */
   function reactionParts(inNote) {
-    var c = R.cur, parts = [{ html: c.line, cls: "b-lead" }], al = inNote ? null : alibiOf(c);
+    var c = R.cur, parts = [{ html: c.line, cls: "b-lead" }];
     if (c.extra) { parts.push({ html: c.extra, cls: "b-lead" }); }
-    if (inNote) { return parts; }
-    /* on the stage: the alibi of a wrong pick, or else the question he asked */
-    if (al) { parts.push({ html: "<b>" + alibiAsk(al.o) + "</b> " + al.text, cls: "b-wn" }); }
-    else { parts.push({ html: c.q.prompt, cls: "b-q", type: false }); }
+    if (!inNote) { parts.push({ html: c.q.prompt, cls: "b-q", type: false }); }
     return parts;
   }
   function sayReaction(instant) {
@@ -5917,6 +6103,14 @@
       sheet.classList.add("no-q");
       if (pageOver() > 0 && v.classList.contains("is-choice") && v.querySelector(".answers:not(.ghost) .opt:not(.right):not(.wrong)")) { v.classList.add("ans-few"); fitAnswers(true); }
     }
+    /* (2.14.2) The same last step for every other file whose cards stay on the desk (a mock paper's long names
+       on the smallest phone): the cards that were neither picked nor right leave the desk. The question stays. */
+    if (pageOver() > 0 && v.classList.contains("is-choice") && !v.classList.contains("ans-few") && v.querySelector(".answers:not(.ghost) .opt:not(.right):not(.wrong)")) { v.classList.add("ans-few"); fitAnswers(true); }
+    /* (2.14.2) And the very last step, where he sits in the case note (a small phone): his own line leaves the
+       note's head, as it does for a tile question ("tr-say"). His verdict stays beside him, and his line is
+       still announced. (The smallest phone: a sentence of five words with their labels, a mock paper's long
+       names.) */
+    if (pageOver() > 0 && docked && !sheet.classList.contains("tr-say")) { sheet.classList.add("tr-say"); }
   }
   function answer(k) {
     var c = R && R.cur;
@@ -5972,6 +6166,7 @@
     midPips();
     v.classList.add("answered");
     v.insertBefore(tr ? trSheet(c) : buildSheet(c, ok), dock);
+    whyArm(v.querySelector(".sheet"), c.why);
     dock.className = "dock stick play-dock";
     dock.innerHTML = '<button type="button" class="btn primary" data-primary>' + (R.pos >= R.queue.length - 1 ? "See the verdict" : "Next") + icon("next") + "</button>";
     app.style.removeProperty("--insp");
@@ -6992,6 +7187,9 @@
     /* (2.13) the sound button opens its menu and closes it; the menu's "About this piece" */
     audio: function () { if (audioOn) { audioClose(false); } else { audioOpen(); } },
     "music-about": function () { audioClose(false); openNotebook("music"); },
+    /* (2.14.2) the (i) of the case note, and the Close of its note */
+    why: function () { if (view === "play") { whyToggle(); } },
+    "why-close": function () { whyClose(true, true); },
     clue: askClue,
     "tr-check": trCheck,
     reset: function () { openConfirm("reset"); },
@@ -7178,6 +7376,9 @@
       else if (k === "m" || k === "M") { e.preventDefault(); toggleSound(); }
       return;
     }
+    /* (2.14.2) the "Why?" note: Esc closes it (the focus goes back to its button); in the sheet Tab stays */
+    if (why.on && k === "Escape") { e.preventDefault(); whyClose(true, true); return; }
+    if (why.on && why.pinned && !why.wide && k === "Tab") { trapTab(e, why.card); return; }
     if (k === "Escape") { if (upAsk && view === "home") { e.preventDefault(); upShow(false); return; } hideGloss(); return; }
     if (!speech.done && k.length === 1 && k !== " ") { finishTyping(); }
     var ae = document.activeElement;
@@ -7207,6 +7408,11 @@
     if (k === "c" || k === "C") {
       b = view === "play" ? desk.querySelector('[data-action="clue"]:not([disabled])') : null;
       if (b) { e.preventDefault(); b.click(); }
+      return;
+    }
+    /* (2.14.2) W: the "Why?" note of the case note, open and closed */
+    if (k === "w" || k === "W") {
+      if (view === "play" && R && R.cur && R.cur.answered && why.btn) { e.preventDefault(); whyToggle(); }
       return;
     }
     if (k === "m" || k === "M") { e.preventDefault(); toggleSound(); return; }
@@ -7271,7 +7477,7 @@
     else if (view === "home") { homeDock(); }
   }
   var resizeRaf = 0;
-  function onResize() { resizeRaf = 0; refit(); }
+  function onResize() { resizeRaf = 0; refit(); whyAgain(); whyWatch(1500); }
   window.addEventListener("resize", function () {
     if (resizeRaf) { return; }
     resizeRaf = window.requestAnimationFrame ? requestAnimationFrame(onResize) : setTimeout(onResize, 60);
@@ -7348,6 +7554,8 @@
       else if ((view === "play" || view === "results") && R) { fileId = R.file.id; }
       return {
         view: view, fileId: fileId, questionId: c ? c.q.id : null, answered: !!(c && c.answered), retry: !!(c && c.retry),
+        /* (2.14.2) the "Why?" note: "" closed, else how it is open and where */
+        why: why.on ? (why.pinned ? "pinned" : "pointed") + (why.wide ? (why.up ? " above" : " under") : " sheet") : "",
         cluesShown: c ? c.clues : 0, stars: starsCopy(), caseId: view === "case" && CV ? CV.c.id : (view === "finale" ? fin.id || null : null)
       };
     },

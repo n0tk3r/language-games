@@ -231,7 +231,7 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .b-name { position: absolute; left: 12px; top: -12px; padding: 1px 9px 2px; border-radius: 9px; background: var(--red); color: #fff; font: 800 12px/1.55 var(--f-ui); letter-spacing: .3px; white-space: nowrap; }
 .b-text { font-size: 16px; line-height: 1.36; overflow-wrap: break-word; }
 .b-text p + p { margin-top: 6px; }
-.b-text p, .cn-text, .sh-why, .sh-q, .miss-why { max-width: 37em; }
+.b-text p, .cn-text, .sh-q, .miss-why { max-width: 37em; }
 .b-text i { color: var(--red-dk); }
 .b-text u { text-decoration-color: var(--brass-dk); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .th { visibility: hidden; }
@@ -2673,4 +2673,120 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   content: ""; position: -webkit-sticky; position: sticky; bottom: 0; display: block; height: 26px; margin-top: -26px; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%235c4636' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50% 100% / 16px 10px no-repeat,
     linear-gradient(180deg, rgba(255, 250, 240, 0), rgba(255, 250, 240, .92) 55%, #fffaf0);
+}
+
+
+/* ---------------------------------------------------------------------------------------------------------
+   (2.14.2) The "Why?" note. After an answer the case note holds the verdict and the (i) "Why?" button; the
+   texts that teach (why not the picked card, why the right one, the reminder; for a tile question the first
+   line with its slip, the answer and its reason) stand in the note that opens from the button (game.js).
+   --------------------------------------------------------------------------------------------------------- */
+.why-btn {
+  flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin: 0 -2px 0 0; padding: 5px 14px 5px 7px; border: 2px solid #6b4a22; border-radius: 999px;
+  background: #fffdf4; color: var(--ink); font: 800 17px/1 var(--f-ui); cursor: pointer; box-shadow: 0 3px 0 #4a2f14; -webkit-tap-highlight-color: transparent;
+}
+.why-i { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 26px; padding-bottom: 1px; border-radius: 50%; background: var(--red); color: #fff; font: italic 800 19px/1 var(--f-serif); }
+.why-btn:hover, .why-btn[aria-expanded="true"] { background: #fff4d6; }
+.why-btn:active { box-shadow: 0 1px 0 #4a2f14; transform: translateY(2px); }
+.why-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+/* after a wrong answer the button asks to be noticed, twice */
+.sheet.bad .why-btn { animation: why-nudge 1.1s ease-out .7s 2 backwards; }
+@keyframes why-nudge { 0%, 100% { box-shadow: 0 3px 0 #4a2f14, 0 0 0 0 rgba(179, 32, 42, 0); } 45% { box-shadow: 0 3px 0 #4a2f14, 0 0 0 7px rgba(179, 32, 42, .28); } }
+@media (prefers-reduced-motion: reduce) { .sheet.bad .why-btn { animation: none; } }
+
+/* One column: a sheet that rises from just above the Next bar, over a veil that is deep only around the sheet
+   (Next stays in reach under it). Two columns: the note drops down from the case note, as wide as the note,
+   or stands above it. */
+.why-pop { position: fixed; z-index: 44; left: 0; top: 0; right: 0; bottom: 0; }
+.why-pop[hidden] { display: none; }
+.wp-scrim { position: absolute; left: 0; top: 0; right: 0; bottom: -10px; touch-action: none; background: linear-gradient(180deg, rgba(7, 13, 31, .06) 0, rgba(7, 13, 31, .1) calc(var(--wt, 50%) - 90px), rgba(7, 13, 31, .55) var(--wt, 50%)); animation: wp-fade .18s ease-out backwards; }
+.wp-card {
+  position: absolute; left: 8px; right: 8px; bottom: 0; max-height: 86%; overflow-y: auto; overscroll-behavior: contain; padding: 12px 16px 14px; outline: none;
+  border: 2px solid #6b4a22; border-top: 4px solid var(--brass); border-radius: 16px; color: var(--ink);
+  /* (a note taller than its room scrolls inside: a soft shade at the edge where more of it waits) */
+  background: linear-gradient(#fffdf4 35%, rgba(255, 253, 244, 0)) top / 100% 24px no-repeat local, linear-gradient(rgba(255, 253, 244, 0), #fffdf4 65%) bottom / 100% 24px no-repeat local,
+    radial-gradient(farthest-side at 50% 0, rgba(74, 47, 20, .3), rgba(74, 47, 20, 0)) top / 100% 9px no-repeat scroll, radial-gradient(farthest-side at 50% 100%, rgba(74, 47, 20, .3), rgba(74, 47, 20, 0)) bottom / 100% 9px no-repeat scroll, #fffdf4;
+  box-shadow: 0 4px 0 #4a2f14, 0 -6px 26px rgba(3, 7, 18, .45); animation: wp-up .24s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+@keyframes wp-up { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes wp-fade { from { opacity: 0; } to { opacity: 1; } }
+.wp-arrow { display: none; }
+.wp-h { display: flex; align-items: center; gap: 8px; margin: 0 44px 9px 0; color: var(--red-dk); font: 800 13px/1.3 var(--f-ui); letter-spacing: .09em; text-transform: uppercase; }
+.wp-h .why-i { width: 22px; height: 22px; font-size: 16px; letter-spacing: 0; text-transform: none; }
+.wp-x { position: absolute; top: 1px; right: 4px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; }
+.wp-x .ic { width: 22px; height: 22px; }
+.wp-x:hover { color: var(--red-dk); }
+.wp-x:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
+.wp-part + .wp-part { margin-top: 11px; padding-top: 11px; border-top: 1px solid rgba(107, 74, 34, .3); }
+.wp-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 7px; margin: 0 0 4px; }
+.wp-ask b { font: 800 19px/1.15 var(--f-serif); }
+.wp-ask .chip { padding: 2px 9px; font-size: 15px; }
+/* (the "?" never stands alone on a line: it stays beside its chip, and a long name wraps inside the chip) */
+.wp-q { display: flex; align-items: center; gap: 3px; min-width: 0; max-width: 100%; }
+.wp-q .chip { min-width: 0; }
+.wp-text { margin: 0; max-width: 37em; font: 500 17px/1.42 var(--f-ui); }
+.wp-text + .wp-text { margin-top: 6px; }
+.wp-text i { color: var(--red-dk); }
+/* a tile question: the first line (its slipped tiles struck through) and the answer, as sentences */
+.wp-line { margin: 0 0 5px; max-width: 37em; font: 600 17px/1.35 var(--f-serif); }
+.wp-line s { color: var(--red-dk); text-decoration-thickness: 2px; }
+.wp-note { display: flex; align-items: center; gap: 6px; margin: 11px 0 0; color: var(--ink-2); font: 700 14.5px/1.25 var(--f-ui); }
+.wp-note .ic { flex: none; width: 16px; height: 16px; }
+@media (prefers-reduced-motion: reduce) { .wp-card, .wp-scrim { animation: none; } }
+
+.why-pop.wide { right: auto; bottom: auto; width: 0; height: 0; }
+.why-pop.wide .wp-scrim, .why-pop.wide .wp-h, .why-pop.wide .wp-x { display: none; }
+.why-pop.wide .wp-card {
+  position: fixed; right: auto; bottom: auto; max-height: none; overflow: visible; padding: 14px 20px 14px; background: #fffdf4;
+  border-top-width: 2px; box-shadow: 0 4px 0 rgba(74, 47, 20, .6), 0 16px 30px rgba(3, 7, 18, .5); animation: wp-fade .14s ease-out backwards; pointer-events: none;
+}
+.why-pop.wide.pinned .wp-card { pointer-events: auto; }
+.why-pop.wide .wp-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 26px; }
+.why-pop.wide .wp-body.one { display: block; }
+.why-pop.wide .wp-part + .wp-part { margin-top: 0; padding-top: 0; padding-left: 26px; border-top: 0; border-left: 1px solid rgba(107, 74, 34, .3); }
+.why-pop.wide .wp-note { grid-column: 1 / -1; }
+.why-pop.wide .wp-arrow { display: block; position: absolute; left: var(--ax, 50%); top: -9px; width: 16px; height: 16px; margin-left: -8px; border: 2px solid #6b4a22; border-right: 0; border-bottom: 0; border-radius: 3px 0 0 0; background: #fffdf4; transform: rotate(45deg); }
+.why-pop.wide.up .wp-arrow { top: auto; bottom: -9px; transform: rotate(225deg); }
+
+/* Where the scene is folded away (a small phone) he sits in the case note: his line and "Not X" run the note's
+   whole width beside him, and the button stands at the end of the verdict's last line, or under it where that
+   line is long (the lines and the button are laid out as one wrapping row). */
+.app.compact .sheet.has-why .sh-head { display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; gap: 0 10px; min-height: 64px; padding-left: 72px; }
+.app.compact .sheet.has-why .sh-insp { position: absolute; left: -4px; top: -2px; margin: 0; }
+.app.compact .sheet.has-why .sh-ttl { display: contents; }
+.app.compact .sheet.has-why .sh-say, .app.compact .sheet.has-why .sh-ttl > .sh-line { flex: 0 0 100%; min-width: 0; }
+.app.compact .sheet.has-why .sh-ttl > .sh-line:last-child { flex: 1 1 auto; }
+.app.compact .sheet.has-why .why-btn { margin: 3px 0 0 auto; }
+.app.compact .sheet.has-why.tr-insp .sh-head { min-height: 48px; padding-left: 56px; }
+/* Where the scene stays, his verdict stands beside the button. A verdict that cannot be broken there (one long
+   Latin form) sends the button under it, to the note's right edge: the form is never cut and never runs under
+   the button. */
+.sheet.has-why .sh-head { flex-wrap: wrap; row-gap: 4px; }
+.sheet.has-why .sh-ttl { min-width: min-content; }
+.sheet.has-why .why-btn { margin-left: auto; }
+
+/* larger screens: the note's type grows with the case note's */
+/* a phone on its side: the sheet has the desk's column and little height */
+@media (max-height: 430px) {
+  .wp-card { padding: 9px 14px 10px; }
+  .wp-h { margin-bottom: 5px; }
+  .wp-text, .wp-line { font-size: 16px; line-height: 1.36; }
+  .wp-ask b { font-size: 18px; }
+  .wp-part + .wp-part { margin-top: 8px; padding-top: 8px; }
+  .wp-note { margin-top: 8px; }
+}
+@media (min-width: 600px) and (min-height: 430.02px) {
+  .why-btn { font-size: 18px; }
+  .wp-text, .wp-line { font-size: 18px; }
+  .wp-ask b { font-size: 21px; }
+  .wp-card { padding: 14px 20px 16px; }
+}
+@media (min-width: 600px) and (max-width: 899.98px) and (min-height: 900px), (min-width: 900px) and (max-width: 1199.98px) and (min-height: 1200px) {
+  .why-btn { font-size: 20px; padding: 6px 17px 6px 8px; }
+  .why-i { width: 30px; height: 30px; font-size: 22px; }
+  .wp-text, .wp-line { font-size: 20px; }
+  .wp-ask b { font-size: 23px; }
+  .wp-ask .chip { font-size: 17px; }
+  .wp-h { font-size: 15px; }
+  .wp-note { font-size: 16px; }
 }
