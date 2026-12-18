@@ -30,14 +30,31 @@
  *   fac and dūc the short orders). Chapter 9 teaches no verb and no verb form: a round of it is a round of chapter 8,
  *   and it has no file. (2.14) Chapter 11 teaches three verbs and no new form: intellegō and mittō of the 3rd
  *   conjugation (like agō), sentiō of the 4th (like audiō), each in the cells of its family, from chapter 11 by its
- *   own chapter. Ready chapters: 1 to 11. Verbs never drilled: salveō (a greeting, in the Notebook only), necō
+ *   own chapter. (2.15) From chapter 12: the perfect, the pluperfect and the future perfect of every verb whose third
+ *   principal part is a perfect in -ī (sum's fuī and possum's potuī too), whatever the verb's own chapter, built as the
+ *   book builds them: the third part without -ī (laudāv-, ēg-, fu-, potu-) and -ī, -istī, -it, -imus, -istis, -ērunt;
+ *   -eram, -erās ...; -erō, -eris ... -erint. audeō (its perfect is ausus sum) and salveō have none. A class on chapter
+ *   11 or earlier sees nothing of them. The chapter's verbs āmittō, cadō (3rd conjugation) and creō (1st) come in by
+ *   their own chapter. (2.16) Chapter 13 teaches four verbs and no new form: alō, dīligō and iungō of the 3rd
+ *   conjugation (like agō), stō of the 1st (like laudō, but its third part is stetī), each in the cells of its family
+ *   and in the six tenses, from chapter 13 by its own chapter. (2.17) Chapter 14 teaches five verbs and no new form:
+ *   appellō, mūtō and vītō of the 1st conjugation (like laudō), teneō of the 2nd (like moneō, third part tenuī), currō
+ *   of the 3rd (like agō, third part cucurrī), each in the cells of its family and in the six tenses, from chapter 14 by
+ *   its own chapter. Ready chapters: 1 to 14. Verbs never drilled: salveō (a greeting, in the Notebook only), necō
  *   (chapter 7) and the other harsh verbs of later chapters.
  *   Two marks of the verb table narrow the English: "imp:no" (dēbeō, habeō, satiō, cēnō, valeō): the imperative
  *   is never asked, as its order would be odd ("owe!") or would mislead (valē is “good-bye” in the book);
  *   "no-ing" (amō, dēbeō, habeō, valeō): the "-ing" English reads oddly, so the imperfect is "used to ___"
- *   alone ("I used to love") and the versions kind never asks the verb.
+ *   alone ("I used to love") and the versions kind never asks the verb. (2.15) "perf:has" (sum, possum, habeō,
+ *   dēbeō, valeō): the plain English past ("was", "could", "had", "owed") fits the imperfect and the perfect alike, so
+ *   the perfect's English is "has been", "has been able", "has had", "has owed", "has been strong" alone, and no
+ *   question where English decides sets the imperfect of such a verb against its perfect.
+ *   (2.15) The English of the three new tenses: the perfect "he / she / it praised" and "he / she / it has praised"
+ *   (two versions of one form, never one against the other on the cards of a question), the pluperfect "had praised",
+ *   the future perfect "will have praised", from the table's en.past and en.pp.
  *
- * Cell keys: "pres.1s" ... "pres.3p", "impf.*", "fut.*", "imp.sg", "imp.pl", "inf.pres".
+ * Cell keys: "pres.1s" ... "pres.3p", "impf.*", "fut.*", (2.15) "perf.*", "plup.*", "futp.*", "imp.sg", "imp.pl",
+ * "inf.pres".
  * Question ids: "v-<verb id>-<kind>-<cell>", for example "v-ch01-laudo-en-impf.3p"; for the kinds that turn one
  * form into another, "<from>><to>": "v-ch01-laudo-tense-pres.3p>impf.3p". (The noun drill's ids start "n-".)
  *
@@ -54,7 +71,17 @@
  *             four Latin cards. The question has the optional field chart (see below). From chapter 5 a chart is
  *             of a tense new in the chapter: the imperfect or the future; in chapter 6 also possum's present;
  *             (2.9) in chapter 8 also the present of a verb of the 3rd conjugation; (2.13) in chapter 10 also the
- *             present of a verb of the 4th conjugation or an -iō verb.
+ *             present of a verb of the 4th conjugation or an -iō verb; (2.15) from chapter 12 also the perfect, the
+ *             pluperfect and the future perfect.
+ *   (2.15) From chapter 12:
+ *   third     the third principal part: "dō, dare, ___, datum: which is the third part?" (Latin cards: the third part;
+ *             a look-alike third part of another verb, key "perf.1s/<verb>" (vīcī, vīxī, vīdī); the verb's own future
+ *             or imperfect in "I"); cell "perf.1s"
+ *   entry     the verb of a form: "cecidit: which verb is it from?" (entry cards "cadō, cadere": the right verb, key
+ *             the cell; another verb, key "<cell>/<verb>", a look-alike first); cell: the form's cell
+ *   synopsis  one person of one verb through the six tenses in the book's order, one row empty; four Latin cards (the
+ *             right form, the same person in another tense, the same tense in other persons); cell: the empty row's
+ *   (<verb> in a key is the verb's id less its chapter: "perf.1s/vivo", the third part of vīvō.)
  * New in a round (about half of it): chapter 1 every question; chapter 4 its verbs sum and iuvō; from chapter 5 the
  * cells first taught in the chapter (chapter 5 the imperfect and future; chapter 6 sum's imperfect and future and
  * every form of possum). (2.9) Chapter 7 teaches a new verb and no new form: its verb audeō is new, in three questions
@@ -62,7 +89,10 @@
  * 3rd conjugation and every question on a verb of the chapter (dēmōnstrō and doceō too), half the round. (2.13)
  * Chapter 10: the cells of the 4th conjugation and the -iō verbs and every question on a verb of the chapter (dīcō and
  * vīvō too), half the round. (2.14) Chapter 11: every question on one of its three verbs, half the round (three verbs
- * need more than FRESH_VERB_ONLY), at most two on one of them.
+ * need more than FRESH_VERB_ONLY), at most two on one of them. (2.16) Chapter 13: every question on one of its four
+ * verbs, FRESH_VERB_ONLY of ten (two families the class knows need no half of every round), at most two on one of
+ * them; the rest keeps chapter 12's six tenses and kinds fresh. (2.17) Chapter 14 the same: FRESH_VERB_ONLY of ten on
+ * its five verbs, at most two on one of them.
  * The cards of a question are the right one and only real forms of the same verb (or their English) that a file
  * of that chapter may ask. Option keys: every card's key is the cell it stands for ("impf.3p"; for the versions
  * kind the cell and the version, "pres.3s/ing"), a Latin card's label is the form (latin: true). A key is never
@@ -77,6 +107,10 @@
  *   ("I", "you (sg.)", "he / she / it", "we", "you (pl.)", "they"), label its name ("3rd person singular"),
  *   form the Latin form (plain text); exactly one row has gap: true. Its form is the right card's label: it is
  *   shown as an empty slot until the question is answered, then the right form drops in (as words with gap: true).
+ *   (2.15) The synopsis (kind synopsis): chart: { title, caption, verb, synopsis, rows: [ { p, who, label, form, gap? }
+ *   x 6 ] }: synopsis the person key ("3s"); rows the six tenses in the book's order, p the tense key (pres, fut, impf,
+ *   perf, futp, plup), who the tense's name ("present", "future", "imperfect", "perfect", "future perfect",
+ *   "pluperfect"), label its name for a screen reader ("present tense"), form; exactly one row has gap: true.
  *
  * API (a verb is an item of CD_VERBS.verbs, or its id):
  *   verbs(chapterMax)               the drilled verbs of chapters 1 to chapterMax, in book order
@@ -101,8 +135,41 @@
   "use strict";
 
   var P = ["1s", "2s", "3s", "1p", "2p", "3p"];
-  var TENSES = ["pres", "impf", "fut"];
-  var TENSE = { pres: "present", impf: "imperfect", fut: "future" };
+  /* (2.15) six tenses: the present system (pres, impf, fut) and the perfect system (perf, plup, futp, from chapter 12) */
+  var TENSES = ["pres", "impf", "fut", "perf", "plup", "futp"];
+  var TENSE = { pres: "present", impf: "imperfect", fut: "future", perf: "perfect", plup: "pluperfect", futp: "future perfect" };
+  /* (2.15) the perfect system: the three tenses made from the third principal part, and the chapter that teaches them */
+  var PERF_T = ["perf", "plup", "futp"];
+  var PERF_FROM = 12;
+  /* (2.15) the endings on the perfect stem (the book's: -ērunt in the perfect, -erint in the future perfect) */
+  var PERF_END = {
+    perf: ["ī", "istī", "it", "imus", "istis", "ērunt"],
+    plup: ["eram", "erās", "erat", "erāmus", "erātis", "erant"],
+    futp: ["erō", "eris", "erit", "erimus", "eritis", "erint"]
+  };
+  /* (2.15) a synopsis: one person through the six tenses in the book's order */
+  var SYN_ORDER = ["pres", "fut", "impf", "perf", "futp", "plup"];
+  /* (2.15) a tense's nearest neighbors: the only other tenses a question of chapter 12 shows beside it (the perfect with
+     the imperfect and the present; the pluperfect with the perfect and the imperfect; the future perfect with the
+     future, the pluperfect and the perfect; and the other way round) */
+  var NEAR = { perf: ["impf", "pres"], plup: ["perf", "impf"], futp: ["fut", "plup", "perf"], pres: ["impf", "fut", "perf"], impf: ["pres", "fut", "perf", "plup"], fut: ["pres", "impf", "futp"] };
+  /* (2.15) the look-alike third parts (vīcī, vīxī, vīdī; dīxī, dūxī, didicī, docuī; mīsī, mānsī, monuī, āmīsī; cecidī,
+     cēpī; dedī, didicī): the wrong cards of the kinds third and entry */
+  /* (2.16) dīlēxī (dīligō) and dīxī (dīcō): a group of its own, first, so that each stands beside the other as a wrong card
+     from chapter 13 (dīligō is in no pool before 13, so the look-alikes of chapters 1 to 12 stay as they were) */
+  var LOOKALIKE = [["ch13-diligo", "ch10-dico"], ["ch08-vinco", "ch10-vivo", "ch01-video"], ["ch10-dico", "ch08-duco", "ch08-disco", "ch08-doceo"],
+    ["ch11-mitto", "ch05-maneo", "ch01-moneo", "ch12-amitto"], ["ch12-cado", "ch10-capio"], ["ch01-do", "ch08-disco"]];
+  /* (2.17) the look-alikes of chapter 14's verbs: cucurrī (currō) beside the thirds that double a syllable (dedī, stetī,
+     cecidī); tenuī (teneō) beside the -uī thirds of the second conjugation (monuī, habuī, docuī). A group here counts
+     only where its first verb is in the pool (from chapter 14), so that the look-alikes of chapters 1 to 13 stay as
+     they were */
+  var LOOKALIKE_LATER = [["ch14-curro", "ch01-do", "ch13-sto", "ch12-cado"], ["ch14-teneo", "ch01-moneo", "ch03-habeo", "ch08-doceo"]];
+  /* (2.17) verbs that never stand on the cards of one question: appellō names, vocō calls (the plan of chapter 14, T15).
+     appellō is in no pool before chapter 14, so the cards of chapters 1 to 13 stay as they were */
+  var APART = [["ch14-appello", "ch01-voco"]];
+  /* (2.17) a third part that doubles a syllable, set beside an earlier one in its note (thirdNote): cucurrī as cecidī */
+  var DOUBLED_LIKE = { "ch14-curro": "ch12-cado" };
+  function apart(v, w) { return APART.some(function (g) { return (g[0] === v.id && g[1] === w.id) || (g[1] === v.id && g[0] === w.id); }); }
   var PERSON = { "1s": "1st person singular", "2s": "2nd person singular", "3s": "3rd person singular", "1p": "1st person plural", "2p": "2nd person plural", "3p": "3rd person plural" };
   var PSHORT = { "1s": "1st sg.", "2s": "2nd sg.", "3s": "3rd sg.", "1p": "1st pl.", "2p": "2nd pl.", "3p": "3rd pl." };
   var WHO = { "1s": "I", "2s": "you (sg.)", "3s": "he / she / it", "1p": "we", "2p": "you (pl.)", "3p": "they" };
@@ -113,16 +180,20 @@
   var FRESH_VERB_ONLY = 3;
   /* the chapters whose every form is held against a frozen list of checked forms (a chapter is ready only if every one
      before it is; (2.9) 7 and 8, with their golden lists; (2.13) 9, which teaches no verb form, and 10 with its golden
-     list; (2.14) 11, its three verbs held against their golden list) */
-  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+     list; (2.14) 11, its three verbs held against their golden list; (2.15) 12, the perfect system of every verb held
+     against its golden list; (2.16) 13, its four verbs in the six tenses held against their golden list; (2.17) 14, its
+     five verbs in the six tenses held against their golden list) */
+  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
   var LAST = READY[READY.length - 1];
   /* the chapters with an "Every verb" file in this release (chapters 2 and 3 add no verb grammar; (2.9) chapter 7 has
      one for its new verb audeō, chapter 8 for the 3rd conjugation; (2.13) chapter 9 has none: it teaches no verb;
-     chapter 10 has one for the 4th conjugation and the -iō verbs; (2.14) chapter 11 one for its three new verbs) */
-  var FILES = [1, 4, 5, 6, 7, 8, 10, 11];
+     chapter 10 has one for the 4th conjugation and the -iō verbs; (2.14) chapter 11 one for its three new verbs; (2.15)
+     chapter 12 one for the three tenses of the perfect system; (2.16) chapter 13 one for its four new verbs; (2.17) chapter 14 one for its five new verbs) */
+  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14];
   /* the book's model verbs: the chart question draws them twice as often ((2.9) agō, the book's model of the 3rd
      conjugation; (2.13) audiō and capiō, the book's models of the 4th conjugation and the -iō verbs) */
   var MODELS = { "ch01-laudo": 1, "ch01-moneo": 1, "ch08-ago": 1, "ch10-audio": 1, "ch10-capio": 1 };
+  /* (2.15) from chapter 12 sum and possum come up twice as often too, in charts and synopses (weights12) */
   var NUM_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
   var GRADE_WORDS = { 6: "6th", 7: "7th", 8: "8th", 9: "9th" };
 
@@ -181,6 +252,14 @@
   function noIng(v) { return special(v, "no-ing"); }
   /* (2.13) the two kinds of verbs of chapter 10: the 4th conjugation (audiō) and the -iō verbs of the 3rd (capiō) */
   function newKind(v) { return !!v && (v.conj === "4" || v.conj === "3-io"); }
+  /* (2.15) the perfect stem: the third part without its -ī (laudāvī: laudāv-; fuī: fu-), or null where the third part is
+     no active perfect in -ī (audeō's ausus sum; salveō has no third part) */
+  function perfStem(v) { var t3 = (v && v.parts && v.parts[2]) || ""; return v.voice === "active" && ends(t3, "ī") && t3.indexOf(" ") < 0 ? t3.slice(0, -1) : null; }
+  /* (2.15) perf:has: the perfect's English is "has ___" alone (sum, possum, habeō, dēbeō, valeō) */
+  function perfHas(v) { return special(v, "perf:has"); }
+  /* (2.15) a verb as a key names it: its id less the chapter ("vivo") */
+  function shortId(v) { return v.id.replace(/^ch[0-9][0-9]-/, ""); }
+  function stripMarks(s) { return String(s).replace(/[āēīōū]/g, function (c) { return LONG[c]; }); }
 
   /* ------------------------------------------------------------ scope */
   function readyChapter(c) { var x = +c; return x === Math.floor(x) && has(READY, x) ? x : 0; }
@@ -194,6 +273,9 @@
        Tested once, here, for every family (the 3rd conjugation's too), so that no family can lose it alone */
     if ((cell === "imp.sg" || cell === "imp.pl") && special(v, "imp:no")) { return 0; }
     var t = tenseOf(cell);
+    /* (2.15) the perfect, the pluperfect and the future perfect: from chapter 12 for every verb whose third part is a
+       perfect in -ī, whatever the verb's own chapter (sum's fuī and possum's potuī too); none for audeō (ausus sum) */
+    if (has(PERF_T, t)) { return has(P, personOf(cell)) && perfStem(v) !== null ? PERF_FROM : 0; }
     if (isSum(v)) {
       if (t === "pres" && has(P, personOf(cell))) { return 4; }
       if (cell === "inf.pres") { return 4; }
@@ -268,6 +350,16 @@
      forms (dō: dās, dā). */
   function build(v, cell) {
     var t = tenseOf(cell), p = personOf(cell), i = P.indexOf(p), d = null;
+    /* (2.15) the perfect system, as the book builds it: the third part without -ī (laudāv-, ēg-, fu-, potu-) and the
+       endings, for every verb alike. sign: the letters that show the tense (-era- or -erā- the pluperfect, -eri- or -er-
+       before -ō the future perfect; none in the perfect); end: what follows them (the perfect's whole ending, -it,
+       -ērunt); whole3: the whole ending on the stem (-erat) */
+    if (has(PERF_T, t)) {
+      var ps12 = perfStem(v);
+      if (ps12 === null || i < 0) { return null; }
+      var pe12 = PERF_END[t][i], sg12 = t === "perf" ? "" : t === "plup" ? pe12.slice(0, 3) : (i === 0 ? "er" : "eri");
+      return { f: ps12 + pe12, stem: ps12, sign: sg12, end: pe12.slice(sg12.length), whole3: pe12, perf: true };
+    }
     if (isSum(v)) {
       if (own(SUM, t) && i >= 0) { return { f: SUM[t][i], stem: "", sign: "", end: SUM_END[t][i], whole: true }; }
       if (cell === "inf.pres") { return { f: "esse", stem: "", sign: "", end: "", whole: true }; }
@@ -369,6 +461,17 @@
     if (cell === "imp.sg" || cell === "imp.pl") { return [e.v + "!"]; }
     if (!has(TENSES, t) || !has(P, p)) { return []; }
     var w = WHO[p], sg3 = p === "3s", one = p === "1s" || p === "3s";
+    /* (2.15) the perfect "he / she / it praised" and "he / she / it has praised" (perf:has: the one version "has been",
+       as the plain past fits the imperfect too), the pluperfect "had praised", the future perfect "will have praised" */
+    if (has(PERF_T, t)) {
+      if (!e.pp) { return []; }
+      if (t === "plup") { return [w + " had " + e.pp]; }
+      if (t === "futp") { return [w + " will have " + e.pp]; }
+      var hv = w + " " + (sg3 ? "has " : "have ") + e.pp;
+      if (perfHas(v)) { return [hv]; }
+      var pst = String(e.past).split(" / ");
+      return [w + " " + (pst.length > 1 && !one ? pst[1] : pst[0]), hv];
+    }
     /* (2.7) possum: one version in each tense, both of its English verbs: “I can / am able”, “I could / was able” */
     if (isPossum(v)) {
       if (t === "pres") { return [w + " can / " + (p === "1s" ? "am" : sg3 ? "is" : "are") + " able"]; }
@@ -412,6 +515,8 @@
     if (cell === "inf.pres") { return "Infinitive"; }
     if (!finite(cell)) { return ""; }
     var C = +chapter;
+    /* (2.15) a cell of the perfect system has a name only from chapter 12 (before it, as before 2.15, none) */
+    if (has(PERF_T, tenseOf(cell)) && !(C >= PERF_FROM)) { return ""; }
     return PERSON[personOf(cell)] + (C && oneTense(C) ? "" : ", " + TENSE[tenseOf(cell)]);
   }
   function shortLabel(cell, chapter) {
@@ -535,6 +640,8 @@
     if (!irr(v) || !finite(cell) || C < 6) { return ""; }
     var t = tenseOf(cell), p = personOf(cell), a = f(v, "impf." + p), b = f(v, "fut." + p), out = [];
     if (t !== "pres") { out.push("In the imperfect an " + la("a") + " or " + la("ā") + " comes after " + la("er-") + " (" + la(a) + "); in the future " + la("ō") + ", " + la("i") + " or " + la("u") + " (" + la(b) + ")."); }
+    /* (2.15) from chapter 12 the pluperfect and the future perfect have er- too (fuerat, fuerit): the scope */
+    if (t !== "pres" && C >= PERF_FROM) { out.push("Neither has " + la(perfStem(v) + "-") + "."); }
     if (isPossum(v) && t === "pres") { out.push(build(v, cell).pre === "pos" ? "Before an " + la("s") + ", " + la("pot-") + " turns into " + la("pos-") + "." : "Before a vowel it stays " + la("pot-") + "."); }
     return out.join(" ");
   }
@@ -549,10 +656,121 @@
     if (v.conj === "3-io") { return "Its " + end("ere") + ", with a short " + la("e") + ", shows the third conjugation. Its first form ends in " + end("iō") + ", so it has an " + la("i") + " before " + end("ō") + " and " + end("unt") + ", and in the imperfect and the future."; }
     return "";
   }
+  /* (2.15) how a form of the perfect system is built: "the stem cecid-, from cecidī, the third part of cadō, and the
+     ending -it" */
+  function howBuiltPerf(v, cell, d) {
+    return "the stem " + la(d.stem + "-") + ", from " + la(v.parts[2]) + ", the third part of " + la(v.headword) + ", and the ending " + end(d.whole3);
+  }
+  /* (2.15) the letters that show a tense of the perfect system: the perfect's ending (-it, -ērunt), -era- or -erā- the
+     pluperfect, -eri- the future perfect (-erō in its 1st person singular) */
+  function perfLetters(v, cell) {
+    var d = build(v, cell), t = tenseOf(cell);
+    if (t === "perf") { return end(d.whole3); }
+    if (t === "plup") { return sign(d.sign); }
+    return d.sign === "er" ? end("erō") : sign("eri");
+  }
+  /* (2.15) the why of a form of the perfect system: how it is built (the step: the third part less -ī, then the
+     ending), the rule with its scope (on that stem the ending is this person in this tense), its English. bare, as in
+     whyForm (2.13.3): no English where the question or the note of a change of tense has given it; "short": its
+     first English version only (a chart's, a synopsis's note). perf:has: why its English is “has ___” (only where the
+     note gives the English in full) */
+  /* (2.15) shorter: "the stem laudāv- of laudāvī and -it" (the third part is named in the kinds third
+     and entry); perf:has: no "the act is done" (“has been” is no act that is done), the English to say, and the plain
+     past that fits the imperfect of the same person too ("Say “has been”: a plain “was” fits the imperfect erat too.") */
+  function whyPerf(v, cell, C, bare) {
+    var d = build(v, cell), t = tenseOf(cell), out = [];
+    out.push(la(d.f) + " is the <b>" + cellName(cell) + "</b>: the stem " + la(d.stem + "-") + " of " + la(v.parts[2]) + " and " + end(d.whole3) + ".");
+    out.push("On that stem " + end(d.whole3) + (t === "perf" ? " is " + q(WHO[personOf(cell)]) + " in the perfect" + (perfHas(v) ? "." : ": the act is done.") : t === "plup" ? " says “had”." : " says “will have”."));
+    if (bare === "short") { out.push("It means " + qEnd(en1(v, cell))); }
+    else if (!bare) { out.push("It means " + qEnd(english(v, cell))); }
+    if (t === "perf" && perfHas(v) && !bare) { out.push(plainPast(v, cell)); }
+    return out.join(" ");
+  }
+  /* (2.15) a verb marked perf:has: its perfect's English without the subject (“has been”, “have had”)
+     and the plain past of that person, which fits its imperfect too: the table's past (“was / were” by the person;
+     possum's imperfect “could / was able”, never “could” alone; valeō's “was strong” is no English the game gives, so
+     there the bare “was” or “were”, as sum's) */
+  /* (2.15) valeō: a bare “was” is no English of valēbat, and “was strong” is odd English; so the plain past
+     is named by the verb's own English, as the drill's prompts name it: "Say “has been strong”: the plain past of “be
+     strong” fits the imperfect valēbat too." (sum, possum, habeō, dēbeō as before) */
+  function plainPast(v, cell) {
+    var p = personOf(cell), say = english(v, cell).slice(WHO[p].length + 1), past = v.en && v.en.past ? v.en.past.split(" / ") : [""];
+    var plain = isPossum(v) ? "could / " + (p === "1s" || p === "3s" ? "was" : "were") + " able" : past[past.length > 1 && !(p === "1s" || p === "3s") ? 1 : 0];
+    var named = !irr(v) && /^(was|were) /.test(plain) ? "the plain past of " + q(v.en.v) : "a plain " + q(plain);
+    return "Say " + q(say) + ": " + named + " fits the imperfect " + la(f(v, "impf." + p)) + " too.";
+  }
+  /* (2.15) the person of an answer of the perfect system, said with its stem: its ending alone may look like a present's
+     (-it, -imus: agit, agimus) or say nothing (-ī): "<b>-imus</b> on the stem <i>vīx-</i>". Any other answer: its ending */
+  function personSay(v, target) {
+    if (has(PERF_T, tenseOf(target))) { var d = build(v, target); return end(d.whole3) + " on the stem " + la(d.stem + "-"); }
+    return end(personEnd(f(v, target), target));
+  }
+  /* (2.15) a card or an answer of the perfect system, of another tense than the other */
+  function perfApart(cell, target) {
+    return finite(cell) && finite(target) && tenseOf(cell) !== tenseOf(target) && (has(PERF_T, tenseOf(cell)) || has(PERF_T, tenseOf(target)));
+  }
+  /* (2.15) a card of another tense than the answer, where one of the two is of the perfect system, names the letters
+     that show its tense; a card that differs from the answer only in its long marks (venit, vēnit) names the long
+     vowel */
+  function stemOf12(v) {
+    if (v.conj === "1" || v.conj === "2") { return presStem(v); }
+    if (v.conj === "3" || v.conj === "3-io") { return root3(v); }
+    if (v.conj === "4") { return root3(v) + "ī"; }
+    return null;
+  }
+  function longMarks(v, cell, target) {
+    var x = f(v, cell), y = f(v, target);
+    if (x === y || stripMarks(x) !== stripMarks(y)) { return ""; }
+    var pc = has(PERF_T, tenseOf(cell)) ? cell : target, pf = f(v, pc), qf = f(v, pc === cell ? target : cell), k = 0;
+    while (k < pf.length && pf.charAt(k) === qf.charAt(k)) { k++; }
+    var lv = own(LONG, pf.charAt(k)) ? pf.charAt(k) : qf.charAt(k), ps = la(perfStem(v) + "-");
+    if (pc === cell) { return " Its long " + la(lv) + " marks the third part’s stem " + ps + "."; }
+    return " Its " + la(LONG[lv] || lv) + " is short; the third part’s stem " + ps + " has a long " + la(lv) + ".";
+  }
+  /* (2.15) the letters that show the tense of a card, where it or the answer is of the perfect system (one sentence,
+     after the card's tense and English): a card of the perfect system against another of its system by its own
+     ending (-erat, -erit, -ērunt; the perfect's -it, -imus with the stem: alone they look like a present's), against
+     the present system by the third part's stem; a card of the present system by its present stem (laudā-, dūc-),
+     its -bā-, its future's ending, and sum and possum by their er- with no stem of the third part (erat, poterat;
+     fuerat, potuerat have er- too) */
+  /* (2.15) every letter named with its scope: a card of the perfect system against another of its
+     system by its ending on its stem ("On the stem laudāv-, -erat shows the pluperfect.": erat, poterat end in -erat
+     too); a future of the first, second and third conjugation by its ending on the present stem ("On the present stem
+     dūc-, -ēs shows the future.": monēs, scrībit are presents); an imperfect by its own letters from the vowel before
+     the b ("Its -ābat", "-iēbant", dō's "-abat": scrībam ends in -bam); a present by the stem it is not made on; sum's
+     and possum's future by its own vowel after er- */
+  function tenseLetters12(v, cell, target) {
+    var t = tenseOf(cell), lm = longMarks(v, cell, target), x = f(v, cell), ps = la(perfStem(v) + "-");
+    if (lm) { return lm; }
+    if (has(PERF_T, t)) {
+      if (!has(PERF_T, tenseOf(target))) { return " It has the third part’s stem " + ps + "."; }
+      return " On the stem " + ps + ", " + end(build(v, cell).whole3) + " shows the " + TENSE[t] + ".";
+    }
+    if (irr(v)) {
+      var k = x.indexOf("er");
+      if (k < 0) { return " It is not made on the stem " + ps + "."; }
+      if (t === "impf") { return " It has " + la("er-") + " but no stem " + ps + "."; }
+      /* the letter that follows er- in this form: ō, i or u */
+      return " Without " + ps + ", its " + la("er-") + " and " + la(x.charAt(k + 2)) + " show the future.";
+    }
+    if (t === "impf") {
+      var b = x.lastIndexOf("b"), from = newKind(v) && x.charAt(b - 2) === "i" ? b - 2 : b - 1;
+      return " Its " + end(x.slice(from)) + " shows the imperfect.";
+    }
+    var st = stemOf12(v);
+    if (t === "fut") {
+      if (newKind(v)) { return " Its " + end(x.slice(root3(v).length)) + " shows the future."; }
+      return " On the present stem " + la(st + "-") + ", " + end(x.slice(st.length)) + " shows the future.";
+    }
+    return " It is not made on the third part’s stem " + ps + ".";
+  }
   /* the why of a form: what it is, how it is built, and its English */
   /* (2.13.3) bare: without the form's English (the note of a change of tense or number has given it, a question
      on the English gives it in its prompt); bare "short": its first English version only (a chart's note) */
-  function whyForm(v, cell, C, bare) {
+  /* (2.15) tell: a sentence (shortTell) right after the sentence that builds the form */
+  function whyForm(v, cell, C, bare, tell) {
+    /* (2.15) a form of the perfect system has its own why */
+    if (has(PERF_T, tenseOf(cell))) { return whyPerf(v, cell, C, bare); }
     var d = build(v, cell), s = la(d.f) + " is the <b>" + cellName(cell) + "</b>";
     if (isSum(v)) {
       s += " of " + la("sum") + (cell === "inf.pres" ? ", the second form of its dictionary entry." : ", which is irregular: learn its forms as words.");
@@ -564,6 +782,7 @@
     }
     var meaning = finite(cell) ? english(v, cell) : en1(v, cell);
     var out = [s];
+    if (tell) { out.push(tell); }
     if (cell === "imp.sg") { out.push("It gives an order to one person: " + qEnd(meaning)); }
     else if (cell === "imp.pl") { out.push("It gives an order to more than one person: " + qEnd(meaning)); }
     else if (bare === "short") { out.push("It means " + qEnd(en1(v, cell))); }
@@ -571,6 +790,9 @@
     var en = erNote(v, cell, C);
     if (en) { out.push(en); }
     var cn = conjNote(v, cell);
+    /* (2.16) where the note has already said "with a short e" (the build of the infinitive), the family
+       note does not say it again: "That -ere shows the third conjugation." */
+    if (cn && out.join(" ").indexOf(", with a short " + la("e")) >= 0) { cn = cn.replace("Its " + end("ere") + ", with a short " + la("e") + ", shows", "That " + end("ere") + " shows"); }
     if (cn) { out.push(cn); }
     /* (2.9) dūc: one of the book's four short orders, with no -e (the only one of them a chapter 8 file asks); (2.13)
        dīc and fac too, from chapter 10 */
@@ -590,10 +812,24 @@
      letters that show its tense: -iēbā- the imperfect; the future's ending with its i (-iet, -iam); the present's
      ending, with no e after the i (-it, -iunt); the present's 1st person singular just its -iō, and against the future
      audiam its -iam (audiam has no e after the i either) */
+  /* (2.15) the imperfect card too by its own letters after the root, as the new path says them
+     ("Its -iēbam shows the imperfect.": veniēbam, audiēbat, capiēbant have a short a); a clue, a line about the tense,
+     still names the sign -iēbā- (chapters 10 and 11 change with this, on purpose) */
   function tenseLetters(v, cell, target) {
+    /* (2.15) a card or an answer of the perfect system */
+    if (target && finite(target) && finite(cell) && tenseOf(cell) !== tenseOf(target) && (has(PERF_T, tenseOf(cell)) || has(PERF_T, tenseOf(target)))) { return tenseLetters12(v, cell, target); }
+    /* (2.16) a verb of the third conjugation (agō, alō; not the -iō verbs, not the 4th), a card of the
+       present against an answer of the future or the other way: only the vowel before the person's ending tells them
+       apart, so the card's own vowel is named (the letter before its person's ending, by the cell: mittis has -s, not
+       -tis), with its long mark, and the card's person in the asked tense ("Its e
+       shows it; the present is alit."; alēs: ē, alunt: u); not the 1st person singular (alō, alam differ enough) */
+    if (v.conj === "3" && target && finite(cell) && finite(target) && personOf(cell) !== "1s" && tenseOf(cell) !== tenseOf(target) && has(["pres", "fut"], tenseOf(cell)) && has(["pres", "fut"], tenseOf(target))) {
+      var x3 = f(v, cell), pe3 = { "2s": "s", "3s": "t", "1p": "mus", "2p": "tis", "3p": "nt" }[personOf(cell)];
+      return " Its " + la(x3.charAt(x3.length - pe3.length - 1)) + " shows it; the " + TENSE[tenseOf(target)] + " is " + la(f(v, tenseOf(target) + "." + personOf(cell))) + ".";
+    }
     if (!newKind(v) || !target || !finite(cell) || !finite(target) || tenseOf(cell) === tenseOf(target)) { return ""; }
     var t = tenseOf(cell), x = f(v, cell).slice(root3(v).length);
-    if (t === "impf") { return " Its " + sign("iēbā") + " shows the imperfect."; }
+    if (t === "impf") { return " Its " + end(x) + " shows the imperfect."; }
     if (t === "fut") { return " Its " + end(x) + " shows the future."; }
     if (cell === "pres.1s") { return " Its " + end(x) + " shows the present" + (tenseOf(target) === "fut" ? "; the future has " + end("iam") + "." : "."); }
     return " Its " + end(x) + ", with no " + la("e") + " after the " + la("i") + ", shows the present.";
@@ -601,8 +837,12 @@
 
   /* (2.13.3) A wrong card's text also says, in one short sentence, what the question asks that the card does not
      have. The person's ending is read off the asked form itself: -mus, -tis, -nt, -t, -s, -m or -ō. */
-  function personEnd(form) {
+  /* (2.15) the ending of the asked cell's own person first: mittis and āmittis end in -s, though their letters end
+     in -tis too (read off the letters alone, the text said that “you (sg.)” ends in -tis) */
+  function personEnd(form, cell) {
     var list = ["mus", "tis", "nt", "t", "s", "m", "ō"], i;
+    var own = { "1s": ["m", "ō"], "2s": ["s"], "3s": ["t"], "1p": ["mus"], "2p": ["tis"], "3p": ["nt"] }[cell ? String(personOf(cell)).slice(0, 2) : ""] || [];
+    for (i = 0; i < own.length; i++) { if (ends(form, own[i])) { return own[i]; } }
     for (i = 0; i < list.length; i++) { if (ends(form, list[i])) { return list[i]; } }
     return "";
   }
@@ -611,13 +851,22 @@
      else the asked person with its ending; a question on the infinitive or an order says which of them it asks */
   function asks(v, cell, target, kind) {
     var right = f(v, target);
-    if (target === "inf.pres") { return { tense: false, say: "The infinitive names no one" + (ends(right, "re") ? ": here it ends in " + end("re") : "") + "." }; }
+    /* (2.17) appellō’s English is “name”: its infinitive alibi says “has no person” */
+    if (target === "inf.pres") { return { tense: false, say: (v.id === "ch14-appello" ? "The infinitive has no person" : "The infinitive names no one") + (ends(right, "re") ? ": here it ends in " + end("re") : "") + "." }; }
     if (!finite(target)) { return { tense: false, say: "The question asks for an order to " + (target === "imp.sg" ? "one person" : "more than one person") + "." }; }
-    var tt = tenseOf(target), pt = personOf(target), who = q(WHO[pt]), e = end(personEnd(right));
+    /* (2.15) an answer of the perfect system: its person is its ending on the stem of the third part ("“we” is -imus on
+       the stem vīx-"); in an en question its tense by the English with no pronoun (“Had praised” is the pluperfect.) */
+    var tt = tenseOf(target), pt = personOf(target), who = q(WHO[pt]), p12 = has(PERF_T, tt), e = personSay(v, target);
     if (finite(cell) && tenseOf(cell) !== tt) {
-      return { tense: true, say: kind === "en" ? q(cap(en1(v, target))) + " is the " + TENSE[tt] + "." : kind === "chart" ? "This chart is of the " + TENSE[tt] + "." : "The question asks for the " + TENSE[tt] + "." };
+      if (kind === "synopsis") { return { tense: true, say: "The empty row is the " + TENSE[tt] + "." }; }
+      /* (2.15) an answer of the present system keeps its pronoun on every card, as the old cards say it
+         (“He / she / it was praising” is the imperfect.) */
+      var bareEn = p12;
+      return { tense: true, say: kind === "en" ? q(cap(bareEn ? en1(v, target).slice(WHO[pt].length + 1) : en1(v, target))) + " is the " + TENSE[tt] + "." : kind === "chart" ? "This chart is of the " + TENSE[tt] + "." : "The question asks for the " + TENSE[tt] + "." };
     }
+    if (kind === "synopsis") { return { tense: false, say: "Every row is " + who + ": here " + e + "." }; }
     if (kind === "chart") { return { tense: false, say: "The empty row is " + who + ": " + e + "." }; }
+    if (p12 && kind === "en") { return { tense: false, say: "Here " + who + " is " + e + "." }; }
     if (kind === "number" && finite(cell) && numberOf(cell) !== numberOf(target)) {
       return { tense: false, say: "The question asks for the " + (numberOf(target) === "p" ? "plural" : "singular") + ": " + who + ", " + e + "." };
     }
@@ -641,7 +890,9 @@
      explains the name); a change of tense or number and a question on an order keep the card's whole name */
   function whyNotLatin(v, cell, target, kind) {
     var a = asks(v, cell, target, kind);
-    var what = kind === "chart" || (kind === "en" && finite(cell)) ? cardShort(v, cell, target) : whatLatin(v, cell, target);
+    /* (2.15) a synopsis keeps one person, and a change of tense keeps it too: a card of another tense where it or the
+       answer is of the perfect system is said by its tense alone */
+    var what = kind === "chart" || kind === "synopsis" || (kind === "en" && finite(cell)) || (kind === "tense" && perfApart(cell, target)) ? cardShort(v, cell, target) : whatLatin(v, cell, target);
     return a.tense ? a.say + " " + what : what + " " + a.say;
   }
   /* what sets a form apart from another of its tense: "plural" (the same person in the other number), "3rd person"
@@ -673,12 +924,45 @@
     if (sameT && !sameP) { return "."; }
     return ", the " + cellName(cell) + ".";
   }
-  /* the same for an English card (the kinds name and versions): what the form in the prompt is */
-  function butForm(v, cell, target) {
+  /* (2.15) the kind name, a card that differs from the form in the prompt only in its long marks
+     (venit, vēnit; venīmus, vēnimus): both said with the vowel that tells them, the first that differs (the stem's) */
+  function nameLong(v, cell, target) {
+    if (!perfApart(cell, target) || personOf(cell) !== personOf(target)) { return ""; }
+    var x = f(v, cell), y = f(v, target), k = 0;
+    if (x === y || stripMarks(x) !== stripMarks(y)) { return ""; }
+    while (k < x.length && x.charAt(k) === y.charAt(k)) { k++; }
+    var len = function (c) { return own(LONG, c) ? "long" : "short"; };
+    return "The " + TENSE[tenseOf(cell)] + " would be " + la(x) + ", with a " + len(x.charAt(k)) + " " + la(x.charAt(k)) + ". But " + la(y) + " has a " + len(y.charAt(k)) + " " + la(y.charAt(k)) + ": the " + TENSE[tenseOf(target)] + ".";
+  }
+  /* (2.15) the note of an answer of the present system whose question has among its wrong cards the perfect
+     that differs from it only in its long marks (fugit, fūgit; venīmus, vēnimus): one sentence after the sentence that
+     builds the form, with the vowel that tells them, the first that differs (as nameLong): "Its short u tells it from
+     the perfect fūgit." "" for any other question */
+  function shortTell(v, target, wrong) {
+    if (!finite(target) || has(PERF_T, tenseOf(target))) { return ""; }
+    var y = f(v, target), out = "";
+    (wrong || []).forEach(function (c) {
+      if (out || !finite(c) || tenseOf(c) !== "perf") { return; }
+      var x = f(v, c), k = 0;
+      if (x === y || stripMarks(x) !== stripMarks(y)) { return; }
+      while (k < y.length && y.charAt(k) === x.charAt(k)) { k++; }
+      if (own(LONG, y.charAt(k))) { return; }
+      out = "Its short " + la(y.charAt(k)) + " tells it from the perfect " + la(x) + ".";
+    });
+    return out;
+  }
+  /* the same for an English card (the kinds name and versions): what the form in the prompt is; (2.15)
+     in the kind name a card of another tense of the perfect system: the prompt's form by its ending on its stem */
+  function butForm(v, cell, target, kind) {
     var right = f(v, target);
     if (!finite(target)) { return " But " + la(right) + " is the " + cellName(target) + "."; }
+    /* (2.15) and a card of the present system too (“The future would be vocābitis.”): every card of another
+       tense than an answer of the perfect system (the card that differs only in its long marks has nameLong) */
+    if (kind === "name" && finite(cell) && tenseOf(cell) !== tenseOf(target) && has(PERF_T, tenseOf(target))) { return " But " + la(right) + " has " + personSay(v, target) + ": the " + TENSE[tenseOf(target)] + "."; }
     if (finite(cell) && tenseOf(cell) !== tenseOf(target)) { return " But " + la(right) + " is the " + TENSE[tenseOf(target)] + "."; }
-    return " But " + la(right) + " ends in " + end(personEnd(right)) + ": " + q(WHO[personOf(target)]) + ".";
+    /* (2.15) the same tense of the perfect system: the person is its ending on the stem of the third part */
+    if (has(PERF_T, tenseOf(target))) { return " But " + la(right) + " is " + personSay(v, target) + ": " + q(WHO[personOf(target)]) + "."; }
+    return " But " + la(right) + " ends in " + end(personEnd(right, target)) + ": " + q(WHO[personOf(target)]) + ".";
   }
 
   /* ------------------------------------------------------------ cards and clues
@@ -686,7 +970,54 @@
      the verb in the file's scope; score() ranks them, best first: the same person in another tense (the book's
      traps, -bant against -bunt, -bat against -bit, first), then the same tense in the other number, then the
      same tense in another person. */
+  /* (2.15) chapter 12: the cards of a question where the answer or the card is of the perfect system. The same person in
+     a near tense first, the traps before the others: T1 the present beside the perfect (venit, vēnit; agit, ēgit), T5
+     the imperfect beside the perfect, T4 the future and the pluperfect beside the future perfect (-erit, -erat), T2 the
+     three "they" forms together (-ērunt, -erant, -erint); then the same tense in the other number, then the rest. A card
+     of the perfect system on a question of the present system comes after the present system's own (9). null: the old
+     score */
+  function score12(target, c, v) {
+    if (!finite(target) || !finite(c)) { return null; }
+    var tt = tenseOf(target), tc = tenseOf(c), pt = personOf(target), pc = personOf(c);
+    if (!has(PERF_T, tt) && !has(PERF_T, tc)) { return null; }
+    if (pt === pc && tt !== tc) {
+      if (!has(PERF_T, tt)) { return 9; }
+      var bonus = 0;
+      if (pt === "3p" && has(PERF_T, tc)) { bonus = 4; }
+      else if (tt === "perf") { bonus = tc === "pres" ? 3 : tc === "impf" ? 2 : 0; }
+      else if (tt === "plup") { bonus = tc === "perf" ? 2 : tc === "impf" ? 1 : 0; }
+      else if (tt === "futp") { bonus = tc === "fut" ? 3 : tc === "plup" ? 2 : tc === "perf" ? 1 : 0; }
+      return 10 + bonus;
+    }
+    if (tt === tc && pc === otherNumber(pt)) { return 8; }
+    if (tt === tc) { return 6 - Math.abs(P.indexOf(pt) - P.indexOf(pc)) * 0.1; }
+    return pc === otherNumber(pt) ? 4 : 3;
+  }
+  /* (2.15) chapter 12: which cards may stand beside the answer at all. An order or the infinitive never beside a form of
+     the perfect system; another tense only a near one (NEAR), but the three "they" forms of the perfect system may stand
+     together (T2) */
+  function near12(target, c) {
+    if (!finite(target)) { return !has(PERF_T, tenseOf(c)); }
+    var tt = tenseOf(target), tc = tenseOf(c);
+    if (!finite(c)) { return !has(PERF_T, tt); }
+    if (tt === tc || (!has(PERF_T, tt) && !has(PERF_T, tc))) { return true; }
+    if (personOf(target) === "3p" && personOf(c) === "3p" && has(PERF_T, tt) && has(PERF_T, tc)) { return true; }
+    return has(NEAR[tt], tc);
+  }
+  /* (2.15) chapter 12, by the kind of question: English cards (name, versions) show only the near tenses (no T2
+     exception), and for a verb marked perf:has no question where English decides sets its imperfect against its perfect
+     (an en question on “he / she / it was” shows no perfect; no English card “was” beside “has been”) */
+  function okCard12(v, target, c, mode) {
+    if (!finite(target) || !finite(c)) { return true; }
+    var tt = tenseOf(target), tc = tenseOf(c), eng = mode === "name" || mode === "versions";
+    if (eng && tt !== tc && (has(PERF_T, tt) || has(PERF_T, tc)) && !has(NEAR[tt], tc)) { return false; }
+    if (perfHas(v) && eng && ((tt === "perf" && tc === "impf") || (tt === "impf" && tc === "perf"))) { return false; }
+    if (perfHas(v) && mode === "en" && tt === "impf" && tc === "perf") { return false; }
+    return true;
+  }
   function score(target, c, C, v) {
+    /* (2.15) chapter 12 */
+    if (C >= PERF_FROM) { var s12 = score12(target, c, v); if (s12 !== null) { return s12; } }
     var tt = tenseOf(target), tc = tenseOf(c), s = 0;
     /* (2.9) the traps of the 3rd conjugation come first: agit against aget (the present and the future of one person),
        and agam (future) against agō and agēbam; the 1st and 2nd conjugations keep theirs (-bat against -bit) */
@@ -719,6 +1050,7 @@
     seen[right] = true;
     return cells(v, C).filter(function (c) {
       if (c === target || has(exclude || [], c)) { return false; }
+      if (C >= PERF_FROM && !near12(target, c)) { return false; }
       var x = f(v, c);
       if (own(seen, x)) { return false; }
       seen[x] = true;
@@ -792,9 +1124,14 @@
         list.push({ say: s, out: tt === "pres" ? function (c) { return finite(c) && tenseOf(c) !== "pres"; } : function (c) { return tenseOf(c) !== tt; } });
       }
     }
+    /* (2.15) chapter 12: the clues of the tense */
+    if (finite(target) && C >= PERF_FROM && tenses.length > 1) { list = tenseClues12(v, target, mode, list); }
     if (finite(target)) {
-      var ps = "The ending " + end(d.end) + " is the " + PERSON[pt] + ": " + q(WHO[pt]) + ".";
+      /* (2.17) the -ī of the perfect’s “I” is “I” here, not in every form: its clue says “Here” */
+      var ps = (d.end === "ī" ? "Here the ending " : "The ending ") + end(d.end) + " is the " + PERSON[pt] + ": " + q(WHO[pt]) + ".";
       if (mode === "chart") { ps = "The empty row is the " + PERSON[pt] + ", " + q(WHO[pt]) + ": its ending is " + end(d.end) + "."; }
+      /* (2.15) a synopsis keeps one person in every row */
+      if (mode === "synopsis") { ps = "Every row is the " + PERSON[pt] + ", " + q(WHO[pt]) + ": the empty row’s ending is " + end(d.end) + "."; }
       list.push({ say: ps, out: function (c) { return !finite(c) || personOf(c) !== pt; } });
       var many = pt.charAt(1) === "p";
       var ns = q(cap(WHO[pt])) + (many ? " means more than one person: the form is plural." : " means one person: the form is singular.");
@@ -802,10 +1139,12 @@
     } else if (target === "inf.pres") {
       list.push({ say: irr(v) ? "The infinitive is the second form of the dictionary entry." : "The infinitive ends in " + end("re") + ": " + qEnd(en1(v, target)), out: function (c) { return c !== "inf.pres"; } });
     } else if (target === "imp.sg") {
-      /* (2.13) an -iō verb's order goes like agō's (cape; fac short), the 4th conjugation's like laudā (audī) */
-      list.push({ say: v.conj === "3" || v.conj === "3-io" ? (d.over ? "Some orders to one person are short, with no " + la("e") + " and no ending." : "An order to one person is the stem plus " + la("e") + ", with no other ending.") : "An order to one person has no ending" + (d.over ? "." : ": it is the stem alone."), out: function (c) { return c !== "imp.sg"; } });
+      /* (2.13) an -iō verb's order goes like agō's (cape; fac short), the 4th conjugation's like laudā (audī); (2.17) the
+         clue is true of this verb's family only: it says “Here” */
+      list.push({ say: v.conj === "3" || v.conj === "3-io" ? (d.over ? "Some orders to one person are short, with no " + la("e") + " and no ending." : "Here an order to one person is the stem plus " + la("e") + ", with no other ending.") : "Here an order to one person has no ending" + (d.over ? "." : ": it is the stem alone."), out: function (c) { return c !== "imp.sg"; } });
     } else if (target === "imp.pl") {
-      list.push({ say: "An order to more than one person ends in " + end(v.conj === "3" || v.conj === "3-io" ? "ite" : "te") + ".", out: function (c) { return c !== "imp.pl"; } });
+      /* (2.17) -ite only in the third conjugation and the -iō verbs: “Here”; -te of the others holds for every verb */
+      list.push({ say: (v.conj === "3" || v.conj === "3-io" ? "Here an order to more than one person ends in " + end("ite") : "An order to more than one person ends in " + end("te")) + ".", out: function (c) { return c !== "imp.pl"; } });
     }
     /* last: a clue on one card, which says what that card is */
     cards.forEach(function (c) {
@@ -816,6 +1155,29 @@
       list.push({ say: say, out: function (y) { return y === c; }, one: true });
     });
     return list;
+  }
+  /* (2.15) chapter 12: the clues of the tense. A clue of a tense of the present system says nothing of the perfect
+     system (fuit has no er- either, laudāvit no -bā-): it rules out no card of the three new tenses, which a clue of
+     their own does ("is not built on the third part’s stem"). An answer of the perfect system has two clues of its own
+     in place of the old ones: its stem (against the present system) and its letters (against the other two tenses of
+     the perfect system; -ērunt against -erant and -erint) */
+  function tenseClues12(v, target, mode, list) {
+    var t = tenseOf(target), ps = perfStem(v), st = ps === null ? "" : la(ps + "-");
+    var pre = mode === "en" ? q(cap(en1(v, target))) + " is the " + TENSE[t] + ". " : mode === "synopsis" ? "The empty row is the " + TENSE[t] + ". " : "";
+    var isP = function (c) { return finite(c) && has(PERF_T, tenseOf(c)); };
+    if (!has(PERF_T, t)) {
+      list.forEach(function (x) { var o = x.out; x.out = function (c) { return o(c) && !isP(c); }; });
+      if (ps !== null) { list.push({ say: "The " + TENSE[t] + " is not built on the third part’s stem " + st + ".", out: isP }); }
+      return list;
+    }
+    var d = build(v, target), pt = personOf(target), say2;
+    if (t === "perf") { say2 = pt === "3p" ? "The perfect’s “they” ends in " + end("ērunt") + ", with a long " + la("ē") + ": " + end("erant") + " is the pluperfect, " + end("erint") + " the future perfect." : "The perfect’s ending follows the stem with no " + sign("er") + ": here " + end(d.whole3) + "."; }
+    else if (t === "plup") { say2 = "The pluperfect has " + perfLetters(v, target) + " after the stem: “had”."; }
+    else { say2 = "The future perfect has " + perfLetters(v, target) + " after the stem: “will have”." + (pt === "3p" ? " Its “they” ends in " + end("erint") + "." : ""); }
+    return [
+      { say: pre + "The " + TENSE[t] + " is built on the third part’s stem " + st + ".", out: function (c) { return !isP(c); } },
+      { say: say2, out: function (c) { return isP(c) && tenseOf(c) !== t; } }
+    ];
   }
   /* two clues that rule out two different wrong cards; null where the cards do not allow it */
   function pickClues(cands, wrong) {
@@ -839,7 +1201,8 @@
   }
 
   /* ------------------------------------------------------------ questions */
-  var KINDS = ["en", "name", "tense", "number", "versions", "mood", "chart"];
+  /* (2.15) third, entry and synopsis: from chapter 12 */
+  var KINDS = ["en", "name", "tense", "number", "versions", "mood", "chart", "third", "entry", "synopsis"];
   function idOf(v, kind, cell) { return "v-" + v.id + "-" + kind + "-" + cell; }
   /* a small stable number from a text: the versions kind turns it into the version the prompt gives */
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) % 1000003; } return h; }
@@ -853,6 +1216,8 @@
   /* the question's cards and clues: three wrong cards (two where only two are left) and two clues */
   function choose(v, target, C, mode, exclude, prefer, ver) {
     var pool = ranked(v, target, C, exclude);
+    /* (2.15) chapter 12: the cards the kind of question allows (okCard12) */
+    if (C >= PERF_FROM) { pool = pool.filter(function (c) { return okCard12(v, target, c, mode); }); }
     if (prefer) { pool = prefer(pool); }
     var size = Math.min(3, pool.length);
     if (size < 2) { return null; }
@@ -884,6 +1249,10 @@
       if (kind === "number" && (C >= 5 || tenseOf(src) !== tenseOf(target) || personOf(target) !== otherNumber(personOf(src)))) { return null; }
     }
     if (!has(inScope, target)) { return null; }
+    /* (2.15) the three kinds of chapter 12 */
+    if (kind === "third") { return C >= PERF_FROM && target === "perf.1s" ? thirdQuestion(v, C) : null; }
+    if (kind === "entry") { return C >= PERF_FROM && has(PERF_T, tenseOf(target)) ? entryQuestion(v, target, C) : null; }
+    if (kind === "synopsis") { return C >= PERF_FROM && finite(target) ? synopsisQuestion(v, target, C) : null; }
     var right = f(v, target), id = idOf(v, kind, cell), o = null, ch, keyOf = {};
     if (kind === "en") {
       if (!finite(target)) { return null; }
@@ -892,7 +1261,7 @@
       var hide = right === v.parts[0];
       o = { id: id, type: "choice", shuffle: true,
         prompt: hide ? "Which form means " + q(en1(v, target)) + "?" : "Which form of " + named(v) + " means " + q(en1(v, target)) + "?",
-        options: latinCards([target].concat(ch.wrong), v), answer: target, why: whyForm(v, target, C, true), whyNot: {} };
+        options: latinCards([target].concat(ch.wrong), v), answer: target, why: whyForm(v, target, C, true, shortTell(v, target, ch.wrong)), whyNot: {} };
       ch.wrong.forEach(function (c) { o.whyNot[c] = whyNotLatin(v, c, target, kind); keyOf[c] = c; });
       return finish(o, v, keyOf, ch.clues, function (c) { return la(f(v, c)); });
     }
@@ -903,8 +1272,8 @@
       o = { id: id, type: "choice", shuffle: true,
         /* (2.6) the headword's own form is asked plainly: "Which form is <i>iuvō</i>?" (not "What form of iuvō is iuvō?") */
         prompt: right === v.headword ? "Which form is " + la(right) + "?" : hideN ? "What form of " + la(v.headword) + " is " + la(right) + "?" : "What form of " + named(v) + " is " + la(right) + "?",
-        options: [target].concat(ch.wrong).map(function (c) { return englishCard(v, c, C); }), answer: target, why: whyForm(v, target, C), whyNot: {} };
-      ch.wrong.forEach(function (c) { o.whyNot[c] = nameCard(v, c, target) + butForm(v, c, target); keyOf[c] = c; });
+        options: [target].concat(ch.wrong).map(function (c) { return englishCard(v, c, C); }), answer: target, why: whyForm(v, target, C, false, shortTell(v, target, ch.wrong)), whyNot: {} };
+      ch.wrong.forEach(function (c) { o.whyNot[c] = nameLong(v, c, target) || nameCard(v, c, target) + butForm(v, c, target, kind); keyOf[c] = c; });
       return finish(o, v, keyOf, ch.clues, function (c) { return "<b>" + label(c, C) + "</b>"; });
     }
     if (kind === "tense" || kind === "number") {
@@ -915,7 +1284,8 @@
         prompt: kind === "tense" ? "Put " + la(from) + " into the <b>" + TENSE[tenseOf(target)] + "</b>. Keep the person and the number." :
           "Make " + la(from) + " <b>" + (personOf(target).charAt(1) === "p" ? "plural" : "singular") + "</b>. Keep the person.",
         options: latinCards([target].concat(ch.wrong), v), answer: target,
-        why: (kind === "tense" ? "Same person and number, new tense: " : "Same person, other number: ") + la(from) + ", " + q(en1(v, src)) + ", becomes " + la(right) + ", " + q(en1(v, target)) + ". " + whyForm(v, target, C, true),
+        /* (2.15) where the perfect system comes in, the English of the answer alone (its note is long) */
+        why: (kind === "tense" ? "Same person and number, new tense: " : "Same person, other number: ") + la(from) + (perfApart(src, target) ? "" : ", " + q(en1(v, src)) + ",") + " becomes " + la(right) + ", " + q(en1(v, target)) + ". " + whyForm(v, target, C, true, shortTell(v, target, ch.wrong)),
         whyNot: {} };
       ch.wrong.forEach(function (c) { o.whyNot[c] = whyNotLatin(v, c, target, kind); keyOf[c] = c; });
       return finish(o, v, keyOf, ch.clues, function (c) { return la(f(v, c)); });
@@ -928,10 +1298,22 @@
       if (vs.length === 3) { rightV = hgive === 2 ? 2 : 1; }
       if (vs.length === 2) { given = hgive % 2; rightV = 1 - given; }
       var VK = vs.length === 3 ? ["s", "ing", "do"] : ["was", "used"];
+      /* (2.15) the perfect's two versions: "he / she / it called" (past) and "he / she / it has called" (has) */
+      if (tenseOf(target) === "perf") { VK = ["past", "has"]; }
       var vkey = function (c, ver) {
         var n = versions(v, c).length;
         var names = n === 3 ? ["s", "ing", "do"] : n === 2 ? ["was", "used"] : ["will"];
         return c + "/" + names[Math.min(ver, n - 1)];
+      };
+      /* (2.15) the keys of the versions of the perfect system: perf.3s/past, perf.3s/has (perf:has: has alone),
+         plup.3s/had, futp.3s/willhave */
+      var vkey0 = vkey;
+      vkey = function (c, ver) {
+        var tc = tenseOf(c), n = versions(v, c).length;
+        if (tc === "perf") { return c + "/" + (n === 1 ? "has" : ["past", "has"][Math.min(ver, 1)]); }
+        if (tc === "plup") { return c + "/had"; }
+        if (tc === "futp") { return c + "/willhave"; }
+        return vkey0(c, ver);
       };
       var prefer = function (pool) {
         /* only cells whose English (in the right card's version) is no version of the target's */
@@ -943,8 +1325,10 @@
         prompt: "One way to say " + la(right) + " is " + q(vs[given]) + ". Which is another way?",
         options: [{ k: target + "/" + VK[rightV], label: vs[rightV] }].concat(ch.wrong.map(function (c) { return { k: vkey(c, rightV), label: cardEnglish(v, c, rightV) }; })),
         answer: target + "/" + VK[rightV],
-        why: la(right) + " is the <b>" + cellName(target) + "</b>. The " + TENSE[tenseOf(target)] + " has " + (vs.length === 3 ? "three" : "two") + " English versions: " + q(english(v, target)) + "." + (special(v, "short-a") ? " " + doNote(v, C) : ""),
+        why: la(right) + " is the <b>" + cellName(target) + "</b>." + (shortTell(v, target, ch.wrong) ? " " + shortTell(v, target, ch.wrong) : "") + " The " + TENSE[tenseOf(target)] + " has " + (vs.length === 3 ? "three" : "two") + " English versions: " + q(english(v, target)) + "." + (special(v, "short-a") ? " " + doNote(v, C) : ""),
         whyNot: {} };
+      /* (2.15) the perfect with “not”: a third version, for the texts only (the plan's choice) */
+      if (tenseOf(target) === "perf") { o.why += " With “not” it is " + q(WHO[personOf(target)] + " did not " + v.en.v) + "."; }
       ch.wrong.forEach(function (c) { var k = vkey(c, rightV); o.whyNot[k] = q(cap(cardEnglish(v, c, rightV))) + " is " + la(f(v, c)) + versionCard(c, target) + butForm(v, c, target); keyOf[c] = k; });
       return finish(o, v, keyOf, ch.clues, function (c) { return q(cardEnglish(v, c, rightV)); });
     }
@@ -984,11 +1368,142 @@
         prompt: "Which form fills the empty row of this chart of " + named(v) + ", " + q(v.en.v) + "?",
         chart: { title: title, caption: "The " + TENSE[T] + " of " + v.headword, tense: T, verb: v.id,
           rows: P.map(function (p) { var r = { p: p, who: WHO[p], label: PERSON[p], form: f(v, T + "." + p) }; if (T + "." + p === target) { r.gap = true; } return r; }) },
-        options: latinCards([target].concat(ch.wrong), v), answer: target, why: whyForm(v, target, C, "short"), whyNot: {} };
+        options: latinCards([target].concat(ch.wrong), v), answer: target, why: whyForm(v, target, C, "short", shortTell(v, target, ch.wrong)), whyNot: {} };
       ch.wrong.forEach(function (c) { o.whyNot[c] = whyNotLatin(v, c, target, kind); keyOf[c] = c; });
       return finish(o, v, keyOf, ch.clues, function (c) { return la(f(v, c)); });
     }
     return null;
+  }
+
+  /* (2.15) the look-alike verbs of a verb (LOOKALIKE), in the pool, with a third part */
+  function lookalikes(v, pool) {
+    var out = [];
+    LOOKALIKE.concat(LOOKALIKE_LATER.filter(function (g) { var w0 = byId(g[0]); return !!w0 && has(pool, w0); })).forEach(function (g) {
+      if (!has(g, v.id)) { return; }
+      g.forEach(function (id) { var w = byId(id); if (w && w !== v && has(pool, w) && perfStem(w) !== null && !has(out, w)) { out.push(w); } });
+    });
+    return out;
+  }
+  /* (2.15) how a third part is made, for the why of the kind third: the regular ones of the 1st, 2nd and 4th
+     conjugations; the others to learn, their stem changed */
+  /* (2.15) no rule of a family but the first's, and that one "almost every" (dō dedī, iuvō iūvī; (2.16) stō
+     stetī: these three get thirdOdd1's note): a second
+     family verb in -uī names two others of the pool that have it (vīdī, mānsī do not) */
+  function thirdNote(v, C) {
+    var t3 = v.parts[2], st = stemOf12(v), ps = perfStem(v);
+    if (v.conj === "1" && st && t3 === st + "vī") { return "Like almost every verb of the first conjugation, it is the stem " + la(st + "-") + " and " + end("vī") + "."; }
+    if (v.conj === "2" && st && t3 === st.slice(0, -1) + "uī") {
+      var likeU = drillable(C).filter(function (w) { return w !== v && w.conj === "2" && w.parts[2] === presStem(w).slice(0, -1) + "uī"; }).slice(0, 2).map(function (w) { return la(w.parts[2]); });
+      return "It ends in " + end("uī") + (likeU.length === 2 ? ", like " + joinWords(likeU, "and") : "") + ".";
+    }
+    if (v.conj === "4" && st && t3 === st + "vī") { return "It is the stem " + la(st + "-") + " and " + end("vī") + "."; }
+    if (irr(v) || !st) { return "It is one to learn: it does not look like the present."; }
+    /* (2.17) currō's cucurrī doubles a syllable as cadō's cecidī does: the note sets it beside cecidī, in the words of the
+       other notes ("Like dedī of dō, it ..."), so the child sees cu-curr- as ce-cid-. currō is in no pool before chapter 14 */
+    var dbl = own(DOUBLED_LIKE, v.id) ? byId(DOUBLED_LIKE[v.id]) : null;
+    if (dbl && has(drillable(C), dbl)) { return "Like " + la(dbl.parts[2]) + " of " + la(dbl.headword) + ", it is one to learn: it repeats its first sound, " + la(st + "-") + " to " + la(ps + "-") + "."; } /* (2.17) what changes: the doubled sound */
+    return "It is one to learn: its stem changes, " + la(st + "-") + " to " + la(ps + "-") + ".";
+  }
+  /* (2.16) a verb of the first conjugation whose third part is not its stem and -vī (dō dedī, iuvō
+     iūvī, stō stetī): it goes like laudō and still has no -āvī, so the note says that, with another such verb of the
+     pool (the first in the pool's order: dō for stō and iuvō, iuvō for dō; none: no comparison), and its stem: "Like
+     dedī of dō, it is not in -āvī: learn it. Its stem is stet-." (in place of thirdNote and "Without -ī it gives the stem") */
+  function odd1(v) { var st = stemOf12(v); return v.conj === "1" && !irr(v) && !!st && v.parts[2] !== st + "vī"; }
+  function thirdOdd1(v, C) {
+    var w = drillable(C).filter(function (x) { return x !== v && odd1(x); })[0];
+    return (w ? "Like " + la(w.parts[2]) + " of " + la(w.headword) + ", it" : "It") + " is not in " + end("āvī") + ": learn it. Its stem is " + la(perfStem(v) + "-") + ".";
+  }
+  /* (2.15) the kind third: "dō, dare, ___, datum: which is the third part?" The right card is the third part; the wrong
+     cards are real forms only: up to two look-alike thirds of other verbs (key "perf.1s/<verb>"), then the verb's own
+     future and imperfect in "I"; where that makes only two wrong cards (a verb with no look-alike), its own perfect in
+     "he / she / it", a real form that is no third part (it ends in -it, not -ī) */
+  function thirdQuestion(v, C) {
+    var right = f(v, "perf.1s"), id = idOf(v, "third", "perf.1s"), cs = cells(v, C), wrong = [], card = {}, seenF = {};
+    seenF[right] = true;
+    var add = function (k, label, w, c) { if (wrong.length >= 3 || !label || own(seenF, label)) { return; } seenF[label] = true; wrong.push(k); card[k] = { label: label, v: w, cell: c }; };
+    lookalikes(v, drillable(C)).slice(0, 2).forEach(function (w) { add("perf.1s/" + shortId(w), f(w, "perf.1s"), w, "perf.1s"); });
+    ["fut.1s", "impf.1s", "perf.3s"].forEach(function (c) { if (has(cs, c)) { add(c, f(v, c), v, c); } });
+    if (wrong.length < 2) { return null; }
+    var own1 = function (k) { return card[k].v === v; };
+    var cands = [{ say: "The third part ends in " + end("ī") + ": it is the perfect, " + q(english(v, "perf.1s")) + ".", out: own1 }];
+    wrong.forEach(function (k) {
+      var c = card[k];
+      cands.push({ say: c.v === v ? la(c.label) + " is the " + cellName(c.cell) + ": " + qEnd(en1(v, c.cell)) : la(c.label) + " is the third part of " + la(c.v.headword) + ", " + qEnd(c.v.en.v), out: function (y) { return y === k; } });
+    });
+    var cl = pickClues(cands, wrong);
+    if (!cl) { return null; }
+    var shown = la(v.parts[0] + ", " + v.parts[1]) + ", ___" + (v.parts[3] ? ", " + la(v.parts[3]) : "");
+    var o = { id: id, type: "choice", shuffle: true,
+      prompt: shown + ": which is the third part?",
+      options: [{ k: "perf.1s", label: right, latin: true }].concat(wrong.map(function (k) { return { k: k, label: card[k].label, latin: true }; })),
+      answer: "perf.1s",
+      /* (2.15) the step (the third part is the perfect's “I”, in -ī), how this verb makes it, its stem */
+      why: "The third part is the perfect’s “I”, in " + end("ī") + ": " + la(right) + ", " + qEnd(english(v, "perf.1s")) + " " + (odd1(v) ? thirdOdd1(v, C) : thirdNote(v, C) + " Without " + end("ī") + " it gives the stem " + la(perfStem(v) + "-") + "."),
+      whyNot: {} };
+    /* a card of the verb: what it is, and that the third part is “I” in -ī (the perfect's “he / she / it” is -it); a
+       look-alike: whose third part it is, and the verb of this entry */
+    wrong.forEach(function (k) {
+      var c = card[k];
+      o.whyNot[k] = c.v === v ? whatLatin(v, c.cell) + (c.cell === "perf.3s" ? " The third part is “I”: " + end("ī") + ", not " + end("it") + "." : " The third part is the perfect, in " + end("ī") + ".") :
+        la(c.label) + " is the third part of " + la(c.v.headword) + ", " + q(c.v.en.v) + ". Here the verb is " + la(v.headword) + ".";
+    });
+    o.clues = cl.map(function (x) { return { say: x.c.say + thatRulesOut(la(card[x.out].label)), eliminates: x.out }; });
+    return o;
+  }
+  /* (2.15) the kind entry: "cecidit: which verb is it from?" Entry cards (the first two parts): the right verb (key the
+     cell), up to two look-alikes, then other verbs of the pool (key "<cell>/<verb>"), none of which has the form */
+  function entryQuestion(v, cell, C) {
+    var x = f(v, cell), id = idOf(v, "entry", cell), pool = drillable(C).filter(function (w) {
+      /* (2.17) never a verb kept apart from v (APART) */
+      return w !== v && perfStem(w) !== null && !apart(v, w) && !cells(w, C).some(function (c) { return f(w, c) === x; });
+    });
+    var looks = lookalikes(v, pool).slice(0, 2);
+    var rest = pool.filter(function (w) { return !has(looks, w); }).sort(function (a, b) { return hash(id + a.id) - hash(id + b.id) || (a.id < b.id ? -1 : 1); });
+    /* (2.17) the first three, never two kept apart (APART) on the cards of one question: where no such pair is in the
+       pool, the same three as before */
+    var others = looks.concat(rest).reduce(function (a, w) { if (a.length < 3 && !a.some(function (o) { return apart(o, w); })) { a.push(w); } return a; }, []), card = {}, wrong = [];
+    if (others.length < 2) { return null; }
+    others.forEach(function (w) { var k = cell + "/" + shortId(w); wrong.push(k); card[k] = w; });
+    var entryOf = function (w) { return w.parts[0] + ", " + w.parts[1]; };
+    var cands = wrong.map(function (k) { var w = card[k]; return { say: la(entryOf(w)) + " has the third part " + la(w.parts[2]) + ".", out: function (y) { return y === k; } }; });
+    var cl = pickClues(cands, wrong);
+    if (!cl) { return null; }
+    var o = { id: id, type: "choice", shuffle: true,
+      prompt: la(x) + ": which verb is it from?",
+      options: [{ k: cell, label: entryOf(v), latin: true }].concat(wrong.map(function (k) { return { k: k, label: entryOf(card[k]), latin: true }; })),
+      answer: cell,
+      /* (2.15) the step (take off the ending, find the third part), how the form is built, its first
+         English version; a wrong card: its own third part and the form it would make here */
+      why: "Take off the ending and find the third part, then the verb whose third part it is. " + la(x) + " is the <b>" + cellName(cell) + "</b>: " + howBuiltPerf(v, cell, build(v, cell)) + ". It means " + qEnd(en1(v, cell)),
+      whyNot: {} };
+    wrong.forEach(function (k) { var w = card[k]; o.whyNot[k] = la(entryOf(w)) + " has the third part " + la(w.parts[2]) + ", " + q(en1(w, "perf.1s")) + ". It would make " + la(f(w, cell)) + ", not " + la(x) + "."; });
+    o.clues = cl.map(function (y) { return { say: y.c.say + thatRulesOut(la(entryOf(card[y.out]))), eliminates: y.out }; });
+    return o;
+  }
+  /* (2.15) the kind synopsis: one person of one verb through the six tenses in the book's order, one row empty. Four
+     Latin cards: the right form, the same person in another tense (a near one: the present beside the perfect), the
+     same tense in two other persons */
+  function synopsisQuestion(v, gap, C) {
+    var p = personOf(gap), T = tenseOf(gap), id = idOf(v, "synopsis", gap), cs = cells(v, C), keyOf = {};
+    if (SYN_ORDER.some(function (t) { return !has(cs, t + "." + p); })) { return null; }
+    var prefer = function (pool) {
+      var a = pool.filter(function (c) { return finite(c) && personOf(c) === p && tenseOf(c) !== T; }).slice(0, 1);
+      var b = pool.filter(function (c) { return finite(c) && tenseOf(c) === T && personOf(c) !== p; });
+      return a.length && b.length >= 2 ? a.concat(b) : [];
+    };
+    var ch = choose(v, gap, C, "synopsis", [], prefer);
+    if (!ch) { return null; }
+    var o = { id: id, type: "choice", shuffle: true,
+      prompt: "Which form fills the empty row of this synopsis of " + named(v) + ", " + q(v.en.v) + "?",
+      chart: { title: "A synopsis of " + la(v.headword) + ": the <b>" + PERSON[p] + "</b>", caption: "A synopsis of " + v.headword + ": the " + PERSON[p], verb: v.id, synopsis: p,
+        rows: SYN_ORDER.map(function (t) { var r = { p: t, who: TENSE[t], label: TENSE[t] + " tense", form: f(v, t + "." + p) }; if (t === T) { r.gap = true; } return r; }) },
+      options: latinCards([gap].concat(ch.wrong), v), answer: gap,
+      /* (2.15) the note of the form, with its first English version (the prompt gives the verb only); the
+         alibi says the card by its tense or its English and what the synopsis asks: its empty row's tense, its person */
+      why: whyForm(v, gap, C, "short"),
+      whyNot: {} };
+    ch.wrong.forEach(function (c) { o.whyNot[c] = whyNotLatin(v, c, gap, "synopsis"); keyOf[c] = c; });
+    return finish(o, v, keyOf, ch.clues, function (c) { return la(f(v, c)); });
   }
 
   /* (2.9) does chapter C bring new cells (5: the new tenses; 6: sum's and possum's; 8: the 3rd conjugation's)? Chapter
@@ -1004,6 +1519,9 @@
      chapter with no new cell (7) has its own verbs as its new things (audeō); from chapter 8 a verb of the chapter is
      new in every cell, so that dēmōnstrō and doceō, beside the new family, come up too */
   function isNew(v, cellArg, kind, C) {
+    /* (2.15) the three kinds of chapter 12 ask only what is new. (2.16) Only in chapter 12: from chapter 13 they are
+       kinds the class knows, new only on a verb of the chapter (below) */
+    if ((kind === "third" || kind === "entry" || kind === "synopsis") && C === PERF_FROM) { return true; }
     if (C >= 5 && newCells(C)) {
       var cs = String(cellArg).split(">");
       return cs.some(function (c) { return cellFrom(v, c) === C; }) || (C >= 8 && v.chapter === C);
@@ -1044,11 +1562,28 @@
         }
       });
     });
+    /* (2.15) chapter 12: the third part, the entry of each form of the perfect system, a synopsis for each person with
+       each row empty */
+    if (C >= PERF_FROM) {
+      drillable(C).forEach(function (v) {
+        var cs = cells(v, C);
+        if (!has(cs, "perf.1s")) { return; }
+        out.push({ v: v, kind: "third", cell: "perf.1s" });
+        cs.forEach(function (c) { if (has(PERF_T, tenseOf(c))) { out.push({ v: v, kind: "entry", cell: c }); } });
+        P.forEach(function (p) { SYN_ORDER.forEach(function (t) { if (has(cs, t + "." + p)) { out.push({ v: v, kind: "synopsis", cell: t + "." + p }); } }); });
+      });
+    }
     out.forEach(function (x) { x.id = idOf(x.v, x.kind, x.cell); x.fresh = isNew(x.v, x.cell, x.kind, C); });
     return out;
   }
   /* the kinds of a round of ten, in this order of need (the first `count` are taken when count is less) */
   function mix(C, count) {
+    /* (2.15) chapter 12: one chart and one synopsis, a third part and an entry question, and the kinds of before */
+    if (C >= PERF_FROM) {
+      var b12 = ["chart", "synopsis", "third", "entry", "en", "name", "tense", "versions", "mood", "en"], o12 = [];
+      for (var j = 0; j < count; j++) { o12.push(b12[j % b12.length]); }
+      return o12;
+    }
     var base = C >= 5 ? ["chart", "en", "name", "tense", "versions", "mood", "en", "name", "tense", "en"] :
       ["chart", "en", "name", "number", "versions", "mood", "en", "name", "number", "en"];
     var out = [];
@@ -1082,8 +1617,21 @@
     if (!fresh) { return { all: false, n: 0 }; }
     /* (2.14) a chapter whose new things are several verbs and no form (11: intellegō, mittō, sentiō) asks them in half
        the round, as chapter 10 does its verbs; one such verb alone (7: audeō) keeps FRESH_VERB_ONLY */
+    /* (2.16) from chapter 13 (four verbs of two families the class knows: alō, dīligō, iungō like agō, stō like laudō)
+       FRESH_VERB_ONLY, as chapter 7: the rest keeps chapter 12's six tenses and kinds fresh */
+    if (C > PERF_FROM && !newCells(C)) { return { all: false, n: Math.min(Math.ceil(count / 2), FRESH_VERB_ONLY) }; }
     if (C >= 5 && !newCells(C) && drillable(C).filter(function (v) { return v.chapter === C; }).length > 1) { return { all: false, n: Math.ceil(count / 2) }; }
     return { all: false, n: C < 5 || newCells(C) ? Math.ceil(count / 2) : Math.min(Math.ceil(count / 2), FRESH_VERB_ONLY) };
+  }
+  /* (2.15) chapter 12's weights: sum and possum come up twice as often in a chart, as the five models do; in a synopsis
+     the models, sum and possum twice as often, and the empty row is one of the three new tenses two times in three */
+  function weights12(list, w, kind) {
+    return list.map(function (x, k) {
+      var m = 1;
+      if (kind === "chart" && irr(x.v)) { m = 2; }
+      if (kind === "synopsis") { m = (own(MODELS, x.v.id) || irr(x.v) ? 2 : 1) * (has(PERF_T, tenseOf(x.cell)) ? 1 : 0.5); }
+      return w[k] * m;
+    });
   }
   function draw(chapter, count, rng) {
     var C = askChapter(chapter);
@@ -1097,6 +1645,8 @@
        something new or only something older), so that the open kinds come last and can still make the round
        about half new; the round is shuffled at the end. */
     var ORDER = ["chart", "mood", "tense", "number", "versions", "name", "en"];
+    /* (2.15) the three kinds of chapter 12 can ask only something new: they come first */
+    if (C >= PERF_FROM) { ORDER = ["synopsis", "third", "entry"].concat(ORDER); }
     var slots = kinds.slice().sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); });
     var target = plan.all ? count : plan.n, freshSoFar = 0;
     /* a verb at most twice a round; the chapter's new verbs (chapter 4: sum and iuvō; chapter 6: sum and possum;
@@ -1122,6 +1672,7 @@
           var key = String(x.cell).split(">").pop();
           return (kind === "chart" && own(MODELS, x.v.id) ? 2 : 1) * Math.pow(0.5, (usedCell[key] || 0) + (perVerb[x.v.id] || 0));
         });
+        if (C >= PERF_FROM) { w = weights12(list, w, kind); }
         var i = weighted(list, w, rng), x = list[i], qn = question(x.v, x.kind, x.cell, C);
         if (qn) { return { x: x, q: qn }; }
         list.splice(i, 1);
@@ -1150,6 +1701,11 @@
   }
 
   /* -------------------------------------------------------------- the file */
+  /* (2.15) does the game's copy of the Notebook charts (js/charts-cd.js, window.CD_ROW_CHARTS) hold a chart? */
+  function hasChart(id) {
+    var R = root.CD_ROW_CHARTS;
+    return !!R && Array.isArray(R.charts) && R.charts.some(function (x) { return !!x && x.id === id; });
+  }
   function file(chapter, grade, n) {
     var C = readyChapter(chapter);
     if (!C || !has(FILES, C)) { return null; }
@@ -1161,8 +1717,81 @@
     var g = Math.floor(+grade), before = [];
     pool.forEach(function (x) { if (x.grade < g && own(GRADE_WORDS, x.grade) && before.indexOf(GRADE_WORDS[x.grade]) < 0) { before.push(GRADE_WORDS[x.grade]); } });
     var size = COUNT, laudo = byId("ch01-laudo"), sum = byId("ch04-sum");
-    var blurb, b1, b2, b3, items, heading = "", chart3 = "";
-    if (C >= 11) {
+    var blurb, b1, b2, b3, items, heading = "", chart3 = "", rows12 = null;
+    if (C > PERF_FROM) {
+      /* (2.16) chapter 13: four verbs and no new form, in the manner of file(11). Beat 2 says what a round holds; beat 3
+         names each new verb's family (alō, dīligō and iungō go like agō; stō like laudō, but its third part is stetī)
+         and opens the Notebook at the chart of agō's three tenses of the perfect system (c12-ago), only where the game's
+         js/charts-cd.js holds it (hasChart). The recap: one short row a verb (kind "endings", as chapter 12's): its third
+         part, its entry to the third part and the English of the third part, its first version only (“I nourished”).
+         (2.17) With both versions a row was three lines tall on a 360 px phone, and beat 3 taller than its screen */
+      var new13 = pool.filter(function (x) { return x.chapter === C; });
+      var entry13 = function (v) { return la(v.parts[0] + ", " + v.parts[1]); };
+      var MODEL13 = { "1": "laudō", "2": "moneō", "3": "agō", "4": "audiō", "3-io": "capiō" }, fam = [];
+      ["3", "1", "2", "4", "3-io"].forEach(function (k) {
+        var vs = new13.filter(function (x) { return x.conj === k; });
+        if (!vs.length) { return; }
+        /* a verb of the first family whose third part is not the stem and -vī (stō, stetī) says so: "but its third part is" */
+        var odd = vs.filter(function (x) { return k === "1" && x.parts[2] !== presStem(x) + "vī"; });
+        fam.push(joinWords(vs.map(function (x) { return la(x.headword); }), "and") + (vs.length > 1 ? " go" : " goes") + " like " + la(MODEL13[k]) +
+          (odd.length ? ", but " + (vs.length === 1 ? "its third part is " + la(odd[0].parts[2]) : joinWords(odd.map(function (x) { return la(x.headword) + " has " + la(x.parts[2]); }), "and")) : ""));
+      });
+      blurb = "New: " + numWord(new13.length) + " verbs, " + joinWords(new13.map(function (x) { return x.headword; }), "and") + ". " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+      b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to chapter " + C + ". New in chapter " + C + ": " + numWord(new13.length) + " verbs, " + joinWords(new13.map(entry13), "and") + ", with no new forms.";
+      b2 = cap(numWord(size)) + " questions at a time, " + numWord(FRESH_VERB_ONLY) + " of them on the new verbs, with a chart and a synopsis to fill and a third part to find.";
+      b3 = cap(fam.join("; ")) + ". If a third part gets tricky, the chart of " + la("agō") + "’s perfect tenses is in your <b>Notebook</b>.";
+      if (C >= 14) {
+        /* (2.17) chapter 14's five verbs: no beat longer than chapter 13's. Beat 1 names the new verbs by their first part
+           only; beat 3 takes the families in book order (laudō, moneō, agō), a lone verb after the first family as
+           "teneō like moneō, third part tenuī" */
+        b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to chapter " + C + ". New in chapter " + C + ": " + numWord(new13.length) + " verbs, " + joinWords(new13.map(function (x) { return la(x.headword); }), "and") + ", with no new forms.";
+        var fam14 = [];
+        ["1", "2", "3", "4", "3-io"].forEach(function (k) {
+          var vs = new13.filter(function (x) { return x.conj === k; });
+          if (!vs.length) { return; }
+          var t3 = vs.length === 1 && k !== "1" ? ", third part " + la(vs[0].parts[2]) : "";
+          fam14.push(joinWords(vs.map(function (x) { return la(x.headword); }), "and") + (fam14.length ? "" : (vs.length > 1 ? " go" : " goes")) + " like " + la(MODEL13[k]) + t3);
+        });
+        b3 = cap(fam14.join("; ")) + ". The chart of " + la("agō") + "’s perfect tenses is in your <b>Notebook</b>.";
+      }
+      chart3 = hasChart("c12-ago") ? "c12-ago" : "";
+      var row13 = function (v) { return { ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 3).join(", "), meaning: en1(v, "perf.1s") }; };
+      rows12 = new13.map(row13);
+      if (C >= 14) {
+        /* (2.17) chapter 14: a row for each of its five verbs stood taller than a phone's screen. The new verbs of the
+           first family whose third part is the stem and -vī share one row: the fingerprint -āvī, their third parts
+           and, after “Three verbs:”, the English of each (without those words the three third parts read as the
+           three parts of one verb, as the rows under them are). Every other new verb keeps its own row. The rows in
+           beat 3's order, family by family */
+        rows12 = [];
+        ["1", "2", "3", "4", "3-io"].forEach(function (k) {
+          var vs = new13.filter(function (x) { return x.conj === k; });
+          var reg = vs.filter(function (x) { return k === "1" && x.parts[2] === presStem(x) + "vī"; });
+          if (reg.length > 1) {
+            rows12.push({ ending: "-āvī", k: "verb", number: "third part", example: reg.map(function (x) { return x.parts[2]; }).join(", "), meaning: cap(numWord(reg.length)) + " verbs: " + reg.map(function (x) { return en1(x, "perf.1s"); }).join(", ") });
+            vs = vs.filter(function (x) { return reg.indexOf(x) < 0; });
+          }
+          vs.forEach(function (v) { rows12.push(row13(v)); });
+        });
+      }
+    } else if (C >= PERF_FROM) {
+      /* (2.15) chapter 12: the third principal part and the three tenses made from it, for every verb with a third part
+         in -ī; āmittō, cadō and creō new. Beat 2 reads the stem from the third part and the tense from the letters after
+         it; beat 1 in two sentences (a beat's sentences are short); beat 3 opens the Notebook at the chart of laudō's three new tenses (c12-laudo), only where the game's
+         js/charts-cd.js holds it (hasChart). The recap: three fingerprints, one short row a tense: the ending of the first
+         person, that form of laudō and its English, the tense on the row's chip, and the stem said once under the rows
+         (the same hook on every row). Three cards with the six forms of each tense stood taller than a phone's screen;
+         the 18 forms are the Notebook's chart, where beat 3 points */
+      var new12 = pool.filter(function (x) { return x.chapter === C; }), lp = function (c) { return la(f(laudo, c)); };
+      blurb = "New: the perfect, the pluperfect and the future perfect. " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+      b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to chapter " + C + ". New in chapter " + C + ": the <b>third principal part</b> and three tenses made from it, the <b>perfect</b>, the <b>pluperfect</b> and the <b>future perfect</b>. " + cap(numWord(new12.length)) + " verbs are new too: " + joinWords(new12.map(function (x) { return la(x.parts[0] + ", " + x.parts[1]); }), "and") + ".";
+      b2 = "Find the third part: " + la(laudo.parts.slice(0, 3).join(", ")) + ". Without " + end("ī") + " it gives the stem " + la(perfStem(laudo) + "-") + ". Then read the ending: " + lp("perf.3s") + ", " + q(english(laudo, "perf.3s")) + "; " + sign(build(laudo, "plup.3s").sign) + " says “had”: " + lp("plup.3s") + "; " + sign(build(laudo, "futp.3s").sign) + " says “will have”: " + lp("futp.3s") + ".";
+      b3 = cap(numWord(size)) + " questions at a time, about half on the new tenses, with a chart and a synopsis to fill and a third part to find. If one gets tricky, the charts of the new tenses are in your <b>Notebook</b>.";
+      chart3 = hasChart("c12-laudo") ? "c12-laudo" : "";
+      rows12 = PERF_T.map(function (t) {
+        return { ending: "-" + build(laudo, t + ".1s").whole3, k: "verb", number: TENSE[t], example: f(laudo, t + ".1s"), meaning: english(laudo, t + ".1s"), hook: "All on the stem " + perfStem(laudo) + "-." };
+      });
+    } else if (C >= 11) {
       /* (2.14) chapter 11: three verbs and no new form. intellegō and mittō go like agō, sentiō like audiō (the family
          read from each verb's table entry). Beat 2 reads the family from the infinitive and the tense from the letters
          after the stem; beat 3 names each verb's model and opens the Notebook at the chart of chapter 10 that shows agō
@@ -1301,8 +1930,9 @@
         { mood: "point", say: b2, show: "recap" },
         chart3 ? { mood: "wave", say: b3, point: "notebook", chart: chart3 } : { mood: "wave", say: b3, point: "notebook" }
       ],
-      /* heading (2.7, chapter 6; (2.9) chapters 7 and 8; (2.13) 10; (2.14) 11): the recap's own heading, where its cards are not tense signs */
-      recap: heading ? { kind: "signs", heading: heading, items: items } : { kind: "signs", items: items },
+      /* heading (2.7, chapter 6; (2.9) chapters 7 and 8; (2.13) 10; (2.14) 11): the recap's own heading, where its cards are not tense signs;
+         (2.15) chapter 12's recap is three fingerprints in rows (kind "endings"), which have no heading of their own */
+      recap: rows12 ? { kind: "endings", items: rows12 } : heading ? { kind: "signs", heading: heading, items: items } : { kind: "signs", items: items },
       questions: [],
       verbDrill: { chapter: C, count: COUNT }
     };

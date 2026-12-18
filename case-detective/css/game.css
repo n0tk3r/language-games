@@ -1053,6 +1053,12 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .sh-not > b { font-size: 17px; color: var(--ink-2); }
 .sh-not .chip { padding: 2px 8px; font-size: 14px; }
 .sh-job { color: var(--ink-2); font: 700 15px/1.2 var(--f-ui); }
+/* (2.15) a chip of the verdict carries the short name of a job beside its long one (buildSheet): the short one shows
+   only where the answered screen is still too long after every other step (trimAnswered, "ver-ab"); a screen
+   reader keeps the long one */
+.sh-head .ol-a { display: none; }
+.sheet.ver-ab .sh-head .ol-n { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.sheet.ver-ab .sh-head .ol-a { display: inline; }
 .chip.pop { animation: right-pop .45s cubic-bezier(.2, 1.5, .4, 1) .12s backwards; }
 .sh-q { display: none; margin-top: 8px; padding: 5px 9px 6px; border-radius: 9px; background: rgba(90, 58, 18, .09); color: var(--ink-2); font-size: 15.5px; line-height: 1.3; }
 .sh-why { margin-top: 8px; font-size: 16px; line-height: 1.4; }
@@ -1447,6 +1453,11 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .rc-tables { display: grid; gap: 8px; }
 .rc-t caption { padding: 2px 6px 0; color: var(--ink-2); font: 800 13px/1.2 var(--f-ui); letter-spacing: 1px; text-transform: uppercase; text-align: left; }
 .rc-t thead th i { font: italic 700 17px/1.2 var(--f-serif); text-transform: none; letter-spacing: 0; }
+/* (2.15) a chart that stands split on a narrow phone: a table a column, the column's name in the caption */
+.rc-t.rc-one caption i { font: italic 700 17px/1.2 var(--f-serif); text-transform: none; letter-spacing: 0; }
+.rc-tables.split { gap: 12px; }
+/* the forms of the split tables start on one line down the page */
+.rc-t.rc-one tbody th { width: 36%; }
 .rc-t .rc-p { --c: #8a6d3b; --ci: var(--ink); }
 .rc-t tbody th { white-space: nowrap; }
 .rc-who { display: block; color: var(--ink-2); font: 700 12.5px/1.15 var(--f-ui); }
@@ -1495,6 +1506,9 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
    the words beside it, and the heading closer to the right edge (fitPlay, "vc-cap") */
 .v-play.vc-cap .vchart caption { padding-right: 0; }
 .v-play.vc-cap .vchart caption i { font-size: 14px; }
+/* (2.15) the last closer step of a chart's rows there (fitPlay, "vc-tight3"): the drill's synopsis, whose heading takes
+   two lines even at the sizes above */
+.v-play.vc-tight3 .vchart td { line-height: 1.02; }
 /* (2.6.1) a chart question with a clue out on the smallest phones: the chart folds to the empty row and its
    neighbours, or to the empty row alone (foldChart in game.js). A folded row leaves the eye only: a screen reader
    still has it. A dotted line marks where rows are folded. */
@@ -1564,6 +1578,10 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .tb-btn { padding: 0 8px; }
   .pips { gap: 3px; }
   .pip { width: var(--pip, 11px); height: var(--pip, 11px); }
+  /* a long file (seventeen pips or more): the streak counter stands closer, so that every pip keeps its place
+     between the buttons once the counter is out and shows two digits (2.17) */
+  .tb-mid:has(.pip:nth-child(17)) + .streak { padding: 0 5px 0 2px; }
+  .tb-mid:has(.pip:nth-child(17)) + .streak .ic { width: 15px; height: 15px; }
   .n3 .opt { padding-left: 5px; padding-right: 4px; }
   .n3 .o-lab { letter-spacing: -.2px; }
   .f-title { font-size: 17px; }
@@ -1702,12 +1720,9 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .method.full .m-x { display: block; font-size: 14px; }
 }
 @media (min-height: 800px) and (max-width: 599.98px) {
-  /* tall phones have room for the whole method under the sentence */
-  .is-sentence:not(.has-clue):not(.snug) .method { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; }
-  .is-sentence:not(.has-clue):not(.snug) .method li { align-items: start; padding: 7px 11px 8px 7px; border-radius: 13px; font-size: 15px; }
-  .is-sentence:not(.has-clue):not(.snug) .method b { grid-row: 1 / span 2; margin-top: 1px; }
-  .is-sentence:not(.has-clue):not(.snug) .m-x { display: block; font-size: 14px; }
-  /* and in the training case, where he does the talking, for the whole Inspector; his bubble sits
+  /* (2.17: tall phones used to write the whole method out under the sentence. The steps are chips there now, their
+     texts open from them, and the room is the Inspector's: see "the three steps" at the end of this file.) */
+  /* in the training case, where he does the talking, tall phones have room for the whole Inspector; his bubble sits
      level with his head, not beside his shoes */
   .app[data-view="training"] { --insp: clamp(170px, calc(100vh - 640px), 230px); --insp-w: calc(var(--insp) * .747); --insp-variant: full; }
   .app[data-view="training"][data-insp="full"] .bubble-wrap { padding-bottom: calc(var(--insp) * .34); }
@@ -1852,11 +1867,13 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .w-lab b { font-size: 17px; }
   .scroll { padding: 14px 16px 13px; }
   .s-tr { font-size: 23px; }
-  /* (not when the screen is "snug": then the method is its short strip again, before it goes) */
-  .is-sentence:not(.has-clue):not(.snug) .method { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .is-sentence:not(.has-clue):not(.snug) .method li { align-items: start; align-content: start; padding: 10px 12px 12px 10px; border-radius: 14px; font-size: 17px; }
-  .is-sentence:not(.has-clue):not(.snug) .method b { grid-row: 1 / span 2; width: 28px; height: 28px; font-size: 15px; }
-  .is-sentence:not(.has-clue):not(.snug) .m-x { display: block; padding-top: 3px; font-size: 15px; }
+  /* (2.17) the steps are chips here too (their texts open from them), a size larger while the screen has the room
+     (not when it is "snug": then the method is its short strip again, before it goes) */
+  .is-sentence:not(.has-clue):not(.snug) .method { gap: 13px 10px; }
+  .is-sentence:not(.has-clue):not(.snug) .method li { border-radius: 20px; font-size: 17px; }
+  .is-sentence:not(.has-clue):not(.snug) .m-b { column-gap: 9px; padding: 5px 15px 5px 5px; }
+  .is-sentence:not(.has-clue):not(.snug) .method b { width: 28px; height: 28px; font-size: 15px; }
+  .is-sentence:not(.has-clue):not(.snug) .step-i > span { width: 32px; height: 32px; font-size: 22px; }
   .opt { min-height: 98px; }
   .n3 .opt { min-height: 170px; padding-bottom: 14px; }
   .o-lab, .n3 .o-lab { font-size: 22px; }
@@ -2260,7 +2277,8 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .app.brief-small .v-brief .dock.stick { padding-top: 4px; padding-bottom: calc(7px + env(safe-area-inset-bottom)); }
   /* (2.8) the same small step for a tile question on a phone held upright, before the answer, where the page still
      scrolls after every other step (game.js fitPlay: "tr-small"): he gets smaller and the lines of his bubble stand
-     closer, so that the bar with Check stays in reach with his longest line about a slip. The type keeps its 16 px. */
+     closer, so that the bar with Check stays in reach with his longest line about a slip. The type keeps its 16 px.
+     (2.15) A chart question that still scrolls after its own steps takes the same sizes, last of all. */
   .app.tr-small { --insp: 64px; }
   .app.tr-small .bubble-wrap { padding: 9px 0 6px; }
   .app.tr-small .bubble { padding: 10px 11px 7px; }
@@ -2790,3 +2808,83 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .wp-h { font-size: 15px; }
   .wp-note { font-size: 16px; }
 }
+
+/* ---------------------------------------------------------------------------------------------------------
+   (2.17) Less standing text, round 2: the three steps, and the notes after a case.
+   The three steps of a sentence question are chips on every screen, each a button, with an (i) at their end; a
+   step's text opens from them in the steps' note (game.js: stepOpen). The training case writes the steps out as
+   before (.method.full).
+   --------------------------------------------------------------------------------------------------------- */
+/* a chip is a button: the li keeps the chip's look, the button fills it and reaches 7 px over it above and below
+   (a 44 px target; the rows of chips stand 6 px apart) */
+.method li.m-c { display: block; padding: 0; }
+/* (a chip is 31 px tall and answers a press on 44: two rows of chips stand 13 px apart, so that no target lies on
+   another) */
+.v-play .method { row-gap: 13px; }
+.m-b {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 7px; width: 100%; margin: 0; padding: 4px 11px 4px 4px;
+  border: 0; border-radius: inherit; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.m-b::after { content: ""; position: absolute; left: 0; right: 0; top: -6.5px; bottom: -6.5px; }
+.m-b:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; }
+/* the chip of the step on show (one column) */
+.method li.m-c.on { background: #fff4d6; color: var(--ink); box-shadow: inset 0 0 0 2px var(--brass), 0 2px 0 rgba(24, 12, 5, .5); }
+/* the (i): a cream disc with a red italic i, red while the note is open; a square 44 px target around a 28 px
+   disc, on top where it meets a chip's target */
+.method li.m-i { display: flex; align-items: center; padding: 0; background: none; box-shadow: none; animation: none; }
+.step-i { display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative; z-index: 1; width: 44px; height: 44px; margin: -8px -8px -8px -4px; padding: 0; border: 0; border-radius: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.step-i > span { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding-bottom: 1px; border: 2px solid #6b4a22; border-radius: 50%; background: #fffdf4; color: #a4161a; font: italic 800 19px/1 var(--f-serif); box-shadow: 0 2px 0 #4a2f14; }
+.step-i:hover > span { background: #fff4d6; }
+.step-i[aria-expanded="true"] > span { background: #b3261e; border-color: #7a1712; color: #fff; }
+.step-i:focus-visible { outline: none; }
+.step-i:focus-visible > span { outline: 3px solid var(--cream); outline-offset: 2px; }
+
+/* The steps' note: under the chips, as wide as the sentence's strip, its arrow at the (i). It has the look of the
+   "Why?" note beside the Inspector (the card and its parts are that note's: .wp-card, .wp-part, .wp-ask, .wp-text). */
+.step-pop { position: fixed; z-index: 44; left: 0; top: 0; width: 0; height: 0; }
+.step-pop[hidden] { display: none; }
+.step-pop .wp-card {
+  position: fixed; right: auto; bottom: auto; max-height: none; overflow: visible; padding: 14px 20px 14px; background: #fffdf4;
+  border-top-width: 2px; box-shadow: 0 4px 0 rgba(74, 47, 20, .6), 0 16px 30px rgba(3, 7, 18, .5); animation: wp-fade .14s ease-out backwards; pointer-events: none;
+}
+.step-pop.pinned .wp-card { pointer-events: auto; }
+.step-pop.tall .wp-card { overflow-y: auto; overscroll-behavior: contain; }
+.step-pop .wp-arrow { display: block; position: absolute; left: var(--ax, 50%); top: -9px; width: 16px; height: 16px; margin-left: -8px; border: 2px solid #6b4a22; border-right: 0; border-bottom: 0; border-radius: 3px 0 0 0; background: #fffdf4; transform: rotate(45deg); }
+.step-pop.low .wp-arrow { display: none; }
+.step-pop .wp-x { display: none; }
+.step-pop .wp-ask .sp-n { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--brass); color: var(--brass-ink); font: 800 14px/1 var(--f-ui); }
+.step-pop .wp-text { max-width: none; font-size: 16px; line-height: 1.4; }
+/* beside the Inspector: the steps side by side */
+.step-pop.all .wp-body { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 0 22px; }
+.step-pop.all .wp-part + .wp-part { margin-top: 0; padding-top: 0; padding-left: 22px; border-top: 0; border-left: 1px solid rgba(107, 74, 34, .3); }
+/* one column: one step, its Close, which step it is and the way to the next */
+.step-pop.one .wp-card { padding: 11px 14px 11px; }
+.step-pop.one .wp-x { display: flex; top: -1px; right: 0; }
+.step-pop.one .wp-ask { margin-right: 34px; }
+.sp-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 9px 0 0; }
+.sp-of { color: var(--ink-2); font: 700 14px/1.2 var(--f-ui); }
+.why-btn.sp-next { margin: 0; padding: 3px 9px 3px 15px; gap: 4px; font-size: 16px; }
+.why-btn.sp-done { padding-right: 15px; }
+.why-btn.sp-next .ic { width: 20px; height: 20px; }
+@media (min-width: 600px) and (min-height: 430.02px) {
+  .step-pop.one .wp-card { padding: 14px 18px 14px; }
+  .step-pop.one .wp-text { font-size: 18px; }
+  .sp-of { font-size: 16px; }
+  .why-btn.sp-next { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .step-pop .wp-card { animation: none; } }
+
+/* A tall phone used to write the steps out under the sentence. The room is the Inspector's now: during a
+   question he stands whole there, as in the training case, wherever the page has the room (game.js: tryWhole
+   sets .i-whole, for these same screens). */
+@media (min-height: 800px) and (max-width: 599.98px) {
+  .app.i-whole[data-view="play"] { --insp: clamp(170px, calc(100vh - 600px), 280px); --insp-w: calc(var(--insp) * .747); --insp-variant: full; }
+}
+
+/* The notes after a case: a miss keeps its question, the answer and "Fixed on the second look"; its reasons open
+   from its (i) "Why?" button (game.js: missWhy). On a phone the button has a row of its own, with "Fixed" at the
+   left; from a tablet up the answer, "Fixed" and the button stand in one row. */
+.misses .miss-a { margin-bottom: 0; }
+.misses .miss-a .why-btn { margin-left: auto; }
+.misses .miss-br { flex-basis: 100%; height: 0; margin-top: -6px; }
+@media (min-width: 600px) { .misses .miss-br { display: none; } }

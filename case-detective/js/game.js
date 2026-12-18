@@ -628,12 +628,18 @@
   /* (2.6) A question of a file is whole: an id, two answers or more, the answer's key; and where it has a chart
      as its evidence (the one-gap chart of the verb drill), a chart the game can draw: six rows, each with its
      person, its English pronoun and its form, exactly one row empty, and the empty row's form the label of the
-     right answer. */
-  var CHART_P = ["1s", "2s", "3s", "1p", "2p", "3p"];
+     right answer. (2.15) Or a synopsis (chapter 12): one person through the six tenses, { title, synopsis: "3s",
+     rows }, its rows keyed pres, fut, impf, perf, futp, plup in this order (the book's), each with the tense's name
+     (who: "future perfect") where a person chart has its pronoun; the same rules else (exactly one row empty, its
+     form the right answer's label). A chart with five rows, a row twice, rows out of that order, or a person row
+     among the tenses is refused, as a broken person chart is. It is drawn as a person chart (buildChart). */
+  var CHART_P = ["1s", "2s", "3s", "1p", "2p", "3p"], CHART_T = ["pres", "fut", "impf", "perf", "futp", "plup"];
   function cleanChart(ch, q) {
     if (!ch || typeof ch !== "object" || typeof ch.title !== "string" || !ch.title || !Array.isArray(ch.rows) || ch.rows.length !== 6) { return false; }
+    if (ch.synopsis !== undefined && CHART_P.indexOf(ch.synopsis) < 0) { return false; }
+    var keys = ch.synopsis !== undefined ? CHART_T : CHART_P;
     var gaps = 0, gapForm = "", ok = ch.rows.every(function (r, i) {
-      if (!r || r.p !== CHART_P[i] || typeof r.who !== "string" || !r.who || typeof r.form !== "string" || !r.form) { return false; }
+      if (!r || r.p !== keys[i] || typeof r.who !== "string" || !r.who || typeof r.form !== "string" || !r.form) { return false; }
       if (r.gap === true) { gaps++; gapForm = r.form; }
       return true;
     });
@@ -1545,6 +1551,7 @@
   function audioOpen() {
     if (audioOn || !audioBtn || !audioMenu || nbOpen || cfOpen) { return; }
     whyClose(false);
+    stepClose(false);
     audioOn = true;
     syncSound();
     syncMusic();
@@ -1584,6 +1591,9 @@
     violinOff();
     audioClose(false);
     whyDrop();
+    stepClose(false);
+    /* (from question to question he stays as he stands: fitPlay sees to him) */
+    if (name !== "play") { app.classList.remove("i-whole"); }
     /* (2.3) leaving the arrest destroys it (its figures, timers and keys), and the case screen lets go */
     finStop();
     if (name !== "case") { CV = null; }
@@ -2822,7 +2832,7 @@
      table (Wheelock's six rows for a verb, the English pronoun under each row's name; the three genders side by
      side for magnus), every form "stem|ending" with the ending in bold, and Test yourself as the noun chart has
      it. It opens on the newest verb chart of the class's chapter (chapter 5: the imperfect). */
-  var nbRc = { i: 0, test: false, open: {} };
+  var nbRc = { i: 0, test: false, open: {}, split: false };
   var RC_WHO = { "1s": "I", "2s": "you (sg.)", "3s": "he / she / it", "1p": "we", "2p": "you (pl.)", "3p": "they" };
   function cleanRowChart(c) {
     if (!c || typeof c.id !== "string" || !ID_RE.test(c.id) || !(+c.ch >= 1) || !Array.isArray(c.blocks) || !c.blocks.length) { return false; }
@@ -2888,17 +2898,25 @@
       '<div class="dc-opts"><button type="button" class="dc-switch" id="rcTest" data-rcsw="test" aria-pressed="false"><span class="dc-knob" aria-hidden="true"></span><span>Test yourself</span></button></div>' +
       '<p class="dc-say" id="rcSay" hidden>' + esc(DC_TEST) + '</p><div class="rc-tables" id="rcTables"></div><p class="dc-note" id="rcNote"></p></section>';
   }
-  function rcTable(c, b, bi) {
+  /* (2.15) With `only` (the number of a column) the table holds that column alone, for a chart that stands split on
+     a narrow phone (rcTablesHtml): its caption names the block and the column ("Active · perfect"), it has no row
+     of headings, and a cell keeps the id it has in the whole table, so Test yourself goes on as it was. */
+  function rcTable(c, b, bi, only) {
     var verb = c.kind === "verb", latinCols = b.cols.every(function (x) { return x.entry && String(x.entry).split(/,\s*/)[0] === x.w; });
     var rows = b.rows.filter(function (r) { return !r.voc || c.vocOn === true; });
-    var h = '<table class="decl rc-t' + (verb ? " rc-verb" : " rc-noun") + " n" + b.cols.length + (nbRc.test ? " is-test" : "") + '"><caption>' + txt(b.label) + "</caption>";
-    h += '<thead><tr><th scope="col"><span class="sr">' + (verb ? "Person" : "Case") + "</span></th>";
-    b.cols.forEach(function (x) { h += '<th scope="col"' + (latinCols ? ' lang="la"' : "") + ">" + (latinCols ? "<i>" + esc(x.w) + "</i>" : esc(x.w)) + "</th>"; });
-    h += "</tr></thead><tbody>";
+    var one = only !== undefined, colName = function (x) { return latinCols ? '<i lang="la">' + esc(x.w) + "</i>" : esc(x.w); }, cap = txt(b.label);
+    var h = '<table class="decl rc-t' + (verb ? " rc-verb" : " rc-noun") + " n" + (one ? "1 rc-one" : b.cols.length) + (nbRc.test ? " is-test" : "") + '"><caption>' + (one ? (cap ? cap + " · " : "") + colName(b.cols[only]) : cap) + "</caption>";
+    if (!one) {
+      h += '<thead><tr><th scope="col"><span class="sr">' + (verb ? "Person" : "Case") + "</span></th>";
+      b.cols.forEach(function (x) { h += '<th scope="col"' + (latinCols ? ' lang="la"' : "") + ">" + (latinCols ? "<i>" + esc(x.w) + "</i>" : esc(x.w)) + "</th>"; });
+      h += "</tr></thead>";
+    }
+    h += "<tbody>";
     rows.forEach(function (r) {
       var who = verb && own(RC_WHO, r.k) ? RC_WHO[r.k] : "", ck = !verb && /^(nom|gen|dat|acc|abl|voc)[sp]$/.test(String(r.k)) ? String(r.k).slice(0, 3) : "";
       h += '<tr class="' + (ck ? "c-" + ck : "rc-p") + '"><th scope="row"><span aria-hidden="true">' + esc(r.label) + (who ? '<small class="rc-who">' + esc(who) + "</small>" : "") + '</span><span class="sr">' + esc(r.name || r.label) + (who ? ", " + esc(who) : "") + "</span></th>";
       r.cells.forEach(function (x, ci) {
+        if (one && ci !== only) { return; }
         /* (2.14) a cell's second forms (alts: chapter 11's nostrum or nostrī, eī or iī, eīsdem or īsdem): a second line
            in small type under the form, inside the form's own box, so Test yourself covers and shows the two together;
            a screen reader hears "nostrum or nostrī". Two questions of chapter 11 ask nostrī and vestrī, so a child must
@@ -2918,6 +2936,13 @@
     });
     return h + "</tbody></table>";
   }
+  /* (2.15) the tables of a chart: one a block; split (nbRc.split, set by fitRcTables), one a column for a block of
+     several columns */
+  function rcTablesHtml(c) {
+    return c.blocks.map(function (b, bi) {
+      return nbRc.split && b.cols.length > 1 ? b.cols.map(function (x, ci) { return rcTable(c, b, bi, ci); }).join("") : rcTable(c, b, bi);
+    }).join("");
+  }
   function rcShow() {
     var box = $("rcTables"), c = RCS[nbRc.i] || RCS[0], i;
     if (!box || !c) { return; }
@@ -2931,14 +2956,19 @@
     if (sw) { sw.setAttribute("aria-pressed", nbRc.test ? "true" : "false"); }
     if (say) { say.hidden = !nbRc.test; }
     box.classList[nbRc.test ? "add" : "remove"]("test");
-    box.innerHTML = c.blocks.map(function (b, bi) { return rcTable(c, b, bi); }).join("");
+    nbRc.split = false;
+    box.innerHTML = rcTablesHtml(c);
     fitRcTables();
   }
   /* (as a noun's table in All nouns: a chart's table is never wider than the Notebook; its cells close up,
      then the forms step down in size, 18 to 14 px; (2.13) and on to 13.5 and 13 px, RC_SIZES) */
+  /* (2.15) A chart of several columns that is still too wide at the smallest size stands split: a table a column,
+     one under the other, fitted again from the full size (chapter 12's three tenses of laudō at 320 px were 20 px
+     too wide at 13 px). Every fit starts from the whole chart, so a phone turned on its side gets it back. */
   function fitRcTables() {
-    var box = $("rcTables"), i = 0;
+    var box = $("rcTables"), i = 0, c = RCS[nbRc.i] || RCS[0];
     if (!box) { return; }
+    if (nbRc.split && c) { nbRc.split = false; box.innerHTML = rcTablesHtml(c); }
     var ts = box.querySelectorAll("table");
     /* (2.13) measured to a part of a pixel: offsetWidth is a whole number, and with its pixel of grace a table 1.4 px
        wider than the Notebook passed for fitting (chapter 10's imperfect of three verbs at 320 px). The two widths
@@ -2951,11 +2981,25 @@
       }
       return false;
     }
+    function fit() {
+      i = 0;
+      box.style.removeProperty("--rc-fs");
+      box.classList.remove("close");
+      if (wide()) { box.classList.add("close"); }
+      while (wide() && i < RC_SIZES.length) { box.style.setProperty("--rc-fs", RC_SIZES[i++] + "px"); }
+    }
     box.style.removeProperty("--rc-fs");
     box.classList.remove("close");
+    box.classList.remove("split");
     if (!box.clientWidth) { return; }
-    if (wide()) { box.classList.add("close"); }
-    while (wide() && i < RC_SIZES.length) { box.style.setProperty("--rc-fs", RC_SIZES[i++] + "px"); }
+    fit();
+    if (wide() && c && c.blocks.some(function (b) { return b.cols.length > 1; })) {
+      nbRc.split = true;
+      box.innerHTML = rcTablesHtml(c);
+      box.classList.add("split");
+      ts = box.querySelectorAll("table");
+      fit();
+    }
   }
   function rcChart(i) { if (!RCS[i] || i === nbRc.i) { return; } nbRc.i = i; nbRc.open = {}; rcShow(); }
   /* (2.7) the file at hand: the briefing's or the round's */
@@ -3181,6 +3225,7 @@
     if (nbOpen || cfOpen || !player || nbBtn.hidden) { return; }
     audioClose(false);
     whyClose(false);
+    stepClose(false);
     refreshGallery();
     nbOpen = true;
     violinOff();
@@ -4421,9 +4466,16 @@
   /* ------------------------------------------------------ training case */
   /* One sentence worked through together. The sentence and the three suspects stay where they are for
      the whole case; what the player has to do next always sits in the bar at the bottom. */
+  /* (2.17) On a question the three steps are chips, and a chip is a button: its text opens in the steps' note
+     (stepOpen), and so does the (i) at their end. The training case writes the steps out as before ("full"). The
+     (i) is the one stop for the Tab key; the note's own button goes from step to step. */
   function methodHtml(cls, file) {
-    var m = '<ol class="method' + (cls ? " " + cls : "") + '" aria-label="The detective method">';
-    methodOf(file).forEach(function (st, i) { m += "<li><b>" + (i + 1) + '</b><span class="m-t">' + txt(st.title) + '</span><span class="m-x">' + txt(st.text) + "</span></li>"; });
+    var m = '<ol class="method' + (cls ? " " + cls : "") + '" aria-label="The detective method">', full = cls === "full";
+    methodOf(file).forEach(function (st, i) {
+      m += full ? "<li><b>" + (i + 1) + '</b><span class="m-t">' + txt(st.title) + '</span><span class="m-x">' + txt(st.text) + "</span></li>"
+        : '<li class="m-c"><button type="button" class="m-b" data-action="step" data-step="' + i + '" tabindex="-1" aria-expanded="false" aria-controls="stepNote"><b>' + (i + 1) + '</b><span class="m-t">' + txt(st.title) + "</span></button></li>";
+    });
+    if (!full) { m += '<li class="m-i"><button type="button" class="step-i" data-action="step" data-step="i" aria-expanded="false" aria-controls="stepNote" aria-haspopup="dialog" aria-label="' + esc(STEP_UI.about) + '"><span aria-hidden="true">i</span></button></li>'; }
     return m + "</ol>";
   }
   function training(file) {
@@ -5382,7 +5434,7 @@
     if (la) { v.appendChild(trAsk(q)); }
     else if (hasWords) { v.appendChild(buildScroll(q.words, gap, tr ? "late" : false)); }
     if (chart) { v.appendChild(buildChart(chart)); }
-    if (sentence) { v.insertAdjacentHTML("beforeend", methodHtml("", R.file)); }
+    if (sentence) { v.classList.add("has-steps"); v.insertAdjacentHTML("beforeend", methodHtml("", R.file)); stepArm(v.lastElementChild); }
     v.appendChild(tr ? trBox(c) : buildAnswers(c.opts));
     var dock = el("div", "dock play-dock" + (tr ? " tr-dock" : ""));
     if (hasWords && !la) { dock.appendChild(el("p", "gloss-hint" + (save.seen.gloss ? " used" : ""), esc(L.glossHint))); }
@@ -5459,6 +5511,9 @@
     /* (2.8) a tile question first makes sure of its rows (tr-fs: a font or a zoom wider than the files were measured
        for) */
     if (c.tr) { trFit(v); }
+    /* (2.17) on a tall phone he stands whole where the page has the room for it (tryWhole); where it has not, he
+       is as he always was, and so is everything below */
+    tryWhole(c);
     /* Beside the desk (wide screens) he cannot give up height, and the calm of one stage height for the
        whole round is worth more than the method strip: there the strip goes before the stage gives way. */
     var wide = wideLayout(), whole = wide;
@@ -5535,6 +5590,13 @@
       v.classList.add("vc-cap"); applyReserve();
       if (!wide && pageOver() > 0) { squeezeInspector(v.lastElementChild, true); }
     }
+    /* (2.15) and where the chart is still too tall there (the drill's synopsis: its heading takes two lines even so,
+       "A synopsis of doceō: the 3rd person singular", and the page scrolled by 2 px at 320 by 568), its rows close
+       up for the last time ("vc-tight3": a line of the forms no taller than its letters) */
+    if (pageOver() > 0 && v.classList.contains("vc-tight2") && !v.classList.contains("vc-tight3")) {
+      v.classList.add("vc-tight3"); applyReserve();
+      if (!wide && pageOver() > 0) { squeezeInspector(v.lastElementChild, true); }
+    }
     /* A phone on its side: with a clue at the foot of his column, the column can be too short for his
        bubble. There too the line about the second look goes first, and the question stays. */
     if (lowOn && !app.classList.contains("terse")) {
@@ -5586,6 +5648,18 @@
     if (pageOver() > 0 && v.classList.contains("vc-fold2") && !v.classList.contains("vc-nostamp") && v.querySelector(".answers .opt.out:not(.has-pic)")) {
       v.classList.add("vc-nostamp"); applyReserve();
       if (!wide && pageOver() > 0) { squeezeInspector(v.lastElementChild, true); }
+    }
+    /* (2.15) A chart question that still scrolls after all of that on a phone held upright (the smallest phones: the
+       drill's synopsis of a verb with a long entry, "... of this synopsis of intellegō, intellegere, “understand”?",
+       five lines of his bubble; 15 px too tall before a clue, 18 px with the first clue out): he and his bubble take
+       the small sizes of a tile question ("tr-small"), as the very last step. It stays until the answer, a new
+       question or a new size. */
+    if (v.classList.contains("q-chart") && !wide && !lowLayout() && pageOver() > 0 && !app.classList.contains("tr-small")) {
+      app.classList.add("tr-small");
+      app.style.removeProperty("--insp");
+      fitInspector();
+      tagFit();
+      applyReserve();
     }
     fitKeys();
   }
@@ -5653,6 +5727,7 @@
     var a = document.activeElement, i, k;
     var hadFocus = !!(a && a.getAttribute && (a.getAttribute("data-action") === "clue" || a.hasAttribute("data-clue-tab")));
     var wasTab = !!(a && a.hasAttribute && a.hasAttribute("data-clue-tab"));
+    stepClose(false);
     var marks = flipMark(v);
     var note = v.querySelector(".clue-note");
     if (!note) {
@@ -5777,7 +5852,8 @@
     p.querySelector(".wp-scrim").addEventListener("click", function (e) { lastTap = { t: now(), x: e.clientX, y: e.clientY, el: p }; whyClose(false, true); });
   }
   /* the case note is on the desk: its button gets the note's texts */
-  function whyArm(sheet, html) {
+  /* (2.17: bare, for a miss on the results screen: its button answers a pointer by itself, see missHover) */
+  function whyArm(sheet, html, bare) {
     var b = sheet ? sheet.querySelector(".why-btn") : null;
     whyDrop();
     if (!b || !html) { return; }
@@ -5785,7 +5861,7 @@
     why.body.innerHTML = html;
     why.body.classList.toggle("one", why.body.querySelectorAll(".wp-part").length < 2);
     why.btn = b; why.sheet = sheet; why.born = now();
-    if (whyHover) {
+    if (whyHover && !bare) {
       b.addEventListener("mousemove", function () { if (!why.on && !why.mute && !why.flat && why.btn === b) { whyOpen(false); } });
       b.addEventListener("mouseenter", function () { clearTimeout(why.timer); });
       b.addEventListener("mouseleave", function () { why.mute = false; clearTimeout(why.timer); why.timer = setTimeout(function () { if (why.on && !why.pinned && why.btn === b) { whyClose(false); } }, 160); });
@@ -5799,7 +5875,7 @@
   function whyFocus() { try { why.card.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
   function whyOpen(pin) {
     var b = why.btn;
-    if (!b || !why.el || !b.isConnected || view !== "play") { return; }
+    if (!b || !why.el || !b.isConnected || (view !== "play" && view !== "results")) { return; }
     /* (the case note is still sliding into place: the note opens where the case note will stand) */
     var early = reduced() ? 0 : 340 - (now() - why.born);
     clearTimeout(why.wait);
@@ -5870,7 +5946,8 @@
       /* a sheet over the desk's column, from just above the Next bar (where Next stands beside the desk, a phone
          on its side, from the foot of the screen); it may rise as far as the top bar, and scrolls inside past that */
       var next = primaryBtn(), nr = next ? next.getBoundingClientRect() : null, dk = desk.getBoundingClientRect();
-      var beside = !(nr && nr.right > dk.left + 8 && nr.left < dk.right - 8), nt = beside ? ih + 2 : nr.top, pl = beside ? Math.max(0, Math.round(dk.left)) : 0;
+      /* (2.17) (the results screen has no Next bar: there too the sheet rises from the foot of the screen) */
+      var beside = view !== "play" || !(nr && nr.right > dk.left + 8 && nr.left < dk.right - 8), nt = beside ? ih + 2 : nr.top, pl = beside ? Math.max(0, Math.round(dk.left)) : 0;
       p.style.bottom = Math.max(0, Math.round(ih - nt + 10)) + "px";
       /* (beside the desk Next stays in reach too: the veil lies on the desk's column only) */
       p.style.left = pl + "px";
@@ -5924,6 +6001,250 @@
   /* (a note closed by a press may open by pointing again once the pointer has moved anywhere but on its button) */
   if (whyHover) { document.addEventListener("mousemove", function (e) { if (why.mute && !(e.target && e.target.closest && e.target.closest(".why-btn"))) { why.mute = false; } }, true); }
 
+  /* ---------------------------------------------------------------------------------------------------------
+     (2.17) "Why?" on a miss of the results screen. A note about a miss keeps its question, the answer and "Fixed
+     on the second look"; its reasons (why not the picked card, why the right one; for a tile question the first
+     line with its slip, the answer and its reason) stand in the game's one "Why?" note, which opens from the
+     miss's own (i) "Why?" button as it does from a case note: a sheet from the foot of the screen in one column;
+     beside the Inspector a note under the miss (or above it), opened by pointing too. The texts are the data's,
+     as before; only their place changed. */
+  var missWhys = [];
+  function missButton(html) {
+    if (!html) { return ""; }
+    missWhys.push(html);
+    return '<button type="button" class="why-btn" data-action="why-miss" data-miss="' + (missWhys.length - 1) + '" aria-expanded="false" aria-controls="whyNote" aria-haspopup="dialog"><span class="why-i" aria-hidden="true">i</span><span class="why-t">Why?</span></button>';
+  }
+  /* the note gets the texts of the miss whose button is b */
+  function missArm(b) {
+    var art = b && b.closest ? b.closest(".miss") : null, html = b ? missWhys[+b.getAttribute("data-miss")] : "";
+    if (!art || !html || view !== "results") { return false; }
+    /* (the note is in place at once: no case note slides in here) */
+    if (why.btn !== b) { whyArm(art, html, true); why.born = 0; }
+    return why.btn === b;
+  }
+  function missWhy(b) {
+    if (why.on && why.pinned && why.btn === b) { whyClose(false, true); return; }
+    if (missArm(b)) { why.mute = false; whyOpen(true); }
+  }
+  /* (pointing at a miss's button opens its note, as on a case note; a note that is pinned stays) */
+  function missHover(v) {
+    if (!whyHover) { return; }
+    Array.prototype.forEach.call(v.querySelectorAll('.miss .why-btn[data-action="why-miss"]'), function (b) {
+      b.addEventListener("mousemove", function () {
+        if (why.mute || (why.on && (why.pinned || why.btn === b)) || (why.flat && why.btn === b)) { return; }
+        if (missArm(b)) { whyOpen(false); }
+      });
+      b.addEventListener("mouseenter", function () { clearTimeout(why.timer); });
+      b.addEventListener("mouseleave", function () { why.mute = false; clearTimeout(why.timer); why.timer = setTimeout(function () { if (why.on && !why.pinned && why.btn === b) { whyClose(false); } }, 160); });
+    });
+  }
+
+  /* ---------------------------------------------------------------------------------------------------------
+     (2.17) The steps' note. On a question the detective's three steps are three chips and an (i); the text of a
+     step stands in a note that opens from them, so that the screen is not full of writing before anyone asks for
+     it. (The training case still writes the steps out: there they are the lesson.)
+     - In one column (phones, tablets held upright): ONE step in a small note under the chips, with its chip
+       marked, so that the sentence the step is about stays in sight. The note says which step of how many it
+       is, and its button goes on to the next ("Got it" after the last). A tap on a chip shows that step, a tap
+       on the (i) the first. Its Close, Escape, a tap on the chip on show or on the (i), and a tap anywhere else
+       close it.
+     - Beside the Inspector (two columns): the three steps side by side under the chips. A mouse opens the note
+       by pointing at the (i) (the pointer moving on it, as for the "Why?" note), and it goes when the pointer
+       leaves the (i); so opened it takes no clicks. A click or a tap on the (i) or on a chip pins it; then a
+       press on the note, on the (i), on a chip or anywhere else closes it, and so does Escape.
+     A press beside a pinned note ONLY closes it, on every screen: it never answers the question, spends a clue
+     or opens anything (the note lies over the answer cards). A key is no press: the number of an answer or the
+     clue's key does its work, and the note goes.
+     One note for the whole game (.step-pop, made with the first chips). It closes with a clue, with the answer
+     and with every change of screen. */
+  var STEP_UI = { about: "How the three steps work", label: "The detective method", of: "Step {n} of {t}", next: "Step {n}", done: "Got it" };
+  var step = { el: null, card: null, body: null, on: false, pinned: false, all: false, i: 0, from: null, mute: false, timer: 0, raf: 0 };
+  /* the chips of the question on the desk, while they are on show */
+  function stepStrip() {
+    var c = view === "play" && R ? R.cur : null, m = c && !c.answered ? desk.querySelector(".v-play .method") : null;
+    return m && m.getClientRects().length ? m : null;
+  }
+  function stepMake() {
+    if (step.el) { return; }
+    var p = el("div", "step-pop");
+    p.id = "stepNote";
+    p.hidden = true;
+    p.setAttribute("role", "dialog");
+    p.setAttribute("aria-label", STEP_UI.label);
+    p.innerHTML = '<div class="wp-card" tabindex="-1"><span class="wp-arrow" aria-hidden="true"></span><button type="button" class="wp-x" data-action="step-close" aria-label="Close">' + icon("x") + '</button><div class="wp-body"></div></div>';
+    app.appendChild(p);
+    step.el = p; step.card = p.querySelector(".wp-card"); step.body = p.querySelector(".wp-body");
+  }
+  /* the note's texts, and what the chips and the (i) say about it */
+  function stepFill(m) {
+    var list = methodOf(R.file), n = list.length, i = step.i, h = "";
+    function part(st, k) { return '<div class="wp-part"><p class="wp-ask"><b class="sp-n">' + (k + 1) + "</b><b>" + txt(st.title) + '</b></p><p class="wp-text">' + txt(st.text) + "</p></div>"; }
+    if (step.all) { list.forEach(function (st, k) { h += part(st, k); }); }
+    else {
+      h = part(list[i], i) + '<p class="sp-foot"><span class="sp-of">' + esc(fill(STEP_UI.of, { n: i + 1, t: n })) + '</span><button type="button" class="why-btn sp-next' + (i < n - 1 ? "" : " sp-done") + '" data-action="step-next"><span>' +
+        esc(i < n - 1 ? fill(STEP_UI.next, { n: i + 2 }) : STEP_UI.done) + "</span>" + (i < n - 1 ? icon("next") : "") + "</button></p>";
+    }
+    step.body.innerHTML = h;
+    step.card.style.setProperty("--n", String(n));
+    step.el.classList.toggle("all", step.all);
+    step.el.classList.toggle("one", !step.all);
+    Array.prototype.forEach.call(m.querySelectorAll("[data-step]"), function (b) {
+      var k = b.getAttribute("data-step"), on = k === "i" || step.all || +k === i;
+      b.setAttribute("aria-expanded", on ? "true" : "false");
+      if (k !== "i") { b.parentNode.classList.toggle("on", !step.all && +k === i); }
+    });
+  }
+  /* under the chips, as wide as the sentence's strip, its arrow at the (i); where there is no room under the chips
+     it stands as low as the screen lets it (and scrolls inside if it is taller than the screen) */
+  function stepPlace() {
+    var m = stepStrip();
+    if (!step.on || !m) { return false; }
+    var card = step.card, cs = card.style, ih = window.innerHeight;
+    var box = desk.querySelector(".v-play .scroll") || m, br = box.getBoundingClientRect(), mr = m.getBoundingClientRect(), ib = m.querySelector('[data-step="i"]'), ir = (ib || m).getBoundingClientRect();
+    var bar = $("topbar"), floor = bar ? bar.getBoundingClientRect().bottom + 8 : 8;
+    cs.maxHeight = "";
+    cs.left = Math.round(br.left) + "px"; cs.width = Math.round(br.width) + "px";
+    step.el.classList.remove("tall");
+    var hh = card.offsetHeight, top = mr.bottom + 12, low = top + hh > ih - 8, tall = false;
+    if (low) {
+      top = Math.max(floor, ih - 8 - hh);
+      tall = top + hh > ih - 8;
+      if (tall) { cs.maxHeight = Math.max(120, Math.round(ih - 8 - top)) + "px"; }
+    }
+    cs.top = Math.round(top) + "px";
+    cs.setProperty("--ax", Math.round(ir.left + ir.width / 2 - br.left) + "px");
+    step.el.classList.toggle("low", low);
+    step.el.classList.toggle("tall", tall);
+    return true;
+  }
+  function stepOpen(i, pin, from) {
+    var m = stepStrip(), list = m ? methodOf(R.file) : null;
+    if (!m || !list || !list.length) { return; }
+    stepMake();
+    if (!step.on) { hideGloss(); audioClose(false); }
+    step.all = wideLayout();
+    step.i = Math.max(0, Math.min(list.length - 1, i || 0));
+    step.on = true; step.pinned = !!pin;
+    if (from) { step.from = from; }
+    step.el.hidden = false;
+    step.el.classList.toggle("pinned", !!pin);
+    stepFill(m);
+    stepPlace();
+    if (pin) { try { step.card.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    lookAtNode(step.card, 1500);
+  }
+  function stepClose(refocus, pressed) {
+    clearTimeout(step.timer);
+    if (!step.on) { return; }
+    var from = step.from;
+    step.on = false; step.pinned = false; step.from = null;
+    if (pressed) { step.mute = true; }
+    step.el.hidden = true;
+    step.el.classList.remove("pinned");
+    Array.prototype.forEach.call(desk.querySelectorAll(".method [data-step]"), function (b) { b.setAttribute("aria-expanded", "false"); b.parentNode.classList.remove("on"); });
+    if (refocus && from && from.isConnected) { try { from.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  }
+  /* a press on a chip or on the (i) */
+  function stepPress(t) {
+    var k = t.getAttribute("data-step"), i = k === "i" ? -1 : +k, m = stepStrip();
+    if (!m) { return; }
+    if (step.on && step.pinned) {
+      if (step.all || i < 0 || i === step.i) { stepClose(false, true); return; }
+      step.i = i;
+      stepFill(m);
+      stepPlace();
+      return;
+    }
+    step.mute = false;
+    stepOpen(i < 0 ? 0 : i, true, t);
+  }
+  /* the note's own button: the next step, and after the last one the note closes */
+  function stepNext() {
+    var m = stepStrip(), n = m ? methodOf(R.file).length : 0;
+    if (!step.on || !m) { stepClose(false); return; }
+    if (step.all || step.i >= n - 1) { stepClose(true, true); return; }
+    step.i++;
+    stepFill(m);
+    stepPlace();
+    var b = step.body.querySelector(".sp-next");
+    try { if (b) { b.focus({ preventScroll: true }); } } catch (e) { /* ignore */ }
+  }
+  /* the window changed size, or the page moved under the note: it is placed again (it closes where the chips are
+     gone, or where one column became two) */
+  function stepAgain() {
+    if (!step.on) { return; }
+    if (!stepStrip() || wideLayout() !== step.all) { stepClose(false); return; }
+    stepPlace();
+  }
+  /* (the (i) of a question's chips answers a pointer beside the Inspector: the pointer moving on it opens the note,
+     and a note that was closed by a press does not open again while the pointer stays there) */
+  function stepArm(m) {
+    /* (the chips name the note they open: it is there, hidden, from the first chips on) */
+    stepMake();
+    var b = whyHover && m ? m.querySelector('[data-step="i"]') : null;
+    if (!b) { return; }
+    b.addEventListener("mousemove", function () { if (!step.on && !step.mute && wideLayout()) { stepOpen(0, false, null); } });
+    b.addEventListener("mouseenter", function () { clearTimeout(step.timer); });
+    b.addEventListener("mouseleave", function () { step.mute = false; clearTimeout(step.timer); step.timer = setTimeout(function () { if (step.on && !step.pinned) { stepClose(false); } }, 160); });
+  }
+  if (whyHover) { document.addEventListener("mousemove", function (e) { if (step.mute && !(e.target && e.target.closest && e.target.closest('[data-step="i"]'))) { step.mute = false; } }, true); }
+  /* A pinned note: a press anywhere but on the chips and the (i), and in one column in the note itself (its buttons
+     are there), closes it, and does nothing else: the press is not passed on, and it is remembered like a tap on
+     a button (strayTap), so that the second tap of a double tap does not land on what lay under the note. A click
+     that a key made (detail 0: the number of an answer, the clue's key, Enter) closes the note and goes on. This
+     listener is added before the guard's, so it hears a click first. */
+  document.addEventListener("click", function (e) {
+    if (!step.on || !step.pinned) { return; }
+    var t = e.target, inside = t && t.closest ? t.closest(".step-pop .wp-card") : null;
+    if (t && t.closest && t.closest(".method [data-step]")) { return; }
+    if (inside && !step.all) { return; }
+    stepClose(false, true);
+    if (e.detail === 0 && !inside) { return; }
+    lastTap = { t: now(), x: e.clientX, y: e.clientY, el: step.el };
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }, true);
+  window.addEventListener("scroll", function () {
+    if (!step.on || step.raf || !window.requestAnimationFrame) { return; }
+    step.raf = requestAnimationFrame(function () { step.raf = 0; stepAgain(); });
+  }, { passive: true });
+
+  /* (2.17) A tall phone used to write the three steps out under the sentence. They are chips now, and the room they
+     gave back is the Inspector's: during a question he stands whole there, as in the training case, wherever the
+     page has the room for him together with the tallest line he has still to say. He stands so on every kind of
+     question, so that the desk does not move from one question to the next. He is the first to make way: where
+     the page would be too long (a long question, a clue on the desk) he is the bust again, and the screen is laid
+     out as it always was; at the answer he is as he always was too. The stylesheet sizes him (.app.i-whole, for
+     the same screens as mqTall). */
+  var mqTall = mq("(min-height: 800px) and (max-width: 599.98px)");
+  /* he stops standing whole (the answer, another screen) */
+  function wholeOff() {
+    if (!app.classList.contains("i-whole")) { return; }
+    app.classList.remove("i-whole");
+    app.style.removeProperty("--insp");
+    fitInspector();
+  }
+  /* fitPlay asks, before anything else gives way: can he stand whole here? His box is given the whole size first
+     and the page is measured with it; the drawing follows only where his size really changes, so a question that
+     has no room for him whole shows no trace of the try. Once he has made way on a question he stays the bust
+     until the next one (c.noWhole): what the desk gave up after him (the steps' strip, the long names) must not
+     become his room. A new size of the window starts afresh (refit). */
+  function tryWhole(c) {
+    var was = app.classList.contains("i-whole");
+    if (view !== "play" || docked || !mqTall.matches || c.noWhole) { if (was) { wholeOff(); } return; }
+    var kept = app.style.getPropertyValue("--insp");
+    if (!was) { app.classList.add("i-whole"); app.style.removeProperty("--insp"); }
+    applyReserve(true);
+    if (pageOver() > 0) {
+      c.noWhole = true;
+      app.classList.remove("i-whole");
+      if (was) { app.style.removeProperty("--insp"); fitInspector(); }
+      else if (kept) { app.style.setProperty("--insp", kept); }
+      return;
+    }
+    if (!was) { fitInspector(); }
+  }
+
   function buildSheet(c, ok) {
     var q = c.q, right = optByKey(c.opts, q.answer), mine = optByKey(c.opts, c.picked), al = alibiOf(c);
     var s = el("section", "sheet " + (ok ? "good" : "bad")), h = "", w = "", job = right ? jobOf(right) : "";
@@ -5936,10 +6257,11 @@
     if (w && !ok && !c.retry) { w += '<p class="wp-note">' + icon("replay") + "<span>" + esc(L.retryNote) + "</span></p>"; }
     c.why = w;
     if (w) { s.classList.add("has-why"); }
-    /* the note: the verdict mark, "Not X / It is Y" (or "Correct Y"), and the (i) "Why?" button */
+    /* the note: the verdict mark, "Not X / It is Y" (or "Correct Y"), and the (i) "Why?" button. (2.15) A chip of the
+       verdict carries the short name of its job too, for trimAnswered's last step ("ver-ab"). */
     h += '<div class="sh-head"><div class="sh-insp"></div><span class="sh-ic">' + icon(ok ? "check" : "x") + '</span><div class="sh-ttl"><div class="sh-say"></div>' +
-      (ok ? '<p class="sh-line"><b>' + (c.retry ? "Got it this time" : "Correct") + "</b>" + optionChip(right, "pop") + jobHtml + "</p>"
-        : '<p class="sh-line sh-not"><b>Not</b>' + optionChip(mine, "no") + '</p><p class="sh-line sh-is"><b>It is</b>' + optionChip(right, "pop") + jobHtml + "</p>") + "</div>" + (w ? whyButton() : "") + "</div>";
+      (ok ? '<p class="sh-line"><b>' + (c.retry ? "Got it this time" : "Correct") + "</b>" + optionChip(right, "pop", true) + jobHtml + "</p>"
+        : '<p class="sh-line sh-not"><b>Not</b>' + optionChip(mine, "no", true) + '</p><p class="sh-line sh-is"><b>It is</b>' + optionChip(right, "pop", true) + jobHtml + "</p>") + "</div>" + (w ? whyButton() : "") + "</div>";
     h += '<p class="sh-q"><b>The question:</b> ' + rich(q.prompt) + "</p>";
     s.innerHTML = h;
     return s;
@@ -6029,6 +6351,7 @@
     if (!sheet || !v) { return; }
     sheet.classList.remove("terse");
     sheet.classList.remove("ask-ab");
+    sheet.classList.remove("ver-ab");
     sheet.classList.remove("no-q");
     unfoldChart(v);
     v.classList.remove("dense");
@@ -6111,6 +6434,12 @@
        still announced. (The smallest phone: a sentence of five words with their labels, a mock paper's long
        names.) */
     if (pageOver() > 0 && docked && !sheet.classList.contains("tr-say")) { sheet.classList.add("tr-say"); }
+    /* (2.15) And where the note still runs under the Next bar after all of that (the smallest phone: a sentence of
+       five or six words under a verdict of two long names, "Not Ablative of accompaniment / It is Ablative of time
+       when or within which" in chapter 18; the "Why?" button lay half under the bar): the names of the jobs in his
+       verdict give way to their short ones ("ver-ab"), as they do on the answer cards of a screen that is too short
+       (fitPlay's "opt-ab"). The "Why?" note keeps the long names, and a screen reader always hears them. */
+    if (pageOver() > 0 && sheet.querySelector(".sh-head .ol-a")) { sheet.classList.add("ver-ab"); }
   }
   function answer(k) {
     var c = R && R.cur;
@@ -6134,12 +6463,13 @@
     hideGloss();
     dropLens();
     clearEvidence();
+    stepClose(false);
     var v = desk.querySelector(".v-play"), sentence = v.classList.contains("is-sentence");
     var dock = v.querySelector(".play-dock"), box = v.querySelector(tr ? ".tr-box" : ".answers"), list = tr ? [] : box.querySelectorAll(".opt");
     var marks = flipMark(v), boxRect = box.getBoundingClientRect();
     var note = v.querySelector(".clue-note");
     if (note) { v.removeChild(note); }
-    v.classList.remove("has-clue"); v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("no-ev"); v.classList.remove("cb-up"); v.classList.remove("bare"); v.classList.remove("vc-tight"); v.classList.remove("vc-tight2"); v.classList.remove("vc-cap");
+    v.classList.remove("has-clue"); v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("no-ev"); v.classList.remove("cb-up"); v.classList.remove("bare"); v.classList.remove("vc-tight"); v.classList.remove("vc-tight2"); v.classList.remove("vc-cap"); v.classList.remove("vc-tight3");
     if (tr) { v.classList.remove("tr-bare"); v.classList.remove("tr-close"); trClearMarks(c); trDraw(c); }
     unfoldChart(v);
     app.classList.remove("terse");
@@ -6169,6 +6499,7 @@
     whyArm(v.querySelector(".sheet"), c.why);
     dock.className = "dock stick play-dock";
     dock.innerHTML = '<button type="button" class="btn primary" data-primary>' + (R.pos >= R.queue.length - 1 ? "See the verdict" : "Next") + icon("next") + "</button>";
+    wholeOff();
     app.style.removeProperty("--insp");
     fitInspector();
     sceneAnswered(v, q);
@@ -6330,6 +6661,7 @@
     h += '<div class="res-actions">' + first + '<div class="res-more">' + rest + "</div></div>";
 
     if (missed.length) {
+      missWhys = [];
       h += '<section class="misses"><h2>' + (res.practice ? "Still on the loose" : "Notes on the ones that got away") + "</h2>";
       missed.forEach(function (q) {
         /* (2.8) a tile question: its sentence (or, in Latin, its English), the answer, the child's first line and
@@ -6338,8 +6670,11 @@
           var tp = own(R.picks, q.id) ? R.picks[q.id] : null, tla = trLa(q), tfix = !!R.fixed[q.id];
           h += '<article class="miss tr-miss">' + (tla ? '<p class="miss-q tr-en">' + esc(q.translation) + '</p><p class="miss-tr" lang="la">“' + sentenceText(q.words) + "”</p>"
             : '<p class="miss-q" lang="la">' + sentenceText(q.words) + '</p><p class="miss-tr">“' + esc(q.translation) + "”</p>") +
-            (tp && tp.line ? '<p class="miss-mine"><b>' + esc(tla ? L.trMineLa : L.trMine) + "</b> <span" + (tla ? ' lang="la"' : "") + ">“" + tp.line + "”</span></p>" + (tp.say ? '<p class="miss-wn">' + rich(tp.say) + "</p>" : "") : "") +
-            '<p class="miss-why">' + rich(q.why) + "</p>" + (tfix ? '<p class="miss-a"><span class="miss-fixed">' + icon("check") + "Fixed on the second look</span></p>" : "") + "</article>";
+            (tp && tp.line ? '<p class="miss-mine"><b>' + esc(tla ? L.trMineLa : L.trMine) + "</b> <span" + (tla ? ' lang="la"' : "") + ">“" + tp.line + "”</span></p>" : "") +
+            /* (2.17) the slip's line and the reason are in the miss's "Why?" note, as in the case note's */
+            '<p class="miss-a">' + (tfix ? '<span class="miss-fixed">' + icon("check") + "Fixed on the second look</span>" : "") + missButton(
+              (tp && tp.line ? '<div class="wp-part wp-no"><p class="wp-ask"><b>' + esc(tla ? L.trFirstLa : L.trFirst) + '</b></p><p class="wp-line"' + (tla ? ' lang="la"' : "") + ">" + tp.line + "</p>" + (tp.say ? '<p class="wp-text">' + rich(tp.say) + "</p>" : "") + "</div>" : "") +
+              '<div class="wp-part wp-yes"><p class="wp-ask"><b>' + esc(L.trAnswer) + '</b></p><p class="wp-line"' + (tla ? ' lang="la">' + sentenceText(q.words) : ">" + esc(q.translation)) + '</p><p class="wp-text wp-why">' + rich(q.why) + "</p></div>") + "</p></article>";
           return;
         }
         var right = optByKey(q.options, q.answer), fixed = !!R.fixed[q.id];
@@ -6348,12 +6683,15 @@
            other question needs its own words first; its Latin example, where it has one, comes with it. */
         var asked = q.type === "sentence" && q.words ? "" : '<p class="miss-p">' + rich(q.prompt) + "</p>";
         h += '<article class="miss">' + asked + (q.words ? '<p class="miss-q" lang="la">' + sentenceText(q.words, true) + "</p>" + (q.translation ? '<p class="miss-tr">“' + rich(q.translation) + "”</p>" : "") : "") +
-          '<p class="miss-a"><span>Answer</span>' + (right ? optionChip(right) : "") + (fixed ? '<span class="miss-fixed">' + icon("check") + "Fixed on the second look</span>" : "") + '</p><p class="miss-why">' + rich(q.why) + "</p>" +
-          (alibi ? '<p class="miss-wn"><span class="miss-ask">Why not' + optionChip(mine, "no") + "<b>?</b></span>" + rich(alibi) + "</p>" : "") + "</article>";
+          /* (2.17) why not the picked card and why the right one are in the miss's "Why?" note, as in the case note's */
+          '<p class="miss-a"><span>Answer</span>' + (right ? optionChip(right) : "") + '<span class="miss-br"></span>' + (fixed ? '<span class="miss-fixed">' + icon("check") + "Fixed on the second look</span>" : "") + missButton(
+            (alibi ? '<div class="wp-part wp-no"><p class="wp-ask"><b>Why not</b><span class="wp-q">' + optionChip(mine, "no") + '<b>?</b></span></p><p class="wp-text">' + rich(alibi) + "</p></div>" : "") +
+            (plain(q.why) ? '<div class="wp-part wp-yes"><p class="wp-ask"><b>Why</b><span class="wp-q">' + (right ? optionChip(right, "") : "") + '<b>?</b></span></p><p class="wp-text">' + rich(q.why) + "</p></div>" : "")) + "</p></article>";
       });
       h += "</section>";
     }
     v.innerHTML = h;
+    missHover(v);
     if (street) {
       var sv = closerFor(K.c, K.st, "view", K.lit), slot = v.querySelector(".rs-street");
       if (sv) { slot.appendChild(sv); } else { slot.parentNode.removeChild(slot); }
@@ -7190,6 +7528,11 @@
     /* (2.14.2) the (i) of the case note, and the Close of its note */
     why: function () { if (view === "play") { whyToggle(); } },
     "why-close": function () { whyClose(true, true); },
+    /* (2.17) the chips of the three steps and their (i), the buttons of their note; "Why?" on a miss of the results */
+    step: stepPress,
+    "step-next": stepNext,
+    "step-close": function () { stepClose(true, true); },
+    "why-miss": function (t) { if (view === "results") { missWhy(t); } },
     clue: askClue,
     "tr-check": trCheck,
     reset: function () { openConfirm("reset"); },
@@ -7378,6 +7721,11 @@
     }
     /* (2.14.2) the "Why?" note: Esc closes it (the focus goes back to its button); in the sheet Tab stays */
     if (why.on && k === "Escape") { e.preventDefault(); whyClose(true, true); return; }
+    /* (2.17) the steps' note: Esc closes it (the focus goes back to the chip or the (i) that opened it); Tab stays
+       in a pinned one that has a button (one column; the three steps side by side have none, as the "Why?" note
+       beside the Inspector) */
+    if (step.on && k === "Escape") { e.preventDefault(); stepClose(true, true); return; }
+    if (step.on && step.pinned && !step.all && k === "Tab") { trapTab(e, step.card); return; }
     if (why.on && why.pinned && !why.wide && k === "Tab") { trapTab(e, why.card); return; }
     if (k === "Escape") { if (upAsk && view === "home") { e.preventDefault(); upShow(false); return; } hideGloss(); return; }
     if (!speech.done && k.length === 1 && k !== " ") { finishTyping(); }
@@ -7462,6 +7810,8 @@
       app.classList.remove("terse");
       if (SC && SC.tier !== sceneLay()) { dropScene(); }
       if (c.tr) { trPack(false); }
+      /* (2.17) (and he may stand whole again where the new size has the room: tryWhole) */
+      c.noWhole = false;
       fitPlay();
       sceneAsk();
       sceneResize();
@@ -7477,7 +7827,7 @@
     else if (view === "home") { homeDock(); }
   }
   var resizeRaf = 0;
-  function onResize() { resizeRaf = 0; refit(); whyAgain(); whyWatch(1500); }
+  function onResize() { resizeRaf = 0; refit(); whyAgain(); whyWatch(1500); stepAgain(); }
   window.addEventListener("resize", function () {
     if (resizeRaf) { return; }
     resizeRaf = window.requestAnimationFrame ? requestAnimationFrame(onResize) : setTimeout(onResize, 60);
@@ -7556,6 +7906,10 @@
         view: view, fileId: fileId, questionId: c ? c.q.id : null, answered: !!(c && c.answered), retry: !!(c && c.retry),
         /* (2.14.2) the "Why?" note: "" closed, else how it is open and where */
         why: why.on ? (why.pinned ? "pinned" : "pointed") + (why.wide ? (why.up ? " above" : " under") : " sheet") : "",
+        /* (2.17) the steps' note: "" closed, else how it is open and what it shows ("pinned 2", "pointed all"); and
+           whether he stands whole on a tall phone */
+        step: step.on ? (step.pinned ? "pinned " : "pointed ") + (step.all ? "all" : String(step.i + 1)) : "",
+        whole: app.classList.contains("i-whole"),
         cluesShown: c ? c.clues : 0, stars: starsCopy(), caseId: view === "case" && CV ? CV.c.id : (view === "finale" ? fin.id || null : null)
       };
     },

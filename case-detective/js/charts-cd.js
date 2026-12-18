@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of twenty-four charts of the game Row the Endings (window.CD_ROW_CHARTS).
+ * Case Detective: its own copy of forty charts of the game Row the Endings (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
  * "Every verb" scripts and draws these charts in the Notebook, each in its chapter's Notebook and in the later
@@ -12,7 +12,13 @@
  * future and orders. (2.14) Twenty-four: chapter 11's ego and tū (a column for each word: ego and tū, then nōs and
  * vōs), is, ea, id and īdem, eadem, idem (drawn as hic is). Some of their cells have a second form (alts:
  * nostrī beside nostrum, iī beside eī, īsdem beside eīsdem), the first in the game's charts: the Notebook shows it
- * under the form.
+ * under the form. (2.15) Thirty-two: chapter 12's perfect, pluperfect and future perfect of laudō, moneō, agō,
+ * audiō, capiō, sum and possum (a column for each tense, as sum's present, imperfect and future; "they" of the perfect
+ * has its second form, laudāvēre under laudāvērunt) and a synopsis of laudō, agō and audiō (a column for each verb, a
+ * row for each of the six tenses). (2.16) Thirty-six: chapter 13's reflexive pronouns (a column for each person and
+ * no nominative row; sē has its second form, sēsē under sē), suus, sua, suum (drawn as magnus is), ipse, ipsa, ipsum
+ * and quisque, quidque. (2.17) Forty: chapter 14's i-stem nouns cīvis and urbs, mare and animal, nūbēs, pars and iūs
+ * (two i-stems beside one that is not), and vīs beside vir (a column for each noun).
  *
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file). { id, ch, kind: "verb" | "noun" | "pronoun", title, sub,
@@ -26,13 +32,20 @@
  * entries (2.7): the line under the title for the charts whose first block has a column for each tense (c06-sum,
  *   c06-possum): the verb's dictionary entry and meaning, as their Infinitive block has them; (2.9) c08-ago: agō's
  *   dictionary entry and its first meanings (Row's columns there say "I shall lead"; the game says "will"); (2.14)
- *   c11-ego-tu: its four words ego, nōs, tū, vōs with their meanings (its first block has ego and tū alone). Every
- *   other chart joins the entries and meanings of its first block's columns.
+ *   c11-ego-tu: its four words ego, nōs, tū, vōs with their meanings (its first block has ego and tū alone); (2.15)
+ *   chapter 12's seven verb charts: the first form of each tense with its meaning ("I will have praised"); (2.16)
+ *   c13-reflexive: suī, sibi, sē, sē with their meanings (its columns are persons). Every other chart joins the
+ *   entries and meanings of its first block's columns.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
  *   those of chapter 10's four: they teach audīs against capis, audit against audiet, and the short orders. (2.14)
  *   So are those of chapter 11's three: they teach meī against meus, eius for the owner, and m to n before -dem.
+ *   (2.15) So are those of chapter 12's eight: they teach the stem of the third part, agit against ēgit, and where
+ *   each tense of a synopsis comes from. (2.16) So are those of chapter 13's four: they teach sē for every gender
+ *   and number, suus against eius, ipse that only stresses, and the -que that stays on every form. (2.17) So are
+ *   those of chapter 14's four: they teach -ium, the neuters' -ī, -ia, -ium, the two tests for an i-stem, and vīs
+ *   against vir.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -60,7 +73,23 @@ window.CD_ROW_CHARTS = {
   "c10-imperative",
   "c11-ego-tu",
   "c11-is-ea-id",
-  "c11-idem"
+  "c11-idem",
+  "c12-laudo",
+  "c12-moneo",
+  "c12-ago",
+  "c12-audio",
+  "c12-capio",
+  "c12-sum",
+  "c12-possum",
+  "c12-synopsis",
+  "c13-reflexive",
+  "c13-suus",
+  "c13-ipse",
+  "c13-quisque",
+  "c14-civis-urbs",
+  "c14-mare-animal",
+  "c14-nubes-pars-ius",
+  "c14-vis-vir"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -86,7 +115,23 @@ window.CD_ROW_CHARTS = {
   "c10-imperative": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: orders and the infinitive",
   "c11-ego-tu": "<i>ego</i> and <i>tū</i>",
   "c11-is-ea-id": "<i>is, ea, id</i>",
-  "c11-idem": "<i>īdem, eadem, idem</i>"
+  "c11-idem": "<i>īdem, eadem, idem</i>",
+  "c12-laudo": "<i>laudō</i>: perfect, pluperfect, future perfect",
+  "c12-moneo": "<i>moneō</i>: perfect, pluperfect, future perfect",
+  "c12-ago": "<i>agō</i>: perfect, pluperfect, future perfect",
+  "c12-audio": "<i>audiō</i>: perfect, pluperfect, future perfect",
+  "c12-capio": "<i>capiō</i>: perfect, pluperfect, future perfect",
+  "c12-sum": "<i>sum</i>: perfect, pluperfect, future perfect",
+  "c12-possum": "<i>possum</i>: perfect, pluperfect, future perfect",
+  "c12-synopsis": "A synopsis: <i>laudō</i>, <i>agō</i>, <i>audiō</i>",
+  "c13-reflexive": "Reflexive pronouns: <i>mē</i>, <i>tē</i>, <i>sē</i>",
+  "c13-suus": "<i>suus, sua, suum</i>",
+  "c13-ipse": "<i>ipse, ipsa, ipsum</i>",
+  "c13-quisque": "<i>quisque, quidque</i>",
+  "c14-civis-urbs": "<i>cīvis</i> and <i>urbs</i>",
+  "c14-mare-animal": "<i>mare</i> and <i>animal</i>",
+  "c14-nubes-pars-ius": "<i>nūbēs</i>, <i>pars</i> and <i>iūs</i>",
+  "c14-vis-vir": "<i>vīs</i> and <i>vir</i>"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -112,7 +157,23 @@ window.CD_ROW_CHARTS = {
   "c10-imperative": "The orders and the infinitive of the three verbs",
   "c11-ego-tu": "I and we, you (sg.) and you (pl.)",
   "c11-is-ea-id": "He, she, it, they; before a noun, this or that",
-  "c11-idem": "The same: <i>is, ea, id</i> with <b>-dem</b>"
+  "c11-idem": "The same: <i>is, ea, id</i> with <b>-dem</b>",
+  "c12-laudo": "The third part, <i>laudāvī</i>, without <b>-ī</b>: the stem <b>laudāv-</b>",
+  "c12-moneo": "The third part, <i>monuī</i>, without <b>-ī</b>: the stem <b>monu-</b>",
+  "c12-ago": "The third part, <i>ēgī</i>, without <b>-ī</b>: the stem <b>ēg-</b>",
+  "c12-audio": "The third part, <i>audīvī</i>, without <b>-ī</b>: the stem <b>audīv-</b>",
+  "c12-capio": "The third part, <i>cēpī</i>, without <b>-ī</b>: the stem <b>cēp-</b>",
+  "c12-sum": "The third part, <i>fuī</i>, without <b>-ī</b>: the stem <b>fu-</b>",
+  "c12-possum": "The third part, <i>potuī</i>, without <b>-ī</b>: the stem <b>potu-</b>",
+  "c12-synopsis": "He, she, it through all six tenses",
+  "c13-reflexive": "When they point back to the subject (“I praise myself”), they are never the subject",
+  "c13-suus": "His own, her own, their own: it points back to the subject and goes like <i>magnus</i>",
+  "c13-ipse": "Himself, herself, itself; the very: it stresses a word",
+  "c13-quisque": "Each one, each thing",
+  "c14-civis-urbs": "I-stems: like <i>rēx</i>, but <b>-ium</b>",
+  "c14-mare-animal": "Neuter i-stems: <b>-ī</b>, <b>-ia</b>, <b>-ium</b>",
+  "c14-nubes-pars-ius": "I-stem or not? The entry tells",
+  "c14-vis-vir": "Force and man: two words not to mix up"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -138,13 +199,37 @@ window.CD_ROW_CHARTS = {
   "c10-imperative": "Short orders: <i>dīc</i>, <i>dūc</i>, <i>fac</i>. Their plurals are regular: <i>dīcite</i>, <i>dūcite</i>, <i>facite</i>.",
   "c11-ego-tu": "The genitives <i>meī</i>, <i>tuī</i>, <i>nostrī</i>, <i>nostrum</i>, <i>vestrī</i>, <i>vestrum</i> are not used for owning: my, your, our are <i>meus</i>, <i>tuus</i>, <i>noster</i>, <i>vester</i>. With <i>cum</i>: <i>mēcum</i>, <i>tēcum</i>, <i>nōbīscum</i>, <i>vōbīscum</i>.",
   "c11-is-ea-id": "<i>Eius</i> is his, her and its; <i>eōrum</i> and <i>eārum</i> are their. They follow the owner, never the thing owned: <i>fīlia eius</i>, his daughter or her daughter.",
-  "c11-idem": "Before <b>-dem</b>, m becomes n: <i>eundem</i>, <i>eandem</i>, <i>eōrundem</i>, <i>eārundem</i>. <i>Īdem</i> with a long ī is masculine; <i>idem</i> is neuter."
+  "c11-idem": "Before <b>-dem</b>, m becomes n: <i>eundem</i>, <i>eandem</i>, <i>eōrundem</i>, <i>eārundem</i>. <i>Īdem</i> with a long ī is masculine; <i>idem</i> is neuter.",
+  "c12-laudo": "Perfect: <b>-ī, -istī, -it, -imus, -istis, -ērunt</b>. Pluperfect: add <i>eram, erās, erat</i> to the stem. Future perfect: add <i>erō, eris, erit</i>, but “they” is <b>-erint</b>.",
+  "c12-moneo": "The endings are <i>laudāvī</i>’s. Only the stem is new: <b>monu-</b>.",
+  "c12-ago": "<i>Agit</i> drives, <i>ēgit</i> drove: both end in <b>-it</b>, so the stem tells: <b>ag-</b> or <b>ēg-</b>.",
+  "c12-audio": "<i>Audit</i> hears, <i>audīvit</i> heard: the stem <b>audīv-</b> has a <b>v</b>, as <b>laudāv-</b> does.",
+  "c12-capio": "<i>Capit</i> takes, <i>cēpit</i> took: the stem <b>cēp-</b> has a long <b>ē</b> and no <b>i</b> (<i>capiunt</i>, but <i>cēpērunt</i>).",
+  "c12-sum": "In these three tenses <i>sum</i> is regular: the stem <b>fu-</b> and <i>laudāvī</i>’s endings. <i>Fuit</i>, he / she / it has been; <i>fuerat</i>, he / she / it had been.",
+  "c12-possum": "The stem is <b>potu-</b>. <i>Potuit</i>, he / she / it has been able; <i>potuerat</i>, he / she / it had been able.",
+  "c12-synopsis": "The first three rows come from the second part (<i>laudāre, agere, audīre</i>), the last three from the third (<i>laudāvī, ēgī, audīvī</i>).",
+  "c13-reflexive": "<i>Mē, tē, nōs, vōs</i> point back only when the subject is the same person: <i>mē laudō</i>, I praise myself. <i>Sē, sibi</i> serve he, she, it and they: <i>sē laudant</i>. With <i>cum</i>: <i>sēcum</i>.",
+  "c13-suus": "<i>Suus</i> agrees with the thing owned: <i>puella patrem suum amat</i>, the girl loves her own father. Another person’s is <i>eius</i>: <i>puella patrem eius amat</i>, the girl loves his father.",
+  "c13-ipse": "Like <i>ille</i> (<i>ipsīus</i>, <i>ipsī</i>), but the neuter is <i>ipsum</i>. It agrees with the word it stresses: <i>rēx ipse sē laudat</i>, the king himself praises himself. Here <i>sē</i> is the object.",
+  "c13-quisque": "The <b>-que</b> stays on every form: <i>cuiusque</i>, <i>cuique</i>. <i>Rēx cuique dōnum dat</i>, the king gives a gift to each one.",
+  "c14-civis-urbs": "Masculine and feminine i-stems differ from <i>rēx</i> in one place: <i>cīvium</i>, <i>urbium</i>. The ablative keeps <b>-e</b>: <i>cum cīve</i>, <i>in urbe</i>. <i>Cīvī</i> is the dative.",
+  "c14-mare-animal": "Neuters in <b>-e</b>, <b>-al</b>, <b>-ar</b> show the i in three places: <i>in marī</i>, on the sea; <i>maria</i>, seas; <i>animālium</i>, of the animals. Subject and object forms are alike.",
+  "c14-nubes-pars-ius": "Same number of syllables and <b>-is</b> or <b>-ēs</b> (<i>nūbēs, nūbis</i>): <i>nūbium</i>. One syllable and two consonants before <b>-is</b> (<i>pars, partis</i>): <i>partium</i>. One consonant (<i>iūs, iūris</i>): <i>iūrum</i>.",
+  "c14-vis-vir": "<i>Vīs</i>, force: <i>vim</i>, <i>vī</i>. Its plural <i>vīrēs</i>, with a long <b>ī</b>, means strength. <i>Virī</i>, men or of the man: <i>vīrēs virōrum</i>, the strength of the men."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
   "c06-possum": "<i>possum, posse, potuī</i>, be able, can",
   "c08-ago": "<i>agō, agere, ēgī, āctum</i>, drive, lead, do, act",
-  "c11-ego-tu": "<i>ego, meī</i>, I; <i>nōs</i>, we; <i>tū, tuī</i>, you (sg.); <i>vōs</i>, you (pl.)"
+  "c11-ego-tu": "<i>ego, meī</i>, I; <i>nōs</i>, we; <i>tū, tuī</i>, you (sg.); <i>vōs</i>, you (pl.)",
+  "c12-laudo": "<i>laudāvī</i>, I praised, I have praised; <i>laudāveram</i>, I had praised; <i>laudāverō</i>, I will have praised",
+  "c12-moneo": "<i>monuī</i>, I warned, I have warned; <i>monueram</i>, I had warned; <i>monuerō</i>, I will have warned",
+  "c12-ago": "<i>ēgī</i>, I drove, I have driven; <i>ēgeram</i>, I had driven; <i>ēgerō</i>, I will have driven",
+  "c12-audio": "<i>audīvī</i>, I heard, I have heard; <i>audīveram</i>, I had heard; <i>audīverō</i>, I will have heard",
+  "c12-capio": "<i>cēpī</i>, I took, I have taken; <i>cēperam</i>, I had taken; <i>cēperō</i>, I will have taken",
+  "c12-sum": "<i>fuī</i>, I was, I have been; <i>fueram</i>, I had been; <i>fuerō</i>, I will have been",
+  "c12-possum": "<i>potuī</i>, I could, I have been able; <i>potueram</i>, I had been able; <i>potuerō</i>, I will have been able",
+  "c13-reflexive": "<i>suī, sibi, sē, sē</i>: himself, herself, itself, themselves"
  },
  "charts": [
   {
@@ -5764,6 +5849,3457 @@ window.CD_ROW_CHARTS = {
     }
    ],
    "note": "Before -dem, m becomes n: eundem, eandem, eōrundem, eārundem. Mind the long marks: īdem is masculine, idem neuter."
+  },
+  {
+   "id": "c12-laudo",
+   "ch": 12,
+   "kind": "verb",
+   "title": "laudō: the perfect system",
+   "sub": "laudō, laudāre, laudāvī, laudātum: perfect, pluperfect, future perfect",
+   "blocks": [
+    {
+     "label": "Active",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "laudāvī",
+       "gloss": "I praised, have praised"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "laudāveram",
+       "gloss": "I had praised"
+      },
+      {
+       "w": "future perfect",
+       "entry": "laudāverō",
+       "gloss": "I shall have praised"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "laudāvī",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "ī"
+        },
+        {
+        "f": "laudāveram",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "eram"
+        },
+        {
+        "f": "laudāverō",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "laudāvistī",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "istī"
+        },
+        {
+        "f": "laudāverās",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "erās"
+        },
+        {
+        "f": "laudāveris",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "laudāvit",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "it"
+        },
+        {
+        "f": "laudāverat",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "erat"
+        },
+        {
+        "f": "laudāverit",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "laudāvimus",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "imus"
+        },
+        {
+        "f": "laudāverāmus",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "erāmus"
+        },
+        {
+        "f": "laudāverimus",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "erimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "laudāvistis",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "istis"
+        },
+        {
+        "f": "laudāverātis",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "erātis"
+        },
+        {
+        "f": "laudāveritis",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "eritis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "laudāvērunt",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "ērunt",
+        "alts": [
+        "laudāvēre"
+        ]
+        },
+        {
+        "f": "laudāverant",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "erant"
+        },
+        {
+        "f": "laudāverint",
+        "src": "ref",
+        "s": "laudāv",
+        "e": "erint"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Stem: the 3rd principal part without -ī (laudāvī, laudāv-). Pluperfect: + eram, erās; future perfect: + erō, eris, but -erint."
+  },
+  {
+   "id": "c12-moneo",
+   "ch": 12,
+   "kind": "verb",
+   "title": "moneō: the perfect system",
+   "sub": "moneō, monēre, monuī, monitum: perfect, pluperfect, future perfect",
+   "blocks": [
+    {
+     "label": "Active",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "monuī",
+       "gloss": "I warned, have warned"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "monueram",
+       "gloss": "I had warned"
+      },
+      {
+       "w": "future perfect",
+       "entry": "monuerō",
+       "gloss": "I shall have warned"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "monuī",
+        "src": "ref",
+        "s": "monu",
+        "e": "ī"
+        },
+        {
+        "f": "monueram",
+        "src": "ref",
+        "s": "monu",
+        "e": "eram"
+        },
+        {
+        "f": "monuerō",
+        "src": "ref",
+        "s": "monu",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "monuistī",
+        "src": "ref",
+        "s": "monu",
+        "e": "istī"
+        },
+        {
+        "f": "monuerās",
+        "src": "ref",
+        "s": "monu",
+        "e": "erās"
+        },
+        {
+        "f": "monueris",
+        "src": "ref",
+        "s": "monu",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "monuit",
+        "src": "ref",
+        "s": "monu",
+        "e": "it"
+        },
+        {
+        "f": "monuerat",
+        "src": "ref",
+        "s": "monu",
+        "e": "erat"
+        },
+        {
+        "f": "monuerit",
+        "src": "ref",
+        "s": "monu",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "monuimus",
+        "src": "ref",
+        "s": "monu",
+        "e": "imus"
+        },
+        {
+        "f": "monuerāmus",
+        "src": "ref",
+        "s": "monu",
+        "e": "erāmus"
+        },
+        {
+        "f": "monuerimus",
+        "src": "ref",
+        "s": "monu",
+        "e": "erimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "monuistis",
+        "src": "ref",
+        "s": "monu",
+        "e": "istis"
+        },
+        {
+        "f": "monuerātis",
+        "src": "ref",
+        "s": "monu",
+        "e": "erātis"
+        },
+        {
+        "f": "monueritis",
+        "src": "ref",
+        "s": "monu",
+        "e": "eritis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "monuērunt",
+        "src": "ref",
+        "s": "monu",
+        "e": "ērunt",
+        "alts": [
+        "monuēre"
+        ]
+        },
+        {
+        "f": "monuerant",
+        "src": "ref",
+        "s": "monu",
+        "e": "erant"
+        },
+        {
+        "f": "monuerint",
+        "src": "ref",
+        "s": "monu",
+        "e": "erint"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "monuī gives the stem monu-: the u belongs to the stem. monuistī, monueram, monuerō."
+  },
+  {
+   "id": "c12-ago",
+   "ch": 12,
+   "kind": "verb",
+   "title": "agō: the perfect system",
+   "sub": "agō, agere, ēgī, āctum: perfect, pluperfect, future perfect",
+   "blocks": [
+    {
+     "label": "Active",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "ēgī",
+       "gloss": "I led, have led"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "ēgeram",
+       "gloss": "I had led"
+      },
+      {
+       "w": "future perfect",
+       "entry": "ēgerō",
+       "gloss": "I shall have led"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "ēgī",
+        "src": "ref",
+        "s": "ēg",
+        "e": "ī"
+        },
+        {
+        "f": "ēgeram",
+        "src": "ref",
+        "s": "ēg",
+        "e": "eram"
+        },
+        {
+        "f": "ēgerō",
+        "src": "ref",
+        "s": "ēg",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "ēgistī",
+        "src": "ref",
+        "s": "ēg",
+        "e": "istī"
+        },
+        {
+        "f": "ēgerās",
+        "src": "ref",
+        "s": "ēg",
+        "e": "erās"
+        },
+        {
+        "f": "ēgeris",
+        "src": "ref",
+        "s": "ēg",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "ēgit",
+        "src": "ref",
+        "s": "ēg",
+        "e": "it"
+        },
+        {
+        "f": "ēgerat",
+        "src": "ref",
+        "s": "ēg",
+        "e": "erat"
+        },
+        {
+        "f": "ēgerit",
+        "src": "ref",
+        "s": "ēg",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "ēgimus",
+        "src": "ref",
+        "s": "ēg",
+        "e": "imus"
+        },
+        {
+        "f": "ēgerāmus",
+        "src": "ref",
+        "s": "ēg",
+        "e": "erāmus"
+        },
+        {
+        "f": "ēgerimus",
+        "src": "ref",
+        "s": "ēg",
+        "e": "erimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "ēgistis",
+        "src": "ref",
+        "s": "ēg",
+        "e": "istis"
+        },
+        {
+        "f": "ēgerātis",
+        "src": "ref",
+        "s": "ēg",
+        "e": "erātis"
+        },
+        {
+        "f": "ēgeritis",
+        "src": "ref",
+        "s": "ēg",
+        "e": "eritis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "ēgērunt",
+        "src": "ref",
+        "s": "ēg",
+        "e": "ērunt",
+        "alts": [
+        "ēgēre"
+        ]
+        },
+        {
+        "f": "ēgerant",
+        "src": "ref",
+        "s": "ēg",
+        "e": "erant"
+        },
+        {
+        "f": "ēgerint",
+        "src": "ref",
+        "s": "ēg",
+        "e": "erint"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "agō's perfect stem is ēg- (ēgī). Learn the 3rd principal part; the endings are the same as laudō's."
+  },
+  {
+   "id": "c12-audio",
+   "ch": 12,
+   "kind": "verb",
+   "title": "audiō: the perfect system",
+   "sub": "audiō, audīre, audīvī, audītum: perfect, pluperfect, future perfect",
+   "blocks": [
+    {
+     "label": "Active",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "audīvī",
+       "gloss": "I heard, have heard"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "audīveram",
+       "gloss": "I had heard"
+      },
+      {
+       "w": "future perfect",
+       "entry": "audīverō",
+       "gloss": "I shall have heard"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "audīvī",
+        "src": "ref",
+        "s": "audīv",
+        "e": "ī"
+        },
+        {
+        "f": "audīveram",
+        "src": "ref",
+        "s": "audīv",
+        "e": "eram"
+        },
+        {
+        "f": "audīverō",
+        "src": "ref",
+        "s": "audīv",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "audīvistī",
+        "src": "ref",
+        "s": "audīv",
+        "e": "istī"
+        },
+        {
+        "f": "audīverās",
+        "src": "ref",
+        "s": "audīv",
+        "e": "erās"
+        },
+        {
+        "f": "audīveris",
+        "src": "ref",
+        "s": "audīv",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "audīvit",
+        "src": "ref",
+        "s": "audīv",
+        "e": "it"
+        },
+        {
+        "f": "audīverat",
+        "src": "ref",
+        "s": "audīv",
+        "e": "erat"
+        },
+        {
+        "f": "audīverit",
+        "src": "ref",
+        "s": "audīv",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "audīvimus",
+        "src": "ref",
+        "s": "audīv",
+        "e": "imus"
+        },
+        {
+        "f": "audīverāmus",
+        "src": "ref",
+        "s": "audīv",
+        "e": "erāmus"
+        },
+        {
+        "f": "audīverimus",
+        "src": "ref",
+        "s": "audīv",
+        "e": "erimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "audīvistis",
+        "src": "ref",
+        "s": "audīv",
+        "e": "istis"
+        },
+        {
+        "f": "audīverātis",
+        "src": "ref",
+        "s": "audīv",
+        "e": "erātis"
+        },
+        {
+        "f": "audīveritis",
+        "src": "ref",
+        "s": "audīv",
+        "e": "eritis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "audīvērunt",
+        "src": "ref",
+        "s": "audīv",
+        "e": "ērunt",
+        "alts": [
+        "audīvēre"
+        ]
+        },
+        {
+        "f": "audīverant",
+        "src": "ref",
+        "s": "audīv",
+        "e": "erant"
+        },
+        {
+        "f": "audīverint",
+        "src": "ref",
+        "s": "audīv",
+        "e": "erint"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "audīvī gives the stem audīv-, with its long ī: audīvistī, audīveram, audīverō."
+  },
+  {
+   "id": "c12-capio",
+   "ch": 12,
+   "kind": "verb",
+   "title": "capiō: the perfect system",
+   "sub": "capiō, capere, cēpī, captum: perfect, pluperfect, future perfect",
+   "blocks": [
+    {
+     "label": "Active",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "cēpī",
+       "gloss": "I took, have taken"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "cēperam",
+       "gloss": "I had taken"
+      },
+      {
+       "w": "future perfect",
+       "entry": "cēperō",
+       "gloss": "I shall have taken"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "cēpī",
+        "src": "ref",
+        "s": "cēp",
+        "e": "ī"
+        },
+        {
+        "f": "cēperam",
+        "src": "ref",
+        "s": "cēp",
+        "e": "eram"
+        },
+        {
+        "f": "cēperō",
+        "src": "ref",
+        "s": "cēp",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "cēpistī",
+        "src": "ref",
+        "s": "cēp",
+        "e": "istī"
+        },
+        {
+        "f": "cēperās",
+        "src": "ref",
+        "s": "cēp",
+        "e": "erās"
+        },
+        {
+        "f": "cēperis",
+        "src": "ref",
+        "s": "cēp",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "cēpit",
+        "src": "ref",
+        "s": "cēp",
+        "e": "it"
+        },
+        {
+        "f": "cēperat",
+        "src": "ref",
+        "s": "cēp",
+        "e": "erat"
+        },
+        {
+        "f": "cēperit",
+        "src": "ref",
+        "s": "cēp",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "cēpimus",
+        "src": "ref",
+        "s": "cēp",
+        "e": "imus"
+        },
+        {
+        "f": "cēperāmus",
+        "src": "ref",
+        "s": "cēp",
+        "e": "erāmus"
+        },
+        {
+        "f": "cēperimus",
+        "src": "ref",
+        "s": "cēp",
+        "e": "erimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "cēpistis",
+        "src": "ref",
+        "s": "cēp",
+        "e": "istis"
+        },
+        {
+        "f": "cēperātis",
+        "src": "ref",
+        "s": "cēp",
+        "e": "erātis"
+        },
+        {
+        "f": "cēperitis",
+        "src": "ref",
+        "s": "cēp",
+        "e": "eritis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "cēpērunt",
+        "src": "ref",
+        "s": "cēp",
+        "e": "ērunt",
+        "alts": [
+        "cēpēre"
+        ]
+        },
+        {
+        "f": "cēperant",
+        "src": "ref",
+        "s": "cēp",
+        "e": "erant"
+        },
+        {
+        "f": "cēperint",
+        "src": "ref",
+        "s": "cēp",
+        "e": "erint"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "capiō's perfect stem is cēp- (cēpī): the i is gone and the a becomes ē. cēpit, he took; cēperat, he had taken."
+  },
+  {
+   "id": "c12-sum",
+   "ch": 12,
+   "kind": "verb",
+   "title": "sum: the perfect system",
+   "sub": "sum, esse, fuī, futūrum: perfect, pluperfect, future perfect",
+   "blocks": [
+    {
+     "label": "Active",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "fuī",
+       "gloss": "I was, have been"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "fueram",
+       "gloss": "I had been"
+      },
+      {
+       "w": "future perfect",
+       "entry": "fuerō",
+       "gloss": "I shall have been"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "fuī",
+        "src": "ref",
+        "s": "fu",
+        "e": "ī"
+        },
+        {
+        "f": "fueram",
+        "src": "pattern",
+        "s": "fu",
+        "e": "eram"
+        },
+        {
+        "f": "fuerō",
+        "src": "pattern",
+        "s": "fu",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "fuistī",
+        "src": "ref",
+        "s": "fu",
+        "e": "istī"
+        },
+        {
+        "f": "fuerās",
+        "src": "pattern",
+        "s": "fu",
+        "e": "erās"
+        },
+        {
+        "f": "fueris",
+        "src": "pattern",
+        "s": "fu",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "fuit",
+        "src": "ref",
+        "s": "fu",
+        "e": "it"
+        },
+        {
+        "f": "fuerat",
+        "src": "pattern",
+        "s": "fu",
+        "e": "erat"
+        },
+        {
+        "f": "fuerit",
+        "src": "pattern",
+        "s": "fu",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "fuimus",
+        "src": "ref",
+        "s": "fu",
+        "e": "imus"
+        },
+        {
+        "f": "fuerāmus",
+        "src": "pattern",
+        "s": "fu",
+        "e": "erāmus"
+        },
+        {
+        "f": "fuerimus",
+        "src": "pattern",
+        "s": "fu",
+        "e": "erimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "fuistis",
+        "src": "ref",
+        "s": "fu",
+        "e": "istis"
+        },
+        {
+        "f": "fuerātis",
+        "src": "pattern",
+        "s": "fu",
+        "e": "erātis"
+        },
+        {
+        "f": "fueritis",
+        "src": "pattern",
+        "s": "fu",
+        "e": "eritis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "fuērunt",
+        "src": "ref",
+        "s": "fu",
+        "e": "ērunt",
+        "alts": [
+        "fuēre"
+        ]
+        },
+        {
+        "f": "fuerant",
+        "src": "pattern",
+        "s": "fu",
+        "e": "erant"
+        },
+        {
+        "f": "fuerint",
+        "src": "pattern",
+        "s": "fu",
+        "e": "erint"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "sum is regular in the perfect system: the stem fu- with the same endings. fuerat, he had been."
+  },
+  {
+   "id": "c12-possum",
+   "ch": 12,
+   "kind": "verb",
+   "title": "possum: the perfect system",
+   "sub": "possum, posse, potuī: perfect, pluperfect, future perfect",
+   "blocks": [
+    {
+     "label": "Active",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "potuī",
+       "gloss": "I was able, could"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "potueram",
+       "gloss": "I had been able"
+      },
+      {
+       "w": "future perfect",
+       "entry": "potuerō",
+       "gloss": "I shall have been able"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "potuī",
+        "src": "ref",
+        "s": "potu",
+        "e": "ī"
+        },
+        {
+        "f": "potueram",
+        "src": "pattern",
+        "s": "potu",
+        "e": "eram"
+        },
+        {
+        "f": "potuerō",
+        "src": "pattern",
+        "s": "potu",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "potuistī",
+        "src": "ref",
+        "s": "potu",
+        "e": "istī"
+        },
+        {
+        "f": "potuerās",
+        "src": "pattern",
+        "s": "potu",
+        "e": "erās"
+        },
+        {
+        "f": "potueris",
+        "src": "pattern",
+        "s": "potu",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "potuit",
+        "src": "ref",
+        "s": "potu",
+        "e": "it"
+        },
+        {
+        "f": "potuerat",
+        "src": "pattern",
+        "s": "potu",
+        "e": "erat"
+        },
+        {
+        "f": "potuerit",
+        "src": "pattern",
+        "s": "potu",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "potuimus",
+        "src": "ref",
+        "s": "potu",
+        "e": "imus"
+        },
+        {
+        "f": "potuerāmus",
+        "src": "pattern",
+        "s": "potu",
+        "e": "erāmus"
+        },
+        {
+        "f": "potuerimus",
+        "src": "pattern",
+        "s": "potu",
+        "e": "erimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "potuistis",
+        "src": "ref",
+        "s": "potu",
+        "e": "istis"
+        },
+        {
+        "f": "potuerātis",
+        "src": "pattern",
+        "s": "potu",
+        "e": "erātis"
+        },
+        {
+        "f": "potueritis",
+        "src": "pattern",
+        "s": "potu",
+        "e": "eritis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "potuērunt",
+        "src": "ref",
+        "s": "potu",
+        "e": "ērunt",
+        "alts": [
+        "potuēre"
+        ]
+        },
+        {
+        "f": "potuerant",
+        "src": "pattern",
+        "s": "potu",
+        "e": "erant"
+        },
+        {
+        "f": "potuerint",
+        "src": "pattern",
+        "s": "potu",
+        "e": "erint"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "possum's perfect stem is potu- (potuī), with the same endings: potuit, he could; potuerat, he had been able."
+  },
+  {
+   "id": "c12-synopsis",
+   "ch": 12,
+   "kind": "verb",
+   "title": "A synopsis: laudō, agō, audiō",
+   "sub": "One person, the 3rd singular, through all six tenses",
+   "blocks": [
+    {
+     "label": "Third person singular",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      }
+     ],
+     "rows": [
+      {
+       "k": "pres",
+       "label": "Pres.",
+       "name": "present",
+       "cells": [
+        {
+        "f": "laudat",
+        "src": "ref",
+        "s": "",
+        "e": "laudat"
+        },
+        {
+        "f": "agit",
+        "src": "ref",
+        "s": "",
+        "e": "agit"
+        },
+        {
+        "f": "audit",
+        "src": "ref",
+        "s": "",
+        "e": "audit"
+        }
+       ]
+      },
+      {
+       "k": "fut",
+       "label": "Fut.",
+       "name": "future",
+       "cells": [
+        {
+        "f": "laudābit",
+        "src": "ref",
+        "s": "",
+        "e": "laudābit"
+        },
+        {
+        "f": "aget",
+        "src": "ref",
+        "s": "",
+        "e": "aget"
+        },
+        {
+        "f": "audiet",
+        "src": "ref",
+        "s": "",
+        "e": "audiet"
+        }
+       ]
+      },
+      {
+       "k": "impf",
+       "label": "Impf.",
+       "name": "imperfect",
+       "cells": [
+        {
+        "f": "laudābat",
+        "src": "ref",
+        "s": "",
+        "e": "laudābat"
+        },
+        {
+        "f": "agēbat",
+        "src": "ref",
+        "s": "",
+        "e": "agēbat"
+        },
+        {
+        "f": "audiēbat",
+        "src": "ref",
+        "s": "",
+        "e": "audiēbat"
+        }
+       ]
+      },
+      {
+       "k": "perf",
+       "label": "Perf.",
+       "name": "perfect",
+       "cells": [
+        {
+        "f": "laudāvit",
+        "src": "ref",
+        "s": "",
+        "e": "laudāvit"
+        },
+        {
+        "f": "ēgit",
+        "src": "ref",
+        "s": "",
+        "e": "ēgit"
+        },
+        {
+        "f": "audīvit",
+        "src": "ref",
+        "s": "",
+        "e": "audīvit"
+        }
+       ]
+      },
+      {
+       "k": "fpf",
+       "label": "F. perf.",
+       "name": "future perfect",
+       "cells": [
+        {
+        "f": "laudāverit",
+        "src": "ref",
+        "s": "",
+        "e": "laudāverit"
+        },
+        {
+        "f": "ēgerit",
+        "src": "ref",
+        "s": "",
+        "e": "ēgerit"
+        },
+        {
+        "f": "audīverit",
+        "src": "ref",
+        "s": "",
+        "e": "audīverit"
+        }
+       ]
+      },
+      {
+       "k": "plpf",
+       "label": "Plupf.",
+       "name": "pluperfect",
+       "cells": [
+        {
+        "f": "laudāverat",
+        "src": "ref",
+        "s": "",
+        "e": "laudāverat"
+        },
+        {
+        "f": "ēgerat",
+        "src": "ref",
+        "s": "",
+        "e": "ēgerat"
+        },
+        {
+        "f": "audīverat",
+        "src": "ref",
+        "s": "",
+        "e": "audīverat"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The present system comes from the 2nd principal part (laudāre), the perfect system from the 3rd (laudāvī)."
+  },
+  {
+   "id": "c13-reflexive",
+   "ch": 13,
+   "kind": "pronoun",
+   "title": "Reflexive pronouns",
+   "sub": "They point back to the subject: myself, yourself, himself. No nominative",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "1st person",
+       "entry": "meī; nostrī",
+       "gloss": "myself; ourselves"
+      },
+      {
+       "w": "2nd person",
+       "entry": "tuī; vestrī",
+       "gloss": "yourself; yourselves"
+      },
+      {
+       "w": "3rd person",
+       "entry": "suī",
+       "gloss": "himself, herself, itself; themselves"
+      }
+     ],
+     "rows": [
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "meī",
+        "src": "ref",
+        "s": "",
+        "e": "meī"
+        },
+        {
+        "f": "tuī",
+        "src": "ref",
+        "s": "",
+        "e": "tuī"
+        },
+        {
+        "f": "suī",
+        "src": "ref",
+        "s": "",
+        "e": "suī"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "mihi",
+        "src": "ref",
+        "s": "",
+        "e": "mihi"
+        },
+        {
+        "f": "tibi",
+        "src": "ref",
+        "s": "",
+        "e": "tibi"
+        },
+        {
+        "f": "sibi",
+        "src": "ref",
+        "s": "",
+        "e": "sibi"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "mē",
+        "src": "ref",
+        "s": "",
+        "e": "mē"
+        },
+        {
+        "f": "tē",
+        "src": "ref",
+        "s": "",
+        "e": "tē"
+        },
+        {
+        "f": "sē",
+        "src": "ref",
+        "s": "",
+        "e": "sē",
+        "alts": [
+        "sēsē"
+        ]
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "mē",
+        "src": "ref",
+        "s": "",
+        "e": "mē"
+        },
+        {
+        "f": "tē",
+        "src": "ref",
+        "s": "",
+        "e": "tē"
+        },
+        {
+        "f": "sē",
+        "src": "ref",
+        "s": "",
+        "e": "sē",
+        "alts": [
+        "sēsē"
+        ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "1st person",
+       "entry": "meī; nostrī",
+       "gloss": "myself; ourselves"
+      },
+      {
+       "w": "2nd person",
+       "entry": "tuī; vestrī",
+       "gloss": "yourself; yourselves"
+      },
+      {
+       "w": "3rd person",
+       "entry": "suī",
+       "gloss": "himself, herself, itself; themselves"
+      }
+     ],
+     "rows": [
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "nostrī",
+        "src": "ref",
+        "s": "",
+        "e": "nostrī"
+        },
+        {
+        "f": "vestrī",
+        "src": "ref",
+        "s": "",
+        "e": "vestrī"
+        },
+        {
+        "f": "suī",
+        "src": "ref",
+        "s": "",
+        "e": "suī"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "nōbīs",
+        "src": "ref",
+        "s": "",
+        "e": "nōbīs"
+        },
+        {
+        "f": "vōbīs",
+        "src": "ref",
+        "s": "",
+        "e": "vōbīs"
+        },
+        {
+        "f": "sibi",
+        "src": "ref",
+        "s": "",
+        "e": "sibi"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "nōs",
+        "src": "ref",
+        "s": "",
+        "e": "nōs"
+        },
+        {
+        "f": "vōs",
+        "src": "ref",
+        "s": "",
+        "e": "vōs"
+        },
+        {
+        "f": "sē",
+        "src": "ref",
+        "s": "",
+        "e": "sē",
+        "alts": [
+        "sēsē"
+        ]
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "nōbīs",
+        "src": "ref",
+        "s": "",
+        "e": "nōbīs"
+        },
+        {
+        "f": "vōbīs",
+        "src": "ref",
+        "s": "",
+        "e": "vōbīs"
+        },
+        {
+        "f": "sē",
+        "src": "ref",
+        "s": "",
+        "e": "sē",
+        "alts": [
+        "sēsē"
+        ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "suī, sibi, sē serve every gender and both numbers: sē laudat, he praises himself; sē laudant, they praise themselves."
+  },
+  {
+   "id": "c13-suus",
+   "ch": 13,
+   "kind": "noun",
+   "title": "suus, sua, suum",
+   "sub": "The reflexive possessive: his own, her own, their own. It goes like magnus",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "suus",
+       "gloss": "his, her, its, their own"
+      },
+      {
+       "w": "F.",
+       "entry": "sua",
+       "gloss": "his, her, its, their own"
+      },
+      {
+       "w": "N.",
+       "entry": "suum",
+       "gloss": "his, her, its, their own"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "suus",
+        "src": "pattern",
+        "s": "su",
+        "e": "us"
+        },
+        {
+        "f": "sua",
+        "src": "pattern",
+        "s": "su",
+        "e": "a"
+        },
+        {
+        "f": "suum",
+        "src": "pattern",
+        "s": "su",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "suī",
+        "src": "pattern",
+        "s": "su",
+        "e": "ī"
+        },
+        {
+        "f": "suae",
+        "src": "pattern",
+        "s": "su",
+        "e": "ae"
+        },
+        {
+        "f": "suī",
+        "src": "pattern",
+        "s": "su",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "suō",
+        "src": "pattern",
+        "s": "su",
+        "e": "ō"
+        },
+        {
+        "f": "suae",
+        "src": "pattern",
+        "s": "su",
+        "e": "ae"
+        },
+        {
+        "f": "suō",
+        "src": "pattern",
+        "s": "su",
+        "e": "ō"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "suum",
+        "src": "pattern",
+        "s": "su",
+        "e": "um"
+        },
+        {
+        "f": "suam",
+        "src": "pattern",
+        "s": "su",
+        "e": "am"
+        },
+        {
+        "f": "suum",
+        "src": "pattern",
+        "s": "su",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "suō",
+        "src": "pattern",
+        "s": "su",
+        "e": "ō"
+        },
+        {
+        "f": "suā",
+        "src": "pattern",
+        "s": "su",
+        "e": "ā"
+        },
+        {
+        "f": "suō",
+        "src": "pattern",
+        "s": "su",
+        "e": "ō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "suus",
+       "gloss": "his, her, its, their own"
+      },
+      {
+       "w": "F.",
+       "entry": "sua",
+       "gloss": "his, her, its, their own"
+      },
+      {
+       "w": "N.",
+       "entry": "suum",
+       "gloss": "his, her, its, their own"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "suī",
+        "src": "pattern",
+        "s": "su",
+        "e": "ī"
+        },
+        {
+        "f": "suae",
+        "src": "pattern",
+        "s": "su",
+        "e": "ae"
+        },
+        {
+        "f": "sua",
+        "src": "pattern",
+        "s": "su",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "suōrum",
+        "src": "pattern",
+        "s": "su",
+        "e": "ōrum"
+        },
+        {
+        "f": "suārum",
+        "src": "pattern",
+        "s": "su",
+        "e": "ārum"
+        },
+        {
+        "f": "suōrum",
+        "src": "pattern",
+        "s": "su",
+        "e": "ōrum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "suīs",
+        "src": "pattern",
+        "s": "su",
+        "e": "īs"
+        },
+        {
+        "f": "suīs",
+        "src": "pattern",
+        "s": "su",
+        "e": "īs"
+        },
+        {
+        "f": "suīs",
+        "src": "pattern",
+        "s": "su",
+        "e": "īs"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "suōs",
+        "src": "pattern",
+        "s": "su",
+        "e": "ōs"
+        },
+        {
+        "f": "suās",
+        "src": "pattern",
+        "s": "su",
+        "e": "ās"
+        },
+        {
+        "f": "sua",
+        "src": "pattern",
+        "s": "su",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "suīs",
+        "src": "pattern",
+        "s": "su",
+        "e": "īs"
+        },
+        {
+        "f": "suīs",
+        "src": "pattern",
+        "s": "su",
+        "e": "īs"
+        },
+        {
+        "f": "suīs",
+        "src": "pattern",
+        "s": "su",
+        "e": "īs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "suus points back to the subject: amīcum suum laudat, he praises his own friend. Someone else's is eius: amīcum eius laudat."
+  },
+  {
+   "id": "c13-ipse",
+   "ch": 13,
+   "kind": "pronoun",
+   "title": "ipse, ipsa, ipsum",
+   "sub": "The intensive: myself, himself, itself; the very",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "ipse",
+       "gloss": "himself"
+      },
+      {
+       "w": "F.",
+       "entry": "ipsa",
+       "gloss": "herself"
+      },
+      {
+       "w": "N.",
+       "entry": "ipsum",
+       "gloss": "itself"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "ipse",
+        "src": "ref",
+        "s": "ips",
+        "e": "e"
+        },
+        {
+        "f": "ipsa",
+        "src": "ref",
+        "s": "ips",
+        "e": "a"
+        },
+        {
+        "f": "ipsum",
+        "src": "ref",
+        "s": "ips",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "ipsīus",
+        "src": "ref",
+        "s": "ips",
+        "e": "īus"
+        },
+        {
+        "f": "ipsīus",
+        "src": "ref",
+        "s": "ips",
+        "e": "īus"
+        },
+        {
+        "f": "ipsīus",
+        "src": "ref",
+        "s": "ips",
+        "e": "īus"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "ipsī",
+        "src": "ref",
+        "s": "ips",
+        "e": "ī"
+        },
+        {
+        "f": "ipsī",
+        "src": "ref",
+        "s": "ips",
+        "e": "ī"
+        },
+        {
+        "f": "ipsī",
+        "src": "ref",
+        "s": "ips",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "ipsum",
+        "src": "ref",
+        "s": "ips",
+        "e": "um"
+        },
+        {
+        "f": "ipsam",
+        "src": "ref",
+        "s": "ips",
+        "e": "am"
+        },
+        {
+        "f": "ipsum",
+        "src": "ref",
+        "s": "ips",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "ipsō",
+        "src": "ref",
+        "s": "ips",
+        "e": "ō"
+        },
+        {
+        "f": "ipsā",
+        "src": "ref",
+        "s": "ips",
+        "e": "ā"
+        },
+        {
+        "f": "ipsō",
+        "src": "ref",
+        "s": "ips",
+        "e": "ō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "ipse",
+       "gloss": "himself"
+      },
+      {
+       "w": "F.",
+       "entry": "ipsa",
+       "gloss": "herself"
+      },
+      {
+       "w": "N.",
+       "entry": "ipsum",
+       "gloss": "itself"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "ipsī",
+        "src": "ref",
+        "s": "ips",
+        "e": "ī"
+        },
+        {
+        "f": "ipsae",
+        "src": "ref",
+        "s": "ips",
+        "e": "ae"
+        },
+        {
+        "f": "ipsa",
+        "src": "ref",
+        "s": "ips",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "ipsōrum",
+        "src": "ref",
+        "s": "ips",
+        "e": "ōrum"
+        },
+        {
+        "f": "ipsārum",
+        "src": "ref",
+        "s": "ips",
+        "e": "ārum"
+        },
+        {
+        "f": "ipsōrum",
+        "src": "ref",
+        "s": "ips",
+        "e": "ōrum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "ipsīs",
+        "src": "ref",
+        "s": "ips",
+        "e": "īs"
+        },
+        {
+        "f": "ipsīs",
+        "src": "ref",
+        "s": "ips",
+        "e": "īs"
+        },
+        {
+        "f": "ipsīs",
+        "src": "ref",
+        "s": "ips",
+        "e": "īs"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "ipsōs",
+        "src": "ref",
+        "s": "ips",
+        "e": "ōs"
+        },
+        {
+        "f": "ipsās",
+        "src": "ref",
+        "s": "ips",
+        "e": "ās"
+        },
+        {
+        "f": "ipsa",
+        "src": "ref",
+        "s": "ips",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "ipsīs",
+        "src": "ref",
+        "s": "ips",
+        "e": "īs"
+        },
+        {
+        "f": "ipsīs",
+        "src": "ref",
+        "s": "ips",
+        "e": "īs"
+        },
+        {
+        "f": "ipsīs",
+        "src": "ref",
+        "s": "ips",
+        "e": "īs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Like ille, but the neuter is ipsum. It stresses a word, it is not reflexive: rēx ipse, the king himself; ipse sē laudat, he himself praises himself."
+  },
+  {
+   "id": "c13-quisque",
+   "ch": 13,
+   "kind": "pronoun",
+   "title": "quisque, quidque",
+   "sub": "Each one, each thing: the forms the chapter's word list gives",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M. and F.",
+       "entry": "quisque",
+       "gloss": "each one, each person"
+      },
+      {
+       "w": "N.",
+       "entry": "quidque",
+       "gloss": "each thing"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "quisque",
+        "src": "pattern",
+        "s": "",
+        "e": "quisque"
+        },
+        {
+        "f": "quidque",
+        "src": "pattern",
+        "s": "",
+        "e": "quidque"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "cuiusque",
+        "src": "pattern",
+        "s": "",
+        "e": "cuiusque"
+        },
+        {
+        "f": "cuiusque",
+        "src": "pattern",
+        "s": "",
+        "e": "cuiusque"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "cuique",
+        "src": "pattern",
+        "s": "",
+        "e": "cuique"
+        },
+        {
+        "f": "cuique",
+        "src": "pattern",
+        "s": "",
+        "e": "cuique"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The -que stays on every form: cuius-que, cui-que. The genitive and dative serve every gender, as huius and huic do."
+  },
+  {
+   "id": "c14-civis-urbs",
+   "ch": 14,
+   "kind": "noun",
+   "title": "cīvis and urbs",
+   "sub": "Third declension i-stems, masculine and feminine: -ium",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "cīvis",
+       "entry": "cīvis, cīvis, m. and f.",
+       "gloss": "citizen"
+      },
+      {
+       "w": "urbs",
+       "entry": "urbs, urbis, f.",
+       "gloss": "city"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "cīvis",
+        "src": "ref",
+        "s": "cīv",
+        "e": "is"
+        },
+        {
+        "f": "urbs",
+        "src": "ref",
+        "s": "urb",
+        "e": "s"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "cīvis",
+        "src": "ref",
+        "s": "cīv",
+        "e": "is"
+        },
+        {
+        "f": "urbis",
+        "src": "ref",
+        "s": "urb",
+        "e": "is"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "cīvī",
+        "src": "ref",
+        "s": "cīv",
+        "e": "ī"
+        },
+        {
+        "f": "urbī",
+        "src": "ref",
+        "s": "urb",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "cīvem",
+        "src": "ref",
+        "s": "cīv",
+        "e": "em"
+        },
+        {
+        "f": "urbem",
+        "src": "ref",
+        "s": "urb",
+        "e": "em"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "cīve",
+        "src": "ref",
+        "s": "cīv",
+        "e": "e"
+        },
+        {
+        "f": "urbe",
+        "src": "ref",
+        "s": "urb",
+        "e": "e"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "cīvis",
+       "entry": "cīvis, cīvis, m. and f.",
+       "gloss": "citizen"
+      },
+      {
+       "w": "urbs",
+       "entry": "urbs, urbis, f.",
+       "gloss": "city"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "cīvēs",
+        "src": "ref",
+        "s": "cīv",
+        "e": "ēs"
+        },
+        {
+        "f": "urbēs",
+        "src": "ref",
+        "s": "urb",
+        "e": "ēs"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "cīvium",
+        "src": "ref",
+        "s": "cīv",
+        "e": "ium"
+        },
+        {
+        "f": "urbium",
+        "src": "ref",
+        "s": "urb",
+        "e": "ium"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "cīvibus",
+        "src": "ref",
+        "s": "cīv",
+        "e": "ibus"
+        },
+        {
+        "f": "urbibus",
+        "src": "ref",
+        "s": "urb",
+        "e": "ibus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "cīvēs",
+        "src": "ref",
+        "s": "cīv",
+        "e": "ēs"
+        },
+        {
+        "f": "urbēs",
+        "src": "ref",
+        "s": "urb",
+        "e": "ēs"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "cīvibus",
+        "src": "ref",
+        "s": "cīv",
+        "e": "ibus"
+        },
+        {
+        "f": "urbibus",
+        "src": "ref",
+        "s": "urb",
+        "e": "ibus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "i-stems have -ium: cīvium, urbium. Nouns in -is or -ēs with as many syllables in the genitive are i-stems: cīvis, cīvis; nūbēs, nūbis."
+  },
+  {
+   "id": "c14-mare-animal",
+   "ch": 14,
+   "kind": "noun",
+   "title": "mare and animal",
+   "sub": "Third declension i-stems, neuter: -ī, -ia, -ium",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "mare",
+       "entry": "mare, maris, n.",
+       "gloss": "sea"
+      },
+      {
+       "w": "animal",
+       "entry": "animal, animālis, n.",
+       "gloss": "a living creature, animal"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "mare",
+        "src": "ref",
+        "s": "mar",
+        "e": "e"
+        },
+        {
+        "f": "animal",
+        "src": "pattern",
+        "s": "animal",
+        "e": "",
+        "given": true
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "maris",
+        "src": "ref",
+        "s": "mar",
+        "e": "is"
+        },
+        {
+        "f": "animālis",
+        "src": "pattern",
+        "s": "animāl",
+        "e": "is"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "marī",
+        "src": "ref",
+        "s": "mar",
+        "e": "ī"
+        },
+        {
+        "f": "animālī",
+        "src": "pattern",
+        "s": "animāl",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "mare",
+        "src": "ref",
+        "s": "mar",
+        "e": "e"
+        },
+        {
+        "f": "animal",
+        "src": "pattern",
+        "s": "animal",
+        "e": "",
+        "given": true
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "marī",
+        "src": "ref",
+        "s": "mar",
+        "e": "ī"
+        },
+        {
+        "f": "animālī",
+        "src": "pattern",
+        "s": "animāl",
+        "e": "ī"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "mare",
+       "entry": "mare, maris, n.",
+       "gloss": "sea"
+      },
+      {
+       "w": "animal",
+       "entry": "animal, animālis, n.",
+       "gloss": "a living creature, animal"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "maria",
+        "src": "ref",
+        "s": "mar",
+        "e": "ia"
+        },
+        {
+        "f": "animālia",
+        "src": "pattern",
+        "s": "animāl",
+        "e": "ia"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "marium",
+        "src": "ref",
+        "s": "mar",
+        "e": "ium"
+        },
+        {
+        "f": "animālium",
+        "src": "pattern",
+        "s": "animāl",
+        "e": "ium"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "maribus",
+        "src": "ref",
+        "s": "mar",
+        "e": "ibus"
+        },
+        {
+        "f": "animālibus",
+        "src": "pattern",
+        "s": "animāl",
+        "e": "ibus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "maria",
+        "src": "ref",
+        "s": "mar",
+        "e": "ia"
+        },
+        {
+        "f": "animālia",
+        "src": "pattern",
+        "s": "animāl",
+        "e": "ia"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "maribus",
+        "src": "ref",
+        "s": "mar",
+        "e": "ibus"
+        },
+        {
+        "f": "animālibus",
+        "src": "pattern",
+        "s": "animāl",
+        "e": "ibus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "Neuters in -e, -al and -ar take -ī in the ablative singular and -ia in the plural: marī, maria; animālī, animālia."
+  },
+  {
+   "id": "c14-nubes-pars-ius",
+   "ch": 14,
+   "kind": "noun",
+   "title": "nūbēs, pars and iūs",
+   "sub": "i-stem or not? The genitive plural tells",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "nūbēs",
+       "entry": "nūbēs, nūbis, f.",
+       "gloss": "cloud"
+      },
+      {
+       "w": "pars",
+       "entry": "pars, partis, f.",
+       "gloss": "part, share; direction"
+      },
+      {
+       "w": "iūs",
+       "entry": "iūs, iūris, n.",
+       "gloss": "right, justice, law"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "nūbēs",
+        "src": "pattern",
+        "s": "nūb",
+        "e": "ēs"
+        },
+        {
+        "f": "pars",
+        "src": "pattern",
+        "s": "pars",
+        "e": "",
+        "given": true
+        },
+        {
+        "f": "iūs",
+        "src": "pattern",
+        "s": "iūs",
+        "e": "",
+        "given": true
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "nūbis",
+        "src": "pattern",
+        "s": "nūb",
+        "e": "is"
+        },
+        {
+        "f": "partis",
+        "src": "pattern",
+        "s": "part",
+        "e": "is"
+        },
+        {
+        "f": "iūris",
+        "src": "pattern",
+        "s": "iūr",
+        "e": "is"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "nūbī",
+        "src": "pattern",
+        "s": "nūb",
+        "e": "ī"
+        },
+        {
+        "f": "partī",
+        "src": "pattern",
+        "s": "part",
+        "e": "ī"
+        },
+        {
+        "f": "iūrī",
+        "src": "pattern",
+        "s": "iūr",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "nūbem",
+        "src": "pattern",
+        "s": "nūb",
+        "e": "em"
+        },
+        {
+        "f": "partem",
+        "src": "pattern",
+        "s": "part",
+        "e": "em"
+        },
+        {
+        "f": "iūs",
+        "src": "pattern",
+        "s": "iūs",
+        "e": "",
+        "given": true
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "nūbe",
+        "src": "pattern",
+        "s": "nūb",
+        "e": "e"
+        },
+        {
+        "f": "parte",
+        "src": "pattern",
+        "s": "part",
+        "e": "e"
+        },
+        {
+        "f": "iūre",
+        "src": "pattern",
+        "s": "iūr",
+        "e": "e"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "nūbēs",
+       "entry": "nūbēs, nūbis, f.",
+       "gloss": "cloud"
+      },
+      {
+       "w": "pars",
+       "entry": "pars, partis, f.",
+       "gloss": "part, share; direction"
+      },
+      {
+       "w": "iūs",
+       "entry": "iūs, iūris, n.",
+       "gloss": "right, justice, law"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "nūbēs",
+        "src": "pattern",
+        "s": "nūb",
+        "e": "ēs"
+        },
+        {
+        "f": "partēs",
+        "src": "pattern",
+        "s": "part",
+        "e": "ēs"
+        },
+        {
+        "f": "iūra",
+        "src": "pattern",
+        "s": "iūr",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "nūbium",
+        "src": "pattern",
+        "s": "nūb",
+        "e": "ium"
+        },
+        {
+        "f": "partium",
+        "src": "pattern",
+        "s": "part",
+        "e": "ium"
+        },
+        {
+        "f": "iūrum",
+        "src": "pattern",
+        "s": "iūr",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "nūbibus",
+        "src": "pattern",
+        "s": "nūb",
+        "e": "ibus"
+        },
+        {
+        "f": "partibus",
+        "src": "pattern",
+        "s": "part",
+        "e": "ibus"
+        },
+        {
+        "f": "iūribus",
+        "src": "pattern",
+        "s": "iūr",
+        "e": "ibus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "nūbēs",
+        "src": "pattern",
+        "s": "nūb",
+        "e": "ēs"
+        },
+        {
+        "f": "partēs",
+        "src": "pattern",
+        "s": "part",
+        "e": "ēs"
+        },
+        {
+        "f": "iūra",
+        "src": "pattern",
+        "s": "iūr",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "nūbibus",
+        "src": "pattern",
+        "s": "nūb",
+        "e": "ibus"
+        },
+        {
+        "f": "partibus",
+        "src": "pattern",
+        "s": "part",
+        "e": "ibus"
+        },
+        {
+        "f": "iūribus",
+        "src": "pattern",
+        "s": "iūr",
+        "e": "ibus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "pars and urbs end in -s after a base of two consonants (part-, urb-), so they are i-stems. iūs is not (iūrum), nor are pater and frāter."
+  },
+  {
+   "id": "c14-vis-vir",
+   "ch": 14,
+   "kind": "noun",
+   "title": "vīs and vir",
+   "sub": "vīs, an irregular i-stem, beside vir: two words not to mix up",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "vīs",
+       "entry": "vīs, vīs, f.; vīrēs, vīrium (pl.)",
+       "gloss": "force, power; (pl.) strength"
+      },
+      {
+       "w": "vir",
+       "entry": "vir, virī, m.",
+       "gloss": "man, hero"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "vīs",
+        "src": "ref",
+        "s": "",
+        "e": "vīs"
+        },
+        {
+        "f": "vir",
+        "src": "pattern",
+        "s": "",
+        "e": "vir"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "vīs",
+        "src": "ref",
+        "s": "",
+        "e": "vīs"
+        },
+        {
+        "f": "virī",
+        "src": "pattern",
+        "s": "",
+        "e": "virī"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "vī",
+        "src": "ref",
+        "s": "",
+        "e": "vī"
+        },
+        {
+        "f": "virō",
+        "src": "pattern",
+        "s": "",
+        "e": "virō"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "vim",
+        "src": "ref",
+        "s": "",
+        "e": "vim"
+        },
+        {
+        "f": "virum",
+        "src": "pattern",
+        "s": "",
+        "e": "virum"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "vī",
+        "src": "ref",
+        "s": "",
+        "e": "vī"
+        },
+        {
+        "f": "virō",
+        "src": "pattern",
+        "s": "",
+        "e": "virō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "vīs",
+       "entry": "vīs, vīs, f.; vīrēs, vīrium (pl.)",
+       "gloss": "force, power; (pl.) strength"
+      },
+      {
+       "w": "vir",
+       "entry": "vir, virī, m.",
+       "gloss": "man, hero"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "vīrēs",
+        "src": "ref",
+        "s": "",
+        "e": "vīrēs"
+        },
+        {
+        "f": "virī",
+        "src": "pattern",
+        "s": "",
+        "e": "virī"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "vīrium",
+        "src": "ref",
+        "s": "",
+        "e": "vīrium"
+        },
+        {
+        "f": "virōrum",
+        "src": "pattern",
+        "s": "",
+        "e": "virōrum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "vīribus",
+        "src": "ref",
+        "s": "",
+        "e": "vīribus"
+        },
+        {
+        "f": "virīs",
+        "src": "pattern",
+        "s": "",
+        "e": "virīs"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "vīrēs",
+        "src": "ref",
+        "s": "",
+        "e": "vīrēs"
+        },
+        {
+        "f": "virōs",
+        "src": "pattern",
+        "s": "",
+        "e": "virōs"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "vīribus",
+        "src": "ref",
+        "s": "",
+        "e": "vīribus"
+        },
+        {
+        "f": "virīs",
+        "src": "pattern",
+        "s": "",
+        "e": "virīs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "vīrēs (strength) has a long ī, virī (men) a short i. Only the genitive vīs and dative vī are rare; the ablative vī, by force, is common."
   }
  ]
 };

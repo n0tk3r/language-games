@@ -26,9 +26,13 @@
  *            the last file of a chapter that has case files and as the only file of a chapter that has none yet.
  *            (2.6) The “Every verb” file is added the same way, after “Every noun”, in the chapters the verb drill
  *            has a file for (js/verbdrill.js with the verbs of js/verbs.js, its FILES: chapters 1, 4, 5, 6, 7, 8,
- *            10 and 11; (2.9) 7 and 8 came with their “Every verb” files, and 6, there since 2.7, had not been named
+ *            10, 11, 12, 13 and 14; (2.9) 7 and 8 came with their “Every verb” files, and 6, there since 2.7, had not been named
  *            here; (2.13) 10 came with its “Every verb” file, on the fourth conjugation and the -iō verbs; (2.14) 11
- *            came with its “Every verb” file, with chapter 11's three new verbs intellegō, mittō and sentiō);
+ *            came with its “Every verb” file, with chapter 11's three new verbs intellegō, mittō and sentiō; (2.15)
+ *            12 came with its “Every verb” file, on the perfect, the pluperfect and the future perfect of every verb
+ *            so far, with chapter 12's three new verbs āmittō, cadō and creō; (2.16) 13 came with its “Every verb”
+ *            file, with chapter 13's four new verbs alō, dīligō, iungō and stō; (2.17) 14 came with its “Every verb” file,
+ *            with chapter 14's five new verbs appellō, currō, mūtō, teneō and vītō);
  *            chapter 1, with no noun to drill, has it alone.
  * jobColors  { key: { color, ink, tint } }  the colors of the job keys that units add to the six cases and the
  *            verb. color: stripes, borders and chips; ink: text on parchment and on the tint; tint: pale fill
@@ -133,6 +137,9 @@ window.CD_COURSES = {
     { chapter: 9, grade: 7, src: "js/units/ch09.js", more: ["js/units/ch09t.js", "js/units/ch09l.js"] },
     { chapter: 10, grade: 7, src: "js/units/ch10.js", more: ["js/units/ch10t.js", "js/units/ch10l.js"] },
     { chapter: 11, grade: 7, src: "js/units/ch11.js", more: ["js/units/ch11t.js", "js/units/ch11l.js"] },
+    { chapter: 12, grade: 7, src: "js/units/ch12.js", more: ["js/units/ch12t.js", "js/units/ch12l.js"] },
+    { chapter: 13, grade: 7, src: "js/units/ch13.js", more: ["js/units/ch13t.js", "js/units/ch13l.js"] },
+    { chapter: 14, grade: 7, src: "js/units/ch14.js", more: ["js/units/ch14t.js", "js/units/ch14l.js"] },
     { chapter: 18, grade: 8, src: "js/units/ch18.js" },
     { chapter: 20, grade: 8, src: "js/units/ch20.js" },
     { chapter: 22, grade: 8, src: "js/units/ch22.js" }
