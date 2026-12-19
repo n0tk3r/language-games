@@ -9,8 +9,9 @@
  * chapter 1 up to that chapter, ten questions at a time, about half of them from the nouns new in that chapter.
  * Every text is built from the noun's own forms in nouns.js: the base is cut from the noun's own genitive, and
  * every ending named is the rest of one of the noun's own forms, never an ending from a general chart. The
- * irregular nouns (deus, vīs, nēmō, domus, iter, vesper) and the nouns with one special form (fīlia, dea,
- * locus) say so in their texts and point to their table in the Notebook.
+ * irregular nouns (deus, vīs, nēmō, domus, iter, vesper) and the nouns with one special form (fīlia, dea, locus)
+ * say so in their texts and point to their table in the Notebook. senex (2.19) has a note and the pointer too:
+ * (2.20) it goes like rēx.
  *
  * API (a noun is an item of CD_NOUNS.nouns, or its id; k is a case key, n is "sg" or "pl"):
  *   nouns(chapterMax)          the declinable nouns of chapters 1 to chapterMax, in book order
@@ -350,6 +351,9 @@
     "ch37-iter": function (x) {
       return la(x.headword) + " is irregular: its base is " + la(baseInfo(x).sg + "-") + ", not " + la(x.headword + "-") + ".";
     },
+    /* (2.19) senex; (2.20) its note says what is true of senex and not of every noun of the third declension: it
+       takes the endings of rēx (chapter 7) on its own base, sen-, cut from senis */
+    "ch16-senex": function (x) { return la(x.headword) + " goes like " + la("rēx") + "."; },
     "ch28-vesper": function (x) {
       return la(x.headword) + " is irregular: it can follow the third or the second declension.";
     },

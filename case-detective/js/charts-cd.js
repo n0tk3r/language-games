@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of forty charts of the game Row the Endings (window.CD_ROW_CHARTS).
+ * Case Detective: its own copy of forty-seven charts of the game Row the Endings (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
  * "Every verb" scripts and draws these charts in the Notebook, each in its chapter's Notebook and in the later
@@ -18,7 +18,13 @@
  * row for each of the six tenses). (2.16) Thirty-six: chapter 13's reflexive pronouns (a column for each person and
  * no nominative row; sē has its second form, sēsē under sē), suus, sua, suum (drawn as magnus is), ipse, ipsa, ipsum
  * and quisque, quidque. (2.17) Forty: chapter 14's i-stem nouns cīvis and urbs, mare and animal, nūbēs, pars and iūs
- * (two i-stems beside one that is not), and vīs beside vir (a column for each noun).
+ * (two i-stems beside one that is not), and vīs beside vir (a column for each noun). (2.18) Forty-three: chapter
+ * 15's numbers ūnus, ūna, ūnum (the singular rows only), duo, duae, duo and trēs, tria with mīlia (the plural
+ * rows only; a column for each gender, and one for mīlia). (2.19) Forty-six: chapter 16's adjectives of the third
+ * declension fortis, forte, ācer, ācris, ācre and potēns, potentis (fortis and potēns with a column for masculine
+ * and feminine and one for neuter, ācer with a column for each gender). (2.20) Forty-seven: chapter 17's relative
+ * pronoun quī, quae, quod (a Singular and a Plural block, a column for each gender; cuius and cui without long
+ * marks, as Row the Endings has them).
  *
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file). { id, ch, kind: "verb" | "noun" | "pronoun", title, sub,
@@ -34,8 +40,10 @@
  *   dictionary entry and its first meanings (Row's columns there say "I shall lead"; the game says "will"); (2.14)
  *   c11-ego-tu: its four words ego, nōs, tū, vōs with their meanings (its first block has ego and tū alone); (2.15)
  *   chapter 12's seven verb charts: the first form of each tense with its meaning ("I will have praised"); (2.16)
- *   c13-reflexive: suī, sibi, sē, sē with their meanings (its columns are persons). Every other chart joins the
- *   entries and meanings of its first block's columns.
+ *   c13-reflexive: suī, sibi, sē, sē with their meanings (its columns are persons); (2.18) c15-duo: duo, duae,
+ *   duo, two (its columns' entries, duo twice; joined, the game would name duo once); (2.20) c17-qui: quī, quae,
+ *   quod, who, which, that (joined, its columns would make quī and quae "who, that" alone, but a masculine or a
+ *   feminine thing takes them too). Every other chart joins the entries and meanings of its first block's columns.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -45,7 +53,12 @@
  *   each tense of a synopsis comes from. (2.16) So are those of chapter 13's four: they teach sē for every gender
  *   and number, suus against eius, ipse that only stresses, and the -que that stays on every form. (2.17) So are
  *   those of chapter 14's four: they teach -ium, the neuters' -ī, -ia, -ium, the two tests for an i-stem, and vīs
- *   against vir.
+ *   against vir. (2.18) So are those of chapter 15's three: they teach ūnīus and ūnī, -ōbus and -ābus, trēs like
+ *   cīvēs and tria like maria, and mīlle beside mīlia. (2.19) So are those of chapter 16's three: they teach the i
+ *   of -ī, -ium and -ia, ācer's three subject forms in the singular and its base ācr-, and potēns's one subject
+ *   form in the singular and its base from the genitive. (2.20) So are those of chapter 17's chart: they teach
+ *   that the relative points back to its antecedent, its gender and number from it and its case from its own
+ *   clause, and "who" of a person, "which" of a thing.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -89,7 +102,14 @@ window.CD_ROW_CHARTS = {
   "c14-civis-urbs",
   "c14-mare-animal",
   "c14-nubes-pars-ius",
-  "c14-vis-vir"
+  "c14-vis-vir",
+  "c15-unus",
+  "c15-duo",
+  "c15-tres",
+  "c16-fortis",
+  "c16-acer",
+  "c16-potens",
+  "c17-qui"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -131,7 +151,14 @@ window.CD_ROW_CHARTS = {
   "c14-civis-urbs": "<i>cīvis</i> and <i>urbs</i>",
   "c14-mare-animal": "<i>mare</i> and <i>animal</i>",
   "c14-nubes-pars-ius": "<i>nūbēs</i>, <i>pars</i> and <i>iūs</i>",
-  "c14-vis-vir": "<i>vīs</i> and <i>vir</i>"
+  "c14-vis-vir": "<i>vīs</i> and <i>vir</i>",
+  "c15-unus": "<i>ūnus, ūna, ūnum</i>",
+  "c15-duo": "<i>duo, duae, duo</i>",
+  "c15-tres": "<i>trēs, tria</i> and <i>mīlia</i>",
+  "c16-fortis": "<i>fortis, forte</i>",
+  "c16-acer": "<i>ācer, ācris, ācre</i>",
+  "c16-potens": "<i>potēns</i>, (gen.) <i>potentis</i>",
+  "c17-qui": "<i>quī, quae, quod</i>"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -173,7 +200,14 @@ window.CD_ROW_CHARTS = {
   "c14-civis-urbs": "I-stems: like <i>rēx</i>, but <b>-ium</b>",
   "c14-mare-animal": "Neuter i-stems: <b>-ī</b>, <b>-ia</b>, <b>-ium</b>",
   "c14-nubes-pars-ius": "I-stem or not? The entry tells",
-  "c14-vis-vir": "Force and man: two words not to mix up"
+  "c14-vis-vir": "Force and man: two words not to mix up",
+  "c15-unus": "One: like <i>sōlus</i>, with <b>-īus</b> and <b>-ī</b>",
+  "c15-duo": "Two: <b>-ōbus</b> and <b>-ābus</b>",
+  "c15-tres": "Three, and thousands: like <i>cīvēs</i> and <i>maria</i>",
+  "c16-fortis": "Brave: two subject forms of one, <i>fortis</i> (masculine and feminine) and <i>forte</i> (neuter)",
+  "c16-acer": "Keen, fierce: three subject forms in the singular, one for each gender",
+  "c16-potens": "Powerful: in the singular, one subject form for every gender",
+  "c17-qui": "The relative: “who” of a person, “which” of a thing, “that” of either"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -215,7 +249,14 @@ window.CD_ROW_CHARTS = {
   "c14-civis-urbs": "Masculine and feminine i-stems differ from <i>rēx</i> in one place: <i>cīvium</i>, <i>urbium</i>. The ablative keeps <b>-e</b>: <i>cum cīve</i>, <i>in urbe</i>. <i>Cīvī</i> is the dative.",
   "c14-mare-animal": "Neuters in <b>-e</b>, <b>-al</b>, <b>-ar</b> show the i in three places: <i>in marī</i>, on the sea; <i>maria</i>, seas; <i>animālium</i>, of the animals. Subject and object forms are alike.",
   "c14-nubes-pars-ius": "Same number of syllables and <b>-is</b> or <b>-ēs</b> (<i>nūbēs, nūbis</i>): <i>nūbium</i>. One syllable and two consonants before <b>-is</b> (<i>pars, partis</i>): <i>partium</i>. One consonant (<i>iūs, iūris</i>): <i>iūrum</i>.",
-  "c14-vis-vir": "<i>Vīs</i>, force: <i>vim</i>, <i>vī</i>. Its plural <i>vīrēs</i>, with a long <b>ī</b>, means strength. <i>Virī</i>, men or of the man: <i>vīrēs virōrum</i>, the strength of the men."
+  "c14-vis-vir": "<i>Vīs</i>, force: <i>vim</i>, <i>vī</i>. Its plural <i>vīrēs</i>, with a long <b>ī</b>, means strength. <i>Virī</i>, men or of the man: <i>vīrēs virōrum</i>, the strength of the men.",
+  "c15-unus": "<i>Ūnīus</i>, of one, and <i>ūnī</i>, to one, in every gender; the rest goes like <i>magnus</i>. One of a group takes <i>ex</i> or <i>dē</i> and the ablative: <i>ūnus ex amīcīs</i>, one of the friends.",
+  "c15-duo": "Dative and ablative: <i>duōbus</i>, <i>duābus</i>, <i>duōbus</i>. Object forms: <i>duōs</i>, <i>duās</i>, <i>duo</i>. Each counting word from <i>quattuor</i> to <i>centum</i> has one form.",
+  "c15-tres": "<i>Trēs</i> goes like <i>cīvēs</i>, <i>tria</i> like <i>maria</i>. <i>Mīlle</i>, a thousand, has one form. <i>Mīlia</i> is a neuter noun, and what it counts is in the genitive: <i>tria mīlia virōrum</i>, three thousand men.",
+  "c16-fortis": "Adjectives like <i>fortis</i> keep an i: <b>-ī</b> in the ablative singular of every gender, <b>-ium</b> in the genitive plural, <b>-ia</b> in the neuter’s subject and object form for several.",
+  "c16-acer": "In its other forms <i>ācer</i> goes like <i>fortis</i>, on the base <i>ācr-</i>: <i>ācrem</i>, <i>ācrī</i>, <i>ācria</i>, <i>ācrium</i>. <i>Celer</i>, swift, keeps its e: <i>celeris</i>, <i>celere</i>, <i>celerem</i>. The feminine gives the base.",
+  "c16-potens": "The genitive <i>potentis</i> gives the base <i>potent-</i>: <i>potentem</i>, <i>potentī</i>; for several <i>potentēs</i>, <i>potentia</i>. The neuter’s object form of one is <i>potēns</i>. So too <i>ingēns, ingentis</i>, huge.",
+  "c17-qui": "Gender and number from the antecedent, the word it points back to; the case from its own clause: <i>fēmina quam laudās</i>, the woman whom you (sg.) praise."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -229,7 +270,9 @@ window.CD_ROW_CHARTS = {
   "c12-capio": "<i>cēpī</i>, I took, I have taken; <i>cēperam</i>, I had taken; <i>cēperō</i>, I will have taken",
   "c12-sum": "<i>fuī</i>, I was, I have been; <i>fueram</i>, I had been; <i>fuerō</i>, I will have been",
   "c12-possum": "<i>potuī</i>, I could, I have been able; <i>potueram</i>, I had been able; <i>potuerō</i>, I will have been able",
-  "c13-reflexive": "<i>suī, sibi, sē, sē</i>: himself, herself, itself, themselves"
+  "c13-reflexive": "<i>suī, sibi, sē, sē</i>: himself, herself, itself, themselves",
+  "c15-duo": "<i>duo, duae, duo</i>, two",
+  "c17-qui": "<i>quī, quae, quod</i>, who, which, that"
  },
  "charts": [
   {
@@ -9300,6 +9343,1563 @@ window.CD_ROW_CHARTS = {
    ],
    "vocOn": false,
    "note": "vīrēs (strength) has a long ī, virī (men) a short i. Only the genitive vīs and dative vī are rare; the ablative vī, by force, is common."
+  },
+  {
+   "id": "c15-unus",
+   "ch": 15,
+   "kind": "noun",
+   "title": "ūnus, ūna, ūnum",
+   "sub": "One: an -īus adjective, like sōlus",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "ūnus",
+       "gloss": "one"
+      },
+      {
+       "w": "F.",
+       "entry": "ūna",
+       "gloss": "one"
+      },
+      {
+       "w": "N.",
+       "entry": "ūnum",
+       "gloss": "one"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "ūnus",
+        "src": "pattern",
+        "s": "ūn",
+        "e": "us"
+        },
+        {
+        "f": "ūna",
+        "src": "pattern",
+        "s": "ūn",
+        "e": "a"
+        },
+        {
+        "f": "ūnum",
+        "src": "pattern",
+        "s": "ūn",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "ūnīus",
+        "src": "pattern",
+        "s": "ūn",
+        "e": "īus"
+        },
+        {
+        "f": "ūnīus",
+        "src": "pattern",
+        "s": "ūn",
+        "e": "īus"
+        },
+        {
+        "f": "ūnīus",
+        "src": "pattern",
+        "s": "ūn",
+        "e": "īus"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "ūnī",
+        "src": "pattern",
+        "s": "ūn",
+        "e": "ī"
+        },
+        {
+        "f": "ūnī",
+        "src": "pattern",
+        "s": "ūn",
+        "e": "ī"
+        },
+        {
+        "f": "ūnī",
+        "src": "pattern",
+        "s": "ūn",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "ūnum",
+        "src": "pattern",
+        "s": "ūn",
+        "e": "um"
+        },
+        {
+        "f": "ūnam",
+        "src": "pattern",
+        "s": "ūn",
+        "e": "am"
+        },
+        {
+        "f": "ūnum",
+        "src": "pattern",
+        "s": "ūn",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "ūnō",
+        "src": "pattern",
+        "s": "ūn",
+        "e": "ō"
+        },
+        {
+        "f": "ūnā",
+        "src": "pattern",
+        "s": "ūn",
+        "e": "ā"
+        },
+        {
+        "f": "ūnō",
+        "src": "pattern",
+        "s": "ūn",
+        "e": "ō"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "ūnīus and ūnī in every gender. One of a group takes ex or dē with the ablative: ūnus ex amīcīs, one of the friends."
+  },
+  {
+   "id": "c15-duo",
+   "ch": 15,
+   "kind": "noun",
+   "title": "duo, duae, duo",
+   "sub": "Two: plural only, with -ōbus and -ābus",
+   "blocks": [
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "duo",
+       "gloss": "two"
+      },
+      {
+       "w": "F.",
+       "entry": "duae",
+       "gloss": "two"
+      },
+      {
+       "w": "N.",
+       "entry": "duo",
+       "gloss": "two"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "duo",
+        "src": "pattern",
+        "s": "du",
+        "e": "o"
+        },
+        {
+        "f": "duae",
+        "src": "pattern",
+        "s": "du",
+        "e": "ae"
+        },
+        {
+        "f": "duo",
+        "src": "pattern",
+        "s": "du",
+        "e": "o"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "duōrum",
+        "src": "pattern",
+        "s": "du",
+        "e": "ōrum"
+        },
+        {
+        "f": "duārum",
+        "src": "pattern",
+        "s": "du",
+        "e": "ārum"
+        },
+        {
+        "f": "duōrum",
+        "src": "pattern",
+        "s": "du",
+        "e": "ōrum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "duōbus",
+        "src": "pattern",
+        "s": "du",
+        "e": "ōbus"
+        },
+        {
+        "f": "duābus",
+        "src": "pattern",
+        "s": "du",
+        "e": "ābus"
+        },
+        {
+        "f": "duōbus",
+        "src": "pattern",
+        "s": "du",
+        "e": "ōbus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "duōs",
+        "src": "pattern",
+        "s": "du",
+        "e": "ōs"
+        },
+        {
+        "f": "duās",
+        "src": "pattern",
+        "s": "du",
+        "e": "ās"
+        },
+        {
+        "f": "duo",
+        "src": "pattern",
+        "s": "du",
+        "e": "o"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "duōbus",
+        "src": "pattern",
+        "s": "du",
+        "e": "ōbus"
+        },
+        {
+        "f": "duābus",
+        "src": "pattern",
+        "s": "du",
+        "e": "ābus"
+        },
+        {
+        "f": "duōbus",
+        "src": "pattern",
+        "s": "du",
+        "e": "ōbus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "Dative and ablative duōbus, duābus; accusative duōs, duās, duo. From four (quattuor) to a hundred, the numbers never change."
+  },
+  {
+   "id": "c15-tres",
+   "ch": 15,
+   "kind": "noun",
+   "title": "trēs, tria: and mīlia, thousands",
+   "sub": "Three, and thousands: both plural, with i-stem endings",
+   "blocks": [
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M. and F.",
+       "entry": "trēs",
+       "gloss": "three"
+      },
+      {
+       "w": "N.",
+       "entry": "tria",
+       "gloss": "three"
+      },
+      {
+       "w": "mīlia",
+       "entry": "mīlle; mīlia, mīlium, n. pl.",
+       "gloss": "a thousand; thousands"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "trēs",
+        "src": "pattern",
+        "s": "tr",
+        "e": "ēs"
+        },
+        {
+        "f": "tria",
+        "src": "pattern",
+        "s": "tr",
+        "e": "ia"
+        },
+        {
+        "f": "mīlia",
+        "src": "pattern",
+        "s": "mīl",
+        "e": "ia"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "trium",
+        "src": "pattern",
+        "s": "tr",
+        "e": "ium"
+        },
+        {
+        "f": "trium",
+        "src": "pattern",
+        "s": "tr",
+        "e": "ium"
+        },
+        {
+        "f": "mīlium",
+        "src": "pattern",
+        "s": "mīl",
+        "e": "ium"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "tribus",
+        "src": "pattern",
+        "s": "tr",
+        "e": "ibus"
+        },
+        {
+        "f": "tribus",
+        "src": "pattern",
+        "s": "tr",
+        "e": "ibus"
+        },
+        {
+        "f": "mīlibus",
+        "src": "pattern",
+        "s": "mīl",
+        "e": "ibus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "trēs",
+        "src": "pattern",
+        "s": "tr",
+        "e": "ēs"
+        },
+        {
+        "f": "tria",
+        "src": "pattern",
+        "s": "tr",
+        "e": "ia"
+        },
+        {
+        "f": "mīlia",
+        "src": "pattern",
+        "s": "mīl",
+        "e": "ia"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "tribus",
+        "src": "pattern",
+        "s": "tr",
+        "e": "ibus"
+        },
+        {
+        "f": "tribus",
+        "src": "pattern",
+        "s": "tr",
+        "e": "ibus"
+        },
+        {
+        "f": "mīlibus",
+        "src": "pattern",
+        "s": "mīl",
+        "e": "ibus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "trēs goes like cīvēs, tria like maria. mīlle (a thousand) never changes, but mīlia is a noun: tria mīlia virōrum, three thousand men."
+  },
+  {
+   "id": "c16-fortis",
+   "ch": 16,
+   "kind": "noun",
+   "title": "fortis, forte",
+   "sub": "Two endings: fortis for masculine and feminine, forte for neuter",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M. and F.",
+       "entry": "fortis",
+       "gloss": "strong, brave"
+      },
+      {
+       "w": "N.",
+       "entry": "forte",
+       "gloss": "strong, brave"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "fortis",
+        "src": "ref",
+        "s": "fort",
+        "e": "is"
+        },
+        {
+        "f": "forte",
+        "src": "ref",
+        "s": "fort",
+        "e": "e"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "fortis",
+        "src": "ref",
+        "s": "fort",
+        "e": "is"
+        },
+        {
+        "f": "fortis",
+        "src": "ref",
+        "s": "fort",
+        "e": "is"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "fortī",
+        "src": "ref",
+        "s": "fort",
+        "e": "ī"
+        },
+        {
+        "f": "fortī",
+        "src": "ref",
+        "s": "fort",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "fortem",
+        "src": "ref",
+        "s": "fort",
+        "e": "em"
+        },
+        {
+        "f": "forte",
+        "src": "ref",
+        "s": "fort",
+        "e": "e"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "fortī",
+        "src": "ref",
+        "s": "fort",
+        "e": "ī"
+        },
+        {
+        "f": "fortī",
+        "src": "ref",
+        "s": "fort",
+        "e": "ī"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M. and F.",
+       "entry": "fortis",
+       "gloss": "strong, brave"
+      },
+      {
+       "w": "N.",
+       "entry": "forte",
+       "gloss": "strong, brave"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "fortēs",
+        "src": "ref",
+        "s": "fort",
+        "e": "ēs"
+        },
+        {
+        "f": "fortia",
+        "src": "ref",
+        "s": "fort",
+        "e": "ia"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "fortium",
+        "src": "ref",
+        "s": "fort",
+        "e": "ium"
+        },
+        {
+        "f": "fortium",
+        "src": "ref",
+        "s": "fort",
+        "e": "ium"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "fortibus",
+        "src": "ref",
+        "s": "fort",
+        "e": "ibus"
+        },
+        {
+        "f": "fortibus",
+        "src": "ref",
+        "s": "fort",
+        "e": "ibus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "fortēs",
+        "src": "ref",
+        "s": "fort",
+        "e": "ēs"
+        },
+        {
+        "f": "fortia",
+        "src": "ref",
+        "s": "fort",
+        "e": "ia"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "fortibus",
+        "src": "ref",
+        "s": "fort",
+        "e": "ibus"
+        },
+        {
+        "f": "fortibus",
+        "src": "ref",
+        "s": "fort",
+        "e": "ibus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "An i-stem, like cīvis and mare, but the ablative singular is -ī in every gender: fortī. Genitive plural -ium, neuter plural -ia."
+  },
+  {
+   "id": "c16-acer",
+   "ch": 16,
+   "kind": "noun",
+   "title": "ācer, ācris, ācre",
+   "sub": "Three endings in the nominative singular; after it, like fortis",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "ācer",
+       "gloss": "sharp, keen, eager"
+      },
+      {
+       "w": "F.",
+       "entry": "ācris",
+       "gloss": "sharp, keen, eager"
+      },
+      {
+       "w": "N.",
+       "entry": "ācre",
+       "gloss": "sharp, keen, eager"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "ācer",
+        "src": "pattern",
+        "s": "ācer",
+        "e": "",
+        "given": true
+        },
+        {
+        "f": "ācris",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "is"
+        },
+        {
+        "f": "ācre",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "e"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "ācris",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "is"
+        },
+        {
+        "f": "ācris",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "is"
+        },
+        {
+        "f": "ācris",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "is"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "ācrī",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ī"
+        },
+        {
+        "f": "ācrī",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ī"
+        },
+        {
+        "f": "ācrī",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "ācrem",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "em"
+        },
+        {
+        "f": "ācrem",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "em"
+        },
+        {
+        "f": "ācre",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "e"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "ācrī",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ī"
+        },
+        {
+        "f": "ācrī",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ī"
+        },
+        {
+        "f": "ācrī",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ī"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "ācer",
+       "gloss": "sharp, keen, eager"
+      },
+      {
+       "w": "F.",
+       "entry": "ācris",
+       "gloss": "sharp, keen, eager"
+      },
+      {
+       "w": "N.",
+       "entry": "ācre",
+       "gloss": "sharp, keen, eager"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "ācrēs",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ēs"
+        },
+        {
+        "f": "ācrēs",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ēs"
+        },
+        {
+        "f": "ācria",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ia"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "ācrium",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ium"
+        },
+        {
+        "f": "ācrium",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ium"
+        },
+        {
+        "f": "ācrium",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ium"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "ācribus",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ibus"
+        },
+        {
+        "f": "ācribus",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ibus"
+        },
+        {
+        "f": "ācribus",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ibus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "ācrēs",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ēs"
+        },
+        {
+        "f": "ācrēs",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ēs"
+        },
+        {
+        "f": "ācria",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ia"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "ācribus",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ibus"
+        },
+        {
+        "f": "ācribus",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ibus"
+        },
+        {
+        "f": "ācribus",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ibus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "Only the nominative singular has three forms. ācer drops its e (ācris), but celer keeps it: celer, celeris, celere."
+  },
+  {
+   "id": "c16-potens",
+   "ch": 16,
+   "kind": "noun",
+   "title": "potēns, (gen.) potentis",
+   "sub": "One ending in the nominative: the genitive shows the base",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M. and F.",
+       "entry": "potēns",
+       "gloss": "able, powerful"
+      },
+      {
+       "w": "N.",
+       "entry": "potēns",
+       "gloss": "able, powerful"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "potēns",
+        "src": "pattern",
+        "s": "potēns",
+        "e": "",
+        "given": true
+        },
+        {
+        "f": "potēns",
+        "src": "pattern",
+        "s": "potēns",
+        "e": "",
+        "given": true
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "potentis",
+        "src": "pattern",
+        "s": "potent",
+        "e": "is"
+        },
+        {
+        "f": "potentis",
+        "src": "pattern",
+        "s": "potent",
+        "e": "is"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "potentī",
+        "src": "pattern",
+        "s": "potent",
+        "e": "ī"
+        },
+        {
+        "f": "potentī",
+        "src": "pattern",
+        "s": "potent",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "potentem",
+        "src": "pattern",
+        "s": "potent",
+        "e": "em"
+        },
+        {
+        "f": "potēns",
+        "src": "pattern",
+        "s": "potēns",
+        "e": "",
+        "given": true
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "potentī",
+        "src": "pattern",
+        "s": "potent",
+        "e": "ī"
+        },
+        {
+        "f": "potentī",
+        "src": "pattern",
+        "s": "potent",
+        "e": "ī"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M. and F.",
+       "entry": "potēns",
+       "gloss": "able, powerful"
+      },
+      {
+       "w": "N.",
+       "entry": "potēns",
+       "gloss": "able, powerful"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "potentēs",
+        "src": "pattern",
+        "s": "potent",
+        "e": "ēs"
+        },
+        {
+        "f": "potentia",
+        "src": "pattern",
+        "s": "potent",
+        "e": "ia"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "potentium",
+        "src": "pattern",
+        "s": "potent",
+        "e": "ium"
+        },
+        {
+        "f": "potentium",
+        "src": "pattern",
+        "s": "potent",
+        "e": "ium"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "potentibus",
+        "src": "pattern",
+        "s": "potent",
+        "e": "ibus"
+        },
+        {
+        "f": "potentibus",
+        "src": "pattern",
+        "s": "potent",
+        "e": "ibus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "potentēs",
+        "src": "pattern",
+        "s": "potent",
+        "e": "ēs"
+        },
+        {
+        "f": "potentia",
+        "src": "pattern",
+        "s": "potent",
+        "e": "ia"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "potentibus",
+        "src": "pattern",
+        "s": "potent",
+        "e": "ibus"
+        },
+        {
+        "f": "potentibus",
+        "src": "pattern",
+        "s": "potent",
+        "e": "ibus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "potēns serves every gender in the nominative; the neuter accusative is potēns too. Learn the genitive: potentis, base potent-."
+  },
+  {
+   "id": "c17-qui",
+   "ch": 17,
+   "kind": "pronoun",
+   "title": "quī, quae, quod",
+   "sub": "The relative pronoun: who, which, that",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "quī",
+       "gloss": "who, that"
+      },
+      {
+       "w": "F.",
+       "entry": "quae",
+       "gloss": "who, that"
+      },
+      {
+       "w": "N.",
+       "entry": "quod",
+       "gloss": "which, that"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "quī",
+        "src": "ref",
+        "s": "",
+        "e": "quī"
+        },
+        {
+        "f": "quae",
+        "src": "ref",
+        "s": "",
+        "e": "quae"
+        },
+        {
+        "f": "quod",
+        "src": "ref",
+        "s": "",
+        "e": "quod"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "cuius",
+        "src": "ref",
+        "s": "",
+        "e": "cuius"
+        },
+        {
+        "f": "cuius",
+        "src": "ref",
+        "s": "",
+        "e": "cuius"
+        },
+        {
+        "f": "cuius",
+        "src": "ref",
+        "s": "",
+        "e": "cuius"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "cui",
+        "src": "ref",
+        "s": "",
+        "e": "cui"
+        },
+        {
+        "f": "cui",
+        "src": "ref",
+        "s": "",
+        "e": "cui"
+        },
+        {
+        "f": "cui",
+        "src": "ref",
+        "s": "",
+        "e": "cui"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "quem",
+        "src": "ref",
+        "s": "",
+        "e": "quem"
+        },
+        {
+        "f": "quam",
+        "src": "ref",
+        "s": "",
+        "e": "quam"
+        },
+        {
+        "f": "quod",
+        "src": "ref",
+        "s": "",
+        "e": "quod"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "quō",
+        "src": "ref",
+        "s": "",
+        "e": "quō"
+        },
+        {
+        "f": "quā",
+        "src": "ref",
+        "s": "",
+        "e": "quā"
+        },
+        {
+        "f": "quō",
+        "src": "ref",
+        "s": "",
+        "e": "quō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "quī",
+       "gloss": "who, that"
+      },
+      {
+       "w": "F.",
+       "entry": "quae",
+       "gloss": "who, that"
+      },
+      {
+       "w": "N.",
+       "entry": "quod",
+       "gloss": "which, that"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "quī",
+        "src": "ref",
+        "s": "",
+        "e": "quī"
+        },
+        {
+        "f": "quae",
+        "src": "ref",
+        "s": "",
+        "e": "quae"
+        },
+        {
+        "f": "quae",
+        "src": "ref",
+        "s": "",
+        "e": "quae"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "quōrum",
+        "src": "ref",
+        "s": "",
+        "e": "quōrum"
+        },
+        {
+        "f": "quārum",
+        "src": "ref",
+        "s": "",
+        "e": "quārum"
+        },
+        {
+        "f": "quōrum",
+        "src": "ref",
+        "s": "",
+        "e": "quōrum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        },
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        },
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "quōs",
+        "src": "ref",
+        "s": "",
+        "e": "quōs"
+        },
+        {
+        "f": "quās",
+        "src": "ref",
+        "s": "",
+        "e": "quās"
+        },
+        {
+        "f": "quae",
+        "src": "ref",
+        "s": "",
+        "e": "quae"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        },
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        },
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Gender and number from the word it refers to, case from its own clause: fēmina quam laudās, the woman whom you praise."
   }
  ]
 };

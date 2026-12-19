@@ -793,7 +793,7 @@
       if (isPrep(i) && i + 1 < n) { limits.push({ limit: "preposition", word: i, after: unit(i + 1) }); }
       if (l === "nōn" && i + 1 < n) { limits.push({ limit: "not", word: i, target: i + 1 }); }
       if (l === "Ō" && i + 1 < n) { limits.push({ limit: "address", word: i, after: unit(i + 1) }); }
-      var starter = l === "sī" || l === "ubi" || l === "quandō" || l === "quārē" || (l === "quid" && question) || (l === "uter" && question) || ((l === "et" || l === "sed") && (i === 0 || seg[i - 1] !== seg[i])); /* (2.12) uter in a question starts it, as quid */
+      var starter = l === "itaque" || l === "sī" || l === "ubi" || l === "quandō" || l === "quārē" || (l === "quid" && question) || (l === "uter" && question) || ((l === "et" || l === "sed") && (i === 0 || seg[i - 1] !== seg[i])); /* (2.12) uter in a question starts it, as quid; (2.18) itaque, “and so”, stands first in its sentence */
       /* (2.14) a half that begins with et or sed (et first in its half as written, and not the sentence's first half)
          never stands before the half written just before it: “Viam invenīmus, et eam laudāmus.” may not be built
          “et eam laudāmus viam invenīmus”, which is not Latin (et joins what comes after to what came before). The
@@ -814,12 +814,25 @@
         if (W[j] && W[j].r === "nom" && parent[j] < 0 && seg[j] === seg[i]) { limits.push({ limit: "predicate", word: i, pred: block(i), subj: block(j) }); }
       }
     }
+    /* (2.20) the relative clause: the words with rel (rel names the antecedent, the word the relative points back
+       to). It stays whole ("clause", also in a sentence of one comma part: trBreak); its first word as written (the
+       relative, or its preposition) stands first in it ("first", read from its members); and that first word stands
+       right after its antecedent's block ("antecedent", as que stands after its partner). The main clause may be
+       parted, only by its relative clause right after the antecedent (Poētam quī recitat laudāmus). */
+    var relM = [], rels = [];
+    for (i = 0; i < n; i++) { if (W[i] && W[i].rel !== undefined) { relM.push(i); } }
+    if (relM.length) {
+      var ante = W[relM[0]].rel;
+      rels.push({ members: relM, starter: relM[0], ante: ante });
+      limits.push({ limit: "first", word: relM[0], members: relM });
+      if (Number.isInteger(ante) && ante >= 0 && ante < n && relM.indexOf(ante) < 0) { limits.push({ limit: "antecedent", word: relM[0], partner: unit(ante) }); }
+    }
     var segs = [];
     for (i = 0; i < n; i++) { (segs[seg[i]] = segs[seg[i]] || []).push(i); }
-    return { n: n, seg: seg, segs: segs, parent: parent, limits: limits };
+    return { n: n, seg: seg, segs: segs, parent: parent, limits: limits, rels: rels };
   }
   /* null when the order (word indexes in the line's order) keeps the rule, else { limit, marks: places on the line } */
-  var TR_LIMITS = ["clause", "block", "preposition", "not", "address", "first", "between", "que", "predicate"];
+  var TR_LIMITS = ["clause", "block", "preposition", "not", "address", "first", "antecedent", "between", "que", "predicate"];   /* (2.20) antecedent */
   function trBreak(S, perm) {
     var pos = [], i;
     perm.forEach(function (w, p) { pos[w] = p; });
@@ -829,6 +842,13 @@
     S.segs.forEach(function (ws) {
       if (found.clause || ws.length < 2 || S.segs.length < 2 || contiguous(ws)) { return; }
       var ps = ws.map(function (w) { return pos[w]; }).sort(function (a, b) { return a - b; }), run = [ps[0]];
+      for (var k = 1; k < ps.length && ps[k] === ps[k - 1] + 1; k++) { run.push(ps[k]); }
+      found.clause = ps.filter(function (p) { return run.indexOf(p) < 0; });
+    });
+    /* (2.20) a relative clause stays whole, also in a sentence of one comma part */
+    (S.rels || []).forEach(function (R) {
+      if (found.clause || R.members.length < 2 || contiguous(R.members)) { return; }
+      var ps = R.members.map(function (w) { return pos[w]; }).sort(function (a, b) { return a - b; }), run = [ps[0]];
       for (var k = 1; k < ps.length && ps[k] === ps[k - 1] + 1; k++) { run.push(ps[k]); }
       found.clause = ps.filter(function (p) { return run.indexOf(p) < 0; });
     });
@@ -846,7 +866,7 @@
       } else if (L.limit === "not") {
         if (pos[L.target] !== p + 1) { bad = [p]; }
       } else if (L.limit === "first") {
-        var mine = S.segs[S.seg[L.word]].map(function (w) { return pos[w]; });
+        var mine = (L.members || S.segs[S.seg[L.word]]).map(function (w) { return pos[w]; });   /* (2.20) members: a relative clause */
         if (p !== Math.min.apply(null, mine)) { bad = [p]; }
         /* (2.14) an et or sed that begins a later half: every word of the half written before it stands before it */
         else if (L.before && L.before.some(function (w) { return pos[w] > p; })) { bad = [p]; }
@@ -854,7 +874,7 @@
         var at = function (q) { for (var w = 0; w < perm.length; w++) { if (pos[w] === q) { return w; } } return -1; };
         var a = at(p - 1), b = at(p + 1), inL = function (w) { return L.L.indexOf(w) >= 0; }, inR = function (w) { return L.R.indexOf(w) >= 0; };
         if (!(a >= 0 && b >= 0 && ((inL(a) && inR(b)) || (inR(a) && inL(b))))) { bad = [p]; }
-      } else if (L.limit === "que") {
+      } else if (L.limit === "que" || L.limit === "antecedent") {   /* (2.20) antecedent: right after its block, as que */
         if (!(p > 0 && L.partner.some(function (w) { return pos[w] === p - 1; }))) { bad = [p]; }
       } else if (L.limit === "predicate") {
         var ms = function (ws) { return Math.min.apply(null, ws.map(function (w) { return pos[w]; })); };

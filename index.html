@@ -362,7 +362,7 @@
           <p class="i-lead">Follows <i>Wheelock’s Latin</i>, chapter by chapter.</p>
           <dl class="i-rows" id="cd-course">
             <div><dt>6th grade<i aria-hidden="true"> · </i><span>Chapters 1 to 8</span></dt><dd>Case files, whole sentences and drills for every chapter</dd></div>
-            <div><dt>7th grade<i aria-hidden="true"> · </i><span>Chapters 9 to 17</span></dt><dd>Case files for chapters 9 to 14 so far, noun drills for every chapter</dd></div>
+            <div><dt>7th grade<i aria-hidden="true"> · </i><span>Chapters 9 to 17</span></dt><dd>Case files, whole sentences and drills for every chapter</dd></div>
             <div><dt>8th grade<i aria-hidden="true"> · </i><span>Chapters 18 to 27</span></dt><dd>Case files for chapters 18, 20 and 22 so far, noun drills for every chapter</dd></div>
             <div><dt>9th grade<i aria-hidden="true"> · </i><span>Chapters 28 to 40</span></dt><dd>Noun drills for every chapter, case files on the way</dd></div>
           </dl>
@@ -637,8 +637,13 @@
      4, 5, 6, 7, 8, 10, 11 and 12. (2.16) Chapter 13's case files are on sē, suus and ipse (plain text, as chapter
      11's), and it has an "Every verb" file: the drill's FILES are 1, 4, 5, 6, 7, 8, 10, 11, 12 and 13. (2.17) Chapter
      14's case files are on i-stem nouns and three jobs of the ablative (plain text), and it has an "Every verb" file:
-     the drill's FILES are 1, 4, 5, 6, 7, 8, 10, 11, 12, 13 and 14 */
-  var CD_ABOUT = { 1: "on verbs", 2: "on the jobs of the cases and a noun’s gender and base", 4: "on sum, neuter nouns and adjectives", 5: "on verbs and nouns", 6: "on sum, possum and the infinitive", 7: "on the third declension", 8: "on the third conjugation and prepositions", 9: "on hic, ille, iste and the nine -īus words", 10: "on the fourth conjugation and the -iō verbs", 11: "on ego, tū, is and īdem", 12: "on the perfect tenses", 13: "on sē, suus and ipse", 14: "on i-stem nouns and three jobs of the ablative" }, CD_VERB_FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14];
+     the drill's FILES are 1, 4, 5, 6, 7, 8, 10, 11, 12, 13 and 14. (2.18) Chapter 15's case files are on numbers, the
+     genitive of the whole and the ablative of time (plain text), and it has an "Every verb" file: the drill's FILES
+     are 1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14 and 15. (2.19) Chapter 16's case files are on adjectives like fortis, ācer
+     and potēns (plain text), and it has an "Every verb" file: the drill's FILES are 1, 4, 5, 6, 7, 8, 10, 11, 12, 13,
+     14, 15 and 16. (2.20) Chapter 17's case files are on the relative pronoun quī, quae and quod (plain text), and it has
+     an "Every verb" file: the drill's FILES are 1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16 and 17 */
+  var CD_ABOUT = { 1: "on verbs", 2: "on the jobs of the cases and a noun’s gender and base", 4: "on sum, neuter nouns and adjectives", 5: "on verbs and nouns", 6: "on sum, possum and the infinitive", 7: "on the third declension", 8: "on the third conjugation and prepositions", 9: "on hic, ille, iste and the nine -īus words", 10: "on the fourth conjugation and the -iō verbs", 11: "on ego, tū, is and īdem", 12: "on the perfect tenses", 13: "on sē, suus and ipse", 14: "on i-stem nouns and three jobs of the ablative", 15: "on numbers, the genitive of the whole and the ablative of time", 16: "on adjectives like fortis, ācer and potēns", 17: "on the relative pronoun quī, quae and quod" }, CD_VERB_FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17];
   function cdAbout(c) { return CD_ABOUT[c] || "on the jobs of the cases"; }
   /* (2.8) the chapters with a "Say It in English" and a "Say It in Latin" file: those whose entry in courses.js names
      its js/units/ch0Nt.js (the two come together) */

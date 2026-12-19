@@ -40,8 +40,19 @@
  *   and in the six tenses, from chapter 13 by its own chapter. (2.17) Chapter 14 teaches five verbs and no new form:
  *   appellō, mūtō and vītō of the 1st conjugation (like laudō), teneō of the 2nd (like moneō, third part tenuī), currō
  *   of the 3rd (like agō, third part cucurrī), each in the cells of its family and in the six tenses, from chapter 14 by
- *   its own chapter. Ready chapters: 1 to 14. Verbs never drilled: salveō (a greeting, in the Notebook only), necō
- *   (chapter 7) and the other harsh verbs of later chapters.
+ *   its own chapter. (2.18) Chapter 15 teaches five verbs and no new form: exspectō of the 1st conjugation (like
+ *   laudō), timeō of the 2nd (like moneō, third part timuī; it has no fourth part, and no form is made from one),
+ *   committō of the 3rd (like agō, third part commīsī), iaciō and ēiciō of the -iō kind of the 3rd (like capiō, third
+ *   parts iēcī and ēiēcī), each in the cells of its family and in the six tenses, from chapter 15 by its own chapter.
+ *   (2.19) Chapter 16 teaches one verb and no new form: regō of the 3rd conjugation (like agō, third part rēxī, as dīcō
+ *   has dīxī), in the cells of its family and in the six tenses, from chapter 16 by its own chapter.
+ *   (2.20) Chapter 17 teaches eight verbs and no new form: dēsīderō, nāvigō and recitō of the 1st conjugation (like
+ *   laudō), dēleō of the 2nd (like moneō, third part dēlēvī), admittō and neglegō of the 3rd (like agō, third parts
+ *   admīsī and neglēxī), cupiō and incipiō of the -iō kind of the 3rd (like capiō, third parts cupīvī and incēpī), each
+ *   in the cells of its family and in the six tenses, from chapter 17 by its own chapter.
+ *   Ready chapters: 1 to 17. Verbs never drilled: salveō (a greeting, in the Notebook only), necō
+ *   (chapter 7) and the other harsh verbs of later chapters; (2.20) and coepī (chapter 17: it has only the perfect
+ *   system, and the drill builds every verb from its present system; the case files teach it beside incipiō).
  *   Two marks of the verb table narrow the English: "imp:no" (dēbeō, habeō, satiō, cēnō, valeō): the imperative
  *   is never asked, as its order would be odd ("owe!") or would mislead (valē is “good-bye” in the book);
  *   "no-ing" (amō, dēbeō, habeō, valeō): the "-ing" English reads oddly, so the imperfect is "used to ___"
@@ -92,7 +103,10 @@
  * need more than FRESH_VERB_ONLY), at most two on one of them. (2.16) Chapter 13: every question on one of its four
  * verbs, FRESH_VERB_ONLY of ten (two families the class knows need no half of every round), at most two on one of
  * them; the rest keeps chapter 12's six tenses and kinds fresh. (2.17) Chapter 14 the same: FRESH_VERB_ONLY of ten on
- * its five verbs, at most two on one of them.
+ * its five verbs, at most two on one of them. (2.18) Chapter 15 the same: FRESH_VERB_ONLY of ten on its five verbs, at
+ * most two on one of them. (2.19) Chapter 16 has one new verb, regō: FRESH_ONE_VERB (two) of ten on it, as no new verb
+ * of chapters 13 to 15 has more than two, the rest keeping chapter 12's six tenses and kinds fresh. (2.20) Chapter 17
+ * as 13 to 15: FRESH_VERB_ONLY of ten on its eight verbs, at most two on one of them.
  * The cards of a question are the right one and only real forms of the same verb (or their English) that a file
  * of that chapter may ask. Option keys: every card's key is the cell it stands for ("impf.3p"; for the versions
  * kind the cell and the version, "pres.3s/ing"), a Latin card's label is the form (latin: true). A key is never
@@ -163,12 +177,33 @@
      cecidī); tenuī (teneō) beside the -uī thirds of the second conjugation (monuī, habuī, docuī). A group here counts
      only where its first verb is in the pool (from chapter 14), so that the look-alikes of chapters 1 to 13 stay as
      they were */
-  var LOOKALIKE_LATER = [["ch14-curro", "ch01-do", "ch13-sto", "ch12-cado"], ["ch14-teneo", "ch01-moneo", "ch03-habeo", "ch08-doceo"]];
+  var LOOKALIKE_LATER = [["ch14-curro", "ch01-do", "ch13-sto", "ch12-cado"], ["ch14-teneo", "ch01-moneo", "ch03-habeo", "ch08-doceo"],
+    /* (2.18) the look-alikes of chapter 15's verbs (the plan's T16): timuī beside monuī and tenuī; commīsī beside mīsī and
+       āmīsī (committō, mittō and āmittō may stand on the cards of one question: the slip to teach, T14); iēcī beside
+       cēpī and fēcī (a long ē in the stem), ēiēcī beside iēcī (iaciō and ēiciō may stand together too). Each group
+       counts only from chapter 15, where its first verb is in the pool */
+    ["ch15-timeo", "ch01-moneo", "ch14-teneo"], ["ch15-committo", "ch11-mitto", "ch12-amitto"], ["ch15-iacio", "ch10-capio", "ch10-facio", "ch15-eicio"],
+    ["ch15-eicio", "ch15-iacio", "ch10-capio", "ch10-facio"],
+    /* (2.19) the look-alikes of chapter 16's regō (the plan's section 6): rēxī beside dīxī and dūxī, known third parts with
+       an x before the -ī; on its entry questions rēxit beside dīxit, dūxit, trāxit and vīxit (entryQuestion). The group
+       counts only from chapter 16, where its first verb is in the pool */
+    ["ch16-rego", "ch10-dico", "ch08-duco", "ch08-traho", "ch10-vivo"],
+    /* (2.20) the look-alikes of chapter 17's verbs (the plan's section 6 and T15): neglēxī beside intellēxī, dīlēxī and
+       rēxī; incēpī beside cēpī, fēcī and iēcī; admīsī beside mīsī, āmīsī and commīsī; cupīvī beside audīvī; dēlēvī (no
+       model) beside monuī and mānsī. Each group counts only from chapter 17, where its first verb is in the pool */
+    ["ch17-neglego", "ch11-intellego", "ch13-diligo", "ch16-rego"], ["ch17-incipio", "ch10-capio", "ch10-facio", "ch15-iacio"],
+    ["ch17-admitto", "ch11-mitto", "ch12-amitto", "ch15-committo"], ["ch17-cupio", "ch10-audio"], ["ch17-deleo", "ch01-moneo", "ch05-maneo"]];
   /* (2.17) verbs that never stand on the cards of one question: appellō names, vocō calls (the plan of chapter 14, T15).
-     appellō is in no pool before chapter 14, so the cards of chapters 1 to 13 stay as they were */
-  var APART = [["ch14-appello", "ch01-voco"]];
+     appellō is in no pool before chapter 14, so the cards of chapters 1 to 13 stay as they were. (2.20) Nor cupiō and
+     dēsīderō, whose entries both say “desire, long for” (the plan of chapter 17, T16); both are of chapter 17 */
+  var APART = [["ch14-appello", "ch01-voco"], ["ch17-cupio", "ch17-desidero"]];
   /* (2.17) a third part that doubles a syllable, set beside an earlier one in its note (thirdNote): cucurrī as cecidī */
   var DOUBLED_LIKE = { "ch14-curro": "ch12-cado" };
+  /* (2.18) three verbs of chapter 15 whose third part is a known verb's, set beside it in their note (thirdNote):
+     commīsī as mīsī, iēcī as cēpī, ēiēcī as iēcī; (2.19) and chapter 16's rēxī as dīxī (the plan's section 6) */
+  /* (2.20) and chapter 17's admīsī as mīsī, neglēxī as intellēxī, incēpī as cēpī, cupīvī as audīvī (the plan's section 6) */
+  var KNOWN_LIKE = { "ch15-committo": "ch11-mitto", "ch15-iacio": "ch10-capio", "ch15-eicio": "ch15-iacio", "ch16-rego": "ch10-dico",
+    "ch17-admitto": "ch11-mitto", "ch17-neglego": "ch11-intellego", "ch17-incipio": "ch10-capio", "ch17-cupio": "ch10-audio" };
   function apart(v, w) { return APART.some(function (g) { return (g[0] === v.id && g[1] === w.id) || (g[1] === v.id && g[0] === w.id); }); }
   var PERSON = { "1s": "1st person singular", "2s": "2nd person singular", "3s": "3rd person singular", "1p": "1st person plural", "2p": "2nd person plural", "3p": "3rd person plural" };
   var PSHORT = { "1s": "1st sg.", "2s": "2nd sg.", "3s": "3rd sg.", "1p": "1st pl.", "2p": "2nd pl.", "3p": "3rd pl." };
@@ -178,18 +213,24 @@
      questions of a round: one verb that goes like a model verb needs no half of every round, and the other questions
      keep the tenses of chapters 5 and 6 fresh */
   var FRESH_VERB_ONLY = 3;
+  /* (2.19) from chapter 16, a chapter after 12 whose only new thing is ONE verb (16: regō) asks it in this many questions
+     of a round: no new verb of chapters 13 to 15 comes up more than twice in a round, and FRESH_VERB_ONLY is for several
+     new verbs (chapter 7's audeō, alone, keeps FRESH_VERB_ONLY) */
+  var FRESH_ONE_VERB = 2;
   /* the chapters whose every form is held against a frozen list of checked forms (a chapter is ready only if every one
      before it is; (2.9) 7 and 8, with their golden lists; (2.13) 9, which teaches no verb form, and 10 with its golden
      list; (2.14) 11, its three verbs held against their golden list; (2.15) 12, the perfect system of every verb held
      against its golden list; (2.16) 13, its four verbs in the six tenses held against their golden list; (2.17) 14, its
-     five verbs in the six tenses held against their golden list) */
-  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+     five verbs in the six tenses held against their golden list; (2.18) 15, its five verbs in the six tenses held against
+     their golden list; (2.19) 16, its one verb, regō, in the six tenses held against its golden list; (2.20) 17, its eight
+     verbs in the six tenses held against their golden list) */
+  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
   var LAST = READY[READY.length - 1];
   /* the chapters with an "Every verb" file in this release (chapters 2 and 3 add no verb grammar; (2.9) chapter 7 has
      one for its new verb audeō, chapter 8 for the 3rd conjugation; (2.13) chapter 9 has none: it teaches no verb;
      chapter 10 has one for the 4th conjugation and the -iō verbs; (2.14) chapter 11 one for its three new verbs; (2.15)
-     chapter 12 one for the three tenses of the perfect system; (2.16) chapter 13 one for its four new verbs; (2.17) chapter 14 one for its five new verbs) */
-  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14];
+     chapter 12 one for the three tenses of the perfect system; (2.16) chapter 13 one for its four new verbs; (2.17) chapter 14 one for its five new verbs; (2.18) chapter 15 one for its five new verbs; (2.19) chapter 16 one for its one new verb; (2.20) chapter 17 one for its eight new verbs) */
+  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17];
   /* the book's model verbs: the chart question draws them twice as often ((2.9) agō, the book's model of the 3rd
      conjugation; (2.13) audiō and capiō, the book's models of the 4th conjugation and the -iō verbs) */
   var MODELS = { "ch01-laudo": 1, "ch01-moneo": 1, "ch08-ago": 1, "ch10-audio": 1, "ch10-capio": 1 };
@@ -609,7 +650,9 @@
       else if (cell === "imp.pl") { s = "the stem " + st + " plus " + end("te"); }
       else if (cell === "inf.pres") { s = "the stem " + st + " plus " + end("re"); }
     } else {
-      var audio = byId("ch10-audio"), ago = byId("ch08-ago"), i = P.indexOf(personOf(cell));
+      /* (2.18) an -iō verb of chapter 15 or later (iaciō, ēiciō) is named beside capiō, the model of its own family,
+         where two vowels meet ("like capiam"); the -iō verbs of chapter 10 keep audiō */
+      var audio = byId(v.chapter >= 15 ? "ch10-capio" : "ch10-audio"), ago = byId("ch08-ago"), i = P.indexOf(personOf(cell));
       /* the model this cell goes like: audiō where two vowels come together (capiō, capiunt, the future, the
          imperfect), agō in capis, capit, capimus, capitis and in the orders and the infinitive */
       var likeAudio = finite(cell) && (t !== "pres" || i === 0 || i === 5), model = likeAudio ? audio : ago;
@@ -825,7 +868,8 @@
        shows it; the present is alit."; alēs: ē, alunt: u); not the 1st person singular (alō, alam differ enough) */
     if (v.conj === "3" && target && finite(cell) && finite(target) && personOf(cell) !== "1s" && tenseOf(cell) !== tenseOf(target) && has(["pres", "fut"], tenseOf(cell)) && has(["pres", "fut"], tenseOf(target))) {
       var x3 = f(v, cell), pe3 = { "2s": "s", "3s": "t", "1p": "mus", "2p": "tis", "3p": "nt" }[personOf(cell)];
-      return " Its " + la(x3.charAt(x3.length - pe3.length - 1)) + " shows it; the " + TENSE[tenseOf(target)] + " is " + la(f(v, tenseOf(target) + "." + personOf(cell))) + ".";
+      /* (2.18) the place named: "Its i before -t shows it" (the card's own person's ending) */
+      return " Its " + la(x3.charAt(x3.length - pe3.length - 1)) + " before " + end(pe3) + " shows it; the " + TENSE[tenseOf(target)] + " is " + la(f(v, tenseOf(target) + "." + personOf(cell))) + ".";
     }
     if (!newKind(v) || !target || !finite(cell) || !finite(target) || tenseOf(cell) === tenseOf(target)) { return ""; }
     var t = tenseOf(cell), x = f(v, cell).slice(root3(v).length);
@@ -926,6 +970,16 @@
   }
   /* (2.15) the kind name, a card that differs from the form in the prompt only in its long marks
      (venit, vēnit; venīmus, vēnimus): both said with the vowel that tells them, the first that differs (the stem's) */
+  /* (2.18) the kinds name and versions, a verb of the third conjugation (not the -iō verbs, not the 4th), a card of the
+     present against an answer of the future or the other way, the same person, not the 1st person singular (the
+     condition of tenseLetters' third-conjugation branch): each form's own letter before its person's ending, with its
+     long mark ("committet, with e. But committit has i"; committēs: ē, committunt: u). null for any other card */
+  function letters3(v, cell, target) {
+    if (!(v.conj === "3" && target && finite(cell) && finite(target) && personOf(cell) !== "1s" && personOf(cell) === personOf(target) && tenseOf(cell) !== tenseOf(target) && has(["pres", "fut"], tenseOf(cell)) && has(["pres", "fut"], tenseOf(target)))) { return null; }
+    var pe = { "2s": "s", "3s": "t", "1p": "mus", "2p": "tis", "3p": "nt" }[personOf(cell)], x = f(v, cell), y = f(v, target);
+    if (!pe) { return null; }
+    return { card: x.charAt(x.length - pe.length - 1), right: y.charAt(y.length - pe.length - 1) };
+  }
   function nameLong(v, cell, target) {
     if (!perfApart(cell, target) || personOf(cell) !== personOf(target)) { return ""; }
     var x = f(v, cell), y = f(v, target), k = 0;
@@ -1081,13 +1135,15 @@
         else if (tt === "pres" && d && d.vow && d.end) { s = "Here the present has " + la(d.vow) + " before " + end(d.end) + ", and no " + sign("ēbā") + "."; }
         else if (tt === "pres") { s = "The present of " + la(v.headword) + " has " + la("i") + " before the ending (" + la("u") + " before " + end("nt") + "), and no " + sign("ēbā") + "."; }
         else if (tt === "impf") { s = "Here the imperfect has " + sign("ēbā") + " between stem and ending."; }
-        else { s = "The future of the third conjugation has " + la("ē") + " before the ending (" + la("e") + " before " + end("t") + " and " + end("nt") + ").";
+        /* (2.18) the future's clue says "Here": a 1st person singular in -am has no ē */
+        else { s = "Here the future has " + la("ē") + " before the ending (" + la("e") + " before " + end("t") + " and " + end("nt") + ").";
           /* (2.9) the 1st person singular has no e: its clue says what it ends in, as the present’s does, -am against -ō
              (short enough for a chart question with a clue out on the smallest phone) */
           if (pt === "1s") { s = "The future’s 1st person singular ends in " + end("am") + ": " + la(f(v, "fut.1s")) + ". The present’s ends in " + end("ō") + ": " + la(f(v, "pres.1s")) + "."; }
           /* (2.9) a clue that rules out an imperfect card names what the imperfect has, -ēbā-: agēs and agam alone
              would not tell a child why agēbās and agēbam are wrong (they have an ē and an -am too) */
-          sImpf = "The future of the third conjugation has no " + sign("ēbā") + (pt === "1s" ? ": its 1st person singular is the stem plus " + la("a") + " and " + end("m") + ": " + la(f(v, "fut.1s")) + "." : ": just " + la("ē") + " before the ending (" + la("e") + " before " + end("t") + " and " + end("nt") + ")."); }
+          /* (2.18) every person but the 1st singular: "Here the future has no -ēbā-" */
+          sImpf = (pt === "1s" ? "The future of the third conjugation has no " + sign("ēbā") + ": its 1st person singular is the stem plus " + la("a") + " and " + end("m") + ": " + la(f(v, "fut.1s")) + "." : "Here the future has no " + sign("ēbā") + ": just " + la("ē") + " before the ending (" + la("e") + " before " + end("t") + " and " + end("nt") + ")."); }
       } else if (newKind(v)) {
         /* (2.13) the 4th conjugation and the -iō verbs: an e (ē) after the i is the future (audiet, audiēs), -iam its 1st
            person singular; none is the present (audīs, audiunt), -iō its 1st person singular; -iēbā- the imperfect. One
@@ -1137,7 +1193,8 @@
       var ns = q(cap(WHO[pt])) + (many ? " means more than one person: the form is plural." : " means one person: the form is singular.");
       list.push({ say: ns, out: function (c) { return numberOf(c) !== pt.charAt(1); } });
     } else if (target === "inf.pres") {
-      list.push({ say: irr(v) ? "The infinitive is the second form of the dictionary entry." : "The infinitive ends in " + end("re") + ": " + qEnd(en1(v, target)), out: function (c) { return c !== "inf.pres"; } });
+      /* (2.18) a regular verb's infinitive clue says "Here": esse and posse do not end in -re */
+      list.push({ say: irr(v) ? "The infinitive is the second form of the dictionary entry." : "Here the infinitive ends in " + end("re") + ": " + qEnd(en1(v, target)), out: function (c) { return c !== "inf.pres"; } });
     } else if (target === "imp.sg") {
       /* (2.13) an -iō verb's order goes like agō's (cape; fac short), the 4th conjugation's like laudā (audī); (2.17) the
          clue is true of this verb's family only: it says “Here” */
@@ -1273,7 +1330,8 @@
         /* (2.6) the headword's own form is asked plainly: "Which form is <i>iuvō</i>?" (not "What form of iuvō is iuvō?") */
         prompt: right === v.headword ? "Which form is " + la(right) + "?" : hideN ? "What form of " + la(v.headword) + " is " + la(right) + "?" : "What form of " + named(v) + " is " + la(right) + "?",
         options: [target].concat(ch.wrong).map(function (c) { return englishCard(v, c, C); }), answer: target, why: whyForm(v, target, C, false, shortTell(v, target, ch.wrong)), whyNot: {} };
-      ch.wrong.forEach(function (c) { o.whyNot[c] = nameLong(v, c, target) || nameCard(v, c, target) + butForm(v, c, target, kind); keyOf[c] = c; });
+      /* (2.18) the third conjugation's present against its future: "The future would be committet, with e. But committit has i: the present." */
+      ch.wrong.forEach(function (c) { var l3 = letters3(v, c, target); o.whyNot[c] = nameLong(v, c, target) || (l3 ? "The " + TENSE[tenseOf(c)] + " would be " + la(f(v, c)) + ", with " + la(l3.card) + ". But " + la(f(v, target)) + " has " + la(l3.right) + ": the " + TENSE[tenseOf(target)] + "." : nameCard(v, c, target) + butForm(v, c, target, kind)); keyOf[c] = c; });
       return finish(o, v, keyOf, ch.clues, function (c) { return "<b>" + label(c, C) + "</b>"; });
     }
     if (kind === "tense" || kind === "number") {
@@ -1329,7 +1387,8 @@
         whyNot: {} };
       /* (2.15) the perfect with “not”: a third version, for the texts only (the plan's choice) */
       if (tenseOf(target) === "perf") { o.why += " With “not” it is " + q(WHO[personOf(target)] + " did not " + v.en.v) + "."; }
-      ch.wrong.forEach(function (c) { var k = vkey(c, rightV); o.whyNot[k] = q(cap(cardEnglish(v, c, rightV))) + " is " + la(f(v, c)) + versionCard(c, target) + butForm(v, c, target); keyOf[c] = k; });
+      /* (2.18) the third conjugation's present against its future: "“He / she / it will entrust” is committet, with e: the future. But committit has i: the present." */
+      ch.wrong.forEach(function (c) { var k = vkey(c, rightV), l3 = letters3(v, c, target); o.whyNot[k] = q(cap(cardEnglish(v, c, rightV))) + " is " + la(f(v, c)) + (l3 ? ", with " + la(l3.card) + ": the " + TENSE[tenseOf(c)] + ". But " + la(f(v, target)) + " has " + la(l3.right) + ": the " + TENSE[tenseOf(target)] + "." : versionCard(c, target) + butForm(v, c, target)); keyOf[c] = k; });
       return finish(o, v, keyOf, ch.clues, function (c) { return q(cardEnglish(v, c, rightV)); });
     }
     if (kind === "mood") {
@@ -1378,7 +1437,10 @@
   /* (2.15) the look-alike verbs of a verb (LOOKALIKE), in the pool, with a third part */
   function lookalikes(v, pool) {
     var out = [];
-    LOOKALIKE.concat(LOOKALIKE_LATER.filter(function (g) { var w0 = byId(g[0]); return !!w0 && has(pool, w0); })).forEach(function (g) {
+    /* (2.18) a group of chapter 15 or later counts for its own first verb too: the entry kind's pool leaves the verb out, so
+       without this commīsī and timuī would never meet mīsī, āmīsī, monuī and tenuī there. Chapter 14's groups stay as they
+       were, so that nothing before chapter 15 changes */
+    LOOKALIKE.concat(LOOKALIKE_LATER.filter(function (g) { var w0 = byId(g[0]); return !!w0 && (has(pool, w0) || (w0 === v && w0.chapter >= 15)); })).forEach(function (g) {
       if (!has(g, v.id)) { return; }
       g.forEach(function (id) { var w = byId(id); if (w && w !== v && has(pool, w) && perfStem(w) !== null && !has(out, w)) { out.push(w); } });
     });
@@ -1394,6 +1456,8 @@
     if (v.conj === "1" && st && t3 === st + "vī") { return "Like almost every verb of the first conjugation, it is the stem " + la(st + "-") + " and " + end("vī") + "."; }
     if (v.conj === "2" && st && t3 === st.slice(0, -1) + "uī") {
       var likeU = drillable(C).filter(function (w) { return w !== v && w.conj === "2" && w.parts[2] === presStem(w).slice(0, -1) + "uī"; }).slice(0, 2).map(function (w) { return la(w.parts[2]); });
+      /* (2.18) timeō: two models by id that are not on its question's cards (monuī and tenuī are) */
+      if (v.id === "ch15-timeo" && has(drillable(C), byId("ch01-debeo")) && has(drillable(C), byId("ch03-habeo"))) { likeU = [la(byId("ch01-debeo").parts[2]), la(byId("ch03-habeo").parts[2])]; }
       return "It ends in " + end("uī") + (likeU.length === 2 ? ", like " + joinWords(likeU, "and") : "") + ".";
     }
     if (v.conj === "4" && st && t3 === st + "vī") { return "It is the stem " + la(st + "-") + " and " + end("vī") + "."; }
@@ -1402,6 +1466,23 @@
        other notes ("Like dedī of dō, it ..."), so the child sees cu-curr- as ce-cid-. currō is in no pool before chapter 14 */
     var dbl = own(DOUBLED_LIKE, v.id) ? byId(DOUBLED_LIKE[v.id]) : null;
     if (dbl && has(drillable(C), dbl)) { return "Like " + la(dbl.parts[2]) + " of " + la(dbl.headword) + ", it is one to learn: it repeats its first sound, " + la(st + "-") + " to " + la(ps + "-") + "."; } /* (2.17) what changes: the doubled sound */
+    /* (2.18) committō, iaciō, ēiciō: named beside the verb the child knows, when it is in the pool */
+    var kn = own(KNOWN_LIKE, v.id) ? byId(KNOWN_LIKE[v.id]) : null;
+    if (kn && has(drillable(C), kn)) {
+      if (v.id === "ch15-committo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ", its stem changes, " + la(st + "-") + " to " + la(ps + "-") + "."; }
+      if (v.id === "ch15-iacio") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ", its " + la("a") + " becomes " + la("ē") + ": " + la(st + "-") + " to " + la(ps + "-") + "."; }
+      if (v.id === "ch15-eicio") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la("ē") + " in front: " + la(st + "-") + " to " + la(ps + "-") + "."; }
+      if (v.id === "ch16-rego") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + ", with a long " + la("ē") + "."; }
+      /* (2.20) chapter 17: admīsī as committō's commīsī (mittō with letters in front); neglēxī as regō's rēxī (the e made
+         long); incēpī as ēiciō's ēiēcī (cēpī with letters in front); cupīvī beside audīvī, its -īvī */
+      if (v.id === "ch17-admitto") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ", its stem changes, " + la(st + "-") + " to " + la(ps + "-") + "."; }
+      if (v.id === "ch17-neglego") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + ", with a long " + la("ē") + "."; }
+      if (v.id === "ch17-incipio") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la("in-") + " in front: " + la(st + "-") + " to " + la(ps + "-") + "."; }
+      if (v.id === "ch17-cupio") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; } /* (2.19) rēxī as dīxī: the stem reg- becomes rēx-, its e made long */ /* (2.18) "with ē in front": the entry kind's "has ē- in front" */
+    }
+    /* (2.20) dēleō's dēlēvī: no verb of chapters 1 to 16 has a third part in -ēvī (the moneō family's have -uī): its own
+       note (the plan's section 6 and D8) */
+    if (v.id === "ch17-deleo" && st && t3 === st + "vī") { return "Its stem " + la(st + "-") + " keeps its " + la("ē") + " and adds " + end("vī") + "."; }
     return "It is one to learn: its stem changes, " + la(st + "-") + " to " + la(ps + "-") + ".";
   }
   /* (2.16) a verb of the first conjugation whose third part is not its stem and -vī (dō dedī, iuvō
@@ -1438,7 +1519,7 @@
       options: [{ k: "perf.1s", label: right, latin: true }].concat(wrong.map(function (k) { return { k: k, label: card[k].label, latin: true }; })),
       answer: "perf.1s",
       /* (2.15) the step (the third part is the perfect's “I”, in -ī), how this verb makes it, its stem */
-      why: "The third part is the perfect’s “I”, in " + end("ī") + ": " + la(right) + ", " + qEnd(english(v, "perf.1s")) + " " + (odd1(v) ? thirdOdd1(v, C) : thirdNote(v, C) + " Without " + end("ī") + " it gives the stem " + la(perfStem(v) + "-") + "."),
+      why: "The third part is the perfect’s “I”, in " + end("ī") + ": " + la(right) + ", " + qEnd(english(v, "perf.1s")) + " " + (odd1(v) ? thirdOdd1(v, C) : thirdNote(v, C) + " Without " + end("ī") + " it gives the stem " + la(perfStem(v) + "-") + "." + (v.id === "ch15-timeo" ? " " + la(v.headword) + " has no fourth part." /* lowercase, as the notes start a sentence with a Latin form */ : "")), /* (2.18) timeō's note ends with its missing fourth part */
       whyNot: {} };
     /* a card of the verb: what it is, and that the third part is “I” in -ī (the perfect's “he / she / it” is -it); a
        look-alike: whose third part it is, and the verb of this entry */
@@ -1457,7 +1538,10 @@
       /* (2.17) never a verb kept apart from v (APART) */
       return w !== v && perfStem(w) !== null && !apart(v, w) && !cells(w, C).some(function (c) { return f(w, c) === x; });
     });
-    var looks = lookalikes(v, pool).slice(0, 2);
+    /* (2.19) a verb of chapter 16 or later (regō): three look-alikes of its group, chosen by the question's id (rēxit beside
+       dīxit, dūxit, trāxit and vīxit, the plan's section 6), so that every wrong card is one of them; before chapter 16
+       the first two, as before */
+    var looks = v.chapter >= 16 ? lookalikes(v, pool).sort(function (a, b) { return hash(id + a.id) - hash(id + b.id) || (a.id < b.id ? -1 : 1); }).slice(0, 3) : lookalikes(v, pool).slice(0, 2);
     var rest = pool.filter(function (w) { return !has(looks, w); }).sort(function (a, b) { return hash(id + a.id) - hash(id + b.id) || (a.id < b.id ? -1 : 1); });
     /* (2.17) the first three, never two kept apart (APART) on the cards of one question: where no such pair is in the
        pool, the same three as before */
@@ -1465,7 +1549,17 @@
     if (others.length < 2) { return null; }
     others.forEach(function (w) { var k = cell + "/" + shortId(w); wrong.push(k); card[k] = w; });
     var entryOf = function (w) { return w.parts[0] + ", " + w.parts[1]; };
-    var cands = wrong.map(function (k) { var w = card[k]; return { say: la(entryOf(w)) + " has the third part " + la(w.parts[2]) + ".", out: function (y) { return y === k; } }; });
+    /* (2.18) from chapter 15: where the asked form and the card's are one form with or without letters in front (ēiēcit
+       and iēcit, commīsit and mīsit), the clue and the alibi say those letters ("ē-", "com-") instead of "It would make" */
+    var front = function (w) {
+      var y = f(w, cell);
+      if (v.chapter < 15 || y === x) { return null; }
+      if (x.length > y.length && x.slice(-y.length) === y) { return { pre: x.slice(0, x.length - y.length), longer: true }; }
+      if (y.length > x.length && y.slice(-x.length) === x) { return { pre: y.slice(0, y.length - x.length), longer: false }; }
+      return null;
+    };
+    var frontSay = function (fr) { return la(x) + " has " + (fr.longer ? "" : "no ") + la(fr.pre + "-") + " in front"; };
+    var cands = wrong.map(function (k) { var w = card[k], fr = front(w); return { say: la(entryOf(w)) + " has the third part " + la(w.parts[2]) + "." + (fr ? " " + frontSay(fr) + "." : ""), out: function (y) { return y === k; } }; });
     var cl = pickClues(cands, wrong);
     if (!cl) { return null; }
     var o = { id: id, type: "choice", shuffle: true,
@@ -1476,7 +1570,8 @@
          English version; a wrong card: its own third part and the form it would make here */
       why: "Take off the ending and find the third part, then the verb whose third part it is. " + la(x) + " is the <b>" + cellName(cell) + "</b>: " + howBuiltPerf(v, cell, build(v, cell)) + ". It means " + qEnd(en1(v, cell)),
       whyNot: {} };
-    wrong.forEach(function (k) { var w = card[k]; o.whyNot[k] = la(entryOf(w)) + " has the third part " + la(w.parts[2]) + ", " + q(en1(w, "perf.1s")) + ". It would make " + la(f(w, cell)) + ", not " + la(x) + "."; });
+    /* (2.18) the alibi of a card with letters in front (front above): "... ēiēcit has ē- in front: it is ēiciō’s." */
+    wrong.forEach(function (k) { var w = card[k], fr = front(w); o.whyNot[k] = la(entryOf(w)) + " has the third part " + la(w.parts[2]) + ", " + q(en1(w, "perf.1s")) + ". " + (fr ? frontSay(fr) + ": it is " + la(v.headword) + "’s." : "It would make " + la(f(w, cell)) + ", not " + la(x) + "."); });
     o.clues = cl.map(function (y) { return { say: y.c.say + thatRulesOut(la(entryOf(card[y.out]))), eliminates: y.out }; });
     return o;
   }
@@ -1619,6 +1714,9 @@
        the round, as chapter 10 does its verbs; one such verb alone (7: audeō) keeps FRESH_VERB_ONLY */
     /* (2.16) from chapter 13 (four verbs of two families the class knows: alō, dīligō, iungō like agō, stō like laudō)
        FRESH_VERB_ONLY, as chapter 7: the rest keeps chapter 12's six tenses and kinds fresh */
+    /* (2.19) from chapter 16, one new verb and no new form (16: regō): FRESH_ONE_VERB, so that it comes up twice, never more */
+    if (C >= 16 && !newCells(C) && drillable(C).filter(function (v) { return v.chapter === C; }).length === 1) { return { all: false, n: Math.min(Math.ceil(count / 2), FRESH_ONE_VERB) }; }
+    /* (2.20) chapter 17 (eight new verbs, no new form) takes the next line, as 13 to 15: FRESH_VERB_ONLY */
     if (C > PERF_FROM && !newCells(C)) { return { all: false, n: Math.min(Math.ceil(count / 2), FRESH_VERB_ONLY) }; }
     if (C >= 5 && !newCells(C) && drillable(C).filter(function (v) { return v.chapter === C; }).length > 1) { return { all: false, n: Math.ceil(count / 2) }; }
     return { all: false, n: C < 5 || newCells(C) ? Math.ceil(count / 2) : Math.min(Math.ceil(count / 2), FRESH_VERB_ONLY) };
@@ -1744,15 +1842,52 @@
         /* (2.17) chapter 14's five verbs: no beat longer than chapter 13's. Beat 1 names the new verbs by their first part
            only; beat 3 takes the families in book order (laudō, moneō, agō), a lone verb after the first family as
            "teneō like moneō, third part tenuī" */
-        b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to chapter " + C + ". New in chapter " + C + ": " + numWord(new13.length) + " verbs, " + joinWords(new13.map(function (x) { return la(x.headword); }), "and") + ", with no new forms.";
+        b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to " + (C >= 15 ? "" : "chapter ") + C + ". New in chapter " + C + ": " + numWord(new13.length) + " verbs, " + joinWords(new13.map(function (x) { return la(x.headword); }), "and") + ", with no new forms."; /* (2.18) "from chapter 1 to 15": chapter 15's five headwords are longer, and no beat may be longer than chapter 14's longest */
         var fam14 = [];
         ["1", "2", "3", "4", "3-io"].forEach(function (k) {
           var vs = new13.filter(function (x) { return x.conj === k; });
           if (!vs.length) { return; }
           var t3 = vs.length === 1 && k !== "1" ? ", third part " + la(vs[0].parts[2]) : "";
-          fam14.push(joinWords(vs.map(function (x) { return la(x.headword); }), "and") + (fam14.length ? "" : (vs.length > 1 ? " go" : " goes")) + " like " + la(MODEL13[k]) + t3);
+          /* (2.18) chapter 15 names five third parts, two of one family (iaciō and ēiciō like capiō): each family's third
+             parts in brackets, "like moneō (timuī)", "like capiō (iēcī, ēiēcī)", so that beat 3 is no longer than chapter
+             14's longest beat */
+          if (C >= 15 && k !== "1") { t3 = " (" + vs.map(function (x) { return la(x.parts[2]); }).join(", ") + ")"; }
+          /* (2.18) committō is named beside mittō too, whose third part it shares (KNOWN_LIKE), when mittō is in the pool */
+          var kn15 = C >= 15 && vs.length === 1 && vs[0].id === "ch15-committo" && has(drillable(C), byId(KNOWN_LIKE[vs[0].id])) ? la(byId(KNOWN_LIKE[vs[0].id]).headword) + " and " : "";
+          fam14.push(joinWords(vs.map(function (x) { return la(x.headword); }), "and") + (fam14.length ? "" : (vs.length > 1 ? " go" : " goes")) + " like " + kn15 + la(MODEL13[k]) + t3);
         });
         b3 = cap(fam14.join("; ")) + ". The chart of " + la("agō") + "’s perfect tenses is in your <b>Notebook</b>.";
+        /* (2.18) chapter 15 names two third parts more: its last sentence is shorter, so that no beat is longer than chapter 14's longest */
+        if (C >= 15) { b3 = cap(fam14.join("; ")) + ". " + la("Agō") + "’s chart is in your <b>Notebook</b>."; }
+        /* (2.19) chapter 16: one new verb (regō) and no new form. The blurb and beat 1 say "one verb"; beat 2 how many
+           questions of a round are on it (FRESH_ONE_VERB, freshPlan); beat 3 its family and its third part beside the known
+           third parts of its look-alikes (dīxī, dūxī), and agō's chart in the Notebook, as chapter 15's. The recap: its one
+           row (row13) */
+        if (C >= 16 && new13.length === 1) {
+          var v16 = new13[0], like16 = lookalikes(v16, pool).slice(0, 2);
+          blurb = "New: one verb, " + v16.headword + ". " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+          b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to " + C + ". New in chapter " + C + ": one verb, " + la(v16.headword) + ", with no new forms.";
+          b2 = cap(numWord(size)) + " questions at a time, " + numWord(FRESH_ONE_VERB) + " of them on " + la(v16.headword) + ", with a chart and a synopsis to fill and a third part to find.";
+          b3 = cap(la(v16.headword)) + " goes like " + la(MODEL13[v16.conj]) + ", third part " + la(v16.parts[2]) + (like16.length ? ", like " + joinWords(like16.map(function (w) { return la(w.parts[2]); }), "and") : "") + ". " + la("Agō") + "’s chart is in your <b>Notebook</b>.";
+        }
+        /* (2.20) chapter 17: eight new verbs and no new form (coepī is never drilled). The blurb names them, as chapter 15's;
+           beat 1 says "eight verbs" without their names, as chapter 16's says "one verb"; beat 2 how many questions of a
+           round are on them (FRESH_VERB_ONLY, freshPlan), as chapter 15's; beat 3 their families in book order, a third part
+           only where the family's model would mislead (a first-family verb not in -āvī, a second-family verb not in -uī:
+           dēleō, dēlēvī), and agō's chart in the Notebook, as chapter 16's. The recap: four rows (the -āvī row of three,
+           dēlēvī, then two verbs of one family a row: agō's, capiō's) */
+        if (C >= 17 && new13.length > 1) {
+          b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to " + C + ". New in chapter " + C + ": " + numWord(new13.length) + " verbs, with no new forms.";
+          var fam17 = [];
+          ["1", "2", "3", "4", "3-io"].forEach(function (k) {
+            var vs = new13.filter(function (x) { return x.conj === k; });
+            if (!vs.length) { return; }
+            var odd17 = vs.filter(function (x) { return (k === "1" && x.parts[2] !== presStem(x) + "vī") || (k === "2" && x.parts[2] !== presStem(x).slice(0, -1) + "uī"); });
+            fam17.push(joinWords(vs.map(function (x) { return la(x.headword); }), "and") + (fam17.length ? "" : (vs.length > 1 ? " go" : " goes")) + " like " + la(MODEL13[k]) +
+              (odd17.length ? " (" + odd17.map(function (x) { return la(x.parts[2]); }).join(", ") + ")" : ""));
+          });
+          b3 = cap(fam17.join("; ")) + ". " + la("Agō") + "’s chart is in your <b>Notebook</b>.";
+        }
       }
       chart3 = hasChart("c12-ago") ? "c12-ago" : "";
       var row13 = function (v) { return { ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 3).join(", "), meaning: en1(v, "perf.1s") }; };
@@ -1770,6 +1905,13 @@
           if (reg.length > 1) {
             rows12.push({ ending: "-āvī", k: "verb", number: "third part", example: reg.map(function (x) { return x.parts[2]; }).join(", "), meaning: cap(numWord(reg.length)) + " verbs: " + reg.map(function (x) { return en1(x, "perf.1s"); }).join(", ") });
             vs = vs.filter(function (x) { return reg.indexOf(x) < 0; });
+          }
+          /* (2.18) chapter 15: two new verbs of one family other than the first (iaciō and ēiciō) share one row, so that the
+             card holds four rows at most: the two third parts, the two verbs, the two meanings, each in the same order
+             (no "Two verbs:" in front) */
+          if (C >= 15 && vs.length > 1 && k !== "1") {
+            rows12.push({ ending: vs.map(function (x) { return x.parts[2]; }).join(", "), k: "verb", number: "third part", example: vs.map(function (x) { return x.headword; }).join(", "), meaning: vs.map(function (x) { return en1(x, "perf.1s"); }).join(", ") });
+            vs = [];
           }
           vs.forEach(function (v) { rows12.push(row13(v)); });
         });

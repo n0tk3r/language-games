@@ -5,12 +5,13 @@
  * forms; only the fields the game does not use (notes, alsoListed) are left out.
  *
  * Where it comes from: every noun entry of the vocabulary file of the build (wheelock-vocabulary-by-grade.json,
- * 294 entries; the six double entries such as amīcus/amīca are split, so 298 nouns). Two programs written
- * independently declined every noun: one from the rules of the grammar, one from the endings of the paradigm
- * charts (section 7 of hillsdale-latin-curriculum.md). The two were compared noun by noun; each of the 63
- * differences was decided with its reason (grades/nouns/decisions.md).
+ * 294 entries; the six double entries such as amīcus/amīca are split, and senex, an adjective and a noun in the
+ * vocabulary file, is kept as a noun since 2.19, so 299 nouns). Two programs written independently
+ * declined every noun: one from the rules of the grammar, one from the endings of the paradigm charts (section 7
+ * of hillsdale-latin-curriculum.md). The two were compared noun by noun; each of the 63 differences was decided
+ * with its reason (grades/nouns/decisions.md).
  *
- * How it was checked: grades/nouns/check-nouns.js (37,598 checks, all passing) tests the shape, the characters
+ * How it was checked: grades/nouns/check-nouns.js (37,728 checks, all passing) tests the shape, the characters
  * and macrons, that every noun of the vocabulary is here in book order, the 18 chart nouns of section 7 letter
  * for letter, every other noun against the endings of its model chart, the i-stems, the neuters, the -ius
  * nouns, the fourth and fifth declensions, the plural-only and singular-only nouns, the locatives and the alt
@@ -24,7 +25,7 @@
  *   forms: { nom: [sg, pl], gen, dat, acc, abl, voc }, loc?: [sg, pl], alt?: [{ case, number, form, note }] } ] }
  * A null form is a number or case the noun does not have. alt holds a second form the book allows, after the
  * main form. loc is given only where the book gives a locative.
- * Counts: 298 nouns (1: 81, 2: 80, 3: 91, 3 (i-stem): 26, 4: 14, 5: 5, indeclinable: 1); 20 plural only, 16 singular only.
+ * Counts: 299 nouns (1: 81, 2: 80, 3: 92, 3 (i-stem): 26, 4: 14, 5: 5, indeclinable: 1); 20 plural only, 16 singular only.
  */
 window.CD_NOUNS = {
 "source": "Wheelock's Latin, 7th edition (Hillsdale K-12 split: grade 6 chapters 1-8, grade 7 chapters 9-17, grade 8 chapters 18-27, grade 9 chapters 28-40). Nouns from wheelock-vocabulary-by-grade.json; forms reconciled from two independent generators (gen_a.py, gen_b.js) and reviewed against the section 7 charts of hillsdale-latin-curriculum.md; see decisions.md.",
@@ -173,6 +174,7 @@ window.CD_NOUNS = {
 {"id":"ch16-clementia","chapter":16,"grade":7,"entry":"clēmentia, clēmentiae, f.","headword":"clēmentia","genitive":"clēmentiae","gender":"f","declension":"1","meaning":"mildness, gentleness, mercy","forms":{"nom":["clēmentia","clēmentiae"],"gen":["clēmentiae","clēmentiārum"],"dat":["clēmentiae","clēmentiīs"],"acc":["clēmentiam","clēmentiās"],"abl":["clēmentiā","clēmentiīs"],"voc":["clēmentia","clēmentiae"]}},
 {"id":"ch16-mens","chapter":16,"grade":7,"entry":"mēns, mentis, f.","headword":"mēns","genitive":"mentis","gender":"f","declension":"3 (i-stem)","meaning":"mind, thought, intention","forms":{"nom":["mēns","mentēs"],"gen":["mentis","mentium"],"dat":["mentī","mentibus"],"acc":["mentem","mentēs"],"abl":["mente","mentibus"],"voc":["mēns","mentēs"]},"alt":[{"case":"acc","number":"pl","form":"mentīs","note":"accusative plural in -īs, found in classical authors; the book's charts use -ēs"}]},
 {"id":"ch16-satura","chapter":16,"grade":7,"entry":"satura, saturae, f.","headword":"satura","genitive":"saturae","gender":"f","declension":"1","meaning":"satire","forms":{"nom":["satura","saturae"],"gen":["saturae","saturārum"],"dat":["saturae","saturīs"],"acc":["saturam","saturās"],"abl":["saturā","saturīs"],"voc":["satura","saturae"]}},
+{"id":"ch16-senex","chapter":16,"grade":7,"entry":"senex, senis, m.","headword":"senex","genitive":"senis","gender":"m","declension":"3","meaning":"old man","forms":{"nom":["senex","senēs"],"gen":["senis","senum"],"dat":["senī","senibus"],"acc":["senem","senēs"],"abl":["sene","senibus"],"voc":["senex","senēs"]}},
 {"id":"ch17-libellus","chapter":17,"grade":7,"entry":"libellus, libellī, m.","headword":"libellus","genitive":"libellī","gender":"m","declension":"2","meaning":"little book","forms":{"nom":["libellus","libellī"],"gen":["libellī","libellōrum"],"dat":["libellō","libellīs"],"acc":["libellum","libellōs"],"abl":["libellō","libellīs"],"voc":["libelle","libellī"]}},
 {"id":"ch18-flumen","chapter":18,"grade":8,"entry":"flūmen, flūminis, n.","headword":"flūmen","genitive":"flūminis","gender":"n","declension":"3","meaning":"river","forms":{"nom":["flūmen","flūmina"],"gen":["flūminis","flūminum"],"dat":["flūminī","flūminibus"],"acc":["flūmen","flūmina"],"abl":["flūmine","flūminibus"],"voc":["flūmen","flūmina"]}},
 {"id":"ch18-genus","chapter":18,"grade":8,"entry":"genus, generis, n.","headword":"genus","genitive":"generis","gender":"n","declension":"3","meaning":"origin; kind, type, sort, class","forms":{"nom":["genus","genera"],"gen":["generis","generum"],"dat":["generī","generibus"],"acc":["genus","genera"],"abl":["genere","generibus"],"voc":["genus","genera"]}},
