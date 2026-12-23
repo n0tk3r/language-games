@@ -19,6 +19,7 @@
   function coursesOf(c) {
     if (c && c.grades && c.grades.length && c.units && c.units.length && c.chapters) { return c; }
     return {
+      fallback: true,
       grades: [{ grade: 6, course: "Latin IA", first: 1, last: 8, months: [4, 5, 6, 7, 8, 8, 8, 1, 1, 1, 2, 3] }],
       chapters: {}, units: [{ chapter: 2, grade: 6 }], playerColors: ["#b4441c", "#8f5d00", "#5f6b14", "#2f6f45", "#1f5f8b", "#7a4b2a"],
       lines: { playersFirst: ["Who is on the case?"], playersBack: ["Who is on the case?"] }
@@ -207,6 +208,10 @@
       v: typeof o.v === "number" && o.v > 1 ? o.v : 1,
       players: s.players.map(function (p) {
         var x = { id: p.id, name: p.name, color: p.color, grade: p.grade, chapter: p.chapter }, src = old[p.id], j;
+        /* Without courses.js (the file did not come) this page knows one grade, and reads every player as a
+           6th grader on this month's chapter. That reading is for this visit only: a player who is already
+           stored keeps the stored grade and chapter, so one lost request never moves a class. */
+        if (C.fallback && src) { if (own(src, "grade")) { x.grade = src.grade; } if (own(src, "chapter")) { x.chapter = src.chapter; } }
         if (src) { for (j in src) { if (own(src, j) && !own(x, j) && j !== "__proto__") { x[j] = src[j]; } } }
         return x;
       }),
