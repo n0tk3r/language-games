@@ -3,10 +3,11 @@
  *
  *   Sfx.play(name)     'tap' 'correct' 'wrong' 'clue' 'ruleout' 'star' 'stamp' 'fanfare' 'rankup' 'blip'
  *   Sfx.isMuted()
- *   Sfx.setMuted(bool) remembered between visits when storage allows it
+ *   Sfx.setMuted(bool)
  *
- * The mute lives in the game's own save: the field "sound" of the one JSON object under CD_DATA.storageKey.
- * No second storage key is made. Used on a page without the game data, the module just does not remember.
+ * The module stores nothing. The page that uses it remembers the switch and sets it at its start (the game
+ * keeps it with the site's players and calls setMuted). Until then the module starts muted only where a save
+ * of the game from before that still says so: the field "sound" of the JSON object under CD_DATA.storageKey.
  *
  * The audio context is only ever created inside a user gesture, and every failure is swallowed:
  * this module never throws and never logs.
@@ -142,15 +143,6 @@
     isMuted: function () { return muted; },
     setMuted: function (m) {
       muted = !!m;
-      try {
-        var k = saveKey(), o = k ? readSave() : null;
-        /* only the "sound" field is touched; a first visit with the sound on writes nothing */
-        if (k && (o || muted) && (!o || o.sound !== !muted)) {
-          o = o || {};
-          o.sound = !muted;
-          root.localStorage.setItem(k, JSON.stringify(o));
-        }
-      } catch (e) { /* not remembered, still works */ }
       try {
         if (muted && ctx && ctx.state === "running" && typeof ctx.suspend === "function") {
           var p = ctx.suspend(); if (p && typeof p.catch === "function") { p.catch(function () {}); }

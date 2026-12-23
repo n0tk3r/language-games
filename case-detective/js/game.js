@@ -142,7 +142,9 @@
     var p = { stars: {}, solo: {}, seen: {} }, k, s;
     if (!o || typeof o !== "object") { return p; }
     if (o.stars && typeof o.stars === "object") {
-      for (k in o.stars) { if (own(o.stars, k) && ID_RE.test(k)) { s = +o.stars[k]; if (s >= 1 && s <= 3) { p.stars[k] = Math.floor(s); } } }
+      /* (read as a number, the way the cases' logic reads it, js/cases.js; a stored object that cannot be made one
+         gave an error that stopped the page at every visit: it is no star) */
+      for (k in o.stars) { if (own(o.stars, k) && ID_RE.test(k)) { try { s = +o.stars[k]; } catch (e) { s = 0; } if (s >= 1 && s <= 3) { p.stars[k] = Math.floor(s); } } }
     }
     if (o.solo && typeof o.solo === "object") {
       for (k in o.solo) { if (own(o.solo, k) && ID_RE.test(k) && o.solo[k] === true && p.stars[k] === 3) { p.solo[k] = true; } }
@@ -155,11 +157,17 @@
   var inGrade = LP.inGrade, canPlay = LP.canPlay, monthChapter = LP.monthChapter;
   function progressOf(id) { if (!own(prog, id)) { prog[id] = { stars: {}, solo: {}, seen: {} }; } return prog[id]; }
   function listedIds() { var ids = {}; LP.list().forEach(function (p) { ids[p.id] = true; }); return ids; }
+  var storeSeen = null;   /* the text of the save as this page last read or wrote it (storeChanged) */
   function readSave() {
     var o = null;
-    try { var raw = window.localStorage.getItem(D.storageKey); if (raw) { o = JSON.parse(raw); } } catch (e) { o = null; }
+    try { var raw = window.localStorage.getItem(D.storageKey); storeSeen = raw; if (raw) { o = JSON.parse(raw); } } catch (e) { o = null; }
     return o && typeof o === "object" && !Array.isArray(o) ? o : null;
   }
+  /* (throws when the browser cannot write: a full storage) */
+  function writeSave(text) { window.localStorage.setItem(D.storageKey, text); storeSeen = text; }
+  /* true when the stored save is no longer what this page last read or wrote: another page changed it while
+     this one was frozen or hidden and heard of nothing */
+  function storeChanged() { try { return window.localStorage.getItem(D.storageKey) !== storeSeen; } catch (e) { return false; } }
   function progressIn(o) { return o && o.v === 2 && o.progress && typeof o.progress === "object" && !Array.isArray(o.progress) ? o.progress : null; }
   function starsIn(pr) { var t = 0, k; if (pr) { for (k in pr.stars) { if (own(pr.stars, k)) { t += pr.stars[k]; } } } return t; }
   /* the stars of 2.1 that nobody took yet (kept in a save of version 2), and who said they are not theirs */
@@ -167,8 +175,16 @@
   function oldIn(o) { var p = progressIn(o) && o.old && typeof o.old === "object" ? cleanProgress(o.old) : null; return p && starsIn(p) ? p : null; }
   function askedIn(o) { return o && Array.isArray(o.asked) ? o.asked.filter(function (id) { return typeof id === "string" && ID_RE.test(id); }) : []; }
   function usePiece(n) { if (typeof n === "number" && n >= 1 && n <= 24) { save.piece = Math.floor(n); } }
+  /* A save that a later version of the game wrote (v above 2) is not this page's to change. An old tab, or a
+     copy of this file that the browser kept, can meet the next format before it is replaced: it does not take
+     that save for one of 2.1, writes nothing while it is there, and the casebook says to reload (home). */
+  function newer(o) { return !!o && typeof o.v === "number" && o.v > 2; }
+  var saveNewer = false;   /* the stored save is a later version's: this page shows none of its stars and saves none */
+  var unsaved = false;     /* the last write of the save failed: the storage is full, or switched off */
+  var wiped = {};          /* player id -> true: a "Reset progress" that is not written yet */
   function loadSave() {
     var o = readSave(), pr = progressIn(o), ids = listedIds(), drop = false, k, was;
+    saveNewer = newer(o);
     if (pr) {
       for (k in pr) { if (own(pr, k)) { if (own(ids, k)) { prog[k] = cleanProgress(pr[k]); } else { drop = true; } } }
       usePiece(o.piece);
@@ -177,9 +193,9 @@
       if (was && !askOld) { migrate(was); }
       else if (was) { old = was; asked = askedIn(o); }
       else if (own(o, "old") || own(o, "asked")) { drop = true; }
-    } else if (o && o.v !== 2 && (own(o, "stars") || own(o, "solo") || own(o, "seen") || own(o, "music") || own(o, "piece"))) {
+    } else if (o && !saveNewer && o.v !== 2 && (own(o, "stars") || own(o, "solo") || own(o, "seen") || own(o, "music") || own(o, "piece"))) {
       if (askOld) { keepOld(o); } else { migrate(o); }
-    } else if (o && o.v !== 2 && typeof o.sound === "boolean") {
+    } else if (o && !saveNewer && o.v !== 2 && typeof o.sound === "boolean") {
       oldSwitch(o);
     }
     var st = LP.settings();
@@ -221,8 +237,8 @@
     asked = [];
     persist(null);
   }
-  /* A key with nothing but the sound switch in it: Sfx wrote it (it remembers its switch under this key, as in
-     2.1) before any file was saved. There is no player in it to keep. Its switch is 2.1's choice only while no
+  /* A key with nothing but the sound switch in it: an earlier Sfx wrote it (it remembered its switch under this
+     key, as in 2.1) before any file was saved. There is no player in it to keep. Its switch is 2.1's choice only while no
      game has saved the shared list yet; after that the device's switch stands. */
   function oldSwitch(o) {
     if (LP.isNew()) {
@@ -231,15 +247,15 @@
     }
     tidySave();
   }
-  /* The sound switch belongs to the site now (LatinPlayers): what Sfx writes under this key is taken out again
-     at once, so that the key holds only { v: 2, progress, piece }, and a key holding nothing but the switch
-     never looks like a save of 2.1 at the next visit. */
+  /* The sound switch belongs to the site now (LatinPlayers), and Sfx no longer writes under this key. What an
+     earlier Sfx left there is taken out, so that the key holds only { v: 2, progress, piece }, and a key
+     holding nothing but the switch never looks like a save of 2.1 at the next visit. */
   function tidySave() {
     var o = readSave();
     if (!o || !own(o, "sound")) { return; }
     try {
-      if (o.v === 2) { delete o.sound; window.localStorage.setItem(D.storageKey, JSON.stringify(o)); }
-      else if (Object.keys(o).length === 1) { window.localStorage.removeItem(D.storageKey); }
+      if (o.v === 2) { delete o.sound; writeSave(JSON.stringify(o)); }
+      else if (Object.keys(o).length === 1) { window.localStorage.removeItem(D.storageKey); storeSeen = null; }
     } catch (e) { /* ignore */ }
   }
   /* what another page has of a player's progress, added to this page's own objects: progress only grows (the
@@ -256,17 +272,28 @@
      (another tab may have played them since), or else as this page has it. "Reset progress" writes the player
      on the case as this page has it alone (fresh). The stars of 2.1 that nobody took yet stay as stored
      (another tab may have given them away since), unless this page settles them: pending { old, asked }, or
-     null once they are taken. */
+     null once they are taken.
+     What this version does not know is kept as it is stored: a field beside progress and piece, and a field of
+     a player beside stars, solo and seen (a later version may keep more; a player's go with a reset).
+     A write can fail (a full storage): the casebook says so (home), and a reset that could not be written
+     still holds on this page, so the stars it erased do not come back from the store with the next save. */
   function persist(pending, fresh) {
-    var cur = readSave(), out = { v: 2, progress: {}, piece: save.piece }, stored = progressIn(cur) || {}, ids = listedIds();
+    var cur = readSave(), out = { v: 2, progress: {}, piece: save.piece }, stored = progressIn(cur) || {}, ids = listedIds(), k;
+    saveNewer = newer(cur);
+    if (saveNewer) { return; }
+    if (fresh && player) { wiped[player.id] = true; }
     LP.list().forEach(function (p) {
-      var id = p.id;
-      if (own(stored, id)) {
-        if (!(player && player.id === id)) { prog[id] = cleanProgress(stored[id]); }
-        else if (!fresh) { addProgress(progressOf(id), cleanProgress(stored[id])); }
+      var id = p.id, was = own(stored, id) && stored[id] && typeof stored[id] === "object" ? stored[id] : null, rec = {}, x;
+      if (was) {
+        if (!(player && player.id === id)) { prog[id] = cleanProgress(was); }
+        else if (!own(wiped, id)) { addProgress(progressOf(id), cleanProgress(was)); }
       }
-      if (own(prog, id)) { out.progress[id] = prog[id]; }
+      if (!own(prog, id)) { return; }
+      if (was && !own(wiped, id)) { for (x in was) { if (own(was, x) && x !== "__proto__") { rec[x] = was[x]; } } }
+      rec.stars = prog[id].stars; rec.solo = prog[id].solo; rec.seen = prog[id].seen;
+      out.progress[id] = rec;
     });
+    if (progressIn(cur)) { for (k in cur) { if (own(cur, k) && !own(out, k) && k !== "sound" && k !== "old" && k !== "asked" && k !== "__proto__") { out[k] = cur[k]; } } }
     if (pending === undefined) {
       var was = progressIn(cur) ? oldIn(cur) : old;
       pending = was ? { old: was, asked: progressIn(cur) ? askedIn(cur) : asked } : null;
@@ -274,7 +301,7 @@
     old = pending && pending.old ? pending.old : null;
     asked = old ? pending.asked.filter(function (id) { return own(ids, id); }) : [];
     if (old) { out.old = old; out.asked = asked; }
-    try { window.localStorage.setItem(D.storageKey, JSON.stringify(out)); } catch (e) { /* ignore */ }
+    try { writeSave(JSON.stringify(out)); unsaved = false; wiped = {}; } catch (e) { unsaved = true; }
   }
   /* the progress of the players who are no longer on the list goes */
   function prune() {
@@ -3709,6 +3736,9 @@
     if (BOOK.partial.length) { gone.push("Some case files of " + chapterList(BOOK.partial) + " could not be opened."); }
     if (!gone.length && BOOK.lost) { gone.push("Some parts of this casebook could not be opened."); }
     if (gone.length) { h += '<p class="cb-fail" role="status">' + gone.join(" ") + " Reload the page to try again.</p>"; }
+    /* (the save: a later version's, which this page cannot read; or a write that failed) */
+    if (saveNewer) { h += '<p class="cb-fail" role="status">This page is older than your saved stars, so it cannot show them. Reload the page.</p>'; }
+    else if (unsaved) { h += '<p class="cb-fail" role="status">Your stars are not being saved: this browser\u2019s storage is full or switched off.</p>'; }
     /* (2.13) The main button comes first on the casebook, under the class line: on a phone it is the first thing
        on the page, and from 900 px wide it stays at the foot of the window (game.css: .cs-stick), as on the case
        screen. */
@@ -4127,7 +4157,8 @@
   }
   function onProgress() {
     var o = readSave(), pr = progressIn(o);
-    if (!pr) { return; }
+    /* (while this page cannot write, what it has is ahead of the store: the store does not replace it) */
+    if (!pr || unsaved) { return; }
     LP.list().forEach(function (p) { if (!(player && player.id === p.id) && own(pr, p.id)) { prog[p.id] = cleanProgress(pr[p.id]); } });
     if (player && view !== "claim" && own(pr, player.id)) {
       var had = progKey(progressOf(player.id));
@@ -8022,7 +8053,7 @@
   }
   ["pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach(function (t) { document.addEventListener(t, onInput, { capture: true, passive: true }); });
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) { violinOff(); clearTimeout(idle.t); idle.t = 0; } else { idleArm(); }
+    if (document.hidden) { violinOff(); clearTimeout(idle.t); idle.t = 0; } else { idleArm(); if (storeChanged()) { onProgress(); } }
   });
 
   /* ------------------------------------------------- test contract (SPEC 7.3) */
@@ -8138,7 +8169,10 @@
   else if (atHome) { app.style.visibility = "hidden"; toHomePage("players"); }
   else { ui.players(); }
   /* (a page brought back from the browser's cache: the choice may have changed meanwhile) */
-  window.addEventListener("pageshow", function (e) { if (e.persisted && atHome) { app.style.visibility = ""; onPlayers({ remote: true }); } });
+  /* (a page that comes back from the browser's back-forward cache was frozen and heard of no change made
+     meanwhile: where the save was changed it reads the progress again, so that its next save does not undo a
+     reset or drop a star of another page; the same when a hidden page is shown again, below) */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { if (storeChanged()) { onProgress(); } if (atHome) { app.style.visibility = ""; onPlayers({ remote: true }); } } });
   /* Both fonts come in two files (plain letters, and the letters with a long mark). All four are asked
      for now, so that no line changes its height in the middle of a case, and every screen fits itself
      again whenever one arrives. */
