@@ -59,6 +59,21 @@
     });
   } catch (e) { /* no events, no sound */ }
 
+  /* A hidden page makes no sound: its context sleeps (one that runs with nothing to play still costs processor
+     time and keeps the device's audio open). Shown again, it is woken where the browser allows that without a
+     tap; the next tap wakes it in any case (unlock). */
+  try {
+    root.document.addEventListener("visibilitychange", function () {
+      try {
+        var p = null;
+        if (!ctx) { return; }
+        if (root.document.hidden) { if (ctx.state === "running" && typeof ctx.suspend === "function") { p = ctx.suspend(); } }
+        else if (!muted && unlocked && ctx.state !== "running" && typeof ctx.resume === "function") { p = ctx.resume(); }
+        if (p && typeof p.catch === "function") { p.catch(function () { /* stays as it is */ }); }
+      } catch (e) { /* ignore */ }
+    });
+  } catch (e) { /* no page, no events */ }
+
   function ready() { return !muted && !broken && unlocked && ctx && master && ctx.state === "running"; }
 
   /* one oscillator note with a soft attack and an exponential tail */
@@ -136,7 +151,9 @@
   var Sfx = {
     play: function (name) {
       try {
-        if (!Object.prototype.hasOwnProperty.call(SOUNDS, name) || !ready()) { return; }
+        if (!Object.prototype.hasOwnProperty.call(SOUNDS, name)) { return; }
+        /* (a context that sleeps is asked to wake: this sound may be lost, the next one is heard) */
+        if (!ready()) { if (!muted && unlocked && ctx && !broken) { ensure(); } return; }
         SOUNDS[name]();
       } catch (e) { /* never throw */ }
     },

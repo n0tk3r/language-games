@@ -49,9 +49,18 @@
       }
     } catch (e) { broken = true; ctx = null; }
   }
-  function unlock() { unlocked = true; ensure(); }
+  /* A page that is hidden makes no sound, nor does one whose sound effects are switched off: the context sleeps
+     then (one that runs with nothing to play still costs processor time and keeps the device's audio open). A
+     tap with the sound on wakes it, as it made it. */
+  function rest() {
+    try { if (ctx && ctx.state === "running" && typeof ctx.suspend === "function") { var p = ctx.suspend(); if (p && typeof p.catch === "function") { p.catch(function () { /* stays as it is */ }); } } } catch (e) { /* ignore */ }
+  }
+  function unlock() { unlocked = true; if (muted()) { rest(); } else { ensure(); } }
   try {
     ["pointerup", "touchend", "mouseup", "keydown", "click"].forEach(function (type) { root.addEventListener(type, unlock, true); });
+    root.document.addEventListener("visibilitychange", function () {
+      try { if (root.document.hidden) { rest(); } else if (unlocked && ctx) { ensure(); } } catch (e) { /* ignore */ }
+    });
   } catch (e) { /* no events, no sound */ }
   function ready() { return !muted() && !broken && unlocked && ctx && master && ctx.state === "running"; }
 
@@ -176,7 +185,8 @@
       try {
         if (!Object.prototype.hasOwnProperty.call(SOUNDS, name) || muted()) { return; }
         asked.push(name);
-        if (!ready()) { return; }
+        /* (a context that sleeps is asked to wake: this sound may be lost, the next one is heard) */
+        if (!ready()) { if (unlocked && ctx && !broken) { ensure(); } return; }
         SOUNDS[name](kit(ctx, master));
       } catch (e) { /* never throw */ }
     },
