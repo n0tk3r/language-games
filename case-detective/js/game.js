@@ -793,7 +793,7 @@
       if (isPrep(i) && i + 1 < n) { limits.push({ limit: "preposition", word: i, after: unit(i + 1) }); }
       if (l === "nōn" && i + 1 < n) { limits.push({ limit: "not", word: i, target: i + 1 }); }
       if (l === "Ō" && i + 1 < n) { limits.push({ limit: "address", word: i, after: unit(i + 1) }); }
-      var starter = l === "itaque" || l === "sī" || l === "ubi" || l === "quandō" || l === "quārē" || (l === "quid" && question) || (l === "uter" && question) || ((l === "et" || l === "sed") && (i === 0 || seg[i - 1] !== seg[i])); /* (2.12) uter in a question starts it, as quid; (2.18) itaque, “and so”, stands first in its sentence */
+      var starter = l === "itaque" || l === "sī" || l === "ubi" || l === "quandō" || l === "quārē" || (l === "quid" && question) || (l === "uter" && question) || ((l === "quis" || l === "quī?") && question) || ((l === "et" || l === "sed") && (i === 0 || seg[i - 1] !== seg[i])); /* (2.12) uter in a question starts it, as quid; (2.18) itaque, “and so”, stands first in its sentence; (2.22) quis and quī? (quis, quid, quod ...) in a question start it too, as quid */
       /* (2.14) a half that begins with et or sed (et first in its half as written, and not the sentence's first half)
          never stands before the half written just before it: “Viam invenīmus, et eam laudāmus.” may not be built
          “et eam laudāmus viam invenīmus”, which is not Latin (et joins what comes after to what came before). The
@@ -2627,7 +2627,9 @@
     var box = $("dcTable"), chart = curChart(), i;
     if (!box || !chart) { return; }
     var m = chart.models[nbDecl.model] || chart.models[0], m0 = chart.models[0], adj = chart.adjective, agrees = !!adj && m.gender === adj.gender;
-    var tabs = nbPages.querySelectorAll(".dc-tab");
+    /* (2.23) only the noun charts' own tabs (data-chart): every .dc-tab also took the tabs of the charts of verbs and
+       adjectives (data-rc), so a tap on a noun chart unmarked the chart the Notebook showed there */
+    var tabs = nbPages.querySelectorAll(".dc-tab[data-chart]");
     for (i = 0; i < tabs.length; i++) { tabs[i].setAttribute("aria-pressed", CHARTS[+tabs[i].getAttribute("data-chart")] === chart ? "true" : "false"); }
     var title = $("dcTitle");
     if (title && title.textContent !== chart.title) { title.textContent = chart.title; }
@@ -3622,8 +3624,10 @@
       '<p class="cb-class"><span class="cb-line">' + esc(LP.gradeLine(player, true)) + "</span>" +
       (atHome ? '<a class="tlink cb-change" href="' + esc(homeUrl("chapter")) + '" data-home="chapter">' : '<button type="button" class="tlink cb-change" data-action="chapter">') +
       'Change<span class="sr"> your chapter</span>' + (atHome ? "</a>" : "</button>") + "</p></div>";
+    /* (2.22) the chapters as a list: "chapters 18, 19 and 20" (with chapter 19's unit an 8th grader's casebook can miss
+       three; joined with " and " alone it read "chapters 18 and 19 and 20"); two stay "chapters 1 and 3", one "chapter 3" */
     if (BOOK.failed.length) {
-      h += '<p class="cb-fail" role="status">The case files of ' + (BOOK.failed.length > 1 ? "chapters " : "chapter ") + BOOK.failed.join(" and ") + " could not be opened. Reload the page to try again.</p>";
+      h += '<p class="cb-fail" role="status">The case files of ' + (BOOK.failed.length > 1 ? "chapters " : "chapter ") + BOOK.failed.slice(0, -1).join(", ") + (BOOK.failed.length > 1 ? " and " : "") + BOOK.failed[BOOK.failed.length - 1] + " could not be opened. Reload the page to try again.</p>";
     }
     /* (2.13) The main button comes first on the casebook, under the class line: on a phone it is the first thing
        on the page, and from 900 px wide it stays at the foot of the window (game.css: .cs-stick), as on the case
@@ -4328,7 +4332,9 @@
        recap closes ranks and gives up its pictograms, so that its lines have the width (six lines since
        the ablative has one, and the sixth is long). */
     function rcStep() {
-      if (pageOver() <= 0 || v.classList.contains("bf-rc") || !B.recap || B.recap.classList.contains("wait")) { return; }
+      /* (2.23) and while it waits for its line (its place kept on a wide screen, .recap.wait): it closes ranks then
+         too, so the place kept is the place it takes (a recap of thirteen words kept 79 px more than it showed) */
+      if (pageOver() <= 0 || v.classList.contains("bf-rc") || !B.recap) { return; }
       v.classList.add("bf-rc");
       applyReserve();
     }

@@ -50,9 +50,22 @@
  *   laudō), dēleō of the 2nd (like moneō, third part dēlēvī), admittō and neglegō of the 3rd (like agō, third parts
  *   admīsī and neglēxī), cupiō and incipiō of the -iō kind of the 3rd (like capiō, third parts cupīvī and incēpī), each
  *   in the cells of its family and in the six tenses, from chapter 17 by its own chapter.
- *   Ready chapters: 1 to 17. Verbs never drilled: salveō (a greeting, in the Notebook only), necō
+ *   (2.21) Chapter 18 brings four verbs: misceō and moveō of the 2nd conjugation (like moneō, third parts miscuī and
+ *   mōvī), fluō and legō of the 3rd (like agō, third parts flūxī and lēgī), each in the cells of its family and in the
+ *   six tenses, from chapter 18 by its own chapter. And the passive of the present system: from chapter 18 the present,
+ *   the imperfect and the future passive, six persons each, of the drilled verbs of the 1st and 2nd conjugations that
+ *   take it (voice active, no mark "passive:no"), built on the present stem as the book's laudō and moneō: laudor,
+ *   laudāris, laudātur, laudāmur, laudāminī, laudantur; laudābar ... laudābantur; laudābor, laudāberis, laudābitur ...
+ *   laudābuntur (moneor keeps its e, short). They are asked only in the kinds en, chart and voice (below), never in
+ *   an older kind; no passive infinitive (the case files ask it) and no other second singular (no -re).
+ *   Ready chapters: 1 to 18. Verbs never drilled: salveō (a greeting, in the Notebook only), necō
  *   (chapter 7) and the other harsh verbs of later chapters; (2.20) and coepī (chapter 17: it has only the perfect
- *   system, and the drill builds every verb from its present system; the case files teach it beside incipiō).
+ *   system, and the drill builds every verb from its present system; the case files teach it beside incipiō); (2.21)
+ *   and videor (chapter 18: a passive entry, videō's passive, with no active present system to build from; the case
+ *   files teach it, “seem”, and “is seen” beside ā or ab and a person).
+ *   (2.21) "passive:no" (dō, dēbeō, habeō, videō, the verbs that take no object, and those whose 1st and 2nd persons
+ *   read badly: cōgitō, recitō, tolerō, misceō, dēleō, creō): the verb's passive is never asked. "no-ing" is about the
+ *   active only: the passive's "-ing" is "being", which reads plainly ("I was being loved").
  *   Two marks of the verb table narrow the English: "imp:no" (dēbeō, habeō, satiō, cēnō, valeō): the imperative
  *   is never asked, as its order would be odd ("owe!") or would mislead (valē is “good-bye” in the book);
  *   "no-ing" (amō, dēbeō, habeō, valeō): the "-ing" English reads oddly, so the imperfect is "used to ___"
@@ -63,11 +76,15 @@
  *   (2.15) The English of the three new tenses: the perfect "he / she / it praised" and "he / she / it has praised"
  *   (two versions of one form, never one against the other on the cards of a question), the pluperfect "had praised",
  *   the future perfect "will have praised", from the table's en.past and en.pp.
+ *   (2.21) The English of the passive, from en.pp: the present "I am praised" and "I am being praised", the imperfect
+ *   "I was being praised" and "I used to be praised" (two versions of one form, never one against the other; never a
+ *   plain "was praised", the English of chapter 19's perfect passive), the future "I will be praised".
  *
  * Cell keys: "pres.1s" ... "pres.3p", "impf.*", "fut.*", (2.15) "perf.*", "plup.*", "futp.*", "imp.sg", "imp.pl",
- * "inf.pres".
+ * "inf.pres"; (2.21) the passive's "prespass.1s" ... "prespass.3p", "impfpass.*", "futpass.*" (the case files' chart
+ * tenses).
  * Question ids: "v-<verb id>-<kind>-<cell>", for example "v-ch01-laudo-en-impf.3p"; for the kinds that turn one
- * form into another, "<from>><to>": "v-ch01-laudo-tense-pres.3p>impf.3p". (The noun drill's ids start "n-".)
+ * form into another, "<from>><to>": "v-ch01-laudo-tense-pres.3p>impf.3p"; (2.21) "v-ch01-laudo-voice-pres.3s>prespass.3s". (The noun drill's ids start "n-".)
  *
  * Kinds (every one a question of type 'choice' in the shape of CD_DATA, data.js):
  *   en        the form from English: "Which form of laudō, laudāre means “they were praising”?" (Latin cards)
@@ -93,6 +110,21 @@
  *   synopsis  one person of one verb through the six tenses in the book's order, one row empty; four Latin cards (the
  *             right form, the same person in another tense, the same tense in other persons); cell: the empty row's
  *   (<verb> in a key is the verb's id less its chapter: "perf.1s/vivo", the third part of vīvō.)
+ *   (2.21) From chapter 18, the passive, in three kinds only:
+ *   en        on a passive cell: "Which form of servō, servāre means “they are saved”?" (Latin cards: the passive,
+ *             its active, the passive of another tense and of the other number)
+ *   chart     on a passive cell: the six forms of one passive tense, one row empty (chart.tense "prespass", "impfpass"
+ *             or "futpass"); never of laudō or moneō, whose passive charts are in the Notebook
+ *   voice     the active into the passive, the same tense and person: "Put terret into the passive." (Latin cards: the
+ *             passive, the active it starts from, the passive of the other number and of another tense)
+ *   No passive question asks laudō: file(18)'s recap shows laudātur, and a recap's example is never a question's
+ *   answer. So the passive's questions take twenty verbs (the chart nineteen).
+ *   (2.22) From chapter 19:
+ *   fourth    the fourth principal part: "agō, agere, ēgī, ___: which is the fourth part?" (Latin cards: the fourth
+ *             part, key "part4"; look-alike fourth parts of other verbs, at least two, key "part4/<verb>" (ductum,
+ *             doctum, dictum); where there are only two, the verb's own present in "you (pl.)", key its cell);
+ *             cell "part4". Never a verb with no true fourth part (no-4th, fut-part-4th), never laudō (file(19)'s
+ *             example)
  * New in a round (about half of it): chapter 1 every question; chapter 4 its verbs sum and iuvō; from chapter 5 the
  * cells first taught in the chapter (chapter 5 the imperfect and future; chapter 6 sum's imperfect and future and
  * every form of possum). (2.9) Chapter 7 teaches a new verb and no new form: its verb audeō is new, in three questions
@@ -106,7 +138,15 @@
  * its five verbs, at most two on one of them. (2.18) Chapter 15 the same: FRESH_VERB_ONLY of ten on its five verbs, at
  * most two on one of them. (2.19) Chapter 16 has one new verb, regō: FRESH_ONE_VERB (two) of ten on it, as no new verb
  * of chapters 13 to 15 has more than two, the rest keeping chapter 12's six tenses and kinds fresh. (2.20) Chapter 17
- * as 13 to 15: FRESH_VERB_ONLY of ten on its eight verbs, at most two on one of them.
+ * as 13 to 15: FRESH_VERB_ONLY of ten on its eight verbs, at most two on one of them. (2.21) Chapter 18 the same:
+ * FRESH_VERB_ONLY of ten on its four verbs, at most two on one of them, and PASS_ROUND (three) on the passive: one en,
+ * one chart and one voice question, each on its own verb, none on a verb another question of the round asks.
+ * (2.22) Chapter 19: FRESH_VERB_ONLY of ten on its three verbs (dēlectō, līberō, parō), at most two on one of them,
+ * two of the kind fourth (each on its own verb; on a new verb it is one of the three) and PASS_ROUND_19 (two) on the
+ * passive (chapter 19's verbs have none), the rest as chapter 18's. (2.23) Chapter 20: FRESH_VERB_ONLY of ten on its
+ * five drilled verbs (careō, dēfendō, discēdō, prohibeō, prōnūntiō; ōdī is never drilled), at most two on one of
+ * them, two of the kind fourth and two on the passive, as 19's, in 19's order; the passive asks only older verbs
+ * (prohibeō's passive is asked from chapter 21's round).
  * The cards of a question are the right one and only real forms of the same verb (or their English) that a file
  * of that chapter may ask. Option keys: every card's key is the cell it stands for ("impf.3p"; for the versions
  * kind the cell and the version, "pres.3s/ing"), a Latin card's label is the form (latin: true). A key is never
@@ -129,6 +169,7 @@
  * API (a verb is an item of CD_VERBS.verbs, or its id):
  *   verbs(chapterMax)               the drilled verbs of chapters 1 to chapterMax, in book order
  *   cells(verb, chapter)            the cells a file of that chapter may ask of the verb (book order)
+ *   passCells(verb, chapter)        (2.21) the passive cells a file of that chapter may ask of the verb (from 18)
  *   form(verb, cell)                { f, stem, sign, end, ... } the form and its parts, or null
  *   english(verb, cell)             the English of a cell, every version: "they praise, are praising, do praise"
  *   versions(verb, cell)            the English versions one by one, with the pronoun
@@ -155,6 +196,82 @@
   /* (2.15) the perfect system: the three tenses made from the third principal part, and the chapter that teaches them */
   var PERF_T = ["perf", "plup", "futp"];
   var PERF_FROM = 12;
+  /* (2.21) the passive of the present system (present, imperfect, future; six persons each), from chapter 18, for the
+     drilled verbs of the first and second conjugations that take it (voice active, no mark passive:no). Its keys are
+     the unit's chart tenses ("prespass.3s", "impfpass.3s", "futpass.3s"). They stay OUT of TENSES and ALL_CELLS, which
+     every older kind reads (name, tense, number, versions, mood, synopsis, entry, third); only the kinds en, chart and
+     voice ask them. No passive infinitive here: the case files ask it */
+  var PASS_T = ["prespass", "impfpass", "futpass"];
+  var PASS_OF = { prespass: "pres", impfpass: "impf", futpass: "fut" };
+  var PASS_TENSE = { prespass: "present passive", impfpass: "imperfect passive", futpass: "future passive" };
+  var PASS_FROM = 18;
+  /* (2.21) the last chapter whose verbs' passive is reviewed: each later chapter's step reviews its verbs (passive:no) and raises it, as PAST_TO */
+  /* (2.22) 19: chapter 19's three verbs have passive:no in the table (līberō: its first and second persons read of a
+     captive, the plan of chapter 19, D9; dēlectō and parō: their present and future passive read first as a state, T1
+     and D6), so the passive's takers stay twenty-one */
+  /* (2.23) 20: prohibeō takes it (twenty-two); careō and discēdō have passive:no (no object), prōnūntiō too (its first
+     and second persons read oddly: I am announced), and dēfendō is of the third conjugation, whose present system
+     passive is chapter 21's. A round of 20 asks the passive of the older verbs only (passDraw, PASS_NEW_OUT_FROM) */
+  var PASS_TO = 20;
+  /* (2.22) the kind fourth (the plan of chapter 19, D1, D12, T8, G7): "agō, agere, ēgī, ___: which is the fourth
+     part?", the sister of the kind third, from chapter 19. Its key: FOURTH_KEY for the right card (the verb's fourth
+     part, parts[3]), "part4/<verb>" for another verb's fourth part, a cell for the verb's own form. FOURTH_EXAMPLE, the
+     example of file(19)'s beat, is never asked by the kind and stands on no card (a beat's example is never a
+     question's answer) */
+  var FOURTH_FROM = 19;
+  var FOURTH_KEY = "part4";
+  var FOURTH_EXAMPLE = "ch01-laudo";
+  /* (2.22) the look-alike fourth parts of each verb, in the order its cards take them (the first three; D12: at least two
+     real fourth parts of other verbs of the pool that look like it, never a made-up form). T8's groups: ductum, doctum,
+     dictum; missum, āmissum, commissum, admissum; āctum, captum, factum, iactum; lēctum, dīlēctum, neglēctum,
+     intellēctum; vīsum, victum (never vīctum of vīvō beside victum: they differ only in a long mark). The rest are
+     added in 2.22: the third conjugation's by their letters, the second's -itum together and
+     its ones to learn beside moneō's -itum, the fourth's beside each other and tentum, the first's not in -ātum (dō,
+     stō, iuvō) together and its -ātum verbs by their look; vocō and appellō, cupiō and dēsīderō never together (APART) */
+  var LOOK4 = {
+    "ch08-ago": ["ch10-capio", "ch10-facio", "ch15-iacio"], "ch10-capio": ["ch08-ago", "ch10-facio", "ch15-iacio"],
+    "ch10-facio": ["ch08-ago", "ch10-capio", "ch15-iacio"], "ch15-iacio": ["ch08-ago", "ch10-capio", "ch10-facio"],
+    "ch15-eicio": ["ch15-iacio", "ch17-incipio", "ch10-capio"], "ch17-incipio": ["ch10-capio", "ch15-eicio", "ch15-iacio"],
+    "ch08-duco": ["ch08-doceo", "ch10-dico", "ch08-traho"], "ch10-dico": ["ch08-duco", "ch08-doceo", "ch08-vinco"],
+    "ch08-doceo": ["ch08-duco", "ch10-dico", "ch01-moneo"], "ch08-traho": ["ch10-facio", "ch15-iacio", "ch08-duco"],
+    "ch08-gero": ["ch08-traho", "ch08-ago", "ch08-scribo"], "ch08-scribo": ["ch10-capio", "ch17-incipio", "ch08-gero"],
+    "ch08-vinco": ["ch01-video", "ch10-dico", "ch08-duco"], "ch10-vivo": ["ch08-duco", "ch10-dico", "ch08-traho"],
+    "ch11-mitto": ["ch12-amitto", "ch15-committo", "ch17-admitto"], "ch12-amitto": ["ch11-mitto", "ch15-committo", "ch17-admitto"],
+    "ch15-committo": ["ch11-mitto", "ch12-amitto", "ch17-admitto"], "ch17-admitto": ["ch11-mitto", "ch12-amitto", "ch15-committo"],
+    "ch18-lego": ["ch13-diligo", "ch17-neglego", "ch11-intellego"], "ch13-diligo": ["ch18-lego", "ch17-neglego", "ch11-intellego"],
+    "ch17-neglego": ["ch18-lego", "ch13-diligo", "ch11-intellego"], "ch11-intellego": ["ch18-lego", "ch13-diligo", "ch17-neglego"],
+    "ch16-rego": ["ch18-lego", "ch17-neglego", "ch10-dico"], "ch13-alo": ["ch08-ago", "ch10-capio", "ch10-facio"],
+    "ch13-iungo": ["ch04-iuvo", "ch08-duco", "ch10-dico"], "ch14-curro": ["ch11-mitto", "ch05-maneo", "ch11-sentio"],
+    "ch18-fluo": ["ch08-duco", "ch16-rego"],
+    "ch01-moneo": ["ch01-terreo", "ch03-habeo", "ch01-debeo"], "ch01-terreo": ["ch01-moneo", "ch03-habeo", "ch01-debeo"],
+    "ch03-habeo": ["ch01-moneo", "ch01-terreo", "ch01-debeo"], "ch01-debeo": ["ch03-habeo", "ch17-deleo", "ch01-moneo"],
+    "ch01-video": ["ch08-vinco", "ch05-maneo", "ch11-sentio"], "ch14-teneo": ["ch10-venio", "ch10-invenio", "ch01-moneo"],
+    "ch18-misceo": ["ch08-doceo", "ch01-moneo", "ch18-moveo"], "ch18-moveo": ["ch01-moneo", "ch01-video", "ch18-misceo"],
+    "ch17-deleo": ["ch01-debeo", "ch01-moneo", "ch03-habeo"], "ch05-maneo": ["ch05-remaneo", "ch11-mitto", "ch01-moneo"],
+    "ch05-remaneo": ["ch05-maneo", "ch11-mitto", "ch12-amitto"],
+    "ch10-audio": ["ch17-cupio", "ch01-moneo", "ch10-venio"], "ch17-cupio": ["ch10-audio", "ch01-moneo", "ch10-capio"],
+    "ch10-venio": ["ch10-invenio", "ch14-teneo", "ch10-audio"], "ch10-invenio": ["ch10-venio", "ch14-teneo", "ch10-audio"],
+    "ch11-sentio": ["ch01-video", "ch05-maneo", "ch14-curro"],
+    "ch01-do": ["ch13-sto", "ch04-iuvo", "ch01-amo"], "ch13-sto": ["ch01-do", "ch04-iuvo", "ch12-creo"], "ch04-iuvo": ["ch01-do", "ch13-sto", "ch13-iungo"],
+    "ch05-supero": ["ch06-tolero", "ch19-libero", "ch17-desidero"], "ch06-tolero": ["ch05-supero", "ch19-libero", "ch17-desidero"],
+    "ch19-libero": ["ch05-supero", "ch06-tolero", "ch17-desidero"], "ch17-desidero": ["ch05-supero", "ch06-tolero", "ch19-libero"],
+    "ch01-cogito": ["ch17-recito", "ch14-vito"], "ch17-recito": ["ch01-cogito", "ch14-vito"], "ch14-vito": ["ch01-cogito", "ch17-recito", "ch14-muto"],
+    "ch19-delecto": ["ch15-exspecto", "ch08-demonstro"], "ch15-exspecto": ["ch19-delecto", "ch08-demonstro"], "ch08-demonstro": ["ch19-delecto", "ch15-exspecto"],
+    "ch01-servo": ["ch01-conservo", "ch05-supero"], "ch01-conservo": ["ch01-servo", "ch05-supero"],
+    "ch01-amo": ["ch19-paro", "ch05-ceno", "ch12-creo"], "ch19-paro": ["ch01-amo", "ch05-ceno", "ch12-creo"],
+    "ch05-ceno": ["ch01-amo", "ch19-paro", "ch12-creo"], "ch12-creo": ["ch01-amo", "ch19-paro", "ch05-ceno"],
+    "ch01-erro": ["ch17-navigo", "ch01-voco"], "ch17-navigo": ["ch01-erro", "ch01-voco"], "ch01-voco": ["ch01-erro", "ch17-navigo"],
+    "ch05-culpo": ["ch14-muto", "ch14-appello", "ch03-satio"], "ch14-muto": ["ch05-culpo", "ch14-appello", "ch03-satio"],
+    "ch14-appello": ["ch05-culpo", "ch14-muto", "ch03-satio"], "ch03-satio": ["ch05-culpo", "ch14-muto", "ch14-appello"],
+    /* (2.23) chapter 20's four (the plan of chapter 20, T16): dēfēnsum beside sēnsum, mānsum and discessum (-nsum,
+       -ssum); discessum beside āmissum, missum and admissum (-ssum); prohibitum beside habitum, dēbitum and monitum
+       (-itum); prōnūntiātum beside satiātum, dēmōnstrātum and appellātum (long -ātum parts). careō's caritūrum is no
+       fourth part (fut-part-4th). No list of an earlier verb names them, so the cards of chapters 1 to 19 stay */
+    "ch20-defendo": ["ch11-sentio", "ch05-maneo", "ch20-discedo"], "ch20-discedo": ["ch12-amitto", "ch11-mitto", "ch17-admitto"],
+    "ch20-prohibeo": ["ch03-habeo", "ch01-debeo", "ch01-moneo"], "ch20-pronuntio": ["ch03-satio", "ch08-demonstro", "ch14-appello"] };
+  /* (2.22) the verb's own forms that may fill the cards where it has two look-alikes only, in this order: none is in the
+     prompt (the first three parts), none ends in -um */
+  var FOURTH_OWN = ["pres.2p", "perf.3s", "fut.1s"];
   /* (2.15) the endings on the perfect stem (the book's: -ērunt in the perfect, -erint in the future perfect) */
   var PERF_END = {
     perf: ["ī", "istī", "it", "imus", "istis", "ērunt"],
@@ -192,7 +309,13 @@
        rēxī; incēpī beside cēpī, fēcī and iēcī; admīsī beside mīsī, āmīsī and commīsī; cupīvī beside audīvī; dēlēvī (no
        model) beside monuī and mānsī. Each group counts only from chapter 17, where its first verb is in the pool */
     ["ch17-neglego", "ch11-intellego", "ch13-diligo", "ch16-rego"], ["ch17-incipio", "ch10-capio", "ch10-facio", "ch15-iacio"],
-    ["ch17-admitto", "ch11-mitto", "ch12-amitto", "ch15-committo"], ["ch17-cupio", "ch10-audio"], ["ch17-deleo", "ch01-moneo", "ch05-maneo"]];
+    ["ch17-admitto", "ch11-mitto", "ch12-amitto", "ch15-committo"], ["ch17-cupio", "ch10-audio"], ["ch17-deleo", "ch01-moneo", "ch05-maneo"],
+    /* (2.21) the look-alikes of chapter 18's verbs (the plan's section 6 and T15): flūxī beside dūxī, rēxī and dīxī (an x
+       before the -ī); lēgī beside ēgī and vēnī (a long ē in the stem: never legī, a form of a later chapter); miscuī
+       beside monuī and docuī; mōvī beside vīdī (a long vowel in the stem) and monuī. Each group counts only from
+       chapter 18, where its first verb is in the pool */
+    ["ch18-fluo", "ch08-duco", "ch16-rego", "ch10-dico"], ["ch18-lego", "ch08-ago", "ch10-venio"], ["ch18-misceo", "ch01-moneo", "ch08-doceo"],
+    ["ch18-moveo", "ch01-video", "ch01-moneo"]];
   /* (2.17) verbs that never stand on the cards of one question: appellō names, vocō calls (the plan of chapter 14, T15).
      appellō is in no pool before chapter 14, so the cards of chapters 1 to 13 stay as they were. (2.20) Nor cupiō and
      dēsīderō, whose entries both say “desire, long for” (the plan of chapter 17, T16); both are of chapter 17 */
@@ -202,8 +325,10 @@
   /* (2.18) three verbs of chapter 15 whose third part is a known verb's, set beside it in their note (thirdNote):
      commīsī as mīsī, iēcī as cēpī, ēiēcī as iēcī; (2.19) and chapter 16's rēxī as dīxī (the plan's section 6) */
   /* (2.20) and chapter 17's admīsī as mīsī, neglēxī as intellēxī, incēpī as cēpī, cupīvī as audīvī (the plan's section 6) */
+  /* (2.21) and chapter 18's flūxī as dūxī, lēgī as ēgī, mōvī as vīdī (the plan's section 6 and T15) */
   var KNOWN_LIKE = { "ch15-committo": "ch11-mitto", "ch15-iacio": "ch10-capio", "ch15-eicio": "ch15-iacio", "ch16-rego": "ch10-dico",
-    "ch17-admitto": "ch11-mitto", "ch17-neglego": "ch11-intellego", "ch17-incipio": "ch10-capio", "ch17-cupio": "ch10-audio" };
+    "ch17-admitto": "ch11-mitto", "ch17-neglego": "ch11-intellego", "ch17-incipio": "ch10-capio", "ch17-cupio": "ch10-audio",
+    "ch18-fluo": "ch08-duco", "ch18-lego": "ch08-ago", "ch18-moveo": "ch01-video" };
   function apart(v, w) { return APART.some(function (g) { return (g[0] === v.id && g[1] === w.id) || (g[1] === v.id && g[0] === w.id); }); }
   var PERSON = { "1s": "1st person singular", "2s": "2nd person singular", "3s": "3rd person singular", "1p": "1st person plural", "2p": "2nd person plural", "3p": "3rd person plural" };
   var PSHORT = { "1s": "1st sg.", "2s": "2nd sg.", "3s": "3rd sg.", "1p": "1st pl.", "2p": "2nd pl.", "3p": "3rd pl." };
@@ -223,14 +348,22 @@
      against its golden list; (2.16) 13, its four verbs in the six tenses held against their golden list; (2.17) 14, its
      five verbs in the six tenses held against their golden list; (2.18) 15, its five verbs in the six tenses held against
      their golden list; (2.19) 16, its one verb, regō, in the six tenses held against its golden list; (2.20) 17, its eight
-     verbs in the six tenses held against their golden list) */
-  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+     verbs in the six tenses held against their golden list; (2.21) 18, its four active verbs in the six tenses held against
+     their golden list (videor is never drilled)) */
+  /* (2.22) and 19, its three active verbs in the six tenses (none of them takes the passive: passive:no) held against
+     their golden list, with the fourth parts the kind fourth asks */
+  /* (2.23) and 20, its five drilled verbs in the six tenses (prohibeō with the present system's passive)
+     held against their golden list, with the fourth parts the kind fourth asks (ōdī is never drilled) */
+  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
   var LAST = READY[READY.length - 1];
   /* the chapters with an "Every verb" file in this release (chapters 2 and 3 add no verb grammar; (2.9) chapter 7 has
      one for its new verb audeō, chapter 8 for the 3rd conjugation; (2.13) chapter 9 has none: it teaches no verb;
      chapter 10 has one for the 4th conjugation and the -iō verbs; (2.14) chapter 11 one for its three new verbs; (2.15)
      chapter 12 one for the three tenses of the perfect system; (2.16) chapter 13 one for its four new verbs; (2.17) chapter 14 one for its five new verbs; (2.18) chapter 15 one for its five new verbs; (2.19) chapter 16 one for its one new verb; (2.20) chapter 17 one for its eight new verbs) */
-  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17];
+  /* (2.21) and chapter 18 one for its four new verbs (no new form in the drill) */
+  /* (2.22) and chapter 19 one for its three new verbs and the fourth part (the kind fourth) */
+  /* (2.23) and chapter 20 one for its five new verbs */
+  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
   /* the book's model verbs: the chart question draws them twice as often ((2.9) agō, the book's model of the 3rd
      conjugation; (2.13) audiō and capiō, the book's models of the 4th conjugation and the -iō verbs) */
   var MODELS = { "ch01-laudo": 1, "ch01-moneo": 1, "ch08-ago": 1, "ch10-audio": 1, "ch10-capio": 1 };
@@ -309,6 +442,8 @@
   function askChapter(c) { var x = readyChapter(c); return x === 9 ? 8 : x; }
   /* the chapter from which a file may ask a cell of a verb (0: never in this release) */
   function cellFrom(v, cell) {
+    /* (2.21) a passive cell: chapter 18 for a verb that takes the passive here (passFrom), else 0 */
+    if (has(PASS_CELLS, cell)) { return passFrom(v); }
     if (!drilled(v) || !presentActive(v)) { return 0; }
     /* imp:no: an order that makes no sense or misleads ("owe!"; valē is "good-bye" in the book): never asked. (2.9)
        Tested once, here, for every family (the 3rd conjugation's too), so that no family can lose it alone */
@@ -365,6 +500,26 @@
     return table().filter(function (v) { return v.chapter <= C && drilled(v) && ALL_CELLS.some(function (c) { return cellFrom(v, c) > 0; }); });
   }
   function drillable(C) { return table().filter(function (v) { return v.chapter <= C && cells(v, C).length > 0; }); }
+  /* (2.21) the passive's eighteen cells, in a list of their own beside ALL_CELLS (never in it) */
+  var PASS_CELLS = (function () {
+    var out = [];
+    PASS_T.forEach(function (t) { P.forEach(function (p) { out.push(t + "." + p); }); });
+    return out;
+  })();
+  /* (2.21) a verb takes the passive here: drilled, of the first or second conjugation, its voice active (audeō,
+     semi-deponent, has none; videor is drill:no), of a chapter up to PASS_TO, not impersonal, with no mark passive:no
+     (the verbs with no object, dō, videō, habeō, dēbeō, and those whose first and second persons read badly). Its
+     passive cells come from chapter 18 */
+  function takesPassive(v) {
+    return !!v && drilled(v) && v.chapter <= PASS_TO && v.voice === "active" && (v.conj === "1" || v.conj === "2") && !special(v, "passive:no") && !special(v, "impersonal") && presStem(v) !== null;
+  }
+  function passFrom(v) { return takesPassive(v) ? PASS_FROM : 0; }
+  /* (2.21) the passive cells a file of a ready chapter may ask of a verb (none before chapter 18) */
+  function passCells(verb, chapter) {
+    var v = verbOf(verb), C = readyChapter(chapter);
+    if (!v || !C || v.chapter > C) { return []; }
+    return PASS_CELLS.filter(function (c) { var fr = cellFrom(v, c); return fr > 0 && fr <= C && form(v, c) !== null; });
+  }
 
   /* ------------------------------------------------------------ the forms */
   var PERS_END = { pres: ["ō", "s", "t", "mus", "tis", "nt"], impf: ["m", "s", "t", "mus", "tis", "nt"], fut: ["ō", "s", "t", "mus", "tis", "nt"] };
@@ -390,6 +545,8 @@
      short: a long vowel is short before -m, -t, -nt (laudat, laudābam); over: the cell is one of the verb's own
      forms (dō: dās, dā). */
   function build(v, cell) {
+    /* (2.21) a passive cell */
+    if (has(PASS_CELLS, cell)) { return buildPass(v, cell); }
     var t = tenseOf(cell), p = personOf(cell), i = P.indexOf(p), d = null;
     /* (2.15) the perfect system, as the book builds it: the third part without -ī (laudāv-, ēg-, fu-, potu-) and the
        endings, for every verb alike. sign: the letters that show the tense (-era- or -erā- the pluperfect, -eri- or -er-
@@ -487,8 +644,37 @@
     if (d && v.forms && own(v.forms, cell)) { d.f = v.forms[cell]; d.over = true; }
     return d;
   }
+  /* (2.21) the passive of the present system, built on the present stem as Row the Endings' laudō and moneō charts
+     build it: the endings -or (-r after a tense sign), -ris, -tur, -mur, -minī, -ntur; the stem's long vowel stays long
+     before -ris, -tur, -mur, -minī and is short before -ntur (laudantur, monentur); the first singular's -or takes the
+     place of the first conjugation's ā (laudor) and keeps the second's e, short (moneor); the imperfect's sign -bā-, its
+     a short in -bar and -bantur; the future's sign -bi-, which is -bo- in -bor, -be- in -beris and -bu- in -buntur. No
+     other second singular (no -re). The parts, for the texts: stem; sign "bā" or "bi" (the tense sign by its name);
+     as, the sign as the form writes it (ba, bā; bo, be, bi, bu); end, the passive ending; drop, keep and short as
+     build()'s; pass: true. null for a verb that takes no passive here (never a made-up form: no dō, no videō) */
+  var PASS_END = ["r", "ris", "tur", "mur", "minī", "ntur"];
+  function buildPass(v, cell) {
+    var pt = tenseOf(cell), i = P.indexOf(personOf(cell));
+    if (!has(PASS_T, pt) || i < 0 || !takesPassive(v)) { return null; }
+    var st = presStem(v), e = PASS_END[i], t = PASS_OF[pt];
+    if (t === "pres") {
+      if (i === 0) {
+        return v.conj === "1" ? { f: st.slice(0, -1) + "or", stem: st, sign: "", as: "", end: "or", drop: true, pass: true } : { f: shortLast(st) + "or", stem: st, sign: "", as: "", end: "or", keep: true, pass: true };
+      }
+      if (i === 5) { return { f: shortLast(st) + e, stem: st, sign: "", as: "", end: e, short: true, pass: true }; }
+      return { f: st + e, stem: st, sign: "", as: "", end: e, pass: true };
+    }
+    if (t === "impf") {
+      var sh = i === 0 || i === 5;
+      return { f: st + (sh ? "ba" : "bā") + e, stem: st, sign: "bā", as: sh ? "ba" : "bā", end: e, short: sh, pass: true };
+    }
+    var sg = i === 0 ? "bo" : i === 1 ? "be" : i === 5 ? "bu" : "bi";
+    return { f: st + sg + e, stem: st, sign: "bi", as: sg, end: e, pass: true };
+  }
   function form(verb, cell) {
     var v = verbOf(verb);
+    /* (2.21) a passive cell: only of a verb that takes the passive here */
+    if (has(PASS_CELLS, cell)) { return v ? buildPass(v, cell) : null; }
     return v && has(ALL_CELLS, cell) && presentActive(v) ? build(v, cell) : null;
   }
   function f(v, cell) { var d = build(v, cell); return d ? d.f : null; }
@@ -500,6 +686,18 @@
     var e = v.en, t = tenseOf(cell), p = personOf(cell);
     if (cell === "inf.pres") { return ["to " + e.v]; }
     if (cell === "imp.sg" || cell === "imp.pl") { return [e.v + "!"]; }
+    /* (2.21) the passive, from the past participle (en.pp): the present "I am praised" and "I am being praised" (two
+       versions of one form, never one against the other); the imperfect "I was being praised" and "I used to be
+       praised" (never a plain "was praised", the English of chapter 19's perfect passive); the future "I will be
+       praised" (never "shall"). The mark no-ing is about the active only ("I was loving" reads oddly): the passive's
+       "-ing" is "being", which reads plainly, so amō, timeō and dēsīderō have both versions here too */
+    if (has(PASS_T, t)) {
+      if (!has(P, p) || !e.pp || !takesPassive(v)) { return []; }
+      var pw = WHO[p], pbe = p === "1s" ? "am" : p === "3s" ? "is" : "are", pt = PASS_OF[t];
+      if (pt === "pres") { return [pw + " " + pbe + " " + e.pp, pw + " " + pbe + " being " + e.pp]; }
+      if (pt === "impf") { return [pw + " " + (p === "1s" || p === "3s" ? "was" : "were") + " being " + e.pp, pw + " used to be " + e.pp]; }
+      return [pw + " will be " + e.pp];
+    }
     if (!has(TENSES, t) || !has(P, p)) { return []; }
     var w = WHO[p], sg3 = p === "3s", one = p === "1s" || p === "3s";
     /* (2.15) the perfect "he / she / it praised" and "he / she / it has praised" (perf:has: the one version "has been",
@@ -533,7 +731,7 @@
   function english(verb, cell) {
     var list = versions(verb, cell), p = personOf(cell);
     if (!list.length) { return ""; }
-    if (!finite(cell)) { return list[0]; }
+    if (!finite(cell) && !has(PASS_CELLS, cell)) { return list[0]; }
     var w = WHO[p] + " ";
     return list[0] + list.slice(1).map(function (s) { return ", " + s.slice(w.length); }).join("");
   }
@@ -1258,8 +1456,9 @@
   }
 
   /* ------------------------------------------------------------ questions */
-  /* (2.15) third, entry and synopsis: from chapter 12 */
-  var KINDS = ["en", "name", "tense", "number", "versions", "mood", "chart", "third", "entry", "synopsis"];
+  /* (2.15) third, entry and synopsis: from chapter 12. (2.21) voice: from chapter 18, the passive's own turn */
+  /* (2.22) fourth: from chapter 19, the fourth part (FOURTH_FROM) */
+  var KINDS = ["en", "name", "tense", "number", "versions", "mood", "chart", "third", "entry", "synopsis", "voice", "fourth"];
   function idOf(v, kind, cell) { return "v-" + v.id + "-" + kind + "-" + cell; }
   /* a small stable number from a text: the versions kind turns it into the version the prompt gives */
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) % 1000003; } return h; }
@@ -1291,9 +1490,130 @@
     o.clues = clues.map(function (x) { return { say: x.c.say + thatRulesOut(outText(x.out)), eliminates: cards[x.out] }; });
     return o;
   }
+  /* ------------------------------------------------------------ (2.21) the passive's questions */
+  /* (2.21) the passive's three kinds, apart from every older kind: en (the form from English), chart (one passive tense
+     in six persons, one row empty) and voice (the active into the passive, the same tense and person: laudat to
+     laudātur). question() sends a passive cell, and the kind voice, here; no older kind ever takes a passive cell, and
+     no active question goes through here. The chart never asks laudō or moneō: the Notebook's passive charts show them.
+     The texts: the tense signs in italic (-bā-, -bi-), the endings in bold; "here" where a statement holds only for
+     the 1st and 2nd conjugations (the futures of chapter 21 have no -bi-); the slips laudāris (present) against
+     laudāberis (future), -be- before -ris, -bu- only in the 3rd person plural, the active for the passive */
+  var PASS_KINDS = ["en", "chart", "voice"];
+  var PASS_SHOWN = { "ch01-laudo": 1, "ch01-moneo": 1 };
+  /* (2.21) no passive question of any kind asks laudō: file(18)'s recap shows laudātur (its passive row), and a recap's
+     example is never a question's answer */
+  var PASS_RECAP = { "ch01-laudo": 1 };
+  /* the form of a cell, active or passive */
+  function pf(v, c) { var d = form(v, c); return d ? d.f : null; }
+  function activeOf(cell) { return PASS_OF[tenseOf(cell)] + "." + personOf(cell); }
+  /* "3rd person singular of the present passive" */
+  function passName(cell) { return PERSON[personOf(cell)] + " of the " + PASS_TENSE[tenseOf(cell)]; }
+  /* the passive tense a card of the en kind takes: the present against the future (laudāris, laudāberis), the
+     imperfect against the future (-bā- and -bi-), the future against the present in the 2nd person singular, else
+     against the imperfect; the voice kind's, as the plan's laudātur: laudābātur: the present against the imperfect,
+     the imperfect against the future, the future against the present */
+  function passOther(cell, kind) {
+    var t = tenseOf(cell), p = personOf(cell);
+    if (kind === "voice") { return (t === "prespass" ? "impfpass" : t === "impfpass" ? "futpass" : "prespass") + "." + p; }
+    return (t === "prespass" || t === "impfpass" ? "futpass" : p === "2s" ? "prespass" : "impfpass") + "." + p;
+  }
+  /* how a passive form is built, in its own letters */
+  function passBuilt(v, cell) {
+    var d = buildPass(v, cell), t = PASS_OF[tenseOf(cell)], p = personOf(cell), st = d.stem, vw = vowelOf(st);
+    var stem = "the stem " + la(st + "-"), endB = "the ending " + end(d.end);
+    if (d.drop) { return endB + " on " + la(st.slice(0, -1) + "-") + " (the stem’s " + la(vw) + " drops, as in " + la(v.headword) + ")."; }
+    if (d.keep) { return stem + " and " + endB + " (the " + la(shortLast(vw)) + " stays, short, as in " + la(v.headword) + ")."; }
+    if (t === "pres") {
+      if (d.short) { return stem + " and " + endB + ", with a short " + la(shortLast(vw)) + " before it."; }
+      return stem + " and " + endB + "." + (p === "2s" ? " No tense sign: the present. The future is " + la(pf(v, "futpass.2s")) + "." : "");
+    }
+    var sg = "the tense sign " + la("-" + d.as + "-");
+    if (t === "impf") { return stem + ", " + sg + (d.short ? " (short before " + end(d.end) + ")" : "") + " and " + endB + "."; }
+    var why = stem + ", " + sg + " and " + endB + ".";
+    if (p === "1s" || p === "2s") { why += " Here the future’s " + la("-bi-") + " becomes " + la("-" + d.as + "-") + " before " + end(d.end) + "."; }
+    if (p === "3p") { why += " Here only the 3rd person plural has " + la("-bu-") + "."; }
+    return why;
+  }
+  /* the why of a passive form; with its English, every version on one line (en, chart): "is praised, is being praised" */
+  function passWhy(v, cell, withEn) { return la(pf(v, cell)) + " is the <b>" + passName(cell) + "</b>" + (withEn ? ", " + q(english(v, cell)) : "") + ": " + passBuilt(v, cell); }
+  /* a clue on the tense: the present has no tense sign; the imperfect -bā-, (2.21) and where the answer d has -ba- (the
+     1st person singular, the 3rd person plural) its own letters, in the words of its why: "the tense sign -ba- (short
+     before -ntur)"; here the future -bi- */
+  function passSign(cell, d) {
+    var t = PASS_OF[tenseOf(cell)];
+    return t === "pres" ? "no tense sign" : t === "impf" ? (d && d.short ? "the tense sign " + la("-" + d.as + "-") + " (short before " + end(d.end) + ")" : "the tense sign " + la("-bā-")) : "the tense sign " + la("-bi-") + " (" + la("-bo-") + ", " + la("-be-") + ", " + la("-bu-") + ")";
+  }
+  function passTenseSay(lead, cell, d) { return lead + " the " + PASS_TENSE[tenseOf(cell)] + (PASS_OF[tenseOf(cell)] === "fut" ? ": here it has " : ": it has ") + passSign(cell, d) + "."; }
+  function numberWord(p) { return p.charAt(1) === "s" ? "singular" : "plural"; }
+  function passQuestion(v, kind, cell, C) {
+    if (!has(PASS_KINDS, kind) || own(PASS_RECAP, v.id)) { return null; }
+    var pcs = passCells(v, C), acs = cells(v, C), src = null, target = cell;
+    if (!pcs.length) { return null; }
+    if (kind === "voice") {
+      var m = /^([a-z]+\.[0-9a-z]+)>([a-z]+\.[0-9a-z]+)$/.exec(String(cell));
+      if (!m) { return null; }
+      src = m[1]; target = m[2];
+      if (!has(PASS_T, tenseOf(target)) || src !== activeOf(target) || !has(acs, src)) { return null; }
+    }
+    if (!has(pcs, target)) { return null; }
+    if (kind === "chart" && own(PASS_SHOWN, v.id)) { return null; }
+    var T = tenseOf(target), p = personOf(target), d = buildPass(v, target), right = d.f, id = idOf(v, kind, cell);
+    var act = activeOf(target), num = T + "." + otherNumber(p), oth = passOther(target, kind);
+    /* the chart's cards are outside it: the active of the empty row and the two other passive tenses of its person */
+    var wrong = kind === "chart" ? [act].concat(PASS_T.filter(function (t) { return t !== T; }).map(function (t) { return t + "." + p; })) : [act, num, oth];
+    if (!has(acs, act) || wrong.slice(1).some(function (c) { return !has(pcs, c); })) { return null; }
+    var cards = [target].concat(wrong).map(function (c) { return { k: c, label: pf(v, c), latin: true }; });
+    var o = { id: id, type: "choice", shuffle: true, prompt: "", options: cards, answer: target, why: "", whyNot: {} }, keyOf = {}, clues;
+    var en0 = cap(en1(v, target));
+    if (kind === "en") {
+      o.prompt = "Which form of " + named(v) + " means " + q(en1(v, target)) + "?";
+      o.why = passWhy(v, target, true);
+      o.whyNot[act] = q(en0) + " is the passive: the subject receives the action. " + la(pf(v, act)) + " is the active: " + q(en1(v, act)) + ".";
+      /* (2.21) "Here": the ending holds for this form only (the active's "you (pl.)" has -tis, the imperfect's "I" -r) */
+      o.whyNot[num] = la(pf(v, num)) + " is the " + PERSON[personOf(num)] + ": " + q(en1(v, num)) + ". Here " + q(WHO[p]) + " has " + end(d.end) + ".";
+      o.whyNot[oth] = q(en0) + " is the " + PASS_TENSE[T] + ". " + la(pf(v, oth)) + " is the " + PASS_TENSE[tenseOf(oth)] + ": " + q(en1(v, oth)) + ".";
+      clues = [{ say: q(cap(WHO[p])) + " is " + numberWord(p) + ".", out: num }, { say: passTenseSay(q(en0) + " is", target, d), out: oth }];
+    } else if (kind === "voice") {
+      var from = pf(v, src);
+      o.prompt = "Put " + la(from) + " into the <b>passive</b>. Keep the tense, the person and the number.";
+      o.why = "Same tense, person and number, now passive: " + la(from) + ", " + q(en1(v, src)) + ", becomes " + la(right) + ", " + q(english(v, target)) + ". " + passWhy(v, target);
+      /* (2.21) "Its passive": this form's passive, not the passive as a whole (six endings, and none in chapter 19's perfect) */
+      o.whyNot[act] = la(from) + " is the form you started from, the active: " + q(en1(v, act)) + ". Its passive has " + end(d.end) + ".";
+      o.whyNot[num] = la(pf(v, num)) + " is the " + PERSON[personOf(num)] + ": " + q(en1(v, num)) + ". Keep the number: " + q(WHO[p]) + ", " + end(d.end) + ".";
+      o.whyNot[oth] = la(pf(v, oth)) + " is the " + PASS_TENSE[tenseOf(oth)] + ": " + q(en1(v, oth)) + ". Keep the tense: the " + TENSE[PASS_OF[T]] + ".";
+      clues = [{ say: "Keep the number: " + la(from) + " is " + numberWord(p) + ".", out: num }, { say: "Keep the tense: the " + PASS_TENSE[T] + (PASS_OF[T] === "fut" ? " here has " : " has ") + passSign(target, d) + ".", out: oth }];
+    } else {
+      o.prompt = "Which form fills the empty row of this chart of " + named(v) + ", " + q(v.en.v) + "?";
+      o.chart = { title: "The <b>" + PASS_TENSE[T] + "</b> of " + la(v.headword), caption: "The " + PASS_TENSE[T] + " of " + v.headword, tense: T, verb: v.id,
+        rows: P.map(function (x) { var r = { p: x, who: WHO[x], label: PERSON[x], form: pf(v, T + "." + x) }; if (T + "." + x === target) { r.gap = true; } return r; }) };
+      o.why = passWhy(v, target, true);
+      wrong.forEach(function (c) {
+        o.whyNot[c] = c === act ? la(pf(v, c)) + " is the active: " + q(en1(v, c)) + ". The chart is of the " + PASS_TENSE[T] + "." :
+          la(pf(v, c)) + " is the " + PASS_TENSE[tenseOf(c)] + ": " + q(en1(v, c)) + ". The chart is of the " + PASS_TENSE[T] + ".";
+      });
+      clues = [{ say: "Every row of this chart is passive.", out: act }, { say: passTenseSay("The chart is of", target, d), out: wrong[2] }];
+    }
+    wrong.forEach(function (c) { keyOf[c] = c; });
+    return finish(o, v, keyOf, clues.map(function (x) { return { c: { say: x.say }, out: x.out }; }), function (c) { return la(pf(v, c)); });
+  }
+  /* (2.23) does another cell of the verb in chapter C have the same form? (TWINS: once a verb and chapter) */
+  var TWINS = {};
+  function twin(v, cell, C) {
+    var k = v.id + "|" + C;
+    if (!own(TWINS, k)) {
+      var seenF = {}, two = {};
+      cells(v, C).forEach(function (c) { var x = f(v, c); if (x !== null) { if (own(seenF, x)) { two[c] = true; two[seenF[x]] = true; } else { seenF[x] = c; } } });
+      TWINS[k] = two;
+    }
+    return own(TWINS[k], cell);
+  }
   function question(verb, kind, cell, chapter) {
     var v = verbOf(verb), C = askChapter(chapter);
     if (!v || !C || !has(KINDS, kind) || !drilled(v)) { return null; }
+    /* (2.22) the kind fourth: from chapter 19, on its own key only (no cell of the active or the passive) */
+    if (kind === "fourth") { return C >= FOURTH_FROM && cell === FOURTH_KEY && fourthOK(v) && has(drillable(C), v) ? fourthQuestion(v, C) : null; }
+    /* (2.21) a passive cell, or the kind voice: the passive's own questions; no older kind takes a passive cell */
+    if (kind === "voice" || String(cell).split(">").some(function (c) { return has(PASS_CELLS, c); })) { return passQuestion(v, kind, cell, C); }
     var inScope = cells(v, C);
     if (!inScope.length) { return null; }
     var src = null, target = cell;
@@ -1306,6 +1626,10 @@
       if (kind === "number" && (C >= 5 || tenseOf(src) !== tenseOf(target) || personOf(target) !== otherNumber(personOf(src)))) { return null; }
     }
     if (!has(inScope, target)) { return null; }
+    /* (2.23) a form that is two cells of its verb (dēfendō's dēfendit and dēfendimus are its present and its perfect) is
+       never the form a question names or starts from (the kinds name, versions, tense, number): it would have two
+       right answers. No verb of chapters 1 to 19 has such a form */
+    if (((kind === "name" || kind === "versions") && twin(v, target, C)) || (src && twin(v, src, C))) { return null; }
     /* (2.15) the three kinds of chapter 12 */
     if (kind === "third") { return C >= PERF_FROM && target === "perf.1s" ? thirdQuestion(v, C) : null; }
     if (kind === "entry") { return C >= PERF_FROM && has(PERF_T, tenseOf(target)) ? entryQuestion(v, target, C) : null; }
@@ -1458,6 +1782,8 @@
       var likeU = drillable(C).filter(function (w) { return w !== v && w.conj === "2" && w.parts[2] === presStem(w).slice(0, -1) + "uī"; }).slice(0, 2).map(function (w) { return la(w.parts[2]); });
       /* (2.18) timeō: two models by id that are not on its question's cards (monuī and tenuī are) */
       if (v.id === "ch15-timeo" && has(drillable(C), byId("ch01-debeo")) && has(drillable(C), byId("ch03-habeo"))) { likeU = [la(byId("ch01-debeo").parts[2]), la(byId("ch03-habeo").parts[2])]; }
+      /* (2.21) misceō the same: monuī and docuī are on its question's cards (its look-alikes), so dēbuī and habuī */
+      if (v.id === "ch18-misceo" && has(drillable(C), byId("ch01-debeo")) && has(drillable(C), byId("ch03-habeo"))) { likeU = [la(byId("ch01-debeo").parts[2]), la(byId("ch03-habeo").parts[2])]; }
       return "It ends in " + end("uī") + (likeU.length === 2 ? ", like " + joinWords(likeU, "and") : "") + ".";
     }
     if (v.conj === "4" && st && t3 === st + "vī") { return "It is the stem " + la(st + "-") + " and " + end("vī") + "."; }
@@ -1478,7 +1804,12 @@
       if (v.id === "ch17-admitto") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ", its stem changes, " + la(st + "-") + " to " + la(ps + "-") + "."; }
       if (v.id === "ch17-neglego") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + ", with a long " + la("ē") + "."; }
       if (v.id === "ch17-incipio") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la("in-") + " in front: " + la(st + "-") + " to " + la(ps + "-") + "."; }
-      if (v.id === "ch17-cupio") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; } /* (2.19) rēxī as dīxī: the stem reg- becomes rēx-, its e made long */ /* (2.18) "with ē in front": the entry kind's "has ē- in front" */
+      if (v.id === "ch17-cupio") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; }
+      /* (2.21) chapter 18, in the words of rēxī's note: flūxī as dūxī, lēgī as ēgī (the vowel of the stem made long),
+         mōvī as vīdī; moveō's stem named without its ē (mov-, as vid- of vīdī), as the other notes name a root */
+      if (v.id === "ch18-fluo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + ", with a long " + la("ū") + "."; }
+      if (v.id === "ch18-lego") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + ", with a long " + la("ē") + "."; }
+      if (v.id === "ch18-moveo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st.slice(0, -1) + "-") + " becomes " + la(ps + "-") + ", with a long " + la("ō") + "."; } /* (2.19) rēxī as dīxī: the stem reg- becomes rēx-, its e made long */ /* (2.18) "with ē in front": the entry kind's "has ē- in front" */
     }
     /* (2.20) dēleō's dēlēvī: no verb of chapters 1 to 16 has a third part in -ēvī (the moneō family's have -uī): its own
        note (the plan's section 6 and D8) */
@@ -1531,6 +1862,103 @@
     o.clues = cl.map(function (x) { return { say: x.c.say + thatRulesOut(la(card[x.out].label)), eliminates: x.out }; });
     return o;
   }
+  /* (2.22) a verb whose fourth part the kind fourth asks: drilled, active, its fourth part a TRUE fourth part in -um (never
+     "no-4th": possum, discō, timeō, salveō; never a future participle, "fut-part-4th": valeō, sum, fugiō, cadō; never
+     audeō, coepī, videor: their third part is a phrase or they are never drilled), never FOURTH_EXAMPLE */
+  function fourthOK(v) {
+    var p4 = v && v.parts && v.parts[3];
+    return !!v && drilled(v) && v.voice === "active" && v.parts.length === 4 && typeof p4 === "string" && ends(p4, "um") && !ends(p4, "ūrum") && p4.indexOf(" ") < 0 &&
+      !special(v, "no-4th") && !special(v, "fut-part-4th") && perfStem(v) !== null && v.id !== FOURTH_EXAMPLE;
+  }
+  /* (2.22) its look-alikes (LOOK4) in the pool, each with a true fourth part, never one kept apart from it */
+  function look4(v, pool) {
+    return (own(LOOK4, v.id) ? LOOK4[v.id] : []).map(byId).filter(function (w) { return !!w && w !== v && has(pool, w) && fourthOK(w) && !apart(v, w); });
+  }
+  /* (2.22) how a fourth part is made, for the why (G7), in the words of the third kind's notes (thirdNote: the stem
+     laudā- and -vī): the stem and -tum for almost every verb of the first conjugation (laudā-tum; not stō's statum,
+     iuvō's iūtum; dō's datum, with the short a of dare, is one to learn); -itum for many of the second (not doctum,
+     tentum, mixtum, mōtum, dēlētum, vīsum, mānsum); the stem and -tum for many of the fourth (audī-tum; not ventum,
+     inventum, sēnsum) and -ītum for cupiō; the third conjugation's to be learned. "Here" where a statement holds only
+     for the verbs of the drill. A note names no form but dō's dare, the second part its prompt shows (never a card), so
+     none names a card of its question */
+  function fourthNote(v, C) {
+    var p4 = v.parts[3], ps = presStem(v);
+    if (v.conj === "1") {
+      /* (2.22) dō: its stem's a is short, as in dare: datum, never -ātum (one to learn) */
+      if (ps && p4 === ps + "tum" && ps.slice(-1) === "a") { return "Unlike almost every verb of the first conjugation, its " + la("a") + " is short, as in " + la(v.parts[1]) + ": learn it."; }
+      if (ps && p4 === ps + "tum") { return "Like almost every verb of the first conjugation, it is the stem " + la(ps + "-") + " and " + end("tum") + "."; }
+      return ps ? "Unlike almost every verb of the first conjugation, it is not the stem " + la(ps + "-") + " and " + end("tum") + ": learn it." : "It is one to learn.";
+    }
+    if (v.conj === "2") {
+      if (ps && p4 === ps.slice(0, -1) + "itum") { return "Like many verbs of the second conjugation, it ends in " + end("itum") + "."; }
+      return "In the second conjugation many fourth parts end in " + end("itum") + ", but not this one: learn it.";
+    }
+    if (v.conj === "4") {
+      var s4 = stemOf12(v);
+      if (s4 && p4 === s4 + "tum") { return "It is the stem " + la(s4 + "-") + " and " + end("tum") + ", as in many verbs of the fourth conjugation."; }
+      return "In the fourth conjugation many fourth parts end in " + end("ītum") + ", but not this one: learn it.";
+    }
+    if (v.conj === "3-io" && ends(p4, "ītum")) { return "It ends in " + end("ītum") + ", as many verbs of the fourth conjugation do: learn it."; }
+    return "In the third conjugation the fourth part is one to learn.";
+  }
+  /* (2.22) the kind fourth: "agō, agere, ēgī, ___: which is the fourth part?" The right card is the fourth part; the wrong
+     cards are real forms only: the look-alike fourth parts of other verbs (look4, key "part4/<verb>"), at least two, and
+     where there are only two, the verb's own form (FOURTH_OWN, key its cell); never a card that is a part in the prompt,
+     never two cards that differ only in a long mark, never two verbs kept apart (APART). The why and the why-nots in the
+     third kind's manner */
+  function fourthQuestion(v, C) {
+    var right = v.parts[3], id = idOf(v, "fourth", FOURTH_KEY), cs = cells(v, C), wrong = [], card = {}, seen = {};
+    seen[stripMarks(right)] = true;
+    [v.parts[0], v.parts[1], v.parts[2]].forEach(function (p) { seen[stripMarks(p)] = true; });
+    var add = function (k, label, w, c) {
+      if (wrong.length >= 3 || !label || own(seen, stripMarks(label))) { return; }
+      if (w !== v && wrong.some(function (x) { return card[x].v !== v && apart(card[x].v, w); })) { return; }
+      seen[stripMarks(label)] = true; wrong.push(k); card[k] = { label: label, v: w, cell: c };
+    };
+    look4(v, drillable(C)).forEach(function (w) { add(FOURTH_KEY + "/" + shortId(w), w.parts[3], w, null); });
+    if (wrong.length < 2) { return null; }
+    FOURTH_OWN.forEach(function (c) { if (has(cs, c)) { add(c, f(v, c), v, c); } });
+    if (wrong.length < 3) { return null; }
+    var cands = [{ say: "The fourth part ends in " + end("um") + ".", out: function (k) { return card[k].v === v; } }];
+    wrong.forEach(function (k) {
+      var c = card[k];
+      if (c.v !== v) { cands.push({ say: la(c.label) + " is the fourth part of " + la(c.v.headword) + ", " + qEnd(c.v.en.v), out: function (y) { return y === k; } }); }
+    });
+    var cl = pickClues(cands, wrong);
+    if (!cl) { return null; }
+    var o = { id: id, type: "choice", shuffle: true,
+      prompt: la(v.parts[0] + ", " + v.parts[1] + ", " + v.parts[2]) + ", ___: which is the fourth part?",
+      options: [{ k: FOURTH_KEY, label: right, latin: true }].concat(wrong.map(function (k) { return { k: k, label: card[k].label, latin: true }; })),
+      answer: FOURTH_KEY,
+      why: "The fourth part ends in " + end("um") + ": " + la(right) + ". " + fourthNote(v, C),
+      whyNot: {} };
+    wrong.forEach(function (k) {
+      var c = card[k];
+      o.whyNot[k] = c.v === v ? whatLatin(v, c.cell) + " The fourth part ends in " + end("um") + "." :
+        la(c.label) + " is the fourth part of " + la(c.v.headword) + ", " + q(c.v.en.v) + ". Here the verb is " + la(v.headword) + ".";
+    });
+    o.clues = cl.map(function (x) { return { say: x.c.say + thatRulesOut(la(card[x.out].label)), eliminates: x.out }; });
+    return o;
+  }
+  /* (2.22) what a question of the kind fourth shows, for the draw (a round never asks a cell another question of it
+     shows): its answer (FOURTH_KEY), the third part and the infinitive of its prompt, the cells of its own cards and
+     the fourth parts of the verbs on its cards ("<verb>:part4"): so no round asks the fourth part of a verb another
+     question shows on a card, nor the third part of the verb whose fourth part it asks. Worked out once a verb and
+     chapter (the question is the same in every round) */
+  var FOURTH_SHOWS = {};
+  function fourthShows(v, C) {
+    var key = C + " " + v.id;
+    if (!own(FOURTH_SHOWS, key)) {
+      var o = fourthQuestion(v, C), list = [v.id + ":" + FOURTH_KEY, v.id + ":perf.1s", v.id + ":inf.pres"], looks = look4(v, drillable(C));
+      (o ? o.options : []).forEach(function (op) {
+        if (op.k === FOURTH_KEY) { return; }
+        var w = looks.filter(function (u) { return op.k === FOURTH_KEY + "/" + shortId(u); })[0];
+        list.push(w ? w.id + ":" + FOURTH_KEY : v.id + ":" + op.k);
+      });
+      FOURTH_SHOWS[key] = list;
+    }
+    return FOURTH_SHOWS[key].slice();
+  }
   /* (2.15) the kind entry: "cecidit: which verb is it from?" Entry cards (the first two parts): the right verb (key the
      cell), up to two look-alikes, then other verbs of the pool (key "<cell>/<verb>"), none of which has the form */
   function entryQuestion(v, cell, C) {
@@ -1554,6 +1982,10 @@
     var front = function (w) {
       var y = f(w, cell);
       if (v.chapter < 15 || y === x) { return null; }
+      /* (2.21) from chapter 18 a lone consonant is no letters in front: lēgī is not ēgī with l- in front (legō is no
+         compound of agō); such a card's clue and alibi say its third part and the form it would make, as before */
+      var lone = function (a, b) { return a.length === b.length + 1 && a.slice(1) === b && "aeiouāēīōū".indexOf(a.charAt(0)) < 0; };
+      if (v.chapter >= 18 && (lone(x, y) || lone(y, x))) { return null; }
       if (x.length > y.length && x.slice(-y.length) === y) { return { pre: x.slice(0, x.length - y.length), longer: true }; }
       if (y.length > x.length && y.slice(-x.length) === x) { return { pre: y.slice(0, y.length - x.length), longer: false }; }
       return null;
@@ -1668,6 +2100,8 @@
         P.forEach(function (p) { SYN_ORDER.forEach(function (t) { if (has(cs, t + "." + p)) { out.push({ v: v, kind: "synopsis", cell: t + "." + p }); } }); });
       });
     }
+    /* (2.22) from chapter 19 the fourth part of every verb the kind fourth takes (new on a verb of the chapter) */
+    if (C >= FOURTH_FROM) { drillable(C).forEach(function (v) { if (fourthOK(v)) { out.push({ v: v, kind: "fourth", cell: FOURTH_KEY }); } }); }
     out.forEach(function (x) { x.id = idOf(x.v, x.kind, x.cell); x.fresh = isNew(x.v, x.cell, x.kind, C); });
     return out;
   }
@@ -1676,6 +2110,10 @@
     /* (2.15) chapter 12: one chart and one synopsis, a third part and an entry question, and the kinds of before */
     if (C >= PERF_FROM) {
       var b12 = ["chart", "synopsis", "third", "entry", "en", "name", "tense", "versions", "mood", "en"], o12 = [];
+      /* (2.22) from chapter 19 two of the kind fourth after the third part (a verb has one such question, so they are on
+         two verbs): of the eight a round of ten keeps beside the passive's two, chart, synopsis, third, fourth, fourth,
+         entry, en, name */
+      if (C >= FOURTH_FROM) { b12 = ["chart", "synopsis", "third", "fourth", "fourth", "entry", "en", "name", "tense", "versions"]; }
       for (var j = 0; j < count; j++) { o12.push(b12[j % b12.length]); }
       return o12;
     }
@@ -1716,10 +2154,39 @@
        FRESH_VERB_ONLY, as chapter 7: the rest keeps chapter 12's six tenses and kinds fresh */
     /* (2.19) from chapter 16, one new verb and no new form (16: regō): FRESH_ONE_VERB, so that it comes up twice, never more */
     if (C >= 16 && !newCells(C) && drillable(C).filter(function (v) { return v.chapter === C; }).length === 1) { return { all: false, n: Math.min(Math.ceil(count / 2), FRESH_ONE_VERB) }; }
-    /* (2.20) chapter 17 (eight new verbs, no new form) takes the next line, as 13 to 15: FRESH_VERB_ONLY */
+    /* (2.20) chapter 17 (eight new verbs, no new form) takes the next line, as 13 to 15: FRESH_VERB_ONLY. (2.21) So does
+       chapter 18 (four new verbs; no new form in the drill) */
     if (C > PERF_FROM && !newCells(C)) { return { all: false, n: Math.min(Math.ceil(count / 2), FRESH_VERB_ONLY) }; }
     if (C >= 5 && !newCells(C) && drillable(C).filter(function (v) { return v.chapter === C; }).length > 1) { return { all: false, n: Math.ceil(count / 2) }; }
     return { all: false, n: C < 5 || newCells(C) ? Math.ceil(count / 2) : Math.min(Math.ceil(count / 2), FRESH_VERB_ONLY) };
+  }
+  /* (2.21) from chapter 18, PASS_ROUND questions of a round of COUNT are on the passive: one en, one chart and one voice
+     question, each on its own verb, none on a verb another question of the round asks, never on laudō (PASS_RECAP); the
+     other questions are drawn as before (mix and freshPlan of the rest: FRESH_VERB_ONLY on the chapter's new verbs) */
+  var PASS_ROUND = 3;
+  /* (2.22) from chapter 19 (FOURTH_FROM) two of ten: the kind fourth takes two questions of the round (mix) */
+  var PASS_ROUND_19 = 2;
+  function passN(C, count) { var r = C >= FOURTH_FROM ? PASS_ROUND_19 : PASS_ROUND; return C >= PASS_FROM ? Math.min(r, Math.floor(count * r / COUNT)) : 0; }
+  /* (2.23) from chapter 20 a verb new in the chapter may take the passive (prohibeō); the passive of a round leaves it
+     out, so the round has exactly FRESH_VERB_ONLY on the new verbs (beat 2 of the file); before 20 nothing changes */
+  var PASS_NEW_OUT_FROM = 20;
+  function passDraw(C, n, rng, used) {
+    var out = [], taken = {};
+    if (!(n > 0)) { return out; }
+    var pool = drillable(C).filter(function (v) { return !own(used, v.id) && !own(PASS_RECAP, v.id) && !(C >= PASS_NEW_OUT_FROM && newVerb(v, C)) && passCells(v, C).length > 0; });
+    shuffled(PASS_KINDS, rng).slice(0, n).forEach(function (kind) {
+      var list = [];
+      pool.forEach(function (v) {
+        if (own(taken, v.id) || (kind === "chart" && own(PASS_SHOWN, v.id))) { return; }
+        passCells(v, C).forEach(function (c) { list.push({ v: v, cell: kind === "voice" ? activeOf(c) + ">" + c : c }); });
+      });
+      while (list.length) {
+        var i = Math.floor(unit(rng) * list.length), x = list[i], qn = question(x.v, kind, x.cell, C);
+        if (qn) { taken[x.v.id] = true; out.push(qn); return; }
+        list.splice(i, 1);
+      }
+    });
+    return out;
   }
   /* (2.15) chapter 12's weights: sum and possum come up twice as often in a chart, as the five models do; in a synopsis
      the models, sum and possum twice as often, and the empty row is one of the three new tenses two times in three */
@@ -1736,7 +2203,9 @@
     count = count === undefined || count === null ? COUNT : Math.floor(+count);
     if (!C || !(count > 0)) { return []; }
     rng = typeof rng === "function" ? rng : Math.random;
-    var all = candidates(C), plan = freshPlan(C, count), kinds = mix(C, count);
+    /* (2.21) from chapter 18 the passive's questions are drawn apart (passDraw), after the others */
+    var nPass = passN(C, count), count0 = count - nPass;
+    var all = candidates(C), plan = freshPlan(C, count0), kinds = mix(C, count0);
     var canFresh = {}, canOld = {};
     all.forEach(function (x) { if (x.fresh) { canFresh[x.kind] = true; } else { canOld[x.kind] = true; } });
     /* The slots are filled in this order, the narrow kinds first (the chart, then the kinds that can ask only
@@ -1745,8 +2214,10 @@
     var ORDER = ["chart", "mood", "tense", "number", "versions", "name", "en"];
     /* (2.15) the three kinds of chapter 12 can ask only something new: they come first */
     if (C >= PERF_FROM) { ORDER = ["synopsis", "third", "entry"].concat(ORDER); }
+    /* (2.22) the kind fourth after the third: it can ask only a verb whose third part no question of the round asks */
+    if (C >= FOURTH_FROM) { ORDER.splice(ORDER.indexOf("third") + 1, 0, "fourth"); }
     var slots = kinds.slice().sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); });
-    var target = plan.all ? count : plan.n, freshSoFar = 0;
+    var target = plan.all ? count0 : plan.n, freshSoFar = 0;
     /* a verb at most twice a round; the chapter's new verbs (chapter 4: sum and iuvō; chapter 6: sum and possum;
        (2.9) chapter 7: audeō, three times) as often as their share of the round needs */
     var isNewV = {}, newVerbs = 0;
@@ -1757,6 +2228,8 @@
        about the same cell of a verb twice, so no prompt prints the answer of another question of the round.
        (A chart is about its empty row; its other rows are the chart's evidence.) */
     var shows = function (x) {
+      /* (2.22) a question of the kind fourth shows more than its cell: its prompt and its cards (fourthShows) */
+      if (x.kind === "fourth") { return fourthShows(x.v, C); }
       return String(x.cell).split(">").map(function (c) { return x.v.id + ":" + c; });
     };
     var pick = function (kind, fresh, capped) {
@@ -1795,7 +2268,7 @@
       if (done.x.fresh) { freshSoFar++; }
       out.push(done.q);
     });
-    return shuffled(out, rng);
+    return shuffled(out.concat(passDraw(C, nPass, rng, perVerb)), rng);
   }
 
   /* -------------------------------------------------------------- the file */
@@ -1888,8 +2361,60 @@
           });
           b3 = cap(fam17.join("; ")) + ". " + la("Agō") + "’s chart is in your <b>Notebook</b>.";
         }
+        /* (2.21) chapter 18: four new verbs, two of the second family (misceō, moveō) and two of the third (fluō, legō),
+           and in the drill no new form (the chapter's passive is its case files' and the Notebook's). Beat 1 names the
+           four and no form (chapter 17's “with no new forms” is not true of chapter 18, which teaches the passive); beat 2
+           how many questions of a round are on the new verbs (FRESH_VERB_ONLY) and on the passive (PASS_ROUND), and the
+           two charts; beat 3 names each family's model, then the four third parts in one list (in brackets right after
+           "go like moneō", mōvī and flūxī would read as their model's way, which they are not), and opens the Notebook at
+           the chart of the present passive (c18-present-passive, laudō and moneō), only where the game's js/charts-cd.js
+           holds it (hasChart); else the Notebook's list of every verb. The blurb names the passive first, then the four
+           verbs. The recap: two rows, a family a row (fam18's order), and a row of the passive (laudātur, its two
+           versions) */
+        if (C >= 18 && new13.length > 1) {
+          blurb = "New: the passive, and " + numWord(new13.length) + " verbs, " + joinWords(new13.map(function (x) { return x.headword; }), "and") + ". " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+          b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to " + C + ". New in chapter " + C + ": " + numWord(new13.length) + " verbs.";
+          var fam18 = [], third18 = [];
+          ["1", "2", "3", "4", "3-io"].forEach(function (k) {
+            var vs = new13.filter(function (x) { return x.conj === k; });
+            if (!vs.length) { return; }
+            fam18.push(joinWords(vs.map(function (x) { return la(x.headword); }), "and") + (fam18.length ? "" : (vs.length > 1 ? " go" : " goes")) + " like " + la(MODEL13[k]));
+            third18 = third18.concat(vs.map(function (x) { return la(x.parts[2]); }));
+          });
+          b2 = cap(numWord(size)) + " questions at a time: " + numWord(FRESH_VERB_ONLY) + " on the new verbs and " + numWord(PASS_ROUND) + " on the <b>passive</b>. There are two charts and a synopsis to fill, and a third part to find.";   /* (2.21) two sentences: a beat holds at most 26 words a sentence */
+          b3 = cap(fam18.join(", ")) + ". Third parts: " + third18.join(", ") + ". " + (hasChart("c18-present-passive") ? "The present passive’s chart is in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
+        }
       }
-      chart3 = hasChart("c12-ago") ? "c12-ago" : "";
+      /* (2.22) chapter 19: three new verbs of laudō's family (dēlectō, līberō, parō) and the fourth part (the kind fourth),
+         and in the drill no new form (the perfect passive is the case files' and the Notebook's). Beat 1 names the new
+         verbs, as file(18)'s (the blurb names the fourth part too); beat 2 the fourth part (the last of the entry), its
+         example laudō (FOURTH_EXAMPLE, never asked by the kind), and how many questions of a round are on the new verbs
+         (FRESH_VERB_ONLY) and on the fourth part (the two of mix), no longer than file(18)'s beat 2; beat 3 the family
+         (third part in -āvī, fourth in -ātum, read from the verbs) and the present passive's chart in the Notebook, as
+         file(18)'s (the Notebook of a class on chapter 19 lists it, and a round asks the present passive). The recap: a row a verb (its fourth part, its first
+         three parts and its English, as the kind's alibis name a verb) */
+      if (C >= FOURTH_FROM && new13.length > 1) {
+        var ex19 = byId(FOURTH_EXAMPLE), reg19 = new13.every(function (x) { return x.conj === "1" && x.parts[2] === presStem(x) + "vī" && x.parts[3] === presStem(x) + "tum"; });
+        blurb = "New: " + numWord(new13.length) + " verbs and the fourth part. " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+        b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to " + C + ". New in chapter " + C + ": " + numWord(new13.length) + " verbs.";
+        b2 = "The <b>fourth part</b> is the last: " + la(ex19.parts.join(", ")) + ". " + cap(numWord(size)) + " questions at a time: " + numWord(FRESH_VERB_ONLY) + " on the new verbs and two on the fourth part.";
+        b3 = cap(joinWords(new13.map(function (x) { return la(x.headword); }), "and")) + " go like " + la(ex19.headword) + (reg19 ? ": third part in " + end("āvī") + ", fourth in " + end("ātum") : "") + ". " + (hasChart("c18-present-passive") ? "The present passive’s chart is in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
+      }
+      /* (2.23) chapter 20: five new verbs of three families and no new kind. The blurb names the new verbs' count alone;
+         beats 1 and 2 as chapter 19's; beat 3 the families in book order (prōnūntiō goes like laudō, careō and prohibeō
+         like moneō, dēfendō and discēdō like agō) and the present passive's chart, as chapter 19's */
+      if (C > FOURTH_FROM && new13.length > 1) {
+        blurb = "New: " + numWord(new13.length) + " verbs. " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+        var fam20 = [];
+        ["1", "2", "3", "4", "3-io"].forEach(function (k) {
+          var vs = new13.filter(function (x) { return x.conj === k; });
+          if (!vs.length) { return; }
+          fam20.push(joinWords(vs.map(function (x) { return la(x.headword); }), "and") + (fam20.length ? "" : vs.length > 1 ? " go" : " goes") + " like " + la(MODEL13[k]));
+        });
+        b3 = cap(fam20.join(", ")) + ". " + (hasChart("c18-present-passive") ? "The present passive’s chart is in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
+      }
+      /* (2.21) chapter 18 opens the Notebook at the chart of the present passive (beat 3 above); (2.22) so does chapter 19 */
+      chart3 = C >= 18 ? (hasChart("c18-present-passive") ? "c18-present-passive" : "") : hasChart("c12-ago") ? "c12-ago" : "";
       var row13 = function (v) { return { ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 3).join(", "), meaning: en1(v, "perf.1s") }; };
       rows12 = new13.map(row13);
       if (C >= 14) {
@@ -1915,6 +2440,26 @@
           }
           vs.forEach(function (v) { rows12.push(row13(v)); });
         });
+        /* (2.21) chapter 18: a row of the passive after the families' rows (three rows): laudātur and its two versions
+           (so no passive question asks laudō: PASS_RECAP); its chip says "passive", not "present passive": -tur is no
+           fingerprint of the present (laudābātur, laudābitur have it too), and its meaning names the present */
+        if (C >= PASS_FROM) { rows12.push({ ending: "-" + buildPass(laudo, "prespass.3s").end, k: "verb", number: "passive", example: buildPass(laudo, "prespass.3s").f, meaning: english(laudo, "prespass.3s") }); }
+        /* (2.22) chapter 19: a row a new verb, in the blurb's order: its fourth part, its first three parts and its English
+           (one English a row, as the kind's alibis name a verb: “prepare”) */
+        if (C >= FOURTH_FROM && new13.length > 1) { rows12 = new13.map(function (v) { return { ending: v.parts[3], k: "verb", number: "fourth part", example: v.parts.slice(0, 3).join(", "), meaning: v.en.v }; }); }
+        /* (2.23) chapter 20: four rows at most, in beat 3's order, family by family: a verb whose fourth part the kind
+           asks has its row as chapter 19's (its fourth part, its first two parts: three were too long a row, its English); two such verbs of one
+           family share a row (the two fourth parts, the two verbs, the two meanings, each in the same order); a verb
+           whose fourth part the kind never asks (careō: caritūrum) has its third part's row, as chapter 18's */
+        if (C > FOURTH_FROM && new13.length > 1) {
+          rows12 = [];
+          ["1", "2", "3", "4", "3-io"].forEach(function (k) {
+            var vs = new13.filter(function (x) { return x.conj === k; }), f4 = vs.filter(fourthOK);
+            if (f4.length > 1) { rows12.push({ ending: f4.map(function (x) { return x.parts[3]; }).join(", "), k: "verb", number: "fourth part", example: f4.map(function (x) { return x.headword; }).join(", "), meaning: f4.map(function (x) { return x.en.v; }).join(", ") }); }
+            if (f4.length === 1) { rows12.push({ ending: f4[0].parts[3], k: "verb", number: "fourth part", example: f4[0].parts.slice(0, 2).join(", "), meaning: f4[0].en.v }); }
+            vs.filter(function (x) { return !fourthOK(x); }).forEach(function (v) { rows12.push({ ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 2).join(", "), meaning: en1(v, "perf.1s") }); });
+          });
+        }
       }
     } else if (C >= PERF_FROM) {
       /* (2.15) chapter 12: the third principal part and the three tenses made from it, for every verb with a third part
@@ -2109,6 +2654,7 @@
     version: 1,
     verbs: verbs,
     cells: cells,
+    passCells: passCells,
     form: form,
     english: english,
     versions: versions,

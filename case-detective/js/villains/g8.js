@@ -14,34 +14,34 @@
   hook: "Mysterious notes are turning up all over Mayfair.",
   card: { say: "<i>Nōn ā mē!</i>", en: "Not by me!", drawn: "A paw print" },
   trick: "He left notes all over Mayfair with passive verbs, so nobody could tell who had done it.",
-  rule: "A passive verb hides its doer; <i>ā</i> or <i>ab</i> with the ablative names who did it, and the plain ablative names the thing it was done with.",
+  rule: "A passive verb hides its doer; beside it, a person after <i>ā</i> or <i>ab</i> is the doer, and a tool in the plain ablative is the means.",
   after: "Ambrose Byfield now says “I did it” when he did it. Pudding is very proud.",
   opening: [
     { mood: "wave", say: "Detective! Come quickly. Mayfair is full of mysterious notes." },
-    { mood: "point", show: "sign", sign: "The cake was eaten.",
-      say: "“The cake was eaten.” “The roses were picked.” “The bell was rung at midnight.”" },
+    { mood: "point", show: "sign", sign: "The roses are being picked.",
+      say: "“The roses are being picked.” “The bell was being rung at midnight.” “The cake will be eaten tomorrow.”" },
     { mood: "think", say: "Every note hides its doer. A passive verb can do that. By whom? Nobody says." },
-    { mood: "search", show: "card", say: "But one card was left behind: “<i>Nōn ā mē!</i> Not by me! The Hidden Agent.”" },
-    { mood: "point", say: "In Latin, <i>ā</i> or <i>ab</i> with the ablative names the doer. That is how we will find him." }
+    { mood: "search", show: "card", say: "Our rogue left a card: “<i>Nōn ā mē!</i> Not by me! The Hidden Agent.”" },
+    { mood: "point", say: "Beside a passive verb, a person after <i>ā</i> or <i>ab</i> is the doer. That is how we will find him." }
   ],
   leads: {
-    "c18-agent": {
-      leadIn: "Every note hides its doer. To read them, we must know: was it a person, or a thing?",
+    "c18-pass": {
+      leadIn: "The notes all use passive verbs: something is done, but by whom? First, let’s learn to spot a passive verb.",
       clue: "Evidence! Tiny paw prints beside a gentleman’s boot print. Our rogue keeps a small dog.",
       icon: "paw-prints", alt: "tiny paw prints beside a boot print"
     },
-    "c18-uses": {
-      leadIn: "The notes say how, with whom, with what and when. Four ablative jobs to tell apart.",
+    "c18-impf": {
+      leadIn: "Some notes tell what was being done, or used to be done. Let’s learn the imperfect passive next.",
       clue: "Evidence! A thread of pale-gray wool from a fine coat, caught on a rose bush.",
       icon: "wool-thread", alt: "a thread of pale-gray wool"
     },
-    "c18-nouns": {
-      leadIn: "Let’s line up every noun in the notes. Ten suspects, fresh each time.",
+    "c18-fut": {
+      leadIn: "One note even says what will be done tomorrow. Let’s learn the future passive.",
       clue: "Evidence! A dog biscuit stamped with the crest of a gentlemen’s club.",
       icon: "dog-biscuit", alt: "a dog biscuit with a club’s crest"
     },
-    "c18-mixed": {
-      leadIn: "All five jobs at once. Check the verb, then the little word in front.",
+    "c18-agent": {
+      leadIn: "Some notes name the doer after all. To read them, we must know: was it a person, or a thing?",
       clue: "Evidence! A note signed with a paw print: “Pudding did it.” Who is Pudding?",
       icon: "paw-note", alt: "a note signed with a paw print"
     }
@@ -106,8 +106,8 @@ window.CD_VILLAINS.lettice = {
       clue: "Evidence! A wax cherry on the cobbles. It fell off a lady’s hat.",
       icon: "wax-cherry", alt: "a wax cherry"
     },
-    "c20-nouns": {
-      leadIn: "Let’s line up every noun on the fruit sellers’ lists. Ten suspects, fresh each time.",
+    "c20-manus": {
+      leadIn: "Our rogue is The Quick Hands. <i>Manus</i>, “hand”, is a fourth-declension word, and feminine: <i>dextra manus</i>. Let’s match each adjective.",
       clue: "Evidence! A scrap of brown velvet, caught on a fruit crate.",
       icon: "velvet-scrap", alt: "a scrap of brown velvet"
     },

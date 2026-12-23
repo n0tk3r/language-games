@@ -26,7 +26,7 @@
  *            the last file of a chapter that has case files and as the only file of a chapter that has none yet.
  *            (2.6) The “Every verb” file is added the same way, after “Every noun”, in the chapters the verb drill
  *            has a file for (js/verbdrill.js with the verbs of js/verbs.js, its FILES: chapters 1, 4, 5, 6, 7, 8,
- *            10, 11, 12, 13, 14, 15, 16 and 17; (2.9) 7 and 8 came with their “Every verb” files, and 6, there since 2.7, had not been named
+ *            10, 11, 12, 13, 14, 15, 16, 17, 18, 19 and 20; (2.9) 7 and 8 came with their “Every verb” files, and 6, there since 2.7, had not been named
  *            here; (2.13) 10 came with its “Every verb” file, on the fourth conjugation and the -iō verbs; (2.14) 11
  *            came with its “Every verb” file, with chapter 11's three new verbs intellegō, mittō and sentiō; (2.15)
  *            12 came with its “Every verb” file, on the perfect, the pluperfect and the future perfect of every verb
@@ -36,7 +36,12 @@
  *            with chapter 15's five new verbs committō, ēiciō, exspectō, iaciō and timeō; (2.19) 16 came with its “Every verb”
  *            file, with chapter 16's one new verb regō; (2.20) 17 came with its “Every verb” file, with chapter 17's eight
  *            new verbs admittō, cupiō, dēsīderō, dēleō, incipiō, nāvigō, neglegō and recitō, coepī being taught in the
- *            case files only);
+ *            case files only; (2.21) 18 came with its “Every verb” file, with chapter 18's four new verbs fluō,
+ *            legō, misceō and moveō, videor being taught in the case files only; (2.22) 19 came with its “Every
+ *            verb” file, with chapter 19's three new verbs dēlectō, līberō and parō and a new kind of question, the
+ *            fourth part, the perfect passive being taught in the case files only; (2.23) 20 came with its “Every
+ *            verb” file, with chapter 20's five new verbs careō, dēfendō, discēdō, prohibeō and prōnūntiō, ōdī being
+ *            taught in the case files only);
  *            chapter 1, with no noun to drill, has it alone.
  * jobColors  { key: { color, ink, tint } }  the colors of the job keys that units add to the six cases and the
  *            verb. color: stripes, borders and chips; ink: text on parchment and on the tint; tint: pale fill
@@ -147,8 +152,9 @@ window.CD_COURSES = {
     { chapter: 15, grade: 7, src: "js/units/ch15.js", more: ["js/units/ch15t.js", "js/units/ch15l.js"] },
     { chapter: 16, grade: 7, src: "js/units/ch16.js", more: ["js/units/ch16t.js", "js/units/ch16l.js"] },
     { chapter: 17, grade: 7, src: "js/units/ch17.js", more: ["js/units/ch17t.js", "js/units/ch17l.js"] },
-    { chapter: 18, grade: 8, src: "js/units/ch18.js" },
-    { chapter: 20, grade: 8, src: "js/units/ch20.js" },
+    { chapter: 18, grade: 8, src: "js/units/ch18.js", more: ["js/units/ch18t.js", "js/units/ch18l.js"] },
+    { chapter: 19, grade: 8, src: "js/units/ch19.js", more: ["js/units/ch19t.js", "js/units/ch19l.js"] },
+    { chapter: 20, grade: 8, src: "js/units/ch20.js", more: ["js/units/ch20t.js", "js/units/ch20l.js"] },
     { chapter: 22, grade: 8, src: "js/units/ch22.js" }
   ],
 

@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of forty-seven charts of the game Row the Endings (window.CD_ROW_CHARTS).
+ * Case Detective: its own copy of fifty-four charts of the game Row the Endings (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
  * "Every verb" scripts and draws these charts in the Notebook, each in its chapter's Notebook and in the later
@@ -24,10 +24,19 @@
  * declension fortis, forte, ācer, ācris, ācre and potēns, potentis (fortis and potēns with a column for masculine
  * and feminine and one for neuter, ācer with a column for each gender). (2.20) Forty-seven: chapter 17's relative
  * pronoun quī, quae, quod (a Singular and a Plural block, a column for each gender; cuius and cui without long
- * marks, as Row the Endings has them).
+ * marks, as Row the Endings has them). (2.21) Fifty: chapter 18's present, imperfect and future passive of laudō
+ * and moneō (a column for each verb; the present with the passive infinitive in a block of its own). (2.22)
+ * Fifty-three: chapter 19's perfect, pluperfect and future perfect passive of laudō (a column for each tense; the
+ * masculine in each cell: (2.23) Row the Endings' cells have three second forms, the feminine, the neuter and the
+ * school's laudātus, -a, -um sum, which made the Notebook scroll sideways on every screen; its sub teaches
+ * laudātus, -a, -um and the agreement), the
+ * question word quis, quid and the question word quī? quae? quod? (a Singular and a Plural block each). (2.23)
+ * Fifty-four: chapter 20's fourth declension, frūctus and cornū (a column for each noun; its vocative rows hidden,
+ * as Row the Endings has them).
  *
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
- *   this copy against Row the Endings' own file). { id, ch, kind: "verb" | "noun" | "pronoun", title, sub,
+ *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
+ *   c19-perfect-passive have no second forms. { id, ch, kind: "verb" | "noun" | "pronoun", title, sub,
  *   note, vocOn?, blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s,
  *   e, src, given?, alts? } ] } ] } ] }; (2.12) the game draws a "pronoun" chart as a "noun" chart (only "verb"
  *   differs). A cell's form f is s + e; the game prints e in bold. A row with voc: true is the vocative, shown only
@@ -43,7 +52,12 @@
  *   c13-reflexive: suī, sibi, sē, sē with their meanings (its columns are persons); (2.18) c15-duo: duo, duae,
  *   duo, two (its columns' entries, duo twice; joined, the game would name duo once); (2.20) c17-qui: quī, quae,
  *   quod, who, which, that (joined, its columns would make quī and quae "who, that" alone, but a masculine or a
- *   feminine thing takes them too). Every other chart joins the entries and meanings of its first block's columns.
+ *   feminine thing takes them too); (2.21) chapter 18's three: laudō and moneō with their dictionary entries and
+ *   the game's meanings, praise and warn (joined, moneō's column would say "remind, advise, warn", Row the
+ *   Endings' meanings); (2.22) c19-perfect-passive: the first form of each tense with its meaning, as chapter 12's
+ *   (Row the Endings' future perfect column says "I shall have been praised"; the game says "will"; (2.23) and the
+ *   perfect "I was praised" alone, so that the table stands whole under the line on a phone of 360 px). Every other
+ *   chart joins the entries and meanings of its first block's columns.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -58,7 +72,13 @@
  *   of -ī, -ium and -ia, ācer's three subject forms in the singular and its base ācr-, and potēns's one subject
  *   form in the singular and its base from the genitive. (2.20) So are those of chapter 17's chart: they teach
  *   that the relative points back to its antecedent, its gender and number from it and its case from its own
- *   clause, and "who" of a person, "which" of a thing.
+ *   clause, and "who" of a person, "which" of a thing. (2.21) So are those of chapter 18's three: they teach the
+ *   passive, where the subject receives the action, its endings, the tense signs -bā- and -bi-, its English, and
+ *   laudāris beside laudābāris and laudāberis. (2.22) So are those of chapter 19's three: they teach the
+ *   participle from the fourth part, its agreement with the subject, est, erat and erit beside it, the free gender
+ *   of "I", "you" and "we", quis and quid alone, and quī? quae? quod? with a noun. (2.23) So are those of chapter
+ *   20's: most nouns in -us of this declension are masculine, manus is feminine, a few are neuter in -ū, and -ibus
+ *   is the dative and the ablative.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -109,7 +129,14 @@ window.CD_ROW_CHARTS = {
   "c16-fortis",
   "c16-acer",
   "c16-potens",
-  "c17-qui"
+  "c17-qui",
+  "c18-present-passive",
+  "c18-imperfect-passive",
+  "c18-future-passive",
+  "c19-perfect-passive",
+  "c19-quis-quid",
+  "c19-qui-adj",
+  "c20-fructus-cornu"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -158,7 +185,14 @@ window.CD_ROW_CHARTS = {
   "c16-fortis": "<i>fortis, forte</i>",
   "c16-acer": "<i>ācer, ācris, ācre</i>",
   "c16-potens": "<i>potēns</i>, (gen.) <i>potentis</i>",
-  "c17-qui": "<i>quī, quae, quod</i>"
+  "c17-qui": "<i>quī, quae, quod</i>",
+  "c18-present-passive": "<i>laudō</i> and <i>moneō</i>: the present passive",
+  "c18-imperfect-passive": "<i>laudō</i> and <i>moneō</i>: the imperfect passive",
+  "c18-future-passive": "<i>laudō</i> and <i>moneō</i>: the future passive",
+  "c19-perfect-passive": "<i>laudō</i>: the perfect passive system",
+  "c19-quis-quid": "<i>quis, quid</i>",
+  "c19-qui-adj": "<i>quī? quae? quod?</i>",
+  "c20-fructus-cornu": "<i>frūctus</i> and <i>cornū</i>"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -207,7 +241,14 @@ window.CD_ROW_CHARTS = {
   "c16-fortis": "Brave: two subject forms of one, <i>fortis</i> (masculine and feminine) and <i>forte</i> (neuter)",
   "c16-acer": "Keen, fierce: three subject forms in the singular, one for each gender",
   "c16-potens": "Powerful: in the singular, one subject form for every gender",
-  "c17-qui": "The relative: “who” of a person, “which” of a thing, “that” of either"
+  "c17-qui": "The relative: “who” of a person, “which” of a thing, “that” of either",
+  "c18-present-passive": "Present passive, with its infinitive: the subject receives the action",
+  "c18-imperfect-passive": "Imperfect passive: the tense sign <i>-bā-</i> and the passive endings",
+  "c18-future-passive": "Future passive: here the tense sign <i>-bi-</i> (<i>-bo-</i>, <i>-be-</i>, <i>-bu-</i>) and the passive endings",
+  "c19-perfect-passive": "The participle from the fourth part, <i>laudātus, -a, -um</i>, with a form of <i>sum</i>: it agrees with the subject",
+  "c19-quis-quid": "The question word that stands alone: “who?” of a person, “what?” of a thing",
+  "c19-qui-adj": "The question word that goes with a noun: “which?” or “what?”",
+  "c20-fructus-cornu": "The fourth declension: genitive <b>-ūs</b>; almost every ending holds a <b>u</b>"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -256,7 +297,14 @@ window.CD_ROW_CHARTS = {
   "c16-fortis": "Adjectives like <i>fortis</i> keep an i: <b>-ī</b> in the ablative singular of every gender, <b>-ium</b> in the genitive plural, <b>-ia</b> in the neuter’s subject and object form for several.",
   "c16-acer": "In its other forms <i>ācer</i> goes like <i>fortis</i>, on the base <i>ācr-</i>: <i>ācrem</i>, <i>ācrī</i>, <i>ācria</i>, <i>ācrium</i>. <i>Celer</i>, swift, keeps its e: <i>celeris</i>, <i>celere</i>, <i>celerem</i>. The feminine gives the base.",
   "c16-potens": "The genitive <i>potentis</i> gives the base <i>potent-</i>: <i>potentem</i>, <i>potentī</i>; for several <i>potentēs</i>, <i>potentia</i>. The neuter’s object form of one is <i>potēns</i>. So too <i>ingēns, ingentis</i>, huge.",
-  "c17-qui": "Gender and number from the antecedent, the word it points back to; the case from its own clause: <i>fēmina quam laudās</i>, the woman whom you (sg.) praise."
+  "c17-qui": "Gender and number from the antecedent, the word it points back to; the case from its own clause: <i>fēmina quam laudās</i>, the woman whom you (sg.) praise.",
+  "c18-present-passive": "Here the passive endings are <b>-or</b> (<b>-r</b>), <b>-ris</b>, <b>-tur</b>, <b>-mur</b>, <b>-minī</b>, <b>-ntur</b>. <i>Laudātur</i>, he / she / it is praised, is being praised. <i>Laudārī</i>, to be praised; <i>laudāre</i>, to praise.",
+  "c18-imperfect-passive": "“I” ends in <b>-r</b> after the tense sign: <i>laudābar</i>, I was being praised, I used to be praised. Mind “they”: <i>laudābantur</i>, they were being praised; <i>laudābuntur</i>, they will be praised.",
+  "c18-future-passive": "<i>Laudābitur</i>, he / she / it will be praised. Mind “you (sg.)”: <i>laudāris</i> now, <i>laudābāris</i> then, <i>laudāberis</i> to come; <i>monēris</i>, <i>monēbāris</i>, <i>monēberis</i>.",
+  "c19-perfect-passive": "Beside the participle <i>est</i> says “was” or “has been”, <i>erat</i> “had been”, <i>erit</i> “will have been”; without it, “is”, “was”, “will be”. For “I”, “you”, “we” any gender is right here.",
+  "c19-quis-quid": "Its case shows its job: <i>quis</i> “who?”, <i>cuius</i> “whose?”, <i>cui</i> “to whom?”, <i>quem</i> “whom?”, <i>ā quō</i> “by whom?” <i>Quid</i> is “what?”, subject and object. Its plural is the relative’s.",
+  "c19-qui-adj": "Its forms are the relative’s, and it agrees with its noun in gender, number and case: <i>Quem librum legis?</i> Which book are you (sg.) reading? <i>Quod dōnum?</i> What gift?",
+  "c20-fructus-cornu": "Most nouns in <b>-us</b> of this declension are masculine, like <i>frūctus</i>; <i>manus</i>, “hand”, is feminine. A few are neuter and end in <b>-ū</b>, like <i>cornū</i>. <b>-ibus</b> is dative and ablative."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -272,7 +320,11 @@ window.CD_ROW_CHARTS = {
   "c12-possum": "<i>potuī</i>, I could, I have been able; <i>potueram</i>, I had been able; <i>potuerō</i>, I will have been able",
   "c13-reflexive": "<i>suī, sibi, sē, sē</i>: himself, herself, itself, themselves",
   "c15-duo": "<i>duo, duae, duo</i>, two",
-  "c17-qui": "<i>quī, quae, quod</i>, who, which, that"
+  "c17-qui": "<i>quī, quae, quod</i>, who, which, that",
+  "c18-present-passive": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
+  "c18-imperfect-passive": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
+  "c18-future-passive": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
+  "c19-perfect-passive": "<i>laudātus sum</i>, I was praised; <i>laudātus eram</i>, I had been praised; <i>laudātus erō</i>, I will have been praised"
  },
  "charts": [
   {
@@ -10900,6 +10952,1494 @@ window.CD_ROW_CHARTS = {
     }
    ],
    "note": "Gender and number from the word it refers to, case from its own clause: fēmina quam laudās, the woman whom you praise."
+  },
+  {
+   "id": "c18-present-passive",
+   "ch": 18,
+   "kind": "verb",
+   "title": "laudō and moneō: present passive",
+   "sub": "Present passive, with the passive infinitive",
+   "blocks": [
+    {
+     "label": "Present passive",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "moneō",
+       "entry": "moneō, monēre, monuī, monitum",
+       "gloss": "remind, advise, warn"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "laudor",
+        "src": "ref",
+        "s": "laud",
+        "e": "or"
+        },
+        {
+        "f": "moneor",
+        "src": "ref",
+        "s": "mon",
+        "e": "eor"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "laudāris",
+        "src": "ref",
+        "s": "laud",
+        "e": "āris"
+        },
+        {
+        "f": "monēris",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "laudātur",
+        "src": "ref",
+        "s": "laud",
+        "e": "ātur"
+        },
+        {
+        "f": "monētur",
+        "src": "ref",
+        "s": "mon",
+        "e": "ētur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "laudāmur",
+        "src": "ref",
+        "s": "laud",
+        "e": "āmur"
+        },
+        {
+        "f": "monēmur",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēmur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "laudāminī",
+        "src": "ref",
+        "s": "laud",
+        "e": "āminī"
+        },
+        {
+        "f": "monēminī",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "laudantur",
+        "src": "ref",
+        "s": "laud",
+        "e": "antur"
+        },
+        {
+        "f": "monentur",
+        "src": "ref",
+        "s": "mon",
+        "e": "entur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "moneō",
+       "entry": "moneō, monēre, monuī, monitum",
+       "gloss": "remind, advise, warn"
+      }
+     ],
+     "rows": [
+      {
+       "k": "infp",
+       "label": "Inf.",
+       "name": "present passive infinitive",
+       "cells": [
+        {
+        "f": "laudārī",
+        "src": "ref",
+        "s": "laud",
+        "e": "ārī"
+        },
+        {
+        "f": "monērī",
+        "src": "ref",
+        "s": "mon",
+        "e": "ērī"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Passive endings: -or (-r), -ris, -tur, -mur, -minī, -ntur."
+  },
+  {
+   "id": "c18-imperfect-passive",
+   "ch": 18,
+   "kind": "verb",
+   "title": "laudō and moneō: imperfect passive",
+   "sub": "Imperfect passive: -bā- and the passive endings",
+   "blocks": [
+    {
+     "label": "Imperfect passive",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "moneō",
+       "entry": "moneō, monēre, monuī, monitum",
+       "gloss": "remind, advise, warn"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "laudābar",
+        "src": "ref",
+        "s": "laud",
+        "e": "ābar"
+        },
+        {
+        "f": "monēbar",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēbar"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "laudābāris",
+        "src": "ref",
+        "s": "laud",
+        "e": "ābāris"
+        },
+        {
+        "f": "monēbāris",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēbāris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "laudābātur",
+        "src": "ref",
+        "s": "laud",
+        "e": "ābātur"
+        },
+        {
+        "f": "monēbātur",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēbātur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "laudābāmur",
+        "src": "ref",
+        "s": "laud",
+        "e": "ābāmur"
+        },
+        {
+        "f": "monēbāmur",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēbāmur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "laudābāminī",
+        "src": "ref",
+        "s": "laud",
+        "e": "ābāminī"
+        },
+        {
+        "f": "monēbāminī",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēbāminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "laudābantur",
+        "src": "ref",
+        "s": "laud",
+        "e": "ābantur"
+        },
+        {
+        "f": "monēbantur",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēbantur"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c18-future-passive",
+   "ch": 18,
+   "kind": "verb",
+   "title": "laudō and moneō: future passive",
+   "sub": "Future passive: the tense sign -bi- (-bo-, -be-, -bu-) and the passive endings",
+   "blocks": [
+    {
+     "label": "Future passive",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "moneō",
+       "entry": "moneō, monēre, monuī, monitum",
+       "gloss": "remind, advise, warn"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "laudābor",
+        "src": "ref",
+        "s": "laud",
+        "e": "ābor"
+        },
+        {
+        "f": "monēbor",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēbor"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "laudāberis",
+        "src": "ref",
+        "s": "laud",
+        "e": "āberis"
+        },
+        {
+        "f": "monēberis",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēberis"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "laudābitur",
+        "src": "ref",
+        "s": "laud",
+        "e": "ābitur"
+        },
+        {
+        "f": "monēbitur",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēbitur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "laudābimur",
+        "src": "ref",
+        "s": "laud",
+        "e": "ābimur"
+        },
+        {
+        "f": "monēbimur",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēbimur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "laudābiminī",
+        "src": "ref",
+        "s": "laud",
+        "e": "ābiminī"
+        },
+        {
+        "f": "monēbiminī",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēbiminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "laudābuntur",
+        "src": "ref",
+        "s": "laud",
+        "e": "ābuntur"
+        },
+        {
+        "f": "monēbuntur",
+        "src": "ref",
+        "s": "mon",
+        "e": "ēbuntur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Watch the second singular: laudāberis, monēberis."
+  },
+  {
+   "id": "c19-perfect-passive",
+   "ch": 19,
+   "kind": "verb",
+   "title": "laudō: the perfect passive system",
+   "sub": "The participle laudātus, -a, -um with sum, eram, erō",
+   "blocks": [
+    {
+     "label": "Perfect passive system",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "laudātus sum",
+       "gloss": "I was praised, I have been praised"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "laudātus eram",
+       "gloss": "I had been praised"
+      },
+      {
+       "w": "future perfect",
+       "entry": "laudātus erō",
+       "gloss": "I shall have been praised"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "laudātus sum",
+        "src": "ref",
+        "s": "laudātus ",
+        "e": "sum"
+        },
+        {
+        "f": "laudātus eram",
+        "src": "ref",
+        "s": "laudātus ",
+        "e": "eram"
+        },
+        {
+        "f": "laudātus erō",
+        "src": "ref",
+        "s": "laudātus ",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "laudātus es",
+        "src": "ref",
+        "s": "laudātus ",
+        "e": "es"
+        },
+        {
+        "f": "laudātus erās",
+        "src": "ref",
+        "s": "laudātus ",
+        "e": "erās"
+        },
+        {
+        "f": "laudātus eris",
+        "src": "ref",
+        "s": "laudātus ",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "laudātus est",
+        "src": "ref",
+        "s": "laudātus ",
+        "e": "est"
+        },
+        {
+        "f": "laudātus erat",
+        "src": "ref",
+        "s": "laudātus ",
+        "e": "erat"
+        },
+        {
+        "f": "laudātus erit",
+        "src": "ref",
+        "s": "laudātus ",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "laudātī sumus",
+        "src": "ref",
+        "s": "laudātī ",
+        "e": "sumus"
+        },
+        {
+        "f": "laudātī erāmus",
+        "src": "ref",
+        "s": "laudātī ",
+        "e": "erāmus"
+        },
+        {
+        "f": "laudātī erimus",
+        "src": "ref",
+        "s": "laudātī ",
+        "e": "erimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "laudātī estis",
+        "src": "ref",
+        "s": "laudātī ",
+        "e": "estis"
+        },
+        {
+        "f": "laudātī erātis",
+        "src": "ref",
+        "s": "laudātī ",
+        "e": "erātis"
+        },
+        {
+        "f": "laudātī eritis",
+        "src": "ref",
+        "s": "laudātī ",
+        "e": "eritis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "laudātī sunt",
+        "src": "ref",
+        "s": "laudātī ",
+        "e": "sunt"
+        },
+        {
+        "f": "laudātī erant",
+        "src": "ref",
+        "s": "laudātī ",
+        "e": "erant"
+        },
+        {
+        "f": "laudātī erunt",
+        "src": "ref",
+        "s": "laudātī ",
+        "e": "erunt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The participle agrees with the subject: laudātus (a man), laudāta (a woman), laudātum (a thing); plural laudātī, laudātae, laudāta. Any of them is right here."
+  },
+  {
+   "id": "c19-quis-quid",
+   "ch": 19,
+   "kind": "pronoun",
+   "title": "quis, quid",
+   "sub": "The interrogative pronoun: who? what?",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M. and F.",
+       "entry": "quis",
+       "gloss": "who?"
+      },
+      {
+       "w": "N.",
+       "entry": "quid",
+       "gloss": "what?"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "quis",
+        "src": "pattern",
+        "s": "",
+        "e": "quis"
+        },
+        {
+        "f": "quid",
+        "src": "pattern",
+        "s": "",
+        "e": "quid"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "cuius",
+        "src": "pattern",
+        "s": "",
+        "e": "cuius"
+        },
+        {
+        "f": "cuius",
+        "src": "pattern",
+        "s": "",
+        "e": "cuius"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "cui",
+        "src": "pattern",
+        "s": "",
+        "e": "cui"
+        },
+        {
+        "f": "cui",
+        "src": "pattern",
+        "s": "",
+        "e": "cui"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "quem",
+        "src": "pattern",
+        "s": "",
+        "e": "quem"
+        },
+        {
+        "f": "quid",
+        "src": "pattern",
+        "s": "",
+        "e": "quid"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "quō",
+        "src": "pattern",
+        "s": "",
+        "e": "quō"
+        },
+        {
+        "f": "quō",
+        "src": "pattern",
+        "s": "",
+        "e": "quō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "quī",
+       "gloss": "who?"
+      },
+      {
+       "w": "F.",
+       "entry": "quae",
+       "gloss": "who?"
+      },
+      {
+       "w": "N.",
+       "entry": "quae",
+       "gloss": "what?"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "quī",
+        "src": "ref",
+        "s": "",
+        "e": "quī"
+        },
+        {
+        "f": "quae",
+        "src": "ref",
+        "s": "",
+        "e": "quae"
+        },
+        {
+        "f": "quae",
+        "src": "ref",
+        "s": "",
+        "e": "quae"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "quōrum",
+        "src": "ref",
+        "s": "",
+        "e": "quōrum"
+        },
+        {
+        "f": "quārum",
+        "src": "ref",
+        "s": "",
+        "e": "quārum"
+        },
+        {
+        "f": "quōrum",
+        "src": "ref",
+        "s": "",
+        "e": "quōrum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        },
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        },
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "quōs",
+        "src": "ref",
+        "s": "",
+        "e": "quōs"
+        },
+        {
+        "f": "quās",
+        "src": "ref",
+        "s": "",
+        "e": "quās"
+        },
+        {
+        "f": "quae",
+        "src": "ref",
+        "s": "",
+        "e": "quae"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        },
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        },
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The plural is the same as the relative pronoun quī, quae, quod."
+  },
+  {
+   "id": "c19-qui-adj",
+   "ch": 19,
+   "kind": "pronoun",
+   "title": "quī? quae? quod?",
+   "sub": "The interrogative adjective: which? what? what kind of?",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "quī",
+       "gloss": "which? what?"
+      },
+      {
+       "w": "F.",
+       "entry": "quae",
+       "gloss": "which? what?"
+      },
+      {
+       "w": "N.",
+       "entry": "quod",
+       "gloss": "which? what?"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "quī",
+        "src": "ref",
+        "s": "",
+        "e": "quī"
+        },
+        {
+        "f": "quae",
+        "src": "ref",
+        "s": "",
+        "e": "quae"
+        },
+        {
+        "f": "quod",
+        "src": "ref",
+        "s": "",
+        "e": "quod"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "cuius",
+        "src": "ref",
+        "s": "",
+        "e": "cuius"
+        },
+        {
+        "f": "cuius",
+        "src": "ref",
+        "s": "",
+        "e": "cuius"
+        },
+        {
+        "f": "cuius",
+        "src": "ref",
+        "s": "",
+        "e": "cuius"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "cui",
+        "src": "ref",
+        "s": "",
+        "e": "cui"
+        },
+        {
+        "f": "cui",
+        "src": "ref",
+        "s": "",
+        "e": "cui"
+        },
+        {
+        "f": "cui",
+        "src": "ref",
+        "s": "",
+        "e": "cui"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "quem",
+        "src": "ref",
+        "s": "",
+        "e": "quem"
+        },
+        {
+        "f": "quam",
+        "src": "ref",
+        "s": "",
+        "e": "quam"
+        },
+        {
+        "f": "quod",
+        "src": "ref",
+        "s": "",
+        "e": "quod"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "quō",
+        "src": "ref",
+        "s": "",
+        "e": "quō"
+        },
+        {
+        "f": "quā",
+        "src": "ref",
+        "s": "",
+        "e": "quā"
+        },
+        {
+        "f": "quō",
+        "src": "ref",
+        "s": "",
+        "e": "quō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "quī",
+       "gloss": "which? what?"
+      },
+      {
+       "w": "F.",
+       "entry": "quae",
+       "gloss": "which? what?"
+      },
+      {
+       "w": "N.",
+       "entry": "quod",
+       "gloss": "which? what?"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "quī",
+        "src": "ref",
+        "s": "",
+        "e": "quī"
+        },
+        {
+        "f": "quae",
+        "src": "ref",
+        "s": "",
+        "e": "quae"
+        },
+        {
+        "f": "quae",
+        "src": "ref",
+        "s": "",
+        "e": "quae"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "quōrum",
+        "src": "ref",
+        "s": "",
+        "e": "quōrum"
+        },
+        {
+        "f": "quārum",
+        "src": "ref",
+        "s": "",
+        "e": "quārum"
+        },
+        {
+        "f": "quōrum",
+        "src": "ref",
+        "s": "",
+        "e": "quōrum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        },
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        },
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "quōs",
+        "src": "ref",
+        "s": "",
+        "e": "quōs"
+        },
+        {
+        "f": "quās",
+        "src": "ref",
+        "s": "",
+        "e": "quās"
+        },
+        {
+        "f": "quae",
+        "src": "ref",
+        "s": "",
+        "e": "quae"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        },
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        },
+        {
+        "f": "quibus",
+        "src": "ref",
+        "s": "",
+        "e": "quibus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The same forms as the relative pronoun, but it goes with a noun: quem librum legis? which book are you reading?"
+  },
+  {
+   "id": "c20-fructus-cornu",
+   "ch": 20,
+   "kind": "noun",
+   "title": "frūctus and cornū",
+   "sub": "Fourth declension",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "frūctus",
+       "entry": "frūctus, frūctūs, m.",
+       "gloss": "fruit"
+      },
+      {
+       "w": "cornū",
+       "entry": "cornū, cornūs, n.",
+       "gloss": "horn"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "frūctus",
+        "src": "pattern",
+        "s": "frūct",
+        "e": "us"
+        },
+        {
+        "f": "cornū",
+        "src": "ref",
+        "s": "corn",
+        "e": "ū"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "frūctūs",
+        "src": "pattern",
+        "s": "frūct",
+        "e": "ūs"
+        },
+        {
+        "f": "cornūs",
+        "src": "ref",
+        "s": "corn",
+        "e": "ūs"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "frūctuī",
+        "src": "pattern",
+        "s": "frūct",
+        "e": "uī"
+        },
+        {
+        "f": "cornū",
+        "src": "ref",
+        "s": "corn",
+        "e": "ū"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "frūctum",
+        "src": "pattern",
+        "s": "frūct",
+        "e": "um"
+        },
+        {
+        "f": "cornū",
+        "src": "ref",
+        "s": "corn",
+        "e": "ū"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "frūctū",
+        "src": "pattern",
+        "s": "frūct",
+        "e": "ū"
+        },
+        {
+        "f": "cornū",
+        "src": "ref",
+        "s": "corn",
+        "e": "ū"
+        }
+       ]
+      },
+      {
+       "k": "vocs",
+       "label": "Voc.",
+       "name": "vocative singular",
+       "cells": [
+        {
+        "f": "frūctus",
+        "src": "pattern",
+        "s": "frūct",
+        "e": "us"
+        },
+        {
+        "f": "cornū",
+        "src": "pattern",
+        "s": "corn",
+        "e": "ū"
+        }
+       ],
+       "voc": true
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "frūctus",
+       "entry": "frūctus, frūctūs, m.",
+       "gloss": "fruit"
+      },
+      {
+       "w": "cornū",
+       "entry": "cornū, cornūs, n.",
+       "gloss": "horn"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "frūctūs",
+        "src": "pattern",
+        "s": "frūct",
+        "e": "ūs"
+        },
+        {
+        "f": "cornua",
+        "src": "ref",
+        "s": "corn",
+        "e": "ua"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "frūctuum",
+        "src": "pattern",
+        "s": "frūct",
+        "e": "uum"
+        },
+        {
+        "f": "cornuum",
+        "src": "ref",
+        "s": "corn",
+        "e": "uum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "frūctibus",
+        "src": "pattern",
+        "s": "frūct",
+        "e": "ibus"
+        },
+        {
+        "f": "cornibus",
+        "src": "ref",
+        "s": "corn",
+        "e": "ibus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "frūctūs",
+        "src": "pattern",
+        "s": "frūct",
+        "e": "ūs"
+        },
+        {
+        "f": "cornua",
+        "src": "ref",
+        "s": "corn",
+        "e": "ua"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "frūctibus",
+        "src": "pattern",
+        "s": "frūct",
+        "e": "ibus"
+        },
+        {
+        "f": "cornibus",
+        "src": "ref",
+        "s": "corn",
+        "e": "ibus"
+        }
+       ]
+      },
+      {
+       "k": "vocp",
+       "label": "Voc.",
+       "name": "vocative plural",
+       "cells": [
+        {
+        "f": "frūctūs",
+        "src": "pattern",
+        "s": "frūct",
+        "e": "ūs"
+        },
+        {
+        "f": "cornua",
+        "src": "pattern",
+        "s": "corn",
+        "e": "ua"
+        }
+       ],
+       "voc": true
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "Most fourth declension nouns are masculine like frūctus; the few neuters end in -ū like cornū."
   }
  ]
 };

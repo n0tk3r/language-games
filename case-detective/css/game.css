@@ -1308,6 +1308,9 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .dc-table.test .decl td { padding: 2px 3px; }
 .d-box { position: relative; display: block; width: 100%; min-height: 44px; padding: 3px 4px; border: 2px dashed #8a6d3b; border-radius: 9px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .d-box .d-f { visibility: hidden; }
+/* (2.23) Test yourself in a chart whose tables have closed up: the box's sides as on a phone under 346 px, so chapter 19's
+   perfect passive (forms of two words in three columns) stands whole from 390 px as every other chart does */
+.rc-tables.close.test .d-box { padding-left: 2px; padding-right: 2px; }
 .d-q { position: absolute; left: 0; right: 0; top: 50%; margin-top: -11px; color: var(--ink-2); font: 800 20px/22px var(--f-ui); text-align: center; }
 .d-box.open { border-color: transparent; background: none; cursor: default; }
 .d-box.open .d-f { visibility: visible; }

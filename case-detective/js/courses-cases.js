@@ -57,8 +57,13 @@
     { id: "2a", grade: 6, chapter: 2, n: 1, villain: "lily", files: ["jobs", "endings", "ae", "final"] },
     { id: "3a", grade: 6, chapter: 3, n: 1, villain: "freddie", files: ["c3-endings", "c3-looks", "c3-calling", "c3-final"] },
     { id: "3b", grade: 6, chapter: 3, n: 2, villain: "lavinia", files: ["c3-agree", "c3-nouns", "c3-order", "c3-test"] },
-    { id: "18a", grade: 8, chapter: 18, n: 1, villain: "ambrose", files: ["c18-agent", "c18-uses", "c18-nouns", "c18-mixed"] },
-    { id: "20a", grade: 8, chapter: 20, n: 1, villain: "lettice", files: ["c20-fourth", "c20-nouns", "c20-from", "c20-final"] },
+    /* (2.21) chapter 18's new unit: its first four files in teaching order (the passive, its imperfect, its future, then
+       the agent), one for each of the rogue's four pieces of evidence; the chapter's other four files follow the case */
+    { id: "18a", grade: 8, chapter: 18, n: 1, villain: "ambrose", files: ["c18-pass", "c18-impf", "c18-fut", "c18-agent"] },
+    /* (2.23) chapter 20's new unit: four of its eight files in teaching order (the fourth declension, manus, the
+       ablative of separation, then the final), one for each of the rogue's four pieces of evidence; the chapter's
+       other files, c20-nouns too, follow the case */
+    { id: "20a", grade: 8, chapter: 20, n: 1, villain: "lettice", files: ["c20-fourth", "c20-manus", "c20-from", "c20-final"] },
     { id: "22a", grade: 8, chapter: 22, n: 1, villain: "nettie", files: ["c22-fifth", "c22-nouns", "c22-where", "c22-final"] }
   ],
   villains: { "6": "js/villains/g6.js", "8": "js/villains/g8.js" },
