@@ -3965,7 +3965,9 @@
   function canStore() {
     try { var k = "latinGames.probe"; window.localStorage.setItem(k, "1"); window.localStorage.removeItem(k); return true; } catch (e) { return false; }
   }
-  var atHome = onGamesSite(siteHost()) && canStore();
+  /* (and only where this page is in its folder of the site, case-detective/: served alone, as a preview of this
+     folder is, "../index.html" would be this page itself, and a first visit went round to a blank page) */
+  var atHome = onGamesSite(siteHost()) && canStore() && !!siteHome();
   function homeUrl(screen) { return HOME_PAGE + "?play=" + FOLDER + "#" + screen; }
   /* (replace, not push: the home page comes back here the same way, so a round trip leaves one entry for
      the game in the history) */
@@ -4537,7 +4539,9 @@
     /* (cards only while he talks: the short form of a briefing heard before is the recap alone, as ever) */
     var cards = B.talk && file.briefing.some(function (ln) { return ln.show === "chart" || !!ln.lesson; });
     var v = el("div", "view v-brief" + (cards ? " has-cards" : ""));
-    var inCh = inC ? bc.files.filter(function (id) { return !!fileById(id); }).length : FILES.filter(function (f) { return fileChapter(f) === fileChapter(file); }).length, chartId = "";
+    /* (the number of a file is its place in its chapter, so the count beside it is the chapter's too: a file of a
+       chapter's second case read "File 5 of 4" while the count was its case's) */
+    var inCh = FILES.filter(function (f) { return fileChapter(f) === fileChapter(file); }).length, chartId = "";
     file.briefing.forEach(function (ln) { if (!chartId && ln.show === "chart" && typeof ln.chart === "string") { chartId = ln.chart; } });
     v.innerHTML = '<header class="bf-cover"><span class="f-tab">' + esc(fileName(file, true)) + " of " + inCh + '</span><h1 class="bf-title">' + txt(file.title) + '</h1><p class="bf-blurb">' + txt(file.blurb) + "</p>" +
       '<p class="bf-meta">' + (stamp ? '<span class="bf-stamp' + (s >= 2 ? "" : " still") + '">' + esc(stamp) + "</span>" : "<span>" + file.questions.length + " questions</span>") + starsHtml(s) + "</p></header>" +
@@ -7685,7 +7689,9 @@
     "music-next": nextPiece,
     /* (2.13) the sound button opens its menu and closes it; the menu's "About this piece" */
     audio: function () { if (audioOn) { audioClose(false); } else { audioOpen(); } },
-    "music-about": function () { audioClose(false); openNotebook("music"); },
+    /* (the menu gives the focus back to its button before the Notebook opens, so that the Notebook, when it
+       closes, has a button on show to give it back to) */
+    "music-about": function () { audioClose(true); openNotebook("music"); },
     /* (2.14.2) the (i) of the case note, and the Close of its note */
     why: function () { if (view === "play") { whyToggle(); } },
     "why-close": function () { whyClose(true, true); },
