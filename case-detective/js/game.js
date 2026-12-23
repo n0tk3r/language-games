@@ -364,7 +364,7 @@
   var UNITS = {};          /* chapter -> the unit as the game uses it */
   var FILE_CH = {};        /* file id -> the chapter of its unit */
   var CHARTS = [];         /* the charts of the casebook, merged by id (later chapters win) */
-  var BOOK = { units: [], locked: [], ahead: 0, failed: [], nouns: 0, verbs: 0, course: null };
+  var BOOK = { units: [], locked: [], ahead: 0, failed: [], partial: [], lost: false, short: false, nouns: 0, verbs: 0, course: null };
   function chapterInfo(n) { var c = C.chapters && C.chapters[String(n)]; return c && typeof c === "object" ? c : { title: "", short: "" }; }
   /* the units of courses.js whose chapter is first to last, in book order */
   function unitsIn(first, last) {
@@ -512,7 +512,9 @@
   /* the unit of a chapter as the game uses it (null: its data is missing or cannot be read) */
   function unitOf(entry) {
     var ch = +entry.chapter;
-    if (UNITS[ch]) { return UNITS[ch]; }
+    /* (a unit that was built without one of its add-ons, because the file did not come, is built anew: the file
+       is asked for again when a casebook opens, see loadScript) */
+    if (UNITS[ch] && !UNITS[ch].partial) { return UNITS[ch]; }
     var u = null, k;
     if (ch === 2 && !entry.src) {
       u = { chapter: 2, grade: +entry.grade, title: chapterInfo(2).short || "", jobs: {}, method: D.method, charts: [chartOfDeclension()], wordList: D.wordList, files: D.files.slice(), builtIn: true };
@@ -529,41 +531,66 @@
     u.methods = {};
     mergeMore(u);
     if (!u.files.length) { return null; }
+    u.partial = lostOf(moreSrc(entry));
     UNITS[ch] = u;
     return u;
   }
-  /* unit files are loaded by script tags (that works from file:// as well); a file that fails is not asked for
-     again until the page is loaded anew */
-  var unitLoad = {};   /* src -> { state: "loading" | "done", waiting: [callbacks] } */
+  /* Unit files are loaded by script tags (that works from file:// as well). A file that does not come is asked
+     for once more, at once (one lost request is common on a school network; the second request is made before
+     the first one's failure is over, so the page's load event still waits for every file, as it always did;
+     from disk a file that is missing stays missing, so there is no second request there); if that fails too,
+     or nothing at all has come for 20 seconds, the file is marked failed: the casebook opens without it and
+     says so (home), and the file is asked for again the next time a casebook opens. While files keep coming, a slow line is not
+     a failure: each file that arrives gives the others their 20 seconds again (90 seconds at most). A file that
+     comes after it was given up is in from then on. A second tag for the same file is harmless: a file of data
+     only sets its own entry again. */
+  var unitLoad = {};   /* src -> { state: "loading" | "done" | "failed", waiting: [callbacks] } */
+  var loadTries = /^file:/i.test(String(location.protocol)) ? 1 : 2;
+  var loadSeen = 0;    /* when a file last came */
+  /* an error in a callback of the loader is not hidden: it is thrown again when the others have run */
+  function throwLater(e) { setTimeout(function () { throw e; }, 0); }
   function loadScript(src, cb) {
     var st = unitLoad[src];
     if (st && st.state === "done") { cb(); return; }
-    if (st) { st.waiting.push(cb); return; }
+    if (st && st.state === "loading") { st.waiting.push(cb); return; }
     st = unitLoad[src] = { state: "loading", waiting: [cb] };
-    var s = document.createElement("script"), safety = 0;
-    function end() {
-      if (st.state === "done") { return; }
-      st.state = "done";
+    var safety = 0, tries = 0, t0 = now();
+    function end(ok) {
+      if (ok) { loadSeen = now(); }
+      if (st.state !== "loading") { if (ok) { st.state = "done"; } return; }
+      st.state = ok ? "done" : "failed";
       clearTimeout(safety);
       var list = st.waiting;
       st.waiting = [];
-      list.forEach(function (f) { try { f(); } catch (e) { /* ignore */ } });
+      list.forEach(function (f) { try { f(); } catch (e) { throwLater(e); } });
     }
-    s.onload = end;
-    s.onerror = end;
-    safety = setTimeout(end, 20000);
-    s.src = src;
-    document.head.appendChild(s);
+    function ask() {
+      var s = document.createElement("script");
+      tries++;
+      s.onload = function () { end(true); };
+      s.onerror = function () { if (st.state === "loading" && tries < loadTries) { ask(); } else { end(false); } };
+      s.src = src;
+      document.head.appendChild(s);
+    }
+    function tick() {
+      var quiet = now() - Math.max(loadSeen, t0);
+      if (quiet < 20000 && now() - t0 < 90000) { safety = setTimeout(tick, Math.max(250, 20000 - quiet)); } else { end(false); }
+    }
+    safety = setTimeout(tick, 20000);
+    ask();
   }
+  /* true when one of these files was asked for and did not come */
+  function lostOf(list) { return list.some(function (src) { return own(unitLoad, src) && unitLoad[src].state === "failed"; }); }
   /* (an entry's add-ons, more: ["js/units/ch03b.js"], load with its unit; chapter 2 has add-ons and no src) */
+  function moreSrc(e) { return arr(e.more).filter(function (m) { return typeof m === "string" && /^js\/units\/[A-Za-z0-9_-]+\.js$/.test(m); }); }
   function loadUnits(entries, done) {
     var waiting = 1;
     function one() { waiting--; if (waiting === 0) { done(); } }
     entries.forEach(function (e) {
-      if (UNITS[+e.chapter]) { return; }
+      var u = UNITS[+e.chapter];
+      if (u && !u.partial) { return; }
       var list = e.src && !(window.CD_UNITS && own(window.CD_UNITS, String(e.chapter))) ? [String(e.src)] : [];
-      arr(e.more).forEach(function (m) { if (typeof m === "string" && /^js\/units\/[A-Za-z0-9_-]+\.js$/.test(m)) { list.push(m); } });
-      list.forEach(function (src) { waiting++; loadScript(src, one); });
+      list.concat(moreSrc(e)).forEach(function (src) { waiting++; loadScript(src, one); });
     });
     one();
   }
@@ -616,14 +643,11 @@
     var vd = window.CD_VERB_DRILL;
     return vd && window.CD_VERBS && typeof vd.file === "function" && typeof vd.draw === "function" ? vd : null;
   }
+  var DRILL_SRC = ["js/nouns.js", "js/noundrill.js", "js/verbs.js", "js/verbdrill.js", "js/charts-cd.js"];
   function loadDrill(done) {
-    var waiting = 5;
+    var waiting = DRILL_SRC.length;
     function one() { waiting--; if (waiting === 0) { done(); } }
-    loadScript("js/nouns.js", one);
-    loadScript("js/noundrill.js", one);
-    loadScript("js/verbs.js", one);
-    loadScript("js/verbdrill.js", one);
-    loadScript("js/charts-cd.js", one);
+    DRILL_SRC.forEach(function (src) { loadScript(src, one); });
   }
   /* (2.6) A question of a file is whole: an id, two answers or more, the answer's key; and where it has a chart
      as its evidence (the one-gap chart of the verb drill), a chart the game can draw: six rows, each with its
@@ -979,7 +1003,7 @@
   /* the casebook of the player on the case: its files, its jobs, its charts, its Notebook */
   function useCasebook(units, plan, failed, nouns, p) {
     var ids = {};
-    BOOK = { units: units, locked: plan.locked, ahead: plan.ahead, failed: failed, nouns: nouns || 0, verbs: plan.verbs || 0, course: plan.course || null };
+    BOOK = { units: units, locked: plan.locked, ahead: plan.ahead, failed: failed, partial: [], lost: false, short: false, nouns: nouns || 0, verbs: plan.verbs || 0, course: plan.course || null };
     FILES = []; FILE_CH = {}; JOBS = {};
     /* (2.13) a casebook opened anew has its class's chapter open and the others folded */
     FOLD = null;
@@ -1006,29 +1030,46 @@
     var A = C.art, list = A && typeof A === "object" && own(A, String(g)) && Array.isArray(A[String(g)]) ? A[String(g)] : ["js/rogues-g" + Math.floor(+g) + ".js"];
     return list.map(String).filter(function (src, i, all) { return /^js\/rogues-[A-Za-z0-9_-]+\.js$/.test(src) && all.indexOf(src) === i; });
   }
-  function loadCaseArt(g, done) {
-    var V = C.villains, src = window.CaseLogic && V && own(V, String(g)) ? String(V[String(g)]) : "", art = artOf(g), waiting = art.length + 2;
-    if (!/^js\/[A-Za-z0-9\/_-]+\.js$/.test(src)) { done(); return; }
-    function one() { waiting--; if (!waiting) { done(); } }
-    loadScript(src, one);
-    loadScript("js/rogues.js", one);
-    art.forEach(function (a) { loadScript(a, one); });
+  /* (the files asked for, for the casebook's notice when one did not come) */
+  function caseArtSrc(g) {
+    var V = C.villains, src = window.CaseLogic && V && own(V, String(g)) ? String(V[String(g)]) : "";
+    return /^js\/[A-Za-z0-9\/_-]+\.js$/.test(src) ? [src, "js/rogues.js"].concat(artOf(g)) : [];
   }
+  function loadCaseArt(g, done) {
+    var list = caseArtSrc(g), waiting = list.length;
+    if (!waiting) { done(); return; }
+    function one() { waiting--; if (!waiting) { done(); } }
+    list.forEach(function (src) { loadScript(src, one); });
+  }
+  /* The casebook is built when its files are in. Whatever happens while it is built, done() is called: an
+     error there (files and engine that do not fit each other, a fault in the game) is thrown again for the
+     console, and the casebook opens empty, with the line that its chapters could not be opened, in place of a
+     page that waits for ever. */
   function openCasebook(p, done) {
-    var plan = casebookPlan(p), waiting = 3;
+    var plan = casebookPlan(p), waiting = 3, grade = plan.course ? plan.course.grade : p.grade;
     function ready() {
       waiting--;
       if (waiting) { return; }
       var units = [], failed = [];
-      plan = planOwn(plan, p);
-      plan.open.forEach(function (e) { var u = unitOf(e); if (u) { units.push(u); } else { failed.push(+e.chapter); } });
-      var nouns = addDrill(units, plan, failed, p);
-      useCasebook(units, plan, failed, nouns, p);
+      try {
+        plan = planOwn(plan, p);
+        plan.open.forEach(function (e) { var u = unitOf(e); if (u) { units.push(u); } else { failed.push(+e.chapter); } });
+        var nouns = addDrill(units, plan, failed, p);
+        useCasebook(units, plan, failed, nouns, p);
+        BOOK.partial = units.filter(function (u) { return !!u.partial; }).map(function (u) { return u.chapter; });
+        BOOK.lost = lostOf(DRILL_SRC.concat(caseArtSrc(grade)));
+        /* (short: case files are missing, a chapter's add-on or a drill; a picture file that did not come costs no file) */
+        BOOK.short = BOOK.partial.length > 0 || lostOf(DRILL_SRC);
+      } catch (e) {
+        throwLater(e);
+        try { useCasebook([], { open: [], locked: arr(plan.locked), ahead: 0, course: plan.course || null }, arr(plan.open).map(function (x) { return +x.chapter; }), 0, p); }
+        catch (e2) { throwLater(e2); }
+      }
       done();
     }
     loadUnits(plan.open, ready);
     loadDrill(ready);
-    loadCaseArt(plan.course ? plan.course.grade : p.grade, ready);
+    loadCaseArt(grade, ready);
   }
 
 
@@ -3272,7 +3313,8 @@
   }
   /* to: "gallery" opens it at the Rogues' Gallery (the card on the casebook, the end of an arrest) */
   function openNotebook(to) {
-    if (nbOpen || cfOpen || !player || nbBtn.hidden) { return; }
+    /* (not while a casebook's files are on their way: the Notebook is built from them) */
+    if (nbOpen || cfOpen || !player || nbBtn.hidden || busy) { return; }
     audioClose(false);
     whyClose(false);
     stepClose(false);
@@ -3542,6 +3584,9 @@
   function upOffer() {
     var gi = player && typeof LP.gradeInfo === "function" ? LP.gradeInfo(player.grade) : null;
     if (!gi || player.chapter !== +gi.last || !FILES.length || BOOK.failed.length) { return null; }
+    /* (nor while files of this casebook did not come, a chapter's add-on or a drill: what is here may all be
+       solved while a file that is missing is not) */
+    if (BOOK.short) { return null; }
     if (!FILES.every(function (f) { return (save.stars[f.id] || 0) >= 2; })) { return null; }
     var ng = typeof LP.nextGrade === "function" ? LP.nextGrade(player) : null;
     return { next: ng && canPlay(+ng.grade) && +ng.first >= 1 ? ng : null, course: BOOK.course && BOOK.course.course ? BOOK.course.course : String(gi.course || "") };
@@ -3609,6 +3654,7 @@
   /* (2.4) chapters after the player's in the book: on its last one, 40, there are none, and the line under the rank
      does not send the player on to "the chapters to come" */
   function chaptersToCome() { return !player || typeof LP.courseOf !== "function" || !!LP.courseOf(+player.chapter + 1); }
+  function chapterList(list) { return (list.length > 1 ? "chapters " : "chapter ") + list.slice(0, -1).join(", ") + (list.length > 1 ? " and " : "") + list[list.length - 1]; }
   function home() {
     if (!player) { choosePlayers(); return; }
     /* (the grade or the chapter changed in another tab: the casebook opens again first) */
@@ -3655,9 +3701,14 @@
       'Change<span class="sr"> your chapter</span>' + (atHome ? "</a>" : "</button>") + "</p></div>";
     /* (2.22) the chapters as a list: "chapters 18, 19 and 20" (with chapter 19's unit an 8th grader's casebook can miss
        three; joined with " and " alone it read "chapters 18 and 19 and 20"); two stay "chapters 1 and 3", one "chapter 3" */
-    if (BOOK.failed.length) {
-      h += '<p class="cb-fail" role="status">The case files of ' + (BOOK.failed.length > 1 ? "chapters " : "chapter ") + BOOK.failed.slice(0, -1).join(", ") + (BOOK.failed.length > 1 ? " and " : "") + BOOK.failed[BOOK.failed.length - 1] + " could not be opened. Reload the page to try again.</p>";
-    }
+    /* A chapter whose unit did not come has no files here; one that lacks an add-on has some of its files; and
+       where only a drill, a chart file or the rogues' pictures did not come, the line names no chapter. One
+       paragraph, with the way out said once. */
+    var gone = [];
+    if (BOOK.failed.length) { gone.push("The case files of " + chapterList(BOOK.failed) + " could not be opened."); }
+    if (BOOK.partial.length) { gone.push("Some case files of " + chapterList(BOOK.partial) + " could not be opened."); }
+    if (!gone.length && BOOK.lost) { gone.push("Some parts of this casebook could not be opened."); }
+    if (gone.length) { h += '<p class="cb-fail" role="status">' + gone.join(" ") + " Reload the page to try again.</p>"; }
     /* (2.13) The main button comes first on the casebook, under the class line: on a phone it is the first thing
        on the page, and from 900 px wide it stays at the foot of the window (game.css: .cs-stick), as on the case
        screen. */
@@ -3952,15 +4003,39 @@
     app.style.visibility = "";
     syncLogo();
     busy = true;
-    var b = desk.querySelector("[data-primary]");
+    var b = desk.querySelector("[data-primary]"), opened = false;
     if (b) { b.disabled = true; }
     openCasebook(p, function () {
+      opened = true;
       busy = false;
+      desk.removeAttribute("aria-busy");
+      try { desk.inert = false; } catch (e) { /* ignore */ }
       /* (another tab chose someone else meanwhile) */
       var cur = atHome ? LP.current() : null;
       if (atHome && cur && cur.id !== p.id) { startPlayer(cur); return; }
-      if (claimFor(p)) { claim(); } else { home(); urlCase(); }
+      /* (an error on the way to the casebook is thrown again for the console, and the desk says what to do) */
+      try { if (claimFor(p)) { claim(); } else { home(); urlCase(); } }
+      catch (e2) { throwLater(e2); noCasebook(); }
+      /* (the Notebook's button is back: the sound menu's "About this piece" goes by it) */
+      syncMusic();
     });
+    if (!opened) { waitForFiles(); }
+  }
+  /* The files of a casebook are on their way: a first visit, a class that moved up, a slow line. A screen of
+     the casebook before it must not stay: its rows would open files of a casebook that is going, and a round
+     begun there would be thrown away when the new one opens. So the desk is cleared (the players' own screen
+     stays as it is, and nothing on it can be pressed). After a second the Inspector says what the wait is for. */
+  function waitForFiles() {
+    desk.setAttribute("aria-busy", "true");
+    /* (on a first visit no screen is up yet: the Notebook's button waits with the casebook) */
+    if (view === "players" || view === "setup") { nbBtn.hidden = true; try { desk.inert = true; } catch (e) { /* ignore */ } }
+    else { setView("players", el("div", "view v-wait")); setMid(""); }
+    later(function () { if (busy) { sayLine("One moment. I am opening your case files."); } }, 1000);
+  }
+  /* the casebook could not be shown at all: one line on the desk, in place of an empty page */
+  function noCasebook() {
+    var w = el("div", "view v-wait", '<p class="cb-fail" role="alert">This casebook could not be opened. Reload the page to try again.</p>');
+    try { setView("players", w); setMid(""); } catch (e) { desk.textContent = ""; desk.appendChild(w); }
   }
   /* his lines on those screens: courses.js (with the line of data.js where it has none) */
   function playerLines() {
