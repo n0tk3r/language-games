@@ -153,6 +153,19 @@
     x.set = L.settings(x.set);
     x.race = L.raceRec(x);
     if (x.night && (typeof x.night !== "object" || !Array.isArray(x.night.legs))) { x.night = null; }
+    /* The voyage is written into the page (its scores on the cards, a leg's step in a class name), so what is
+       stored is made what it should be before anything reads it: scores and the place are whole numbers, a leg
+       is an object and its step 1, 2 or 3, and what should be a list is one. A store that was changed by hand or by another page of the site then
+       shows as numbers, never as markup, and a voyage that is not whole cannot stop the game. */
+    if (x.night) {
+      var nn = function (v) { return typeof v === "number" && isFinite(v) && v >= 0 ? Math.floor(v) : 0; };
+      var sc = function (r) { if (!r || typeof r !== "object" || Array.isArray(r)) { return null; } r.got = nn(r.got); r.of = nn(r.of); if (!Array.isArray(r.missed)) { r.missed = []; } return r; };
+      x.night.at = nn(x.night.at);
+      x.night.legs = x.night.legs.filter(function (l) { return l && typeof l === "object" && !Array.isArray(l); });
+      x.night.legs.forEach(function (l) { if (!l.called) { l.step = [1, 2, 3].indexOf(l.step) >= 0 ? l.step : 1; } else if (!Array.isArray(l.ids)) { delete l.ids; } });
+      x.night.played = (Array.isArray(x.night.played) ? x.night.played : []).map(sc);
+      x.night.called = sc(x.night.called);
+    }
     return x;
   }
   function save() { if (P && prog) { prog.set = set; store.save(P.id, prog); } }
@@ -291,11 +304,12 @@
       lines.push("We are at sea: leg " + (n.at + 1) + " of " + n.legs.length + "."); moods.push("point");
       lines.push("Tap <b>Row on</b> to pick up the oars."); moods.push("idle");
     } else {
-      var l0 = n.legs[0], c0 = byId(l0.id);
+      var l0 = n.legs[0], c0 = l0.called ? null : byId(l0.id);
       if (how !== "update" && !anyPlayed()) {
         lines.push("Our ship rows one stroke for every box of a chart you fill."); moods.push("point");
       }
-      lines.push("Tonight: <b>" + esc(c0.title) + "</b>, in " + stepName(l0.step).toLowerCase() + "."); moods.push("point");
+      /* (a stored voyage whose first leg is no chart: he names none) */
+      if (c0) { lines.push("Tonight: <b>" + esc(c0.title) + "</b>, in " + stepName(l0.step).toLowerCase() + "."); moods.push("point"); }
       lines.push("Tap <b>Set sail</b> when you are ready."); moods.push("idle");
     }
     if (how !== "settings") { shell.say(lines, moods); }

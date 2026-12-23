@@ -440,7 +440,7 @@
   function rec(prog, id) {
     var x = prog && prog.charts && prog.charts[id];
     return {
-      best: [0, 1, 2].map(function (i) { return x && x.best && x.best[i] ? { got: +x.best[i].got || 0, of: +x.best[i].of || 0 } : null; }),
+      best: [0, 1, 2].map(function (i) { return x && x.best && x.best[i] ? { got: count(x.best[i].got), of: count(x.best[i].of) } : null; }),
       passed: [0, 1, 2].map(function (i) { return !!(x && x.passed && x.passed[i]); }),
       day: x && x.day || null
     };
@@ -695,7 +695,9 @@
 
   /* the race records of a player, cleaned (odd or old values dropped, as settings() does) */
   function emptyUsual() { return { calm: [], open: [], storm: [], type: [] }; }
-  function count(x) { x = +x; return isFinite(x) && x >= 0 ? Math.floor(x) : 0; }
+  /* (a stored count is a number, or text that reads as one, or it is 0: an object in its place cannot be made a
+     number, and trying throws) */
+  function count(x) { x = typeof x === "number" || typeof x === "string" ? +x : NaN; return isFinite(x) && x >= 0 ? Math.floor(x) : 0; }
   function dayOf(v) { return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null; }
   function raceRec(prog) {
     var x = prog && prog.race && typeof prog.race === "object" && !Array.isArray(prog.race) ? prog.race : {};
