@@ -1339,6 +1339,19 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .dc-tab small { font: 800 12.5px/1.25 var(--f-ui); letter-spacing: .6px; text-transform: uppercase; color: var(--ink-2); }
 .dc-tab[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
 .dc-tab[aria-pressed="true"] small { color: var(--cream-2); }
+/* (2.23.1) the charts of verbs, adjectives and pronouns by chapter: a row of round chapter buttons, the chosen one
+   red, and under it a tray with that chapter's charts (rcSection and rcShow in game.js) */
+.rc-chs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; }
+.rc-chs-l { margin-right: 4px; font: 800 12.5px/1.25 var(--f-ui); letter-spacing: .6px; text-transform: uppercase; color: var(--ink-2); }
+.rc-ch { min-width: 44px; height: 44px; padding: 0 10px; border: 2px solid var(--parch-edge); border-radius: 22px; background: var(--parch-2); color: var(--ink); font: 800 16px/1 var(--f-ui); cursor: pointer; }
+.rc-ch[aria-pressed="true"] { border-color: var(--red-dk); background: var(--red); color: #fff; }
+.rc-tabs.by-ch { margin: 0 0 12px; padding: 8px; border-radius: 14px; background: var(--parch-2); }
+/* closer on a small phone: five chapters (a 6th grader of chapter 8) keep to one row at 360 px, nine (a 7th grader of
+   chapter 17) to two rows at 320 px */
+@media (max-width: 379.98px) {
+  .rc-chs { gap: 4px; }
+  .rc-chs-l { margin-right: 0; }
+}
 .dc-note { margin-top: 4px; line-height: 1.38; }
 .nb-case.no-pic { padding-left: 11px; }
 /* the word list of a casebook: the class's chapter first, then the ones before it */

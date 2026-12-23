@@ -739,7 +739,7 @@
           },
           clues: [
             { say: "<i>Līberat</i>, “frees”, is active, and there is no <i>ā</i> or <i>ab</i>.", eliminates: "agent" },
-            { say: "Fear is not a place, and no <i>ā</i>/<i>ab</i>, <i>dē</i> or <i>ex</i> stands in front of it.", eliminates: "from" }
+            { say: "Fear is a thing, not a place.", eliminates: "from" }
           ],
           why: "<i>Līberat</i> is a verb of <b>freeing</b>. From what? From fear, a <b>thing</b>, with no preposition: the <b>ablative of separation</b>." }
       ]

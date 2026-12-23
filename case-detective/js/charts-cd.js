@@ -58,6 +58,8 @@
  *   (Row the Endings' future perfect column says "I shall have been praised"; the game says "will"; (2.23) and the
  *   perfect "I was praised" alone, so that the table stands whole under the line on a phone of 360 px). Every other
  *   chart joins the entries and meanings of its first block's columns.
+ * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
+ *   eight, whose titles differ in one word; every other chart's button has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -325,6 +327,16 @@ window.CD_ROW_CHARTS = {
   "c18-imperfect-passive": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
   "c18-future-passive": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
   "c19-perfect-passive": "<i>laudātus sum</i>, I was praised; <i>laudātus eram</i>, I had been praised; <i>laudātus erō</i>, I will have been praised"
+ },
+ "tabs": {
+  "c12-laudo": "<i>laudō</i>",
+  "c12-moneo": "<i>moneō</i>",
+  "c12-ago": "<i>agō</i>",
+  "c12-audio": "<i>audiō</i>",
+  "c12-capio": "<i>capiō</i>",
+  "c12-sum": "<i>sum</i>",
+  "c12-possum": "<i>possum</i>",
+  "c12-synopsis": "Synopsis"
  },
  "charts": [
   {
