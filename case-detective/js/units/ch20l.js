@@ -1,7 +1,7 @@
 /*!
  * Case Detective: "Say It in Latin" for Wheelock's chapter 20 (8th grade, Latin II), add-on "20l" (2.23).
  *
- * This file is DATA ONLY. It sets window.CD_MORE["19l"] and has no other effect. The game loads it with the
+ * This file is DATA ONLY. It sets window.CD_MORE["20l"] and has no other effect. The game loads it with the
  * files of chapter 20 (chapter 20's entry in js/courses.js names it in more) and adds its file after them: the
  * file comes after the chapter's own files and after "Say It in English".
  *

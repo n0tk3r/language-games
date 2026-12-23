@@ -1298,7 +1298,7 @@
           ],
           why: "<i>Laudātur</i> ends in <b>-tur</b>: passive. <i>Ā</i> and a person say by whom: the <b>agent</b>." },
         { id: "c20-from-9", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
-          words: [EX("Ex"), T(n("Graeciā", "from", "Graecia")), IN("in", "into"), n("Italiam", "acc", "Italia"), P(v("nāvigāvit", "nāvigō", "(he / she / it) sailed"), ".")],
+          words: [EX("Ex"), T(n("Graeciā", "from", "Graecia")), IN("in", "into"), n("Italiam", "acc", "Italia", { tag: "after in" }), P(v("nāvigāvit", "nāvigō", "(he / she / it) sailed"), ".")],
           translation: "He / she / it sailed <b>from Greece</b> to Italy.",
           options: opts(["from", "sep", "agent", "means"]), answer: "from",
           whyNot: {
@@ -1765,7 +1765,7 @@
           ],
           why: "<i>Caret</i> takes the ablative: <i>metū</i> is the fear one is free from, <b>separation</b>. <i>Maris</i> says of what." },
         { id: "c20-final-8", type: "sentence", shuffle: true, prompt: JOB_PROMPT,
-          words: [CUM("Cum"), T(n("sorōre", "accomp", "soror")), IN("in", "into"), n("Italiam", "acc", "Italia"), P(v("nāvigāvī", "nāvigō", "I sailed"), ".")],
+          words: [CUM("Cum"), T(n("sorōre", "accomp", "soror")), IN("in", "into"), n("Italiam", "acc", "Italia", { tag: "after in" }), P(v("nāvigāvī", "nāvigō", "I sailed"), ".")],
           translation: "I sailed to Italy <b>with my sister</b>.",
           options: opts(["accomp", "agent", "manner", "from"]), answer: "accomp",
           whyNot: {

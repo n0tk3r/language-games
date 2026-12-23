@@ -1156,7 +1156,7 @@
           why: "<i>Ā</i> with a person beside a passive verb names the agent (chapter 18): the ablative <b>quō</b>, “by whom?”." },
         { id: "c19-quis-7", type: "choice", shuffle: true, gap: true,
           prompt: "“<u>Who</u> are coming to the city?”" + GAP_PROMPT,
-          words: [T(qs("Quī", "nom", "who?")), AD(), n("urbem", "acc", "urbs"), P(v("veniunt", "veniō", "are coming"), "?")],
+          words: [T(qs("Quī", "nom", "who?")), AD(), n("urbem", "acc", "urbs", { tag: "after ad" }), P(v("veniunt", "veniō", "are coming"), "?")],
           translation: "<b>Who</b> are coming to the city?",
           options: forms(["Quī", "Quis", "Quōs", "Quibus"]), answer: "Quī",
           whyNot: {
@@ -1660,7 +1660,7 @@
           why: "<b>Nisi</b>, “except”: no one but the judge came. In a longer sentence <i>nisi</i> is also “unless, if … not”." },
         { id: "c19-words-13", type: "choice", shuffle: true, gap: true,
           prompt: "“My sister spoke <u>against</u> the plan.”" + GAP_PROMPT,
-          words: [n("Soror", "nom", "soror"), A(n("mea", "nom", "meus"), "Soror"), T(x("contrā", "contrā", "against")), n("cōnsilium", "acc", "cōnsilium"), P(v("dīxit", "dīcō", "spoke"), ".")],
+          words: [n("Soror", "nom", "soror"), A(n("mea", "nom", "meus"), "Soror"), T(x("contrā", "contrā", "against")), n("cōnsilium", "acc", "cōnsilium", { tag: "after contrā" }), P(v("dīxit", "dīcō", "spoke"), ".")],
           translation: "My sister spoke <b>against</b> the plan.",
           options: forms(["contrā", "ad", "post", "ante"]), answer: "contrā",
           whyNot: {
@@ -1762,7 +1762,7 @@
           why: "<b>Appellātus est</b>: the participle with <i>est</i> says “was named” or “has been named”, not “is named”." },
         { id: "c19-fin-2", type: "choice", shuffle: true, gap: true,
           prompt: "“We <u>were admitted</u> into the city.”" + GAP_PROMPT,
-          words: [x("In", "in", "into"), n("urbem", "acc", "urbs"), T(P(ppv("admissī sumus", "admittō", "we were admitted"), "."))],
+          words: [x("In", "in", "into"), n("urbem", "acc", "urbs", { tag: "after in" }), T(P(ppv("admissī sumus", "admittō", "we were admitted"), "."))],
           translation: "We <b>were admitted</b> into the city.",
           options: forms(["admissī sumus", "admissī erāmus", "admīsimus", "missī sumus"]), answer: "admissī sumus",
           whyNot: {

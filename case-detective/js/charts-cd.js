@@ -138,7 +138,10 @@ window.CD_ROW_CHARTS = {
   "c19-perfect-passive",
   "c19-quis-quid",
   "c19-qui-adj",
-  "c20-fructus-cornu"
+  "c20-fructus-cornu",
+  "c21-present-passive",
+  "c21-imperfect-passive",
+  "c21-future-passive"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -194,7 +197,10 @@ window.CD_ROW_CHARTS = {
   "c19-perfect-passive": "<i>laudō</i>: the perfect passive system",
   "c19-quis-quid": "<i>quis, quid</i>",
   "c19-qui-adj": "<i>quī? quae? quod?</i>",
-  "c20-fructus-cornu": "<i>frūctus</i> and <i>cornū</i>"
+  "c20-fructus-cornu": "<i>frūctus</i> and <i>cornū</i>",
+  "c21-present-passive": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the present passive",
+  "c21-imperfect-passive": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the imperfect passive",
+  "c21-future-passive": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the future passive"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -250,7 +256,10 @@ window.CD_ROW_CHARTS = {
   "c19-perfect-passive": "The participle from the fourth part, <i>laudātus, -a, -um</i>, with a form of <i>sum</i>: it agrees with the subject",
   "c19-quis-quid": "The question word that stands alone: “who?” of a person, “what?” of a thing",
   "c19-qui-adj": "The question word that goes with a noun: “which?” or “what?”",
-  "c20-fructus-cornu": "The fourth declension: genitive <b>-ūs</b>; almost every ending holds a <b>u</b>"
+  "c20-fructus-cornu": "The fourth declension: genitive <b>-ūs</b>; almost every ending holds a <b>u</b>",
+  "c21-present-passive": "Present passive, with its infinitive: the third family, the fourth and <i>-iō</i>",
+  "c21-imperfect-passive": "Imperfect passive: <b>-ēbā-</b> in <i>agō</i>, <b>-iēbā-</b> in <i>audiō</i> and <i>capiō</i>",
+  "c21-future-passive": "Future passive: <b>-ar</b>, then a long <b>-ē-</b>, with an <b>i</b> before them in <i>audiō</i> and <i>capiō</i>"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -306,7 +315,10 @@ window.CD_ROW_CHARTS = {
   "c19-perfect-passive": "Beside the participle <i>est</i> says “was” or “has been”, <i>erat</i> “had been”, <i>erit</i> “will have been”; without it, “is”, “was”, “will be”. For “I”, “you”, “we” any gender is right here.",
   "c19-quis-quid": "Its case shows its job: <i>quis</i> “who?”, <i>cuius</i> “whose?”, <i>cui</i> “to whom?”, <i>quem</i> “whom?”, <i>ā quō</i> “by whom?” <i>Quid</i> is “what?”, subject and object. Its plural is the relative’s.",
   "c19-qui-adj": "Its forms are the relative’s, and it agrees with its noun in gender, number and case: <i>Quem librum legis?</i> Which book are you (sg.) reading? <i>Quod dōnum?</i> What gift?",
-  "c20-fructus-cornu": "Most nouns in <b>-us</b> of this declension are masculine, like <i>frūctus</i>; <i>manus</i>, “hand”, is feminine. A few are neuter and end in <b>-ū</b>, like <i>cornū</i>. <b>-ibus</b> is dative and ablative."
+  "c20-fructus-cornu": "Most nouns in <b>-us</b> of this declension are masculine, like <i>frūctus</i>; <i>manus</i>, “hand”, is feminine. A few are neuter and end in <b>-ū</b>, like <i>cornū</i>. <b>-ibus</b> is dative and ablative.",
+  "c21-present-passive": "“You (sg.)” has <b>-e-</b> where the active has <b>-i-</b>: <i>agis</i>, but <i>ageris</i>; <i>capis</i>, but <i>caperis</i>. The infinitives <i>agī</i>, to be driven, and <i>capī</i> have no <b>r</b>; <i>audīrī</i>, to be heard, has one.",
+  "c21-imperfect-passive": "“I” ends in <b>-r</b> after the tense sign: <i>agēbar</i>, I was being driven, I used to be driven. Mind “they”: <i>agēbantur</i>, they were being driven; <i>agentur</i>, they will be driven.",
+  "c21-future-passive": "Mind the long mark: <i>ageris</i>, you (sg.) are driven; <i>agēris</i>, you (sg.) will be driven. No <i>-bi-</i> here: that is the future of <i>laudō</i> and <i>moneō</i>, <i>laudābitur</i>, <i>monēbitur</i>."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -336,7 +348,10 @@ window.CD_ROW_CHARTS = {
   "c12-capio": "<i>capiō</i>",
   "c12-sum": "<i>sum</i>",
   "c12-possum": "<i>possum</i>",
-  "c12-synopsis": "Synopsis"
+  "c12-synopsis": "Synopsis",
+  "c21-present-passive": "Present passive",
+  "c21-imperfect-passive": "Imperfect passive",
+  "c21-future-passive": "Future passive"
  },
  "charts": [
   {
@@ -12452,6 +12467,598 @@ window.CD_ROW_CHARTS = {
    ],
    "vocOn": false,
    "note": "Most fourth declension nouns are masculine like frūctus; the few neuters end in -ū like cornū."
+  },
+  {
+   "id": "c21-present-passive",
+   "ch": 21,
+   "kind": "verb",
+   "title": "agō, audiō, capiō: present passive",
+   "sub": "Present passive, with the passive infinitive",
+   "blocks": [
+    {
+     "label": "Present passive",
+     "cols": [
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "agor",
+        "src": "ref",
+        "s": "ag",
+        "e": "or"
+        },
+        {
+        "f": "audior",
+        "src": "ref",
+        "s": "aud",
+        "e": "ior"
+        },
+        {
+        "f": "capior",
+        "src": "ref",
+        "s": "cap",
+        "e": "ior"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "ageris",
+        "src": "ref",
+        "s": "ag",
+        "e": "eris"
+        },
+        {
+        "f": "audīris",
+        "src": "ref",
+        "s": "aud",
+        "e": "īris"
+        },
+        {
+        "f": "caperis",
+        "src": "ref",
+        "s": "cap",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "agitur",
+        "src": "ref",
+        "s": "ag",
+        "e": "itur"
+        },
+        {
+        "f": "audītur",
+        "src": "ref",
+        "s": "aud",
+        "e": "ītur"
+        },
+        {
+        "f": "capitur",
+        "src": "ref",
+        "s": "cap",
+        "e": "itur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "agimur",
+        "src": "ref",
+        "s": "ag",
+        "e": "imur"
+        },
+        {
+        "f": "audīmur",
+        "src": "ref",
+        "s": "aud",
+        "e": "īmur"
+        },
+        {
+        "f": "capimur",
+        "src": "ref",
+        "s": "cap",
+        "e": "imur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "agiminī",
+        "src": "ref",
+        "s": "ag",
+        "e": "iminī"
+        },
+        {
+        "f": "audīminī",
+        "src": "ref",
+        "s": "aud",
+        "e": "īminī"
+        },
+        {
+        "f": "capiminī",
+        "src": "ref",
+        "s": "cap",
+        "e": "iminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "aguntur",
+        "src": "ref",
+        "s": "ag",
+        "e": "untur"
+        },
+        {
+        "f": "audiuntur",
+        "src": "ref",
+        "s": "aud",
+        "e": "iuntur"
+        },
+        {
+        "f": "capiuntur",
+        "src": "ref",
+        "s": "cap",
+        "e": "iuntur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "infp",
+       "label": "Inf.",
+       "name": "present passive infinitive",
+       "cells": [
+        {
+        "f": "agī",
+        "src": "ref",
+        "s": "ag",
+        "e": "ī"
+        },
+        {
+        "f": "audīrī",
+        "src": "ref",
+        "s": "aud",
+        "e": "īrī"
+        },
+        {
+        "f": "capī",
+        "src": "ref",
+        "s": "cap",
+        "e": "ī"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The third conjugation's passive infinitive ends in -ī: agere becomes agī, capere becomes capī. The fourth ends in -īrī: audīre becomes audīrī."
+  },
+  {
+   "id": "c21-imperfect-passive",
+   "ch": 21,
+   "kind": "verb",
+   "title": "agō, audiō, capiō: imperfect passive",
+   "sub": "Imperfect passive",
+   "blocks": [
+    {
+     "label": "Imperfect passive",
+     "cols": [
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "agēbar",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbar"
+        },
+        {
+        "f": "audiēbar",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēbar"
+        },
+        {
+        "f": "capiēbar",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēbar"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "agēbāris",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbāris"
+        },
+        {
+        "f": "audiēbāris",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēbāris"
+        },
+        {
+        "f": "capiēbāris",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēbāris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "agēbātur",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbātur"
+        },
+        {
+        "f": "audiēbātur",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēbātur"
+        },
+        {
+        "f": "capiēbātur",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēbātur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "agēbāmur",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbāmur"
+        },
+        {
+        "f": "audiēbāmur",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēbāmur"
+        },
+        {
+        "f": "capiēbāmur",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēbāmur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "agēbāminī",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbāminī"
+        },
+        {
+        "f": "audiēbāminī",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēbāminī"
+        },
+        {
+        "f": "capiēbāminī",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēbāminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "agēbantur",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēbantur"
+        },
+        {
+        "f": "audiēbantur",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēbantur"
+        },
+        {
+        "f": "capiēbantur",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēbantur"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c21-future-passive",
+   "ch": 21,
+   "kind": "verb",
+   "title": "agō, audiō, capiō: future passive",
+   "sub": "Future passive",
+   "blocks": [
+    {
+     "label": "Future passive",
+     "cols": [
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "agar",
+        "src": "ref",
+        "s": "ag",
+        "e": "ar"
+        },
+        {
+        "f": "audiar",
+        "src": "ref",
+        "s": "aud",
+        "e": "iar"
+        },
+        {
+        "f": "capiar",
+        "src": "ref",
+        "s": "cap",
+        "e": "iar"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "agēris",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēris"
+        },
+        {
+        "f": "audiēris",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēris"
+        },
+        {
+        "f": "capiēris",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "agētur",
+        "src": "ref",
+        "s": "ag",
+        "e": "ētur"
+        },
+        {
+        "f": "audiētur",
+        "src": "ref",
+        "s": "aud",
+        "e": "iētur"
+        },
+        {
+        "f": "capiētur",
+        "src": "ref",
+        "s": "cap",
+        "e": "iētur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "agēmur",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēmur"
+        },
+        {
+        "f": "audiēmur",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēmur"
+        },
+        {
+        "f": "capiēmur",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēmur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "agēminī",
+        "src": "ref",
+        "s": "ag",
+        "e": "ēminī"
+        },
+        {
+        "f": "audiēminī",
+        "src": "ref",
+        "s": "aud",
+        "e": "iēminī"
+        },
+        {
+        "f": "capiēminī",
+        "src": "ref",
+        "s": "cap",
+        "e": "iēminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "agentur",
+        "src": "ref",
+        "s": "ag",
+        "e": "entur"
+        },
+        {
+        "f": "audientur",
+        "src": "ref",
+        "s": "aud",
+        "e": "ientur"
+        },
+        {
+        "f": "capientur",
+        "src": "ref",
+        "s": "cap",
+        "e": "ientur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Second singular: agēris (future) against ageris (present); only the long ē tells them apart."
   }
  ]
 };

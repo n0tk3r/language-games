@@ -244,7 +244,7 @@
           why: "<i>Fīlium amat</i>: “he / she / it loves the son”. Make the son the subject and the verb passive: <b>Fīlius amātur</b>, “The son is loved.”" },
         { id: "c18-pass-2", type: "choice", shuffle: true, gap: true,
           prompt: "“I <u>am called</u> to the gate.”" + GAP_PROMPT,
-          words: [x("Ad", "ad", "to, toward"), n("portam", "acc", "porta"), T(P(pv("vocor", "vocō", "I am called"), "."))],
+          words: [x("Ad", "ad", "to, toward"), n("portam", "acc", "porta", { tag: "after ad" }), T(P(pv("vocor", "vocō", "I am called"), "."))],
           translation: "I <b>am called</b> to the gate.",
           options: forms(["vocor", "vocō", "vocāris", "vocābar"]), answer: "vocor",
           whyNot: {
@@ -558,7 +558,7 @@
           why: "The tense sign <i>-bā-</i> says “were being”, and <b>-minī</b> says “you (pl.)”, passive: <b>docēbāminī</b>." },
         { id: "c18-impf-8", type: "choice", shuffle: true, gap: true,
           prompt: "“You (pl.) <u>used to be called</u> to the teacher.”" + GAP_PROMPT,
-          words: [x("Ad", "ad", "to, toward"), n("magistrum", "acc", "magister"), T(P(pv("vocābāminī", "vocō", "you (pl.) used to be called"), "."))],
+          words: [x("Ad", "ad", "to, toward"), n("magistrum", "acc", "magister", { tag: "after ad" }), T(P(pv("vocābāminī", "vocō", "you (pl.) used to be called"), "."))],
           translation: "You (pl.) <b>used to be called</b> to the teacher.",
           options: forms(["vocābāminī", "vocābātis", "vocābāmur", "vocābāmus"]), answer: "vocābāminī",
           whyNot: {
