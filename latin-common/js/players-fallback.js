@@ -210,7 +210,8 @@
 
   /* ------------------------------------------------------------- the store */
   function cleanName(s) {
-    s = String(s == null ? "" : s).replace(/[<>\u0000-\u001f\u007f-\u009f\u200e\u200f\u2028-\u202e\u2066-\u2069]/g, "").replace(/\s+/g, " ").trim();
+    /* (a stored value is read as text only when it is text or a number: an object in its place would throw) */
+    s = String(typeof s === "string" || typeof s === "number" ? s : "").replace(/[<>\u0000-\u001f\u007f-\u009f\u200e\u200f\u2028-\u202e\u2066-\u2069]/g, "").replace(/\s+/g, " ").trim();
     var cps = Array.from ? Array.from(s) : s.split("");
     if (cps.length > NAME_MAX) { s = cps.slice(0, NAME_MAX).join("").trim(); }
     return s;
@@ -231,9 +232,12 @@
   /* A player as stored: the five fields in the draft's order, then anything a later version added. */
   function tidyPlayer(o) {
     if (!o || typeof o !== "object") { return null; }
-    var id = String(o.id || ""), name = cleanName(o.name), g = +o.grade, ch = +o.chapter;
+    var num = function (v) { return typeof v === "string" || typeof v === "number" ? +v : NaN; };
+    var id = typeof o.id === "string" ? o.id : "", name = cleanName(o.name), g = num(o.grade), ch = num(o.chapter);
     if (!/^p\d+$/.test(id) || !name) { return null; }
-    var p = { id: id, name: name, color: typeof o.color === "string" && o.color ? o.color : colors()[0], grade: g, chapter: ch };
+    /* (a color is #rrggbb or it is replaced, as in players.js: it goes into a style, where any other text could
+       cover the page or ask another site for a picture) */
+    var p = { id: id, name: name, color: typeof o.color === "string" && /^#[0-9a-f]{6}$/i.test(o.color) ? o.color : colors()[0], grade: g, chapter: ch };
     if (!gradeInfo(g)) { return null; }
     if (!inGrade(g, ch)) { p.chapter = monthChapter(g); }
     Object.keys(o).forEach(function (k) { if (!(k in p)) { p[k] = o[k]; } });
@@ -294,7 +298,7 @@
     var pal = colors(), color = pal.filter(function (c) { return !used[c.toLowerCase()]; })[0] || pal[s.players.length % pal.length];
     /* "next" (shared with Case Detective 2.2's players.js) is the number of the next id: an id is never given
        twice, so a removed child's progress can never pass to a new player */
-    var num = Math.max(n + 1, +s.next || 1);
+    var num = Math.max(n + 1, (typeof s.next === "number" || typeof s.next === "string" ? +s.next : 0) || 1);
     var p = { id: "p" + num, name: name, color: color, grade: g, chapter: ch };
     s.next = num + 1;
     s.players.push(p);
