@@ -35,7 +35,12 @@
   function key(s) { return S.strip(String(s == null ? "" : s)).toLowerCase().replace(/\s+/g, " ").trim(); }
   function has(list, x) { return !!list && list.indexOf(x) >= 0; }
   function uniq(list) { var seen = {}, out = []; list.forEach(function (x) { if (!seen[x]) { seen[x] = 1; out.push(x); } }); return out; }
-  function clamp(n, a, b) { n = +n; if (!isFinite(n)) { n = a; } return Math.max(a, Math.min(b, Math.round(n))); }
+  /* Stored progress is read as what it should be: a number is a number (or text that reads as one) or 0, text is
+     text or "". (JSON can hold an object that cannot be made either, and trying throws: one such value left the
+     game an empty page at every visit.) */
+  function num(v) { v = typeof v === "number" || typeof v === "string" ? +v : 0; return isFinite(v) ? v : 0; }
+  function str(v) { return typeof v === "string" ? v : ""; }
+  function clamp(n, a, b) { n = typeof n === "number" || typeof n === "string" ? +n : NaN; if (!isFinite(n)) { n = a; } return Math.max(a, Math.min(b, Math.round(n))); }
   function rngOf(seed) { return typeof seed === "function" ? seed : S.rng(seed == null ? 1 : seed); }
   /* split on separators that are not inside parentheses */
   function splitTop(s, seps) {
@@ -268,7 +273,7 @@
     return {
       macrons: MACRONS.indexOf(s.macrons) >= 0 ? s.macrons : "light",
       perNight: clamp(s.perNight == null ? NEW_DEFAULT : s.perNight, NEW_MIN, NEW_MAX),
-      quiz: { mode: mode, day: clamp(q.day == null ? 5 : q.day, 0, 6), date: /^\d{4}-\d{2}-\d{2}$/.test(q.date || "") ? q.date : "" }
+      quiz: { mode: mode, day: clamp(q.day == null ? 5 : q.day, 0, 6), date: /^\d{4}-\d{2}-\d{2}$/.test(str(q.date)) ? q.date : "" }
     };
   }
   /* a saved progress object, made safe to use */
@@ -279,15 +284,17 @@
       Object.keys(o.words).forEach(function (id) {
         var e = o.words[id];
         if (!e || typeof e !== "object") { return; }
-        p.words[id] = { o: clamp(e.o, 0, 4), d: e.d || "", s: e.s || "", n: +e.n || 0, m: +e.m || 0, r: +e.r || 0 };
-        if (/^\d{4}-\d{2}-\d{2}$/.test(e.x || "")) { p.words[id].x = e.x; }   /* the night of its last Erase Away slip */
+        p.words[id] = { o: clamp(e.o, 0, 4), d: str(e.d), s: str(e.s), n: num(e.n), m: num(e.m), r: num(e.r) };
+        if (/^\d{4}-\d{2}-\d{2}$/.test(str(e.x))) { p.words[id].x = e.x; }   /* the night of its last Erase Away slip */
       });
     }
     p.set = settings(o.set);
     if (o.nights && typeof o.nights === "object") { p.nights = o.nights; }
-    if (o.ring && typeof o.ring === "object") { p.ring = { n: +o.ring.n || 0, last: o.ring.last || "" }; }
+    if (o.ring && typeof o.ring === "object") { p.ring = { n: num(o.ring.n), last: str(o.ring.last) }; }
     p.erase = eraseSave(o.erase);
-    if (o.round && typeof o.round === "object" && Array.isArray(o.round.items)) { p.round = o.round; }
+    if (o.round && typeof o.round === "object" && Array.isArray(o.round.items) && typeof o.round.i === "number" && o.round.i >= 0 &&
+          (o.round.log === undefined || Array.isArray(o.round.log)) &&
+          o.round.items.every(function (it) { return it && typeof it === "object" && typeof it.id === "string"; })) { p.round = o.round; }
     return p;
   }
   /* Erase Away's save: games played, the last day, the best stars per chapter and the words missed in the last
@@ -295,10 +302,10 @@
   function eraseSave(e) {
     var out = { n: 0, last: "", best: {}, miss: [] };
     if (!e || typeof e !== "object") { return out; }
-    out.n = Math.max(0, Math.floor(+e.n) || 0);
-    out.last = /^\d{4}-\d{2}-\d{2}$/.test(e.last || "") ? e.last : "";
+    out.n = Math.max(0, Math.floor(num(e.n)));
+    out.last = /^\d{4}-\d{2}-\d{2}$/.test(str(e.last)) ? e.last : "";
     if (e.best && typeof e.best === "object" && !Array.isArray(e.best)) {
-      Object.keys(e.best).forEach(function (ch) { if (/^\d+$/.test(ch) && isFinite(+e.best[ch])) { out.best[ch] = clamp(e.best[ch], 0, 3); } });
+      Object.keys(e.best).forEach(function (ch) { if (/^\d+$/.test(ch) && typeof e.best[ch] === "number" && isFinite(e.best[ch])) { out.best[ch] = clamp(e.best[ch], 0, 3); } });
     }
     if (Array.isArray(e.miss)) { out.miss = uniq(e.miss.filter(function (id) { return typeof id === "string" && id; })).slice(0, 40); }
     return out;
@@ -393,7 +400,7 @@
       return sa < sb ? -1 : sa > sb ? 1 : order[a.id] - order[b.id];
     });
     due = due.slice(0, MAX_DUE);
-    var nt = (prog.nights || {})[today], room = Math.max(0, set.perNight - (nt ? nt.met || 0 : 0) - (nt ? nt.early || 0 : 0));
+    var nt = (prog.nights || {})[today], room = Math.max(0, set.perNight - (nt ? num(nt.met) : 0) - (nt ? num(nt.early) : 0));
     /* new words: Citizens never asked (a Citizen met before is review, among the due words) */
     var citizens = words.filter(function (w) { return officeOf(prog, w.id) === 0 && unmet(prog.words[w.id]); });
     var byOrder = function (a, b) { return order[a.id] - order[b.id]; };
