@@ -1533,6 +1533,9 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .v-play .vchart tr.vc-cut-b th, .v-play .vchart tr.vc-cut-b td { border-bottom: 2px dotted rgba(138, 106, 48, .75); }
 /* (2.6.1) last of all there, a ruled-out card without a picture lets go of its stamp (fitPlay, "vc-nostamp") */
 .v-play.vc-nostamp .answers .opt.out:not(.has-pic) .o-stamp { display: none; }
+/* (2.26) and so does one in a question on a sentence with a clue out, where the page would still scroll on the
+   smallest phones (fitPlay, "no-stamp": chapter 23's cards can be whole clauses of English) */
+.v-play.no-stamp .answers .opt.out:not(.has-pic) .o-stamp { display: none; }
 /* (2.6.1) an answered question of the "Every verb" file (2.8: or of chapter 1's Sounds and Letters) whose note still
    runs under the Next bar (trimAnswered): the question goes from the note, then the cards that were neither picked
    nor right leave the desk */
