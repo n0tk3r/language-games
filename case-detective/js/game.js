@@ -41,11 +41,13 @@
   function esc(s) {
     return String(s === undefined || s === null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  /* data text may carry <b>, <i> and <u>: everything else is escaped. <i> is always Latin. */
+  /* data text may carry <b>, <i> and <u>: everything else is escaped. <i> is always Latin. (A line that holds a
+     player's name comes with the name escaped already, so "Tom & Jo" read "Tom &amp; Jo" in the Inspector's
+     bubble: what was escaped twice is taken back to once. That makes text, never a tag.) */
   function rich(s) {
     return keep(esc(s).replace(/&lt;(\/?)([biu])&gt;/g, function (m, slash, tag) {
       return "<" + slash + tag + (tag === "i" && !slash ? ' lang="la"' : "") + ">";
-    }));
+    }).replace(/&amp;(amp|lt|gt|quot);/g, "&$1;"));
   }
   /* an ending such as -ae or -nt stays in one piece: a line never breaks after its hyphen */
   function keep(html) {
@@ -53,6 +55,8 @@
   }
   function txt(s) { return keep(esc(s)); }
   function plain(s) { return String(s || "").replace(/<\/?[biu]>/g, ""); }
+  /* a line as a screen reader gets it: no tags, and a name that came escaped for the page is plain text again */
+  function aloud(s) { return plain(s).replace(/&(amp|lt|gt|quot);/g, function (m, k) { return k === "amp" ? "&" : k === "lt" ? "<" : k === "gt" ? ">" : '"'; }); }
   function fill(s, map) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return map[k] !== undefined ? map[k] : m; }); }
   function icon(name, cls) { return '<svg class="' + (cls || "ic") + '" aria-hidden="true" focusable="false"><use href="#i-' + name + '"></use></svg>'; }
   function shuffle(a) {
@@ -1424,7 +1428,7 @@
     if (lowOn) { fitInspector(); }
     if (box === bText) { wordsMore(true); }
     var segs = [], spoken = [];
-    parts.forEach(function (p) { if (p && p.html && p.type !== false) { spoken.push(plain(p.html)); } });
+    parts.forEach(function (p) { if (p && p.html && p.type !== false) { spoken.push(aloud(p.html)); } });
     if (spoken.length && opts.live !== false) { announce(spoken.join(" ")); }
     var instant = opts.instant || reduced() || !window.requestAnimationFrame;
     if (!instant) {
@@ -7495,7 +7499,7 @@
       bName.className = "b-name" + (who === "inspector" ? "" : " who-" + who);
       tagFit();
       say([{ html: l.html }], { dots: told.length > 1 ? [i, told.length] : null, live: false, quiet: who !== "inspector" });
-      announce((who === "inspector" ? "" : (l.tag || "") + ": ") + plain(l.html));
+      announce((who === "inspector" ? "" : (l.tag || "") + ": ") + aloud(l.html));
       bNext.hidden = i >= told.length - 1;
     }
     seq = { next: function () { if (i < told.length - 1) { i++; show(); } } };
@@ -7638,7 +7642,7 @@
   }
   /* for a screen reader, the lamp that has just lit comes first: "Lamp 3 is lit. Evidence: ..." */
   function caseAnnounce(K, parts) {
-    var t = parts.map(function (p) { return plain(p.html); }).join(" ");
+    var t = parts.map(function (p) { return aloud(p.html); }).join(" ");
     if (K && K.lit && K.alt && LC.a11y && LC.a11y.lampLit) { t = fill(LC.a11y.lampLit, { n: K.st.lit, what: K.alt }) + " " + t; }
     announce(t);
   }
