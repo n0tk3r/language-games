@@ -5661,6 +5661,15 @@
     /* And then, with a clue on the desk: the cards keep their names and let go of their faces and of the
        questions under the names ("bare"). Only a chart question has steps after this one (below). */
     lastStep("bare");
+    /* (2.26) A question on a sentence, with a clue out on the smallest phones held upright (chapter 23's cards can be
+       whole clauses of English: "although he had been warned"): where the page still scrolls after all of the above,
+       a ruled-out card lets go of its stamp, as it does in a chart question ("no-stamp"): its dashed edge and
+       struck-through words still say it is out, and it keeps the height of a card that is in play. It stays until
+       the answer, a new question or a new size. */
+    if (!c.tr && !wide && !lowLayout() && pageOver() > 0 && v.classList.contains("bare") && v.classList.contains("is-sentence") && !v.classList.contains("q-chart") && !v.classList.contains("no-stamp") && v.querySelector(".answers .opt.out:not(.has-pic)")) {
+      v.classList.add("no-stamp"); applyReserve();
+      if (pageOver() > 0) { squeezeInspector(v.lastElementChild, true); }
+    }
     /* (2.8) A tile question on a narrow screen that is still too short for it (a clue out; or, on the smallest
        phones, a tray of three rows): then the strip that holds the sentence lets go of its Evidence tag and of its
        padding ("tr-bare"; the sentence itself always stays), and then a sentence of three rows closes up its words as
@@ -6524,7 +6533,7 @@
     var marks = flipMark(v), boxRect = box.getBoundingClientRect();
     var note = v.querySelector(".clue-note");
     if (note) { v.removeChild(note); }
-    v.classList.remove("has-clue"); v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("no-ev"); v.classList.remove("cb-up"); v.classList.remove("bare"); v.classList.remove("vc-tight"); v.classList.remove("vc-tight2"); v.classList.remove("vc-cap"); v.classList.remove("vc-tight3");
+    v.classList.remove("has-clue"); v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("no-ev"); v.classList.remove("cb-up"); v.classList.remove("bare"); v.classList.remove("no-stamp"); v.classList.remove("vc-tight"); v.classList.remove("vc-tight2"); v.classList.remove("vc-cap"); v.classList.remove("vc-tight3");
     if (tr) { v.classList.remove("tr-bare"); v.classList.remove("tr-close"); trClearMarks(c); trDraw(c); }
     unfoldChart(v);
     app.classList.remove("terse");
@@ -7860,7 +7869,7 @@
     tagFit();
     if (c) {
       var v = desk.querySelector(".v-play");
-      if (v) { v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("cb-up"); v.classList.remove("bare"); v.classList.remove("tr-bare"); }
+      if (v) { v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("cb-up"); v.classList.remove("bare"); v.classList.remove("no-stamp"); v.classList.remove("tr-bare"); }
       var tdk = v ? v.querySelector(".tr-dock.stick") : null;
       if (tdk) { tdk.classList.remove("stick"); }
       app.classList.remove("terse");

@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of fifty-eight charts of the game Row the Endings, and one chart of its own
+ * Case Detective: its own copy of sixty-one charts of the game Row the Endings, and one chart of its own
  * (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
@@ -37,12 +37,15 @@
  * and capiō (a column for each verb; the present with its infinitive in a block of its own). (2.25) Fifty-eight:
  * chapter 22's fifth declension, rēs and diēs (a column for each noun); and the game's own chart c22-ablatives, the
  * nine uses of the ablative met so far, each with an example (two tables of one column: with no preposition, and with
- * one).
+ * one). (2.26) Sixty-one: chapter 23's four participles of laudō and moneō, and of agō, audiō and capiō (a row for each
+ * participle, a column for each verb; the masculine in each cell, without Row the Endings' second forms, as in
+ * chapter 19's chart: the note says that the three in -us go like magnus), and laudāns declined (a column for the
+ * masculine and feminine and one for the neuter, as potēns).
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives); ids: the others.
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
- *   c19-perfect-passive have no second forms. { id, ch, kind: "verb" | "noun" | "pronoun", title, sub,
+ *   c19-perfect-passive and (2.26) of c23-participles-1 and c23-participles-2 have no second forms. { id, ch, kind: "verb" | "noun" | "pronoun", title, sub,
  *   note, vocOn?, blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s,
  *   e, src, given?, alts? } ] } ] } ] }; (2.12) the game draws a "pronoun" chart as a "noun" chart (only "verb"
  *   differs). A cell's form f is s + e; the game prints e in bold. A row with voc: true is the vocative, shown only
@@ -62,8 +65,9 @@
  *   the game's meanings, praise and warn (joined, moneō's column would say "remind, advise, warn", Row the
  *   Endings' meanings); (2.22) c19-perfect-passive: the first form of each tense with its meaning, as chapter 12's
  *   (Row the Endings' future perfect column says "I shall have been praised"; the game says "will"; (2.23) and the
- *   perfect "I was praised" alone, so that the table stands whole under the line on a phone of 360 px). Every other
- *   chart joins the entries and meanings of its first block's columns.
+ *   perfect "I was praised" alone, so that the table stands whole under the line on a phone of 360 px); (2.26)
+ *   c23-participles-1: laudō and moneō as in chapter 18's three, praise and warn. Every other chart joins the
+ *   entries and meanings of its first block's columns.
  * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
  *   eight, whose titles differ in one word; every other chart's button has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
@@ -86,7 +90,8 @@
  *   participle from the fourth part, its agreement with the subject, est, erat and erit beside it, the free gender
  *   of "I", "you" and "we", quis and quid alone, and quī? quae? quod? with a noun. (2.23) So are those of chapter
  *   20's: most nouns in -us of this declension are masculine, manus is feminine, a few are neuter in -ū, and -ibus
- *   is the dative and the ablative.
+ *   is the dative and the ablative. (2.26) So are those of chapter 23's three: they give the English of the four
+ *   participles, the two stems, the i that audiō and capiō keep, and the ablative laudante beside potentī.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -148,7 +153,10 @@ window.CD_ROW_CHARTS = {
   "c21-present-passive",
   "c21-imperfect-passive",
   "c21-future-passive",
-  "c22-res-dies"
+  "c22-res-dies",
+  "c23-participles-1",
+  "c23-participles-2",
+  "c23-laudans"
  ],
  "own": [
   "c22-ablatives"
@@ -212,7 +220,10 @@ window.CD_ROW_CHARTS = {
   "c21-imperfect-passive": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the imperfect passive",
   "c21-future-passive": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the future passive",
   "c22-res-dies": "<i>rēs</i> and <i>diēs</i>",
-  "c22-ablatives": "The ablative so far"
+  "c22-ablatives": "The ablative so far",
+  "c23-participles-1": "<i>laudō</i> and <i>moneō</i>: the four participles",
+  "c23-participles-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the four participles",
+  "c23-laudans": "<i>laudāns</i>, (gen.) <i>laudantis</i>"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -273,7 +284,10 @@ window.CD_ROW_CHARTS = {
   "c21-imperfect-passive": "Imperfect passive: <b>-ēbā-</b> in <i>agō</i>, <b>-iēbā-</b> in <i>audiō</i> and <i>capiō</i>",
   "c21-future-passive": "Future passive: <b>-ar</b>, then a long <b>-ē-</b>, with an <b>i</b> before them in <i>audiō</i> and <i>capiō</i>",
   "c22-res-dies": "The fifth declension: an <b>e</b> in every ending",
-  "c22-ablatives": "Nine uses: with a preposition or without one"
+  "c22-ablatives": "Nine uses: with a preposition or without one",
+  "c23-participles-1": "Two from the present stem, two from the fourth part",
+  "c23-participles-2": "The third family, the fourth and <i>-iō</i>: two stems again",
+  "c23-laudans": "The present participle declined: like <i>potēns</i>, but one ending differs"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -334,7 +348,10 @@ window.CD_ROW_CHARTS = {
   "c21-imperfect-passive": "“I” ends in <b>-r</b> after the tense sign: <i>agēbar</i>, I was being driven, I used to be driven. Mind “they”: <i>agēbantur</i>, they were being driven; <i>agentur</i>, they will be driven.",
   "c21-future-passive": "Mind the long mark: <i>ageris</i>, you (sg.) are driven; <i>agēris</i>, you (sg.) will be driven. No <i>-bi-</i> here: that is the future of <i>laudō</i> and <i>moneō</i>, <i>laudābitur</i>, <i>monēbitur</i>.",
   "c22-res-dies": "“Of” and “to / for” one: a long <b>-ē-</b> after a vowel, <i>diēī</i>; a short one after a consonant, <i>reī</i>, <i>speī</i>. The nouns of this declension are feminine; only <i>diēs</i> is usually masculine. <b>-ēbus</b> is dative and ablative.",
-  "c22-ablatives": "<i>Cum</i> goes with a person, or tells how. Beside an adjective it may drop out: <i>magnā virtūte</i>. A tool has no <i>cum</i>. <i>Ā</i> or <i>ab</i> with a person: “by” beside a passive verb, “from” beside a verb of freeing."
+  "c22-ablatives": "<i>Cum</i> goes with a person, or tells how. Beside an adjective it may drop out: <i>magnā virtūte</i>. A tool has no <i>cum</i>. <i>Ā</i> or <i>ab</i> with a person: “by” beside a passive verb, “from” beside a verb of freeing.",
+  "c23-participles-1": "<i>Laudāns</i>, praising; <i>laudātus</i>, praised; <i>laudātūrus</i>, about to praise; <i>laudandus</i>, to be praised. The three in <b>-us</b> go like <i>magnus</i>: <i>-us, -a, -um</i>.",
+  "c23-participles-2": "<i>Agēns</i>, driving; <i>āctus</i>, driven; <i>āctūrus</i>, about to drive; <i>agendus</i>, to be driven. <i>Audiō</i> and <i>capiō</i> keep their <b>i</b>: <i>audiēns</i>, <i>capiendus</i>.",
+  "c23-laudans": "“By / with / from” one is <i>laudante</i>, with <b>-e</b>; a plain adjective like <i>potēns</i> has <b>-ī</b>. The neuter’s object form of one is <i>laudāns</i>. So too <i>monēns</i>, <i>agēns</i>, <i>audiēns</i>."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -355,7 +372,8 @@ window.CD_ROW_CHARTS = {
   "c18-imperfect-passive": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
   "c18-future-passive": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
   "c19-perfect-passive": "<i>laudātus sum</i>, I was praised; <i>laudātus eram</i>, I had been praised; <i>laudātus erō</i>, I will have been praised",
-  "c22-ablatives": "Each use answers its own question"
+  "c22-ablatives": "Each use answers its own question",
+  "c23-participles-1": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -369,7 +387,10 @@ window.CD_ROW_CHARTS = {
   "c21-present-passive": "Present passive",
   "c21-imperfect-passive": "Imperfect passive",
   "c21-future-passive": "Future passive",
-  "c22-ablatives": "The ablative so far"
+  "c22-ablatives": "The ablative so far",
+  "c23-participles-1": "<i>laudō</i>, <i>moneō</i>",
+  "c23-participles-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>",
+  "c23-laudans": "<i>laudāns</i> declined"
  },
  "charts": [
   {
@@ -13504,6 +13525,479 @@ window.CD_ROW_CHARTS = {
    ],
    "vocOn": false,
    "note": "Cum goes with a person, or tells how. A tool has no cum."
+  },
+  {
+   "id": "c23-participles-1",
+   "ch": 23,
+   "kind": "verb",
+   "title": "laudō and moneō: the participles",
+   "sub": "Present active, perfect passive, future active, future passive",
+   "blocks": [
+    {
+     "label": "Participle",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "moneō",
+       "entry": "moneō, monēre, monuī, monitum",
+       "gloss": "remind, advise, warn"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ppa",
+       "label": "Pres. act.",
+       "name": "present active participle",
+       "cells": [
+        {
+        "f": "laudāns",
+        "src": "ref",
+        "s": "",
+        "e": "laudāns"
+        },
+        {
+        "f": "monēns",
+        "src": "ref",
+        "s": "",
+        "e": "monēns"
+        }
+       ]
+      },
+      {
+       "k": "ppp",
+       "label": "Perf. pass.",
+       "name": "perfect passive participle",
+       "cells": [
+        {
+        "f": "laudātus",
+        "src": "ref",
+        "s": "",
+        "e": "laudātus"
+        },
+        {
+        "f": "monitus",
+        "src": "ref",
+        "s": "",
+        "e": "monitus"
+        }
+       ]
+      },
+      {
+       "k": "fap",
+       "label": "Fut. act.",
+       "name": "future active participle",
+       "cells": [
+        {
+        "f": "laudātūrus",
+        "src": "ref",
+        "s": "",
+        "e": "laudātūrus"
+        },
+        {
+        "f": "monitūrus",
+        "src": "ref",
+        "s": "",
+        "e": "monitūrus"
+        }
+       ]
+      },
+      {
+       "k": "fpp",
+       "label": "Fut. pass.",
+       "name": "future passive participle",
+       "cells": [
+        {
+        "f": "laudandus",
+        "src": "ref",
+        "s": "",
+        "e": "laudandus"
+        },
+        {
+        "f": "monendus",
+        "src": "ref",
+        "s": "",
+        "e": "monendus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "laudāns, praising; laudātus, praised, having been praised; laudātūrus, about to praise; laudandus (the gerundive), to be praised, deserving to be praised. Any gender is right here."
+  },
+  {
+   "id": "c23-participles-2",
+   "ch": 23,
+   "kind": "verb",
+   "title": "agō, audiō, capiō: the participles",
+   "sub": "Present active, perfect passive, future active, future passive",
+   "blocks": [
+    {
+     "label": "Participle",
+     "cols": [
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ppa",
+       "label": "Pres. act.",
+       "name": "present active participle",
+       "cells": [
+        {
+        "f": "agēns",
+        "src": "ref",
+        "s": "",
+        "e": "agēns"
+        },
+        {
+        "f": "audiēns",
+        "src": "ref",
+        "s": "",
+        "e": "audiēns"
+        },
+        {
+        "f": "capiēns",
+        "src": "ref",
+        "s": "",
+        "e": "capiēns"
+        }
+       ]
+      },
+      {
+       "k": "ppp",
+       "label": "Perf. pass.",
+       "name": "perfect passive participle",
+       "cells": [
+        {
+        "f": "āctus",
+        "src": "ref",
+        "s": "",
+        "e": "āctus"
+        },
+        {
+        "f": "audītus",
+        "src": "ref",
+        "s": "",
+        "e": "audītus"
+        },
+        {
+        "f": "captus",
+        "src": "ref",
+        "s": "",
+        "e": "captus"
+        }
+       ]
+      },
+      {
+       "k": "fap",
+       "label": "Fut. act.",
+       "name": "future active participle",
+       "cells": [
+        {
+        "f": "āctūrus",
+        "src": "ref",
+        "s": "",
+        "e": "āctūrus"
+        },
+        {
+        "f": "audītūrus",
+        "src": "ref",
+        "s": "",
+        "e": "audītūrus"
+        },
+        {
+        "f": "captūrus",
+        "src": "ref",
+        "s": "",
+        "e": "captūrus"
+        }
+       ]
+      },
+      {
+       "k": "fpp",
+       "label": "Fut. pass.",
+       "name": "future passive participle",
+       "cells": [
+        {
+        "f": "agendus",
+        "src": "ref",
+        "s": "",
+        "e": "agendus"
+        },
+        {
+        "f": "audiendus",
+        "src": "ref",
+        "s": "",
+        "e": "audiendus"
+        },
+        {
+        "f": "capiendus",
+        "src": "ref",
+        "s": "",
+        "e": "capiendus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "agēns, leading; āctus, led, having been led; āctūrus, about to lead; agendus (the gerundive), to be led, deserving to be led. Any gender is right here."
+  },
+  {
+   "id": "c23-laudans",
+   "ch": 23,
+   "kind": "noun",
+   "title": "laudāns, (gen.) laudantis",
+   "sub": "The present participle declined: like potēns, but ablative singular -e",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M. and F.",
+       "entry": "laudāns",
+       "gloss": "praising"
+      },
+      {
+       "w": "N.",
+       "entry": "laudāns",
+       "gloss": "praising"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "laudāns",
+        "src": "pattern",
+        "s": "laudāns",
+        "e": "",
+        "given": true
+        },
+        {
+        "f": "laudāns",
+        "src": "pattern",
+        "s": "laudāns",
+        "e": "",
+        "given": true
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "laudantis",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "is"
+        },
+        {
+        "f": "laudantis",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "is"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "laudantī",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "ī"
+        },
+        {
+        "f": "laudantī",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "laudantem",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "em"
+        },
+        {
+        "f": "laudāns",
+        "src": "pattern",
+        "s": "laudāns",
+        "e": "",
+        "given": true
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "laudante",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "e"
+        },
+        {
+        "f": "laudante",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "e"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M. and F.",
+       "entry": "laudāns",
+       "gloss": "praising"
+      },
+      {
+       "w": "N.",
+       "entry": "laudāns",
+       "gloss": "praising"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "laudantēs",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "ēs"
+        },
+        {
+        "f": "laudantia",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "ia"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "laudantium",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "ium"
+        },
+        {
+        "f": "laudantium",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "ium"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "laudantibus",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "ibus"
+        },
+        {
+        "f": "laudantibus",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "ibus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "laudantēs",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "ēs"
+        },
+        {
+        "f": "laudantia",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "ia"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "laudantibus",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "ibus"
+        },
+        {
+        "f": "laudantibus",
+        "src": "pattern",
+        "s": "laudant",
+        "e": "ibus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "Like potēns, but as a participle the ablative singular is laudante (as a plain adjective, -ī). The other three participles decline like magnus."
   }
  ]
 };
