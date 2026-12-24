@@ -250,7 +250,8 @@
     if (ln === "calm") {
       cur = j; place.calm = j; changed();
       clearTimeout(busy);
-      busy = root.setTimeout(function () { busy = 0; if (wanted() && lane() === "calm" && cur === j) { take(j, 0); } }, GAP * 1000);
+      /* (the lane changed while the last second of the piece faded: what is wanted now is started) */
+      busy = root.setTimeout(function () { busy = 0; if (wanted() && lane() === "calm" && cur === j) { take(j, 0); } else { sync(); } }, GAP * 1000);
     } else if (wanted() && lane() === "show") { take(j, 0); }
   }
   /* a recording that cannot be fetched: set aside for a minute, the next one is tried; when not one of the list
@@ -322,12 +323,18 @@
     }, 50);
   }
 
+  /* The music is switched off: the audio graph sleeps, so that a silent page does not go on working and does not
+     keep the device's audio open. play() wakes it, and so does a tap once the music is on again (unlock). */
+  function rest() {
+    try { if (!enabled && ctx && ctx.state === "running") { var p = ctx.suspend(); if (p && typeof p.catch === "function") { p.catch(function () { /* ignore */ }); } } } catch (e) { /* ignore */ }
+  }
   /* what should sound now, and make it so */
   function sync() {
     try {
       if (!listed) { if (enabled) { getList(function (ok) { if (ok) { sync(); changed(); } }); } return; }
       if (!wanted()) {
-        if (sounding || busy) { hush(0.25); }
+        /* (music that is wanted again before this fade is over starts when the fade is: sync is asked again) */
+        if (sounding || busy) { hush(0.25, function () { changed(); sync(); }); } else { rest(); }
         return;
       }
       if (busy) { return; }                                         /* a fade or a gap is on its way */
@@ -355,7 +362,15 @@
     var was = lane();
     mode = md;
     if (lane() === was) { changed(); return; }                     /* (no show pieces: the calm music plays on) */
-    if (!wanted() || !sounding) { changed(); if (wanted()) { sync(); } return; }
+    if (!wanted()) { changed(); return; }
+    if (!sounding) {
+      /* (All is quiet: the pause between two calm pieces, or the second after a recording failed. The timer of
+         that quiet starts nothing in the other lane, so it is dropped and the piece is chosen now; the calm
+         piece that was to come is kept for when the show is over.) */
+      if (md === "show" && cur >= 0 && laneOf(LIST[cur]) === "calm") { resume.i = cur; resume.at = 0; }
+      clearTimeout(busy); busy = 0;
+      changed(); sync(); return;
+    }
     var m = cur >= 0 ? LIST[cur] : null;
     if (m && laneOf(m) === "calm" && md === "show" && el) {
       try { resume.i = cur; resume.at = Math.max(0, el.currentTime - 1); } catch (e) { resume.i = -1; }
@@ -399,6 +414,8 @@
           hush(0.25, function () {
             changed();
             try { if (hidden && ctx && ctx.state === "running") { var p = ctx.suspend(); if (p && typeof p.catch === "function") { p.catch(function () { /* ignore */ }); } } } catch (e) { /* ignore */ }
+            /* (the page was shown again before the fade was over) */
+            if (!hidden) { sync(); }
           });
         }
       } else { sync(); }

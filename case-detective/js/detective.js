@@ -1044,6 +1044,22 @@
     show(st.mood);
     scheduleBlink();
     scheduleGlance();
+    /* Two animations of one joint start together (the tuck and the float of the free arm; a mood's accent and its
+       loop), and a browser that runs animations off the page's thread does not take the loop while the short one
+       still runs: it then draws him anew on the page's thread sixty times a second, for as long as the loop lasts.
+       When the short one ends, each loop still running on that joint is set to the time it is at: nothing moves,
+       and the browser places the loop anew. */
+    el.addEventListener("animationend", function (e) {
+      var t = e.target, list, i, at;
+      if (st.dead || !t || typeof t.getAnimations !== "function") { return; }
+      try {
+        list = t.getAnimations();
+        for (i = 0; i < list.length; i++) {
+          at = list[i].currentTime;
+          if (list[i].animationName && list[i].animationName !== e.animationName && list[i].playState === "running" && typeof at === "number") { list[i].currentTime = at; }
+        }
+      } catch (x) { /* ignore: he moves as before */ }
+    });
     if (typeof root.IntersectionObserver === "function") {
       try {
         st.io = new root.IntersectionObserver(function (entries) {

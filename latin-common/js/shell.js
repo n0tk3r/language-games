@@ -148,7 +148,9 @@
       var raw = null, o = null;
       if (!useMem) { try { raw = root.localStorage.getItem(key); } catch (e) { useMem = true; } }
       if (useMem) { raw = mem; }
-      try { o = raw ? JSON.parse(raw) : null; } catch (e2) { o = null; }
+      /* (a stored "toString" is left out: an object that holds one cannot be made a number or a text, and a game
+         that tries to stops with an empty page; nothing the games write has that name) */
+      try { o = raw ? JSON.parse(raw, function (k, v) { return k === "toString" ? undefined : v; }) : null; } catch (e2) { o = null; }
       if (!o || typeof o !== "object" || Array.isArray(o)) { o = { v: 1, progress: {} }; }
       if (!o.progress || typeof o.progress !== "object" || Array.isArray(o.progress)) { o.progress = {}; }
       if (o.v == null) { o.v = 1; }

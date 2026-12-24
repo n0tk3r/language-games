@@ -12,6 +12,9 @@
   if (window.LatinPlayers) { return; }
 
   var KEY = "latinGames.v1", NAME_MAX = 20;
+  /* (the list is read whole on every page and at every change: a stored list longer than this is cut, so that a
+     list made huge by a fault or on purpose cannot hold every page for a minute) */
+  var MAX_PLAYERS = 500;
   var ID_RE = /^p[0-9]{1,6}$/, HEX_RE = /^#[0-9a-f]{6}$/i;
 
   /* the courses from courses.js; without that file there is one grade, as in Case Detective 2.1 */
@@ -19,6 +22,7 @@
   function coursesOf(c) {
     if (c && c.grades && c.grades.length && c.units && c.units.length && c.chapters) { return c; }
     return {
+      fallback: true,
       grades: [{ grade: 6, course: "Latin IA", first: 1, last: 8, months: [4, 5, 6, 7, 8, 8, 8, 1, 1, 1, 2, 3] }],
       chapters: {}, units: [{ chapter: 2, grade: 6 }], playerColors: ["#b4441c", "#8f5d00", "#5f6b14", "#2f6f45", "#1f5f8b", "#7a4b2a"],
       lines: { playersFirst: ["Who is on the case?"], playersBack: ["Who is on the case?"] }
@@ -48,13 +52,19 @@
   function whose(name) { return name + "\u2019s"; }
   function copyOf(o) { try { return JSON.parse(JSON.stringify(o)); } catch (e) { return null; } }
 
+  /* A stored value that is to be read as text or as a number: itself when it is text or a number, else nothing.
+     (JSON can hold an object that cannot be made either, { "toString": 1 }: to try throws, and a throw while
+     the list is read would leave every page of the site without its players, at every visit.) */
+  function prim(v) { return typeof v === "string" || typeof v === "number" ? v : ""; }
   /* a first name or a nickname: no control characters and no angle brackets, one space between words, 20 characters at most;
      the invisible marks are taken out (zero-width spaces, the marks and overrides of writing direction), so that a name
      never shows as nothing nor turns the rest of a line around (the joiners of emoji stay) */
   function cleanName(s) {
-    var parts = String(s === undefined || s === null ? "" : s).replace(/[\u00ad\u061c\u180e\u200b\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff]/g, "")
+    var parts = String(prim(s)).replace(/[\u00ad\u061c\u180e\u200b\u200e\u200f\u202a-\u202e\u2060-\u2064\u2066-\u206f\ufeff]/g, "")
       .replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029<>]/g, " ").replace(/\s+/g, " ").trim().match(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S]/g) || [];
-    return parts.slice(0, NAME_MAX).join("").trim();
+    var name = parts.slice(0, NAME_MAX).join("").trim();
+    /* (with nothing to see in it, it is no name: joiners, fillers, variation selectors, tags or blank Braille alone) */
+    return /[^\s\u034f\u115f\u1160\u17b4\u17b5\u200c\u200d\u2800\u3164\ufe00-\ufe0f\uffa0]/.test(name.replace(/\uDB40[\uDC00-\uDDEF]/g, "")) ? name : "";
   }
 
   /* ------------------------------------------------------------ the courses
@@ -180,17 +190,17 @@
      the chapter of this month */
   function parse(raw) {
     var o = parseObj(raw), s = { players: [], last: "", sound: true, music: true, next: 1 }, taken = {}, top = 0;
-    arr(o.players).forEach(function (x, i) {
+    arr(o.players).slice(0, MAX_PLAYERS).forEach(function (x, i) {
       if (!x || typeof x !== "object" || Array.isArray(x)) { return; }
       var id = typeof x.id === "string" && ID_RE.test(x.id) && !own(taken, x.id) ? x.id : "";
-      var g = canPlay(+x.grade) ? +x.grade : firstGrade(), ch = +x.chapter;
+      var g = canPlay(+prim(x.grade)) ? +prim(x.grade) : firstGrade(), ch = +prim(x.chapter);
       if (id) { taken[id] = true; top = Math.max(top, +id.slice(1)); }
       s.players.push({
         id: id, name: cleanName(x.name) || "Player " + (i + 1), color: typeof x.color === "string" && HEX_RE.test(x.color) ? x.color : "",
         grade: g, chapter: inGrade(g, ch) ? ch : monthChapter(g)
       });
     });
-    var n = +o.next;
+    var n = +prim(o.next);
     s.next = Math.max(top + 1, n >= 1 && n <= 999999 ? Math.floor(n) : 1);
     s.players.forEach(function (p) { if (!p.id) { p.id = "p" + s.next; s.next++; } });
     s.players.forEach(function (p) { if (!p.color) { p.color = colorFor(s, p); } });
@@ -207,6 +217,10 @@
       v: typeof o.v === "number" && o.v > 1 ? o.v : 1,
       players: s.players.map(function (p) {
         var x = { id: p.id, name: p.name, color: p.color, grade: p.grade, chapter: p.chapter }, src = old[p.id], j;
+        /* Without courses.js (the file did not come) this page knows one grade, and reads every player as a
+           6th grader on this month's chapter. That reading is for this visit only: a player who is already
+           stored keeps the stored grade and chapter, so one lost request never moves a class. */
+        if (C.fallback && src) { if (own(src, "grade")) { x.grade = src.grade; } if (own(src, "chapter")) { x.chapter = src.chapter; } }
         if (src) { for (j in src) { if (own(src, j) && !own(x, j) && j !== "__proto__") { x[j] = src[j]; } } }
         return x;
       }),
@@ -265,6 +279,7 @@
     var name = cleanName(o && o.name);
     if (!name) { return null; }
     return change(function (s) {
+      if (s.players.length >= MAX_PLAYERS) { return null; }
       var g = canPlay(+o.grade) ? +o.grade : firstGrade(), ch = +o.chapter;
       var p = { id: "p" + s.next, name: name, color: "", grade: g, chapter: inGrade(g, ch) ? ch : monthChapter(g) };
       s.next++;

@@ -24,6 +24,7 @@
   function coursesOf(c) {
     if (c && c.grades && c.grades.length && c.units && c.units.length && c.chapters) { return c; }
     return {
+      fallback: true,
       grades: [{ grade: 6, course: "Latin IA", first: 1, last: 8, months: [4, 5, 6, 7, 8, 8, 8, 1, 1, 1, 2, 3] }],
       chapters: {}, units: [{ chapter: 2, grade: 6 }], jobColors: {}, playerColors: ["#b4441c", "#8f5d00", "#5f6b14", "#2f6f45", "#1f5f8b", "#7a4b2a"],
       lines: { playersFirst: [D.inspector.lines.homeFirst[0]], playersBack: ["Who is on the case?"] }
@@ -41,11 +42,13 @@
   function esc(s) {
     return String(s === undefined || s === null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  /* data text may carry <b>, <i> and <u>: everything else is escaped. <i> is always Latin. */
+  /* data text may carry <b>, <i> and <u>: everything else is escaped. <i> is always Latin. (A line that holds a
+     player's name comes with the name escaped already, so "Tom & Jo" read "Tom &amp; Jo" in the Inspector's
+     bubble: what was escaped twice is taken back to once. That makes text, never a tag.) */
   function rich(s) {
     return keep(esc(s).replace(/&lt;(\/?)([biu])&gt;/g, function (m, slash, tag) {
       return "<" + slash + tag + (tag === "i" && !slash ? ' lang="la"' : "") + ">";
-    }));
+    }).replace(/&amp;(amp|lt|gt|quot);/g, "&$1;"));
   }
   /* an ending such as -ae or -nt stays in one piece: a line never breaks after its hyphen */
   function keep(html) {
@@ -53,6 +56,8 @@
   }
   function txt(s) { return keep(esc(s)); }
   function plain(s) { return String(s || "").replace(/<\/?[biu]>/g, ""); }
+  /* a line as a screen reader gets it: no tags, and a name that came escaped for the page is plain text again */
+  function aloud(s) { return plain(s).replace(/&(amp|lt|gt|quot);/g, function (m, k) { return k === "amp" ? "&" : k === "lt" ? "<" : k === "gt" ? ">" : '"'; }); }
   function fill(s, map) { return String(s).replace(/\{(\w+)\}/g, function (m, k) { return map[k] !== undefined ? map[k] : m; }); }
   function icon(name, cls) { return '<svg class="' + (cls || "ic") + '" aria-hidden="true" focusable="false"><use href="#i-' + name + '"></use></svg>'; }
   function shuffle(a) {
@@ -142,7 +147,9 @@
     var p = { stars: {}, solo: {}, seen: {} }, k, s;
     if (!o || typeof o !== "object") { return p; }
     if (o.stars && typeof o.stars === "object") {
-      for (k in o.stars) { if (own(o.stars, k) && ID_RE.test(k)) { s = +o.stars[k]; if (s >= 1 && s <= 3) { p.stars[k] = Math.floor(s); } } }
+      /* (read as a number, the way the cases' logic reads it, js/cases.js; a stored object that cannot be made one
+         gave an error that stopped the page at every visit: it is no star) */
+      for (k in o.stars) { if (own(o.stars, k) && ID_RE.test(k)) { try { s = +o.stars[k]; } catch (e) { s = 0; } if (s >= 1 && s <= 3) { p.stars[k] = Math.floor(s); } } }
     }
     if (o.solo && typeof o.solo === "object") {
       for (k in o.solo) { if (own(o.solo, k) && ID_RE.test(k) && o.solo[k] === true && p.stars[k] === 3) { p.solo[k] = true; } }
@@ -155,11 +162,17 @@
   var inGrade = LP.inGrade, canPlay = LP.canPlay, monthChapter = LP.monthChapter;
   function progressOf(id) { if (!own(prog, id)) { prog[id] = { stars: {}, solo: {}, seen: {} }; } return prog[id]; }
   function listedIds() { var ids = {}; LP.list().forEach(function (p) { ids[p.id] = true; }); return ids; }
+  var storeSeen = null;   /* the text of the save as this page last read or wrote it (storeChanged) */
   function readSave() {
     var o = null;
-    try { var raw = window.localStorage.getItem(D.storageKey); if (raw) { o = JSON.parse(raw); } } catch (e) { o = null; }
+    try { var raw = window.localStorage.getItem(D.storageKey); storeSeen = raw; if (raw) { o = JSON.parse(raw); } } catch (e) { o = null; }
     return o && typeof o === "object" && !Array.isArray(o) ? o : null;
   }
+  /* (throws when the browser cannot write: a full storage) */
+  function writeSave(text) { window.localStorage.setItem(D.storageKey, text); storeSeen = text; }
+  /* true when the stored save is no longer what this page last read or wrote: another page changed it while
+     this one was frozen or hidden and heard of nothing */
+  function storeChanged() { try { return window.localStorage.getItem(D.storageKey) !== storeSeen; } catch (e) { return false; } }
   function progressIn(o) { return o && o.v === 2 && o.progress && typeof o.progress === "object" && !Array.isArray(o.progress) ? o.progress : null; }
   function starsIn(pr) { var t = 0, k; if (pr) { for (k in pr.stars) { if (own(pr.stars, k)) { t += pr.stars[k]; } } } return t; }
   /* the stars of 2.1 that nobody took yet (kept in a save of version 2), and who said they are not theirs */
@@ -167,8 +180,16 @@
   function oldIn(o) { var p = progressIn(o) && o.old && typeof o.old === "object" ? cleanProgress(o.old) : null; return p && starsIn(p) ? p : null; }
   function askedIn(o) { return o && Array.isArray(o.asked) ? o.asked.filter(function (id) { return typeof id === "string" && ID_RE.test(id); }) : []; }
   function usePiece(n) { if (typeof n === "number" && n >= 1 && n <= 24) { save.piece = Math.floor(n); } }
+  /* A save that a later version of the game wrote (v above 2) is not this page's to change. An old tab, or a
+     copy of this file that the browser kept, can meet the next format before it is replaced: it does not take
+     that save for one of 2.1, writes nothing while it is there, and the casebook says to reload (home). */
+  function newer(o) { return !!o && typeof o.v === "number" && o.v > 2; }
+  var saveNewer = false;   /* the stored save is a later version's: this page shows none of its stars and saves none */
+  var unsaved = false;     /* the last write of the save failed: the storage is full, or switched off */
+  var wiped = {};          /* player id -> true: a "Reset progress" that is not written yet */
   function loadSave() {
     var o = readSave(), pr = progressIn(o), ids = listedIds(), drop = false, k, was;
+    saveNewer = newer(o);
     if (pr) {
       for (k in pr) { if (own(pr, k)) { if (own(ids, k)) { prog[k] = cleanProgress(pr[k]); } else { drop = true; } } }
       usePiece(o.piece);
@@ -177,9 +198,9 @@
       if (was && !askOld) { migrate(was); }
       else if (was) { old = was; asked = askedIn(o); }
       else if (own(o, "old") || own(o, "asked")) { drop = true; }
-    } else if (o && o.v !== 2 && (own(o, "stars") || own(o, "solo") || own(o, "seen") || own(o, "music") || own(o, "piece"))) {
+    } else if (o && !saveNewer && o.v !== 2 && (own(o, "stars") || own(o, "solo") || own(o, "seen") || own(o, "music") || own(o, "piece"))) {
       if (askOld) { keepOld(o); } else { migrate(o); }
-    } else if (o && o.v !== 2 && typeof o.sound === "boolean") {
+    } else if (o && !saveNewer && o.v !== 2 && typeof o.sound === "boolean") {
       oldSwitch(o);
     }
     var st = LP.settings();
@@ -221,8 +242,8 @@
     asked = [];
     persist(null);
   }
-  /* A key with nothing but the sound switch in it: Sfx wrote it (it remembers its switch under this key, as in
-     2.1) before any file was saved. There is no player in it to keep. Its switch is 2.1's choice only while no
+  /* A key with nothing but the sound switch in it: an earlier Sfx wrote it (it remembered its switch under this
+     key, as in 2.1) before any file was saved. There is no player in it to keep. Its switch is 2.1's choice only while no
      game has saved the shared list yet; after that the device's switch stands. */
   function oldSwitch(o) {
     if (LP.isNew()) {
@@ -231,15 +252,15 @@
     }
     tidySave();
   }
-  /* The sound switch belongs to the site now (LatinPlayers): what Sfx writes under this key is taken out again
-     at once, so that the key holds only { v: 2, progress, piece }, and a key holding nothing but the switch
-     never looks like a save of 2.1 at the next visit. */
+  /* The sound switch belongs to the site now (LatinPlayers), and Sfx no longer writes under this key. What an
+     earlier Sfx left there is taken out, so that the key holds only { v: 2, progress, piece }, and a key
+     holding nothing but the switch never looks like a save of 2.1 at the next visit. */
   function tidySave() {
     var o = readSave();
     if (!o || !own(o, "sound")) { return; }
     try {
-      if (o.v === 2) { delete o.sound; window.localStorage.setItem(D.storageKey, JSON.stringify(o)); }
-      else if (Object.keys(o).length === 1) { window.localStorage.removeItem(D.storageKey); }
+      if (o.v === 2) { delete o.sound; writeSave(JSON.stringify(o)); }
+      else if (Object.keys(o).length === 1) { window.localStorage.removeItem(D.storageKey); storeSeen = null; }
     } catch (e) { /* ignore */ }
   }
   /* what another page has of a player's progress, added to this page's own objects: progress only grows (the
@@ -256,17 +277,28 @@
      (another tab may have played them since), or else as this page has it. "Reset progress" writes the player
      on the case as this page has it alone (fresh). The stars of 2.1 that nobody took yet stay as stored
      (another tab may have given them away since), unless this page settles them: pending { old, asked }, or
-     null once they are taken. */
+     null once they are taken.
+     What this version does not know is kept as it is stored: a field beside progress and piece, and a field of
+     a player beside stars, solo and seen (a later version may keep more; a player's go with a reset).
+     A write can fail (a full storage): the casebook says so (home), and a reset that could not be written
+     still holds on this page, so the stars it erased do not come back from the store with the next save. */
   function persist(pending, fresh) {
-    var cur = readSave(), out = { v: 2, progress: {}, piece: save.piece }, stored = progressIn(cur) || {}, ids = listedIds();
+    var cur = readSave(), out = { v: 2, progress: {}, piece: save.piece }, stored = progressIn(cur) || {}, ids = listedIds(), k;
+    saveNewer = newer(cur);
+    if (saveNewer) { return; }
+    if (fresh && player) { wiped[player.id] = true; }
     LP.list().forEach(function (p) {
-      var id = p.id;
-      if (own(stored, id)) {
-        if (!(player && player.id === id)) { prog[id] = cleanProgress(stored[id]); }
-        else if (!fresh) { addProgress(progressOf(id), cleanProgress(stored[id])); }
+      var id = p.id, was = own(stored, id) && stored[id] && typeof stored[id] === "object" ? stored[id] : null, rec = {}, x;
+      if (was) {
+        if (!(player && player.id === id)) { prog[id] = cleanProgress(was); }
+        else if (!own(wiped, id)) { addProgress(progressOf(id), cleanProgress(was)); }
       }
-      if (own(prog, id)) { out.progress[id] = prog[id]; }
+      if (!own(prog, id)) { return; }
+      if (was && !own(wiped, id)) { for (x in was) { if (own(was, x) && x !== "__proto__") { rec[x] = was[x]; } } }
+      rec.stars = prog[id].stars; rec.solo = prog[id].solo; rec.seen = prog[id].seen;
+      out.progress[id] = rec;
     });
+    if (progressIn(cur)) { for (k in cur) { if (own(cur, k) && !own(out, k) && k !== "sound" && k !== "old" && k !== "asked" && k !== "__proto__") { out[k] = cur[k]; } } }
     if (pending === undefined) {
       var was = progressIn(cur) ? oldIn(cur) : old;
       pending = was ? { old: was, asked: progressIn(cur) ? askedIn(cur) : asked } : null;
@@ -274,7 +306,7 @@
     old = pending && pending.old ? pending.old : null;
     asked = old ? pending.asked.filter(function (id) { return own(ids, id); }) : [];
     if (old) { out.old = old; out.asked = asked; }
-    try { window.localStorage.setItem(D.storageKey, JSON.stringify(out)); } catch (e) { /* ignore */ }
+    try { writeSave(JSON.stringify(out)); unsaved = false; wiped = {}; } catch (e) { unsaved = true; }
   }
   /* the progress of the players who are no longer on the list goes */
   function prune() {
@@ -364,7 +396,7 @@
   var UNITS = {};          /* chapter -> the unit as the game uses it */
   var FILE_CH = {};        /* file id -> the chapter of its unit */
   var CHARTS = [];         /* the charts of the casebook, merged by id (later chapters win) */
-  var BOOK = { units: [], locked: [], ahead: 0, failed: [], nouns: 0, verbs: 0, course: null };
+  var BOOK = { units: [], locked: [], ahead: 0, failed: [], partial: [], lost: false, short: false, nouns: 0, verbs: 0, course: null };
   function chapterInfo(n) { var c = C.chapters && C.chapters[String(n)]; return c && typeof c === "object" ? c : { title: "", short: "" }; }
   /* the units of courses.js whose chapter is first to last, in book order */
   function unitsIn(first, last) {
@@ -430,8 +462,26 @@
       f.questions = f.questions.filter(function (q) { return !(q && q.kind === "translate") || cleanTr(q); });
       if (!f.questions.length) { return false; }
     }
-    return f.questions.every(cleanQuestion) &&
-      f.briefing.every(function (b) { return b && typeof b.say === "string"; });
+    if (!f.questions.every(cleanQuestion) || !f.briefing.every(function (b) { return b && typeof b.say === "string"; })) { return false; }
+    /* What the screens read without asking, so that a file written by hand with another shape is set aside when it
+       is loaded, in place of stopping a round half way (cleanQuestion: an answer card has its key and its name,
+       the words of a sentence are a list of words). A training case has its sentence, its suspects, its closing
+       line and steps of the four kinds the game plays; the entries of a recap are a list. One that is not whole
+       is left out alone: the file plays without it. (tools/check.js holds the files to the same rules before
+       they are published.) */
+    var wordList = function (W) { return Array.isArray(W) && W.every(function (w) { return !!w && typeof w === "object" && typeof w.w === "string"; }); };
+    var card = function (o) { return !!o && typeof o === "object" && typeof o.k === "string" && typeof o.label === "string"; };
+    var t = f.training, r = f.recap;
+    if (t !== undefined && !(!!t && typeof t === "object" && typeof t.id === "string" && !!t.id && wordList(t.words) && t.words.length > 0 &&
+        Array.isArray(t.suspects) && t.suspects.length >= 2 && t.suspects.every(card) &&
+        !!t.outro && typeof t.outro.say === "string" && Array.isArray(t.steps) && t.steps.length > 0 &&
+        t.steps.every(function (s) {
+          return !!s && typeof s === "object" && ["say", "tap", "pick", "answer"].indexOf(s.kind) >= 0 && typeof s.say === "string" &&
+            (s.kind !== "tap" || typeof s.target === "number") && (s.kind !== "answer" || typeof s.answer === "string") &&
+            (s.kind !== "pick" || (Array.isArray(s.choices) && s.choices.length >= 2 && s.choices.every(function (c) { return !!c && typeof c.label === "string"; })));
+        }))) { delete f.training; }
+    if (r !== undefined && !(!!r && typeof r === "object" && (r.items === undefined || (Array.isArray(r.items) && r.items.every(function (it) { return !!it && typeof it === "object"; }))))) { delete f.recap; }
+    return true;
   }
   function cleanMethod(m) { return Array.isArray(m) && m.length && m.every(function (x) { return x && typeof x.title === "string" && typeof x.text === "string"; }) ? m : null; }
   /* (2.5) Add-ons: more case files for a chapter whose unit is already written, in a file of their own
@@ -512,7 +562,9 @@
   /* the unit of a chapter as the game uses it (null: its data is missing or cannot be read) */
   function unitOf(entry) {
     var ch = +entry.chapter;
-    if (UNITS[ch]) { return UNITS[ch]; }
+    /* (a unit that was built without one of its add-ons, because the file did not come, is built anew: the file
+       is asked for again when a casebook opens, see loadScript) */
+    if (UNITS[ch] && !UNITS[ch].partial) { return UNITS[ch]; }
     var u = null, k;
     if (ch === 2 && !entry.src) {
       u = { chapter: 2, grade: +entry.grade, title: chapterInfo(2).short || "", jobs: {}, method: D.method, charts: [chartOfDeclension()], wordList: D.wordList, files: D.files.slice(), builtIn: true };
@@ -529,41 +581,66 @@
     u.methods = {};
     mergeMore(u);
     if (!u.files.length) { return null; }
+    u.partial = lostOf(moreSrc(entry));
     UNITS[ch] = u;
     return u;
   }
-  /* unit files are loaded by script tags (that works from file:// as well); a file that fails is not asked for
-     again until the page is loaded anew */
-  var unitLoad = {};   /* src -> { state: "loading" | "done", waiting: [callbacks] } */
+  /* Unit files are loaded by script tags (that works from file:// as well). A file that does not come is asked
+     for once more, at once (one lost request is common on a school network; the second request is made before
+     the first one's failure is over, so the page's load event still waits for every file, as it always did;
+     from disk a file that is missing stays missing, so there is no second request there); if that fails too,
+     or nothing at all has come for 20 seconds, the file is marked failed: the casebook opens without it and
+     says so (home), and the file is asked for again the next time a casebook opens. While files keep coming, a slow line is not
+     a failure: each file that arrives gives the others their 20 seconds again (90 seconds at most). A file that
+     comes after it was given up is in from then on. A second tag for the same file is harmless: a file of data
+     only sets its own entry again. */
+  var unitLoad = {};   /* src -> { state: "loading" | "done" | "failed", waiting: [callbacks] } */
+  var loadTries = /^file:/i.test(String(location.protocol)) ? 1 : 2;
+  var loadSeen = 0;    /* when a file last came */
+  /* an error in a callback of the loader is not hidden: it is thrown again when the others have run */
+  function throwLater(e) { setTimeout(function () { throw e; }, 0); }
   function loadScript(src, cb) {
     var st = unitLoad[src];
     if (st && st.state === "done") { cb(); return; }
-    if (st) { st.waiting.push(cb); return; }
+    if (st && st.state === "loading") { st.waiting.push(cb); return; }
     st = unitLoad[src] = { state: "loading", waiting: [cb] };
-    var s = document.createElement("script"), safety = 0;
-    function end() {
-      if (st.state === "done") { return; }
-      st.state = "done";
+    var safety = 0, tries = 0, t0 = now();
+    function end(ok) {
+      if (ok) { loadSeen = now(); }
+      if (st.state !== "loading") { if (ok) { st.state = "done"; } return; }
+      st.state = ok ? "done" : "failed";
       clearTimeout(safety);
       var list = st.waiting;
       st.waiting = [];
-      list.forEach(function (f) { try { f(); } catch (e) { /* ignore */ } });
+      list.forEach(function (f) { try { f(); } catch (e) { throwLater(e); } });
     }
-    s.onload = end;
-    s.onerror = end;
-    safety = setTimeout(end, 20000);
-    s.src = src;
-    document.head.appendChild(s);
+    function ask() {
+      var s = document.createElement("script");
+      tries++;
+      s.onload = function () { end(true); };
+      s.onerror = function () { if (st.state === "loading" && tries < loadTries) { ask(); } else { end(false); } };
+      s.src = src;
+      document.head.appendChild(s);
+    }
+    function tick() {
+      var quiet = now() - Math.max(loadSeen, t0);
+      if (quiet < 20000 && now() - t0 < 90000) { safety = setTimeout(tick, Math.max(250, 20000 - quiet)); } else { end(false); }
+    }
+    safety = setTimeout(tick, 20000);
+    ask();
   }
+  /* true when one of these files was asked for and did not come */
+  function lostOf(list) { return list.some(function (src) { return own(unitLoad, src) && unitLoad[src].state === "failed"; }); }
   /* (an entry's add-ons, more: ["js/units/ch03b.js"], load with its unit; chapter 2 has add-ons and no src) */
+  function moreSrc(e) { return arr(e.more).filter(function (m) { return typeof m === "string" && /^js\/units\/[A-Za-z0-9_-]+\.js$/.test(m); }); }
   function loadUnits(entries, done) {
     var waiting = 1;
     function one() { waiting--; if (waiting === 0) { done(); } }
     entries.forEach(function (e) {
-      if (UNITS[+e.chapter]) { return; }
+      var u = UNITS[+e.chapter];
+      if (u && !u.partial) { return; }
       var list = e.src && !(window.CD_UNITS && own(window.CD_UNITS, String(e.chapter))) ? [String(e.src)] : [];
-      arr(e.more).forEach(function (m) { if (typeof m === "string" && /^js\/units\/[A-Za-z0-9_-]+\.js$/.test(m)) { list.push(m); } });
-      list.forEach(function (src) { waiting++; loadScript(src, one); });
+      list.concat(moreSrc(e)).forEach(function (src) { waiting++; loadScript(src, one); });
     });
     one();
   }
@@ -616,14 +693,11 @@
     var vd = window.CD_VERB_DRILL;
     return vd && window.CD_VERBS && typeof vd.file === "function" && typeof vd.draw === "function" ? vd : null;
   }
+  var DRILL_SRC = ["js/nouns.js", "js/noundrill.js", "js/verbs.js", "js/verbdrill.js", "js/charts-cd.js"];
   function loadDrill(done) {
-    var waiting = 5;
+    var waiting = DRILL_SRC.length;
     function one() { waiting--; if (waiting === 0) { done(); } }
-    loadScript("js/nouns.js", one);
-    loadScript("js/noundrill.js", one);
-    loadScript("js/verbs.js", one);
-    loadScript("js/verbdrill.js", one);
-    loadScript("js/charts-cd.js", one);
+    DRILL_SRC.forEach(function (src) { loadScript(src, one); });
   }
   /* (2.6) A question of a file is whole: an id, two answers or more, the answer's key; and where it has a chart
      as its evidence (the one-gap chart of the verb drill), a chart the game can draw: six rows, each with its
@@ -650,7 +724,12 @@
   }
   function cleanQuestion(q) {
     if (q && q.kind === "translate") { return cleanTr(q); }
-    return !!q && typeof q.id === "string" && Array.isArray(q.options) && q.options.length >= 2 && typeof q.answer === "string" && (q.chart === undefined || cleanChart(q.chart, q));
+    /* (every answer card has its key and its name, and one of them is the answer; the words are a list of words) */
+    return !!q && typeof q.id === "string" && Array.isArray(q.options) && q.options.length >= 2 && typeof q.answer === "string" &&
+      q.options.every(function (o) { return !!o && typeof o === "object" && typeof o.k === "string" && typeof o.label === "string"; }) &&
+      q.options.some(function (o) { return o.k === q.answer; }) &&
+      (q.words === undefined || (Array.isArray(q.words) && q.words.every(function (w) { return !!w && typeof w === "object" && typeof w.w === "string"; }))) &&
+      (q.chart === undefined || cleanChart(q.chart, q));
   }
   /* ------------------------------------------------------- (2.8) the tile questions
      "Say It in English" (Latin to English) and "Say It in Latin" (to: "la", English to Latin): a 'sentence' question
@@ -979,7 +1058,7 @@
   /* the casebook of the player on the case: its files, its jobs, its charts, its Notebook */
   function useCasebook(units, plan, failed, nouns, p) {
     var ids = {};
-    BOOK = { units: units, locked: plan.locked, ahead: plan.ahead, failed: failed, nouns: nouns || 0, verbs: plan.verbs || 0, course: plan.course || null };
+    BOOK = { units: units, locked: plan.locked, ahead: plan.ahead, failed: failed, partial: [], lost: false, short: false, nouns: nouns || 0, verbs: plan.verbs || 0, course: plan.course || null };
     FILES = []; FILE_CH = {}; JOBS = {};
     /* (2.13) a casebook opened anew has its class's chapter open and the others folded */
     FOLD = null;
@@ -1006,29 +1085,46 @@
     var A = C.art, list = A && typeof A === "object" && own(A, String(g)) && Array.isArray(A[String(g)]) ? A[String(g)] : ["js/rogues-g" + Math.floor(+g) + ".js"];
     return list.map(String).filter(function (src, i, all) { return /^js\/rogues-[A-Za-z0-9_-]+\.js$/.test(src) && all.indexOf(src) === i; });
   }
-  function loadCaseArt(g, done) {
-    var V = C.villains, src = window.CaseLogic && V && own(V, String(g)) ? String(V[String(g)]) : "", art = artOf(g), waiting = art.length + 2;
-    if (!/^js\/[A-Za-z0-9\/_-]+\.js$/.test(src)) { done(); return; }
-    function one() { waiting--; if (!waiting) { done(); } }
-    loadScript(src, one);
-    loadScript("js/rogues.js", one);
-    art.forEach(function (a) { loadScript(a, one); });
+  /* (the files asked for, for the casebook's notice when one did not come) */
+  function caseArtSrc(g) {
+    var V = C.villains, src = window.CaseLogic && V && own(V, String(g)) ? String(V[String(g)]) : "";
+    return /^js\/[A-Za-z0-9\/_-]+\.js$/.test(src) ? [src, "js/rogues.js"].concat(artOf(g)) : [];
   }
+  function loadCaseArt(g, done) {
+    var list = caseArtSrc(g), waiting = list.length;
+    if (!waiting) { done(); return; }
+    function one() { waiting--; if (!waiting) { done(); } }
+    list.forEach(function (src) { loadScript(src, one); });
+  }
+  /* The casebook is built when its files are in. Whatever happens while it is built, done() is called: an
+     error there (files and engine that do not fit each other, a fault in the game) is thrown again for the
+     console, and the casebook opens empty, with the line that its chapters could not be opened, in place of a
+     page that waits for ever. */
   function openCasebook(p, done) {
-    var plan = casebookPlan(p), waiting = 3;
+    var plan = casebookPlan(p), waiting = 3, grade = plan.course ? plan.course.grade : p.grade;
     function ready() {
       waiting--;
       if (waiting) { return; }
       var units = [], failed = [];
-      plan = planOwn(plan, p);
-      plan.open.forEach(function (e) { var u = unitOf(e); if (u) { units.push(u); } else { failed.push(+e.chapter); } });
-      var nouns = addDrill(units, plan, failed, p);
-      useCasebook(units, plan, failed, nouns, p);
+      try {
+        plan = planOwn(plan, p);
+        plan.open.forEach(function (e) { var u = unitOf(e); if (u) { units.push(u); } else { failed.push(+e.chapter); } });
+        var nouns = addDrill(units, plan, failed, p);
+        useCasebook(units, plan, failed, nouns, p);
+        BOOK.partial = units.filter(function (u) { return !!u.partial; }).map(function (u) { return u.chapter; });
+        BOOK.lost = lostOf(DRILL_SRC.concat(caseArtSrc(grade)));
+        /* (short: case files are missing, a chapter's add-on or a drill; a picture file that did not come costs no file) */
+        BOOK.short = BOOK.partial.length > 0 || lostOf(DRILL_SRC);
+      } catch (e) {
+        throwLater(e);
+        try { useCasebook([], { open: [], locked: arr(plan.locked), ahead: 0, course: plan.course || null }, arr(plan.open).map(function (x) { return +x.chapter; }), 0, p); }
+        catch (e2) { throwLater(e2); }
+      }
       done();
     }
     loadUnits(plan.open, ready);
     loadDrill(ready);
-    loadCaseArt(plan.course ? plan.course.grade : p.grade, ready);
+    loadCaseArt(grade, ready);
   }
 
 
@@ -1356,7 +1452,7 @@
     if (lowOn) { fitInspector(); }
     if (box === bText) { wordsMore(true); }
     var segs = [], spoken = [];
-    parts.forEach(function (p) { if (p && p.html && p.type !== false) { spoken.push(plain(p.html)); } });
+    parts.forEach(function (p) { if (p && p.html && p.type !== false) { spoken.push(aloud(p.html)); } });
     if (spoken.length && opts.live !== false) { announce(spoken.join(" ")); }
     var instant = opts.instant || reduced() || !window.requestAnimationFrame;
     if (!instant) {
@@ -3272,7 +3368,8 @@
   }
   /* to: "gallery" opens it at the Rogues' Gallery (the card on the casebook, the end of an arrest) */
   function openNotebook(to) {
-    if (nbOpen || cfOpen || !player || nbBtn.hidden) { return; }
+    /* (not while a casebook's files are on their way: the Notebook is built from them) */
+    if (nbOpen || cfOpen || !player || nbBtn.hidden || busy) { return; }
     audioClose(false);
     whyClose(false);
     stepClose(false);
@@ -3542,6 +3639,9 @@
   function upOffer() {
     var gi = player && typeof LP.gradeInfo === "function" ? LP.gradeInfo(player.grade) : null;
     if (!gi || player.chapter !== +gi.last || !FILES.length || BOOK.failed.length) { return null; }
+    /* (nor while files of this casebook did not come, a chapter's add-on or a drill: what is here may all be
+       solved while a file that is missing is not) */
+    if (BOOK.short) { return null; }
     if (!FILES.every(function (f) { return (save.stars[f.id] || 0) >= 2; })) { return null; }
     var ng = typeof LP.nextGrade === "function" ? LP.nextGrade(player) : null;
     return { next: ng && canPlay(+ng.grade) && +ng.first >= 1 ? ng : null, course: BOOK.course && BOOK.course.course ? BOOK.course.course : String(gi.course || "") };
@@ -3609,6 +3709,7 @@
   /* (2.4) chapters after the player's in the book: on its last one, 40, there are none, and the line under the rank
      does not send the player on to "the chapters to come" */
   function chaptersToCome() { return !player || typeof LP.courseOf !== "function" || !!LP.courseOf(+player.chapter + 1); }
+  function chapterList(list) { return (list.length > 1 ? "chapters " : "chapter ") + list.slice(0, -1).join(", ") + (list.length > 1 ? " and " : "") + list[list.length - 1]; }
   function home() {
     if (!player) { choosePlayers(); return; }
     /* (the grade or the chapter changed in another tab: the casebook opens again first) */
@@ -3655,9 +3756,19 @@
       'Change<span class="sr"> your chapter</span>' + (atHome ? "</a>" : "</button>") + "</p></div>";
     /* (2.22) the chapters as a list: "chapters 18, 19 and 20" (with chapter 19's unit an 8th grader's casebook can miss
        three; joined with " and " alone it read "chapters 18 and 19 and 20"); two stay "chapters 1 and 3", one "chapter 3" */
-    if (BOOK.failed.length) {
-      h += '<p class="cb-fail" role="status">The case files of ' + (BOOK.failed.length > 1 ? "chapters " : "chapter ") + BOOK.failed.slice(0, -1).join(", ") + (BOOK.failed.length > 1 ? " and " : "") + BOOK.failed[BOOK.failed.length - 1] + " could not be opened. Reload the page to try again.</p>";
-    }
+    /* A chapter whose unit did not come has no files here; one that lacks an add-on has some of its files; and
+       where only a drill, a chart file or the rogues' pictures did not come, the line names no chapter. One
+       paragraph, with the way out said once. */
+    var gone = [];
+    if (BOOK.failed.length) { gone.push("The case files of " + chapterList(BOOK.failed) + " could not be opened."); }
+    if (BOOK.partial.length) { gone.push("Some case files of " + chapterList(BOOK.partial) + " could not be opened."); }
+    if (!gone.length && BOOK.lost) { gone.push("Some parts of this casebook could not be opened."); }
+    /* (courses.js did not come: this page knows one grade and one chapter, whatever the player's own are) */
+    if (C.fallback) { gone.push("The list of chapters could not be opened."); }
+    if (gone.length) { h += '<p class="cb-fail" role="status">' + gone.join(" ") + " Reload the page to try again.</p>"; }
+    /* (the save: a later version's, which this page cannot read; or a write that failed) */
+    if (saveNewer) { h += '<p class="cb-fail" role="status">This page is older than your saved stars, so it cannot show them. Reload the page.</p>'; }
+    else if (unsaved) { h += '<p class="cb-fail" role="status">Your stars are not being saved: this browser\u2019s storage is full or switched off.</p>'; }
     /* (2.13) The main button comes first on the casebook, under the class line: on a phone it is the first thing
        on the page, and from 900 px wide it stays at the foot of the window (game.css: .cs-stick), as on the case
        screen. */
@@ -3884,7 +3995,9 @@
   function canStore() {
     try { var k = "latinGames.probe"; window.localStorage.setItem(k, "1"); window.localStorage.removeItem(k); return true; } catch (e) { return false; }
   }
-  var atHome = onGamesSite(siteHost()) && canStore();
+  /* (and only where this page is in its folder of the site, case-detective/: served alone, as a preview of this
+     folder is, "../index.html" would be this page itself, and a first visit went round to a blank page) */
+  var atHome = onGamesSite(siteHost()) && canStore() && !!siteHome();
   function homeUrl(screen) { return HOME_PAGE + "?play=" + FOLDER + "#" + screen; }
   /* (replace, not push: the home page comes back here the same way, so a round trip leaves one entry for
      the game in the history) */
@@ -3952,15 +4065,39 @@
     app.style.visibility = "";
     syncLogo();
     busy = true;
-    var b = desk.querySelector("[data-primary]");
+    var b = desk.querySelector("[data-primary]"), opened = false;
     if (b) { b.disabled = true; }
     openCasebook(p, function () {
+      opened = true;
       busy = false;
+      desk.removeAttribute("aria-busy");
+      try { desk.inert = false; } catch (e) { /* ignore */ }
       /* (another tab chose someone else meanwhile) */
       var cur = atHome ? LP.current() : null;
       if (atHome && cur && cur.id !== p.id) { startPlayer(cur); return; }
-      if (claimFor(p)) { claim(); } else { home(); urlCase(); }
+      /* (an error on the way to the casebook is thrown again for the console, and the desk says what to do) */
+      try { if (claimFor(p)) { claim(); } else { home(); urlCase(); } }
+      catch (e2) { throwLater(e2); noCasebook(); }
+      /* (the Notebook's button is back: the sound menu's "About this piece" goes by it) */
+      syncMusic();
     });
+    if (!opened) { waitForFiles(); }
+  }
+  /* The files of a casebook are on their way: a first visit, a class that moved up, a slow line. A screen of
+     the casebook before it must not stay: its rows would open files of a casebook that is going, and a round
+     begun there would be thrown away when the new one opens. So the desk is cleared (the players' own screen
+     stays as it is, and nothing on it can be pressed). After a second the Inspector says what the wait is for. */
+  function waitForFiles() {
+    desk.setAttribute("aria-busy", "true");
+    /* (on a first visit no screen is up yet: the Notebook's button waits with the casebook) */
+    if (view === "players" || view === "setup") { nbBtn.hidden = true; try { desk.inert = true; } catch (e) { /* ignore */ } }
+    else { setView("players", el("div", "view v-wait")); setMid(""); }
+    later(function () { if (busy) { sayLine("One moment. I am opening your case files."); } }, 1000);
+  }
+  /* the casebook could not be shown at all: one line on the desk, in place of an empty page */
+  function noCasebook() {
+    var w = el("div", "view v-wait", '<p class="cb-fail" role="alert">This casebook could not be opened. Reload the page to try again.</p>');
+    try { setView("players", w); setMid(""); } catch (e) { desk.textContent = ""; desk.appendChild(w); }
   }
   /* his lines on those screens: courses.js (with the line of data.js where it has none) */
   function playerLines() {
@@ -4052,7 +4189,8 @@
   }
   function onProgress() {
     var o = readSave(), pr = progressIn(o);
-    if (!pr) { return; }
+    /* (while this page cannot write, what it has is ahead of the store: the store does not replace it) */
+    if (!pr || unsaved) { return; }
     LP.list().forEach(function (p) { if (!(player && player.id === p.id) && own(pr, p.id)) { prog[p.id] = cleanProgress(pr[p.id]); } });
     if (player && view !== "claim" && own(pr, player.id)) {
       var had = progKey(progressOf(player.id));
@@ -4431,7 +4569,9 @@
     /* (cards only while he talks: the short form of a briefing heard before is the recap alone, as ever) */
     var cards = B.talk && file.briefing.some(function (ln) { return ln.show === "chart" || !!ln.lesson; });
     var v = el("div", "view v-brief" + (cards ? " has-cards" : ""));
-    var inCh = inC ? bc.files.filter(function (id) { return !!fileById(id); }).length : FILES.filter(function (f) { return fileChapter(f) === fileChapter(file); }).length, chartId = "";
+    /* (the number of a file is its place in its chapter, so the count beside it is the chapter's too: a file of a
+       chapter's second case read "File 5 of 4" while the count was its case's) */
+    var inCh = FILES.filter(function (f) { return fileChapter(f) === fileChapter(file); }).length, chartId = "";
     file.briefing.forEach(function (ln) { if (!chartId && ln.show === "chart" && typeof ln.chart === "string") { chartId = ln.chart; } });
     v.innerHTML = '<header class="bf-cover"><span class="f-tab">' + esc(fileName(file, true)) + " of " + inCh + '</span><h1 class="bf-title">' + txt(file.title) + '</h1><p class="bf-blurb">' + txt(file.blurb) + "</p>" +
       '<p class="bf-meta">' + (stamp ? '<span class="bf-stamp' + (s >= 2 ? "" : " still") + '">' + esc(stamp) + "</span>" : "<span>" + file.questions.length + " questions</span>") + starsHtml(s) + "</p></header>" +
@@ -7394,7 +7534,7 @@
       bName.className = "b-name" + (who === "inspector" ? "" : " who-" + who);
       tagFit();
       say([{ html: l.html }], { dots: told.length > 1 ? [i, told.length] : null, live: false, quiet: who !== "inspector" });
-      announce((who === "inspector" ? "" : (l.tag || "") + ": ") + plain(l.html));
+      announce((who === "inspector" ? "" : (l.tag || "") + ": ") + aloud(l.html));
       bNext.hidden = i >= told.length - 1;
     }
     seq = { next: function () { if (i < told.length - 1) { i++; show(); } } };
@@ -7537,7 +7677,7 @@
   }
   /* for a screen reader, the lamp that has just lit comes first: "Lamp 3 is lit. Evidence: ..." */
   function caseAnnounce(K, parts) {
-    var t = parts.map(function (p) { return plain(p.html); }).join(" ");
+    var t = parts.map(function (p) { return aloud(p.html); }).join(" ");
     if (K && K.lit && K.alt && LC.a11y && LC.a11y.lampLit) { t = fill(LC.a11y.lampLit, { n: K.st.lit, what: K.alt }) + " " + t; }
     announce(t);
   }
@@ -7588,7 +7728,9 @@
     "music-next": nextPiece,
     /* (2.13) the sound button opens its menu and closes it; the menu's "About this piece" */
     audio: function () { if (audioOn) { audioClose(false); } else { audioOpen(); } },
-    "music-about": function () { audioClose(false); openNotebook("music"); },
+    /* (the menu gives the focus back to its button before the Notebook opens, so that the Notebook, when it
+       closes, has a button on show to give it back to) */
+    "music-about": function () { audioClose(true); openNotebook("music"); },
     /* (2.14.2) the (i) of the case note, and the Close of its note */
     why: function () { if (view === "play") { whyToggle(); } },
     "why-close": function () { whyClose(true, true); },
@@ -7956,7 +8098,7 @@
   }
   ["pointerdown", "keydown", "wheel", "touchstart", "scroll"].forEach(function (t) { document.addEventListener(t, onInput, { capture: true, passive: true }); });
   document.addEventListener("visibilitychange", function () {
-    if (document.hidden) { violinOff(); clearTimeout(idle.t); idle.t = 0; } else { idleArm(); }
+    if (document.hidden) { violinOff(); clearTimeout(idle.t); idle.t = 0; } else { idleArm(); if (storeChanged()) { onProgress(); } }
   });
 
   /* ------------------------------------------------- test contract (SPEC 7.3) */
@@ -8072,7 +8214,10 @@
   else if (atHome) { app.style.visibility = "hidden"; toHomePage("players"); }
   else { ui.players(); }
   /* (a page brought back from the browser's cache: the choice may have changed meanwhile) */
-  window.addEventListener("pageshow", function (e) { if (e.persisted && atHome) { app.style.visibility = ""; onPlayers({ remote: true }); } });
+  /* (a page that comes back from the browser's back-forward cache was frozen and heard of no change made
+     meanwhile: where the save was changed it reads the progress again, so that its next save does not undo a
+     reset or drop a star of another page; the same when a hidden page is shown again, below) */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { if (storeChanged()) { onProgress(); } if (atHome) { app.style.visibility = ""; onPlayers({ remote: true }); } } });
   /* Both fonts come in two files (plain letters, and the letters with a long mark). All four are asked
      for now, so that no line changes its height in the middle of a case, and every screen fits itself
      again whenever one arrives. */
@@ -8083,4 +8228,6 @@
       if (document.fonts.ready && document.fonts.ready.then) { document.fonts.ready.then(function () { refit(); }); }
     } catch (e) { /* ignore */ }
   }
+  /* (the page's last script, started.js, says so on the desk where the game did not come this far) */
+  window.CD_STARTED = true;
 })();
