@@ -2483,9 +2483,11 @@
      name of a job in English ("Ablative of accompaniment" on the narrowest phone) is no Latin form to be
      read letter by letter: its four cards give up the air at their sides as well, and its type may go
      down to 14 px, the size the names on three cards in a row have there. And should even that fail,
-     the word is allowed to break rather than to hide its ending.
+     the word is allowed to break rather than to hide its ending. (2.26.1) Before that, one Latin word still too
+     wide for one of four cards (the pluperfect of dēmōnstrō on the smallest phone) takes a smaller type with
+     its three neighbors: 16 px, at the least 15.
      Run after the cards are built, and again when the window, the fonts or a card change. */
-  var LAB_MIN = 17, LAB_LOW = 14;
+  var LAB_MIN = 17, LAB_LOW = 14, LAT_LOW = 15;
   /* the part of a card's text that is on the screen: of a job's two names, the one that shows (buildAnswers) */
   function labShown(lab) {
     var a = lab.querySelector(".ol-a");
@@ -2584,6 +2586,20 @@
         /* (2.9) and a Latin word too long for its card at the smallest type (on the smallest phone, the
            longest forms of a verb like dēmōnstrō) gives up the air at the sides of its four cards too */
         if (box.classList.contains("latin") && box.classList.contains("n4") && labelOver(box, 0)) { box.classList.add("slim"); }
+        /* (2.26.1) and where even that is not room enough for one word (dēmōnstrāverāmus, prōnūntiāverāmus: 138 px of
+           word at 17 px, 130 px of card), the four cards of the question take a smaller type, a pixel at a time and
+           never under 15 px: a whole word in 16 px reads better than one in 17 px with its last letter on a line of
+           its own. Asked with the labels free to wrap between their words (.wrp): a card of several words (the four
+           parts of a verb) is not too wide by that measure, and wraps at its spaces as it always did (.brk, next) */
+        if (box.classList.contains("latin") && box.classList.contains("n4") && labelOver(box, 0)) {
+          box.classList.add("wrp");
+          while (fs > LAT_LOW && labelOver(box, 0)) {
+            fs--;
+            box.style.setProperty("--lab-fs", fs + "px");
+            box.classList.add("fs");
+          }
+          box.classList.remove("wrp");
+        }
         if (labelOver(box, 0)) { box.classList.add("brk"); }
       }
       /* the marks: where they are by the stylesheet, unless one would lie on a word or squeeze one; then
@@ -4345,7 +4361,10 @@
     if (rc) {
       var keep = nbRc.test;
       nbRc.test = false;
-      var hr = '<h2 class="rc-h">' + rcWords("titles", rc, "title") + "<small>" + rcEntries(rc) + "</small></h2>" + '<div class="rc-tables">' + rc.blocks.map(function (b, bi) { return rcTable(rc, b, bi); }).join("") + "</div>";
+      /* (2.26.1) the title in one piece: the heading is a row of two on this card (the title, the entries), and a
+         title with Latin words in italics (laudō and moneō: the four participles) was a piece for each run of its
+         text, the colon and all that follows on a line of their own */
+      var hr = '<h2 class="rc-h"><span>' + rcWords("titles", rc, "title") + "</span><small>" + rcEntries(rc) + "</small></h2>" + '<div class="rc-tables">' + rc.blocks.map(function (b, bi) { return rcTable(rc, b, bi); }).join("") + "</div>";
       nbRc.test = keep;
       return hr;
     }
@@ -4485,9 +4504,33 @@
     if (on) { app.style.removeProperty("--insp"); }
     fitInspector();
   }
+  /* (2.26.1) A chart of the Notebook's on a lesson's card (the drill's lesson of chapter 23: the four participles of
+     laudō and moneō, two columns of long forms) is never wider than its card: its cells close up, then the forms
+     step down in size, as in the Notebook (fitRcTables: measured the same way). Fitted from the whole size when the
+     lesson starts and at a new size of the screen; at a later beat it only gives more and takes nothing back. */
+  function fitChartCard(start) {
+    var box = B && B.chart ? B.chart.querySelector(".rc-tables") : null;
+    if (!box) { return; }
+    if (start) { box.style.removeProperty("--rc-fs"); box.classList.remove("close"); }
+    if (!box.clientWidth) { return; }
+    var ts = box.querySelectorAll("table"), i = 0, cur = parseFloat(box.style.getPropertyValue("--rc-fs")) || 0;
+    function wide() {
+      var bw = box.getBoundingClientRect().width, cw = box.clientWidth, px = cw ? bw / cw : 1;
+      for (var k = 0; k < ts.length; k++) {
+        if (bw > 1 ? ts[k].getBoundingClientRect().width - bw > px : ts[k].offsetWidth > cw + 1) { return true; }
+      }
+      return false;
+    }
+    if (wide()) { box.classList.add("close"); }
+    while (wide() && i < RC_SIZES.length) {
+      var sz = RC_SIZES[i++];
+      if (!cur || sz < cur) { box.style.setProperty("--rc-fs", sz + "px"); }
+    }
+  }
   function briefFit(start) {
     if (!B || !B.view) { return; }
     var v = B.view, n, over, h;
+    fitChartCard(!!start);
     function step(cls) {
       if (pageOver() <= 0 || v.classList.contains(cls)) { return; }
       v.classList.add(cls);
@@ -5841,6 +5884,28 @@
     if (pageOver() > 0 && v.classList.contains("q-chart") && v.classList.contains("has-clue") && !v.classList.contains("vc-fold") && foldChart(v, 1)) {
       applyReserve();
       if (!wide && pageOver() > 0) { squeezeInspector(v.lastElementChild, true); }
+    }
+    /* (2.26.1) Before the chart is left with its empty row alone, he takes his small sizes ("tr-small", until now the
+       last step below and nothing else) where that is enough to keep the row's neighbors on the screen. The game
+       showed that state already, but only by the way the page had come there: tr-small stays from the first clue,
+       where it was the last step, and keeps three rows at the second clue; after a turn of the phone and back, or
+       the browser's bar going and coming, it was gone, and the chart folded to one row before it was tried (the
+       same question at the same size with three rows or with one). Where his small sizes are not enough,
+       everything is put back as it was, and the chart folds on in the order it always had. */
+    if (pageOver() > 0 && v.classList.contains("q-chart") && v.classList.contains("has-clue") && v.classList.contains("vc-fold") && !v.classList.contains("vc-fold2") && !wide && !lowLayout() && !app.classList.contains("tr-small")) {
+      var css0 = app.style.cssText, min0 = stage.style.minHeight;
+      app.classList.add("tr-small");
+      app.style.removeProperty("--insp");
+      fitInspector();
+      tagFit();
+      applyReserve();
+      if (pageOver() > 0) {
+        app.classList.remove("tr-small");
+        app.style.cssText = css0;
+        fitInspector();
+        tagFit();
+        stage.style.minHeight = min0;
+      }
     }
     if (pageOver() > 0 && v.classList.contains("q-chart") && v.classList.contains("has-clue") && !v.classList.contains("vc-fold2") && foldChart(v, 2)) {
       applyReserve();

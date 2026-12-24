@@ -133,6 +133,14 @@
  *             doctum, dictum); where there are only two, the verb's own present in "you (pl.)", key its cell);
  *             cell "part4". Never a verb with no true fourth part (no-4th, fut-part-4th), never laudō (file(19)'s
  *             example)
+ *   (2.26.1) From chapter 23, a verb's four participles, each in the nominative masculine singular, in two kinds:
+ *   ptc       the participle by its name: "videō, vidēre, vīdī, vīsum: which is the future active participle?" (Latin
+ *             cards: the verb's four participles, vidēns, vīsus, vīsūrus, videndus)
+ *   ptcen     its English: "videō, vidēre, vīdī, vīsum: what does vīsūrus mean?" (English cards: seeing, having been
+ *             seen, about to see, to be seen)
+ *             cell "ptc.ppa", "ptc.ppp", "ptc.fap" or "ptc.fpp" (present active, perfect passive, future active, future
+ *             passive), which is its card's key too. For a verb with a true fourth part that takes an object (ptcOK):
+ *             never a verb with no passive participle (veniō, maneō, currō), never laudō (file(23)'s example)
  * New in a round (about half of it): chapter 1 every question; chapter 4 its verbs sum and iuvō; from chapter 5 the
  * cells first taught in the chapter (chapter 5 the imperfect and future; chapter 6 sum's imperfect and future and
  * every form of possum). (2.9) Chapter 7 teaches a new verb and no new form: its verb audeō is new, in three questions
@@ -160,7 +168,10 @@
  * of the rounds, of the second (iubeō or prohibeō as often as the others together), so that iubētur (the present) and
  * mittētur (the future) stand in one round; FRESH_VERB_ONLY of ten on its seven verbs, a passive question on iubeō,
  * relinquō or tangō counted, at most two on one of them; one of the kind fourth; the rest chart, synopsis, third, entry
- * and en.
+ * and en. (2.26.1) Chapter 23: PASS_ROUND_23 (three) of ten on the passive, one of each kind, the third of them in half
+ * of the rounds on the verb of the second conjugation; two on the participles, one of each kind, on two verbs no other
+ * question of the round asks and on two different participles; FRESH_VERB_ONLY of ten on its nine verbs; the rest
+ * chart, synopsis, third, fourth and en (the kind entry leaves the round of ten).
  * The cards of a question are the right one and only real forms of the same verb (or their English) that a file
  * of that chapter may ask. Option keys: every card's key is the cell it stands for ("impf.3p"; for the versions
  * kind the cell and the version, "pres.3s/ing"), a Latin card's label is the form (latin: true). A key is never
@@ -184,13 +195,15 @@
  *   verbs(chapterMax)               the drilled verbs of chapters 1 to chapterMax, in book order
  *   cells(verb, chapter)            the cells a file of that chapter may ask of the verb (book order)
  *   passCells(verb, chapter)        (2.21) the passive cells a file of that chapter may ask of the verb (from 18)
+ *   ptcCells(verb, chapter)         (2.26.1) the participle cells a file of that chapter may ask of the verb (from 23)
+ *   participle(verb, cell)          (2.26.1) { f, en } a participle of the verb and its English, or null
  *   form(verb, cell)                { f, stem, sign, end, ... } the form and its parts, or null
  *   english(verb, cell)             the English of a cell, every version: "they praise, are praising, do praise"
  *   versions(verb, cell)            the English versions one by one, with the pronoun
  *   question(verb, kind, cell, chapter)  one Question, or null
  *   draw(chapter, count, rng)       count (default 10) questions for the "Every verb" file of that chapter
  *   file(chapter, grade, n)         that file in the shape of CD_DATA.files (questions: [], verbDrill), or null;
- *                                   (2.26) from chapter 23 with notebook, the chart its third beat points at
+ *                                   (2.26) from chapter 23 with notebook, the chart its last beat points at
  *   table(verb, chapter)            every form a file of that chapter may ask, by tense, with its English
  *   groups(chapterMax)              every verb up to that chapter for a Notebook list, by chapter, latest first
  *   label(cell)                     the English name of a cell: "3rd person plural, imperfect"
@@ -246,6 +259,23 @@
   var FOURTH_FROM = 19;
   var FOURTH_KEY = "part4";
   var FOURTH_EXAMPLE = "ch01-laudo";
+  /* (2.26.1) the participles, from chapter 23, in two kinds (ptc: the participle by its name, Latin cards; ptcen: its
+     English, English cards) on four cells: a verb's four participles, each in the nominative masculine singular. They
+     are made by rule from the verb's entry, as the book makes them: on the present stem (the infinitive less its last
+     three letters) -āns, -ēns, -iēns and -andus, -endus, -iendus; on the fourth part less -um, -us and -ūrus. The four
+     cells stay OUT of every list an older kind reads (TENSES, ALL_CELLS, PASS_CELLS): only the two kinds ask them */
+  var PTC_FROM = 23;
+  var PTC_CELLS = ["ptc.ppa", "ptc.ppp", "ptc.fap", "ptc.fpp"];
+  var PTC_NAME = { "ptc.ppa": "present active", "ptc.ppp": "perfect passive", "ptc.fap": "future active", "ptc.fpp": "future passive" };
+  /* the example of file(23)'s lesson is never asked (a lesson's example is never a question's answer) */
+  var PTC_EXAMPLE = "ch01-laudo";
+  /* the verbs the two kinds leave out though their fourth part ends in -um. Thirteen take no object, so they have no
+     passive participle: veniō, currō, maneō, remaneō, stō, vīvō, discēdō, errō, cēnō, labōrō, nāvigō, fluō, revertō.
+     And five whose four cards would not read well or would not be sure: habeō ("having" beside "having been had"),
+     cōgitō ("having been thought"), tolerō ("borne" reads like "born"), iuvō (its future active participle is
+     iuvātūrus, not made on iūtum) and alō (altus is the class's word for "high") */
+  var PTC_OUT = ["ch10-venio", "ch14-curro", "ch05-maneo", "ch05-remaneo", "ch13-sto", "ch10-vivo", "ch20-discedo", "ch01-erro", "ch05-ceno", "ch21-laboro", "ch17-navigo", "ch18-fluo", "ch23-reverto",
+    "ch03-habeo", "ch01-cogito", "ch06-tolero", "ch04-iuvo", "ch13-alo"];
   /* (2.22) the look-alike fourth parts of each verb, in the order its cards take them (the first three; D12: at least two
      real fourth parts of other verbs of the pool that look like it, never a made-up form). T8's groups: ductum, doctum,
      dictum; missum, āmissum, commissum, admissum; āctum, captum, factum, iactum; lēctum, dīlēctum, neglēctum,
@@ -1586,7 +1616,8 @@
   /* ------------------------------------------------------------ questions */
   /* (2.15) third, entry and synopsis: from chapter 12. (2.21) voice: from chapter 18, the passive's own turn */
   /* (2.22) fourth: from chapter 19, the fourth part (FOURTH_FROM) */
-  var KINDS = ["en", "name", "tense", "number", "versions", "mood", "chart", "third", "entry", "synopsis", "voice", "fourth"];
+  /* (2.26.1) ptc and ptcen: from chapter 23, the participles (PTC_FROM) */
+  var KINDS = ["en", "name", "tense", "number", "versions", "mood", "chart", "third", "entry", "synopsis", "voice", "fourth", "ptc", "ptcen"];
   function idOf(v, kind, cell) { return "v-" + v.id + "-" + kind + "-" + cell; }
   /* a small stable number from a text: the versions kind turns it into the version the prompt gives */
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) % 1000003; } return h; }
@@ -1790,6 +1821,8 @@
     if (!v || !C || !has(KINDS, kind) || !drilled(v)) { return null; }
     /* (2.22) the kind fourth: from chapter 19, on its own key only (no cell of the active or the passive) */
     if (kind === "fourth") { return C >= FOURTH_FROM && cell === FOURTH_KEY && fourthOK(v) && has(drillable(C), v) ? fourthQuestion(v, C) : null; }
+    /* (2.26.1) the kinds ptc and ptcen: from chapter 23, on the four participle cells only */
+    if (kind === "ptc" || kind === "ptcen") { return ptcCells(v, C).indexOf(cell) >= 0 ? ptcQuestion(v, kind, cell, C) : null; }
     /* (2.21) a passive cell, or the kind voice: the passive's own questions; no older kind takes a passive cell */
     if (kind === "voice" || String(cell).split(">").some(function (c) { return has(PASS_CELLS, c); })) { return passQuestion(v, kind, cell, C); }
     var inScope = cells(v, C);
@@ -2151,6 +2184,99 @@
     }
     return FOURTH_SHOWS[key].slice();
   }
+  /* ------------------------------------------------------------ (2.26.1) the participles */
+  /* does the verb have the four participles by rule? Active, of one of the five families, with a TRUE fourth part in
+     -um (never "no-4th"; never a future participle as its fourth part, "fut-part-4th": valeō, fugiō, cadō, careō) */
+  function ptcMade(v) {
+    var p4 = v && v.parts && v.parts[3];
+    return !!v && v.voice === "active" && v.parts.length === 4 && typeof p4 === "string" && ends(p4, "um") && !ends(p4, "ūrum") && p4.indexOf(" ") < 0 &&
+      !special(v, "no-4th") && !special(v, "fut-part-4th") && has(["1", "2", "3", "3-io", "4"], v.conj) && /(?:[āa]re|[ēe]re|īre)$/.test(v.parts[1]);
+  }
+  /* a verb the kinds ptc and ptcen ask: drilled, with the four participles, in neither list above (PTC_OUT,
+     PTC_EXAMPLE). Not the passive's takers (passCells): videō, dīcō, faciō, scrībō and vincō have their participles,
+     though the drill never asks their passive */
+  function ptcOK(v) { return ptcMade(v) && drilled(v) && !has(PTC_OUT, v.id) && v.id !== PTC_EXAMPLE; }
+  /* the participle cells a file of chapter C may ask of the verb: all four from chapter 23, or none */
+  function ptcCells(verb, chapter) {
+    var v = verbOf(verb), C = askChapter(chapter);
+    return v && C >= PTC_FROM && ptcOK(v) && has(drillable(C), v) ? PTC_CELLS.slice() : [];
+  }
+  /* a participle by rule: laud-āns, mon-ēns, ag-ēns, aud-iēns, cap-iēns; laud-andus, mon-endus, ag-endus, aud-iendus,
+     cap-iendus (the vowel before -nd- is short); laudāt-us and laudāt-ūrus on the fourth part less -um */
+  function ptcForm(v, cell) {
+    var b = v.parts[1].slice(0, -3), s4 = v.parts[3].slice(0, -2), i = v.conj === "4" || v.conj === "3-io" ? "i" : "";
+    if (cell === "ptc.ppa") { return b + (v.conj === "1" ? "āns" : i + "ēns"); }
+    if (cell === "ptc.fpp") { return b + (v.conj === "1" ? "andus" : i + "endus"); }
+    if (cell === "ptc.ppp") { return s4 + "us"; }
+    if (cell === "ptc.fap") { return s4 + "ūrus"; }
+    return null;
+  }
+  /* its English, one wording a card: "praising", "having been praised", "about to praise", "to be praised", from the
+     table's en.ing, en.pp and en.v (never "must be praised": that is chapter 24's) */
+  function ptcEnglish(v, cell) {
+    if (cell === "ptc.ppa") { return v.en.ing; }
+    if (cell === "ptc.ppp") { return "having been " + v.en.pp; }
+    if (cell === "ptc.fap") { return "about to " + v.en.v; }
+    if (cell === "ptc.fpp") { return "to be " + v.en.pp; }
+    return "";
+  }
+  function participle(verb, cell) {
+    var v = verbOf(verb);
+    return v && ptcMade(v) && has(PTC_CELLS, cell) ? { f: ptcForm(v, cell), en: ptcEnglish(v, cell) } : null;
+  }
+  /* how each participle is told, in the same words in a card's note ("The future active has -ūr-.") and in a clue
+     ("The future active participle has -ūr-") */
+  var PTC_MARK = { "ptc.ppa": "ends in " + end("ns"), "ptc.ppp": "is the fourth part with " + end("us"), "ptc.fap": "has " + sign("ūr"), "ptc.fpp": "has " + sign("nd") };
+  /* the two made on one part: the present stem's (-ns, -ndus) and the fourth part's (-us, -ūrus) */
+  var PTC_MATE = { "ptc.ppa": "ptc.fpp", "ptc.fpp": "ptc.ppa", "ptc.ppp": "ptc.fap", "ptc.fap": "ptc.ppp" };
+  /* the two kinds. ptc: "videō, vidēre, vīdī, vīsum: which is the future active participle?", four Latin cards, the
+     verb's four participles. ptcen: "videō, vidēre, vīdī, vīsum: what does vīsūrus mean?", four English cards, the four
+     participles' English. A card's key is its cell. The why says how the participle is made (its mark, the part it
+     stands on) and its English; a why-not names the card's participle and the mark of the one asked. The two clues rule
+     out the two cards made on the OTHER part, so the last choice is between the two of one part: -ns or -ndus, -us or
+     -ūrus. No clue names the answer */
+  function ptcQuestion(v, kind, cell, C) {
+    var F = {}, E = {}, entry = la(v.parts.join(", ")), p4 = la(v.parts[3]);
+    PTC_CELLS.forEach(function (c) { F[c] = ptcForm(v, c); E[c] = ptcEnglish(v, c); });
+    var wrong = PTC_CELLS.filter(function (c) { return c !== cell; }), far = wrong.filter(function (c) { return c !== PTC_MATE[cell]; });
+    var form = la(F[cell]), said = q(E[cell]), pp = q(v.en.pp) + " or " + q(E["ptc.ppp"]);
+    /* the fourth conjugation and the -iō verbs keep their i before -ēns and -endus (audiēns, capiendus) */
+    var keepsI = v.conj === "4" || v.conj === "3-io" ? " It keeps the " + la("i") + " of " + la(v.parts[0]) + "." : "";
+    var o = { id: idOf(v, kind, cell), type: "choice", shuffle: true };
+    if (kind === "ptc") {
+      o.prompt = entry + ": which is the <b>" + PTC_NAME[cell] + " participle</b>?";
+      o.options = [cell].concat(wrong).map(function (c) { return { k: c, label: F[c], latin: true }; });
+      o.answer = cell;
+      o.why = cell === "ptc.ppa" ? "The <b>present active participle</b> ends in " + end("ns") + ", on the present stem: " + form + ", " + said + "." + keepsI :
+        cell === "ptc.ppp" ? "The <b>perfect passive participle</b> is the fourth part with " + end("us") + ": " + p4 + " gives " + form + ", " + pp + "." :
+        cell === "ptc.fap" ? "The <b>future active participle</b> has " + sign("ūr") + " on the fourth part’s stem: " + p4 + " gives " + form + ", " + said + "." :
+        "The <b>future passive participle</b> has " + sign("nd") + " on the present stem: " + form + ", " + said + "." + keepsI;
+      o.whyNot = {};
+      wrong.forEach(function (c) { o.whyNot[c] = la(F[c]) + " is the " + PTC_NAME[c] + " participle: " + q(E[c]) + ". The " + PTC_NAME[cell] + " " + PTC_MARK[cell] + "."; });
+      o.clues = far.map(function (c) { return { say: "The " + PTC_NAME[c] + " participle " + PTC_MARK[c] + ": " + q(E[c]) + "." + thatRulesOut(la(F[c])), eliminates: c }; });
+      return o;
+    }
+    o.prompt = entry + ": what does " + form + " mean?";
+    o.options = [cell].concat(wrong).map(function (c) { return { k: c, label: E[c] }; });
+    o.answer = cell;
+    o.why = cell === "ptc.ppa" ? form + " ends in " + end("ns") + ": the <b>present active participle</b>, " + said + "." :
+      cell === "ptc.ppp" ? form + " is the fourth part, " + p4 + ", with " + end("us") + ": the <b>perfect passive participle</b>, " + pp + "." :
+      cell === "ptc.fap" ? form + " has " + sign("ūr") + " on the stem of the fourth part, " + p4 + ": the <b>future active participle</b>, " + said + "." :
+      form + " has " + sign("nd") + " on the present stem: the <b>future passive participle</b>, " + said + ".";
+    o.whyNot = {};
+    wrong.forEach(function (c) { o.whyNot[c] = q(cap(E[c])) + " is " + la(F[c]) + ", the " + PTC_NAME[c] + " participle. But " + form + " " + PTC_MARK[cell] + "."; });
+    o.clues = far.map(function (c) {
+      return { say: "A " + PTC_NAME[c] + " participle " + PTC_MARK[c] + "; " + form + (c === "ptc.ppp" ? " is not." : " does not.") + thatRulesOut(q(E[c])), eliminates: c };
+    });
+    return o;
+  }
+  /* what a question of the two kinds shows, for the draw (a round never asks a cell another question of it shows): the
+     verb's four participles (they stand on its cards, or their English does), its entry (the prompt prints the four
+     parts, so no round asks this verb's third or fourth part beside it) and a key of the participle alone, whatever the
+     verb, so that the round's two questions are on two different participles */
+  function ptcShows(v, cell) {
+    return PTC_CELLS.map(function (c) { return v.id + ":" + c; }).concat([v.id + ":" + FOURTH_KEY, v.id + ":perf.1s", v.id + ":inf.pres", "*:" + cell]);
+  }
   /* (2.15) the kind entry: "cecidit: which verb is it from?" Entry cards (the first two parts): the right verb (key the
      cell), up to two look-alikes, then other verbs of the pool (key "<cell>/<verb>"), none of which has the form */
   /* (2.26) " (the present looks the same)" for a form that another cell of the verb has too in chapter C (twin), else "" */
@@ -2305,6 +2431,8 @@
     }
     /* (2.22) from chapter 19 the fourth part of every verb the kind fourth takes (new on a verb of the chapter) */
     if (C >= FOURTH_FROM) { drillable(C).forEach(function (v) { if (fourthOK(v)) { out.push({ v: v, kind: "fourth", cell: FOURTH_KEY }); } }); }
+    /* (2.26.1) from chapter 23 the four participles of every verb the two kinds take, in each kind (new on a verb of the chapter) */
+    if (C >= PTC_FROM) { drillable(C).forEach(function (v) { if (ptcOK(v)) { PTC_CELLS.forEach(function (c) { out.push({ v: v, kind: "ptc", cell: c }); out.push({ v: v, kind: "ptcen", cell: c }); }); } }); }
     out.forEach(function (x) { x.id = idOf(x.v, x.kind, x.cell); x.fresh = isNew(x.v, x.cell, x.kind, C); });
     return out;
   }
@@ -2320,6 +2448,10 @@
       /* (2.24) from chapter 21 one of the kind fourth: a round of ten keeps six beside the passive's four, chart,
          synopsis, third, fourth, entry, en */
       if (C >= PASS_FROM_OF["3"]) { b12 = ["chart", "synopsis", "third", "fourth", "entry", "en", "name", "tense", "versions", "mood"]; }
+      /* (2.26.1) from chapter 23 one of each kind of the participles: a round of ten keeps seven beside the passive's
+         three, ptc, ptcen, chart, synopsis, third, fourth and en (en stays, entry leaves: gaudeō, drilled in its
+         present system only, can be asked by the chart and by en alone) */
+      if (C >= PTC_FROM) { b12 = ["ptc", "ptcen", "chart", "synopsis", "third", "fourth", "en", "entry", "name", "tense"]; }
       for (var j = 0; j < count; j++) { o12.push(b12[j % b12.length]); }
       return o12;
     }
@@ -2375,7 +2507,9 @@
   /* (2.24) from chapter 21 four of ten: three on the third, the fourth and the -iō conjugations, the fourth on them too or,
      in half of the rounds, on the second (passDraw21) */
   var PASS_ROUND_21 = 4;
-  function passN(C, count) { var r = C >= PASS_FROM_OF["3"] ? PASS_ROUND_21 : C >= FOURTH_FROM ? PASS_ROUND_19 : PASS_ROUND; return C >= PASS_FROM ? Math.min(r, Math.floor(count * r / COUNT)) : 0; }
+  /* (2.26.1) from chapter 23 three of ten, one of each kind: the participles take two questions of the round (mix) */
+  var PASS_ROUND_23 = 3;
+  function passN(C, count) { var r = C >= PTC_FROM ? PASS_ROUND_23 : C >= PASS_FROM_OF["3"] ? PASS_ROUND_21 : C >= FOURTH_FROM ? PASS_ROUND_19 : PASS_ROUND; return C >= PASS_FROM ? Math.min(r, Math.floor(count * r / COUNT)) : 0; }
   /* (2.23) from chapter 20 a verb new in the chapter may take the passive (prohibeō); the passive of a round leaves it
      out, so the round has exactly FRESH_VERB_ONLY on the new verbs (beat 2 of the file); before 20 nothing changes */
   var PASS_NEW_OUT_FROM = 20;
@@ -2411,13 +2545,16 @@
     var out = [], taken = {}, tenses = {}, asked = {}, FAMS = ["3", "4", "3-io"];
     if (!(n > 0)) { return out; }
     var kinds = shuffled(PASS_KINDS, rng).concat(shuffled(PASS_KINDS, rng)).slice(0, n);
-    var second = n > 3 && unit(rng) < 0.5, near = unit(rng) < 0.5, p2 = P[1 + Math.floor(unit(rng) * 5)];
-    var fams = [["3"], [unit(rng) < 0.5 ? "4" : "3-io"], FAMS, second ? ["2"] : FAMS];
+    /* (2.26.1) from chapter 23 the passive has three questions of ten (PASS_ROUND_23): in half of the rounds the verb
+       of the second conjugation is the third of them, the last (K2), as it is the fourth of four in chapters 21 and 22 */
+    var K2 = n - 1, second = (n > 3 || (C >= PTC_FROM && n === 3)) && unit(rng) < 0.5, near = unit(rng) < 0.5, p2 = P[1 + Math.floor(unit(rng) * 5)];
+    var fams = [["3"], [unit(rng) < 0.5 ? "4" : "3-io"], FAMS, FAMS];
+    if (second) { fams[K2] = ["2"]; }
     var pool = drillable(C).filter(function (v) { return !own(PASS_RECAP, v.id) && passCells(v, C).length > 0; });
     kinds.forEach(function (kind, k) {
       var last = k === n - 1 && Object.keys(tenses).length === 1, list = [];
       var may = function (c) {
-        if (second && (k === 0 || k === 3)) { return c === (k ? "prespass." : "futpass.") + p2; }
+        if (second && (k === 0 || k === K2)) { return c === (k ? "prespass." : "futpass.") + p2; }
         return !own(asked, c) && !(second && c === "prespass." + p2) && !(last && own(tenses, tenseOf(c)));
       };
       var ask = function (xs) {
@@ -2432,7 +2569,7 @@
         if (own(taken, v.id) || (kind === "chart" && own(PASS_SHOWN, v.id)) || !has(fams[k] || FAMS, v.conj)) { return; }
         passCells(v, C).forEach(function (c) { if (may(c)) { list.push({ v: v, c: c, cell: kind === "voice" ? activeOf(c) + ">" + c : c }); } });
       });
-      if (second && k === 3 && ask(list.filter(function (x) { return has(PASS_SECOND, x.v.id) === near; }))) { return; }
+      if (second && k === K2 && ask(list.filter(function (x) { return has(PASS_SECOND, x.v.id) === near; }))) { return; }
       ask(list);
     });
     return out;
@@ -2453,11 +2590,14 @@
      So from chapter 23 a new verb's weight in a kind is shared among its cells there (each new verb weighs the same),
      and a new verb with no perfect weighs PRES_ONLY_WEIGHT times as much in the kinds that can ask it, so that it comes
      up in about as many rounds as each other new verb (measured over 600 rounds) */
-  var EVEN_FROM = 23, PRES_ONLY_WEIGHT = 6;
+  /* (2.26.1) And a new verb the participles' kinds cannot ask (revertō: no object, so no passive participle, and no
+     passive either) weighs NO_PTC_WEIGHT times as much in the kinds that can ask it: two of a round's seven other
+     questions are on the participles now, and it came up in one round of five, each other new verb in one of three */
+  var EVEN_FROM = 23, PRES_ONLY_WEIGHT = 6, NO_PTC_WEIGHT = 2;
   function weightsEven(list, w) {
     var n = {};
     list.forEach(function (x) { n[x.v.id] = (n[x.v.id] || 0) + 1; });
-    return w.map(function (y, i) { var v = list[i].v; return y / n[v.id] * (perfStem(v) === null ? PRES_ONLY_WEIGHT : 1); });
+    return w.map(function (y, i) { var v = list[i].v; return y / n[v.id] * (perfStem(v) === null ? PRES_ONLY_WEIGHT : !ptcOK(v) ? NO_PTC_WEIGHT : 1); });
   }
   function draw(chapter, count, rng) {
     var C = askChapter(chapter);
@@ -2480,6 +2620,9 @@
     if (C >= PERF_FROM) { ORDER = ["synopsis", "third", "entry"].concat(ORDER); }
     /* (2.22) the kind fourth after the third: it can ask only a verb whose third part no question of the round asks */
     if (C >= FOURTH_FROM) { ORDER.splice(ORDER.indexOf("third") + 1, 0, "fourth"); }
+    /* (2.26.1) the participles last of all: each is on a verb no other question of the round asks (pick), since its
+       prompt prints the verb's whole entry */
+    if (C >= PTC_FROM) { ORDER = ORDER.concat(["ptc", "ptcen"]); }
     var slots = kinds.slice().sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); });
     var target = plan.all ? count0 : plan.n, freshSoFar = pass21.filter(function (x) { return newVerb(x.v, C); }).length;
     /* a verb at most twice a round; the chapter's new verbs (chapter 4: sum and iuvō; chapter 6: sum and possum;
@@ -2494,11 +2637,15 @@
     var shows = function (x) {
       /* (2.22) a question of the kind fourth shows more than its cell: its prompt and its cards (fourthShows) */
       if (x.kind === "fourth") { return fourthShows(x.v, C); }
+      /* (2.26.1) and so does a question on a participle (ptcShows) */
+      if (x.kind === "ptc" || x.kind === "ptcen") { return ptcShows(x.v, x.cell); }
       return String(x.cell).split(">").map(function (c) { return x.v.id + ":" + c; });
     };
     var pick = function (kind, fresh, capped) {
       var list = all.filter(function (x) {
         if (x.kind !== kind || x.fresh !== fresh || own(inPass, x.v.id) || own(usedId, x.id) || shows(x).some(function (k) { return own(seen, k); })) { return false; }
+        /* (2.26.1) a question on a participle is on a verb the round has not asked yet */
+        if ((kind === "ptc" || kind === "ptcen") && perVerb[x.v.id]) { return false; }
         var capV = own(isNewV, x.v.id) ? capNew : 2;
         return !capped || (perVerb[x.v.id] || 0) < capV;
       });
@@ -2554,7 +2701,7 @@
     var g = Math.floor(+grade), before = [];
     pool.forEach(function (x) { if (x.grade < g && own(GRADE_WORDS, x.grade) && before.indexOf(GRADE_WORDS[x.grade]) < 0) { before.push(GRADE_WORDS[x.grade]); } });
     var size = COUNT, laudo = byId("ch01-laudo"), sum = byId("ch04-sum");
-    var blurb, b1, b2, b3, items, heading = "", chart3 = "", rows12 = null;
+    var blurb, b1, b2, b3, bP = "", items, heading = "", chart3 = "", rows12 = null;
     if (C > PERF_FROM) {
       /* (2.16) chapter 13: four verbs and no new form, in the manner of file(11). Beat 2 says what a round holds; beat 3
          names each new verb's family (alō, dīligō and iungō go like agō; stō like laudō, but its third part is stetī)
@@ -2701,19 +2848,28 @@
       if (C > PASS_FROM_OF["3"] && new13.length > 1) {
         b2 = "The stem of " + la(tollo22.headword) + " changes twice: " + la(tollo22.parts[2]) + ", then " + la(tollo22.parts[3]) + ". " + cap(numWord(size)) + " questions: " + numWord(PASS_ROUND_21) + " on the passive, " + numWord(FRESH_VERB_ONLY) + " on the new verbs.";
       }
-      /* (2.26) chapter 23: nine new verbs and no new form in the drill (the chapter's participles are its case files' and
-         the Notebook's). The blurb and beat 1 as chapter 20's. Beat 2: three of the nine are a new verb with a piece in
-         front (āvertō and revertō are vertō, opprimō is premō), and their third and fourth parts are that verb's; then
-         what a round holds, as chapter 21's. Beat 3 the families: ēducō like laudō, gaudeō like audeō (as audeō's, its
-         present, imperfect and future alone are asked), the others like agō; and the present passive's chart */
+      /* (2.26) chapter 23: nine new verbs. Three of them are a new verb with a piece in front (āvertō and revertō are
+         vertō, opprimō is premō), and their third and fourth parts are that verb's; ēducō goes like laudō, gaudeō like
+         audeō (as audeō's, its present, imperfect and future alone are asked), the others like agō. Beat 1 as chapter
+         20's. (2.26.1) The drill asks the chapter's participles too: the blurb names them, and the lesson has four
+         beats (below) */
+      var chart23 = hasChart("c23-participles-1");
       if (C === 23 && new13.length > 1) {
         var n3of23 = new13.filter(function (x) { return x.conj === "3"; }).length;
-        b2 = cap(la(byId("ch23-verto").headword)) + " also comes with " + la("ā-") + " or " + la("re-") + " in front, " + la(byId("ch23-premo").headword) + " with " + la("op-") + ": parts 3 and 4 stay the same. " + cap(numWord(size)) + " questions: " + numWord(PASS_ROUND_21) + " on the passive, " + numWord(FRESH_VERB_ONLY) + " on the new verbs.";
-        b3 = cap(la(byId("ch23-educo").headword)) + " goes like " + la(MODEL13["1"]) + ", " + la(byId("ch23-gaudeo").headword) + " like " + la(byId("ch07-audeo").headword) + ", the other " + numWord(n3of23) + " like " + la(MODEL13["3"]) + ". " + (chart21 ? "The present passive’s chart is in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
+        blurb = "New: " + numWord(new13.length) + " verbs and the participles. " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+        /* (2.26.1) four beats: beat 2 the new verbs (their families, then the three with a piece in front), beside the
+           recap's rows; beat 3 the participles, which the round now asks, with laudō's four as the example and the
+           Notebook's chart of laudō and moneō on the desk; beat 4 what a round holds and where the charts are */
+        b2 = cap(la(byId("ch23-educo").headword)) + " goes like " + la(MODEL13["1"]) + ", " + la(byId("ch23-gaudeo").headword) + " like " + la(byId("ch07-audeo").headword) + ", the other " + numWord(n3of23) + " like " + la(MODEL13["3"]) + ". " +
+          cap(la(byId("ch23-verto").headword)) + " also comes with " + la("ā-") + " or " + la("re-") + ", " + la(byId("ch23-premo").headword) + " with " + la("op-") + ": parts 3 and 4 stay the same.";
+        var ex23 = PTC_CELLS.map(function (c) { return la(ptcForm(laudo, c)); });
+        bP = "New in the lineup: a verb’s four <b>participles</b>. " + cap(ex23[0]) + " and " + ex23[3] + " stand on the present stem, " + ex23[1] + " and " + ex23[2] + " on the fourth part.";
+        b3 = cap(numWord(size)) + " questions: " + numWord(PASS_ROUND_23) + " on the passive, two on the participles, " + numWord(FRESH_VERB_ONLY) + " on the new verbs. " + (chart23 ? "The participles’ charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
       }
       /* (2.21) chapter 18 opens the Notebook at the chart of the present passive (beat 3 above); (2.22) so does chapter 19;
          (2.24) chapter 21 at its own */
-      chart3 = C >= PASS_FROM_OF["3"] ? (chart21 ? "c21-present-passive" : "") : C >= 18 ? (hasChart("c18-present-passive") ? "c18-present-passive" : "") : hasChart("c12-ago") ? "c12-ago" : "";
+      /* (2.26.1) chapter 23 at the participles of laudō and moneō, which its round asks of every verb */
+      chart3 = C >= PTC_FROM && chart23 ? "c23-participles-1" : C >= PASS_FROM_OF["3"] ? (chart21 ? "c21-present-passive" : "") : C >= 18 ? (hasChart("c18-present-passive") ? "c18-present-passive" : "") : hasChart("c12-ago") ? "c12-ago" : "";
       var row13 = function (v) { return { ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 3).join(", "), meaning: en1(v, "perf.1s") }; };
       rows12 = new13.map(row13);
       if (C >= 14) {
@@ -2943,10 +3099,13 @@
       questions: [],
       verbDrill: { chapter: C, count: COUNT }
     };
-    /* (2.26) from chapter 23 the file names the chart its lesson points at (beat 3), so a round opens the Notebook
-       there too, as the lesson says: chapter 23's own verb charts are its participles, which the drill does not ask.
-       Before chapter 23 the game's own rule opens a round at that chart already */
+    /* (2.26) from chapter 23 the file names the chart its lesson points at (its last beat), so a round opens the
+       Notebook there too, as the lesson says. (2.26.1) That chart is the participles of laudō and moneō, which the
+       round now asks of every verb. Before chapter 23 the game's own rule opens a round at that chart already */
     if (C >= 23 && chart3) { made.notebook = chart3; }
+    /* (2.26.1) chapter 23's lesson has a beat of its own for the participles, before the last: the inspector thinks,
+       and the chart of laudō and moneō lies on the desk (show: "chart"), where the game's js/charts-cd.js holds it */
+    if (bP) { made.briefing.splice(2, 0, chart23 ? { mood: "think", say: bP, show: "chart", chart: "c23-participles-1" } : { mood: "think", say: bP }); }
     return made;
   }
 
@@ -2980,6 +3139,8 @@
     verbs: verbs,
     cells: cells,
     passCells: passCells,
+    ptcCells: ptcCells,
+    participle: participle,
     form: form,
     english: english,
     versions: versions,

@@ -772,10 +772,13 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
    the type steps down (.fs, never under 17 px), the number keys give up their badges (.nokey); names in
    English give up the air at the sides of their four cards too (.slim) and may go down to 14 px; (2.9) a
    Latin word still too wide for one of four cards at the smallest type gives up that air too (.slim); and
-   at the very last the word may break (.brk). While it measures (.probe) a long word must not break by itself. */
+   at the very last the word may break (.brk). While it measures (.probe) a long word must not break by itself.
+   (2.26.1) Before it breaks, one Latin word too wide for one of four cards may go down to 16 px and at the least
+   15 (.fs). Whether it is one word that is too wide is asked with the labels free to wrap at their spaces (.wrp). */
 .answers.n4.cols2 { grid-template-columns: 1fr 1fr; }
 .answers.fs .o-lab { font-size: var(--lab-fs, 17px) !important; }
 .answers.probe .o-lab { overflow-wrap: normal; }
+.answers.wrp .opt.latin .o-lab:not(.one) { white-space: normal; }
 .answers.brk .o-lab, .answers.brk .opt.latin .o-lab { white-space: normal; overflow-wrap: anywhere; }
 /* (2.8) a name of one word with a hyphen in it ("“yoo-woh”") keeps to one line: the net measures it whole, and only at
    its very last (.brk, above) may it break */
