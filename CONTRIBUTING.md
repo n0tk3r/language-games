@@ -19,6 +19,7 @@ Small fixes (a typo, a wrong ending, a layout that breaks) are welcome as pull r
 What a change has to keep:
 
 - The site is plain HTML, CSS and JavaScript, with no build step, no dependencies and no requests to other sites. Use relative paths; file names are case-sensitive.
+- The three game pages carry a content security policy that lets only the site's own script files run. Put a script in a file under `js/`, never into the page itself, and attach handlers in the script, not with `onclick` in the markup.
 - The Latin follows *Wheelock's Latin*, 7th edition, chapter by chapter. A question uses only words and forms the class has met by that chapter.
 - Files that say "Do not edit by hand" at the top (for example `latin-common/js/words.js`, `latin-common/js/charts.js`, `case-detective/js/nouns.js` and `case-detective/js/verbs.js`) are written by scripts. Describe what should change rather than editing them.
 - Run the checks before you send a change: `node case-detective/tools/check.js`, `node climb-to-consul/tools/check.js` and `node row-the-endings/tools/check.js` must all pass. The first takes a second; the other two take a few minutes each.

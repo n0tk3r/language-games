@@ -7,7 +7,8 @@
  *   - pages:   every file a page names (a script, a style sheet, a link, a picture) is in the repository, spelled
  *              letter for letter as the page spells it (the site's host tells capitals from small letters, a Mac
  *              or Windows disk does not), by a relative path; no page and no style sheet loads anything from
- *              another site;
+ *              another site; the three game pages state their content security policy and hold no script or
+ *              handler of their own, which it would refuse;
  *   - courses: every unit file and add-on that js/courses.js names has a path the game's loader takes, is there,
  *              loads in a bare window and registers under its own chapter (CD_UNITS, CD_MORE); no file in
  *              js/units/ is left unnamed (it would be published and never played);
@@ -75,6 +76,21 @@ all.filter(function (p) { return /\.html$/.test(p); }).forEach(function (p) {
     if (fs.existsSync(t) && fs.statSync(t).isDirectory()) { t = path.join(t, "index.html"); }
     ok(exact(t), "pages: " + rel(p) + " names " + u + ", and the file is there, letter for letter");
   }
+});
+/* The three game pages carry a content security policy: only the site's own scripts run, and nothing is asked of
+   another site. A script or a handler written into the page itself would be refused by it, so there is none. */
+["case-detective/index.html", "climb-to-consul/index.html", "row-the-endings/index.html"].forEach(function (name) {
+  var p = path.join(ROOT, name);
+  if (!ok(fs.existsSync(p), "pages: " + name + " is there")) { return; }
+  var html = read(p), head = html.slice(0, html.indexOf("</head>"));
+  var pol = /<meta http-equiv="Content-Security-Policy" content="([^"]*)">/.exec(head);
+  ok(pol && /(^|; )default-src 'none'(;|$)/.test(pol[1]) && /(^|; )script-src 'self'(;|$)/.test(pol[1]) && /(^|; )base-uri 'none'(;|$)/.test(pol[1]),
+    "pages: " + name + " carries the policy (default-src 'none', script-src 'self', base-uri 'none')");
+  ok(pol && head.indexOf(pol[0]) < (head.search(/<link\b|<script\b|<style\b/) < 0 ? head.length : head.search(/<link\b|<script\b|<style\b/)), "pages: " + name + " states the policy before anything is loaded");
+  ok(/<meta name="referrer" content="same-origin">/.test(head), "pages: " + name + " sends no referrer to another site");
+  ok(!/<script\b(?![^>]*\ssrc=)[^>]*>/i.test(html), "pages: " + name + " holds no script of its own (the policy would refuse it)");
+  ok(!/<[a-z][^>]*\son[a-z]+\s*=/i.test(html.replace(/<svg[\s\S]*?<\/svg>/g, "")), "pages: " + name + " holds no handler in its markup");
+  ok(!/\shref="javascript:/i.test(html), "pages: " + name + " holds no javascript: link");
 });
 all.filter(function (p) { return /\.css$/.test(p); }).forEach(function (p) {
   var css = read(p);
