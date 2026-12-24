@@ -24,6 +24,7 @@
   function coursesOf(c) {
     if (c && c.grades && c.grades.length && c.units && c.units.length && c.chapters) { return c; }
     return {
+      fallback: true,
       grades: [{ grade: 6, course: "Latin IA", first: 1, last: 8, months: [4, 5, 6, 7, 8, 8, 8, 1, 1, 1, 2, 3] }],
       chapters: {}, units: [{ chapter: 2, grade: 6 }], jobColors: {}, playerColors: ["#b4441c", "#8f5d00", "#5f6b14", "#2f6f45", "#1f5f8b", "#7a4b2a"],
       lines: { playersFirst: [D.inspector.lines.homeFirst[0]], playersBack: ["Who is on the case?"] }
@@ -3762,6 +3763,8 @@
     if (BOOK.failed.length) { gone.push("The case files of " + chapterList(BOOK.failed) + " could not be opened."); }
     if (BOOK.partial.length) { gone.push("Some case files of " + chapterList(BOOK.partial) + " could not be opened."); }
     if (!gone.length && BOOK.lost) { gone.push("Some parts of this casebook could not be opened."); }
+    /* (courses.js did not come: this page knows one grade and one chapter, whatever the player's own are) */
+    if (C.fallback) { gone.push("The list of chapters could not be opened."); }
     if (gone.length) { h += '<p class="cb-fail" role="status">' + gone.join(" ") + " Reload the page to try again.</p>"; }
     /* (the save: a later version's, which this page cannot read; or a write that failed) */
     if (saveNewer) { h += '<p class="cb-fail" role="status">This page is older than your saved stars, so it cannot show them. Reload the page.</p>'; }
