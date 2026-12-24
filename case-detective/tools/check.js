@@ -14,7 +14,8 @@
  *              js/units/ is left unnamed (it would be published and never played);
  *   - files:   every case file has the shape the game plays: an id the save can keep, a briefing, questions;
  *              every question an id, two options or more, each with its key and label, and exactly one option
- *              with the answer's key; a tile question its translation and its decoys;
+ *              with the answer's key; a tile question its translation and its decoys; a training case its
+ *              sentence, suspects, closing line and steps of the kinds the game plays; a recap a list of entries;
  *   - ids:     no file id is used twice in the game (stars are kept by file id), no question id twice in a file;
  *   - cases:   every case of js/courses-cases.js names files that exist.
  * It does not check the Latin or the teaching texts.
@@ -130,8 +131,18 @@ function checkFile(f, where) {
   ok(isText(f.title), "files: " + at + " has a title");
   ok(Array.isArray(f.briefing) && f.briefing.length > 0 && f.briefing.every(function (b) { return b && typeof b.say === "string"; }), "files: " + at + " has a briefing, each line with its words (say)");
   ok(f.recap === undefined || (f.recap && typeof f.recap === "object" && (f.recap.items === undefined || Array.isArray(f.recap.items))), "files: " + at + " has a recap whose items are a list");
+  ok(f.recap === undefined || !f.recap || !Array.isArray(f.recap.items) || f.recap.items.every(function (it) { return it && typeof it === "object"; }), "files: " + at + " has a recap whose items are entries");
   if (f.training !== undefined) {
-    ok(f.training && typeof f.training === "object" && Array.isArray(f.training.steps) && f.training.steps.every(function (s) { return s && STEPS.indexOf(s.kind) >= 0 && (s.kind !== "pick" || Array.isArray(s.choices)); }), "files: " + at + " has a training case whose steps the game knows");
+    /* (the game leaves out a training case of another shape, js/game.js, cleanFile: here it is a failure) */
+    var t = f.training, whole = t && typeof t === "object";
+    ok(whole && isText(t.id), "files: " + at + " has a training case with an id");
+    ok(whole && Array.isArray(t.words) && t.words.length > 0 && t.words.every(function (w) { return w && typeof w === "object" && typeof w.w === "string"; }), "files: " + at + " has a training case with its sentence (words)");
+    ok(whole && Array.isArray(t.suspects) && t.suspects.length >= 2 && t.suspects.every(function (o) { return o && typeof o === "object" && typeof o.k === "string" && typeof o.label === "string"; }), "files: " + at + " has a training case with two suspects or more, each with its key (k) and label");
+    ok(whole && t.outro && typeof t.outro.say === "string", "files: " + at + " has a training case with its closing line (outro.say)");
+    ok(whole && Array.isArray(t.steps) && t.steps.length > 0 && t.steps.every(function (s) {
+      return s && typeof s === "object" && STEPS.indexOf(s.kind) >= 0 && typeof s.say === "string" && (s.kind !== "tap" || typeof s.target === "number") && (s.kind !== "answer" || typeof s.answer === "string") &&
+        (s.kind !== "pick" || (Array.isArray(s.choices) && s.choices.length >= 2 && s.choices.every(function (c) { return c && typeof c.label === "string"; })));
+    }), "files: " + at + " has a training case whose steps the game knows, each with its words (say) and what it asks");
   }
   if (!ok(Array.isArray(f.questions) && f.questions.length > 0, "files: " + at + " has questions")) { return; }
   var qIds = {};

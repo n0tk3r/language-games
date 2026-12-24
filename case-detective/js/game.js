@@ -461,8 +461,26 @@
       f.questions = f.questions.filter(function (q) { return !(q && q.kind === "translate") || cleanTr(q); });
       if (!f.questions.length) { return false; }
     }
-    return f.questions.every(cleanQuestion) &&
-      f.briefing.every(function (b) { return b && typeof b.say === "string"; });
+    if (!f.questions.every(cleanQuestion) || !f.briefing.every(function (b) { return b && typeof b.say === "string"; })) { return false; }
+    /* What the screens read without asking, so that a file written by hand with another shape is set aside when it
+       is loaded, in place of stopping a round half way (cleanQuestion: an answer card has its key and its name,
+       the words of a sentence are a list of words). A training case has its sentence, its suspects, its closing
+       line and steps of the four kinds the game plays; the entries of a recap are a list. One that is not whole
+       is left out alone: the file plays without it. (tools/check.js holds the files to the same rules before
+       they are published.) */
+    var wordList = function (W) { return Array.isArray(W) && W.every(function (w) { return !!w && typeof w === "object" && typeof w.w === "string"; }); };
+    var card = function (o) { return !!o && typeof o === "object" && typeof o.k === "string" && typeof o.label === "string"; };
+    var t = f.training, r = f.recap;
+    if (t !== undefined && !(!!t && typeof t === "object" && typeof t.id === "string" && !!t.id && wordList(t.words) && t.words.length > 0 &&
+        Array.isArray(t.suspects) && t.suspects.length >= 2 && t.suspects.every(card) &&
+        !!t.outro && typeof t.outro.say === "string" && Array.isArray(t.steps) && t.steps.length > 0 &&
+        t.steps.every(function (s) {
+          return !!s && typeof s === "object" && ["say", "tap", "pick", "answer"].indexOf(s.kind) >= 0 && typeof s.say === "string" &&
+            (s.kind !== "tap" || typeof s.target === "number") && (s.kind !== "answer" || typeof s.answer === "string") &&
+            (s.kind !== "pick" || (Array.isArray(s.choices) && s.choices.length >= 2 && s.choices.every(function (c) { return !!c && typeof c.label === "string"; })));
+        }))) { delete f.training; }
+    if (r !== undefined && !(!!r && typeof r === "object" && (r.items === undefined || (Array.isArray(r.items) && r.items.every(function (it) { return !!it && typeof it === "object"; }))))) { delete f.recap; }
+    return true;
   }
   function cleanMethod(m) { return Array.isArray(m) && m.length && m.every(function (x) { return x && typeof x.title === "string" && typeof x.text === "string"; }) ? m : null; }
   /* (2.5) Add-ons: more case files for a chapter whose unit is already written, in a file of their own
@@ -705,7 +723,12 @@
   }
   function cleanQuestion(q) {
     if (q && q.kind === "translate") { return cleanTr(q); }
-    return !!q && typeof q.id === "string" && Array.isArray(q.options) && q.options.length >= 2 && typeof q.answer === "string" && (q.chart === undefined || cleanChart(q.chart, q));
+    /* (every answer card has its key and its name, and one of them is the answer; the words are a list of words) */
+    return !!q && typeof q.id === "string" && Array.isArray(q.options) && q.options.length >= 2 && typeof q.answer === "string" &&
+      q.options.every(function (o) { return !!o && typeof o === "object" && typeof o.k === "string" && typeof o.label === "string"; }) &&
+      q.options.some(function (o) { return o.k === q.answer; }) &&
+      (q.words === undefined || (Array.isArray(q.words) && q.words.every(function (w) { return !!w && typeof w === "object" && typeof w.w === "string"; }))) &&
+      (q.chart === undefined || cleanChart(q.chart, q));
   }
   /* ------------------------------------------------------- (2.8) the tile questions
      "Say It in English" (Latin to English) and "Say It in Latin" (to: "la", English to Latin): a 'sentence' question
