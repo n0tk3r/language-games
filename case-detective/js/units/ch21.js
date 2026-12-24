@@ -378,7 +378,7 @@
           why: "<b>Fīliae ā patre dīliguntur</b>: “The daughters are loved by their father.” The one who does it stands after <i>ā</i>; those who receive it are the subject." },
         { id: "c21-pass-14", type: "choice", shuffle: true, gap: true,
           prompt: "“Many books <u>are being read</u> in Greece.”" + GAP_PROMPT,
-          words: [A(n("Multī", "nom", "multus"), "librī"), S(n("librī", "nom", "liber")), IN(), n("Graeciā", "abl", "Graecia"), T(P(pv("leguntur", "legō", "are being read"), "."))],
+          words: [A(n("Multī", "nom", "multus"), "librī"), S(n("librī", "nom", "liber")), IN(), n("Graeciā", "abl", "Graecia", { tag: "after in" }), T(P(pv("leguntur", "legō", "are being read"), "."))],
           translation: "Many books <b>are being read</b> in Greece.",
           options: forms(["leguntur", "legunt", "legitur", "legēbantur"]), answer: "leguntur",
           whyNot: {
@@ -565,7 +565,7 @@
           why: "“You (pl.)” is <b>-tis</b> in the active and <b>-minī</b> in the passive: <i>sentiēbātis</i>, “you (pl.) were feeling”; <b>sentiēbāminī</b>, with the same <i>-iēbā-</i>." },
         { id: "c21-impf-10", type: "choice", shuffle: true, gap: true,
           prompt: "“Songs <u>used to be heard</u> in our city.”" + GAP_PROMPT,
-          words: [S(n("Carmina", "nom", "carmen")), IN(), n("urbe", "abl", "urbs"), A(n("nostrā", "abl", "noster"), "urbe"), T(P(pv("audiēbantur", "audiō", "used to be heard"), "."))],
+          words: [S(n("Carmina", "nom", "carmen")), IN(), n("urbe", "abl", "urbs", { tag: "after in" }), A(n("nostrā", "abl", "noster"), "urbe"), T(P(pv("audiēbantur", "audiō", "used to be heard"), "."))],
           translation: "Songs <b>used to be heard</b> in our city.",
           options: forms(["audiēbantur", "audiēbant", "audiuntur", "audiēbāminī"]), answer: "audiēbantur",
           whyNot: {
@@ -776,7 +776,7 @@
           why: "“You (pl.)” in the passive is <b>-minī</b>. After the future’s <i>-ē-</i>: <b>dēfendēminī</b>, “you (pl.) will be defended”." },
         { id: "c21-fut-11", type: "choice", shuffle: true, gap: true,
           prompt: "“Many books <u>will be written</u> about Troy.”" + GAP_PROMPT,
-          words: [A(n("Multī", "nom", "multus"), "librī"), S(n("librī", "nom", "liber")), DE("dē"), n("Trōiā", "abl", "Trōia"), T(P(pv("scrībentur", "scrībō", "will be written"), "."))],
+          words: [A(n("Multī", "nom", "multus"), "librī"), S(n("librī", "nom", "liber")), DE("dē"), n("Trōiā", "abl", "Trōia", { tag: "after dē" }), T(P(pv("scrībentur", "scrībō", "will be written"), "."))],
           translation: "Many books <b>will be written</b> about Troy.",
           options: forms(["scrībentur", "scrībent", "scrībuntur", "scrībētur"]), answer: "scrībentur",
           whyNot: {
@@ -804,7 +804,7 @@
           why: "In the fourth conjugation the letters show the tense: present <i>audīris</i>, “you (sg.) are heard”; future <b>audiēris</b>, with <i>-iē-</i>." },
         { id: "c21-fut-13", type: "choice", shuffle: true, gap: true,
           prompt: "“The rogues <u>will be found</u> in the cottage.”" + GAP_PROMPT,
-          words: [S(n("Coniūrātī", "nom", "coniūrātī", { g: "conspirators, rogues" })), IN(), n("casā", "abl", "casa"), T(P(pv("invenientur", "inveniō", "will be found"), "."))],
+          words: [S(n("Coniūrātī", "nom", "coniūrātī", { g: "conspirators, rogues" })), IN(), n("casā", "abl", "casa", { tag: "after in" }), T(P(pv("invenientur", "inveniō", "will be found"), "."))],
           translation: "The rogues <b>will be found</b> in the cottage.",
           options: forms(["invenientur", "invenient", "inveniuntur", "inveniēminī"]), answer: "invenientur",
           whyNot: {
@@ -1321,7 +1321,7 @@
           why: "“Was sent” is the perfect passive: a participle and a form of <i>sum</i>. <i>Nāvis</i> is feminine, so <b>missa est</b>. <i>Mittitur</i> is “is sent”." },
         { id: "c21-when-2", type: "choice", shuffle: true, gap: true,
           prompt: "“The books <u>were left behind</u> in the cottage.”" + GAP_PROMPT,
-          words: [S(n("Librī", "nom", "liber")), IN(), n("casā", "abl", "casa", { g: "cottage" }), T(P(ppv("relictī sunt", "relinquō", "were left behind"), "."))],
+          words: [S(n("Librī", "nom", "liber")), IN(), n("casā", "abl", "casa", { tag: "after in", g: "cottage" }), T(P(ppv("relictī sunt", "relinquō", "were left behind"), "."))],
           translation: "The books <b>were left behind</b> in the cottage.",
           options: forms(["relictī sunt", "relinquuntur", "relinquentur", "relīquērunt"]), answer: "relictī sunt",
           whyNot: {
@@ -1605,7 +1605,7 @@
           why: "<b>Gēns, gentis</b>, f., is “clan, nation, people”: an i-stem like <i>mēns</i>, so “of the nations” is <i>gentium</i>." },
         { id: "c21-words-6", type: "choice", shuffle: true, gap: true,
           prompt: "“There are many nations in the <u>world</u>.” Which word fills the gap?",
-          words: [IN(true), T(n("mundō", "abl", "mundus")), v("sunt", "sum", "are"), A(n("multae", "nom", "multus"), "gentēs"), P(n("gentēs", "nom", "gēns", { g: "nations" }), ".")],
+          words: [IN(true), T(n("mundō", "abl", "mundus", { tag: "after in" })), v("sunt", "sum", "are"), A(n("multae", "nom", "multus"), "gentēs"), P(n("gentēs", "nom", "gēns", { g: "nations" }), ".")],
           translation: "There are many nations in the <b>world</b>.",
           options: forms(["mundō", "monte", "agrō", "casā"]), answer: "mundō",
           whyNot: {
@@ -1646,7 +1646,7 @@
           why: "<b>Salūs, salūtis</b>, f., “health, safety”, goes like <i>virtūs, virtūtis</i>. It is also the “greeting” that wishes you health." },
         { id: "c21-words-9", type: "choice", shuffle: true, gap: true,
           prompt: "“The poet wrote a poem about <u>Troy</u>.”" + GAP_PROMPT,
-          words: [n("Poēta", "nom", "poēta"), DE("dē"), T(n("Trōiā", "abl", "Trōia")), n("carmen", "acc", "carmen"), P(v("scrīpsit", "scrībō", "wrote"), ".")],
+          words: [n("Poēta", "nom", "poēta"), DE("dē"), T(n("Trōiā", "abl", "Trōia", { tag: "after dē" })), n("carmen", "acc", "carmen"), P(v("scrīpsit", "scrībō", "wrote"), ".")],
           translation: "The poet wrote a poem about <b>Troy</b>.",
           options: forms(["Trōiā", "Trōiam", "Trōiae", "Graeciā"]), answer: "Trōiā",
           whyNot: {
@@ -2145,7 +2145,7 @@
           why: "<i>Rapiō, rapere</i> ends in <i>-iō</i>, like <i>capiō</i>: its “they” has <i>-iu-</i>, <b>rapiuntur</b>, “they are snatched”, like <i>capiuntur</i>." },
         { id: "c21-final-10", type: "choice", shuffle: true, gap: true,
           prompt: "“The sea can <u>be heard</u> from the cottage.”" + GAP_PROMPT,
-          words: [S(n("Mare", "nom", "mare")), EX("ex"), n("casā", "abl", "casa", { g: "cottage" }), T(inf("audīrī", "audiō", "to be heard")), P(v("potest", "possum", "can"), ".")],
+          words: [S(n("Mare", "nom", "mare")), EX("ex"), n("casā", "abl", "casa", { tag: "after ex", g: "cottage" }), T(inf("audīrī", "audiō", "to be heard")), P(v("potest", "possum", "can"), ".")],
           translation: "The sea can <b>be heard</b> from the cottage.",
           options: forms(["audīrī", "audīre", "audīvī", "audītur"]), answer: "audīrī",
           whyNot: {

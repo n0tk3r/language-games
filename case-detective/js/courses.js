@@ -156,7 +156,7 @@ window.CD_COURSES = {
     { chapter: 19, grade: 8, src: "js/units/ch19.js", more: ["js/units/ch19t.js", "js/units/ch19l.js"] },
     { chapter: 20, grade: 8, src: "js/units/ch20.js", more: ["js/units/ch20t.js", "js/units/ch20l.js"] },
     { chapter: 21, grade: 8, src: "js/units/ch21.js", more: ["js/units/ch21t.js", "js/units/ch21l.js"] },
-    { chapter: 22, grade: 8, src: "js/units/ch22.js" }
+    { chapter: 22, grade: 8, src: "js/units/ch22.js", more: ["js/units/ch22t.js", "js/units/ch22l.js"] }
   ],
 
   jobColors: {

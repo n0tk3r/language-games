@@ -3,7 +3,7 @@
  * Data only: this file sets window.CD_VERBS and has no other effect. Do not edit it by hand: it is written by a
  * build script from the vocabulary file of the build (wheelock-vocabulary-by-chapter.json) and a short list of
  * overrides, each with its reason (the short a of dō, the irregular and defective verbs, the semi-deponents,
- * the short imperatives, the split of (re)maneō and (cog)nōscō, the glosses of chapters 1 to 21, the verbs
+ * the short imperatives, the split of (re)maneō and (cog)nōscō, the glosses of chapters 1 to 22, the verbs
  * never drilled). The forms are not stored here: js/verbdrill.js makes them from the principal parts, and its
  * tests hold them against the charts of the reference (section 7) and a reviewed list of every form a ready
  * chapter may ask.
@@ -11,8 +11,8 @@
  * Shape: { source, persons, verbs: [ { id, chapter, grade, entry, headword, parts, conj, voice, meaning, gloss,
  *   glossReviewed, en: { v, s?, ing?, past?, pp? }, note?, special?, forms?, idioms?, splitFrom? } ] }
  * conj: 1, 2, 3, 3-io, 4, irregular, defective. voice: active, deponent, semi-deponent, passive.
- * gloss: the English verb the drill's prompts use (reviewed by hand for chapters 1 to 21; by rule after that).
- * en.past, en.pp: the English past and past participle (chapters 1 to 21; ōdī's none), for the perfect tenses.
+ * gloss: the English verb the drill's prompts use (reviewed by hand for chapters 1 to 22; by rule after that).
+ * en.past, en.pp: the English past and past participle (chapters 1 to 22; ōdī's none), for the perfect tenses.
  * en.s, en.ing: every verb but coepī (“began”), which has no present: its English lines are given by hand.
  * forms: single cells that the rule does not give (dō: dās, dā). special: points the drill must know (perf:has: the
  * perfect's English is “has ___” alone, as the plain past fits the imperfect too; passive:no: from chapter 18 the
@@ -118,10 +118,10 @@ window.CD_VERBS = {
 {"id":"ch21-relinquo","chapter":21,"grade":8,"entry":"relinquō, relinquere, relīquī, relictum","headword":"relinquō","parts":["relinquō","relinquere","relīquī","relictum"],"conj":"3","voice":"active","meaning":"leave behind, leave, abandon, desert","gloss":"leave behind","glossReviewed":true,"en":{"v":"leave behind","s":"leaves behind","ing":"leaving behind","past":"left behind","pp":"left behind"}},
 {"id":"ch21-scio","chapter":21,"grade":8,"entry":"sciō, scīre, scīvī, scītum","headword":"sciō","parts":["sciō","scīre","scīvī","scītum"],"conj":"4","voice":"active","meaning":"know","gloss":"know","glossReviewed":true,"en":{"v":"know","s":"knows","ing":"knowing","past":"knew","pp":"known"},"special":["no-ing","imp:no","passive:no"]},
 {"id":"ch21-tango","chapter":21,"grade":8,"entry":"tangō, tangere, tetigī, tāctum","headword":"tangō","parts":["tangō","tangere","tetigī","tāctum"],"conj":"3","voice":"active","meaning":"touch","gloss":"touch","glossReviewed":true,"en":{"v":"touch","s":"touches","ing":"touching","past":"touched","pp":"touched"}},
-{"id":"ch22-cerno","chapter":22,"grade":8,"entry":"cernō, cernere, crēvī, crētum","headword":"cernō","parts":["cernō","cernere","crēvī","crētum"],"conj":"3","voice":"active","meaning":"distinguish, discern, perceive","gloss":"distinguish","glossReviewed":false,"en":{"v":"distinguish","s":"distinguishes","ing":"distinguishing"}},
-{"id":"ch22-eripio","chapter":22,"grade":8,"entry":"ēripiō, ēripere, ēripuī, ēreptum","headword":"ēripiō","parts":["ēripiō","ēripere","ēripuī","ēreptum"],"conj":"3-io","voice":"active","meaning":"snatch away, take away; rescue","gloss":"snatch away","glossReviewed":false,"en":{"v":"snatch away","s":"snatches away","ing":"snatching away"}},
-{"id":"ch22-inquit","chapter":22,"grade":8,"entry":"inquit","headword":"inquit","parts":["inquit"],"conj":"defective","voice":"active","meaning":"he/she says, he/she said","gloss":"he/she says","glossReviewed":false,"en":{"v":"he/she says","s":"he/shes says","ing":"he/shing says"}},
-{"id":"ch22-tollo","chapter":22,"grade":8,"entry":"tollō, tollere, sustulī, sublātum","headword":"tollō","parts":["tollō","tollere","sustulī","sublātum"],"conj":"3","voice":"active","meaning":"raise, lift up; take away, remove, destroy","gloss":"raise","glossReviewed":false,"en":{"v":"raise","s":"raises","ing":"raising"}},
+{"id":"ch22-cerno","chapter":22,"grade":8,"entry":"cernō, cernere, crēvī, crētum","headword":"cernō","parts":["cernō","cernere","crēvī","crētum"],"conj":"3","voice":"active","meaning":"distinguish, discern, perceive","gloss":"perceive","glossReviewed":true,"en":{"v":"perceive","s":"perceives","ing":"perceiving","past":"perceived","pp":"perceived"},"special":["no-ing","imp:no","passive:no"]},
+{"id":"ch22-eripio","chapter":22,"grade":8,"entry":"ēripiō, ēripere, ēripuī, ēreptum","headword":"ēripiō","parts":["ēripiō","ēripere","ēripuī","ēreptum"],"conj":"3-io","voice":"active","meaning":"snatch away, take away; rescue","gloss":"rescue","glossReviewed":true,"en":{"v":"rescue","s":"rescues","ing":"rescuing","past":"rescued","pp":"rescued"}},
+{"id":"ch22-inquit","chapter":22,"grade":8,"entry":"inquit","headword":"inquit","parts":["inquit"],"conj":"defective","voice":"active","meaning":"he/she says, he/she said","gloss":"says","glossReviewed":true,"en":{"v":"says","s":"says","ing":"saying","past":"said","pp":"said"},"special":["drill:no"]},
+{"id":"ch22-tollo","chapter":22,"grade":8,"entry":"tollō, tollere, sustulī, sublātum","headword":"tollō","parts":["tollō","tollere","sustulī","sublātum"],"conj":"3","voice":"active","meaning":"raise, lift up; take away, remove, destroy","gloss":"lift","glossReviewed":true,"en":{"v":"lift","s":"lifts","ing":"lifting","past":"lifted","pp":"lifted"}},
 {"id":"ch23-educo","chapter":23,"grade":8,"entry":"ēducō, ēducāre, ēducāvī, ēducātum","headword":"ēducō","parts":["ēducō","ēducāre","ēducāvī","ēducātum"],"conj":"1","voice":"active","meaning":"bring up, educate","gloss":"bring up","glossReviewed":false,"en":{"v":"bring up","s":"brings up","ing":"bringing up"}},
 {"id":"ch23-gaudeo","chapter":23,"grade":8,"entry":"gaudeō, gaudēre, gāvīsus sum","headword":"gaudeō","parts":["gaudeō","gaudēre","gāvīsus sum"],"conj":"2","voice":"semi-deponent","meaning":"be glad, rejoice","gloss":"be glad","glossReviewed":false,"en":{"v":"be glad","s":"is glad","ing":"being glad"}},
 {"id":"ch23-ostendo","chapter":23,"grade":8,"entry":"ostendō, ostendere, ostendī, ostentum","headword":"ostendō","parts":["ostendō","ostendere","ostendī","ostentum"],"conj":"3","voice":"active","meaning":"exhibit, show, display","gloss":"exhibit","glossReviewed":false,"en":{"v":"exhibit","s":"exhibits","ing":"exhibiting"}},

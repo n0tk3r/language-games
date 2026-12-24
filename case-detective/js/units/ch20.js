@@ -469,7 +469,7 @@
           why: "The horns are the object, and several: <b>cornua</b>. A neuter’s object form is its subject form, <b>-a</b> for several." },
         { id: "c20-cornu-6", type: "choice", shuffle: true, gap: true,
           prompt: "“There is nothing in <u>the horn</u>.”" + GAP_PROMPT,
-          words: [n("Nihil", "nom", "nihil"), IN(), T(n("cornū", "abl", "cornū")), P(v("est", "sum", "is"), ".")],
+          words: [n("Nihil", "nom", "nihil"), IN(), T(n("cornū", "abl", "cornū", { tag: "after in" })), P(v("est", "sum", "is"), ".")],
           translation: "There is nothing <b>in the horn</b>.",
           options: forms(["cornū", "cornua", "cornūs", "cornibus"]), answer: "cornū",
           whyNot: {
@@ -527,7 +527,7 @@
           ],
           why: "<i>Est</i> needs a subject, and <i>puerī</i> only says whose: <i>cornū</i> is the <b>nominative</b>. The same <b>-ū</b> has three more jobs." },
         { id: "c20-cornu-10", type: "sentence", shuffle: true, prompt: CASE_PROMPT,
-          words: [n("Liber", "nom", "liber"), IN("in", "in, on"), T(n("genū", "abl", "genū")), n("magistrī", "gen", "magister"), P(v("est", "sum", "is"), ".")],
+          words: [n("Liber", "nom", "liber"), IN("in", "in, on"), T(n("genū", "abl", "genū", { tag: "after in" })), n("magistrī", "gen", "magister"), P(v("est", "sum", "is"), ".")],
           translation: "The book is on the teacher’s <b>knee</b>.",
           options: meanings([["abl", "Ablative singular"], ["nom", "Nominative singular"], ["acc", "Accusative singular"], ["dat", "Dative singular"]]), answer: "abl",
           whyNot: {
@@ -626,7 +626,7 @@
           why: "<i>Manus</i> is feminine, one, the subject: <b>bona</b>. The adjective takes its own feminine ending, not the noun’s <b>-us</b>." },
         { id: "c20-manus-3", type: "choice", shuffle: true, gap: true,
           prompt: "“The girl holds a book in her <u>right</u> hand.”" + GAP_PROMPT,
-          words: [n("Puella", "nom", "puella"), n("librum", "acc", "liber"), IN(), T(A(n("dextrā", "abl", "dexter"), "manū")), n("manū", "abl", "manus"), P(v("tenet", "teneō", "holds"), ".")],
+          words: [n("Puella", "nom", "puella"), n("librum", "acc", "liber"), IN(), T(A(n("dextrā", "abl", "dexter"), "manū")), n("manū", "abl", "manus", { tag: "after in" }), P(v("tenet", "teneō", "holds"), ".")],
           translation: "The girl holds a book in her <b>right</b> hand.",
           options: forms(["dextrā", "dextrō", "dextram", "dextrae"]), answer: "dextrā",
           whyNot: {
@@ -902,7 +902,7 @@
           ],
           why: "<i>Dēlectat</i> needs a subject: <i>frūctus</i>, short <b>-us</b>, the <b>nominative singular</b>. The long <b>-ūs</b> is another form." },
         { id: "c20-like-9", type: "sentence", shuffle: true, prompt: CASE_PROMPT,
-          words: [n("Discipulī", "nom", "discipulus"), x("dē", "dē", "about"), T(n("senātū", "abl", "senātus")), P(v("legunt", "legō", "read"), ".")],
+          words: [n("Discipulī", "nom", "discipulus"), x("dē", "dē", "about"), T(n("senātū", "abl", "senātus", { tag: "after dē" })), P(v("legunt", "legō", "read"), ".")],
           translation: "The students read about <b>the senate</b>.",
           options: meanings([["abl", "Ablative singular"], ["gen", "Genitive singular"], ["nom", "Nominative plural"], ["acc", "Accusative plural"]]), answer: "abl",
           whyNot: {

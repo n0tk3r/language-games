@@ -472,7 +472,7 @@
           why: "The tense sign <i>-bā-</i> says “was being”, and <b>-tur</b> is passive: <b>Via dēmōnstrābātur</b>, “The way was being shown.”" },
         { id: "c18-impf-2", type: "choice", shuffle: true, gap: true,
           prompt: "“I <u>was being waited for</u> in the field.”" + GAP_PROMPT,
-          words: [IN(true), n("agrō", "abl", "ager"), T(P(pv("exspectābar", "exspectō", "I was being waited for"), "."))],
+          words: [IN(true), n("agrō", "abl", "ager", { tag: "after in" }), T(P(pv("exspectābar", "exspectō", "I was being waited for"), "."))],
           translation: "I <b>was being waited for</b> in the field.",
           options: forms(["exspectābar", "exspectābam", "exspectābor", "exspectābātur"]), answer: "exspectābar",
           whyNot: {
@@ -674,7 +674,7 @@
           why: "“I will be helped”: the future passive. “I” ends in <b>-r</b> after the tense sign <i>-bo-</i>: <b>iuvābor</b>, beside the active <i>iuvābō</i>." },
         { id: "c18-fut-2", type: "choice", shuffle: true, gap: true,
           prompt: "“You (sg.) <u>will be taught</u> in the city.”" + GAP_PROMPT,
-          words: [IN(true), n("urbe", "abl", "urbs"), T(P(pv("docēberis", "doceō", "you (sg.) will be taught"), "."))],
+          words: [IN(true), n("urbe", "abl", "urbs", { tag: "after in" }), T(P(pv("docēberis", "doceō", "you (sg.) will be taught"), "."))],
           translation: "You (sg.) <b>will be taught</b> in the city.",
           options: forms(["docēberis", "docēbis", "docēris", "docēbāris"]), answer: "docēberis",
           whyNot: {
@@ -1560,7 +1560,7 @@
           why: "<b>Hostēs</b> is “the enemy”: several in Latin, so its verb ends in <b>-nt</b>, <i>cupiunt</i>, though English says “desires”." },
         { id: "c18-words-5", type: "choice", shuffle: true, gap: true,
           prompt: "“We learn in <u>school</u>.”" + GAP_PROMPT,
-          words: [IN(true), T(n("lūdō", "abl", "lūdus", { g: "school" })), P(v("discimus", "discō", "we learn"), ".")],
+          words: [IN(true), T(n("lūdō", "abl", "lūdus", { tag: "after in", g: "school" })), P(v("discimus", "discō", "we learn"), ".")],
           translation: "We learn in <b>school</b>.",
           options: forms(["lūdō", "agrō", "caelō", "librō"]), answer: "lūdō",
           whyNot: {

@@ -1,5 +1,6 @@
 /*!
- * Case Detective: its own copy of fifty-four charts of the game Row the Endings (window.CD_ROW_CHARTS).
+ * Case Detective: its own copy of fifty-eight charts of the game Row the Endings, and one chart of its own
+ * (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
  * "Every verb" scripts and draws these charts in the Notebook, each in its chapter's Notebook and in the later
@@ -32,8 +33,13 @@
  * laudātus, -a, -um and the agreement), the
  * question word quis, quid and the question word quī? quae? quod? (a Singular and a Plural block each). (2.23)
  * Fifty-four: chapter 20's fourth declension, frūctus and cornū (a column for each noun; its vocative rows hidden,
- * as Row the Endings has them).
+ * as Row the Endings has them). (2.24) Fifty-seven: chapter 21's present, imperfect and future passive of agō, audiō
+ * and capiō (a column for each verb; the present with its infinitive in a block of its own). (2.25) Fifty-eight:
+ * chapter 22's fifth declension, rēs and diēs (a column for each noun); and the game's own chart c22-ablatives, the
+ * nine uses of the ablative met so far, each with an example (two tables of one column: with no preposition, and with
+ * one).
  *
+ * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives); ids: the others.
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
  *   c19-perfect-passive have no second forms. { id, ch, kind: "verb" | "noun" | "pronoun", title, sub,
@@ -141,7 +147,11 @@ window.CD_ROW_CHARTS = {
   "c20-fructus-cornu",
   "c21-present-passive",
   "c21-imperfect-passive",
-  "c21-future-passive"
+  "c21-future-passive",
+  "c22-res-dies"
+ ],
+ "own": [
+  "c22-ablatives"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -200,7 +210,9 @@ window.CD_ROW_CHARTS = {
   "c20-fructus-cornu": "<i>frūctus</i> and <i>cornū</i>",
   "c21-present-passive": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the present passive",
   "c21-imperfect-passive": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the imperfect passive",
-  "c21-future-passive": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the future passive"
+  "c21-future-passive": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the future passive",
+  "c22-res-dies": "<i>rēs</i> and <i>diēs</i>",
+  "c22-ablatives": "The ablative so far"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -259,7 +271,9 @@ window.CD_ROW_CHARTS = {
   "c20-fructus-cornu": "The fourth declension: genitive <b>-ūs</b>; almost every ending holds a <b>u</b>",
   "c21-present-passive": "Present passive, with its infinitive: the third family, the fourth and <i>-iō</i>",
   "c21-imperfect-passive": "Imperfect passive: <b>-ēbā-</b> in <i>agō</i>, <b>-iēbā-</b> in <i>audiō</i> and <i>capiō</i>",
-  "c21-future-passive": "Future passive: <b>-ar</b>, then a long <b>-ē-</b>, with an <b>i</b> before them in <i>audiō</i> and <i>capiō</i>"
+  "c21-future-passive": "Future passive: <b>-ar</b>, then a long <b>-ē-</b>, with an <b>i</b> before them in <i>audiō</i> and <i>capiō</i>",
+  "c22-res-dies": "The fifth declension: an <b>e</b> in every ending",
+  "c22-ablatives": "Nine uses: with a preposition or without one"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -318,7 +332,9 @@ window.CD_ROW_CHARTS = {
   "c20-fructus-cornu": "Most nouns in <b>-us</b> of this declension are masculine, like <i>frūctus</i>; <i>manus</i>, “hand”, is feminine. A few are neuter and end in <b>-ū</b>, like <i>cornū</i>. <b>-ibus</b> is dative and ablative.",
   "c21-present-passive": "“You (sg.)” has <b>-e-</b> where the active has <b>-i-</b>: <i>agis</i>, but <i>ageris</i>; <i>capis</i>, but <i>caperis</i>. The infinitives <i>agī</i>, to be driven, and <i>capī</i> have no <b>r</b>; <i>audīrī</i>, to be heard, has one.",
   "c21-imperfect-passive": "“I” ends in <b>-r</b> after the tense sign: <i>agēbar</i>, I was being driven, I used to be driven. Mind “they”: <i>agēbantur</i>, they were being driven; <i>agentur</i>, they will be driven.",
-  "c21-future-passive": "Mind the long mark: <i>ageris</i>, you (sg.) are driven; <i>agēris</i>, you (sg.) will be driven. No <i>-bi-</i> here: that is the future of <i>laudō</i> and <i>moneō</i>, <i>laudābitur</i>, <i>monēbitur</i>."
+  "c21-future-passive": "Mind the long mark: <i>ageris</i>, you (sg.) are driven; <i>agēris</i>, you (sg.) will be driven. No <i>-bi-</i> here: that is the future of <i>laudō</i> and <i>moneō</i>, <i>laudābitur</i>, <i>monēbitur</i>.",
+  "c22-res-dies": "“Of” and “to / for” one: a long <b>-ē-</b> after a vowel, <i>diēī</i>; a short one after a consonant, <i>reī</i>, <i>speī</i>. The nouns of this declension are feminine; only <i>diēs</i> is usually masculine. <b>-ēbus</b> is dative and ablative.",
+  "c22-ablatives": "<i>Cum</i> goes with a person, or tells how. Beside an adjective it may drop out: <i>magnā virtūte</i>. A tool has no <i>cum</i>. <i>Ā</i> or <i>ab</i> with a person: “by” beside a passive verb, “from” beside a verb of freeing."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -338,7 +354,8 @@ window.CD_ROW_CHARTS = {
   "c18-present-passive": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
   "c18-imperfect-passive": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
   "c18-future-passive": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
-  "c19-perfect-passive": "<i>laudātus sum</i>, I was praised; <i>laudātus eram</i>, I had been praised; <i>laudātus erō</i>, I will have been praised"
+  "c19-perfect-passive": "<i>laudātus sum</i>, I was praised; <i>laudātus eram</i>, I had been praised; <i>laudātus erō</i>, I will have been praised",
+  "c22-ablatives": "Each use answers its own question"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -351,7 +368,8 @@ window.CD_ROW_CHARTS = {
   "c12-synopsis": "Synopsis",
   "c21-present-passive": "Present passive",
   "c21-imperfect-passive": "Imperfect passive",
-  "c21-future-passive": "Future passive"
+  "c21-future-passive": "Future passive",
+  "c22-ablatives": "The ablative so far"
  },
  "charts": [
   {
@@ -13059,6 +13077,433 @@ window.CD_ROW_CHARTS = {
     }
    ],
    "note": "Second singular: agēris (future) against ageris (present); only the long ē tells them apart."
+  },
+  {
+   "id": "c22-res-dies",
+   "ch": 22,
+   "kind": "noun",
+   "title": "rēs and diēs",
+   "sub": "Fifth declension",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "rēs",
+       "entry": "rēs, reī, f.",
+       "gloss": "thing, matter"
+      },
+      {
+       "w": "diēs",
+       "entry": "diēs, diēī, m.",
+       "gloss": "day"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "rēs",
+        "src": "ref",
+        "s": "r",
+        "e": "ēs"
+        },
+        {
+        "f": "diēs",
+        "src": "ref",
+        "s": "di",
+        "e": "ēs"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "reī",
+        "src": "ref",
+        "s": "r",
+        "e": "eī"
+        },
+        {
+        "f": "diēī",
+        "src": "ref",
+        "s": "di",
+        "e": "ēī"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "reī",
+        "src": "ref",
+        "s": "r",
+        "e": "eī"
+        },
+        {
+        "f": "diēī",
+        "src": "ref",
+        "s": "di",
+        "e": "ēī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "rem",
+        "src": "ref",
+        "s": "r",
+        "e": "em"
+        },
+        {
+        "f": "diem",
+        "src": "ref",
+        "s": "di",
+        "e": "em"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "rē",
+        "src": "ref",
+        "s": "r",
+        "e": "ē"
+        },
+        {
+        "f": "diē",
+        "src": "ref",
+        "s": "di",
+        "e": "ē"
+        }
+       ]
+      },
+      {
+       "k": "vocs",
+       "label": "Voc.",
+       "name": "vocative singular",
+       "cells": [
+        {
+        "f": "rēs",
+        "src": "ref",
+        "s": "r",
+        "e": "ēs"
+        },
+        {
+        "f": "diēs",
+        "src": "ref",
+        "s": "di",
+        "e": "ēs"
+        }
+       ],
+       "voc": true
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "rēs",
+       "entry": "rēs, reī, f.",
+       "gloss": "thing, matter"
+      },
+      {
+       "w": "diēs",
+       "entry": "diēs, diēī, m.",
+       "gloss": "day"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "rēs",
+        "src": "ref",
+        "s": "r",
+        "e": "ēs"
+        },
+        {
+        "f": "diēs",
+        "src": "ref",
+        "s": "di",
+        "e": "ēs"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "rērum",
+        "src": "ref",
+        "s": "r",
+        "e": "ērum"
+        },
+        {
+        "f": "diērum",
+        "src": "ref",
+        "s": "di",
+        "e": "ērum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "rēbus",
+        "src": "ref",
+        "s": "r",
+        "e": "ēbus"
+        },
+        {
+        "f": "diēbus",
+        "src": "ref",
+        "s": "di",
+        "e": "ēbus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "rēs",
+        "src": "ref",
+        "s": "r",
+        "e": "ēs"
+        },
+        {
+        "f": "diēs",
+        "src": "ref",
+        "s": "di",
+        "e": "ēs"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "rēbus",
+        "src": "ref",
+        "s": "r",
+        "e": "ēbus"
+        },
+        {
+        "f": "diēbus",
+        "src": "ref",
+        "s": "di",
+        "e": "ēbus"
+        }
+       ]
+      },
+      {
+       "k": "vocp",
+       "label": "Voc.",
+       "name": "vocative plural",
+       "cells": [
+        {
+        "f": "rēs",
+        "src": "ref",
+        "s": "r",
+        "e": "ēs"
+        },
+        {
+        "f": "diēs",
+        "src": "ref",
+        "s": "di",
+        "e": "ēs"
+        }
+       ],
+       "voc": true
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "The e of the genitive and dative singular is long after a vowel (diēī) and short after a consonant (reī)."
+  },
+  {
+   "id": "c22-ablatives",
+   "ch": 22,
+   "kind": "noun",
+   "title": "The ablative so far",
+   "sub": "With a preposition or without one",
+   "blocks": [
+    {
+     "label": "No preposition",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "means",
+       "label": "Means: with what?",
+       "name": "ablative of means",
+       "cells": [
+        {
+        "f": "oculīs",
+        "src": "own",
+        "s": "ocul",
+        "e": "īs"
+        }
+       ]
+      },
+      {
+       "k": "time",
+       "label": "Time: when?",
+       "name": "ablative of time when or within which",
+       "cells": [
+        {
+        "f": "eō annō",
+        "src": "own",
+        "s": "eō ann",
+        "e": "ō"
+        }
+       ]
+      },
+      {
+       "k": "sep",
+       "label": "Separation: from what?",
+       "name": "ablative of separation",
+       "cells": [
+        {
+        "f": "līberat timōre",
+        "src": "own",
+        "s": "līberat timōr",
+        "e": "e"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "With a preposition",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "where",
+       "label": "Place: where?",
+       "name": "ablative of place where",
+       "cells": [
+        {
+        "f": "in patriā",
+        "src": "own",
+        "s": "in patri",
+        "e": "ā"
+        }
+       ]
+      },
+      {
+       "k": "from",
+       "label": "Place: from where?",
+       "name": "ablative of place from which",
+       "cells": [
+        {
+        "f": "ex urbe",
+        "src": "own",
+        "s": "ex urb",
+        "e": "e"
+        }
+       ]
+      },
+      {
+       "k": "accomp",
+       "label": "Accompaniment: with whom?",
+       "name": "ablative of accompaniment",
+       "cells": [
+        {
+        "f": "cum amīcō",
+        "src": "own",
+        "s": "cum amīc",
+        "e": "ō"
+        }
+       ]
+      },
+      {
+       "k": "manner",
+       "label": "Manner: how?",
+       "name": "ablative of manner",
+       "cells": [
+        {
+        "f": "cum virtūte",
+        "src": "own",
+        "s": "cum virtūt",
+        "e": "e"
+        }
+       ]
+      },
+      {
+       "k": "agent",
+       "label": "Agent: by whom?",
+       "name": "ablative of personal agent",
+       "cells": [
+        {
+        "f": "ā puerō",
+        "src": "own",
+        "s": "ā puer",
+        "e": "ō"
+        }
+       ]
+      },
+      {
+       "k": "number",
+       "label": "After a number: of whom?",
+       "name": "ablative after a number",
+       "cells": [
+        {
+        "f": "ūnus ex puerīs",
+        "src": "own",
+        "s": "ūnus ex puer",
+        "e": "īs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "Cum goes with a person, or tells how. A tool has no cum."
   }
  ]
 };

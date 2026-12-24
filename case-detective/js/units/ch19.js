@@ -854,7 +854,7 @@
           why: "<i>Agō, agere, ēgī,</i> <b>āctum</b>: the fourth part must be learned with the verb. From it comes the participle <i>āctus</i>." },
         { id: "c19-parts-2", type: "choice", shuffle: true, gap: true,
           prompt: "“The time <u>was spent</u> in the field.”" + GAP_PROMPT,
-          words: [IN(true), n("agrō", "abl", "ager"), S(n("tempus", "nom", "tempus")), T(P(ppv("āctum est", "agō", "was spent"), "."))],
+          words: [IN(true), n("agrō", "abl", "ager", { tag: "after in" }), S(n("tempus", "nom", "tempus")), T(P(ppv("āctum est", "agō", "was spent"), "."))],
           translation: "The time <b>was spent</b> in the field.",
           options: forms(["āctum est", "ēgit", "gestum est", "ācta sunt"]), answer: "āctum est",
           whyNot: {
@@ -1126,7 +1126,7 @@
           why: "One gives a thing to a person: the dative <b>Cui</b>, “to whom?”. <i>Cuius</i>, two letters longer, asks “whose?”." },
         { id: "c19-quis-5", type: "choice", shuffle: true, gap: true,
           prompt: "“<u>Whom</u> did you (sg.) see on the road?”" + GAP_PROMPT,
-          words: [T(qs("Quem", "acc", "whom?")), IN(), n("viā", "abl", "via"), P(v("vīdistī", "videō", "you (sg.) saw"), "?")],
+          words: [T(qs("Quem", "acc", "whom?")), IN(), n("viā", "abl", "via", { tag: "after in" }), P(v("vīdistī", "videō", "you (sg.) saw"), "?")],
           translation: "<b>Whom</b> did you (sg.) see on the road?",
           options: forms(["Quem", "Quis", "Cui", "Quid"]), answer: "Quem",
           whyNot: {
