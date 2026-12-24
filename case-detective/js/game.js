@@ -8193,4 +8193,6 @@
       if (document.fonts.ready && document.fonts.ready.then) { document.fonts.ready.then(function () { refit(); }); }
     } catch (e) { /* ignore */ }
   }
+  /* (the page's last script, started.js, says so on the desk where the game did not come this far) */
+  window.CD_STARTED = true;
 })();
