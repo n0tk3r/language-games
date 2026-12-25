@@ -1312,8 +1312,13 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .d-box { position: relative; display: block; width: 100%; min-height: 44px; padding: 3px 4px; border: 2px dashed #8a6d3b; border-radius: 9px; background: #fff; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .d-box .d-f { visibility: hidden; }
 /* (2.23) Test yourself in a chart whose tables have closed up: the box's sides as on a phone under 346 px, so chapter 19's
-   perfect passive (forms of two words in three columns) stands whole from 390 px as every other chart does */
-.rc-tables.close.test .d-box { padding-left: 2px; padding-right: 2px; }
+   perfect passive (forms of two words in three columns) stands whole from 390 px as every other chart does.
+   (2.27) Chapter 24's laudandus eram is a letter longer in each column, and the box's own sides (its rim and its air,
+   left and right) still split that chart by column up to 413 px. Now the box adds no width at all: its rim stands
+   in the cell's own air, 2 px to each side, and the form reaches from rim to rim. While a box is shut its form is
+   not seen, and once it is open the rim is gone: the form stands where it stands in reading mode, and the chart is
+   whole wherever it is whole there. */
+.rc-tables.close.test .d-box { width: calc(100% + 4px); margin-left: -2px; margin-right: -2px; padding-left: 0; padding-right: 0; }
 .d-q { position: absolute; left: 0; right: 0; top: 50%; margin-top: -11px; color: var(--ink-2); font: 800 20px/22px var(--f-ui); text-align: center; }
 .d-box.open { border-color: transparent; background: none; cursor: default; }
 .d-box.open .d-f { visibility: visible; }

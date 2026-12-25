@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of sixty-one charts of the game Row the Endings, and one chart of its own
+ * Case Detective: its own copy of sixty-two charts of the game Row the Endings, and two charts of its own
  * (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
@@ -40,12 +40,18 @@
  * one). (2.26) Sixty-one: chapter 23's four participles of laudō and moneō, and of agō, audiō and capiō (a row for each
  * participle, a column for each verb; the masculine in each cell, without Row the Endings' second forms, as in
  * chapter 19's chart: the note says that the three in -us go like magnus), and laudāns declined (a column for the
- * masculine and feminine and one for the neuter, as potēns).
+ * masculine and feminine and one for the neuter, as potēns). (2.27) Sixty-two: chapter 24's passive periphrastic,
+ * laudandus sum, eram, erō (a column for each tense; the masculine in each cell, without Row the
+ * Endings' two second forms, the feminine and the neuter, as in chapter 19's chart: the note says that the -ndus form
+ * agrees with the subject); and the game's own chart c24-absolute, the four kinds of ablative absolute, each with an
+ * example under its English, word for word (two tables of one column: with a participle, and with none).
  *
- * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives); ids: the others.
+ * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
+ *   c24-absolute); ids: the others.
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
- *   c19-perfect-passive and (2.26) of c23-participles-1 and c23-participles-2 have no second forms. { id, ch, kind: "verb" | "noun" | "pronoun", title, sub,
+ *   c19-perfect-passive, (2.26) of c23-participles-1 and c23-participles-2 and (2.27) of c24-periphrastic have no
+ *   second forms. { id, ch, kind: "verb" | "noun" | "pronoun", title, sub,
  *   note, vocOn?, blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s,
  *   e, src, given?, alts? } ] } ] } ] }; (2.12) the game draws a "pronoun" chart as a "noun" chart (only "verb"
  *   differs). A cell's form f is s + e; the game prints e in bold. A row with voc: true is the vocative, shown only
@@ -66,10 +72,15 @@
  *   Endings' meanings); (2.22) c19-perfect-passive: the first form of each tense with its meaning, as chapter 12's
  *   (Row the Endings' future perfect column says "I shall have been praised"; the game says "will"; (2.23) and the
  *   perfect "I was praised" alone, so that the table stands whole under the line on a phone of 360 px); (2.26)
- *   c23-participles-1: laudō and moneō as in chapter 18's three, praise and warn. Every other chart joins the
- *   entries and meanings of its first block's columns.
+ *   c23-participles-1: laudō and moneō as in chapter 18's three, praise and warn; (2.27) c24-periphrastic: its
+ *   three first forms, then their three meanings ("I have to be, had to be, will have to be praised": Row the
+ *   Endings' columns say "I must be praised" and "I shall have to be praised"; one line for the three, shorter than
+ *   chapter 19's, so that the table stands whole under it on a small phone). Every other chart joins the entries
+ *   and meanings of its first block's columns.
  * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
- *   eight, whose titles differ in one word; every other chart's button has its title.
+ *   eight, whose titles differ in one word; chapter 21's three, c22-ablatives and chapter 23's three; (2.27)
+ *   c24-periphrastic ("Passive periphrastic") and c24-absolute ("Ablative absolute"); every other chart's button
+ *   has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -91,7 +102,9 @@
  *   of "I", "you" and "we", quis and quid alone, and quī? quae? quod? with a noun. (2.23) So are those of chapter
  *   20's: most nouns in -us of this declension are masculine, manus is feminine, a few are neuter in -ū, and -ibus
  *   is the dative and the ablative. (2.26) So are those of chapter 23's three: they give the English of the four
- *   participles, the two stems, the i that audiō and capiō keep, and the ablative laudante beside potentī.
+ *   participles, the two stems, the i that audiō and capiō keep, and the ablative laudante beside potentī. (2.27)
+ *   So are those of chapter 24's chart: they say "the -ndus form", as the chapter's files do, with sum for what has
+ *   to be done, its agreement with the subject, and the dative of the person who has to do it.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -156,10 +169,12 @@ window.CD_ROW_CHARTS = {
   "c22-res-dies",
   "c23-participles-1",
   "c23-participles-2",
-  "c23-laudans"
+  "c23-laudans",
+  "c24-periphrastic"
  ],
  "own": [
-  "c22-ablatives"
+  "c22-ablatives",
+  "c24-absolute"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -223,7 +238,9 @@ window.CD_ROW_CHARTS = {
   "c22-ablatives": "The ablative so far",
   "c23-participles-1": "<i>laudō</i> and <i>moneō</i>: the four participles",
   "c23-participles-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the four participles",
-  "c23-laudans": "<i>laudāns</i>, (gen.) <i>laudantis</i>"
+  "c23-laudans": "<i>laudāns</i>, (gen.) <i>laudantis</i>",
+  "c24-absolute": "The ablative absolute",
+  "c24-periphrastic": "<i>laudandus sum</i>: the passive periphrastic"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -287,7 +304,9 @@ window.CD_ROW_CHARTS = {
   "c22-ablatives": "Nine uses: with a preposition or without one",
   "c23-participles-1": "Two from the present stem, two from the fourth part",
   "c23-participles-2": "The third family, the fourth and <i>-iō</i>: two stems again",
-  "c23-laudans": "The present participle declined: like <i>potēns</i>, but one ending differs"
+  "c23-laudans": "The present participle declined: like <i>potēns</i>, but one ending differs",
+  "c24-absolute": "A pair set apart: two words, both ablative",
+  "c24-periphrastic": "The <b>-ndus</b> form with <i>sum</i>: what has to be done"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -351,7 +370,9 @@ window.CD_ROW_CHARTS = {
   "c22-ablatives": "<i>Cum</i> goes with a person, or tells how. Beside an adjective it may drop out: <i>magnā virtūte</i>. A tool has no <i>cum</i>. <i>Ā</i> or <i>ab</i> with a person: “by” beside a passive verb, “from” beside a verb of freeing.",
   "c23-participles-1": "<i>Laudāns</i>, praising; <i>laudātus</i>, praised; <i>laudātūrus</i>, about to praise; <i>laudandus</i>, to be praised. The three in <b>-us</b> go like <i>magnus</i>: <i>-us, -a, -um</i>.",
   "c23-participles-2": "<i>Agēns</i>, driving; <i>āctus</i>, driven; <i>āctūrus</i>, about to drive; <i>agendus</i>, to be driven. <i>Audiō</i> and <i>capiō</i> keep their <b>i</b>: <i>audiēns</i>, <i>capiendus</i>.",
-  "c23-laudans": "“By / with / from” one is <i>laudante</i>, with <b>-e</b>; a plain adjective like <i>potēns</i> has <b>-ī</b>. The neuter’s object form of one is <i>laudāns</i>. So too <i>monēns</i>, <i>agēns</i>, <i>audiēns</i>."
+  "c23-laudans": "“By / with / from” one is <i>laudante</i>, with <b>-e</b>; a plain adjective like <i>potēns</i> has <b>-ī</b>. The neuter’s object form of one is <i>laudāns</i>. So too <i>monēns</i>, <i>agēns</i>, <i>audiēns</i>.",
+  "c24-absolute": "Make a clause: <b>when</b>, <b>since</b> or <b>although</b>. Beside a past verb, <i>datō</i> is “had been given” and <i>nārrante</i> “was telling”. No preposition; the noun has no other job.",
+  "c24-periphrastic": "The <b>-ndus</b> form agrees with the subject: <i>laudanda est</i>, she has to be praised. Who has to do it stands in the dative: <i>mihi laudandus est</i>, he has to be praised by me."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -373,7 +394,9 @@ window.CD_ROW_CHARTS = {
   "c18-future-passive": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
   "c19-perfect-passive": "<i>laudātus sum</i>, I was praised; <i>laudātus eram</i>, I had been praised; <i>laudātus erō</i>, I will have been praised",
   "c22-ablatives": "Each use answers its own question",
-  "c23-participles-1": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn"
+  "c23-participles-1": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
+  "c24-absolute": "Word for word here; in a sentence English makes a clause",
+  "c24-periphrastic": "<i>laudandus sum</i>, <i>eram</i>, <i>erō</i>: I have to be, had to be, will have to be praised"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -390,7 +413,9 @@ window.CD_ROW_CHARTS = {
   "c22-ablatives": "The ablative so far",
   "c23-participles-1": "<i>laudō</i>, <i>moneō</i>",
   "c23-participles-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>",
-  "c23-laudans": "<i>laudāns</i> declined"
+  "c23-laudans": "<i>laudāns</i> declined",
+  "c24-absolute": "Ablative absolute",
+  "c24-periphrastic": "Passive periphrastic"
  },
  "charts": [
   {
@@ -13998,6 +14023,275 @@ window.CD_ROW_CHARTS = {
    ],
    "vocOn": false,
    "note": "Like potēns, but as a participle the ablative singular is laudante (as a plain adjective, -ī). The other three participles decline like magnus."
+  },
+  {
+   "id": "c24-absolute",
+   "ch": 24,
+   "kind": "noun",
+   "title": "The ablative absolute",
+   "sub": "A pair set apart: two words, both ablative",
+   "blocks": [
+    {
+     "label": "With a participle",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "perf",
+       "label": "“with the signal given”",
+       "name": "perfect participle: with the signal given",
+       "cells": [
+        {
+        "f": "signō datō",
+        "src": "own",
+        "s": "signō dat",
+        "e": "ō"
+        }
+       ]
+      },
+      {
+       "k": "pres",
+       "label": "“with father telling”",
+       "name": "present participle: with father telling",
+       "cells": [
+        {
+        "f": "patre nārrante",
+        "src": "own",
+        "s": "patre nārrant",
+        "e": "e"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "With no participle",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "nouns",
+       "label": "“with Caesar as leader”",
+       "name": "two nouns: with Caesar as leader",
+       "cells": [
+        {
+        "f": "Caesare duce",
+        "src": "own",
+        "s": "Caesare duc",
+        "e": "e"
+        }
+       ]
+      },
+      {
+       "k": "adj",
+       "label": "“with the sea rough”",
+       "name": "a noun and an adjective: with the sea rough",
+       "cells": [
+        {
+        "f": "marī asperō",
+        "src": "own",
+        "s": "marī asper",
+        "e": "ō"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "English makes a clause: when, since or although."
+  },
+  {
+   "id": "c24-periphrastic",
+   "ch": 24,
+   "kind": "verb",
+   "title": "laudandus sum: the passive periphrastic",
+   "sub": "The gerundive with sum: what has to be done",
+   "blocks": [
+    {
+     "label": "Passive periphrastic",
+     "cols": [
+      {
+       "w": "present",
+       "entry": "laudandus sum",
+       "gloss": "I must be praised"
+      },
+      {
+       "w": "imperfect",
+       "entry": "laudandus eram",
+       "gloss": "I had to be praised"
+      },
+      {
+       "w": "future",
+       "entry": "laudandus erō",
+       "gloss": "I shall have to be praised"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "laudandus sum",
+        "src": "pattern",
+        "s": "laudandus ",
+        "e": "sum"
+        },
+        {
+        "f": "laudandus eram",
+        "src": "pattern",
+        "s": "laudandus ",
+        "e": "eram"
+        },
+        {
+        "f": "laudandus erō",
+        "src": "pattern",
+        "s": "laudandus ",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "laudandus es",
+        "src": "pattern",
+        "s": "laudandus ",
+        "e": "es"
+        },
+        {
+        "f": "laudandus erās",
+        "src": "pattern",
+        "s": "laudandus ",
+        "e": "erās"
+        },
+        {
+        "f": "laudandus eris",
+        "src": "pattern",
+        "s": "laudandus ",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "laudandus est",
+        "src": "pattern",
+        "s": "laudandus ",
+        "e": "est"
+        },
+        {
+        "f": "laudandus erat",
+        "src": "pattern",
+        "s": "laudandus ",
+        "e": "erat"
+        },
+        {
+        "f": "laudandus erit",
+        "src": "pattern",
+        "s": "laudandus ",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "laudandī sumus",
+        "src": "pattern",
+        "s": "laudandī ",
+        "e": "sumus"
+        },
+        {
+        "f": "laudandī erāmus",
+        "src": "pattern",
+        "s": "laudandī ",
+        "e": "erāmus"
+        },
+        {
+        "f": "laudandī erimus",
+        "src": "pattern",
+        "s": "laudandī ",
+        "e": "erimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "laudandī estis",
+        "src": "pattern",
+        "s": "laudandī ",
+        "e": "estis"
+        },
+        {
+        "f": "laudandī erātis",
+        "src": "pattern",
+        "s": "laudandī ",
+        "e": "erātis"
+        },
+        {
+        "f": "laudandī eritis",
+        "src": "pattern",
+        "s": "laudandī ",
+        "e": "eritis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "laudandī sunt",
+        "src": "pattern",
+        "s": "laudandī ",
+        "e": "sunt"
+        },
+        {
+        "f": "laudandī erant",
+        "src": "pattern",
+        "s": "laudandī ",
+        "e": "erant"
+        },
+        {
+        "f": "laudandī erunt",
+        "src": "pattern",
+        "s": "laudandī ",
+        "e": "erunt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The gerundive agrees with the subject, like an adjective: laudanda (a woman), laudandum (a thing). The person by whom it must be done goes in the dative: mihi laudandus est."
   }
  ]
 };
