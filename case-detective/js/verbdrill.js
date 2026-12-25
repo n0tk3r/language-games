@@ -172,7 +172,8 @@
  * of the rounds on the verb of the second conjugation; two on the participles, one of each kind, on two verbs no other
  * question of the round asks and on two different participles; FRESH_VERB_ONLY of ten on its nine verbs; the rest
  * chart, synopsis, third, fourth and en (the kind entry leaves the round of ten). (2.27) Chapter 24: as chapter 23's,
- * with FRESH_VERB_ONLY of ten on its eight verbs.
+ * with FRESH_VERB_ONLY of ten on its eight verbs. (2.28) Chapter 25: as chapter 24's, on its nine verbs (none takes
+ * the passive; ait is never drilled).
  * The cards of a question are the right one and only real forms of the same verb (or their English) that a file
  * of that chapter may ask. Option keys: every card's key is the cell it stands for ("impf.3p"; for the versions
  * kind the cell and the version, "pres.3s/ing"), a Latin card's label is the form (latin: true). A key is never
@@ -250,7 +251,12 @@
      system alone is drilled, as audeō's) and revertō has passive:no (its passive forms are the deponent's, “I turn back”) */
   /* (2.27) 24: accipiō, excipiō, recipiō, pellō, expellō and quaerō take it; rīdeō has passive:no (with no object in
      this game: “laugh”), and so has nārrō (“I am told” is English for mihi nārrātur, not for nārror) */
-  var PASS_TO = 24;
+  /* (2.28) 25: none of its nine drilled verbs takes it, each with passive:no in the table. crēdō (the person believed is
+     a dative: “I am believed” is mihi crēditur), negō (“I am denied” is English for mihi negātur), nesciō (“be
+     ignorant” here), iaceō (no object), patefaciō (its passive is patefīō, a later chapter's); nūntiō as prōnūntiō,
+     putō (“I am supposed” says a duty in English), spērō as cupiō and suscipiō as incipiō (first and second persons
+     that read badly: news, a hope and a task have a passive, a person has not) */
+  var PASS_TO = 25;
   /* (2.24) the chapter from which a file may ask the passive of a verb, by its conjugation: nothing of the third, the
      fourth or the -iō verbs before chapter 21 */
   var PASS_FROM_OF = { "1": PASS_FROM, "2": PASS_FROM, "3": 21, "4": 21, "3-io": 21 };
@@ -277,9 +283,11 @@
      And five whose four cards would not read well or would not be sure: habeō ("having" beside "having been had"),
      cōgitō ("having been thought"), tolerō ("borne" reads like "born"), iuvō (its future active participle is
      iuvātūrus, not made on iūtum) and alō (altus is the class's word for "high"). (2.27) And chapter 24's rīdeō, which
-     takes no object in this game (passive:no): the fourteenth of the first list */
+     takes no object in this game (passive:no): the fourteenth of the first list. (2.28) And two of chapter 25, the
+     last of the second list: nesciō, whose English in this game is "be ignorant" (nothing to say for nescītus and
+     nesciendus), and spērō, "hope" ("having been hoped" wants a "for" that its other forms do not) */
   var PTC_OUT = ["ch10-venio", "ch14-curro", "ch05-maneo", "ch05-remaneo", "ch13-sto", "ch10-vivo", "ch20-discedo", "ch01-erro", "ch05-ceno", "ch21-laboro", "ch17-navigo", "ch18-fluo", "ch23-reverto", "ch24-rideo",
-    "ch03-habeo", "ch01-cogito", "ch06-tolero", "ch04-iuvo", "ch13-alo"];
+    "ch03-habeo", "ch01-cogito", "ch06-tolero", "ch04-iuvo", "ch13-alo", "ch25-nescio", "ch25-spero"];
   /* (2.22) the look-alike fourth parts of each verb, in the order its cards take them (the first three; D12: at least two
      real fourth parts of other verbs of the pool that look like it, never a made-up form). T8's groups: ductum, doctum,
      dictum; missum, āmissum, commissum, admissum; āctum, captum, factum, iactum; lēctum, dīlēctum, neglēctum,
@@ -361,7 +369,18 @@
     "ch24-accipio": ["ch24-excipio", "ch24-recipio", "ch10-capio"], "ch24-excipio": ["ch24-accipio", "ch24-recipio", "ch17-incipio"],
     "ch24-recipio": ["ch24-accipio", "ch24-excipio", "ch10-capio"], "ch24-pello": ["ch24-expello", "ch14-curro", "ch23-verto"],
     "ch24-expello": ["ch24-pello", "ch24-excipio", "ch23-opprimo"], "ch24-narro": ["ch01-erro", "ch17-navigo", "ch19-paro"],
-    "ch24-quaero": ["ch23-peto", "ch10-audio", "ch17-cupio"], "ch24-rideo": ["ch01-video", "ch11-mitto", "ch21-iubeo"] };
+    "ch24-quaero": ["ch23-peto", "ch10-audio", "ch17-cupio"], "ch24-rideo": ["ch01-video", "ch11-mitto", "ch21-iubeo"],
+    /* (2.28) chapter 25's eight (iaceō has no fourth part): crēditum beside crētum and creātum (three verbs in cre-:
+       crēdō, cernō, creō) and dēbitum (-itum); negātum beside nārrātum, neglēctum and nāvigātum (verbs in n-);
+       nescītum beside scītum (sciō with ne- in front), audītum and petītum (-ītum); nūntiātum beside prōnūntiātum (its
+       own compound), nārrātum and mūtātum; patefactum beside factum (faciō with pate- in front), iactum and tāctum
+       (-actum); putātum beside parātum, mūtātum and petītum (p, a vowel, t); spērātum beside superātum, servātum
+       and parātum; susceptum beside acceptum, receptum and inceptum (capiō with a piece in front). No list of an
+       earlier verb names them, so the cards of chapters 19 to 24 stay */
+    "ch25-credo": ["ch22-cerno", "ch12-creo", "ch01-debeo"], "ch25-nego": ["ch24-narro", "ch17-neglego", "ch17-navigo"],
+    "ch25-nescio": ["ch21-scio", "ch10-audio", "ch23-peto"], "ch25-nuntio": ["ch20-pronuntio", "ch24-narro", "ch14-muto"],
+    "ch25-patefacio": ["ch10-facio", "ch15-iacio", "ch21-tango"], "ch25-puto": ["ch19-paro", "ch14-muto", "ch23-peto"],
+    "ch25-spero": ["ch05-supero", "ch01-servo", "ch19-paro"], "ch25-suscipio": ["ch24-accipio", "ch24-recipio", "ch17-incipio"] };
   /* (2.22) the verb's own forms that may fill the cards where it has two look-alikes only, in this order: none is in the
      prompt (the first three parts), none ends in -um */
   var FOURTH_OWN = ["pres.2p", "perf.3s", "fut.1s"];
@@ -435,7 +454,16 @@
        the family's -āvī. Each group counts only from chapter 24, where its first verb is in the pool */
     ["ch24-accipio", "ch24-excipio", "ch24-recipio", "ch10-capio"], ["ch24-pello", "ch24-expello", "ch22-tollo", "ch12-cado", "ch21-tango"],
     ["ch24-quaero", "ch23-peto", "ch10-audio", "ch17-cupio"],
-    ["ch24-rideo", "ch11-mitto", "ch05-maneo", "ch21-iubeo"]];
+    ["ch24-rideo", "ch11-mitto", "ch05-maneo", "ch21-iubeo"],
+    /* (2.28) the look-alikes of chapter 25's verbs: crēdidī beside crēvī and creāvī (crēdō, cernō and creō: the slip to
+       teach) and dedī, as whose third part it is made; iacuī beside iēcī (iaceō and iaciō: the slip to teach) and
+       the -uī thirds tenuī and docuī; nescīvī beside scīvī (sciō with ne- in front), audīvī and petīvī (-īvī);
+       patefēcī beside fēcī (faciō with pate- in front), iēcī and cēpī (a long ē in the stem); suscēpī beside accēpī,
+       recēpī and cēpī (capiō with a piece in front). negō, nūntiō, putō and spērō have none: their third part is the
+       family's -āvī. Each group counts only from chapter 25, where its first verb is in the pool */
+    ["ch25-credo", "ch22-cerno", "ch12-creo", "ch01-do"], ["ch25-iaceo", "ch15-iacio", "ch14-teneo", "ch08-doceo"],
+    ["ch25-nescio", "ch21-scio", "ch10-audio", "ch23-peto"], ["ch25-patefacio", "ch10-facio", "ch15-iacio", "ch10-capio"],
+    ["ch25-suscipio", "ch24-accipio", "ch24-recipio", "ch10-capio"]];
   /* (2.17) verbs that never stand on the cards of one question: appellō names, vocō calls (the plan of chapter 14, T15).
      appellō is in no pool before chapter 14, so the cards of chapters 1 to 13 stay as they were. (2.20) Nor cupiō and
      dēsīderō, whose entries both say “desire, long for” (the plan of chapter 17, T16); both are of chapter 17 */
@@ -460,7 +488,10 @@
     "ch23-opprimo": "ch23-premo", "ch23-averto": "ch23-verto", "ch23-reverto": "ch23-verto", "ch23-peto": "ch10-audio", "ch23-ostendo": "ch20-defendo",
     /* (2.27) and chapter 24's: accēpī, excēpī and recēpī as cēpī (capiō with ac-, ex-, re- in front), expulī beside
        pepulī (pellō with ex- in front, its first sound not doubled), quaesīvī as petīvī (its -īvī) */
-    "ch24-accipio": "ch10-capio", "ch24-excipio": "ch10-capio", "ch24-recipio": "ch10-capio", "ch24-expello": "ch24-pello", "ch24-quaero": "ch23-peto" };
+    "ch24-accipio": "ch10-capio", "ch24-excipio": "ch10-capio", "ch24-recipio": "ch10-capio", "ch24-expello": "ch24-pello", "ch24-quaero": "ch23-peto",
+    /* (2.28) and chapter 25's: crēdidī as dedī (crēd- takes -id- as d- takes -ed-), patefēcī as fēcī (faciō with
+       pate- in front), suscēpī as cēpī (capiō with sus- in front). nescīvī is the fourth conjugation's own rule */
+    "ch25-credo": "ch01-do", "ch25-patefacio": "ch10-facio", "ch25-suscipio": "ch10-capio" };
   function apart(v, w) { return APART.some(function (g) { return (g[0] === v.id && g[1] === w.id) || (g[1] === v.id && g[0] === w.id); }); }
   var PERSON = { "1s": "1st person singular", "2s": "2nd person singular", "3s": "3rd person singular", "1p": "1st person plural", "2p": "2nd person plural", "3p": "3rd person plural" };
   var PSHORT = { "1s": "1st sg.", "2s": "2nd sg.", "3s": "3rd sg.", "1p": "1st pl.", "2p": "2nd pl.", "3p": "3rd pl." };
@@ -497,7 +528,11 @@
      the passive of six (not nārrō's or rīdeō's), the participles of seven (not rīdeō's), and eight fourth parts, held
      against their golden lists.
      The chapter's -ndus with sum is its case files' and the Notebook's */
-  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
+  /* (2.28) and 25, its nine drilled verbs (crēdō, iaceō, negō, nesciō, nūntiō, patefaciō, putō, spērō, suscipiō) in the
+     six tenses, the passive of none, the participles of six (not iaceō's, which has no fourth part, nesciō's or
+     spērō's), and eight fourth parts, held against their golden lists (ait, two forms alone, is never drilled).
+     The chapter's infinitives are its case files' and the Notebook's */
+  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25];
   var LAST = READY[READY.length - 1];
   /* the chapters with an "Every verb" file in this release (chapters 2 and 3 add no verb grammar; (2.9) chapter 7 has
      one for its new verb audeō, chapter 8 for the 3rd conjugation; (2.13) chapter 9 has none: it teaches no verb;
@@ -507,7 +542,8 @@
   /* (2.22) and chapter 19 one for its three new verbs and the fourth part (the kind fourth) */
   /* (2.23) and chapter 20 one for its five new verbs */
   /* (2.27) and chapter 24 one for its eight new verbs (no new form in the drill) */
-  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
+  /* (2.28) and chapter 25 one for its nine new verbs (no new form in the drill) */
+  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25];
   /* the book's model verbs: the chart question draws them twice as often ((2.9) agō, the book's model of the 3rd
      conjugation; (2.13) audiō and capiō, the book's models of the 4th conjugation and the -iō verbs) */
   var MODELS = { "ch01-laudo": 1, "ch01-moneo": 1, "ch08-ago": 1, "ch10-audio": 1, "ch10-capio": 1 };
@@ -2054,6 +2090,10 @@
       if (v.id === "ch18-lego") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + ", with a long " + la("ē") + "."; }
       /* (2.24) relīquī as vīcī: the n of relinqu- (vinc-) drops and its i is long */
       if (v.id === "ch21-relinquo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + ", with a long " + la("ī") + " and no " + la("n") + "."; }
+      /* (2.28) chapter 25: crēdidī beside dedī, in the words of quaesīvī's note; patefēcī is fēcī with pate- in front
+         and suscēpī is cēpī with sus- in front, in the words of accēpī's note */
+      if (v.id === "ch25-credo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; }
+      if (v.id === "ch25-patefacio" || v.id === "ch25-suscipio") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la(v.id === "ch25-patefacio" ? "pate-" : "sus-") + " in front."; }
       /* (2.27) chapter 24: accēpī, excēpī and recēpī are cēpī with ac-, ex-, re- in front, in the words of āvertī's note;
          expulī is pellō's third part with ex- in front and without its doubled sound (pepulī); quaesīvī as petīvī, in
          the words of petīvī's note */
@@ -2921,6 +2961,24 @@
           end(tail24(cap24.map(function (x) { return x.parts[2]; }))) + ", " + end(tail24(cap24.map(function (x) { return x.parts[3]; }))) + ".";
         b3 = cap(numWord(size)) + " questions: " + numWord(PASS_ROUND_23) + " on the passive, two on the participles, " + numWord(FRESH_VERB_ONLY) + " on the new verbs. " + (chart23 ? "The participles’ charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
       }
+      /* (2.28) chapter 25: nine new verbs in the drill and no new form (the chapter's infinitives are its case files' and
+         the Notebook's; ait, two forms alone, is never drilled and is not named). Three beats; the blurb and beat 1 as
+         chapter 20's. Beat 2 the families, read from the verbs: negō, nūntiō, putō and spērō like laudō, iaceō like
+         moneō, crēdō like agō, nesciō like audiō, patefaciō and suscipiō like capiō: one sentence, a family a clause,
+         semicolons between them, the last pair with a comma. Beat 3 what a round holds and the charts, as chapter 24's
+         with a shorter last sentence. (In two sentences, the pair joined by “and”, beat 2 took five lines of the bubble
+         and stood 12 px taller than a 360x640 screen above the card's four rows; beat 3 with chapter 24's last
+         sentence 7 px. Now four lines each) */
+      if (C === 25 && new13.length > 1) {
+        var fam25 = [], io25 = new13.filter(function (x) { return x.conj === "3-io"; });
+        ["1", "2", "3", "4"].forEach(function (k) {
+          var vs = new13.filter(function (x) { return x.conj === k; });
+          if (vs.length) { fam25.push(joinWords(vs.map(function (x) { return la(x.headword); }), "and") + (fam25.length ? "" : vs.length > 1 ? " go" : " goes") + " like " + la(MODEL13[k])); }
+        });
+        if (io25.length) { fam25.push(io25.map(function (x) { return la(x.headword); }).join(", ") + (fam25.length ? "" : io25.length > 1 ? " go" : " goes") + " like " + la(MODEL13["3-io"])); }
+        b2 = cap(fam25.join("; ")) + ".";
+        b3 = cap(numWord(size)) + " questions: " + numWord(PASS_ROUND_23) + " on the passive, two on the participles, " + numWord(FRESH_VERB_ONLY) + " on the new verbs. " + (chart23 ? "The charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
+      }
       /* (2.21) chapter 18 opens the Notebook at the chart of the present passive (beat 3 above); (2.22) so does chapter 19;
          (2.24) chapter 21 at its own */
       /* (2.26.1) chapter 23 at the participles of laudō and moneō, which its round asks of every verb */
@@ -2997,6 +3055,14 @@
         if (C === 24 && new13.length > 1) {
           rows12 = new13.filter(function (v) { return v.conj !== "1" && !(own(KNOWN_LIKE, v.id) && KNOWN_LIKE[v.id] === "ch10-capio"); })
             .map(function (v) { return { ending: v.parts[2] + ", " + v.parts[3], k: "verb", number: "parts 3 and 4", example: v.parts.slice(0, 2).join(", "), meaning: v.en.v }; });
+        }
+        /* (2.28) chapter 25: four rows, the verbs whose parts are their own to learn. crēdō, patefaciō and suscipiō with
+           their third and fourth parts (patefaciō's are faciō's and suscipiō's are capiō's with a piece in front, as
+           their notes say), iaceō with its third part alone (it has no fourth). The four of laudō's family and nesciō
+           (-īvī, -ītum) follow their models */
+        if (C === 25 && new13.length > 1) {
+          rows12 = new13.filter(function (v) { return v.conj === "2" || v.conj === "3" || v.conj === "3-io"; })
+            .map(function (v) { return { ending: v.parts[3] ? v.parts[2] + ", " + v.parts[3] : v.parts[2], k: "verb", number: v.parts[3] ? "parts 3 and 4" : "part 3 only", example: v.parts.slice(0, 2).join(", "), meaning: v.en.v }; });
         }
       }
     } else if (C >= PERF_FROM) {

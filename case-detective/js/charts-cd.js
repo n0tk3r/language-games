@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of sixty-two charts of the game Row the Endings, and two charts of its own
+ * Case Detective: its own copy of sixty-four charts of the game Row the Endings, and three charts of its own
  * (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
@@ -44,14 +44,21 @@
  * laudandus sum, eram, erō (a column for each tense; the masculine in each cell, without Row the
  * Endings' two second forms, the feminine and the neuter, as in chapter 19's chart: the note says that the -ndus form
  * agrees with the subject); and the game's own chart c24-absolute, the four kinds of ablative absolute, each with an
- * example under its English, word for word (two tables of one column: with a participle, and with none).
+ * example under its English, word for word (two tables of one column: with a participle, and with none). (2.28)
+ * Sixty-four: chapter 25's five infinitives of laudō and moneō, and of agō, audiō and capiō (a row for each
+ * infinitive, a column for each verb; the two with esse in the masculine, without Row the Endings' three second
+ * forms, as in chapter 23's charts: the note of the second chart says that the first word agrees with its subject);
+ * and the game's own chart c25-statement, the indirect statement: what the three infinitives say after dīcit and
+ * after dīxit, each row's heading the English and its cell the Latin, the same in both tables (eam venīre, eam
+ * vēnisse, eam ventūram esse), and the four kinds of head verb with three verbs of each (three tables of one
+ * column).
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
- *   c24-absolute); ids: the others.
+ *   c24-absolute; (2.28) c25-statement); ids: the others.
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
- *   c19-perfect-passive, (2.26) of c23-participles-1 and c23-participles-2 and (2.27) of c24-periphrastic have no
- *   second forms. { id, ch, kind: "verb" | "noun" | "pronoun", title, sub,
+ *   c19-perfect-passive, (2.26) of c23-participles-1 and c23-participles-2, (2.27) of c24-periphrastic and (2.28)
+ *   of c25-infinitives-1 and c25-infinitives-2 have no second forms. { id, ch, kind: "verb" | "noun" | "pronoun", title, sub,
  *   note, vocOn?, blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s,
  *   e, src, given?, alts? } ] } ] } ] }; (2.12) the game draws a "pronoun" chart as a "noun" chart (only "verb"
  *   differs). A cell's form f is s + e; the game prints e in bold. A row with voc: true is the vocative, shown only
@@ -75,12 +82,14 @@
  *   c23-participles-1: laudō and moneō as in chapter 18's three, praise and warn; (2.27) c24-periphrastic: its
  *   three first forms, then their three meanings ("I have to be, had to be, will have to be praised": Row the
  *   Endings' columns say "I must be praised" and "I shall have to be praised"; one line for the three, shorter than
- *   chapter 19's, so that the table stands whole under it on a small phone). Every other chart joins the entries
- *   and meanings of its first block's columns.
+ *   chapter 19's, so that the table stands whole under it on a small phone); (2.28) c25-infinitives-1: laudō and
+ *   moneō as in chapter 23's first, praise and warn. Every other chart joins the entries and meanings of its first
+ *   block's columns.
  * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
  *   eight, whose titles differ in one word; chapter 21's three, c22-ablatives and chapter 23's three; (2.27)
- *   c24-periphrastic ("Passive periphrastic") and c24-absolute ("Ablative absolute"); every other chart's button
- *   has its title.
+ *   c24-periphrastic ("Passive periphrastic") and c24-absolute ("Ablative absolute"); (2.28) chapter 25's two of
+ *   the infinitives, by their verbs as chapter 23's two, and c25-statement ("Indirect statement"); every other
+ *   chart's button has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -104,7 +113,11 @@
  *   is the dative and the ablative. (2.26) So are those of chapter 23's three: they give the English of the four
  *   participles, the two stems, the i that audiō and capiō keep, and the ablative laudante beside potentī. (2.27)
  *   So are those of chapter 24's chart: they say "the -ndus form", as the chapter's files do, with sum for what has
- *   to be done, its agreement with the subject, and the dative of the person who has to do it.
+ *   to be done, its agreement with the subject, and the dative of the person who has to do it. (2.28) So are those
+ *   of chapter 25's two: the parts the infinitives come from, their English with the rare sixth (laudātum īrī), the
+ *   short passive of the third conjugation (agī, capī), and the agreement of the first word of the two with esse.
+ *   Those of c25-statement are the files' too: the head verb, no word for "that", the time counted from the head
+ *   verb, sē for the speaker; the line under its title gives dīcit and dīxit with their English.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -170,11 +183,14 @@ window.CD_ROW_CHARTS = {
   "c23-participles-1",
   "c23-participles-2",
   "c23-laudans",
-  "c24-periphrastic"
+  "c24-periphrastic",
+  "c25-infinitives-1",
+  "c25-infinitives-2"
  ],
  "own": [
   "c22-ablatives",
-  "c24-absolute"
+  "c24-absolute",
+  "c25-statement"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -240,7 +256,10 @@ window.CD_ROW_CHARTS = {
   "c23-participles-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the four participles",
   "c23-laudans": "<i>laudāns</i>, (gen.) <i>laudantis</i>",
   "c24-absolute": "The ablative absolute",
-  "c24-periphrastic": "<i>laudandus sum</i>: the passive periphrastic"
+  "c24-periphrastic": "<i>laudandus sum</i>: the passive periphrastic",
+  "c25-statement": "The indirect statement",
+  "c25-infinitives-1": "<i>laudō</i> and <i>moneō</i>: the five infinitives",
+  "c25-infinitives-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the five infinitives"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -306,7 +325,10 @@ window.CD_ROW_CHARTS = {
   "c23-participles-2": "The third family, the fourth and <i>-iō</i>: two stems again",
   "c23-laudans": "The present participle declined: like <i>potēns</i>, but one ending differs",
   "c24-absolute": "A pair set apart: two words, both ablative",
-  "c24-periphrastic": "The <b>-ndus</b> form with <i>sum</i>: what has to be done"
+  "c24-periphrastic": "The <b>-ndus</b> form with <i>sum</i>: what has to be done",
+  "c25-statement": "No word for “that”: an accusative subject and its infinitive",
+  "c25-infinitives-1": "From the second part, the third and the fourth",
+  "c25-infinitives-2": "The third family’s passive is short: <i>agī</i>, <i>capī</i>"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -372,7 +394,10 @@ window.CD_ROW_CHARTS = {
   "c23-participles-2": "<i>Agēns</i>, driving; <i>āctus</i>, driven; <i>āctūrus</i>, about to drive; <i>agendus</i>, to be driven. <i>Audiō</i> and <i>capiō</i> keep their <b>i</b>: <i>audiēns</i>, <i>capiendus</i>.",
   "c23-laudans": "“By / with / from” one is <i>laudante</i>, with <b>-e</b>; a plain adjective like <i>potēns</i> has <b>-ī</b>. The neuter’s object form of one is <i>laudāns</i>. So too <i>monēns</i>, <i>agēns</i>, <i>audiēns</i>.",
   "c24-absolute": "Make a clause: <b>when</b>, <b>since</b> or <b>although</b>. Beside a past verb, <i>datō</i> is “had been given” and <i>nārrante</i> “was telling”. No preposition; the noun has no other job.",
-  "c24-periphrastic": "The <b>-ndus</b> form agrees with the subject: <i>laudanda est</i>, she has to be praised. Who has to do it stands in the dative: <i>mihi laudandus est</i>, he has to be praised by me."
+  "c24-periphrastic": "The <b>-ndus</b> form agrees with the subject: <i>laudanda est</i>, she has to be praised. Who has to do it stands in the dative: <i>mihi laudandus est</i>, he has to be praised by me.",
+  "c25-statement": "Count from the head verb: a present infinitive is the same time, a perfect before, a future after. <i>Sē</i> is the speaker; <i>eum</i> and <i>eam</i> are someone else. “Came” may be “has come”.",
+  "c25-infinitives-1": "<i>Laudāvisse</i>, to have praised; <i>laudātus esse</i>, to have been praised; <i>laudātūrus esse</i>, to be about to praise. A sixth is rare: <i>laudātum īrī</i>, to be about to be praised.",
+  "c25-infinitives-2": "<i>Agī</i> and <i>capī</i> have <b>-ī</b> alone, where <i>audīrī</i> has <b>-rī</b>. With <i>esse</i> the first word agrees with its subject: <i>eum āctūrum esse</i>, <i>eam āctūram esse</i>."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -396,7 +421,9 @@ window.CD_ROW_CHARTS = {
   "c22-ablatives": "Each use answers its own question",
   "c23-participles-1": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
   "c24-absolute": "Word for word here; in a sentence English makes a clause",
-  "c24-periphrastic": "<i>laudandus sum</i>, <i>eram</i>, <i>erō</i>: I have to be, had to be, will have to be praised"
+  "c24-periphrastic": "<i>laudandus sum</i>, <i>eram</i>, <i>erō</i>: I have to be, had to be, will have to be praised",
+  "c25-statement": "<i>dīcit</i>, he says; <i>dīxit</i>, he said",
+  "c25-infinitives-1": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -415,7 +442,10 @@ window.CD_ROW_CHARTS = {
   "c23-participles-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>",
   "c23-laudans": "<i>laudāns</i> declined",
   "c24-absolute": "Ablative absolute",
-  "c24-periphrastic": "Passive periphrastic"
+  "c24-periphrastic": "Passive periphrastic",
+  "c25-statement": "Indirect statement",
+  "c25-infinitives-1": "<i>laudō</i>, <i>moneō</i>",
+  "c25-infinitives-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>"
  },
  "charts": [
   {
@@ -14292,6 +14322,462 @@ window.CD_ROW_CHARTS = {
     }
    ],
    "note": "The gerundive agrees with the subject, like an adjective: laudanda (a woman), laudandum (a thing). The person by whom it must be done goes in the dative: mihi laudandus est."
+  },
+  {
+   "id": "c25-statement",
+   "ch": 25,
+   "kind": "noun",
+   "title": "The indirect statement",
+   "sub": "No word for “that”: an accusative subject and its infinitive",
+   "blocks": [
+    {
+     "label": "He says that she …",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "is",
+       "label": "“is coming”",
+       "name": "he says that she is coming",
+       "cells": [
+        {
+        "f": "eam venīre",
+        "src": "own",
+        "s": "eam venī",
+        "e": "re"
+        }
+       ]
+      },
+      {
+       "k": "came",
+       "label": "“came”",
+       "name": "he says that she came",
+       "cells": [
+        {
+        "f": "eam vēnisse",
+        "src": "own",
+        "s": "eam vēn",
+        "e": "isse"
+        }
+       ]
+      },
+      {
+       "k": "will",
+       "label": "“will come”",
+       "name": "he says that she will come",
+       "cells": [
+        {
+        "f": "eam ventūram esse",
+        "src": "own",
+        "s": "eam vent",
+        "e": "ūram esse"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "He said that she …",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "was",
+       "label": "“was coming”",
+       "name": "he said that she was coming",
+       "cells": [
+        {
+        "f": "eam venīre",
+        "src": "own",
+        "s": "eam venī",
+        "e": "re"
+        }
+       ]
+      },
+      {
+       "k": "had",
+       "label": "“had come”",
+       "name": "he said that she had come",
+       "cells": [
+        {
+        "f": "eam vēnisse",
+        "src": "own",
+        "s": "eam vēn",
+        "e": "isse"
+        }
+       ]
+      },
+      {
+       "k": "would",
+       "label": "“would come”",
+       "name": "he said that she would come",
+       "cells": [
+        {
+        "f": "eam ventūram esse",
+        "src": "own",
+        "s": "eam vent",
+        "e": "ūram esse"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Head verbs: four kinds",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "say",
+       "label": "Saying",
+       "name": "head verbs of saying",
+       "cells": [
+        {
+        "f": "dīcō, negō, nūntiō",
+        "src": "own",
+        "s": "dīcō, negō, nūntiō",
+        "e": ""
+        }
+       ]
+      },
+      {
+       "k": "know",
+       "label": "Knowing",
+       "name": "head verbs of knowing",
+       "cells": [
+        {
+        "f": "sciō, nesciō, intellegō",
+        "src": "own",
+        "s": "sciō, nesciō, intellegō",
+        "e": ""
+        }
+       ]
+      },
+      {
+       "k": "think",
+       "label": "Thinking",
+       "name": "head verbs of thinking",
+       "cells": [
+        {
+        "f": "putō, crēdō, spērō",
+        "src": "own",
+        "s": "putō, crēdō, spērō",
+        "e": ""
+        }
+       ]
+      },
+      {
+       "k": "perceive",
+       "label": "Perceiving",
+       "name": "head verbs of perceiving",
+       "cells": [
+        {
+        "f": "videō, audiō, sentiō",
+        "src": "own",
+        "s": "videō, audiō, sentiō",
+        "e": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "Count from the head verb: same time, before, after."
+  },
+  {
+   "id": "c25-infinitives-1",
+   "ch": 25,
+   "kind": "verb",
+   "title": "laudō and moneō: the infinitives",
+   "sub": "Active: present, perfect, future. Passive: present, perfect",
+   "blocks": [
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "moneō",
+       "entry": "moneō, monēre, monuī, monitum",
+       "gloss": "remind, advise, warn"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ipa",
+       "label": "Pres. act.",
+       "name": "present active infinitive",
+       "cells": [
+        {
+        "f": "laudāre",
+        "src": "ref",
+        "s": "",
+        "e": "laudāre"
+        },
+        {
+        "f": "monēre",
+        "src": "ref",
+        "s": "",
+        "e": "monēre"
+        }
+       ]
+      },
+      {
+       "k": "ipp",
+       "label": "Pres. pass.",
+       "name": "present passive infinitive",
+       "cells": [
+        {
+        "f": "laudārī",
+        "src": "ref",
+        "s": "",
+        "e": "laudārī"
+        },
+        {
+        "f": "monērī",
+        "src": "ref",
+        "s": "",
+        "e": "monērī"
+        }
+       ]
+      },
+      {
+       "k": "ifa",
+       "label": "Perf. act.",
+       "name": "perfect active infinitive",
+       "cells": [
+        {
+        "f": "laudāvisse",
+        "src": "ref",
+        "s": "",
+        "e": "laudāvisse"
+        },
+        {
+        "f": "monuisse",
+        "src": "ref",
+        "s": "",
+        "e": "monuisse"
+        }
+       ]
+      },
+      {
+       "k": "ifp",
+       "label": "Perf. pass.",
+       "name": "perfect passive infinitive",
+       "cells": [
+        {
+        "f": "laudātus esse",
+        "src": "ref",
+        "s": "",
+        "e": "laudātus esse"
+        },
+        {
+        "f": "monitus esse",
+        "src": "ref",
+        "s": "",
+        "e": "monitus esse"
+        }
+       ]
+      },
+      {
+       "k": "iua",
+       "label": "Fut. act.",
+       "name": "future active infinitive",
+       "cells": [
+        {
+        "f": "laudātūrus esse",
+        "src": "ref",
+        "s": "",
+        "e": "laudātūrus esse"
+        },
+        {
+        "f": "monitūrus esse",
+        "src": "ref",
+        "s": "",
+        "e": "monitūrus esse"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "laudāre, to praise; laudārī, to be praised; laudāvisse, to have praised; laudātus esse, to have been praised; laudātūrus esse, to be about to praise. Rare: laudātum īrī, to be about to be praised."
+  },
+  {
+   "id": "c25-infinitives-2",
+   "ch": 25,
+   "kind": "verb",
+   "title": "agō, audiō, capiō: the infinitives",
+   "sub": "Active: present, perfect, future. Passive: present, perfect",
+   "blocks": [
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ipa",
+       "label": "Pres. act.",
+       "name": "present active infinitive",
+       "cells": [
+        {
+        "f": "agere",
+        "src": "ref",
+        "s": "",
+        "e": "agere"
+        },
+        {
+        "f": "audīre",
+        "src": "ref",
+        "s": "",
+        "e": "audīre"
+        },
+        {
+        "f": "capere",
+        "src": "ref",
+        "s": "",
+        "e": "capere"
+        }
+       ]
+      },
+      {
+       "k": "ipp",
+       "label": "Pres. pass.",
+       "name": "present passive infinitive",
+       "cells": [
+        {
+        "f": "agī",
+        "src": "ref",
+        "s": "",
+        "e": "agī"
+        },
+        {
+        "f": "audīrī",
+        "src": "ref",
+        "s": "",
+        "e": "audīrī"
+        },
+        {
+        "f": "capī",
+        "src": "ref",
+        "s": "",
+        "e": "capī"
+        }
+       ]
+      },
+      {
+       "k": "ifa",
+       "label": "Perf. act.",
+       "name": "perfect active infinitive",
+       "cells": [
+        {
+        "f": "ēgisse",
+        "src": "ref",
+        "s": "",
+        "e": "ēgisse"
+        },
+        {
+        "f": "audīvisse",
+        "src": "ref",
+        "s": "",
+        "e": "audīvisse"
+        },
+        {
+        "f": "cēpisse",
+        "src": "ref",
+        "s": "",
+        "e": "cēpisse"
+        }
+       ]
+      },
+      {
+       "k": "ifp",
+       "label": "Perf. pass.",
+       "name": "perfect passive infinitive",
+       "cells": [
+        {
+        "f": "āctus esse",
+        "src": "ref",
+        "s": "",
+        "e": "āctus esse"
+        },
+        {
+        "f": "audītus esse",
+        "src": "ref",
+        "s": "",
+        "e": "audītus esse"
+        },
+        {
+        "f": "captus esse",
+        "src": "ref",
+        "s": "",
+        "e": "captus esse"
+        }
+       ]
+      },
+      {
+       "k": "iua",
+       "label": "Fut. act.",
+       "name": "future active infinitive",
+       "cells": [
+        {
+        "f": "āctūrus esse",
+        "src": "ref",
+        "s": "",
+        "e": "āctūrus esse"
+        },
+        {
+        "f": "audītūrus esse",
+        "src": "ref",
+        "s": "",
+        "e": "audītūrus esse"
+        },
+        {
+        "f": "captūrus esse",
+        "src": "ref",
+        "s": "",
+        "e": "captūrus esse"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Any gender of the participle is right. In indirect statement the present infinitive is the same time as the main verb, the perfect earlier, the future later: dīcit eum agere, ēgisse, āctūrum esse."
   }
  ]
 };
