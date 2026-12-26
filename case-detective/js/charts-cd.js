@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of sixty-four charts of the game Row the Endings, and three charts of its own
+ * Case Detective: its own copy of sixty-seven charts of the game Row the Endings, and four charts of its own
  * (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
@@ -51,17 +51,25 @@
  * and the game's own chart c25-statement, the indirect statement: what the three infinitives say after dīcit and
  * after dīxit, each row's heading the English and its cell the Latin, the same in both tables (eam venīre, eam
  * vēnisse, eam ventūram esse), and the four kinds of head verb with three verbs of each (three tables of one
- * column).
+ * column). (2.29) Sixty-seven: chapter 26's comparison of adjectives (the book's six, a column for the comparative
+ * and one for the superlative), fortior declined (a column for the masculine and feminine and one for the neuter,
+ * as chapter 16's fortis) and quīdam (the forms the book's word list gives: nominative, genitive, dative; quiddam
+ * with its second form quoddam); and the game's own chart c26-quam, before quīdam's: the two ways to say "than"
+ * (fortior quam ego, fortior mē) and the four words spelled quam, each row's heading the English and its cell a
+ * Latin example whose neighbors show which quam it is (two tables of one column).
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
- *   c24-absolute; (2.28) c25-statement); ids: the others.
+ *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam); ids: the others.
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
  *   c19-perfect-passive, (2.26) of c23-participles-1 and c23-participles-2, (2.27) of c24-periphrastic and (2.28)
- *   of c25-infinitives-1 and c25-infinitives-2 have no second forms. { id, ch, kind: "verb" | "noun" | "pronoun", title, sub,
+ *   of c25-infinitives-1 and c25-infinitives-2 have no second forms; and for a second one: (2.29) the cells of
+ *   c26-comparison have the adjective's base as stem and -ior or -issimus as ending (Row the Endings, whose
+ *   endings are tiles, has no stem there and the whole form as ending). { id, ch, kind: "verb" | "noun" |
+ *   "pronoun" | (2.29) "adjective", title, sub,
  *   note, vocOn?, blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s,
  *   e, src, given?, alts? } ] } ] } ] }; (2.12) the game draws a "pronoun" chart as a "noun" chart (only "verb"
- *   differs). A cell's form f is s + e; the game prints e in bold. A row with voc: true is the vocative, shown only
+ *   differs), (2.29) and an "adjective" chart too. A cell's form f is s + e; the game prints e in bold. A row with voc: true is the vocative, shown only
  *   where the chart's vocOn is true (the book brings it in with chapters 2 and 3).
  * titles, subs, notes: the game's own words for each chart, the same text as the chart's title, sub and note with
  *   Latin in <i> and endings in <b> (inline tags <b>, <i>, <u> only). The note of c01-present says "Each present
@@ -83,13 +91,14 @@
  *   three first forms, then their three meanings ("I have to be, had to be, will have to be praised": Row the
  *   Endings' columns say "I must be praised" and "I shall have to be praised"; one line for the three, shorter than
  *   chapter 19's, so that the table stands whole under it on a small phone); (2.28) c25-infinitives-1: laudō and
- *   moneō as in chapter 23's first, praise and warn. Every other chart joins the entries and meanings of its first
- *   block's columns.
+ *   moneō as in chapter 23's first, praise and warn; (2.29) c26-comparison: the two endings with their
+ *   English, "more … or -er" and "most … or very …" (Row the Endings' columns write the gap with three periods).
+ *   Every other chart joins the entries and meanings of its first block's columns.
  * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
  *   eight, whose titles differ in one word; chapter 21's three, c22-ablatives and chapter 23's three; (2.27)
  *   c24-periphrastic ("Passive periphrastic") and c24-absolute ("Ablative absolute"); (2.28) chapter 25's two of
- *   the infinitives, by their verbs as chapter 23's two, and c25-statement ("Indirect statement"); every other
- *   chart's button has its title.
+ *   the infinitives, by their verbs as chapter 23's two, and c25-statement ("Indirect statement"); (2.29)
+ *   c26-quam ("Than and quam"); every other chart's button has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -117,7 +126,11 @@
  *   of chapter 25's two: the parts the infinitives come from, their English with the rare sixth (laudātum īrī), the
  *   short passive of the third conjugation (agī, capī), and the agreement of the first word of the two with esse.
  *   Those of c25-statement are the files' too: the head verb, no word for "that", the time counted from the head
- *   verb, sē for the speaker; the line under its title gives dīcit and dīxit with their English.
+ *   verb, sē for the speaker; the line under its title gives dīcit and dīxit with their English. (2.29) So are
+ *   those of chapter 26's three: the base from the genitive, "rather", "too" and "very" where nothing is compared,
+ *   the endings of labor with no i-stem forms, m to n before -dam as before -dem, and quiddam alone beside quoddam
+ *   with a noun. Those of c26-quam are the files' too: after quam the case of the first thing, and the neighbors
+ *   that tell the four words quam apart; the line under its title gives fortior and fortissimus with their English.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -185,12 +198,16 @@ window.CD_ROW_CHARTS = {
   "c23-laudans",
   "c24-periphrastic",
   "c25-infinitives-1",
-  "c25-infinitives-2"
+  "c25-infinitives-2",
+  "c26-comparison",
+  "c26-fortior",
+  "c26-quidam"
  ],
  "own": [
   "c22-ablatives",
   "c24-absolute",
-  "c25-statement"
+  "c25-statement",
+  "c26-quam"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -259,7 +276,11 @@ window.CD_ROW_CHARTS = {
   "c24-periphrastic": "<i>laudandus sum</i>: the passive periphrastic",
   "c25-statement": "The indirect statement",
   "c25-infinitives-1": "<i>laudō</i> and <i>moneō</i>: the five infinitives",
-  "c25-infinitives-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the five infinitives"
+  "c25-infinitives-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the five infinitives",
+  "c26-comparison": "Comparison of adjectives",
+  "c26-fortior": "<i>fortior, fortius</i>",
+  "c26-quam": "Than, and the four words <i>quam</i>",
+  "c26-quidam": "<i>quīdam, quaedam, quiddam</i>"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -328,7 +349,11 @@ window.CD_ROW_CHARTS = {
   "c24-periphrastic": "The <b>-ndus</b> form with <i>sum</i>: what has to be done",
   "c25-statement": "No word for “that”: an accusative subject and its infinitive",
   "c25-infinitives-1": "From the second part, the third and the fourth",
-  "c25-infinitives-2": "The third family’s passive is short: <i>agī</i>, <i>capī</i>"
+  "c25-infinitives-2": "The third family’s passive is short: <i>agī</i>, <i>capī</i>",
+  "c26-comparison": "On the base: <b>-ior</b> (neuter <b>-ius</b>) and <b>-issimus</b>",
+  "c26-fortior": "Braver: the comparative declined, with the endings of <i>labor, labōris</i>",
+  "c26-quam": "Two ways to say “than”; four words spelled <i>quam</i>",
+  "c26-quidam": "A certain one, someone: <i>quī, quae, quod</i> with <b>-dam</b>"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -397,7 +422,11 @@ window.CD_ROW_CHARTS = {
   "c24-periphrastic": "The <b>-ndus</b> form agrees with the subject: <i>laudanda est</i>, she has to be praised. Who has to do it stands in the dative: <i>mihi laudandus est</i>, he has to be praised by me.",
   "c25-statement": "Count from the head verb: a present infinitive is the same time, a perfect before, a future after. <i>Sē</i> is the speaker; <i>eum</i> and <i>eam</i> are someone else. “Came” may be “has come”.",
   "c25-infinitives-1": "<i>Laudāvisse</i>, to have praised; <i>laudātus esse</i>, to have been praised; <i>laudātūrus esse</i>, to be about to praise. A sixth is rare: <i>laudātum īrī</i>, to be about to be praised.",
-  "c25-infinitives-2": "<i>Agī</i> and <i>capī</i> have <b>-ī</b> alone, where <i>audīrī</i> has <b>-rī</b>. With <i>esse</i> the first word agrees with its subject: <i>eum āctūrum esse</i>, <i>eam āctūram esse</i>."
+  "c25-infinitives-2": "<i>Agī</i> and <i>capī</i> have <b>-ī</b> alone, where <i>audīrī</i> has <b>-rī</b>. With <i>esse</i> the first word agrees with its subject: <i>eum āctūrum esse</i>, <i>eam āctūram esse</i>.",
+  "c26-comparison": "The genitive gives the base: <i>fēlīx, fēlīcis</i>, so <i>fēlīcior</i>. <i>Fortior</i> is braver, rather brave or too brave; <i>fortissimus</i> is bravest or very brave.",
+  "c26-fortior": "Not an i-stem: the ablative of one is <i>fortiōre</i>, with <b>-e</b>; for several <i>fortiōrum</i> and <i>fortiōra</i>. <i>Fortis</i> has <i>fortī</i>, <i>fortium</i>, <i>fortia</i>. <i>Fortissimus</i> goes like <i>magnus</i>.",
+  "c26-quam": "After <i>quam</i>, the case of the first thing. After a comparative <i>quam</i> is than; before a superlative, as … as possible; before a plain word, how; with its own verb, whom or which.",
+  "c26-quidam": "Before <b>-dam</b>, m becomes n: <i>quendam</i>, <i>quandam</i>. The ablative: <i>quōdam</i>, <i>quādam</i>. The neuter is <i>quiddam</i> alone and <i>quoddam</i> with a noun: <i>quoddam dōnum</i>, a certain gift."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -423,7 +452,9 @@ window.CD_ROW_CHARTS = {
   "c24-absolute": "Word for word here; in a sentence English makes a clause",
   "c24-periphrastic": "<i>laudandus sum</i>, <i>eram</i>, <i>erō</i>: I have to be, had to be, will have to be praised",
   "c25-statement": "<i>dīcit</i>, he says; <i>dīxit</i>, he said",
-  "c25-infinitives-1": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn"
+  "c25-infinitives-1": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
+  "c26-comparison": "<i>-ior</i>, more … or -er; <i>-issimus</i>, most … or very …",
+  "c26-quam": "<i>fortior</i>, braver; <i>fortissimus</i>, bravest"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -445,7 +476,8 @@ window.CD_ROW_CHARTS = {
   "c24-periphrastic": "Passive periphrastic",
   "c25-statement": "Indirect statement",
   "c25-infinitives-1": "<i>laudō</i>, <i>moneō</i>",
-  "c25-infinitives-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>"
+  "c25-infinitives-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>",
+  "c26-quam": "Than and <i>quam</i>"
  },
  "charts": [
   {
@@ -14778,6 +14810,605 @@ window.CD_ROW_CHARTS = {
     }
    ],
    "note": "Any gender of the participle is right. In indirect statement the present infinitive is the same time as the main verb, the perfect earlier, the future later: dīcit eum agere, ēgisse, āctūrum esse."
+  },
+  {
+   "id": "c26-comparison",
+   "ch": 26,
+   "kind": "adjective",
+   "title": "Comparison of adjectives",
+   "sub": "cārus, cārior, cārissimus and the others",
+   "blocks": [
+    {
+     "label": "Nominative, masculine",
+     "cols": [
+      {
+       "w": "comparative",
+       "entry": "-ior, -ius",
+       "gloss": "more ..., -er"
+      },
+      {
+       "w": "superlative",
+       "entry": "-issimus, -a, -um",
+       "gloss": "most ..., very ..."
+      }
+     ],
+     "rows": [
+      {
+       "k": "carus",
+       "label": "cārus",
+       "name": "cārus (dear)",
+       "cells": [
+        {
+        "f": "cārior",
+        "src": "pattern",
+        "s": "cār",
+        "e": "ior"
+        },
+        {
+        "f": "cārissimus",
+        "src": "pattern",
+        "s": "cār",
+        "e": "issimus"
+        }
+       ]
+      },
+      {
+       "k": "longus",
+       "label": "longus",
+       "name": "longus (long)",
+       "cells": [
+        {
+        "f": "longior",
+        "src": "pattern",
+        "s": "long",
+        "e": "ior"
+        },
+        {
+        "f": "longissimus",
+        "src": "pattern",
+        "s": "long",
+        "e": "issimus"
+        }
+       ]
+      },
+      {
+       "k": "fortis",
+       "label": "fortis",
+       "name": "fortis (brave)",
+       "cells": [
+        {
+        "f": "fortior",
+        "src": "pattern",
+        "s": "fort",
+        "e": "ior"
+        },
+        {
+        "f": "fortissimus",
+        "src": "pattern",
+        "s": "fort",
+        "e": "issimus"
+        }
+       ]
+      },
+      {
+       "k": "felix",
+       "label": "fēlīx",
+       "name": "fēlīx (lucky)",
+       "cells": [
+        {
+        "f": "fēlīcior",
+        "src": "pattern",
+        "s": "fēlīc",
+        "e": "ior"
+        },
+        {
+        "f": "fēlīcissimus",
+        "src": "pattern",
+        "s": "fēlīc",
+        "e": "issimus"
+        }
+       ]
+      },
+      {
+       "k": "potens",
+       "label": "potēns",
+       "name": "potēns (powerful)",
+       "cells": [
+        {
+        "f": "potentior",
+        "src": "pattern",
+        "s": "potent",
+        "e": "ior"
+        },
+        {
+        "f": "potentissimus",
+        "src": "pattern",
+        "s": "potent",
+        "e": "issimus"
+        }
+       ]
+      },
+      {
+       "k": "sapiens",
+       "label": "sapiēns",
+       "name": "sapiēns (wise)",
+       "cells": [
+        {
+        "f": "sapientior",
+        "src": "pattern",
+        "s": "sapient",
+        "e": "ior"
+        },
+        {
+        "f": "sapientissimus",
+        "src": "pattern",
+        "s": "sapient",
+        "e": "issimus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "fortior, braver, rather brave, too brave; fortissimus, bravest, very brave. Than: quam (fortior quam ego) or the ablative alone (fortior mē). quam fortissimus: as brave as possible."
+  },
+  {
+   "id": "c26-fortior",
+   "ch": 26,
+   "kind": "noun",
+   "title": "fortior, fortius",
+   "sub": "The comparative: third declension, but not an i-stem",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M. and F.",
+       "entry": "fortior",
+       "gloss": "braver, stronger"
+      },
+      {
+       "w": "N.",
+       "entry": "fortius",
+       "gloss": "braver, stronger"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "fortior",
+        "src": "pattern",
+        "s": "forti",
+        "e": "or"
+        },
+        {
+        "f": "fortius",
+        "src": "pattern",
+        "s": "forti",
+        "e": "us"
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "fortiōris",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōris"
+        },
+        {
+        "f": "fortiōris",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōris"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "fortiōrī",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōrī"
+        },
+        {
+        "f": "fortiōrī",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōrī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "fortiōrem",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōrem"
+        },
+        {
+        "f": "fortius",
+        "src": "pattern",
+        "s": "forti",
+        "e": "us"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "fortiōre",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōre"
+        },
+        {
+        "f": "fortiōre",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōre"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M. and F.",
+       "entry": "fortior",
+       "gloss": "braver, stronger"
+      },
+      {
+       "w": "N.",
+       "entry": "fortius",
+       "gloss": "braver, stronger"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "fortiōrēs",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōrēs"
+        },
+        {
+        "f": "fortiōra",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōra"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "fortiōrum",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōrum"
+        },
+        {
+        "f": "fortiōrum",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōrum"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "fortiōribus",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōribus"
+        },
+        {
+        "f": "fortiōribus",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōribus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "fortiōrēs",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōrēs"
+        },
+        {
+        "f": "fortiōra",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōra"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "fortiōribus",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōribus"
+        },
+        {
+        "f": "fortiōribus",
+        "src": "pattern",
+        "s": "forti",
+        "e": "ōribus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "Not an i-stem: fortiōre, fortiōrum, fortiōra. The superlative fortissimus goes like magnus."
+  },
+  {
+   "id": "c26-quam",
+   "ch": 26,
+   "kind": "noun",
+   "title": "Than, and the four words quam",
+   "sub": "Two ways to say “than”; four words spelled quam",
+   "blocks": [
+    {
+     "label": "“Braver than I”: two ways",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "quam",
+       "label": "With quam",
+       "name": "braver than I, with quam",
+       "cells": [
+        {
+        "f": "fortior quam ego",
+        "src": "own",
+        "s": "fortior ",
+        "e": "quam ego"
+        }
+       ]
+      },
+      {
+       "k": "abl",
+       "label": "Ablative alone",
+       "name": "braver than I, with the ablative alone",
+       "cells": [
+        {
+        "f": "fortior mē",
+        "src": "own",
+        "s": "fortior ",
+        "e": "mē"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "The four words quam",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "than",
+       "label": "“than”",
+       "name": "braver than I",
+       "cells": [
+        {
+        "f": "fortior quam ego",
+        "src": "own",
+        "s": "fortior quam ego",
+        "e": ""
+        }
+       ]
+      },
+      {
+       "k": "possible",
+       "label": "“as … as possible”",
+       "name": "as brave as possible",
+       "cells": [
+        {
+        "f": "quam fortissimus",
+        "src": "own",
+        "s": "quam fortissimus",
+        "e": ""
+        }
+       ]
+      },
+      {
+       "k": "how",
+       "label": "“how”",
+       "name": "how brave he is",
+       "cells": [
+        {
+        "f": "Quam fortis est!",
+        "src": "own",
+        "s": "Quam fortis est!",
+        "e": ""
+        }
+       ]
+      },
+      {
+       "k": "whom",
+       "label": "“whom, which”",
+       "name": "the woman whom you (sg.) praise",
+       "cells": [
+        {
+        "f": "fēmina quam laudās",
+        "src": "own",
+        "s": "fēmina quam laudās",
+        "e": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "Read the neighbors of quam: a comparative before it, a superlative or a plain word after it, or a verb of its own."
+  },
+  {
+   "id": "c26-quidam",
+   "ch": 26,
+   "kind": "pronoun",
+   "title": "quīdam, quaedam, quiddam",
+   "sub": "A certain one, someone: the forms the chapter's word list gives",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "M.",
+       "entry": "quīdam",
+       "gloss": "a certain one, someone"
+      },
+      {
+       "w": "F.",
+       "entry": "quaedam",
+       "gloss": "a certain one, someone"
+      },
+      {
+       "w": "N.",
+       "entry": "quiddam",
+       "gloss": "a certain thing, something"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "quīdam",
+        "src": "pattern",
+        "s": "",
+        "e": "quīdam"
+        },
+        {
+        "f": "quaedam",
+        "src": "pattern",
+        "s": "",
+        "e": "quaedam"
+        },
+        {
+        "f": "quiddam",
+        "src": "pattern",
+        "s": "",
+        "e": "quiddam",
+        "alts": [
+         "quoddam"
+         ]
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "cuiusdam",
+        "src": "pattern",
+        "s": "",
+        "e": "cuiusdam"
+        },
+        {
+        "f": "cuiusdam",
+        "src": "pattern",
+        "s": "",
+        "e": "cuiusdam"
+        },
+        {
+        "f": "cuiusdam",
+        "src": "pattern",
+        "s": "",
+        "e": "cuiusdam"
+        }
+       ]
+      },
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "cuidam",
+        "src": "pattern",
+        "s": "",
+        "e": "cuidam"
+        },
+        {
+        "f": "cuidam",
+        "src": "pattern",
+        "s": "",
+        "e": "cuidam"
+        },
+        {
+        "f": "cuidam",
+        "src": "pattern",
+        "s": "",
+        "e": "cuidam"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "quī, quae, quod with -dam on every form; m becomes n before d: quendam, quandam. The neuter is quiddam as a pronoun, quoddam as an adjective: quoddam dōnum, a certain gift."
   }
  ]
 };

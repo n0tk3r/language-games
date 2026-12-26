@@ -870,6 +870,17 @@
     for (i = 0; i < n; i++) {
       var l = lem(i);
       if (isPrep(i) && i + 1 < n) { limits.push({ limit: "preposition", word: i, after: unit(i + 1) }); }
+      /* (2.29) chapter 26: quam. Right before a superlative (quam fortissimōs, “as brave as possible”) it stands as nōn
+         stands before its word. Quam “than” (f conjunction) stands right before the thing it brings (quam urbs), as a
+         preposition does, and after its comparative (antīquior … quam urbs), as a predicate noun stands after its
+         subject: the two things of a comparison are tiles of one case, and only the place of quam tells them apart */
+      if (l === "quam" && i + 1 < n && W[i].f === "adverb" && /superlative$/.test(String((W[i + 1] || {}).f || ""))) { limits.push({ limit: "not", word: i, target: i + 1 }); }
+      if (l === "quam" && i + 1 < n && W[i].f === "conjunction") {
+        limits.push({ limit: "preposition", word: i, after: unit(i + 1) });
+        for (var cq = i - 1; cq >= 0 && seg[cq] === seg[i]; cq--) {
+          if (/comparative$/.test(String((W[cq] || {}).f || ""))) { limits.push({ limit: "predicate", word: i, pred: [i], subj: [cq] }); break; }
+        }
+      }
       if (l === "nōn" && i + 1 < n) { limits.push({ limit: "not", word: i, target: i + 1 }); }
       if (l === "Ō" && i + 1 < n) { limits.push({ limit: "address", word: i, after: unit(i + 1) }); }
       var starter = l === "itaque" || l === "sī" || l === "ubi" || l === "quandō" || l === "quārē" || (l === "quid" && question) || (l === "uter" && question) || ((l === "quis" || l === "quī?") && question) || ((l === "et" || l === "sed") && (i === 0 || seg[i - 1] !== seg[i])); /* (2.12) uter in a question starts it, as quid; (2.18) itaque, “and so”, stands first in its sentence; (2.22) quis and quī? (quis, quid, quod ...) in a question start it too, as quid */
@@ -4314,7 +4325,9 @@
       /* More than two fingerprints (the "Every noun" file has one for each declension met) lie in short rows,
          one under the other. What every row would say again is said once: the case and number beside the
          heading, the hook under the rows. */
-      var first = rc.items[0], rows = rc.items.length > 2;
+      /* (2.29) a long fingerprint lies in a row too, however few there are: of two cards side by side each holds
+         eight letters at most on a small phone (chapter 26's two new verbs: praeposuī, praepositum) */
+      var first = rc.items[0], rows = rc.items.length > 2 || rc.items.some(function (it) { return String(it.ending).length > 8; });
       var oneChip = rows && rc.items.every(function (it) { return it.k === first.k && it.number === first.number; });
       var oneHook = rows && !!first.hook && rc.items.every(function (it) { return it.hook === first.hook; });
       var chipOf = function (it) { var c = keyInfo(it.k); return '<span class="chip c-' + esc(it.k) + '">' + esc((c ? c.name : it.k) + " " + it.number) + "</span>"; };
