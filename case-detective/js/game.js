@@ -882,6 +882,11 @@
         }
       }
       if (l === "nōn" && i + 1 < n) { limits.push({ limit: "not", word: i, target: i + 1 }); }
+      /* (2.31) chapter 28: nē with a wish (Nē taceāmus, nē hoc faciāmus) stands somewhere before its verb, the first
+         verb after it in its comma part as written. A nē that opens a clause (cl) is that clause's first word instead */
+      if (l === "nē" && W[i].cl !== true) {
+        for (var vn = i + 1; vn < n && seg[vn] === seg[i]; vn++) { if (W[vn] && W[vn].r === "verb") { limits.push({ limit: "not", word: i, before: vn }); break; } }
+      }
       if (l === "Ō" && i + 1 < n) { limits.push({ limit: "address", word: i, after: unit(i + 1) }); }
       var starter = l === "itaque" || l === "sī" || l === "ubi" || l === "quandō" || l === "quārē" || (l === "quid" && question) || (l === "uter" && question) || ((l === "quis" || l === "quī?") && question) || ((l === "et" || l === "sed") && (i === 0 || seg[i - 1] !== seg[i])); /* (2.12) uter in a question starts it, as quid; (2.18) itaque, “and so”, stands first in its sentence; (2.22) quis and quī? (quis, quid, quod ...) in a question start it too, as quid */
       /* (2.14) a half that begins with et or sed (et first in its half as written, and not the sentence's first half)
@@ -917,6 +922,12 @@
       limits.push({ limit: "first", word: relM[0], members: relM });
       if (Number.isInteger(ante) && ante >= 0 && ante < n && relM.indexOf(ante) < 0) { limits.push({ limit: "antecedent", word: relM[0], partner: unit(ante) }); }
     }
+    /* (2.31) chapter 28: a clause that ut or nē opens (the words with cl: true: a purpose clause, or ut “as” with a
+       fact). It stays whole, and its first word as written (ut or nē) stands first in it, as in a relative clause;
+       it has no antecedent, so it may stand before, after or inside the main clause. */
+    var clM = [];
+    for (i = 0; i < n; i++) { if (W[i] && W[i].cl === true) { clM.push(i); } }
+    if (clM.length) { rels.push({ members: clM, starter: clM[0] }); limits.push({ limit: "first", word: clM[0], members: clM }); }
     var segs = [];
     for (i = 0; i < n; i++) { (segs[seg[i]] = segs[seg[i]] || []).push(i); }
     return { n: n, seg: seg, segs: segs, parent: parent, limits: limits, rels: rels };
@@ -954,7 +965,7 @@
       } else if (L.limit === "preposition" || L.limit === "address") {
         if (!(p + 1 < S.n && L.after.some(function (w) { return pos[w] === p + 1; }))) { bad = [p]; }
       } else if (L.limit === "not") {
-        if (pos[L.target] !== p + 1) { bad = [p]; }
+        if (L.before !== undefined ? pos[L.before] < p : pos[L.target] !== p + 1) { bad = [p]; }   /* (2.31) before: nē before its verb */
       } else if (L.limit === "first") {
         var mine = (L.members || S.segs[S.seg[L.word]]).map(function (w) { return pos[w]; });   /* (2.20) members: a relative clause */
         if (p !== Math.min.apply(null, mine)) { bad = [p]; }
@@ -3053,7 +3064,9 @@
     if (RCS.length > 1) {
       h += '<div class="dc-tabs rc-tabs' + (by ? " by-ch" : "") + '" role="group" aria-label="Charts of verbs, adjectives and pronouns">';
       RCS.forEach(function (c, i) {
-        var short = by && RC.tabs && typeof RC.tabs[c.id] === "string" ? rich(RC.tabs[c.id]) : "";
+        /* (2.31) a chart with a short name goes by it in one row too, under its chapter (until 2.30 in a chapter's tray
+           alone; no class with one row had such a chart): chapter 28's four, whose titles differ in a word or two */
+        var short = RC.tabs && typeof RC.tabs[c.id] === "string" ? rich(RC.tabs[c.id]) : "";
         h += '<button type="button" class="dc-tab" data-rc="' + i + '" aria-pressed="false">' + (by ? "" : "<small>Ch. " + (+c.ch) + "</small> ") + '<span class="rc-tt">' + (short || rcWords("titles", c, "title")) + "</span></button>";
       });
       h += "</div>";

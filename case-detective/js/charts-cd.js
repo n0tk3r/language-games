@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of seventy charts of the game Row the Endings, and four charts of its own
+ * Case Detective: its own copy of seventy-four charts of the game Row the Endings, and four charts of its own
  * (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
@@ -60,7 +60,9 @@
  * irregular comparison (the book's seven sets, a column for the comparative and one for the superlative; summus
  * with its second form suprēmus), the superlative in -rimus and -limus (three adjectives in -er and the six in
  * -lis) and plūs declined (the neuter noun of the singular, which has no dative, in one column; the adjective of
- * the plural in two, the masculine and feminine and the neuter).
+ * the plural in two, the masculine and feminine and the neuter). (2.31) Seventy-four: chapter 28's present
+ * subjunctive, active and passive: laudō and moneō side by side, then agō, audiō and capiō, six persons each, the
+ * cells as Row the Endings has them (the stem, and the vowel with the personal ending as the ending).
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
  *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam); ids: the others.
@@ -99,13 +101,15 @@
  *   chapter 19's, so that the table stands whole under it on a small phone); (2.28) c25-infinitives-1: laudō and
  *   moneō as in chapter 23's first, praise and warn; (2.29) c26-comparison: the two endings with their
  *   English, "more … or -er" and "most … or very …" (Row the Endings' columns write the gap with three periods);
- *   (2.30) c27-irregular: melior and optimus with their English; c27-errimus: ācerrimus and facillimus with theirs.
+ *   (2.30) c27-irregular: melior and optimus with their English; c27-errimus: ācerrimus and facillimus with theirs;
+ *   (2.31) c28-subj-active-1 and c28-subj-passive-1: laudō and moneō as in chapter 23's first.
  *   Every other chart joins the entries and meanings of its first block's columns.
  * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
  *   eight, whose titles differ in one word; chapter 21's three, c22-ablatives and chapter 23's three; (2.27)
  *   c24-periphrastic ("Passive periphrastic") and c24-absolute ("Ablative absolute"); (2.28) chapter 25's two of
  *   the infinitives, by their verbs as chapter 23's two, and c25-statement ("Indirect statement"); (2.29)
- *   c26-quam ("Than and quam"); (2.30) c27-errimus ("-rimus and -limus"); every other chart's button has its title.
+ *   c26-quam ("Than and quam"); (2.30) c27-errimus ("-rimus and -limus"); (2.31) chapter 28's four, by voice and
+ *   verbs ("Active: laudō, moneō"); every other chart's button has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -141,6 +145,9 @@
  *   (2.30) So are those of chapter 27's three: each set of three to learn, the positive that prior and prīmus lack,
  *   -rimus on the form in -er and -limus on the base of the six, ūtilis as the adjective in -lis that keeps
  *   -issimus, and plūs with its genitive of the whole beside plūrēs with its noun.
+ *   (2.31) So are those of chapter 28's four: the files' sentence for the four vowels (We fear a liar), the forms
+ *   one vowel away (laudant and laudent; aguntur, agentur and agantur), the first person that looks like the
+ *   future (agam, agar), and the jussive and the purpose clause in the files' English.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -214,7 +221,11 @@ window.CD_ROW_CHARTS = {
   "c26-quidam",
   "c27-irregular",
   "c27-errimus",
-  "c27-plus"
+  "c27-plus",
+  "c28-subj-active-1",
+  "c28-subj-active-2",
+  "c28-subj-passive-1",
+  "c28-subj-passive-2"
  ],
  "own": [
   "c22-ablatives",
@@ -296,7 +307,11 @@ window.CD_ROW_CHARTS = {
   "c26-quidam": "<i>quīdam, quaedam, quiddam</i>",
   "c27-irregular": "Irregular comparison",
   "c27-errimus": "The superlative in <i>-rimus</i> and <i>-limus</i>",
-  "c27-plus": "<i>plūs</i> and <i>plūrēs</i>"
+  "c27-plus": "<i>plūs</i> and <i>plūrēs</i>",
+  "c28-subj-active-1": "<i>laudō</i> and <i>moneō</i>: the present subjunctive",
+  "c28-subj-active-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the present subjunctive",
+  "c28-subj-passive-1": "<i>laudō</i> and <i>moneō</i>: the present subjunctive passive",
+  "c28-subj-passive-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the present subjunctive passive"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -372,7 +387,11 @@ window.CD_ROW_CHARTS = {
   "c26-quidam": "A certain one, someone: <i>quī, quae, quod</i> with <b>-dam</b>",
   "c27-irregular": "Good, better, best: <i>bonus</i>, <i>melior</i>, <i>optimus</i>",
   "c27-errimus": "Adjectives in <b>-er</b>, and six in <b>-lis</b>",
-  "c27-plus": "More: <i>plūs</i> is a noun with a genitive, <i>plūrēs</i> an adjective"
+  "c27-plus": "More: <i>plūs</i> is a noun with a genitive, <i>plūrēs</i> an adjective",
+  "c28-subj-active-1": "We fear a liar: <b>e</b> in the first conjugation, <b>ea</b> in the second",
+  "c28-subj-active-2": "We fear a liar: <b>a</b> in the third conjugation, <b>ia</b> in the fourth and in <i>-iō</i> verbs",
+  "c28-subj-passive-1": "The passive endings on the same vowels: <b>e</b> and <b>ea</b>",
+  "c28-subj-passive-2": "The passive endings on the same vowels: <b>a</b> and <b>ia</b>"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -448,7 +467,11 @@ window.CD_ROW_CHARTS = {
   "c26-quidam": "Before <b>-dam</b>, m becomes n: <i>quendam</i>, <i>quandam</i>. The ablative: <i>quōdam</i>, <i>quādam</i>. The neuter is <i>quiddam</i> alone and <i>quoddam</i> with a noun: <i>quoddam dōnum</i>, a certain gift.",
   "c27-irregular": "Learn each set of three. <i>Melior</i> goes like <i>fortior</i>, <i>optimus</i> like <i>magnus</i>. <i>Prior</i>, former, and <i>prīmus</i>, first, have no positive. <i>Plūs</i> has its own chart.",
   "c27-errimus": "In <b>-er</b>: <b>-rimus</b> on the form in -er itself, not on the base: <i>pulcher</i>, <i>pulcherrimus</i>. The six in <b>-lis</b>: <b>-limus</b> on the base. Other adjectives in -lis keep <b>-issimus</b>: <i>ūtilissimus</i>.",
-  "c27-plus": "<i>Plūs pecūniae</i>, more money: a genitive of the whole. <i>Plūrēs librī</i>, more books; <i>plūra dōna</i>, more gifts. <i>Plūs</i> has no dative. <i>Plūrium</i> has an i, <i>plūre</i> and <i>plūra</i> have none."
+  "c27-plus": "<i>Plūs pecūniae</i>, more money: a genitive of the whole. <i>Plūrēs librī</i>, more books; <i>plūra dōna</i>, more gifts. <i>Plūs</i> has no dative. <i>Plūrium</i> has an i, <i>plūre</i> and <i>plūra</i> have none.",
+  "c28-subj-active-1": "One vowel apart: <i>laudant</i>, they praise; <i>laudent</i>, let them praise. Purpose: <i>ut laudent</i>, so that they may praise; <i>nē laudent</i>, so that they may not praise.",
+  "c28-subj-active-2": "“I” looks like the future: <i>agam</i>, <i>audiam</i>, <i>capiam</i>. The other five differ: <i>agent</i>, they will drive; <i>agant</i>, let them drive. <i>Veniunt ut audiant</i>, they come to hear.",
+  "c28-subj-passive-1": "<i>Lauder</i>, <i>monear</i>: “I” ends in <b>-r</b>. One vowel apart: <i>laudantur</i>, they are praised; <i>laudentur</i>, let them be praised; <i>ut laudentur</i>, so that they may be praised.",
+  "c28-subj-passive-2": "Three look-alikes: <i>aguntur</i>, they are driven; <i>agentur</i>, they will be driven; <i>agantur</i>, let them be driven. “I” looks like the future: <i>agar</i>, <i>audiar</i>, <i>capiar</i>."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -478,7 +501,9 @@ window.CD_ROW_CHARTS = {
   "c26-comparison": "<i>-ior</i>, more … or -er; <i>-issimus</i>, most … or very …",
   "c26-quam": "<i>fortior</i>, braver; <i>fortissimus</i>, bravest",
   "c27-irregular": "<i>melior</i>, better; <i>optimus</i>, best or very good",
-  "c27-errimus": "<i>ācerrimus</i>, sharpest or very sharp; <i>facillimus</i>, easiest or very easy"
+  "c27-errimus": "<i>ācerrimus</i>, sharpest or very sharp; <i>facillimus</i>, easiest or very easy",
+  "c28-subj-active-1": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
+  "c28-subj-passive-1": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -502,7 +527,11 @@ window.CD_ROW_CHARTS = {
   "c25-infinitives-1": "<i>laudō</i>, <i>moneō</i>",
   "c25-infinitives-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>",
   "c26-quam": "Than and <i>quam</i>",
-  "c27-errimus": "<i>-rimus</i> and <i>-limus</i>"
+  "c27-errimus": "<i>-rimus</i> and <i>-limus</i>",
+  "c28-subj-active-1": "Active: <i>laudō</i>, <i>moneō</i>",
+  "c28-subj-active-2": "Active: <i>agō</i>, <i>audiō</i>, <i>capiō</i>",
+  "c28-subj-passive-1": "Passive: <i>laudō</i>, <i>moneō</i>",
+  "c28-subj-passive-2": "Passive: <i>agō</i>, <i>audiō</i>, <i>capiō</i>"
  },
  "charts": [
   {
@@ -15981,6 +16010,652 @@ window.CD_ROW_CHARTS = {
     }
    ],
    "note": "The singular has no dative and is a neuter noun with the genitive: plūs pecūniae, more money. The plural goes with a noun: plūrēs puellae, more girls. Genitive plural -ium."
+  },
+  {
+   "id": "c28-subj-active-1",
+   "ch": 28,
+   "kind": "verb",
+   "title": "laudō and moneō: present subjunctive active",
+   "sub": "We fear a liar: e in the 1st, ea in the 2nd",
+   "blocks": [
+    {
+     "label": "Present subjunctive active",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "moneō",
+       "entry": "moneō, monēre, monuī, monitum",
+       "gloss": "remind, advise, warn"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "laudem",
+        "src": "ref",
+        "s": "laud",
+        "e": "em"
+        },
+        {
+        "f": "moneam",
+        "src": "ref",
+        "s": "mon",
+        "e": "eam"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "laudēs",
+        "src": "ref",
+        "s": "laud",
+        "e": "ēs"
+        },
+        {
+        "f": "moneās",
+        "src": "ref",
+        "s": "mon",
+        "e": "eās"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "laudet",
+        "src": "ref",
+        "s": "laud",
+        "e": "et"
+        },
+        {
+        "f": "moneat",
+        "src": "ref",
+        "s": "mon",
+        "e": "eat"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "laudēmus",
+        "src": "ref",
+        "s": "laud",
+        "e": "ēmus"
+        },
+        {
+        "f": "moneāmus",
+        "src": "ref",
+        "s": "mon",
+        "e": "eāmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "laudētis",
+        "src": "ref",
+        "s": "laud",
+        "e": "ētis"
+        },
+        {
+        "f": "moneātis",
+        "src": "ref",
+        "s": "mon",
+        "e": "eātis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "laudent",
+        "src": "ref",
+        "s": "laud",
+        "e": "ent"
+        },
+        {
+        "f": "moneant",
+        "src": "ref",
+        "s": "mon",
+        "e": "eant"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Jussive: laudēmus, let us praise; laudet, let him praise. Purpose: ut laudet, so that he may praise; nē, so that ... not."
+  },
+  {
+   "id": "c28-subj-active-2",
+   "ch": 28,
+   "kind": "verb",
+   "title": "agō, audiō, capiō: present subjunctive active",
+   "sub": "We fear a liar: a in the 3rd, ia in the 4th and -iō",
+   "blocks": [
+    {
+     "label": "Present subjunctive active",
+     "cols": [
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "agam",
+        "src": "ref",
+        "s": "ag",
+        "e": "am"
+        },
+        {
+        "f": "audiam",
+        "src": "ref",
+        "s": "aud",
+        "e": "iam"
+        },
+        {
+        "f": "capiam",
+        "src": "ref",
+        "s": "cap",
+        "e": "iam"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "agās",
+        "src": "ref",
+        "s": "ag",
+        "e": "ās"
+        },
+        {
+        "f": "audiās",
+        "src": "ref",
+        "s": "aud",
+        "e": "iās"
+        },
+        {
+        "f": "capiās",
+        "src": "ref",
+        "s": "cap",
+        "e": "iās"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "agat",
+        "src": "ref",
+        "s": "ag",
+        "e": "at"
+        },
+        {
+        "f": "audiat",
+        "src": "ref",
+        "s": "aud",
+        "e": "iat"
+        },
+        {
+        "f": "capiat",
+        "src": "ref",
+        "s": "cap",
+        "e": "iat"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "agāmus",
+        "src": "ref",
+        "s": "ag",
+        "e": "āmus"
+        },
+        {
+        "f": "audiāmus",
+        "src": "ref",
+        "s": "aud",
+        "e": "iāmus"
+        },
+        {
+        "f": "capiāmus",
+        "src": "ref",
+        "s": "cap",
+        "e": "iāmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "agātis",
+        "src": "ref",
+        "s": "ag",
+        "e": "ātis"
+        },
+        {
+        "f": "audiātis",
+        "src": "ref",
+        "s": "aud",
+        "e": "iātis"
+        },
+        {
+        "f": "capiātis",
+        "src": "ref",
+        "s": "cap",
+        "e": "iātis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "agant",
+        "src": "ref",
+        "s": "ag",
+        "e": "ant"
+        },
+        {
+        "f": "audiant",
+        "src": "ref",
+        "s": "aud",
+        "e": "iant"
+        },
+        {
+        "f": "capiant",
+        "src": "ref",
+        "s": "cap",
+        "e": "iant"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The 1st singular looks like the future: agam, audiam, capiam. Purpose: veniunt ut audiant, they come (in order) to hear."
+  },
+  {
+   "id": "c28-subj-passive-1",
+   "ch": 28,
+   "kind": "verb",
+   "title": "laudō and moneō: present subjunctive passive",
+   "sub": "The passive endings on the same vowels: e and ea",
+   "blocks": [
+    {
+     "label": "Present subjunctive passive",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "moneō",
+       "entry": "moneō, monēre, monuī, monitum",
+       "gloss": "remind, advise, warn"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "lauder",
+        "src": "ref",
+        "s": "laud",
+        "e": "er"
+        },
+        {
+        "f": "monear",
+        "src": "ref",
+        "s": "mon",
+        "e": "ear"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "laudēris",
+        "src": "ref",
+        "s": "laud",
+        "e": "ēris"
+        },
+        {
+        "f": "moneāris",
+        "src": "ref",
+        "s": "mon",
+        "e": "eāris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "laudētur",
+        "src": "ref",
+        "s": "laud",
+        "e": "ētur"
+        },
+        {
+        "f": "moneātur",
+        "src": "ref",
+        "s": "mon",
+        "e": "eātur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "laudēmur",
+        "src": "ref",
+        "s": "laud",
+        "e": "ēmur"
+        },
+        {
+        "f": "moneāmur",
+        "src": "ref",
+        "s": "mon",
+        "e": "eāmur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "laudēminī",
+        "src": "ref",
+        "s": "laud",
+        "e": "ēminī"
+        },
+        {
+        "f": "moneāminī",
+        "src": "ref",
+        "s": "mon",
+        "e": "eāminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "laudentur",
+        "src": "ref",
+        "s": "laud",
+        "e": "entur"
+        },
+        {
+        "f": "moneantur",
+        "src": "ref",
+        "s": "mon",
+        "e": "eantur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Purpose: ut laudētur, so that he may be praised. Jussive: nē moneantur, let them not be warned."
+  },
+  {
+   "id": "c28-subj-passive-2",
+   "ch": 28,
+   "kind": "verb",
+   "title": "agō, audiō, capiō: present subjunctive passive",
+   "sub": "The passive endings on the same vowels: a and ia",
+   "blocks": [
+    {
+     "label": "Present subjunctive passive",
+     "cols": [
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "agar",
+        "src": "ref",
+        "s": "ag",
+        "e": "ar"
+        },
+        {
+        "f": "audiar",
+        "src": "ref",
+        "s": "aud",
+        "e": "iar"
+        },
+        {
+        "f": "capiar",
+        "src": "ref",
+        "s": "cap",
+        "e": "iar"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "agāris",
+        "src": "ref",
+        "s": "ag",
+        "e": "āris"
+        },
+        {
+        "f": "audiāris",
+        "src": "ref",
+        "s": "aud",
+        "e": "iāris"
+        },
+        {
+        "f": "capiāris",
+        "src": "ref",
+        "s": "cap",
+        "e": "iāris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "agātur",
+        "src": "ref",
+        "s": "ag",
+        "e": "ātur"
+        },
+        {
+        "f": "audiātur",
+        "src": "ref",
+        "s": "aud",
+        "e": "iātur"
+        },
+        {
+        "f": "capiātur",
+        "src": "ref",
+        "s": "cap",
+        "e": "iātur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "agāmur",
+        "src": "ref",
+        "s": "ag",
+        "e": "āmur"
+        },
+        {
+        "f": "audiāmur",
+        "src": "ref",
+        "s": "aud",
+        "e": "iāmur"
+        },
+        {
+        "f": "capiāmur",
+        "src": "ref",
+        "s": "cap",
+        "e": "iāmur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "agāminī",
+        "src": "ref",
+        "s": "ag",
+        "e": "āminī"
+        },
+        {
+        "f": "audiāminī",
+        "src": "ref",
+        "s": "aud",
+        "e": "iāminī"
+        },
+        {
+        "f": "capiāminī",
+        "src": "ref",
+        "s": "cap",
+        "e": "iāminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "agantur",
+        "src": "ref",
+        "s": "ag",
+        "e": "antur"
+        },
+        {
+        "f": "audiantur",
+        "src": "ref",
+        "s": "aud",
+        "e": "iantur"
+        },
+        {
+        "f": "capiantur",
+        "src": "ref",
+        "s": "cap",
+        "e": "iantur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The 1st singular looks like the future passive: agar, audiar, capiar."
   }
  ]
 };
