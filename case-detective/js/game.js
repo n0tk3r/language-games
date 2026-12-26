@@ -4524,6 +4524,14 @@
      still and the lesson leaves its job line to him ("bf-tight3"). What was given up stays given up
      until the window changes (start). Should a later line still be too tall, the same steps are taken then. */
   var BF_STEPS = ["bf-tight", "bf-nocover", "bf-tight2", "bf-tight3"];
+  /* (2.31.1) And after them the chart on the card, where it is one of the Notebook's charts of verbs: the drill's
+     lesson of chapter 28 lays six rows on the desk (the present subjunctive of laudō and moneō), 67 px longer than
+     the smallest phone's screen after every step above, and its place is kept from the first beat on. What the
+     card gives up, in this order and only while the page is still too long: the models' entries under its title
+     ("bf-lean"), the pronoun under each person ("bf-lean2"), and the table's own name where the chart is one
+     table, which its title names too ("bf-lean3"). The Notebook has the whole chart. A form that would not make
+     the page shorter is not taken (the recap on the desk is the long one: the chart does not pay for it). */
+  var BF_LEAN = ["bf-lean", "bf-lean2", "bf-lean3"];
   function briefSmall(on) {
     if (app.classList.contains("brief-small") === on) { return; }
     app.classList[on ? "add" : "remove"]("brief-small");
@@ -4574,6 +4582,14 @@
       v.classList.add("bf-rc");
       applyReserve();
     }
+    /* (2.31.1) a short form of the chart card (BF_LEAN): taken only where it makes the page shorter */
+    function leanStep(cls) {
+      var box = B.chart ? B.chart.querySelector(".rc-tables") : null, over = pageOver();
+      if (!box || over <= 0 || v.classList.contains(cls)) { return; }
+      if (cls === "bf-lean3" && box.querySelectorAll("table").length !== 1) { return; }
+      v.classList.add(cls);
+      if (pageOver() >= over) { v.classList.remove(cls); }
+    }
     if (!B.cards) {
       /* A briefing without cards looks as it always did. Only where its recap would still run under the
          screen after he has made himself small, the cover goes, and then he and his type get smaller. */
@@ -4586,6 +4602,7 @@
     }
     if (start) {
       BF_STEPS.forEach(function (c) { v.classList.remove(c); });
+      BF_LEAN.forEach(function (c) { v.classList.remove(c); });
       v.classList.remove("bf-rc");
       briefSmall(false);
       B.scnOn = false;
@@ -4606,6 +4623,7 @@
       }
     }
     step(BF_STEPS[3]);
+    BF_LEAN.forEach(function (c) { leanStep(c); });
     applyReserve();
     if (start) { lessonSceneFit(); }
   }
