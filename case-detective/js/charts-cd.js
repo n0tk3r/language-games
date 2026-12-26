@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of sixty-seven charts of the game Row the Endings, and four charts of its own
+ * Case Detective: its own copy of seventy charts of the game Row the Endings, and four charts of its own
  * (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
@@ -56,7 +56,11 @@
  * as chapter 16's fortis) and quīdam (the forms the book's word list gives: nominative, genitive, dative; quiddam
  * with its second form quoddam); and the game's own chart c26-quam, before quīdam's: the two ways to say "than"
  * (fortior quam ego, fortior mē) and the four words spelled quam, each row's heading the English and its cell a
- * Latin example whose neighbors show which quam it is (two tables of one column).
+ * Latin example whose neighbors show which quam it is (two tables of one column). (2.30) Seventy: chapter 27's
+ * irregular comparison (the book's seven sets, a column for the comparative and one for the superlative; summus
+ * with its second form suprēmus), the superlative in -rimus and -limus (three adjectives in -er and the six in
+ * -lis) and plūs declined (the neuter noun of the singular, which has no dative, in one column; the adjective of
+ * the plural in two, the masculine and feminine and the neuter).
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
  *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam); ids: the others.
@@ -65,7 +69,9 @@
  *   c19-perfect-passive, (2.26) of c23-participles-1 and c23-participles-2, (2.27) of c24-periphrastic and (2.28)
  *   of c25-infinitives-1 and c25-infinitives-2 have no second forms; and for a second one: (2.29) the cells of
  *   c26-comparison have the adjective's base as stem and -ior or -issimus as ending (Row the Endings, whose
- *   endings are tiles, has no stem there and the whole form as ending). { id, ch, kind: "verb" | "noun" |
+ *   endings are tiles, has no stem there and the whole form as ending); (2.30) so have those of c27-errimus
+ *   (the base with -ior; the form in -er with -rimus, the base with -limus) and of c27-plus (plūr- with the case
+ *   ending; plūs itself whole as stem, as iūs in chapter 14's chart). { id, ch, kind: "verb" | "noun" |
  *   "pronoun" | (2.29) "adjective", title, sub,
  *   note, vocOn?, blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s,
  *   e, src, given?, alts? } ] } ] } ] }; (2.12) the game draws a "pronoun" chart as a "noun" chart (only "verb"
@@ -92,13 +98,14 @@
  *   Endings' columns say "I must be praised" and "I shall have to be praised"; one line for the three, shorter than
  *   chapter 19's, so that the table stands whole under it on a small phone); (2.28) c25-infinitives-1: laudō and
  *   moneō as in chapter 23's first, praise and warn; (2.29) c26-comparison: the two endings with their
- *   English, "more … or -er" and "most … or very …" (Row the Endings' columns write the gap with three periods).
+ *   English, "more … or -er" and "most … or very …" (Row the Endings' columns write the gap with three periods);
+ *   (2.30) c27-irregular: melior and optimus with their English; c27-errimus: ācerrimus and facillimus with theirs.
  *   Every other chart joins the entries and meanings of its first block's columns.
  * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
  *   eight, whose titles differ in one word; chapter 21's three, c22-ablatives and chapter 23's three; (2.27)
  *   c24-periphrastic ("Passive periphrastic") and c24-absolute ("Ablative absolute"); (2.28) chapter 25's two of
  *   the infinitives, by their verbs as chapter 23's two, and c25-statement ("Indirect statement"); (2.29)
- *   c26-quam ("Than and quam"); every other chart's button has its title.
+ *   c26-quam ("Than and quam"); (2.30) c27-errimus ("-rimus and -limus"); every other chart's button has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -131,6 +138,9 @@
  *   the endings of labor with no i-stem forms, m to n before -dam as before -dem, and quiddam alone beside quoddam
  *   with a noun. Those of c26-quam are the files' too: after quam the case of the first thing, and the neighbors
  *   that tell the four words quam apart; the line under its title gives fortior and fortissimus with their English.
+ *   (2.30) So are those of chapter 27's three: each set of three to learn, the positive that prior and prīmus lack,
+ *   -rimus on the form in -er and -limus on the base of the six, ūtilis as the adjective in -lis that keeps
+ *   -issimus, and plūs with its genitive of the whole beside plūrēs with its noun.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -201,7 +211,10 @@ window.CD_ROW_CHARTS = {
   "c25-infinitives-2",
   "c26-comparison",
   "c26-fortior",
-  "c26-quidam"
+  "c26-quidam",
+  "c27-irregular",
+  "c27-errimus",
+  "c27-plus"
  ],
  "own": [
   "c22-ablatives",
@@ -280,7 +293,10 @@ window.CD_ROW_CHARTS = {
   "c26-comparison": "Comparison of adjectives",
   "c26-fortior": "<i>fortior, fortius</i>",
   "c26-quam": "Than, and the four words <i>quam</i>",
-  "c26-quidam": "<i>quīdam, quaedam, quiddam</i>"
+  "c26-quidam": "<i>quīdam, quaedam, quiddam</i>",
+  "c27-irregular": "Irregular comparison",
+  "c27-errimus": "The superlative in <i>-rimus</i> and <i>-limus</i>",
+  "c27-plus": "<i>plūs</i> and <i>plūrēs</i>"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -353,7 +369,10 @@ window.CD_ROW_CHARTS = {
   "c26-comparison": "On the base: <b>-ior</b> (neuter <b>-ius</b>) and <b>-issimus</b>",
   "c26-fortior": "Braver: the comparative declined, with the endings of <i>labor, labōris</i>",
   "c26-quam": "Two ways to say “than”; four words spelled <i>quam</i>",
-  "c26-quidam": "A certain one, someone: <i>quī, quae, quod</i> with <b>-dam</b>"
+  "c26-quidam": "A certain one, someone: <i>quī, quae, quod</i> with <b>-dam</b>",
+  "c27-irregular": "Good, better, best: <i>bonus</i>, <i>melior</i>, <i>optimus</i>",
+  "c27-errimus": "Adjectives in <b>-er</b>, and six in <b>-lis</b>",
+  "c27-plus": "More: <i>plūs</i> is a noun with a genitive, <i>plūrēs</i> an adjective"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -426,7 +445,10 @@ window.CD_ROW_CHARTS = {
   "c26-comparison": "The genitive gives the base: <i>fēlīx, fēlīcis</i>, so <i>fēlīcior</i>. <i>Fortior</i> is braver, rather brave or too brave; <i>fortissimus</i> is bravest or very brave.",
   "c26-fortior": "Not an i-stem: the ablative of one is <i>fortiōre</i>, with <b>-e</b>; for several <i>fortiōrum</i> and <i>fortiōra</i>. <i>Fortis</i> has <i>fortī</i>, <i>fortium</i>, <i>fortia</i>. <i>Fortissimus</i> goes like <i>magnus</i>.",
   "c26-quam": "After <i>quam</i>, the case of the first thing. After a comparative <i>quam</i> is than; before a superlative, as … as possible; before a plain word, how; with its own verb, whom or which.",
-  "c26-quidam": "Before <b>-dam</b>, m becomes n: <i>quendam</i>, <i>quandam</i>. The ablative: <i>quōdam</i>, <i>quādam</i>. The neuter is <i>quiddam</i> alone and <i>quoddam</i> with a noun: <i>quoddam dōnum</i>, a certain gift."
+  "c26-quidam": "Before <b>-dam</b>, m becomes n: <i>quendam</i>, <i>quandam</i>. The ablative: <i>quōdam</i>, <i>quādam</i>. The neuter is <i>quiddam</i> alone and <i>quoddam</i> with a noun: <i>quoddam dōnum</i>, a certain gift.",
+  "c27-irregular": "Learn each set of three. <i>Melior</i> goes like <i>fortior</i>, <i>optimus</i> like <i>magnus</i>. <i>Prior</i>, former, and <i>prīmus</i>, first, have no positive. <i>Plūs</i> has its own chart.",
+  "c27-errimus": "In <b>-er</b>: <b>-rimus</b> on the form in -er itself, not on the base: <i>pulcher</i>, <i>pulcherrimus</i>. The six in <b>-lis</b>: <b>-limus</b> on the base. Other adjectives in -lis keep <b>-issimus</b>: <i>ūtilissimus</i>.",
+  "c27-plus": "<i>Plūs pecūniae</i>, more money: a genitive of the whole. <i>Plūrēs librī</i>, more books; <i>plūra dōna</i>, more gifts. <i>Plūs</i> has no dative. <i>Plūrium</i> has an i, <i>plūre</i> and <i>plūra</i> have none."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -454,7 +476,9 @@ window.CD_ROW_CHARTS = {
   "c25-statement": "<i>dīcit</i>, he says; <i>dīxit</i>, he said",
   "c25-infinitives-1": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
   "c26-comparison": "<i>-ior</i>, more … or -er; <i>-issimus</i>, most … or very …",
-  "c26-quam": "<i>fortior</i>, braver; <i>fortissimus</i>, bravest"
+  "c26-quam": "<i>fortior</i>, braver; <i>fortissimus</i>, bravest",
+  "c27-irregular": "<i>melior</i>, better; <i>optimus</i>, best or very good",
+  "c27-errimus": "<i>ācerrimus</i>, sharpest or very sharp; <i>facillimus</i>, easiest or very easy"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -477,7 +501,8 @@ window.CD_ROW_CHARTS = {
   "c25-statement": "Indirect statement",
   "c25-infinitives-1": "<i>laudō</i>, <i>moneō</i>",
   "c25-infinitives-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>",
-  "c26-quam": "Than and <i>quam</i>"
+  "c26-quam": "Than and <i>quam</i>",
+  "c27-errimus": "<i>-rimus</i> and <i>-limus</i>"
  },
  "charts": [
   {
@@ -15409,6 +15434,553 @@ window.CD_ROW_CHARTS = {
     }
    ],
    "note": "quī, quae, quod with -dam on every form; m becomes n before d: quendam, quandam. The neuter is quiddam as a pronoun, quoddam as an adjective: quoddam dōnum, a certain gift."
+  },
+  {
+   "id": "c27-irregular",
+   "ch": 27,
+   "kind": "adjective",
+   "title": "Irregular comparison",
+   "sub": "bonus, melior, optimus and the others",
+   "blocks": [
+    {
+     "label": "Nominative, masculine (plūs: neuter)",
+     "cols": [
+      {
+       "w": "comparative",
+       "entry": "-ior, -ius",
+       "gloss": "more ..., -er"
+      },
+      {
+       "w": "superlative",
+       "entry": "-us, -a, -um",
+       "gloss": "most ..., very ..."
+      }
+     ],
+     "rows": [
+      {
+       "k": "bonus",
+       "label": "bonus",
+       "name": "bonus (good)",
+       "cells": [
+        {
+        "f": "melior",
+        "src": "pattern",
+        "s": "",
+        "e": "melior"
+        },
+        {
+        "f": "optimus",
+        "src": "pattern",
+        "s": "",
+        "e": "optimus"
+        }
+       ]
+      },
+      {
+       "k": "magnus",
+       "label": "magnus",
+       "name": "magnus (great)",
+       "cells": [
+        {
+        "f": "maior",
+        "src": "pattern",
+        "s": "",
+        "e": "maior"
+        },
+        {
+        "f": "maximus",
+        "src": "pattern",
+        "s": "",
+        "e": "maximus"
+        }
+       ]
+      },
+      {
+       "k": "malus",
+       "label": "malus",
+       "name": "malus (bad)",
+       "cells": [
+        {
+        "f": "peior",
+        "src": "pattern",
+        "s": "",
+        "e": "peior"
+        },
+        {
+        "f": "pessimus",
+        "src": "pattern",
+        "s": "",
+        "e": "pessimus"
+        }
+       ]
+      },
+      {
+       "k": "multus",
+       "label": "multus",
+       "name": "multus (much)",
+       "cells": [
+        {
+        "f": "plūs",
+        "src": "pattern",
+        "s": "",
+        "e": "plūs"
+        },
+        {
+        "f": "plūrimus",
+        "src": "pattern",
+        "s": "",
+        "e": "plūrimus"
+        }
+       ]
+      },
+      {
+       "k": "parvus",
+       "label": "parvus",
+       "name": "parvus (small)",
+       "cells": [
+        {
+        "f": "minor",
+        "src": "pattern",
+        "s": "",
+        "e": "minor"
+        },
+        {
+        "f": "minimus",
+        "src": "pattern",
+        "s": "",
+        "e": "minimus"
+        }
+       ]
+      },
+      {
+       "k": "praepro",
+       "label": "(prae, prō)",
+       "name": "prae, prō (in front of, before)",
+       "cells": [
+        {
+        "f": "prior",
+        "src": "pattern",
+        "s": "",
+        "e": "prior"
+        },
+        {
+        "f": "prīmus",
+        "src": "pattern",
+        "s": "",
+        "e": "prīmus"
+        }
+       ]
+      },
+      {
+       "k": "superus",
+       "label": "superus",
+       "name": "superus (above)",
+       "cells": [
+        {
+        "f": "superior",
+        "src": "pattern",
+        "s": "",
+        "e": "superior"
+        },
+        {
+        "f": "summus",
+        "src": "pattern",
+        "s": "",
+        "e": "summus",
+        "alts": [
+         "suprēmus"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Neuters: melius, maius, peius, minus, prius, superius. plūs is a neuter noun: plūs pecūniae, more money. prior (former) and prīmus have no adjective before them. summus or suprēmus."
+  },
+  {
+   "id": "c27-errimus",
+   "ch": 27,
+   "kind": "adjective",
+   "title": "-errimus and -illimus",
+   "sub": "Adjectives in -er, and six in -lis",
+   "blocks": [
+    {
+     "label": "Nominative, masculine",
+     "cols": [
+      {
+       "w": "comparative",
+       "entry": "-ior, -ius",
+       "gloss": "more ..., -er"
+      },
+      {
+       "w": "superlative",
+       "entry": "-rimus, -limus",
+       "gloss": "most ..., very ..."
+      }
+     ],
+     "rows": [
+      {
+       "k": "liber",
+       "label": "līber",
+       "name": "līber (free)",
+       "cells": [
+        {
+        "f": "līberior",
+        "src": "pattern",
+        "s": "līber",
+        "e": "ior"
+        },
+        {
+        "f": "līberrimus",
+        "src": "pattern",
+        "s": "līber",
+        "e": "rimus"
+        }
+       ]
+      },
+      {
+       "k": "pulcher",
+       "label": "pulcher",
+       "name": "pulcher (beautiful)",
+       "cells": [
+        {
+        "f": "pulchrior",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ior"
+        },
+        {
+        "f": "pulcherrimus",
+        "src": "pattern",
+        "s": "pulcher",
+        "e": "rimus"
+        }
+       ]
+      },
+      {
+       "k": "acer",
+       "label": "ācer",
+       "name": "ācer (sharp)",
+       "cells": [
+        {
+        "f": "ācrior",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ior"
+        },
+        {
+        "f": "ācerrimus",
+        "src": "pattern",
+        "s": "ācer",
+        "e": "rimus"
+        }
+       ]
+      },
+      {
+       "k": "facilis",
+       "label": "facilis",
+       "name": "facilis (easy)",
+       "cells": [
+        {
+        "f": "facilior",
+        "src": "pattern",
+        "s": "facil",
+        "e": "ior"
+        },
+        {
+        "f": "facillimus",
+        "src": "pattern",
+        "s": "facil",
+        "e": "limus"
+        }
+       ]
+      },
+      {
+       "k": "difficilis",
+       "label": "difficilis",
+       "name": "difficilis (difficult)",
+       "cells": [
+        {
+        "f": "difficilior",
+        "src": "pattern",
+        "s": "difficil",
+        "e": "ior"
+        },
+        {
+        "f": "difficillimus",
+        "src": "pattern",
+        "s": "difficil",
+        "e": "limus"
+        }
+       ]
+      },
+      {
+       "k": "similis",
+       "label": "similis",
+       "name": "similis (like)",
+       "cells": [
+        {
+        "f": "similior",
+        "src": "pattern",
+        "s": "simil",
+        "e": "ior"
+        },
+        {
+        "f": "simillimus",
+        "src": "pattern",
+        "s": "simil",
+        "e": "limus"
+        }
+       ]
+      },
+      {
+       "k": "dissimilis",
+       "label": "dissimilis",
+       "name": "dissimilis (unlike)",
+       "cells": [
+        {
+        "f": "dissimilior",
+        "src": "pattern",
+        "s": "dissimil",
+        "e": "ior"
+        },
+        {
+        "f": "dissimillimus",
+        "src": "pattern",
+        "s": "dissimil",
+        "e": "limus"
+        }
+       ]
+      },
+      {
+       "k": "gracilis",
+       "label": "gracilis",
+       "name": "gracilis (slender)",
+       "cells": [
+        {
+        "f": "gracilior",
+        "src": "pattern",
+        "s": "gracil",
+        "e": "ior"
+        },
+        {
+        "f": "gracillimus",
+        "src": "pattern",
+        "s": "gracil",
+        "e": "limus"
+        }
+       ]
+      },
+      {
+       "k": "humilis",
+       "label": "humilis",
+       "name": "humilis (lowly)",
+       "cells": [
+        {
+        "f": "humilior",
+        "src": "pattern",
+        "s": "humil",
+        "e": "ior"
+        },
+        {
+        "f": "humillimus",
+        "src": "pattern",
+        "s": "humil",
+        "e": "limus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Adjectives in -er add -rimus to the nominative: pulcherrimus. These six in -lis add -limus to the base: facillimus."
+  },
+  {
+   "id": "c27-plus",
+   "ch": 27,
+   "kind": "adjective",
+   "title": "plūs",
+   "sub": "more: a noun in the singular, an adjective in the plural",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "N.",
+       "entry": "plūs",
+       "gloss": "more"
+      }
+     ],
+     "rows": [
+      {
+       "k": "noms",
+       "label": "Nom.",
+       "name": "nominative singular",
+       "cells": [
+        {
+        "f": "plūs",
+        "src": "pattern",
+        "s": "plūs",
+        "e": ""
+        }
+       ]
+      },
+      {
+       "k": "gens",
+       "label": "Gen.",
+       "name": "genitive singular",
+       "cells": [
+        {
+        "f": "plūris",
+        "src": "pattern",
+        "s": "plūr",
+        "e": "is"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "plūs",
+        "src": "pattern",
+        "s": "plūs",
+        "e": ""
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular",
+       "cells": [
+        {
+        "f": "plūre",
+        "src": "pattern",
+        "s": "plūr",
+        "e": "e"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "M. and F.",
+       "entry": "plūrēs",
+       "gloss": "more"
+      },
+      {
+       "w": "N.",
+       "entry": "plūra",
+       "gloss": "more"
+      }
+     ],
+     "rows": [
+      {
+       "k": "nomp",
+       "label": "Nom.",
+       "name": "nominative plural",
+       "cells": [
+        {
+        "f": "plūrēs",
+        "src": "pattern",
+        "s": "plūr",
+        "e": "ēs"
+        },
+        {
+        "f": "plūra",
+        "src": "pattern",
+        "s": "plūr",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "genp",
+       "label": "Gen.",
+       "name": "genitive plural",
+       "cells": [
+        {
+        "f": "plūrium",
+        "src": "pattern",
+        "s": "plūr",
+        "e": "ium"
+        },
+        {
+        "f": "plūrium",
+        "src": "pattern",
+        "s": "plūr",
+        "e": "ium"
+        }
+       ]
+      },
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "plūribus",
+        "src": "pattern",
+        "s": "plūr",
+        "e": "ibus"
+        },
+        {
+        "f": "plūribus",
+        "src": "pattern",
+        "s": "plūr",
+        "e": "ibus"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "plūrēs",
+        "src": "pattern",
+        "s": "plūr",
+        "e": "ēs"
+        },
+        {
+        "f": "plūra",
+        "src": "pattern",
+        "s": "plūr",
+        "e": "a"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural",
+       "cells": [
+        {
+        "f": "plūribus",
+        "src": "pattern",
+        "s": "plūr",
+        "e": "ibus"
+        },
+        {
+        "f": "plūribus",
+        "src": "pattern",
+        "s": "plūr",
+        "e": "ibus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The singular has no dative and is a neuter noun with the genitive: plūs pecūniae, more money. The plural goes with a noun: plūrēs puellae, more girls. Genitive plural -ium."
   }
  ]
 };

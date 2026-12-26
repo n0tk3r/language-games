@@ -3,7 +3,7 @@
  * Data only: this file sets window.CD_VERBS and has no other effect. Do not edit it by hand: it is written by a
  * build script from the vocabulary file of the build (wheelock-vocabulary-by-chapter.json) and a short list of
  * overrides, each with its reason (the short a of dō, the irregular and defective verbs, the semi-deponents,
- * the short imperatives, the split of (re)maneō and (cog)nōscō, the glosses of chapters 1 to 26, the verbs
+ * the short imperatives, the split of (re)maneō and (cog)nōscō, the glosses of chapters 1 to 27, the verbs
  * never drilled). The forms are not stored here: js/verbdrill.js makes them from the principal parts, and its
  * tests hold them against the charts of the reference (section 7) and a reviewed list of every form a ready
  * chapter may ask.
@@ -11,8 +11,8 @@
  * Shape: { source, persons, verbs: [ { id, chapter, grade, entry, headword, parts, conj, voice, meaning, gloss,
  *   glossReviewed, en: { v, s?, ing?, past?, pp? }, note?, special?, forms?, idioms?, splitFrom? } ] }
  * conj: 1, 2, 3, 3-io, 4, irregular, defective. voice: active, deponent, semi-deponent, passive.
- * gloss: the English verb the drill's prompts use (reviewed by hand for chapters 1 to 26; by rule after that).
- * en.past, en.pp: the English past and past participle (chapters 1 to 26; ōdī's none), for the perfect tenses.
+ * gloss: the English verb the drill's prompts use (reviewed by hand for chapters 1 to 27; by rule after that).
+ * en.past, en.pp: the English past and past participle (chapters 1 to 27; ōdī's none), for the perfect tenses.
  * en.s, en.ing: every verb but coepī (“began”), which has no present: its English lines are given by hand.
  * forms: single cells that the rule does not give (dō: dās, dā). special: points the drill must know (perf:has: the
  * perfect's English is “has ___” alone, as the plain past fits the imperfect too; passive:no: from chapter 18 the
@@ -151,8 +151,8 @@ window.CD_VERBS = {
 {"id":"ch25-suscipio","chapter":25,"grade":8,"entry":"suscipiō, suscipere, suscēpī, susceptum","headword":"suscipiō","parts":["suscipiō","suscipere","suscēpī","susceptum"],"conj":"3-io","voice":"active","meaning":"undertake","gloss":"undertake","glossReviewed":true,"en":{"v":"undertake","s":"undertakes","ing":"undertaking","past":"undertook","pp":"undertaken"},"special":["passive:no"]},
 {"id":"ch26-invito","chapter":26,"grade":8,"entry":"invītō, invītāre, invītāvī, invītātum","headword":"invītō","parts":["invītō","invītāre","invītāvī","invītātum"],"conj":"1","voice":"active","meaning":"entertain, invite, summon","gloss":"invite","glossReviewed":true,"en":{"v":"invite","s":"invites","ing":"inviting","past":"invited","pp":"invited"}},
 {"id":"ch26-praepono","chapter":26,"grade":8,"entry":"praepōnō, praepōnere, praeposuī, praepositum","headword":"praepōnō","parts":["praepōnō","praepōnere","praeposuī","praepositum"],"conj":"3","voice":"active","meaning":"put before, prefer","gloss":"prefer","glossReviewed":true,"en":{"v":"prefer","s":"prefers","ing":"preferring","past":"preferred","pp":"preferred"}},
-{"id":"ch27-pono","chapter":27,"grade":8,"entry":"pōnō, pōnere, posuī, positum","headword":"pōnō","parts":["pōnō","pōnere","posuī","positum"],"conj":"3","voice":"active","meaning":"put, place, set","gloss":"put","glossReviewed":false,"en":{"v":"put","s":"puts","ing":"putting"}},
-{"id":"ch27-probo","chapter":27,"grade":8,"entry":"probō, probāre, probāvī, probātum","headword":"probō","parts":["probō","probāre","probāvī","probātum"],"conj":"1","voice":"active","meaning":"approve, recommend; test","gloss":"approve","glossReviewed":false,"en":{"v":"approve","s":"approves","ing":"approving"}},
+{"id":"ch27-pono","chapter":27,"grade":8,"entry":"pōnō, pōnere, posuī, positum","headword":"pōnō","parts":["pōnō","pōnere","posuī","positum"],"conj":"3","voice":"active","meaning":"put, place, set","gloss":"place","glossReviewed":true,"en":{"v":"place","s":"places","ing":"placing","past":"placed","pp":"placed"}},
+{"id":"ch27-probo","chapter":27,"grade":8,"entry":"probō, probāre, probāvī, probātum","headword":"probō","parts":["probō","probāre","probāvī","probātum"],"conj":"1","voice":"active","meaning":"approve, recommend; test","gloss":"approve","glossReviewed":true,"en":{"v":"approve","s":"approves","ing":"approving","past":"approved","pp":"approved"}},
 {"id":"ch28-cedo","chapter":28,"grade":9,"entry":"cēdō, cēdere, cessī, cessum","headword":"cēdō","parts":["cēdō","cēdere","cessī","cessum"],"conj":"3","voice":"active","meaning":"go, withdraw, yield to, grant, submit","gloss":"go","glossReviewed":false,"en":{"v":"go","s":"goes","ing":"going"}},
 {"id":"ch28-dedico","chapter":28,"grade":9,"entry":"dēdicō, dēdicāre, dēdicāvī, dēdicātum","headword":"dēdicō","parts":["dēdicō","dēdicāre","dēdicāvī","dēdicātum"],"conj":"1","voice":"active","meaning":"dedicate","gloss":"dedicate","glossReviewed":false,"en":{"v":"dedicate","s":"dedicates","ing":"dedicating"}},
 {"id":"ch28-egeo","chapter":28,"grade":9,"entry":"egeō, egēre, eguī","headword":"egeō","parts":["egeō","egēre","eguī"],"conj":"2","voice":"active","meaning":"need, want, lack","gloss":"need","glossReviewed":false,"en":{"v":"need","s":"needs","ing":"needing"},"note":"+ abl. or gen.","special":["no-4th"]},

@@ -189,6 +189,8 @@
  * the rest chart, synopsis, third and fourth (the kind en leaves the round of ten: the passive's two still ask it).
  * (2.29) Chapter 26: as chapter 25's, with both of its two verbs (invītō, praepōnō) in every round: two of ten on them,
  * and three where one of them has two of the kinds chart, synopsis, third and fourth (at most two on one verb).
+ * (2.30) Chapter 27: as chapter 26's, with its two verbs (pōnō, probō). From 27 posuī stands beside potuī of possum
+ * and praeposuī of praepōnō on the cards of the kinds third and entry.
  * The cards of a question are the right one and only real forms of the same verb (or their English) that a file
  * of that chapter may ask. Option keys: every card's key is the cell it stands for ("impf.3p"; for the versions
  * kind the cell and the version, "pres.3s/ing"), a Latin card's label is the form (latin: true). A key is never
@@ -277,7 +279,11 @@
      person is invited, and a person is preferred. A round's passive question may be on praepōnō, and it then counts
      among the round's three on the new verbs (as chapter 24's six); none is on invītō, as none is on ēducō: from
      chapter 21 a round's passive is of the third and fourth conjugations, the -iō verbs and the second (passDraw21) */
-  var PASS_TO = 26;
+  /* (2.30) 27: both of its verbs take it, pōnō (pōnor, “I am placed”) and probō (probor, “I am approved”): a person is
+     placed at the head of a line, and a person is approved for a task. A round's passive question may be on pōnō,
+     and it then counts among the round's questions on the new verbs (as chapter 26's praepōnō); none is on probō,
+     as none is on invītō (passDraw21) */
+  var PASS_TO = 27;
   /* (2.24) the chapter from which a file may ask the passive of a verb, by its conjugation: nothing of the third, the
      fourth or the -iō verbs before chapter 21 */
   var PASS_FROM_OF = { "1": PASS_FROM, "2": PASS_FROM, "3": 21, "4": 21, "3-io": 21 };
@@ -421,7 +427,12 @@
        inventum (another verb in inv-) and vocātum (“call” beside “invite”); praepositum beside prohibitum (pr- and
        -itum), quaesītum and petītum (a long ī before -tum, where praepositum has a short i). No list of an earlier
        verb names them, so the cards of chapters 19 to 25 stay */
-    "ch26-invito": ["ch14-vito", "ch10-invenio", "ch01-voco"], "ch26-praepono": ["ch20-prohibeo", "ch24-quaero", "ch23-peto"] };
+    "ch26-invito": ["ch14-vito", "ch10-invenio", "ch01-voco"], "ch26-praepono": ["ch20-prohibeo", "ch24-quaero", "ch23-peto"],
+    /* (2.30) chapter 27's two: positum beside praepositum (its own verb with prae- in front: the slip to teach),
+       prohibitum (p- and -itum) and petītum (a long ī before -tum, where positum has a short i); probātum beside
+       parātum and putātum (p- and -ātum) and prohibitum (pro-). No list of an earlier verb names them, so the cards
+       of chapters 19 to 26 stay */
+    "ch27-pono": ["ch26-praepono", "ch20-prohibeo", "ch23-peto"], "ch27-probo": ["ch19-paro", "ch25-puto", "ch20-prohibeo"] };
   /* (2.22) the verb's own forms that may fill the cards where it has two look-alikes only, in this order: none is in the
      prompt (the first three parts), none ends in -um */
   var FOURTH_OWN = ["pres.2p", "perf.3s", "fut.1s"];
@@ -510,7 +521,14 @@
        of their own, and in a group here their own questions would change from chapter 26: alō and rapiō each have
        two already, so theirs stay.) invītō has none: its third part is the family's -āvī. The group counts only
        from chapter 26, where its first verb is in the pool */
-    ["ch26-praepono", "ch13-alo", "ch21-rapio"]];
+    ["ch26-praepono", "ch13-alo", "ch21-rapio"],
+    /* (2.30) the look-alikes of chapter 27's pōnō, two groups: posuī beside potuī (possum: one letter apart, the
+       slip to teach), and posuī beside praeposuī (its own verb with prae- in front). possum had no look-alike of its
+       own: from chapter 27 its third part stands beside posuī, and its entry questions show pōnō. praepōnō keeps
+       aluī and rapuī on its third part (its first two); its entry questions show pōnō, alō and rapiō. probō has
+       none: its third part is the family's -āvī. Each group counts only from chapter 27, where its first verb is in
+       the pool, so the cards of chapters 1 to 26 stay */
+    ["ch27-pono", "ch06-possum"], ["ch27-pono", "ch26-praepono"]];
   /* (2.17) verbs that never stand on the cards of one question: appellō names, vocō calls (the plan of chapter 14, T15).
      appellō is in no pool before chapter 14, so the cards of chapters 1 to 13 stay as they were. (2.20) Nor cupiō and
      dēsīderō, whose entries both say “desire, long for” (the plan of chapter 17, T16); both are of chapter 17 */
@@ -538,7 +556,10 @@
     "ch24-accipio": "ch10-capio", "ch24-excipio": "ch10-capio", "ch24-recipio": "ch10-capio", "ch24-expello": "ch24-pello", "ch24-quaero": "ch23-peto",
     /* (2.28) and chapter 25's: crēdidī as dedī (crēd- takes -id- as d- takes -ed-), patefēcī as fēcī (faciō with
        pate- in front), suscēpī as cēpī (capiō with sus- in front). nescīvī is the fourth conjugation's own rule */
-    "ch25-credo": "ch01-do", "ch25-patefacio": "ch10-facio", "ch25-suscipio": "ch10-capio" };
+    "ch25-credo": "ch01-do", "ch25-patefacio": "ch10-facio", "ch25-suscipio": "ch10-capio",
+    /* (2.30) and chapter 26's praepōnō from chapter 27, where its verb pōnō is in the pool: praeposuī is posuī with
+       prae- in front (in a file of chapter 26 pōnō is not known yet, and praepōnō keeps its own note there) */
+    "ch26-praepono": "ch27-pono" };
   function apart(v, w) { return APART.some(function (g) { return (g[0] === v.id && g[1] === w.id) || (g[1] === v.id && g[0] === w.id); }); }
   var PERSON = { "1s": "1st person singular", "2s": "2nd person singular", "3s": "3rd person singular", "1p": "1st person plural", "2p": "2nd person plural", "3p": "3rd person plural" };
   var PSHORT = { "1s": "1st sg.", "2s": "2nd sg.", "3s": "3rd sg.", "1p": "1st pl.", "2p": "2nd pl.", "3p": "3rd pl." };
@@ -582,7 +603,10 @@
   /* (2.29) and 26, its two verbs (invītō, praepōnō) in the six tenses, the passive, the participles, the infinitives
      and both fourth parts, held against their golden lists. The chapter's comparison of adjectives is its case
      files' and the Notebook's */
-  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26];
+  /* (2.30) and 27, its two verbs (pōnō, probō) in the six tenses, the passive, the participles, the infinitives and
+     both fourth parts, held against their golden lists. The chapter's irregular comparison is its case files' and
+     the Notebook's */
+  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27];
   var LAST = READY[READY.length - 1];
   /* the chapters with an "Every verb" file in this release (chapters 2 and 3 add no verb grammar; (2.9) chapter 7 has
      one for its new verb audeō, chapter 8 for the 3rd conjugation; (2.13) chapter 9 has none: it teaches no verb;
@@ -594,7 +618,8 @@
   /* (2.27) and chapter 24 one for its eight new verbs (no new form in the drill) */
   /* (2.28) and chapter 25 one for its nine new verbs (no new form in the drill) */
   /* (2.29) and chapter 26 one for its two new verbs (no new form in the drill) */
-  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26];
+  /* (2.30) and chapter 27 one for its two new verbs (no new form in the drill) */
+  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27];
   /* the book's model verbs: the chart question draws them twice as often ((2.9) agō, the book's model of the 3rd
      conjugation; (2.13) audiō and capiō, the book's models of the 4th conjugation and the -iō verbs) */
   var MODELS = { "ch01-laudo": 1, "ch01-moneo": 1, "ch08-ago": 1, "ch10-audio": 1, "ch10-capio": 1 };
@@ -2166,6 +2191,8 @@
       if (v.id === "ch23-averto" || v.id === "ch23-reverto") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la(v.id === "ch23-averto" ? "ā-" : "re-") + " in front."; }
       if (v.id === "ch23-peto") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; }
       if (v.id === "ch23-ostendo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ", only the ending changes."; }
+      /* (2.30) praeposuī from chapter 27: posuī of pōnō with prae- in front, in the words of āvertī's note */
+      if (v.id === "ch26-praepono") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la("prae-") + " in front."; }
       /* (2.25) ēripuī as rapuī: ēripiō is rapiō with ē- in front, the a of rap- an i */
       if (v.id === "ch22-eripio") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la("ē-") + " in front and an " + la("i") + " for the " + la("a") + ": " + la(st + "-") + " to " + la(ps + "-") + "."; }
       if (v.id === "ch18-moveo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st.slice(0, -1) + "-") + " becomes " + la(ps + "-") + ", with a long " + la("ō") + "."; } /* (2.19) rēxī as dīxī: the stem reg- becomes rēx-, its e made long */ /* (2.18) "with ē in front": the entry kind's "has ē- in front" */
@@ -2177,7 +2204,9 @@
        note said “its stem changes, dēfend- to dēfend-”) */
     /* (2.29) chapter 26: praeposuī. Its verb pōnō is the next chapter's, so no known verb stands beside it; the note
        adds what a child gets wrong, the o made short (pōn- has a long ō) */
-    if (v.id === "ch26-praepono") { return "It is one to learn: its stem changes, " + la(st + "-") + " to " + la(ps + "-") + ", with a short " + la("o") + "."; }
+    /* (2.30) chapter 27: posuī of pōnō itself has the same note (pōn- to posu-); praepōnō has it in a file of chapter
+       26 alone (from 27 it is named beside pōnō, above) */
+    if (v.id === "ch26-praepono" || v.id === "ch27-pono") { return "It is one to learn: its stem changes, " + la(st + "-") + " to " + la(ps + "-") + ", with a short " + la("o") + "."; }
     if (ps === st) { return "It is one to learn: only the ending changes."; }
     return "It is one to learn: its stem changes, " + la(st + "-") + " to " + la(ps + "-") + ".";
   }
@@ -3190,10 +3219,19 @@
          round in five). What every round does hold is both verbs, and the beat says that. Where the charts file did
          not load, the beat's last sentence names the forms and not the charts, in words short enough for the beat
          to stay within file(21)'s longest (the older chapters' sentence would pass it by two letters) */
-      if (C === 26 && new13.length > 1) {
-        var inv26 = byId("ch26-invito"), prae26 = byId("ch26-praepono");
+      /* (2.30) chapter 27: two new verbs again (pōnō, probō) and no new form in the drill (the chapter's irregular
+         comparison is its case files' and the Notebook's). The blurb and beat 3 are chapter 26's. Beat 2 each verb's
+         family, then what the class knows already: pōnō is chapter 26's praepōnō without prae-, so its third and
+         fourth parts have that verb's short o (the parts read from the verb) */
+      if ((C === 26 || C === 27) && new13.length > 1) {
         blurb = "New: " + joinWords(new13.map(function (x) { return x.headword; }), "and") + ". " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
-        b2 = cap(la(inv26.headword)) + " goes like " + la(MODEL13[inv26.conj]) + "; " + la(prae26.headword) + " goes like " + la(MODEL13[prae26.conj]) + ". The <b>ō</b> of " + la(prae26.headword) + " turns short in parts 3 and 4: " + la(prae26.parts[2]) + ", " + la(prae26.parts[3]) + ".";
+        if (C === 26) {
+          var inv26 = byId("ch26-invito"), prae26 = byId("ch26-praepono");
+          b2 = cap(la(inv26.headword)) + " goes like " + la(MODEL13[inv26.conj]) + "; " + la(prae26.headword) + " goes like " + la(MODEL13[prae26.conj]) + ". The <b>ō</b> of " + la(prae26.headword) + " turns short in parts 3 and 4: " + la(prae26.parts[2]) + ", " + la(prae26.parts[3]) + ".";
+        } else {
+          var pono27 = byId("ch27-pono"), prob27 = byId("ch27-probo"), prae27 = byId("ch26-praepono");
+          b2 = cap(la(prob27.headword)) + " goes like " + la(MODEL13[prob27.conj]) + "; " + la(pono27.headword) + " goes like " + la(MODEL13[pono27.conj]) + ". " + cap(la(pono27.headword)) + " is " + la(prae27.headword) + " without " + la("prae-") + ": " + la(pono27.parts[2]) + ", " + la(pono27.parts[3]) + ", with the same short <b>o</b>.";
+        }
         b3 = cap(numWord(size)) + " questions: " + numWord(PASS_ROUND_25) + " each on the passive, the participles and the infinitives. Both new verbs come up each time. " + (chart25 ? "The charts are in your <b>Notebook</b>." : "The forms are in your <b>Notebook</b>.");
       }
       /* (2.21) chapter 18 opens the Notebook at the chart of the present passive (beat 3 above); (2.22) so does chapter 19;
@@ -3284,7 +3322,8 @@
         }
         /* (2.29) chapter 26: two rows, a row a new verb, as chapter 22's rows: its third and fourth parts, its first two
            and its English */
-        if (C === 26 && new13.length > 1) {
+        /* (2.30) and chapter 27's two */
+        if ((C === 26 || C === 27) && new13.length > 1) {
           rows12 = new13.map(function (v) { return { ending: v.parts[2] + ", " + v.parts[3], k: "verb", number: "parts 3 and 4", example: v.parts.slice(0, 2).join(", "), meaning: v.en.v }; });
         }
       }
