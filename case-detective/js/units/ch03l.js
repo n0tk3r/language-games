@@ -238,7 +238,7 @@
       w("numerum", "acc", "numerus", "number", "a number", "acc. sg."),
       w("virōrum", "gen", "vir", "man", "of men", "gen. pl.", { of: 2 }),
       w("vidēmus", "verb", "videō", "see", "we see", "1st pl. pres.", { after: "." })],
-      [["numerus", 2, "nom. sg.", "who-whom", "<i>Numerus</i> has a subject’s ending. The number is what we see: it needs the object’s ending, <i>numerum</i>."],
+      [["numerus", 2, "nom. sg.", "who-whom", "<i>Numerus</i> is a subject’s form. The number is what we see, the object: <i>numerum</i>."],
        ["virōs", 3, "acc. pl.", "whose", "<i>Virōs</i> is the object’s ending. “Of men” says whose number: the genitive, <i>virōrum</i>."],
        ["virī", 3, "gen. sg.", "noun-number", "<i>Virī</i> is “of the man”, one. “Of men” is more than one: <i>virōrum</i>."],
        ["videō", 4, "1st sg. pres.", "number", "<i>Videō</i> is “I see”, one person. “We” are more than one: <b>-mus</b>, <i>vidēmus</i>."]],

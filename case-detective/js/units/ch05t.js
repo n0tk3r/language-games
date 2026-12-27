@@ -223,7 +223,7 @@
       [["you (sg.) warn", 1, "tense", "<i>Monēbis</i> has <b>-bi-</b>: the future, “you (sg.) will warn”. “You (sg.) warn” would be <i>monēs</i>."],
        ["we will think", 3, "number", "<i>Cōgitābō</i> ends in <b>-bō</b>: one person, “I”. “We will think” would be <i>cōgitābimus</i>."],
        ["I", 0, "who-whom", "<i>Mē</i> is “me”, the one who gets the warning. “I” is in the ending of <i>cōgitābō</i>."]],
-      ["order", "First the warning, in English order: <i>Mē monēbis</i>, “you (sg.) will warn me”. Then <i>et cōgitābō</i>, “and I will think”."],
+      ["order", "First <i>Mē monēbis</i>, “you (sg.) will warn me”. Then <i>et cōgitābō</i>, “and I will think”."],
       [{ say: "Look at the two verbs: <i>monēbis</i> ends in <b>-s</b>, <i>cōgitābō</i> in <b>-ō</b>. Who does each?", eliminates: "number" },
        { say: "Both verbs have <b>-b-</b> before the ending: <i>monēbis</i>, <i>cōgitābō</i>. Now, or later?" }],
       "<i>Monēbis</i>, <b>-bi-</b> and <b>-s</b>: “you (sg.) will warn”, and <i>Mē</i> gets the warning. <i>Cōgitābō</i>, <b>-bō</b>: “I will think”."),
@@ -304,12 +304,12 @@
       [["therefore", 1], ["youth", 0], ["will not remain", [2, 3]]],
       "Therefore youth will not remain.",
       ["Youth, therefore, will not remain."],
-      [["was not remaining", [2, 3], "tense", "<i>Manēbit</i> has <b>-bi-</b>: the future, “will”. “Was not remaining” would be <i>nōn manēbat</i>, with <b>-bā-</b>."],
-       ["I will not remain", [2, 3], "person", "<i>Manēbit</i> ends in <b>-t</b>: it is <i>Adulēscentia</i> that will not remain. “I will not remain” would be <i>nōn manēbō</i>."],
+      [["was not remaining", [2, 3], "tense", "<b>-bi-</b> is the future, “will”. “Was not remaining” would be <i>nōn manēbat</i>, with <b>-bā-</b>."],
+       ["I will not remain", [2, 3], "person", "<i>Manēbit</i> ends in <b>-t</b>: <i>Adulēscentia</i> is the doer. “I will not remain” is <i>nōn manēbō</i>."],
        ["of youth", 0, "whose", "<i>Adulēscentia</i> ends in <b>-a</b>: the subject. “Of youth” would be <i>adulēscentiae</i>."]],
-      ["order", "In English “therefore” often comes first: “Therefore youth …”. In Latin <i>igitur</i> never stands first."],
+      ["order", "In English “therefore” often comes first. In Latin <i>igitur</i> never stands first."],
       [{ say: "Look at the verb: <i>manēbit</i>. <b>-bi-</b> or <b>-bā-</b>? Was it, or will it be?", eliminates: "tense" },
-       { say: "<i>Igitur</i> means “therefore”. In Latin it never stands first. Where does English put it?" }],
+       { say: "<i>Igitur</i>, “therefore”, never stands first in Latin. Where in English?" }],
       "<i>Igitur</i>, “therefore”, never stands first in Latin; English often starts with it. <i>Manēbit</i>: <b>-bi-</b>, the future, and <b>-t</b>, one: <i>Adulēscentia</i>, youth.")
   ];
 

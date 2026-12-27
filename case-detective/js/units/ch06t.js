@@ -277,9 +277,9 @@
       [["the student", 0, "number", "That is one student. <i>Possunt</i> ends in <b>-nt</b>: more than one, so <i>Discipulī</i> is plural."],
        ["could not", [4, 5], "tense", "<i>Possunt</i> is the present: “can”. “Could not” would be <i>nōn poterant</i>."],
        ["they have", 3, "infinitive", "<i>Habēre</i>, with <b>-re</b>, has no person: it goes with <i>possunt</i>. They cannot have."]],
-      ["who-whom", "<i>Ōtium perpetuum</i> is what they cannot have. The ones who cannot have it are <i>Discipulī</i>."],
-      [{ say: "Look at the verb with a person ending: <i>possunt</i>. How many, and when?", eliminates: "number" },
-       { say: "<i>Perpetuum</i> means “lasting”. Which noun does it end like?" }],
+      ["who-whom", "<i>Ōtium perpetuum</i> is what they cannot have. Who cannot? <i>Discipulī</i>."],
+      [{ say: "Look at the verb <i>possunt</i>: how many, and when?", eliminates: "number" },
+       { say: "<i>Perpetuum</i>, “lasting”: which noun ends like it?" }],
       "Read the verb: <i>nōn possunt</i>, “(they) cannot”. A describing word takes its noun’s gender, number and case: <i>ōtium perpetuum</i>, <b>lasting leisure</b>.")
   ];
 

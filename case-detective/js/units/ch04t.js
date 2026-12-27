@@ -222,7 +222,7 @@
       "The plan about the war is not bad.",
       null,
       [["is", 4, "not", "<i>Nōn</i> stands right before <i>est</i>: the plan is <u>not</u> bad."],
-       ["the bad plan", [0, 5], "predicate", "<i>Malum</i> stands apart from <i>Cōnsilium</i>, after <i>nōn est</i>: it says what the plan is not. The plan is not bad."],
+       ["the bad plan", [0, 5], "predicate", "<i>Malum</i> stands after <i>nōn est</i>, apart from <i>Cōnsilium</i>: it says what the plan is not."],
        ["from the war", [1, 2], "meaning", "<i>Dē</i> here is “about”: a plan about the war. Nothing comes down from the war."]],
       ["describes", "<i>Malum</i> stands after <i>est</i>: it says what the plan is not. Say “is not bad” at the end."],
       [{ say: "Look at the verb, <i>est</i>, and the little word just before it.", eliminates: "not" },
@@ -291,7 +291,7 @@
       [["with care", [1, 2], "preposition", "<i>Sine</i> is “without”: nothing is good <u>without</u> care."],
        ["without cares", [1, 2], "noun-number", "<i>Cūrā</i> ends in <b>-ā</b>: one care. “Without cares” would be <i>sine cūrīs</i>."],
        ["are", 4, "number", "<i>Est</i> is “is”: one subject, <i>Nihil</i>. “Are” would be <i>sunt</i>."]],
-      ["order", "Say the subject first, <i>Nihil</i>, then <i>est</i> and what nothing is: good. <i>Sine cūrā</i> may stand in more than one place."],
+      ["order", "The subject first, <i>Nihil</i>, then <i>est</i>, then “good”. <i>Sine cūrā</i> has more than one place."],
       [{ say: "Look at the verb: <i>est</i>, “is”. One subject, or more?", eliminates: "number" },
        { say: "<i>Nihil</i> never changes its form, and it is neuter. Which word matches it?" }],
       "Find what <i>bonum</i> matches: <i>Nihil</i>, “nothing”, a neuter that never changes its form. So <i>bonum</i> is neuter too: <b>is good</b>.")

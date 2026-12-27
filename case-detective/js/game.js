@@ -898,7 +898,9 @@
          first limit of such an et or sed holds the words of that earlier half (before): each must stand before it. */
       var F = { limit: "first", word: i };
       if ((l === "et" || l === "sed") && i > 0 && seg[i - 1] !== seg[i]) { F.before = []; for (var h = 0; h < n; h++) { if (seg[h] === seg[i] - 1) { F.before.push(h); } } }
-      if (starter) { limits.push(F); }
+      /* (2.33) chapter 30: a starter that stands in a clause marked with cl (ubi, quandō or quārē opening an indirect
+         question: Dīc mihi ubi sīs) is first in that clause (the clause's own limit, below), not in its comma part */
+      if (starter && !(W[i] && W[i].cl === true)) { limits.push(F); }
       if (joins[i]) {
         var J = joins[i];
         limits.push({ limit: "between", word: i, L: J.inside ? [i - 1] : unit(i - 1), R: J.inside ? [i + 1] : unit(i + 1) });
@@ -1761,6 +1763,7 @@
     app.classList.remove("terse");
     app.classList.remove("brief-small");
     app.classList.remove("tr-small");
+    app.classList.remove("tr-mini");
     app.classList.remove("tr-noq");
     app.style.removeProperty("--insp");
     nbBtn.classList.remove("point");
@@ -2518,9 +2521,10 @@
      down to 14 px, the size the names on three cards in a row have there. And should even that fail,
      the word is allowed to break rather than to hide its ending. (2.26.1) Before that, one Latin word still too
      wide for one of four cards (the pluperfect of dēmōnstrō on the smallest phone) takes a smaller type with
-     its three neighbors: 16 px, at the least 15.
+     its three neighbors: 16 px, at the least 14 (2.33: comprehendēbāminī and comprehendissēmus, the longest forms of
+     the game, were 2 px too wide at 15 and broke in two at 320 px).
      Run after the cards are built, and again when the window, the fonts or a card change. */
-  var LAB_MIN = 17, LAB_LOW = 14, LAT_LOW = 15;
+  var LAB_MIN = 17, LAB_LOW = 14, LAT_LOW = 14;
   /* the part of a card's text that is on the screen: of a job's two names, the one that shows (buildAnswers) */
   function labShown(lab) {
     var a = lab.querySelector(".ol-a");
@@ -2621,7 +2625,7 @@
         if (box.classList.contains("latin") && box.classList.contains("n4") && labelOver(box, 0)) { box.classList.add("slim"); }
         /* (2.26.1) and where even that is not room enough for one word (dēmōnstrāverāmus, prōnūntiāverāmus: 138 px of
            word at 17 px, 130 px of card), the four cards of the question take a smaller type, a pixel at a time and
-           never under 15 px: a whole word in 16 px reads better than one in 17 px with its last letter on a line of
+           never under 14 px: a whole word in 16 px reads better than one in 17 px with its last letter on a line of
            its own. Asked with the labels free to wrap between their words (.wrp): a card of several words (the four
            parts of a verb) is not too wide by that measure, and wraps at its spaces as it always did (.brk, next) */
         if (box.classList.contains("latin") && box.classList.contains("n4") && labelOver(box, 0)) {
@@ -4358,7 +4362,7 @@
       h += '<h2 class="rc-h' + (oneChip ? " rc-hc" : "") + '">' + countWord(rc.items.length) + (rc.items.length === 1 ? " fingerprint" : " fingerprints") + (oneChip ? " " + chipOf(first) : "") +
         '</h2><div class="rc-ends' + (rows ? " rows" : "") + '">';
       rc.items.forEach(function (it) {
-        h += '<div class="end-card c-' + esc(it.k) + '"><span class="end-big" lang="la">' + esc(it.ending) + "</span>" + (oneChip ? "" : chipOf(it)) +
+        h += '<div class="end-card c-' + esc(it.k) + '"><span class="end-big' + (String(it.ending).length > 22 ? " long" : "") + '" lang="la">' + esc(it.ending) + "</span>" + (oneChip ? "" : chipOf(it)) +
           '<span class="end-ex"><i lang="la">' + esc(it.example) + "</i>" + txt(it.meaning) + "</span>" + (oneHook ? "" : '<span class="end-hook">' + txt(it.hook) + "</span>") + "</div>";
       });
       h += "</div>" + (oneHook ? '<p class="rc-all">' + txt(first.hook) + "</p>" : "");
@@ -5903,8 +5907,10 @@
        whole clauses of English: "although he had been warned"): where the page still scrolls after all of the above,
        a ruled-out card lets go of its stamp, as it does in a chart question ("no-stamp"): its dashed edge and
        struck-through words still say it is out, and it keeps the height of a card that is in play. It stays until
-       the answer, a new question or a new size. */
-    if (!c.tr && !wide && !lowLayout() && pageOver() > 0 && v.classList.contains("bare") && v.classList.contains("is-sentence") && !v.classList.contains("q-chart") && !v.classList.contains("no-stamp") && v.querySelector(".answers .opt.out:not(.has-pic)")) {
+       the answer, a new question or a new size. (2.33) A question without a sentence has the step too: the "Every
+       verb" file asks what a participle means under a verb's whole entry (comprehendō, comprehendere, comprehendī,
+       comprehēnsum: four lines of his bubble), and beside its stamp "having been arrested" took a third line. */
+    if (!c.tr && !wide && !lowLayout() && pageOver() > 0 && v.classList.contains("bare") && !v.classList.contains("q-chart") && !v.classList.contains("no-stamp") && v.querySelector(".answers .opt.out:not(.has-pic)")) {
       v.classList.add("no-stamp"); applyReserve();
       if (pageOver() > 0) { squeezeInspector(v.lastElementChild, true); }
     }
@@ -5927,6 +5933,22 @@
       fitInspector();
       tagFit();
       applyReserve();
+    }
+    /* (2.33) And two more on a short phone held upright, where a tile question with a clue out was up to 82 px too
+       tall (375x553 and 360x560: a small phone's browser with its bars on the screen). First the clue note lets go
+       of its heading ("Clue 1 of 2": the dots of the clue button say it too, and a screen reader still has it), the
+       buttons of the two clues stand beside the words, and the rows of the sentence and of the line close up
+       ("tr-slim"). Then he gets as small as his bubble, which lets go of his name ("tr-mini"). The type keeps its
+       16 px and the tiles keep their size. Both stay until the answer, a new question or a new size. */
+    if (c.tr && !wide && !lowLayout() && pageOver() > 0) {
+      if (!v.classList.contains("tr-slim")) { v.classList.add("tr-slim"); applyReserve(); }
+      if (pageOver() > 0 && !app.classList.contains("tr-mini")) {
+        app.classList.add("tr-mini");
+        app.style.removeProperty("--insp");
+        fitInspector();
+        tagFit();
+        applyReserve();
+      }
     }
     /* (2.8) Where the page of a tile question still scrolls before the answer (the smallest phones with
        a clue out; a phone on its side, 568x320, where a card question scrolls too), the bar with Check and the clue
@@ -6794,10 +6816,11 @@
     var note = v.querySelector(".clue-note");
     if (note) { v.removeChild(note); }
     v.classList.remove("has-clue"); v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("no-ev"); v.classList.remove("cb-up"); v.classList.remove("bare"); v.classList.remove("no-stamp"); v.classList.remove("vc-tight"); v.classList.remove("vc-tight2"); v.classList.remove("vc-cap"); v.classList.remove("vc-tight3");
-    if (tr) { v.classList.remove("tr-bare"); v.classList.remove("tr-close"); trClearMarks(c); trDraw(c); }
+    if (tr) { v.classList.remove("tr-bare"); v.classList.remove("tr-close"); v.classList.remove("tr-slim"); trClearMarks(c); trDraw(c); }
     unfoldChart(v);
     app.classList.remove("terse");
     app.classList.remove("tr-small");
+    app.classList.remove("tr-mini");
     box.classList.add("locked");
     for (i = 0; i < list.length; i++) {
       var b = list[i], bk = b.getAttribute("data-k");
@@ -8126,12 +8149,13 @@
       return;
     }
     app.classList.remove("tr-small");
+    app.classList.remove("tr-mini");
     app.style.removeProperty("--insp");
     fitInspector();
     tagFit();
     if (c) {
       var v = desk.querySelector(".v-play");
-      if (v) { v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("cb-up"); v.classList.remove("bare"); v.classList.remove("no-stamp"); v.classList.remove("tr-bare"); }
+      if (v) { v.classList.remove("snug"); v.classList.remove("snug2"); v.classList.remove("tight"); v.classList.remove("cb-up"); v.classList.remove("bare"); v.classList.remove("no-stamp"); v.classList.remove("tr-bare"); v.classList.remove("tr-slim"); }
       var tdk = v ? v.querySelector(".tr-dock.stick") : null;
       if (tdk) { tdk.classList.remove("stick"); }
       app.classList.remove("terse");

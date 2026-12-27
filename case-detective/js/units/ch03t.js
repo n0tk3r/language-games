@@ -251,9 +251,9 @@
       [["and Roman farmers", [2, 3], "apposition", "<i>Agricolae Rōmānī</i> renames <i>Fīliī meī</i>: the same men. The Latin has no “and”."],
        ["my son", [0, 1], "number", "<i>Fīliī meī</i> ends in <b>-ī</b>, and <i>habent</i> in <b>-nt</b>: more than one son."],
        ["has", 6, "number", "<i>Habent</i> ends in <b>-nt</b>: they have. “Has” would be <i>habet</i>."]],
-      ["order", "Start with the owners, <i>Fīliī meī</i>, and their other name. Then <i>habent</i> and what they have."],
+      ["order", "First the owners and their other name, then <i>habent</i>, then what they have."],
       [{ say: "Look at the verb’s ending: <b>-nt</b>. One owner or more?", eliminates: "number" },
-       { say: "<i>Agricolae Rōmānī</i> sits between commas. Someone new, or another name?" }],
+       { say: "Between commas: new men or another name?" }],
       "<i>Habent</i> ends in <b>-nt</b>: <i>Fīliī meī</i>, my sons, have. <i>Agricolae Rōmānī</i> renames them."),
 
     q(12, [
@@ -269,8 +269,8 @@
        ["have", 4, "number", "<i>Habet</i> ends in <b>-t</b>: one has. “Have” would be <i>habent</i>."],
        ["of a friend", 3, "noun-number", "<i>Amīcōrum</i> ends in <b>-ōrum</b>: “of” more than one friend. “Of a friend” would be <i>amīcī</i>."]],
       ["who-whom", "<i>Agricola</i> is the one who has. <i>Magnum numerum</i>, with <b>-um</b>, is what he has."],
-      [{ say: "Look at the verb’s ending: <b>-t</b> or <b>-nt</b>? One has, or more?", eliminates: "number" },
-       { say: "<i>Numerus</i> means “number”. <i>Amīcōrum</i> ends in <b>-ōrum</b>: what does that ending say?" }],
+      [{ say: "Look at the verb: <b>-t</b>. One has, or more?", eliminates: "number" },
+       { say: "What does the <b>-ōrum</b> of <i>amīcōrum</i> say?" }],
       "<i>Habet</i> ends in <b>-t</b>: one, <i>Agricola</i>. In the second declension <b>-ōrum</b> is “of” for more than one: <i>numerum amīcōrum</i>, <b>a number of friends</b>.")
   ];
 

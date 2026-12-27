@@ -189,7 +189,7 @@
        ["victōria", 1, "nom. sg.", "who-whom", "<i>Victōria</i> has a subject’s ending. The victory is praised: it needs the object’s ending, <i>victōriam</i>."]],
       null,
       "Romans usually put the verb last: <i>victōriam laudābant</i>.",
-      [{ say: "“The poets used to praise”: more than one, and in the past. Which sign and which ending?", eliminates: "tense" },
+      [{ say: "“The poets used to praise”: which sign, which ending?", eliminates: "tense" },
        { say: "The victory is praised. Which ending does it need?" }],
       "<i>Laudābant</i>: <b>-bā-</b> is “used to”, <b>-nt</b> more than one, <i>Poētae</i>. The victory is the object: <i>victōriam</i>."),
 

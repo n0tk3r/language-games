@@ -603,9 +603,18 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .rc-ends.rows { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 .rows .end-card { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 8px; padding: 3px 10px 4px 9px; border-top: 0; border-left: 7px solid var(--c); border-radius: 9px; }
 .rows .end-big { flex: none; min-width: 42px; font-size: 24px; line-height: 1.2; }
+/* (2.33) a verb's two parts of more than 22 letters (comprehendī, comprehēnsum) are wider than a small phone's row */
+@media (max-width: 374.98px) { .rows .end-big.long { font-size: 20px; } }
 .rows .end-ex { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; min-width: 0; }
 .rows .end-ex i { display: inline-block; min-width: 3.7em; font-size: 19px; }
 .rows .end-hook { flex: 1 1 100%; }
+/* (2.33) the last step of a lesson that is too long for a short phone (.app.brief-small) closes up these rows too:
+   chapter 30's lesson of "Every verb" lays four fingerprints on the desk, one of them with an entry of two lines */
+.brief-small .rc-ends.rows { gap: 3px; }
+.brief-small .rows .end-card { padding-top: 2px; padding-bottom: 2px; }
+.brief-small .rows .end-big { line-height: 1.04; }
+.brief-small .rows .end-ex { line-height: 1.1; }
+@media (max-width: 345px) { .brief-small .rows .end-big.long + .end-ex i { font-size: 16px; } }
 .rc-all { margin-top: 6px; font-size: 15px; font-weight: 700; line-height: 1.25; color: var(--ink-2); }
 .sus-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
 .sus { display: flex; flex-direction: column; gap: 2px; padding: 7px 7px 8px; border-radius: 10px; background: rgba(255, 255, 255, .6); }
@@ -779,7 +788,7 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
    Latin word still too wide for one of four cards at the smallest type gives up that air too (.slim); and
    at the very last the word may break (.brk). While it measures (.probe) a long word must not break by itself.
    (2.26.1) Before it breaks, one Latin word too wide for one of four cards may go down to 16 px and at the least
-   15 (.fs). Whether it is one word that is too wide is asked with the labels free to wrap at their spaces (.wrp). */
+   14 (.fs). Whether it is one word that is too wide is asked with the labels free to wrap at their spaces (.wrp). */
 .answers.n4.cols2 { grid-template-columns: 1fr 1fr; }
 .answers.fs .o-lab { font-size: var(--lab-fs, 17px) !important; }
 .answers.probe .o-lab { overflow-wrap: normal; }
@@ -1547,7 +1556,8 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 /* (2.6.1) last of all there, a ruled-out card without a picture lets go of its stamp (fitPlay, "vc-nostamp") */
 .v-play.vc-nostamp .answers .opt.out:not(.has-pic) .o-stamp { display: none; }
 /* (2.26) and so does one in a question on a sentence with a clue out, where the page would still scroll on the
-   smallest phones (fitPlay, "no-stamp": chapter 23's cards can be whole clauses of English) */
+   smallest phones (fitPlay, "no-stamp": chapter 23's cards can be whole clauses of English; (2.33) a question
+   without a sentence too) */
 .v-play.no-stamp .answers .opt.out:not(.has-pic) .o-stamp { display: none; }
 /* (2.6.1) an answered question of the "Every verb" file (2.8: or of chapter 1's Sounds and Letters) whose note still
    runs under the Next bar (trimAnswered): the question goes from the note, then the cards that were neither picked
@@ -2315,6 +2325,30 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
   .app.tr-small .bubble-wrap { padding: 9px 0 6px; }
   .app.tr-small .bubble { padding: 10px 11px 7px; }
   .app.tr-small .b-text { line-height: 20px; }
+  /* (2.33) the two last steps of a tile question on a short phone (fitPlay). "tr-slim": the clue note without its
+     heading, the buttons of its two clues beside the words, the rows of the sentence and of the line closer.
+     "tr-mini": he is as small as his bubble, and the bubble has no name tag. In both a Latin word makes its line of
+     the note or the bubble no taller. */
+  .view.v-play.tr-slim { gap: 4px; }
+  .v-play.tr-slim .clue-note { padding: 5px 12px 6px; }
+  .v-play.tr-slim .cn-text i { line-height: 1; }
+  .v-play.tr-slim .cn-head { float: right; min-height: 0; margin: 0; }
+  .v-play.tr-slim .cn-tag { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); }
+  .v-play.tr-slim .cn-tabs { margin: 0 0 2px 8px; }
+  .v-play.tr-slim .cn-tab { min-width: 34px; padding: 0 4px; }
+  .v-play.tr-slim .scroll-wrap { padding-top: 2px; }
+  .v-play.tr-slim .scroll { padding-top: 1px; padding-bottom: 1px; }
+  .v-play.tr-slim .scroll::before, .v-play.tr-slim .scroll::after { top: -4px; bottom: -4px; }
+  .v-play.tr-slim .s-row .w { min-height: 34px; padding-top: 0; padding-bottom: 0; }
+  .v-play.tr-slim .s-row + .s-row { margin-top: 0; }
+  .v-play.tr-slim .tr-box { --lp: 2px; gap: 4px; }
+  .v-play.tr-slim .tr-dock, .v-play.tr-slim .tr-dock.stick { padding-top: 4px; padding-bottom: calc(5px + env(safe-area-inset-bottom)); }
+  .app.tr-mini { --insp: 44px; }
+  .app.tr-mini .stage { padding-top: 1px; }
+  .app.tr-mini .bubble-wrap { padding: 1px 0 4px; }
+  .app.tr-mini .bubble { padding: 6px 10px 4px; }
+  .app.tr-mini .b-text i { line-height: 1; }
+  .app.tr-mini .b-name { width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); }
 }
 @media (min-width: 600px) {
   .bf-card { padding: 16px; }

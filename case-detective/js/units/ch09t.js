@@ -236,7 +236,7 @@
       [["this thing", 2, "substantive", "<i>Hunc</i> is masculine: this man. This thing would be the neuter, <i>hoc</i>."],
        ["I praise", 6, "number", "<i>Laudāmus</i> ends in <b>-mus</b>: we praise. “I praise” would be <i>laudō</i>."],
        ["those men", 5, "noun-number", "<i>Illum</i> ends in <b>-um</b>: one, that man. Those men would be <i>illōs</i>."]],
-      ["order", "Say who praises first: <i>laudāmus</i>, “we praise”. Then <i>nōn sōlum</i> “not only” this man, <i>sed etiam</i> “but also” that man."],
+      ["order", "First who praises: <i>laudāmus</i>. Then <i>nōn sōlum</i>, “not only” this man; <i>sed etiam</i>, “but also” that man."],
       [{ say: "Look at the verb’s ending: <i>laudāmus</i>. Who praises?", eliminates: "number" },
        { say: "<i>Hunc</i> and <i>illum</i> stand alone. A person or a thing, and how many?" }],
       "<i>Nōn sōlum … sed etiam</i>: not only … but also. <i>Hunc</i> and <i>illum</i> stand alone: this man, that man."),
@@ -273,8 +273,8 @@
       [["no gift", [2, 3], "meaning", "<i>Ūllum</i> is “any”. “No gift” would be <i>nūllum dōnum</i>; here <i>nōn</i> says the “not”."],
        ["we cannot", [5, 6], "number", "<i>Possum</i> ends in <b>-m</b>: I can. “We cannot” would be <i>nōn possumus</i>."],
        ["with money", [0, 1], "preposition", "<i>Sine</i> means “without”, and it takes the ablative <i>pecūniā</i>."]],
-      ["order", "Start with who: <i>nōn possum</i>, “I cannot”. Then <i>dare</i>, then what, <i>ūllum dōnum</i>, and how: without money."],
-      [{ say: "Look at the verb: <i>possum</i>. Who can, and is it “can” or “cannot”?", eliminates: "number" },
+      ["order", "First <i>nōn possum</i>, “I cannot”. Then <i>dare</i>, then <i>ūllum dōnum</i>, then “without money”."],
+      [{ say: "Look at <i>possum</i>: who can? Is it “can” or “cannot”?", eliminates: "number" },
        { say: "<i>Ūllum</i> or <i>nūllum</i>: “any” or “no”?" }],
       "<i>Nōn possum dare</i>: I cannot give. <i>Ūllum</i> is “any”, and after <i>nōn</i> it says not any gift. <i>Sine pecūniā</i>: without money.")
   ];
