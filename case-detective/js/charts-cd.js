@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of seventy-four charts of the game Row the Endings, and four charts of its own
+ * Case Detective: its own copy of eighty charts of the game Row the Endings, and four charts of its own
  * (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
@@ -62,7 +62,10 @@
  * -lis) and plūs declined (the neuter noun of the singular, which has no dative, in one column; the adjective of
  * the plural in two, the masculine and feminine and the neuter). (2.31) Seventy-four: chapter 28's present
  * subjunctive, active and passive: laudō and moneō side by side, then agō, audiō and capiō, six persons each, the
- * cells as Row the Endings has them (the stem, and the vowel with the personal ending as the ending).
+ * cells as Row the Endings has them (the stem, and the vowel with the personal ending as the ending). (2.32)
+ * Eighty: chapter 29's imperfect subjunctive in the same four charts, and the present and the imperfect
+ * subjunctive of sum and of possum, each verb's two tenses side by side; the cells of the six have the game's own
+ * stem and ending (see charts).
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
  *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam); ids: the others.
@@ -73,7 +76,11 @@
  *   c26-comparison have the adjective's base as stem and -ior or -issimus as ending (Row the Endings, whose
  *   endings are tiles, has no stem there and the whole form as ending); (2.30) so have those of c27-errimus
  *   (the base with -ior; the form in -er with -rimus, the base with -limus) and of c27-plus (plūr- with the case
- *   ending; plūs itself whole as stem, as iūs in chapter 14's chart). { id, ch, kind: "verb" | "noun" |
+ *   ending; plūs itself whole as stem, as iūs in chapter 14's chart); and for a third one: (2.32) the cells of
+ *   chapter 29's six have the whole infinitive as stem, its last e long where the form has it long, and the
+ *   personal ending as ending (laudāre|m, laudārē|s, esse|m, as the charts' own lines say: the infinitive and an
+ *   ending; Row the Endings has laud|ārem and ess|em); possim has pos- and sim, as chapter 6's possum has pos-
+ *   and sum (Row the Endings: poss|im); sim itself is whole in both. { id, ch, kind: "verb" | "noun" |
  *   "pronoun" | (2.29) "adjective", title, sub,
  *   note, vocOn?, blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s,
  *   e, src, given?, alts? } ] } ] } ] }; (2.12) the game draws a "pronoun" chart as a "noun" chart (only "verb"
@@ -102,14 +109,16 @@
  *   moneō as in chapter 23's first, praise and warn; (2.29) c26-comparison: the two endings with their
  *   English, "more … or -er" and "most … or very …" (Row the Endings' columns write the gap with three periods);
  *   (2.30) c27-irregular: melior and optimus with their English; c27-errimus: ācerrimus and facillimus with theirs;
- *   (2.31) c28-subj-active-1 and c28-subj-passive-1: laudō and moneō as in chapter 23's first.
+ *   (2.31) c28-subj-active-1 and c28-subj-passive-1: laudō and moneō as in chapter 23's first; (2.32)
+ *   c29-impf-active-1 and c29-impf-passive-1 the same; c29-sum and c29-possum: the verb's own entry, as chapter 6's.
  *   Every other chart joins the entries and meanings of its first block's columns.
  * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
  *   eight, whose titles differ in one word; chapter 21's three, c22-ablatives and chapter 23's three; (2.27)
  *   c24-periphrastic ("Passive periphrastic") and c24-absolute ("Ablative absolute"); (2.28) chapter 25's two of
  *   the infinitives, by their verbs as chapter 23's two, and c25-statement ("Indirect statement"); (2.29)
  *   c26-quam ("Than and quam"); (2.30) c27-errimus ("-rimus and -limus"); (2.31) chapter 28's four, by voice and
- *   verbs ("Active: laudō, moneō"); every other chart's button has its title.
+ *   verbs ("Active: laudō, moneō"); (2.32) chapter 29's four the same, c29-sum ("sum") and c29-possum ("possum");
+ *   every other chart's button has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -148,6 +157,9 @@
  *   (2.31) So are those of chapter 28's four: the files' sentence for the four vowels (We fear a liar), the forms
  *   one vowel away (laudant and laudent; aguntur, agentur and agantur), the first person that looks like the
  *   future (agam, agar), and the jussive and the purpose clause in the files' English.
+ *   (2.32) So are those of chapter 29's six: the files' recipe (the infinitive and an ending; the active infinitive
+ *   every time), the forms to keep apart (laudābant, laudent and laudārent; est and sit, erat and esset; possum
+ *   and possim), and the purpose after a past verb in the files' English (so that they might praise).
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -225,7 +237,13 @@ window.CD_ROW_CHARTS = {
   "c28-subj-active-1",
   "c28-subj-active-2",
   "c28-subj-passive-1",
-  "c28-subj-passive-2"
+  "c28-subj-passive-2",
+  "c29-impf-active-1",
+  "c29-impf-active-2",
+  "c29-impf-passive-1",
+  "c29-impf-passive-2",
+  "c29-sum",
+  "c29-possum"
  ],
  "own": [
   "c22-ablatives",
@@ -311,7 +329,13 @@ window.CD_ROW_CHARTS = {
   "c28-subj-active-1": "<i>laudō</i> and <i>moneō</i>: the present subjunctive",
   "c28-subj-active-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the present subjunctive",
   "c28-subj-passive-1": "<i>laudō</i> and <i>moneō</i>: the present subjunctive passive",
-  "c28-subj-passive-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the present subjunctive passive"
+  "c28-subj-passive-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the present subjunctive passive",
+  "c29-impf-active-1": "<i>laudō</i> and <i>moneō</i>: the imperfect subjunctive",
+  "c29-impf-active-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the imperfect subjunctive",
+  "c29-impf-passive-1": "<i>laudō</i> and <i>moneō</i>: the imperfect subjunctive passive",
+  "c29-impf-passive-2": "<i>agō</i>, <i>audiō</i>, <i>capiō</i>: the imperfect subjunctive passive",
+  "c29-sum": "<i>sum</i>: the present and the imperfect subjunctive",
+  "c29-possum": "<i>possum</i>: the present and the imperfect subjunctive"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -391,7 +415,13 @@ window.CD_ROW_CHARTS = {
   "c28-subj-active-1": "We fear a liar: <b>e</b> in the first conjugation, <b>ea</b> in the second",
   "c28-subj-active-2": "We fear a liar: <b>a</b> in the third conjugation, <b>ia</b> in the fourth and in <i>-iō</i> verbs",
   "c28-subj-passive-1": "The passive endings on the same vowels: <b>e</b> and <b>ea</b>",
-  "c28-subj-passive-2": "The passive endings on the same vowels: <b>a</b> and <b>ia</b>"
+  "c28-subj-passive-2": "The passive endings on the same vowels: <b>a</b> and <b>ia</b>",
+  "c29-impf-active-1": "The infinitive and an ending: <i>laudāre</i> + <b>-m</b>, <i>monēre</i> + <b>-m</b>",
+  "c29-impf-active-2": "The infinitive and an ending: <i>agere</i>, <i>audīre</i>, <i>capere</i> + <b>-m</b>",
+  "c29-impf-passive-1": "The active infinitive and a passive ending: <i>laudāre</i> + <b>-r</b>, <i>monēre</i> + <b>-r</b>",
+  "c29-impf-passive-2": "The active infinitive and a passive ending: <i>agere</i>, <i>audīre</i>, <i>capere</i> + <b>-r</b>",
+  "c29-sum": "<i>Sim</i> has the vowel <b>i</b>; <i>essem</i> is the infinitive <i>esse</i> and an ending",
+  "c29-possum": "<i>Possum</i> rides on <i>sum</i>: <i>possim</i>; and <i>possem</i> is <i>posse</i> and an ending"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -471,7 +501,13 @@ window.CD_ROW_CHARTS = {
   "c28-subj-active-1": "One vowel apart: <i>laudant</i>, they praise; <i>laudent</i>, let them praise. Purpose: <i>ut laudent</i>, so that they may praise; <i>nē laudent</i>, so that they may not praise.",
   "c28-subj-active-2": "“I” looks like the future: <i>agam</i>, <i>audiam</i>, <i>capiam</i>. The other five differ: <i>agent</i>, they will drive; <i>agant</i>, let them drive. <i>Veniunt ut audiant</i>, they come to hear.",
   "c28-subj-passive-1": "<i>Lauder</i>, <i>monear</i>: “I” ends in <b>-r</b>. One vowel apart: <i>laudantur</i>, they are praised; <i>laudentur</i>, let them be praised; <i>ut laudentur</i>, so that they may be praised.",
-  "c28-subj-passive-2": "Three look-alikes: <i>aguntur</i>, they are driven; <i>agentur</i>, they will be driven; <i>agantur</i>, let them be driven. “I” looks like the future: <i>agar</i>, <i>audiar</i>, <i>capiar</i>."
+  "c28-subj-passive-2": "Three look-alikes: <i>aguntur</i>, they are driven; <i>agentur</i>, they will be driven; <i>agantur</i>, let them be driven. “I” looks like the future: <i>agar</i>, <i>audiar</i>, <i>capiar</i>.",
+  "c29-impf-active-1": "The whole infinitive is inside. <i>Laudābant</i>, they were praising, a plain fact; <i>laudent</i>, the present subjunctive; <i>ut laudārent</i>, so that they might praise.",
+  "c29-impf-active-2": "<i>Agere</i> and <i>capere</i> keep their short <b>e</b>, <i>audīre</i> its long <b>ī</b>: <i>agerem</i>, <i>caperem</i>, <i>audīrem</i>. After a past verb: <i>Vēnērunt ut audīrent</i>, they came to hear.",
+  "c29-impf-passive-1": "<i>Laudārer</i>, <i>monērer</i>: “I” ends in <b>-r</b>. It is the active infinitive every time, never <i>laudārī</i>. <i>Ut laudārentur</i>, so that they might be praised.",
+  "c29-impf-passive-2": "Look before the ending: <i>agitur</i>, a plain fact; <i>agātur</i>, the present subjunctive; <i>agerētur</i>, the imperfect. <i>Nē caperentur</i>, so that they might not be caught.",
+  "c29-sum": "Keep them apart from the facts: <i>est</i> and <i>sit</i>, <i>sunt</i> and <i>sint</i>, <i>erat</i> and <i>esset</i>. <i>Sit pāx!</i> Let there be peace! <i>Ut essent</i>, so that they might be.",
+  "c29-possum": "One letter apart from the facts: <i>possum</i> and <i>possim</i>, <i>possunt</i> and <i>possint</i>. An infinitive still completes it: <i>ut discere possint</i>, so that they can learn."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -503,7 +539,11 @@ window.CD_ROW_CHARTS = {
   "c27-irregular": "<i>melior</i>, better; <i>optimus</i>, best or very good",
   "c27-errimus": "<i>ācerrimus</i>, sharpest or very sharp; <i>facillimus</i>, easiest or very easy",
   "c28-subj-active-1": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
-  "c28-subj-passive-1": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn"
+  "c28-subj-passive-1": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
+  "c29-impf-active-1": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
+  "c29-impf-passive-1": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>moneō, monēre, monuī, monitum</i>, warn",
+  "c29-sum": "<i>sum, esse, fuī, futūrum</i>, be",
+  "c29-possum": "<i>possum, posse, potuī</i>, be able, can"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -531,7 +571,13 @@ window.CD_ROW_CHARTS = {
   "c28-subj-active-1": "Active: <i>laudō</i>, <i>moneō</i>",
   "c28-subj-active-2": "Active: <i>agō</i>, <i>audiō</i>, <i>capiō</i>",
   "c28-subj-passive-1": "Passive: <i>laudō</i>, <i>moneō</i>",
-  "c28-subj-passive-2": "Passive: <i>agō</i>, <i>audiō</i>, <i>capiō</i>"
+  "c28-subj-passive-2": "Passive: <i>agō</i>, <i>audiō</i>, <i>capiō</i>",
+  "c29-impf-active-1": "Active: <i>laudō</i>, <i>moneō</i>",
+  "c29-impf-active-2": "Active: <i>agō</i>, <i>audiō</i>, <i>capiō</i>",
+  "c29-impf-passive-1": "Passive: <i>laudō</i>, <i>moneō</i>",
+  "c29-impf-passive-2": "Passive: <i>agō</i>, <i>audiō</i>, <i>capiō</i>",
+  "c29-sum": "<i>sum</i>",
+  "c29-possum": "<i>possum</i>"
  },
  "charts": [
   {
@@ -16656,6 +16702,934 @@ window.CD_ROW_CHARTS = {
     }
    ],
    "note": "The 1st singular looks like the future passive: agar, audiar, capiar."
+  },
+  {
+   "id": "c29-impf-active-1",
+   "ch": 29,
+   "kind": "verb",
+   "title": "laudō and moneō: imperfect subjunctive active",
+   "sub": "The present infinitive + -m, -s, -t: laudāre-m, monēre-m",
+   "blocks": [
+    {
+     "label": "Imperfect subjunctive active",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "moneō",
+       "entry": "moneō, monēre, monuī, monitum",
+       "gloss": "remind, advise, warn"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "laudārem",
+        "src": "ref",
+        "s": "laudāre",
+        "e": "m"
+        },
+        {
+        "f": "monērem",
+        "src": "ref",
+        "s": "monēre",
+        "e": "m"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "laudārēs",
+        "src": "ref",
+        "s": "laudārē",
+        "e": "s"
+        },
+        {
+        "f": "monērēs",
+        "src": "ref",
+        "s": "monērē",
+        "e": "s"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "laudāret",
+        "src": "ref",
+        "s": "laudāre",
+        "e": "t"
+        },
+        {
+        "f": "monēret",
+        "src": "ref",
+        "s": "monēre",
+        "e": "t"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "laudārēmus",
+        "src": "ref",
+        "s": "laudārē",
+        "e": "mus"
+        },
+        {
+        "f": "monērēmus",
+        "src": "ref",
+        "s": "monērē",
+        "e": "mus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "laudārētis",
+        "src": "ref",
+        "s": "laudārē",
+        "e": "tis"
+        },
+        {
+        "f": "monērētis",
+        "src": "ref",
+        "s": "monērē",
+        "e": "tis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "laudārent",
+        "src": "ref",
+        "s": "laudāre",
+        "e": "nt"
+        },
+        {
+        "f": "monērent",
+        "src": "ref",
+        "s": "monēre",
+        "e": "nt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Result: tam fortis erat ut omnēs eum laudārent, he was so brave that all praised him. Negative result: ut ... nōn."
+  },
+  {
+   "id": "c29-impf-active-2",
+   "ch": 29,
+   "kind": "verb",
+   "title": "agō, audiō, capiō: imperfect subjunctive active",
+   "sub": "The present infinitive + the endings: agere-m, audīre-m, capere-m",
+   "blocks": [
+    {
+     "label": "Imperfect subjunctive active",
+     "cols": [
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "agerem",
+        "src": "ref",
+        "s": "agere",
+        "e": "m"
+        },
+        {
+        "f": "audīrem",
+        "src": "ref",
+        "s": "audīre",
+        "e": "m"
+        },
+        {
+        "f": "caperem",
+        "src": "ref",
+        "s": "capere",
+        "e": "m"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "agerēs",
+        "src": "ref",
+        "s": "agerē",
+        "e": "s"
+        },
+        {
+        "f": "audīrēs",
+        "src": "ref",
+        "s": "audīrē",
+        "e": "s"
+        },
+        {
+        "f": "caperēs",
+        "src": "ref",
+        "s": "caperē",
+        "e": "s"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "ageret",
+        "src": "ref",
+        "s": "agere",
+        "e": "t"
+        },
+        {
+        "f": "audīret",
+        "src": "ref",
+        "s": "audīre",
+        "e": "t"
+        },
+        {
+        "f": "caperet",
+        "src": "ref",
+        "s": "capere",
+        "e": "t"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "agerēmus",
+        "src": "ref",
+        "s": "agerē",
+        "e": "mus"
+        },
+        {
+        "f": "audīrēmus",
+        "src": "ref",
+        "s": "audīrē",
+        "e": "mus"
+        },
+        {
+        "f": "caperēmus",
+        "src": "ref",
+        "s": "caperē",
+        "e": "mus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "agerētis",
+        "src": "ref",
+        "s": "agerē",
+        "e": "tis"
+        },
+        {
+        "f": "audīrētis",
+        "src": "ref",
+        "s": "audīrē",
+        "e": "tis"
+        },
+        {
+        "f": "caperētis",
+        "src": "ref",
+        "s": "caperē",
+        "e": "tis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "agerent",
+        "src": "ref",
+        "s": "agere",
+        "e": "nt"
+        },
+        {
+        "f": "audīrent",
+        "src": "ref",
+        "s": "audīre",
+        "e": "nt"
+        },
+        {
+        "f": "caperent",
+        "src": "ref",
+        "s": "capere",
+        "e": "nt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "After a past verb: vēnērunt ut audīrent, they came (in order) to hear. Purpose has nē, result ut ... nōn."
+  },
+  {
+   "id": "c29-impf-passive-1",
+   "ch": 29,
+   "kind": "verb",
+   "title": "laudō and moneō: imperfect subjunctive passive",
+   "sub": "The present active infinitive + the passive endings: laudāre-r, monēre-r",
+   "blocks": [
+    {
+     "label": "Imperfect subjunctive passive",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "moneō",
+       "entry": "moneō, monēre, monuī, monitum",
+       "gloss": "remind, advise, warn"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "laudārer",
+        "src": "ref",
+        "s": "laudāre",
+        "e": "r"
+        },
+        {
+        "f": "monērer",
+        "src": "ref",
+        "s": "monēre",
+        "e": "r"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "laudārēris",
+        "src": "ref",
+        "s": "laudārē",
+        "e": "ris"
+        },
+        {
+        "f": "monērēris",
+        "src": "ref",
+        "s": "monērē",
+        "e": "ris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "laudārētur",
+        "src": "ref",
+        "s": "laudārē",
+        "e": "tur"
+        },
+        {
+        "f": "monērētur",
+        "src": "ref",
+        "s": "monērē",
+        "e": "tur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "laudārēmur",
+        "src": "ref",
+        "s": "laudārē",
+        "e": "mur"
+        },
+        {
+        "f": "monērēmur",
+        "src": "ref",
+        "s": "monērē",
+        "e": "mur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "laudārēminī",
+        "src": "ref",
+        "s": "laudārē",
+        "e": "minī"
+        },
+        {
+        "f": "monērēminī",
+        "src": "ref",
+        "s": "monērē",
+        "e": "minī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "laudārentur",
+        "src": "ref",
+        "s": "laudāre",
+        "e": "ntur"
+        },
+        {
+        "f": "monērentur",
+        "src": "ref",
+        "s": "monēre",
+        "e": "ntur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The e is long, except before final -r and before -ntur: laudārer, laudārēris, laudārentur."
+  },
+  {
+   "id": "c29-impf-passive-2",
+   "ch": 29,
+   "kind": "verb",
+   "title": "agō, audiō, capiō: imperfect subjunctive passive",
+   "sub": "The present active infinitive + the passive endings: agere-r, audīre-r, capere-r",
+   "blocks": [
+    {
+     "label": "Imperfect subjunctive passive",
+     "cols": [
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      },
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "agerer",
+        "src": "ref",
+        "s": "agere",
+        "e": "r"
+        },
+        {
+        "f": "audīrer",
+        "src": "ref",
+        "s": "audīre",
+        "e": "r"
+        },
+        {
+        "f": "caperer",
+        "src": "ref",
+        "s": "capere",
+        "e": "r"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "agerēris",
+        "src": "ref",
+        "s": "agerē",
+        "e": "ris"
+        },
+        {
+        "f": "audīrēris",
+        "src": "ref",
+        "s": "audīrē",
+        "e": "ris"
+        },
+        {
+        "f": "caperēris",
+        "src": "ref",
+        "s": "caperē",
+        "e": "ris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "agerētur",
+        "src": "ref",
+        "s": "agerē",
+        "e": "tur"
+        },
+        {
+        "f": "audīrētur",
+        "src": "ref",
+        "s": "audīrē",
+        "e": "tur"
+        },
+        {
+        "f": "caperētur",
+        "src": "ref",
+        "s": "caperē",
+        "e": "tur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "agerēmur",
+        "src": "ref",
+        "s": "agerē",
+        "e": "mur"
+        },
+        {
+        "f": "audīrēmur",
+        "src": "ref",
+        "s": "audīrē",
+        "e": "mur"
+        },
+        {
+        "f": "caperēmur",
+        "src": "ref",
+        "s": "caperē",
+        "e": "mur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "agerēminī",
+        "src": "ref",
+        "s": "agerē",
+        "e": "minī"
+        },
+        {
+        "f": "audīrēminī",
+        "src": "ref",
+        "s": "audīrē",
+        "e": "minī"
+        },
+        {
+        "f": "caperēminī",
+        "src": "ref",
+        "s": "caperē",
+        "e": "minī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "agerentur",
+        "src": "ref",
+        "s": "agere",
+        "e": "ntur"
+        },
+        {
+        "f": "audīrentur",
+        "src": "ref",
+        "s": "audīre",
+        "e": "ntur"
+        },
+        {
+        "f": "caperentur",
+        "src": "ref",
+        "s": "capere",
+        "e": "ntur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Result signals ita, sīc, tam, tantus: tanta erat turba ut nōn audīrētur, the crowd was so great that he was not heard."
+  },
+  {
+   "id": "c29-sum",
+   "ch": 29,
+   "kind": "verb",
+   "title": "sum: present and imperfect subjunctive",
+   "sub": "sum, esse, fuī, futūrum, be",
+   "blocks": [
+    {
+     "label": "Subjunctive",
+     "cols": [
+      {
+       "w": "present subjunctive",
+       "entry": "sim",
+       "gloss": "be"
+      },
+      {
+       "w": "imperfect subjunctive",
+       "entry": "essem",
+       "gloss": "be"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "sim",
+        "src": "ref",
+        "s": "",
+        "e": "sim"
+        },
+        {
+        "f": "essem",
+        "src": "ref",
+        "s": "esse",
+        "e": "m"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "sīs",
+        "src": "ref",
+        "s": "",
+        "e": "sīs"
+        },
+        {
+        "f": "essēs",
+        "src": "ref",
+        "s": "essē",
+        "e": "s"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "sit",
+        "src": "ref",
+        "s": "",
+        "e": "sit"
+        },
+        {
+        "f": "esset",
+        "src": "ref",
+        "s": "esse",
+        "e": "t"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "sīmus",
+        "src": "ref",
+        "s": "",
+        "e": "sīmus"
+        },
+        {
+        "f": "essēmus",
+        "src": "ref",
+        "s": "essē",
+        "e": "mus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "sītis",
+        "src": "ref",
+        "s": "",
+        "e": "sītis"
+        },
+        {
+        "f": "essētis",
+        "src": "ref",
+        "s": "essē",
+        "e": "tis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "sint",
+        "src": "ref",
+        "s": "",
+        "e": "sint"
+        },
+        {
+        "f": "essent",
+        "src": "ref",
+        "s": "esse",
+        "e": "nt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Present: sim, sīs, sit, with i all through. Imperfect: the infinitive esse + -m, -s, -t: essem, essēs, esset."
+  },
+  {
+   "id": "c29-possum",
+   "ch": 29,
+   "kind": "verb",
+   "title": "possum: present and imperfect subjunctive",
+   "sub": "possum, posse, potuī, be able, can",
+   "blocks": [
+    {
+     "label": "Subjunctive",
+     "cols": [
+      {
+       "w": "present subjunctive",
+       "entry": "possim",
+       "gloss": "be able, can"
+      },
+      {
+       "w": "imperfect subjunctive",
+       "entry": "possem",
+       "gloss": "be able, can"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "possim",
+        "src": "ref",
+        "s": "pos",
+        "e": "sim"
+        },
+        {
+        "f": "possem",
+        "src": "ref",
+        "s": "posse",
+        "e": "m"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "possīs",
+        "src": "ref",
+        "s": "pos",
+        "e": "sīs"
+        },
+        {
+        "f": "possēs",
+        "src": "ref",
+        "s": "possē",
+        "e": "s"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "possit",
+        "src": "ref",
+        "s": "pos",
+        "e": "sit"
+        },
+        {
+        "f": "posset",
+        "src": "ref",
+        "s": "posse",
+        "e": "t"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "possīmus",
+        "src": "ref",
+        "s": "pos",
+        "e": "sīmus"
+        },
+        {
+        "f": "possēmus",
+        "src": "ref",
+        "s": "possē",
+        "e": "mus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "possītis",
+        "src": "ref",
+        "s": "pos",
+        "e": "sītis"
+        },
+        {
+        "f": "possētis",
+        "src": "ref",
+        "s": "possē",
+        "e": "tis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "possint",
+        "src": "ref",
+        "s": "pos",
+        "e": "sint"
+        },
+        {
+        "f": "possent",
+        "src": "ref",
+        "s": "posse",
+        "e": "nt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "possim is pot- + sim (t becomes s before s). possem is the infinitive posse + -m, like essem."
   }
  ]
 };

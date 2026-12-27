@@ -887,6 +887,9 @@
       if (l === "nē" && W[i].cl !== true) {
         for (var vn = i + 1; vn < n && seg[vn] === seg[i]; vn++) { if (W[vn] && W[vn].r === "verb") { limits.push({ limit: "not", word: i, before: vn }); break; } }
       }
+      /* (2.32) chapter 29: tam stands right before the word it goes with (tam clāra, tam bene), as nōn stands before
+         its word */
+      if (l === "tam" && i + 1 < n && W[i].f === "adverb") { limits.push({ limit: "not", word: i, target: i + 1 }); }
       if (l === "Ō" && i + 1 < n) { limits.push({ limit: "address", word: i, after: unit(i + 1) }); }
       var starter = l === "itaque" || l === "sī" || l === "ubi" || l === "quandō" || l === "quārē" || (l === "quid" && question) || (l === "uter" && question) || ((l === "quis" || l === "quī?") && question) || ((l === "et" || l === "sed") && (i === 0 || seg[i - 1] !== seg[i])); /* (2.12) uter in a question starts it, as quid; (2.18) itaque, “and so”, stands first in its sentence; (2.22) quis and quī? (quis, quid, quod ...) in a question start it too, as quid */
       /* (2.14) a half that begins with et or sed (et first in its half as written, and not the sentence's first half)
@@ -928,6 +931,14 @@
     var clM = [];
     for (i = 0; i < n; i++) { if (W[i] && W[i].cl === true) { clM.push(i); } }
     if (clM.length) { rels.push({ members: clM, starter: clM[0] }); limits.push({ limit: "first", word: clM[0], members: clM }); }
+    /* (2.32) chapter 29: a clause of result (ut and a subjunctive after tam, ita, sīc or tantus in the main clause)
+       stands after its sign word: Tam bene cucurrī ut nōn caperer */
+    if (clM.length && lem(clM[0]) === "ut" && clM.some(function (k) { return W[k].r === "verb" && /subjunctive$/.test(String(W[k].f || "")); })) {
+      for (i = 0; i < n; i++) {
+        var ls = lem(i);
+        if (W[i] && W[i].cl !== true && (ls === "tam" || ls === "ita" || ls === "sīc" || ls === "tantus")) { limits.push({ limit: "not", word: i, before: clM[0] }); }
+      }
+    }
     var segs = [];
     for (i = 0; i < n; i++) { (segs[seg[i]] = segs[seg[i]] || []).push(i); }
     return { n: n, seg: seg, segs: segs, parent: parent, limits: limits, rels: rels };

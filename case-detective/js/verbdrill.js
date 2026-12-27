@@ -213,6 +213,14 @@
  * third and a fourth part; three of the ten are on the six new verbs. The file's third beat is the subjunctive's, and
  * the file names the Notebook's chart of laudō and moneō in the present subjunctive (c28-subj-active-1), which is
  * Latin III's own.
+ * (2.32) Chapter 29: as chapter 28's, on its six verbs (condō, contendō, molliō, pugnō, respondeō, surgō): three of ten
+ * on them. molliō alone takes the passive; the participles and the infinitives are asked of condō and molliō. From 29
+ * condidī stands beside crēdidī of crēdō, and surrēxī beside rēxī of regō, on the cards of the kinds third and entry.
+ * Chapter 29 asks its imperfect subjunctive too, of every verb that has the present subjunctive here, and both
+ * tenses of sum and possum (sim, essem; possim, possem): the kind subj also from the imperfect indicative (dūcēbat to
+ * dūceret), the kind subjname with a fifth name, "Imperfect subjunctive", on four cards still. Of a round's two
+ * questions on the subjunctive one is on the imperfect, one on the present. The file's third beat is theirs, and the
+ * file names the Notebook's chart of laudō and moneō in the imperfect subjunctive (c29-impf-active-1).
  * The cards of a question are the right one and only real forms of the same verb (or their English) that a file
  * of that chapter may ask. Option keys: every card's key is the cell it stands for ("impf.3p"; for the versions
  * kind the cell and the version, "pres.3s/ing"), a Latin card's label is the form (latin: true). A key is never
@@ -281,6 +289,11 @@
      subjname ask them. sum and possum have none here yet (sim, possim: chapter 29) */
   var SUBJ_T = ["subj", "subjpass"];
   var SUBJ_FROM = 28;
+  /* (2.32) the imperfect subjunctive, from chapter 29, active and passive: twelve cells ("isubj.3s", "isubjpass.3s"),
+     kept apart as the present subjunctive's are; only the kinds subj and subjname ask them. And from chapter 29 sum
+     and possum have both tenses in their active cells (sim, essem; possim, possem) */
+  var ISUBJ_T = ["isubj", "isubjpass"];
+  var ISUBJ_FROM = 29;
   /* (2.21) the last chapter whose verbs' passive is reviewed: each later chapter's step reviews its verbs (passive:no) and raises it, as PAST_TO */
   /* (2.22) 19: chapter 19's three verbs have passive:no in the table (līberō: its first and second persons read of a
      captive, the plan of chapter 19, D9; dēlectō and parō: their present and future passive read first as a state, T1
@@ -315,7 +328,12 @@
      conjugations' and, in half of the rounds, the second's). cēdō and praestō take no object in this game, egeō takes
      an ablative, taceō is “be silent”, and expleō's first and second persons would read badly (“I am filled”), as
      misceō's: the table marks the five passive:no */
-  var PASS_TO = 28;
+  /* (2.32) 29: of its six verbs molliō alone takes it (mollior, “I am softened”), a verb of the fourth conjugation,
+     so a round's passive question may be on it; it then counts among the round's three on the new verbs, as a new
+     verb's did in chapters 21 to 27. contendō, pugnō and surgō take no object in this game, the one whom respondeō
+     answers stands in the dative, and condō's first and second persons would read badly (“I am established”, said of
+     a city), as expleō's: the table marks the five passive:no */
+  var PASS_TO = 29;
   /* (2.24) the chapter from which a file may ask the passive of a verb, by its conjugation: nothing of the third, the
      fourth or the -iō verbs before chapter 21 */
   var PASS_FROM_OF = { "1": PASS_FROM, "2": PASS_FROM, "3": 21, "4": 21, "3-io": 21 };
@@ -349,9 +367,13 @@
      this game: cēdō, "yield" (what one yields to stands in the dative), as its own compound discēdō, and praestō,
      "excel", as stō. And one as the second list's: taceō, whose English in this game is "be silent" (nothing to say
      for tacendus), as nesciō. egeō has no fourth part, so it has no participle to ask. The chapter's other two,
-     dēdicō and expleō, are asked */
+     dēdicō and expleō, are asked. (2.32) And four of chapter 29, on the line after chapter 28's, all as the first
+     list's: contendō, "strive", pugnō, "fight", and surgō, "get up", take no object in this game, and the one whom
+     respondeō answers stands in the dative (no person is "having been answered"). The chapter's other two, condō
+     and molliō, are asked */
   var PTC_OUT = ["ch10-venio", "ch14-curro", "ch05-maneo", "ch05-remaneo", "ch13-sto", "ch10-vivo", "ch20-discedo", "ch01-erro", "ch05-ceno", "ch21-laboro", "ch17-navigo", "ch18-fluo", "ch23-reverto", "ch24-rideo",
     "ch28-cedo", "ch28-praesto", "ch28-taceo",
+    "ch29-contendo", "ch29-pugno", "ch29-respondeo", "ch29-surgo",
     "ch03-habeo", "ch01-cogito", "ch06-tolero", "ch04-iuvo", "ch13-alo", "ch25-nescio", "ch25-spero"];
   /* (2.28.1) the infinitives, from chapter 25, in two kinds (inf: the infinitive by its name, Latin cards; infen: its
      English, English cards) on four cells, the four infinitives the chapter adds to the entry's second part: the
@@ -480,7 +502,24 @@
        earlier verb names them, so the cards of chapters 19 to 27 stay */
     "ch28-cedo": ["ch20-discedo", "ch23-premo", "ch11-mitto"], "ch28-dedico": ["ch10-dico", "ch19-delecto", "ch08-demonstro"],
     "ch28-expleo": ["ch17-deleo", "ch24-expello", "ch24-excipio"], "ch28-praesto": ["ch13-sto", "ch26-praepono", "ch20-prohibeo"],
-    "ch28-taceo": ["ch21-tango", "ch15-iacio", "ch03-habeo"] };
+    "ch28-taceo": ["ch21-tango", "ch15-iacio", "ch03-habeo"],
+    /* (2.32) chapter 29's six: conditum beside contentum (the chapter's other verb in con-: the slip to teach),
+       crēditum (the same -ditum) and positum (-itum); contentum beside ostentum (the same -tentum), dēfēnsum (a verb
+       in -ndō whose fourth part has -sum: the slip to teach) and tentum (teneō: contentum without con-); mollītum
+       beside audītum and scītum (the same -ītum) and monitum (the second conjugation's short -itum: the slip to
+       teach); pugnātum beside putātum (pu- and -ātum), pulsum (pu-) and probātum (-ātum); respōnsum beside dēfēnsum
+       and sēnsum (-ēnsum) and mānsum (the second conjugation's other fourth part in -nsum); surrēctum beside rēctum
+       (regō with sur- in front: the slip to teach), intellēctum and neglēctum (-ēctum). No list of an earlier verb
+       names them, so the cards of chapters 19 to 28 stay. contentum is the fourth part of chapter 21's contineō too;
+       neither verb's list names the other, and a card with the answer's own letters is never dealt. contendō's list
+       does not name condō: a question shows the fourth parts on its cards to the round (fourthShows), and condō is
+       one of the chapter's two verbs a round's question on a participle or an infinitive can be on; with conditum on
+       a card of contendō's question, and molliō asked by another kind, two rounds in three hundred had two questions
+       on the new verbs where the lesson says three. condō's own question shows contentum, which blocks nothing
+       (contendō has no participle to ask) */
+    "ch29-condo": ["ch29-contendo", "ch25-credo", "ch27-pono"], "ch29-contendo": ["ch23-ostendo", "ch20-defendo", "ch14-teneo"],
+    "ch29-mollio": ["ch10-audio", "ch21-scio", "ch01-moneo"], "ch29-pugno": ["ch25-puto", "ch24-pello", "ch27-probo"],
+    "ch29-respondeo": ["ch20-defendo", "ch11-sentio", "ch05-maneo"], "ch29-surgo": ["ch16-rego", "ch11-intellego", "ch17-neglego"] };
   /* (2.22) the verb's own forms that may fill the cards where it has two look-alikes only, in this order: none is in the
      prompt (the first three parts), none ends in -um */
   var FOURTH_OWN = ["pres.2p", "perf.3s", "fut.1s"];
@@ -588,7 +627,16 @@
        pair counts only from chapter 28, where its first verb is in the pool, so the cards of chapters 1 to 27 stay */
     ["ch28-cedo", "ch20-discedo"], ["ch28-cedo", "ch12-cado"], ["ch28-egeo", "ch08-ago"],
     ["ch28-expleo", "ch17-deleo"], ["ch28-expleo", "ch24-expello"], ["ch28-praesto", "ch13-sto"], ["ch28-praesto", "ch26-praepono"],
-    ["ch28-taceo", "ch25-iaceo"], ["ch28-taceo", "ch14-teneo"]];
+    ["ch28-taceo", "ch25-iaceo"], ["ch28-taceo", "ch14-teneo"],
+    /* (2.32) the look-alikes of chapter 29's verbs, each group a pair, in the order the cards take them: condidī
+       beside contendī (the chapter's other verb in con-: the slip to teach) and crēdidī (the same -didī); contendī
+       beside condidī (the first pair) and ostendī (the same -tendī); respondī beside dēfendī and contendī (third
+       parts in -ndī that add nothing to the stem); surrēxī beside rēxī (regō with sur- in front) and intellēxī (the
+       same -ēxī). molliō and pugnō have none: their third parts are their families' -īvī and -āvī. Each pair counts
+       only from chapter 29, where its first verb is in the pool, so the cards of chapters 1 to 28 stay; an older
+       verb of these pairs with two look-alikes already keeps its cards in chapter 29 too */
+    ["ch29-condo", "ch29-contendo"], ["ch29-condo", "ch25-credo"], ["ch29-contendo", "ch23-ostendo"],
+    ["ch29-respondeo", "ch20-defendo"], ["ch29-respondeo", "ch29-contendo"], ["ch29-surgo", "ch16-rego"], ["ch29-surgo", "ch11-intellego"]];
   /* (2.17) verbs that never stand on the cards of one question: appellō names, vocō calls (the plan of chapter 14, T15).
      appellō is in no pool before chapter 14, so the cards of chapters 1 to 13 stay as they were. (2.20) Nor cupiō and
      dēsīderō, whose entries both say “desire, long for” (the plan of chapter 17, T16); both are of chapter 17 */
@@ -623,7 +671,11 @@
     /* (2.31) and two for chapter 28. discēdō (chapter 20) from chapter 28, where its verb cēdō is in the pool:
        discessī is cessī with dis- in front (in a file of chapters 20 to 27 cēdō is not known yet, and discēdō keeps
        its own note there). And explēvī as dēlēvī: the stem keeps its ē and adds -vī (dēleō's own note) */
-    "ch20-discedo": "ch28-cedo", "ch28-expleo": "ch17-deleo" };
+    "ch20-discedo": "ch28-cedo", "ch28-expleo": "ch17-deleo",
+    /* (2.32) and four for chapter 29: condidī as crēdidī (cond- takes -id- as crēd- does), contendī as ostendī (only
+       the ending changes), respondī beside dēfendī (nothing is added to respond-, where the family's rule would add
+       -uī), surrēxī as rēxī (surgō is sur- and regō, made short) */
+    "ch29-condo": "ch25-credo", "ch29-contendo": "ch23-ostendo", "ch29-respondeo": "ch20-defendo", "ch29-surgo": "ch16-rego" };
   function apart(v, w) { return APART.some(function (g) { return (g[0] === v.id && g[1] === w.id) || (g[1] === v.id && g[0] === w.id); }); }
   var PERSON = { "1s": "1st person singular", "2s": "2nd person singular", "3s": "3rd person singular", "1p": "1st person plural", "2p": "2nd person plural", "3p": "3rd person plural" };
   var PSHORT = { "1s": "1st sg.", "2s": "2nd sg.", "3s": "3rd sg.", "1p": "1st pl.", "2p": "2nd pl.", "3p": "3rd pl." };
@@ -673,7 +725,10 @@
   /* (2.31) and 28, its six verbs (cēdō, dēdicō, egeō, expleō, praestō, taceō) in the six tenses, the passive of one
      (dēdicō), the participles and the infinitives of two (dēdicō, expleō) and five fourth parts (egeō has none), held
      against their golden lists. The chapter's subjunctive is its case files' and the Notebook's */
-  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28];
+  /* (2.32) and 29, its six verbs (condō, contendō, molliō, pugnō, respondeō, surgō) in the six tenses and the
+     present subjunctive, the passive of one (molliō), the participles and the infinitives of two (condō, molliō) and
+     all six fourth parts, held against their golden lists */
+  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29];
   var LAST = READY[READY.length - 1];
   /* the chapters with an "Every verb" file in this release (chapters 2 and 3 add no verb grammar; (2.9) chapter 7 has
      one for its new verb audeō, chapter 8 for the 3rd conjugation; (2.13) chapter 9 has none: it teaches no verb;
@@ -687,7 +742,8 @@
   /* (2.29) and chapter 26 one for its two new verbs (no new form in the drill) */
   /* (2.30) and chapter 27 one for its two new verbs (no new form in the drill) */
   /* (2.31) and chapter 28 one for its six new verbs (no new form in the drill) */
-  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28];
+  /* (2.32) and chapter 29 one for its six new verbs */
+  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29];
   /* the book's model verbs: the chart question draws them twice as often ((2.9) agō, the book's model of the 3rd
      conjugation; (2.13) audiō and capiō, the book's models of the 4th conjugation and the -iō verbs) */
   var MODELS = { "ch01-laudo": 1, "ch01-moneo": 1, "ch08-ago": 1, "ch10-audio": 1, "ch10-capio": 1 };
@@ -769,7 +825,7 @@
     /* (2.21) a passive cell: chapter 18 for a verb that takes the passive here (passFrom), else 0 */
     if (has(PASS_CELLS, cell)) { return passFrom(v); }
     /* (2.31.1) a cell of the present subjunctive: chapter 28 for a verb that has it here (subjFrom), else 0 */
-    if (has(SUBJ_CELLS, cell)) { return subjFrom(v, cell); }
+    if (has(SUBJ_CELLS, cell) || has(ISUBJ_CELLS, cell)) { return subjFrom(v, cell); }
     if (!drilled(v) || !presentActive(v)) { return 0; }
     /* imp:no: an order that makes no sense or misleads ("owe!"; valē is "good-bye" in the book): never asked. (2.9)
        Tested once, here, for every family (the 3rd conjugation's too), so that no family can lose it alone */
@@ -851,6 +907,12 @@
     SUBJ_T.forEach(function (t) { P.forEach(function (p) { out.push(t + "." + p); }); });
     return out;
   })();
+  /* (2.32) the imperfect subjunctive's twelve cells */
+  var ISUBJ_CELLS = (function () {
+    var out = [];
+    ISUBJ_T.forEach(function (t) { P.forEach(function (p) { out.push(t + "." + p); }); });
+    return out;
+  })();
   /* (2.21) a verb takes the passive here: drilled, of the first or second conjugation, its voice active (audeō,
      semi-deponent, has none; videor is drill:no), of a chapter up to PASS_TO, not impersonal, with no mark passive:no
      (the verbs with no object, dō, videō, habeō, dēbeō, and those whose first and second persons read badly). Its
@@ -871,12 +933,25 @@
   function takesSubj(v) {
     return !!v && drilled(v) && presentActive(v) && !irr(v) && !special(v, "impersonal") && (v.conj === "1" || v.conj === "2" ? presStem(v) : pass3(v) ? root3(v) : null) !== null;
   }
-  function subjFrom(v, cell) { return takesSubj(v) && (tenseOf(cell) === "subj" || takesPassive(v)) ? SUBJ_FROM : 0; }
+  /* (2.32) the imperfect subjunctive of the same verbs from chapter 29 (ISUBJ_FROM), its passive where the verb takes
+     the passive; and from chapter 29 both tenses of sum and possum, in the active cells alone */
+  function subjFrom(v, cell) {
+    var t = tenseOf(cell);
+    if (irr(v)) { return drilled(v) && (t === "subj" || t === "isubj") ? ISUBJ_FROM : 0; }
+    if (!takesSubj(v) || ((t === "subjpass" || t === "isubjpass") && !takesPassive(v))) { return 0; }
+    return has(ISUBJ_T, t) ? ISUBJ_FROM : SUBJ_FROM;
+  }
   /* (2.31.1) the cells of the present subjunctive a file of a ready chapter may ask of a verb (none before chapter 28) */
   function subjCells(verb, chapter) {
     var v = verbOf(verb), C = readyChapter(chapter);
     if (!v || !C || v.chapter > C) { return []; }
     return SUBJ_CELLS.filter(function (c) { var fr = cellFrom(v, c); return fr > 0 && fr <= C && form(v, c) !== null; });
+  }
+  /* (2.32) the cells of the imperfect subjunctive a file of a ready chapter may ask of a verb (none before chapter 29) */
+  function isubjCells(verb, chapter) {
+    var v = verbOf(verb), C = readyChapter(chapter);
+    if (!v || !C || v.chapter > C) { return []; }
+    return ISUBJ_CELLS.filter(function (c) { var fr = cellFrom(v, c); return fr > 0 && fr <= C && form(v, c) !== null; });
   }
 
   /* ------------------------------------------------------------ the forms */
@@ -907,6 +982,8 @@
     if (has(PASS_CELLS, cell)) { return buildPass(v, cell); }
     /* (2.31.1) a cell of the present subjunctive */
     if (has(SUBJ_CELLS, cell)) { return buildSubj(v, cell); }
+    /* (2.32) a cell of the imperfect subjunctive */
+    if (has(ISUBJ_CELLS, cell)) { return buildISubj(v, cell); }
     var t = tenseOf(cell), p = personOf(cell), i = P.indexOf(p), d = null;
     /* (2.15) the perfect system, as the book builds it: the third part without -ī (laudāv-, ēg-, fu-, potu-) and the
        endings, for every verb alike. sign: the letters that show the tense (-era- or -erā- the pluperfect, -eri- or -er-
@@ -1074,8 +1151,16 @@
      null for a verb with no subjunctive here and for the passive of a verb that takes no passive (never a made-up
      form) */
   var SUBJ_END = ["m", "s", "t", "mus", "tis", "nt"];
+  /* (2.32) sum's present subjunctive, with the vowel i (long but before -m, -t and -nt); possum's is pos- and sum's
+     (possim, possīs, possit). From chapter 29, in the active cells: stem "s" or "poss", vow "i", as "i" or "ī" */
+  var SUM_SUBJ = ["sim", "sīs", "sit", "sīmus", "sītis", "sint"];
   function buildSubj(v, cell) {
     var t = tenseOf(cell), i = P.indexOf(personOf(cell)), pass = t === "subjpass";
+    if (irr(v)) {
+      if (t !== "subj" || i < 0 || !drilled(v)) { return null; }
+      var sh0 = i === 0 || i === 2 || i === 5, pos = isPossum(v) ? "pos" : "";
+      return { f: pos + SUM_SUBJ[i], stem: pos + "s", sign: "", vow: "i", as: sh0 ? "i" : "ī", end: SUBJ_END[i], short: sh0, subj: true, irr: true };
+    }
     if (!has(SUBJ_T, t) || i < 0 || !takesSubj(v) || (pass && !takesPassive(v))) { return null; }
     var one = v.conj === "1", two = v.conj === "2", st = one || two ? presStem(v) : null, r = st === null ? root3(v) : null;
     /* the letters before the mood's vowel: laud-, mone-, ag-, audi-, capi- */
@@ -1087,12 +1172,32 @@
     if (v.forms && own(v.forms, cell)) { d.f = v.forms[cell]; d.over = true; }
     return d;
   }
+  /* (2.32) the imperfect subjunctive, built as the book builds it: the present active infinitive and the personal
+     endings (laudāre: laudārem, laudārēs, laudāret), in the passive -r, -ris, -tur, -mur, -minī, -ntur (laudārer,
+     laudārēris). The infinitive's last e is long but before -m, -t, -nt, -r and -ntur. The same for every verb, sum
+     and possum too (essem, possem). The parts, for the texts: inf, the infinitive; stem, the infinitive without its
+     last e; as, that e as the form writes it ("e", "ē"); end, the personal ending; short; subj and isubj: true; pass:
+     true of the passive. null for a verb with no subjunctive here and for the passive of a verb that takes none
+     (never a made-up form) */
+  function buildISubj(v, cell) {
+    var t = tenseOf(cell), i = P.indexOf(personOf(cell)), pass = t === "isubjpass", inf = (v.parts && v.parts[1]) || "";
+    if (!has(ISUBJ_T, t) || i < 0 || !ends(inf, "e")) { return null; }
+    if (irr(v) ? (pass || !drilled(v)) : (!takesSubj(v) || (pass && !takesPassive(v)))) { return null; }
+    var e = pass ? PASS_END[i] : SUBJ_END[i], sh = pass ? (i === 0 || i === 5) : (i === 0 || i === 2 || i === 5), st = inf.slice(0, -1);
+    var d = { f: st + (sh ? "e" : "ē") + e, inf: inf, stem: st, sign: "", vow: "e", as: sh ? "e" : "ē", end: e, short: sh, subj: true, isubj: true };
+    if (pass) { d.pass = true; }
+    if (irr(v)) { d.irr = true; }
+    if (v.forms && own(v.forms, cell)) { d.f = v.forms[cell]; d.over = true; }
+    return d;
+  }
   function form(verb, cell) {
     var v = verbOf(verb);
     /* (2.21) a passive cell: only of a verb that takes the passive here */
     if (has(PASS_CELLS, cell)) { return v ? buildPass(v, cell) : null; }
     /* (2.31.1) a cell of the present subjunctive: only of a verb that has it here */
     if (has(SUBJ_CELLS, cell)) { return v ? buildSubj(v, cell) : null; }
+    /* (2.32) a cell of the imperfect subjunctive: only of a verb that has it here */
+    if (has(ISUBJ_CELLS, cell)) { return v ? buildISubj(v, cell) : null; }
     /* (2.28.1) one of the four infinitives of chapter 25: the perfect active of any verb with a perfect in -ī (sum's
        fuisse, veniō's vēnisse); the other three of a verb whose four the drill makes by rule (infMade) */
     if (has(INF_CELLS, cell)) { return v && (cell === "inf.perf" ? perfStem(v) !== null : infMade(v)) ? infBuild(v, cell) : null; }
@@ -2089,17 +2194,23 @@
   var SUBJ_SHOWN = { "ch01-laudo": 1, "ch01-moneo": 1, "ch08-ago": 1, "ch10-audio": 1, "ch10-capio": 1 };
   /* the four names of the kind subjname, by what a cell is (moodOf) */
   var MOODS = ["subj", "pres", "fut", "impf"];
-  var MOOD_LABEL = { subj: "Present subjunctive", pres: "Present indicative", fut: "Future indicative", impf: "Imperfect indicative" };
-  var MOOD_LOW = { subj: "present subjunctive", pres: "present indicative", fut: "future indicative", impf: "imperfect indicative" };
+  var MOOD_LABEL = { subj: "Present subjunctive", pres: "Present indicative", fut: "Future indicative", impf: "Imperfect indicative", isubj: "Imperfect subjunctive" };
+  var MOOD_LOW = { subj: "present subjunctive", pres: "present indicative", fut: "future indicative", impf: "imperfect indicative", isubj: "imperfect subjunctive" };
   /* what a cell is among the four ("subj", "pres", "fut", "impf"; a passive cell by its tense); whether it is passive;
      and the cell of one of the four in a person and a voice */
-  function moodOf(cell) { var t = tenseOf(cell); return has(SUBJ_T, t) ? "subj" : own(PASS_OF, t) ? PASS_OF[t] : t; }
-  function passiveCell(cell) { var t = tenseOf(cell); return t === "subjpass" || own(PASS_OF, t); }
-  function moodCell(m, p, pass) { return (m === "subj" ? (pass ? "subjpass" : "subj") : pass ? m + "pass" : m) + "." + p; }
+  /* (2.32) and a fifth, "isubj", the imperfect subjunctive, from chapter 29 */
+  function moodOf(cell) { var t = tenseOf(cell); return has(ISUBJ_T, t) ? "isubj" : has(SUBJ_T, t) ? "subj" : own(PASS_OF, t) ? PASS_OF[t] : t; }
+  function passiveCell(cell) { var t = tenseOf(cell); return t === "subjpass" || t === "isubjpass" || own(PASS_OF, t); }
+  function moodCell(m, p, pass) { return (m === "subj" ? (pass ? "subjpass" : "subj") : m === "isubj" ? (pass ? "isubjpass" : "isubj") : pass ? m + "pass" : m) + "." + p; }
   /* how a form of the present subjunctive is built, in the words of the older texts: the stem, the vowel as the form
      writes it, and the ending; then what becomes of the stem's own vowel (the first conjugation's drops out, the
      second keeps its e, short; the fourth's ī is short before another vowel); an -iō verb goes like audiō */
   function subjBuilt(v, cell, d) {
+    /* (2.32) sum: the stem s-, the vowel i, the ending; possum: pos- and that form of sum */
+    if (d.irr) {
+      return isPossum(v) ? la("pos-") + " and " + la(SUM_SUBJ[P.indexOf(personOf(cell))]) + ", the present subjunctive of " + la("sum") + "." :
+        "the stem " + la("s-") + ", the vowel " + la(d.as) + " and the ending " + end(d.end) + ".";
+    }
     var a = v.conj === "1" ? (d.short ? "e" : "ē") : (d.short ? "a" : "ā"), audio = byId("ch10-audio"), like = audio && audio !== v ? pf(audio, cell) : null;
     var s = "the stem " + la(d.stem + "-") + (v.conj === "3-io" ? ", the vowels " + la("i" + a) : ", the vowel " + la(a)) + " and the ending " + end(d.end);
     if (v.conj === "1") { return s + "; the " + la(d.stem.slice(-1)) + " of the stem drops out before the " + la(a) + "."; }
@@ -2109,16 +2220,47 @@
     return s + ".";
   }
   function subjWhy(v, cell, d) { return la(d.f) + " is the <b>" + PERSON[personOf(cell)] + " of the present subjunctive" + (d.pass ? " passive" : "") + "</b>: " + subjBuilt(v, cell, d); }
+  /* (2.32) how a form of the imperfect subjunctive is built, in the words of the Notebook's chart: the infinitive and
+     the ending; and where the infinitive's last e is long, that too */
+  function isubjBuilt(d) { return "the infinitive " + la(d.inf) + " and the ending " + end(d.end) + (d.short ? "." : "; the last " + la("e") + " of the infinitive is long before it."); }
+  function isubjWhy(v, cell, d) { return la(d.f) + " is the <b>" + PERSON[personOf(cell)] + " of the imperfect subjunctive" + (d.pass ? " passive" : "") + "</b>: " + isubjBuilt(d); }
+  /* (2.32) the kind subj on the imperfect, from chapter 29: the imperfect indicative into the imperfect subjunctive,
+     the same person, number and voice (dūcēbat to dūceret, dūcēbātur to dūcerētur), on Latin cards: the answer, the
+     form the question starts from, the answer's other number, and the present subjunctive of the same person and
+     voice (the tense to keep). The prompt is the present's, word for word */
+  function isubjQuestion(v, src, target, C, scs, ics, known, id) {
+    var p = personOf(target), pass = passiveCell(target), keyOf = {};
+    if (!has(ics, target) || src !== moodCell("impf", p, pass) || !known(src)) { return null; }
+    var d = buildISubj(v, target), right = d.f, from = pf(v, src), num = moodCell("isubj", otherNumber(p), pass), oth = moodCell("subj", p, pass);
+    if (!has(ics, num) || !has(scs, oth)) { return null; }
+    var wrong = [src, num, oth], labels = [target].concat(wrong).map(function (c) { return pf(v, c); });
+    if (labels.some(function (x, k) { return x === null || labels.indexOf(x) !== k; })) { return null; }
+    var o = { id: id, type: "choice", shuffle: true, prompt: "", options: [target].concat(wrong).map(function (x) { return { k: x, label: pf(v, x), latin: true }; }), answer: target, why: "", whyNot: {} };
+    var en0 = q(en1(v, src));
+    o.prompt = "Put " + la(from) + " into the <b>subjunctive</b>. Keep the tense, the person and the number.";
+    o.why = "Same tense, person and number, now subjunctive: " + la(from) + ", " + en0 + ", becomes " + la(right) + ". " + isubjWhy(v, target, d);
+    /* the start form's why-not without its English: the why beside it gives that, and with it the longest forms of
+       the passive made a text longer than any of the older kinds */
+    o.whyNot[src] = la(from) + " is the form you started from, the indicative. Its subjunctive is the infinitive " + la(d.inf) + " and " + end(d.end) + ".";
+    o.whyNot[num] = la(pf(v, num)) + " is the " + PERSON[personOf(num)] + ". Keep the number: " + q(WHO[p]) + ", " + end(d.end) + ".";
+    o.whyNot[oth] = la(pf(v, oth)) + " is the present subjunctive. Keep the tense: the imperfect has the whole infinitive, " + la(d.inf) + ", inside.";
+    var clues = [{ say: "Keep the number: " + la(from) + " is " + numberWord(p) + ".", out: num },
+      { say: "Keep the tense: the imperfect subjunctive has the whole infinitive inside.", out: oth }];
+    wrong.forEach(function (c) { keyOf[c] = c; });
+    return finish(o, v, keyOf, clues.map(function (x) { return { c: { say: x.say }, out: x.out }; }), function (c) { return la(pf(v, c)); });
+  }
   function subjQuestion(v, kind, cell, C) {
     if (!has(SUBJ_KINDS, kind) || !(C >= SUBJ_FROM) || own(SUBJ_SHOWN, v.id)) { return null; }
-    var scs = subjCells(v, C), acs = cells(v, C), pcs = passCells(v, C);
+    var scs = subjCells(v, C), acs = cells(v, C), pcs = passCells(v, C), ics = isubjCells(v, C);   /* (2.32) ics */
     if (!scs.length) { return null; }
-    var known = function (c) { return has(scs, c) || has(acs, c) || has(pcs, c); };
+    var known = function (c) { return has(scs, c) || has(ics, c) || has(acs, c) || has(pcs, c); };
     var o, keyOf = {}, clues, p, pass, id = idOf(v, kind, cell);
     if (kind === "subj") {
       var m = /^([a-z]+\.[0-9a-z]+)>([a-z]+\.[0-9a-z]+)$/.exec(String(cell));
       if (!m) { return null; }
       var src = m[1], target = m[2];
+      /* (2.32) a cell of the imperfect subjunctive: its own question */
+      if (has(ISUBJ_T, tenseOf(target))) { return isubjQuestion(v, src, target, C, scs, ics, known, id); }
       p = personOf(target); pass = passiveCell(target);
       /* from the present of the same person and voice; never a start form that is another cell's too (dēfendit) */
       if (!has(scs, target) || src !== moodCell("pres", p, pass) || !known(src) || twin(v, src, C)) { return null; }
@@ -2138,26 +2280,51 @@
          e or ē (dūcet, dūcēs), ie or iē (audiet, capiēs) */
       o.whyNot[oth] = la(pf(v, oth)) + " is the " + othName + (near ? ", with " + la((v.conj === "4" ? "i" : "") + dF.vow) : "") + ": " + q(en1(v, oth)) + ". Keep the tense: the present.";
       clues = [{ say: "Keep the number: " + la(from) + " is " + numberWord(p) + ".", out: num },
-        { say: near ? "Keep the tense: the present subjunctive here has " + la(d.as) + at + "." : "Keep the tense: the present subjunctive has no tense sign.", out: oth }];
+        /* (2.32) sum and possum: the stem of their imperfect and future, which the card to rule out has (erit, poterit) */
+        { say: d.irr ? "Keep the tense: " + la(isPossum(v) ? "poter-" : "er-") + " marks the imperfect and the future of " + la(v.headword) + "." : near ? "Keep the tense: the present subjunctive here has " + la(d.as) + at + "." : "Keep the tense: the present subjunctive has no tense sign.", out: oth }];
       wrong.forEach(function (c) { keyOf[c] = c; });
       return finish(o, v, keyOf, clues.map(function (x) { return { c: { say: x.say }, out: x.out }; }), function (c) { return la(pf(v, c)); });
     }
     /* subjname */
     var tg = String(cell), mood = moodOf(tg);
     p = personOf(tg); pass = passiveCell(tg);
-    if (!has(MOODS, mood) || !has(P, p) || tg !== moodCell(mood, p, pass)) { return null; }
-    var four = MOODS.map(function (k) { return moodCell(k, p, pass); });
+    /* (2.32) from chapter 29 five names and still four cards. A form of the imperfect (dūcēbat, dūceret) has the two
+       imperfects, the present subjunctive and the indicative nearest to that (the present of the first and second
+       conjugations and of sum and possum, the future of the others); a form of the present or the future has the
+       three names it had and the imperfect subjunctive in the place of the imperfect indicative. Chapter 28 keeps
+       its four (MOODS) */
+    var late = C >= ISUBJ_FROM && ics.length > 0, setI = late && (mood === "impf" || mood === "isubj");
+    var names = !late ? MOODS : setI ? ["isubj", "impf", "subj", pass3(v) ? "fut" : "pres"] : ["subj", "pres", "fut", "isubj"];
+    if (!has(names, mood) || !has(P, p) || tg !== moodCell(mood, p, pass)) { return null; }
+    var four = names.map(function (k) { return moodCell(k, p, pass); });
     if (four.some(function (c) { return !known(c); })) { return null; }
-    var forms = four.map(function (c) { return pf(v, c); }), F = forms[MOODS.indexOf(mood)];
+    var forms = four.map(function (c) { return pf(v, c); }), F = forms[names.indexOf(mood)];
     /* never the headword, a form that is two of the four (dūcam: the future and the subjunctive), or an indicative
        that stands in another cell of its verb too (dēfendit: the present and the perfect) */
-    if (F === v.headword || forms.some(function (x, k) { return x === null || forms.indexOf(x) !== k; }) || (mood !== "subj" && twin(v, tg, C))) { return null; }
-    var sub = four[0], dS = buildSubj(v, sub), sv = la(dS.as), low = function (c) { return MOOD_LOW[moodOf(c)]; };
+    /* (2.32) a form of the imperfect: its three other names may share a form among themselves (dūcam is the present
+       subjunctive and the future), never with the form asked */
+    if (setI && (F === null || forms.some(function (x, k) { return x === null || (x === F && four[k] !== tg); }))) { return null; }
+    if (!setI && (F === v.headword || forms.some(function (x, k) { return x === null || forms.indexOf(x) !== k; }) || (mood !== "subj" && twin(v, tg, C)))) { return null; }
+    var sub = moodCell("subj", p, pass), dS = buildSubj(v, sub), sv = la(dS.as), low = function (c) { return MOOD_LOW[moodOf(c)]; };   /* (2.32) the present subjunctive's cell by its name (it was four[0]) */
     var others = four.filter(function (c) { return c !== tg; });
     o = { id: id, type: "choice", shuffle: true, prompt: "Which mood and tense of " + named(v) + " is " + la(F) + "?", options: four.map(function (c) { return { k: c, label: MOOD_LABEL[moodOf(c)] }; }), answer: tg, why: "", whyNot: {} };
-    if (mood === "subj") {
+    if (setI) {
+      /* (2.32) a form of the imperfect: the subjunctive by how it is built (the infinitive inside), the indicative by
+         its English; each wrong name by the form it would be */
+      var isub = four[0], dI = buildISubj(v, isub);
+      if (mood === "isubj") {
+        o.why = isubjWhy(v, tg, dI) + " The imperfect indicative is " + la(forms[1]) + ".";
+        others.forEach(function (c) { o.whyNot[c] = "The " + low(c) + " would be " + la(pf(v, c)) + ". But " + la(F) + " has the whole infinitive " + la(dI.inf) + " inside: the imperfect subjunctive."; });
+      } else {
+        o.why = la(F) + " is the <b>imperfect indicative</b>" + (pass ? ", passive" : "") + ": " + q(en1(v, tg)) + ". The imperfect subjunctive would be " + la(forms[0]) + ", the infinitive and an ending.";
+        others.forEach(function (c) {
+          o.whyNot[c] = c === isub ? "The imperfect subjunctive would be " + la(forms[0]) + ", the infinitive and an ending. But " + la(F) + " is the imperfect indicative." :
+            "The " + low(c) + " would be " + la(pf(v, c)) + ". But " + la(F) + " is the imperfect indicative.";
+        });
+      }
+    } else if (mood === "subj") {
       o.why = subjWhy(v, tg, dS) + " The indicative is " + la(forms[1]) + (pass3(v) ? ", the future " + la(forms[2]) : "") + ".";
-      others.forEach(function (c) { o.whyNot[c] = "The " + low(c) + " would be " + la(pf(v, c)) + ". But " + la(F) + " has " + sv + ": the present subjunctive."; });
+      others.forEach(function (c) { o.whyNot[c] = moodOf(c) === "isubj" ? "The imperfect subjunctive would be " + la(pf(v, c)) + ". But " + la(F) + " has no infinitive inside: the present subjunctive." : "The " + low(c) + " would be " + la(pf(v, c)) + ". But " + la(F) + " has " + (dS.irr ? (isPossum(v) ? la(SUM_SUBJ[P.indexOf(p)]) + " inside" : la("s-") + " and " + sv) : sv) + ": the present subjunctive."; });
     } else {
       /* a present of the first or second conjugation: its a or e is the stem's own, no sign of a mood (laudat is
          no agat, monet no laudet), named as the form writes it (the ē of tenēs, the e of tenet); not said of the
@@ -2173,6 +2340,8 @@
        present indicative of the first and second conjugations (terret, terreat) and the future of the others
        (dūcet, dūcat); for an indicative the subjunctive */
     var stay = mood === "subj" ? (pass3(v) ? four[2] : four[1]) : sub;
+    /* (2.32) a form of the imperfect: the other imperfect stays (dūcēbat beside dūceret) */
+    if (setI) { stay = mood === "isubj" ? four[1] : four[0]; }
     clues = others.filter(function (c) { return c !== stay; }).map(function (c) { return { say: "The " + low(c) + " would be " + la(pf(v, c)) + ".", out: c }; });
     others.forEach(function (c) { keyOf[c] = c; });
     return finish(o, v, keyOf, clues.map(function (x) { return { c: { say: x.say }, out: x.out }; }), function (c) { return "<b>" + MOOD_LABEL[moodOf(c)] + "</b>"; });
@@ -2182,14 +2351,20 @@
      of twelve */
   function subjNameWeight(x) {
     var m = moodOf(x.cell);
-    return m === "subj" ? 3 : m === (pass3(x.v) ? "fut" : "pres") ? 2 : 0.5;
+    /* (2.32) the imperfect subjunctive weighs 1: from chapter 29 it stands beside the imperfect indicative alone
+       (draw: one of a round's two questions is on the imperfect), which keeps its 0.5, so two in three are the
+       subjunctive */
+    return m === "subj" ? 3 : m === "isubj" ? 1 : m === (pass3(x.v) ? "fut" : "pres") ? 2 : 0.5;
   }
   /* (2.31.1) the vowel of a verb's present subjunctive, in the words of “we fear a liar”: e, ea, a, ia. A round's two
      questions on the subjunctive are on two of the four (draw: SUBJ_VOWELS_APART). And among the older verbs each of
      the four weighs the same in a kind, however many verbs have it (weightsSubjVowel): the fourth conjugation and
      the -iō verbs are few, and their ia is the one a class would meet least */
   var SUBJ_VOWELS_APART = true;
-  function subjVowel(v) { return v.conj === "1" ? "e" : v.conj === "2" ? "ea" : v.conj === "3" ? "a" : "ia"; }
+  /* (2.32) and a fifth, the i of sum and possum (sim, possim), from chapter 29 */
+  function subjVowel(v) { return irr(v) ? "i" : v.conj === "1" ? "e" : v.conj === "2" ? "ea" : v.conj === "3" ? "a" : "ia"; }
+  /* (2.32) is a question of the two kinds on the imperfect (dūcēbat to dūceret; the name of dūcēbat or dūceret)? */
+  function impfQ(x) { var m = moodOf(String(x.cell).split(">").pop()); return m === "isubj" || m === "impf"; }
   function weightsSubjVowel(list, w) {
     var sum = {};
     list.forEach(function (x, i) { var k = subjVowel(x.v); sum[k] = (sum[k] || 0) + w[i]; });
@@ -2220,7 +2395,7 @@
     /* (2.31.1) the kinds subj and subjname: from chapter 28, the present subjunctive's own questions; and no older
        kind takes a cell of the subjunctive */
     if (kind === "subj" || kind === "subjname") { return subjQuestion(v, kind, cell, C); }
-    if (String(cell).split(">").some(function (c) { return has(SUBJ_CELLS, c); })) { return null; }
+    if (String(cell).split(">").some(function (c) { return has(SUBJ_CELLS, c) || has(ISUBJ_CELLS, c); })) { return null; }
     /* (2.21) a passive cell, or the kind voice: the passive's own questions; no older kind takes a passive cell */
     if (kind === "voice" || String(cell).split(">").some(function (c) { return has(PASS_CELLS, c); })) { return passQuestion(v, kind, cell, C); }
     var inScope = cells(v, C);
@@ -2443,6 +2618,13 @@
          in the words of dēleō's own note */
       if (v.id === "ch20-discedo") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la("dis-") + " in front."; }
       if (v.id === "ch28-expleo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ", its stem " + la(st + "-") + " keeps its " + la("ē") + " and adds " + end("vī") + "."; }
+      /* (2.32) chapter 29: condidī beside crēdidī, in the words of crēdidī's own note; contendī as ostendī, in the
+         words of ostendī's; respondī beside dēfendī, with what a child gets wrong (the family's -uī); surrēxī is rēxī
+         of regō with sur- in front, in the words of āvertī's note, and why its present does not show it */
+      if (v.id === "ch29-condo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; }
+      if (v.id === "ch29-contendo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ", only the ending changes."; }
+      if (v.id === "ch29-respondeo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ", it adds nothing: " + la(ps + "-") + " and the ending, with no " + end("uī") + "."; }
+      if (v.id === "ch29-surgo") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la("sur-") + " in front: " + la(v.headword) + " is " + la("sur-") + " and " + la(kn.headword) + ", made short."; }
       /* (2.25) ēripuī as rapuī: ēripiō is rapiō with ē- in front, the a of rap- an i */
       if (v.id === "ch22-eripio") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la("ē-") + " in front and an " + la("i") + " for the " + la("a") + ": " + la(st + "-") + " to " + la(ps + "-") + "."; }
       if (v.id === "ch18-moveo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st.slice(0, -1) + "-") + " becomes " + la(ps + "-") + ", with a long " + la("ō") + "."; } /* (2.19) rēxī as dīxī: the stem reg- becomes rēx-, its e made long */ /* (2.18) "with ē in front": the entry kind's "has ē- in front" */
@@ -2970,7 +3152,21 @@
         subjCells(v, C).forEach(function (c) {
           var p = personOf(c), pass = passiveCell(c);
           out.push({ v: v, kind: "subj", cell: moodCell("pres", p, pass) + ">" + c });
-          MOODS.forEach(function (k) { out.push({ v: v, kind: "subjname", cell: moodCell(k, p, pass) }); });
+          /* (2.32) from chapter 29 the imperfect indicative's name is asked with the imperfect subjunctive's, below */
+          (C >= ISUBJ_FROM ? ["subj", "pres", "fut"] : MOODS).forEach(function (k) { out.push({ v: v, kind: "subjname", cell: moodCell(k, p, pass) }); });
+        });
+      });
+    }
+    /* (2.32) from chapter 29 the imperfect subjunctive of the same verbs, and both tenses of sum and possum (their
+       present comes through the block above), in the two kinds: subj from the imperfect of each person and voice,
+       subjname on the two imperfects of that person and voice */
+    if (C >= ISUBJ_FROM) {
+      drillable(C).forEach(function (v) {
+        if (own(SUBJ_SHOWN, v.id)) { return; }
+        isubjCells(v, C).forEach(function (c) {
+          var p = personOf(c), pass = passiveCell(c);
+          out.push({ v: v, kind: "subj", cell: moodCell("impf", p, pass) + ">" + c });
+          ["isubj", "impf"].forEach(function (k) { out.push({ v: v, kind: "subjname", cell: moodCell(k, p, pass) }); });
         });
       });
     }
@@ -3247,6 +3443,8 @@
         if ((kind === "ptc" || kind === "ptcen" || kind === "inf" || kind === "infen") && perVerb[x.v.id]) { return false; }   /* (2.28.1) and so is one on an infinitive */
         /* (2.31.1) the round's two questions on the subjunctive are on two verbs */
         if ((kind === "subj" || kind === "subjname") && own(subjIn, x.v.id)) { return false; }
+        /* (2.32) from chapter 29 one of them is on the imperfect, the other on the present (impfKind) */
+        if (impfKind && (kind === "subj" || kind === "subjname") && impfQ(x) !== (kind === impfKind)) { return false; }
         if (lateLast !== null && x.v.id === lateLast) { return false; }   /* (2.31.1) */
         var capV = own(isNewV, x.v.id) ? capNew : 2;
         return !capped || (perVerb[x.v.id] || 0) < capV;
@@ -3279,6 +3477,9 @@
     var lateNew = 0;
     /* (2.31.1) the verbs the round's questions on the subjunctive are on so far, and their vowels (subjVowel) */
     var subjIn = {}, subjVow = {};
+    /* (2.32) from chapter 29 a round's two questions on the subjunctive are on its two tenses: the kind that asks
+       the imperfect, each in half of the rounds (no round before chapter 29 draws a number here) */
+    var impfKind = C >= ISUBJ_FROM ? (unit(rng) < 0.5 ? "subj" : "subjname") : "";
     var lateRoom = function () {
       return lateNew < LATE_NEW_MAX && drillable(C).some(function (v) { return own(isNewV, v.id) && !perVerb[v.id] && !own(inPass, v.id) && (ptcOK(v) || infOK(v)); });
     };
@@ -3607,6 +3808,31 @@
         if (chart28) { chartP = "c28-subj-active-1"; }
         b3 = cap(numWord(size)) + " questions: " + numWord(SUBJ_ROUND) + " each on the subjunctive and the passive, " + numWord(FRESH_VERB_ONLY) + " on the new verbs. " + (chart28 ? "The charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
       }
+      /* (2.32) chapter 29: six new verbs. Beat 1 as chapter 20's. Beat 2 the families, read from the verbs, in one
+         sentence as chapter 28's (pugnō like laudō, respondeō like moneō, condō, contendō and surgō like agō, molliō
+         like audiō); then what the class knows already: surgō is chapter 16's regō with sur- (in so many words: the
+         beat may not be longer than chapter 21's longest), so its third and fourth parts are that verb's (the parts
+         read from the verbs). The parts of the other three that are not their family's stand on the rows beside the
+         beat. The last beat what a round holds, as chapter 28's */
+      if (C === 29 && new13.length > 1) {
+        var fam29 = [], surgo29 = byId("ch29-surgo"), rego29 = byId("ch16-rego");
+        ["1", "2", "3", "4"].forEach(function (k) {
+          var vs = new13.filter(function (x) { return x.conj === k; });
+          if (vs.length) { fam29.push(joinWords(vs.map(function (x) { return la(x.headword); }), "and") + (fam29.length ? "" : vs.length > 1 ? " go" : " goes") + " like " + la(MODEL13[k])); }
+        });
+        b2 = cap(fam29.join("; ")) + ". " + cap(la(surgo29.headword)) + " is " + la(rego29.headword) + " with " + la("sur-") + ": " + la(surgo29.parts[2]) + ", " + la(surgo29.parts[3]) + ".";
+        /* The drill asks the chapter's imperfect subjunctive, and the subjunctive of sum and possum, too: the blurb
+           names the first, and the lesson has four beats, as chapter 28's. The third is theirs: how the imperfect
+           subjunctive is built, on the third person singular of laudō, agō and sum, and the present of sum and
+           possum, with the Notebook's chart of laudō and moneō on the desk where the game's js/charts-cd.js holds it.
+           The last says what a round holds and, with that chart, that the charts are in the Notebook */
+        var chart29 = hasChart("c29-impf-active-1"), sum29 = byId("ch04-sum"), pos29 = byId("ch06-possum");
+        var ex29 = [byId("ch01-laudo"), byId("ch08-ago"), sum29].map(function (x) { return la(f(x, "isubj.3s")); });
+        blurb = "New: " + numWord(new13.length) + " verbs and the imperfect subjunctive. " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+        bP = "New: the <b>imperfect subjunctive</b>, infinitive plus ending: " + ex29.join(", ") + ". And the present subjunctive of " + la(sum29.headword) + " and " + la(pos29.headword) + ": " + la(f(sum29, "subj.3s")) + ", " + la(f(pos29, "subj.3s")) + ".";
+        if (chart29) { chartP = "c29-impf-active-1"; }
+        b3 = cap(numWord(size)) + " questions: " + numWord(SUBJ_ROUND) + " each on the subjunctive and the passive, " + numWord(FRESH_VERB_ONLY) + " on the new verbs. " + (chart29 ? "The charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
+      }
       /* (2.21) chapter 18 opens the Notebook at the chart of the present passive (beat 3 above); (2.22) so does chapter 19;
          (2.24) chapter 21 at its own */
       /* (2.26.1) chapter 23 at the participles of laudō and moneō, which its round asks of every verb */
@@ -3614,6 +3840,8 @@
       chart3 = C >= INF_FROM && chart25 ? "c25-infinitives-1" : C >= PTC_FROM && chart23 ? "c23-participles-1" : C >= PASS_FROM_OF["3"] ? (chart21 ? "c21-present-passive" : "") : C >= 18 ? (hasChart("c18-present-passive") ? "c18-present-passive" : "") : hasChart("c12-ago") ? "c12-ago" : "";
       /* (2.31.1) chapter 28 at the present subjunctive of laudō and moneō, the first chart of Latin III */
       if (C >= SUBJ_FROM && hasChart("c28-subj-active-1")) { chart3 = "c28-subj-active-1"; }
+      /* (2.32) chapter 29 at the imperfect subjunctive of laudō and moneō */
+      if (C >= ISUBJ_FROM && hasChart("c29-impf-active-1")) { chart3 = "c29-impf-active-1"; }
       var row13 = function (v) { return { ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 3).join(", "), meaning: en1(v, "perf.1s") }; };
       rows12 = new13.map(row13);
       if (C >= 14) {
@@ -3709,6 +3937,15 @@
             var st = presStem(v);
             return !(v.conj === "1" && v.parts[2] === st + "vī" && v.parts[3] === st + "tum") && !(v.conj === "2" && v.parts[2] === st.slice(0, -1) + "uī" && v.parts[3] === st.slice(0, -1) + "itum");
           }).map(function (v) { return { ending: v.parts[3] ? v.parts[2] + ", " + v.parts[3] : v.parts[2], k: "verb", number: v.parts[3] ? "parts 3 and 4" : "part 3 only", example: v.parts.slice(0, 2).join(", "), meaning: v.en.v }; });
+        }
+        /* (2.32) chapter 29: four rows, the verbs whose parts are not their family's rule, each as chapter 28's rows:
+           condō, contendō, respondeō and surgō with their third and fourth parts. pugnō (-āvī, -ātum) and molliō
+           (-īvī, -ītum) follow their models */
+        if (C === 29 && new13.length > 1) {
+          rows12 = new13.filter(function (v) {
+            var st = stemOf12(v);
+            return !((v.conj === "1" || v.conj === "4") && v.parts[2] === st + "vī" && v.parts[3] === st + "tum");
+          }).map(function (v) { return { ending: v.parts[2] + ", " + v.parts[3], k: "verb", number: "parts 3 and 4", example: v.parts.slice(0, 2).join(", "), meaning: v.en.v }; });
         }
       }
     } else if (C >= PERF_FROM) {
@@ -3919,6 +4156,7 @@
     infCells: infCells,
     infinitive: infinitive,
     subjCells: subjCells,
+    isubjCells: isubjCells,
     form: form,
     english: english,
     versions: versions,
