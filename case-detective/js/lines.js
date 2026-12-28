@@ -16,7 +16,7 @@ function arr(x) { return Array.isArray(x) ? x : []; }
 function low(s) { return String(s || "").toLowerCase(); }
 var FINITE = { subjunctive: 1, imperative: 1, passive: 1, present: 1, imperfect: 1, future: 1, perfect: 1, pluperfect: 1 };
 var PREPS = "ā ab abs in cum ad dē ē ex sine sub ultrā per post prō trāns prae ante inter propter contrā circum apud intrā extrā super suprā praeter ergā".split(" ");
-var INTR = "veniō currō errō labōrō rīdeō vīvō cēnō stō gaudeō valeō fugiō nāvigō taceō surgō maneō (re)maneō remaneō discēdō cadō cēdō iaceō".split(" ");
+var INTR = "veniō currō errō labōrō rīdeō vīvō cēnō stō gaudeō valeō fugiō nāvigō taceō surgō maneō (re)maneō remaneō discēdō cadō cēdō iaceō ambulō pernoctō".split(" ");
 var DEP = /^(arbitror|cōnor|ēgredior|experior|fateor|fruor|fungor|hortor|loquor|mīror|mōlior|morior|nāscor|patior|peregrīnor|potior|proficīscor|queror|rūsticor|sequor|ūtor|vēscor)$/;
 var OPEN = "utrum ut nē sī nisi dum quoniam quod quia postquam ubi quandō cūr quārē unde num utrum quot quamquam etsi etsī cum quōmodo dummodo antequam priusquam dōnec".split(" ");
 function key(words) { return arr(words).map(function (w) { return low(w.w); }).join(" ").replace(/[.,!?;:“”‘’"]/g, ""); }
@@ -196,6 +196,11 @@ function links(words) {
     return /(ns|ntem|ntēs|ntis|ntī|nte|ntium|ntibus|ntia)$/.test(w[q]) || /(ūrus|ūra|ūrum|ūrī|ūrae|ūrō|ūram|ūrōs|ūrās|ūrīs|ūrōrum|ūrārum)$/.test(w[q]) ||
       DEP.test(lem[q]) && !/nd(us|a|um|ī|ae|ō|am|ōs|ās|īs|ōrum|ārum)$/.test(w[q]);
   }
+  /* a gerund (a noun made of a verb), and a noun with a gerundive beside it */
+  function ger(q) { return q >= 0 && q < n && R(q) !== "verb" && (/^gerund( |$)/.test(tag[q]) || /\. gerund$/.test(f[q])); }
+  function gdv(q) { return hd.some(function (h, y) { return h === q && R(y) !== "verb" && /nd(us|a|um|ī|ae|ō|am|ōs|ās|īs|ōrum|ārum)$/.test(w[y]) && /(ō|or)$/.test(lem[y]); }); }
+  /* the gerund an accusative stands right before, with its own describing words: its object */
+  function gerOf(q) { var y = q + 1; while (y < n && hd[y] === q) { y++; } return ger(y) ? y : -1; }
   function clauseVerbs(q, all) { return verbs.filter(function (v) { return seg[v] === seg[q] && (all || !inf[v]); }); }
   function nearest(list, q) { var b = -1; list.forEach(function (v) { if (b < 0 || Math.abs(v - q) < Math.abs(b - q)) { b = v; } }); return b; }
   /* the finite verb of the clause of word q */
@@ -242,6 +247,14 @@ function links(words) {
     }
     return b;
   }
+  /* cupidus and its genitive, the nearest one of its clause */
+  var eager = {};
+  for (i = 0; i < n; i++) {
+    if (lem[i] !== "cupidus") { continue; }
+    k = -1;
+    for (j = 0; j < n; j++) { if (R(j) === "gen" && hd[j] < 0 && seg[j] === seg[i] && (k < 0 || Math.abs(j - i) < Math.abs(k - i))) { k = j; } }
+    if (k >= 0) { eager[k] = i; }
+  }
   /* owners: a genitive that describes nothing belongs to the nearest thing beside it */
   for (i = 0; i < n; i++) {
     if (R(i) !== "gen" && R(i) !== "whole") { continue; }
@@ -251,7 +264,10 @@ function links(words) {
     }
     var mine = -1, c2 = [], sim = like(i), few = -1;
     if (sim >= 0 && /similis/.test(tag[i])) { put(sim, i); continue; }
-    if (i + 1 < n && lem[i + 1] === "causa" && /^(abl|means)$/.test(R(i + 1))) { put(i + 1, i, "of"); continue; }
+    if (eager[i] !== undefined) { put(eager[i], i); continue; }
+    var cz = i + 1;
+    while (cz < n && hd[cz] === i) { cz++; }
+    if (cz < n && lem[cz] === "causa" && /^(abl|means)$/.test(R(cz))) { put(cz, i, "of"); continue; }
     [i - 1, i + 1].forEach(function (q) { if (q >= 0 && q < n && !R(q) && /^(satis|nihil|quid|nimis|parum|tantum)$/.test(lem[q])) { few = q; } });
     if (i > 1 && lem[i - 1] === "quam") {
       var cm2 = -1;
@@ -317,13 +333,21 @@ function links(words) {
         put(pre - 1, i, "of");
         continue;
       }
-      if (pre > 0 && R(pre - 1) === "nom" && hd[pre - 1] < 0 && v > i && (lem[v] === "sum" && /^(ad|dē|in)$/.test(lem[pre]) && W.some(function (x, q) {
+      if (pre > 0 && !ger(i) && !gdv(i) && R(pre - 1) === "nom" && hd[pre - 1] < 0 && v > i && (lem[v] === "sum" && /^(ad|dē|in)$/.test(lem[pre]) && W.some(function (x, q) {
             return q > i && (R(q) === "pred" || R(q) === "nom" && hd[q] === pre - 1);
           }) || w[pre] === "dē" && /^(carmen|liber|fābula|cōnsilium|verbum|litterae|epistula|nōmen)$/.test(lem[pre - 1]))) {
         put(pre - 1, i, "adj");
         continue;
       }
     }
+    /* useful for reading, good for sailing, quick at answering: the word in -nd- belongs to the adjective */
+    if (pre >= 0 && v >= 0 && lem[v] === "sum" && (ger(i) || gdv(i))) {
+      var fit = -1;
+      for (j = 0; j < n; j++) { if (/^(ūtilis|idōneus|bonus|celer|facilis|difficilis|parātus|necesse)$/.test(lem[j]) && seg[j] === seg[i] && (R(j) === "pred" || R(j) === "nom" || !R(j))) { fit = j; } }
+      if (fit >= 0) { put(fit, i); continue; }
+    }
+    /* the object of a gerund (but in Mōrem dandī habent the gerund belongs to the noun) */
+    if (r === "acc" && pre < 0 && gerOf(i) >= 0 && !used[i + ">" + gerOf(i)]) { put(gerOf(i), i); continue; }
     /* the word that asks for this case stands in its tag (goes with cārus) */
     var gw = pre < 0 ? /^goes with (.+)$/.exec(tag[i]) : null, gq = -1;
     if (gw) { for (j = 0; j < n; j++) { if (j !== i && lem[j] === low(gw[1]) && (gq < 0 || Math.abs(j - i) < Math.abs(gq - i))) { gq = j; } } }
@@ -333,7 +357,7 @@ function links(words) {
     /* the object of a supine stands right before it, with its own describing words */
     if (r === "acc" && pre < 0 && supOf(i) >= 0) { put(supOf(i), i); continue; }
     /* the person who may: the dative belongs to licet, not to the infinitive next to it (Vōbīs exīre licet) */
-    if (r === "dat" && pre < 0 && v >= 0 && lem[v] === "licet") { put(v, i); continue; }
+    if (r === "dat" && pre < 0 && v >= 0 && (lem[v] === "licet" || lem[v] === "sum" && lem.indexOf("necesse") >= 0)) { put(v, i); continue; }
     /* a preposition's words between a noun and its active participle: dē stēllīs loquentem */
     if (pre >= 0 && i + 1 < n && ptc(i + 1) && active(i + 1) && hd[i + 1] < pre) { put(i + 1, i); continue; }
     var to = -1, qm = i - 1;
@@ -416,6 +440,8 @@ function links(words) {
     if (to < 0) { if (verbs.length || L.length === 0 && n > 2) { if (verbs.length) { bad("no verb for " + W[i].w); } } continue; }
     put(to, i);
   }
+  /* necesse without a job of its own (Dormīre necesse est) */
+  for (i = 0; i < n; i++) { if (lem[i] === "necesse" && !R(i) && finOf(i) >= 0) { put(finOf(i), i); } }
   /* a word belongs to the infinitive when it stands on the infinitive's side of the main verb, or before both with the
      infinitive first */
   function infSide(q, v0, n0) { return v0 < n0 ? q > v0 : q < v0; }

@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of one hundred and fifty-two charts of the game Row the Endings, and twelve charts of
+ * Case Detective: its own copy of one hundred and fifty-five charts of the game Row the Endings, and thirteen charts of
  * its own
  * (window.CD_ROW_CHARTS).
  *
@@ -101,11 +101,14 @@
  * (2.41) One hundred and fifty-two: chapter 38's four, the supine of the five model verbs and of dīcō, faciō and
  * videō, crēdō in a clause of characteristic beside a plain fact, and the dative of reference. And after them the
  * game's own chart c38-datives: one word, mihi, in the six jobs of the dative.
+ * (2.42) One hundred and fifty-five: chapter 39's three, the gerund of the five model verbs, the gerund beside the
+ * gerundive (petendī, pācis petendae), and the two ways to say what for, with ad and with causā. And after them the
+ * game's own chart c39-reading: the forms of legō that English says as "reading".
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
  *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam; (2.34) c31-cum; (2.35) c32-dummodo;
  *   (2.36) c33-if; (2.37) c34-voices; (2.38) c35-eleven; (2.39) c36-asking;
- *   (2.40) c37-licet; (2.41) c38-datives); ids: the others.
+ *   (2.40) c37-licet; (2.41) c38-datives; (2.42) c39-reading); ids: the others.
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
  *   c19-perfect-passive, (2.26) of c23-participles-1 and c23-participles-2, (2.27) of c24-periphrastic and (2.28)
@@ -182,7 +185,8 @@
  *   English; (2.39) chapter 36's: fīō with its three parts, c36-fio-perfect the three forms of "I", c36-asking its
  *   verbs; (2.40) chapter 37's: eō with its four parts, c37-eo-perfect the three forms of "I", c37-eo-compounds and
  *   c37-licet their verbs, c37-place and c37-time their nouns with the English; (2.41) chapter 38's: the verbs of the
- *   supines, crēdō with its four parts, the four nouns of the dative of reference, c38-datives the word mihi.
+ *   supines, crēdō with its four parts, the four nouns of the dative of reference, c38-datives the word mihi;
+ *   (2.42) chapter 39's: the verbs of the gerund, petō and pāx, the three nouns and verbs of c39-purpose, legō.
  *   Every other chart joins the entries and meanings of its first block's columns.
  * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
  *   eight, whose titles differ in one word; chapter 21's three, c22-ablatives and chapter 23's three; (2.27)
@@ -198,8 +202,8 @@
  *   c34-voices ("Deponent or passive?"); (2.38) chapter 35's six, by a word of the chart ("Dative with serviō") and
  *   c35-eleven ("The eleven verbs"); (2.39) chapter 36's seven, by tense or mood and the form of "I" ("Subjunctive:
  *   fīam") and c36-asking ("Verbs of asking"); (2.40) chapter 37's ten in the same way ("Perfect: iī", "Place: Rōmam",
- *   "licet, soleō"); (2.41) chapter 38's five ("Supine: dictū", "quī crēdat", "Six datives"); every other chart's button
- *   has its title.
+ *   "licet, soleō"); (2.41) chapter 38's five ("Supine: dictū", "quī crēdat", "Six datives"); (2.42) chapter 39's four
+ *   ("Gerund: laudandī", "ad or causā"); every other chart's button has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -266,6 +270,8 @@
  *   the places that keep their preposition, the three answers of time, and licet, whose person stands in the dative.
  *   (2.41) So are those of chapter 38's five: the two supines with their two neighbors, the fact beside the kind, and
  *   the dative that a whole statement can do without. c38-characteristic has "a fact" and "a kind" above its columns.
+ *   (2.42) So are those of chapter 39's four: the noun that a verb becomes, the describing word beside its noun, and the
+ *   tests that tell one "reading" from another. c39-purpose has "ad …" and "… causā" above its columns.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -421,7 +427,10 @@ window.CD_ROW_CHARTS = {
   "c38-supines",
   "c38-supines-2",
   "c38-characteristic",
-  "c38-reference"
+  "c38-reference",
+  "c39-gerund",
+  "c39-phrases",
+  "c39-purpose"
  ],
  "own": [
   "c22-ablatives",
@@ -435,7 +444,8 @@ window.CD_ROW_CHARTS = {
   "c35-eleven",
   "c36-asking",
   "c37-licet",
-  "c38-datives"
+  "c38-datives",
+  "c39-reading"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -601,7 +611,11 @@ window.CD_ROW_CHARTS = {
   "c38-supines-2": "The supines of <i>dīcō</i>, <i>faciō</i> and <i>videō</i>",
   "c38-characteristic": "<i>crēdit</i> or <i>crēdat</i>: a fact or a kind",
   "c38-reference": "The dative of reference: <i>satōrī</i>, <i>amīcō</i>",
-  "c38-datives": "One <i>mihi</i>, six jobs: which dative is it?"
+  "c38-datives": "One <i>mihi</i>, six jobs: which dative is it?",
+  "c39-gerund": "The gerund: <i>laudandī</i>, <i>laudandō</i>",
+  "c39-phrases": "Gerund and gerundive: <i>petendī</i>, <i>pācis petendae</i>",
+  "c39-purpose": "“In order to”: <i>ad</i> or <i>causā</i>",
+  "c39-reading": "Which “reading” is it?"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -767,7 +781,11 @@ window.CD_ROW_CHARTS = {
   "c38-supines-2": "The stem stands in the fourth part: <i>dictum</i>, <i>factum</i>, <i>vīsum</i>",
   "c38-characteristic": "After <i>nēmō est quī</i> a subjunctive, about a known person an indicative",
   "c38-reference": "For whom, or in whose eyes, it is so. The forms are the dative’s",
-  "c38-datives": "The word beside <i>mihi</i> tells. The dative of reference has a whole statement beside it"
+  "c38-datives": "The word beside <i>mihi</i> tells. The dative of reference has a whole statement beside it",
+  "c39-gerund": "A verb as a noun: the stem, <b>-nd-</b> and the endings of <i>dōnum</i>, singular only",
+  "c39-phrases": "The gerund is a noun. The gerundive describes a noun and agrees with it",
+  "c39-purpose": "<i>Ad</i> with an accusative, or a genitive with <i>causā</i> after it",
+  "c39-reading": "English says “reading” each time. Latin has a verb, a noun and a describing word"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -933,7 +951,11 @@ window.CD_ROW_CHARTS = {
   "c38-supines-2": "<i>Mīrābile dictū</i>, amazing to say; <i>iūcundum vīsū</i>, pleasant to see. Deponents have supines too: <i>questum eunt</i>, they go to complain.",
   "c38-characteristic": "<i>Is est quī crēdit</i>, this is the one who believes: a fact. <i>Nēmō est quī crēdat</i>, there is no one who believes: a kind. So too after <i>sunt quī</i> and <i>nihil est quod</i>.",
   "c38-reference": "<i>Mihi dīves es</i>, in my eyes you (sg.) are rich; <i>amīcīs satis est</i>, for the friends it is enough. Beside it stands a form of <i>sum</i> with a word that says what someone is.",
-  "c38-datives": "Take <i>mihi</i> away: <i>dīves est</i> is still a whole statement, and <i>mihi</i> only adds in whose eyes it is so. After <i>crēdit</i> or <i>similis</i> something is missing without it."
+  "c38-datives": "Take <i>mihi</i> away: <i>dīves est</i> is still a whole statement, and <i>mihi</i> only adds in whose eyes it is so. After <i>crēdit</i> or <i>similis</i> something is missing without it.",
+  "c39-gerund": "No nominative: the infinitive does that work, <i>legere bonum est</i>, reading is good. <i>Ars scrībendī</i>, the art of writing; <i>legendō discimus</i>, we learn by reading.",
+  "c39-phrases": "With an object Latin takes the gerundive: <i>cupidus librōrum legendōrum</i>, eager to read books; after a preposition always, <i>ad pācem petendam</i>. The dative is rare.",
+  "c39-purpose": "<i>Ad urbem videndam</i> and <i>urbis videndae causā</i> both say “to see the city”. With no noun the gerund stands: <i>ad discendum</i>, <i>discendī causā</i>, to learn.",
+  "c39-reading": "Two tests. With “while” before it, it is the participle, <i>puella legēns</i>. With “of, by, for, about” before it, it is the gerund, or the gerundive beside a noun."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -1047,7 +1069,11 @@ window.CD_ROW_CHARTS = {
   "c38-supines-2": "<i>dīcō</i>, say; <i>faciō</i>, make, do; <i>videō</i>, see",
   "c38-characteristic": "<i>crēdō, crēdere, crēdidī, crēditum</i>, believe, trust",
   "c38-reference": "<i>sator, satōris</i>, sower; founder; <i>amīcus</i>, friend; <i>fēmina</i>, woman; <i>cīvis</i>, citizen",
-  "c38-datives": "<i>mihi</i>, the dative of <i>ego</i>: to me, for me; beside many verbs “me”"
+  "c38-datives": "<i>mihi</i>, the dative of <i>ego</i>: to me, for me; beside many verbs “me”",
+  "c39-gerund": "<i>laudō</i>, praise; <i>moneō</i>, warn; <i>agō</i>, do; <i>audiō</i>, hear; <i>capiō</i>, take",
+  "c39-phrases": "<i>petō, petere, petīvī, petītum</i>, seek; <i>pāx, pācis</i>, peace",
+  "c39-purpose": "<i>dux</i>, leader; <i>rēs</i>, affair; <i>dōnum</i>, gift; <i>legō</i>, choose; <i>gerō</i>, manage; <i>dō</i>, give",
+  "c39-reading": "<i>legō, legere, lēgī, lēctum</i>, read"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -1161,7 +1187,11 @@ window.CD_ROW_CHARTS = {
   "c38-supines-2": "Supine: <i>dictū</i>",
   "c38-characteristic": "<i>quī crēdat</i>",
   "c38-reference": "Reference: <i>satōrī</i>",
-  "c38-datives": "Six datives"
+  "c38-datives": "Six datives",
+  "c39-gerund": "Gerund: <i>laudandī</i>",
+  "c39-phrases": "<i>pācis petendae</i>",
+  "c39-purpose": "<i>ad</i> or <i>causā</i>",
+  "c39-reading": "Which “reading”?"
  },
  "charts": [
   {
@@ -31160,6 +31190,630 @@ window.CD_ROW_CHARTS = {
    ],
    "vocOn": false,
    "note": "Take mihi away: dīves est is still a whole statement, and mihi only adds in whose eyes it is so. After crēdit or similis something is missing without it."
+  },
+  {
+   "id": "c39-gerund",
+   "ch": 39,
+   "kind": "noun",
+   "title": "laudō, moneō, agō, audiō, capiō: the gerund",
+   "sub": "The verb as a noun: -nd- and dōnum's endings, in the singular only",
+   "blocks": [
+    {
+     "label": "Gerund",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "moneō",
+       "entry": "moneō, monēre, monuī, monitum",
+       "gloss": "remind, advise, warn"
+      },
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      }
+     ],
+     "rows": [
+      {
+       "k": "gen",
+       "label": "Gen.",
+       "name": "gerund, genitive",
+       "cells": [
+        {
+        "f": "laudandī",
+        "src": "ref",
+        "s": "lauda",
+        "e": "ndī"
+        },
+        {
+        "f": "monendī",
+        "src": "ref",
+        "s": "mone",
+        "e": "ndī"
+        },
+        {
+        "f": "agendī",
+        "src": "ref",
+        "s": "age",
+        "e": "ndī"
+        }
+       ]
+      },
+      {
+       "k": "dat",
+       "label": "Dat.",
+       "name": "gerund, dative",
+       "cells": [
+        {
+        "f": "laudandō",
+        "src": "pattern",
+        "s": "lauda",
+        "e": "ndō"
+        },
+        {
+        "f": "monendō",
+        "src": "pattern",
+        "s": "mone",
+        "e": "ndō"
+        },
+        {
+        "f": "agendō",
+        "src": "pattern",
+        "s": "age",
+        "e": "ndō"
+        }
+       ]
+      },
+      {
+       "k": "acc",
+       "label": "Acc.",
+       "name": "gerund, accusative",
+       "cells": [
+        {
+        "f": "laudandum",
+        "src": "pattern",
+        "s": "lauda",
+        "e": "ndum"
+        },
+        {
+        "f": "monendum",
+        "src": "pattern",
+        "s": "mone",
+        "e": "ndum"
+        },
+        {
+        "f": "agendum",
+        "src": "pattern",
+        "s": "age",
+        "e": "ndum"
+        }
+       ]
+      },
+      {
+       "k": "abl",
+       "label": "Abl.",
+       "name": "gerund, ablative",
+       "cells": [
+        {
+        "f": "laudandō",
+        "src": "pattern",
+        "s": "lauda",
+        "e": "ndō"
+        },
+        {
+        "f": "monendō",
+        "src": "pattern",
+        "s": "mone",
+        "e": "ndō"
+        },
+        {
+        "f": "agendō",
+        "src": "pattern",
+        "s": "age",
+        "e": "ndō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Gerund",
+     "cols": [
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "gen",
+       "label": "Gen.",
+       "name": "gerund, genitive",
+       "cells": [
+        {
+        "f": "audiendī",
+        "src": "ref",
+        "s": "audie",
+        "e": "ndī"
+        },
+        {
+        "f": "capiendī",
+        "src": "ref",
+        "s": "capie",
+        "e": "ndī"
+        }
+       ]
+      },
+      {
+       "k": "dat",
+       "label": "Dat.",
+       "name": "gerund, dative",
+       "cells": [
+        {
+        "f": "audiendō",
+        "src": "pattern",
+        "s": "audie",
+        "e": "ndō"
+        },
+        {
+        "f": "capiendō",
+        "src": "pattern",
+        "s": "capie",
+        "e": "ndō"
+        }
+       ]
+      },
+      {
+       "k": "acc",
+       "label": "Acc.",
+       "name": "gerund, accusative",
+       "cells": [
+        {
+        "f": "audiendum",
+        "src": "pattern",
+        "s": "audie",
+        "e": "ndum"
+        },
+        {
+        "f": "capiendum",
+        "src": "pattern",
+        "s": "capie",
+        "e": "ndum"
+        }
+       ]
+      },
+      {
+       "k": "abl",
+       "label": "Abl.",
+       "name": "gerund, ablative",
+       "cells": [
+        {
+        "f": "audiendō",
+        "src": "pattern",
+        "s": "audie",
+        "e": "ndō"
+        },
+        {
+        "f": "capiendō",
+        "src": "pattern",
+        "s": "capie",
+        "e": "ndō"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "No nominative: the infinitive does that work (vidēre est crēdere, seeing is believing). ars scrībendī, the art of writing; ad discendum, for learning; legendō discimus, we learn by reading."
+  },
+  {
+   "id": "c39-phrases",
+   "ch": 39,
+   "kind": "noun",
+   "title": "petō and pāx: the gerund and the gerundive",
+   "sub": "The gerund is a verbal noun; the gerundive, a verbal adjective, agrees with its noun",
+   "blocks": [
+    {
+     "label": "Phrase",
+     "cols": [
+      {
+       "w": "gerund",
+       "entry": "",
+       "gloss": ""
+      },
+      {
+       "w": "gerundive",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "gen",
+       "label": "Gen.",
+       "name": "genitive",
+       "cells": [
+        {
+        "f": "petendī",
+        "src": "pattern",
+        "s": "petend",
+        "e": "ī"
+        },
+        {
+        "f": "pācis petendae",
+        "src": "pattern",
+        "s": "pācis petend",
+        "e": "ae"
+        }
+       ]
+      },
+      {
+       "k": "dat",
+       "label": "Dat.",
+       "name": "dative",
+       "cells": [
+        {
+        "f": "petendō",
+        "src": "pattern",
+        "s": "petend",
+        "e": "ō"
+        },
+        {
+        "f": "pācī petendae",
+        "src": "pattern",
+        "s": "pācī petend",
+        "e": "ae"
+        }
+       ]
+      },
+      {
+       "k": "acc",
+       "label": "ad + Acc.",
+       "name": "accusative after ad",
+       "cells": [
+        {
+        "f": "petendum",
+        "src": "pattern",
+        "s": "petend",
+        "e": "um"
+        },
+        {
+        "f": "pācem petendam",
+        "src": "pattern",
+        "s": "pācem petend",
+        "e": "am"
+        }
+       ]
+      },
+      {
+       "k": "abl",
+       "label": "Abl.",
+       "name": "ablative",
+       "cells": [
+        {
+        "f": "petendō",
+        "src": "pattern",
+        "s": "petend",
+        "e": "ō"
+        },
+        {
+        "f": "pāce petendā",
+        "src": "pattern",
+        "s": "pāce petend",
+        "e": "ā"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "With an object Latin prefers the gerundive, agreeing with the noun: cupidus librōrum legendōrum, eager to read books, rather than legendī librōs; after a preposition, always. The dative is rare."
+  },
+  {
+   "id": "c39-purpose",
+   "ch": 39,
+   "kind": "noun",
+   "title": "dux, rēs, dōnum (legō, gerō, dō): purpose with ad and causā",
+   "sub": "ad + accusative, or genitive + causā",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "ad …",
+       "entry": "",
+       "gloss": ""
+      },
+      {
+       "w": "… causā",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "ms",
+       "label": "M.",
+       "name": "masculine singular",
+       "cells": [
+        {
+        "f": "ducem legendum",
+        "src": "pattern",
+        "s": "ducem legend",
+        "e": "um"
+        },
+        {
+        "f": "ducis legendī",
+        "src": "pattern",
+        "s": "ducis legend",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "fs",
+       "label": "F.",
+       "name": "feminine singular",
+       "cells": [
+        {
+        "f": "rem gerendam",
+        "src": "pattern",
+        "s": "rem gerend",
+        "e": "am"
+        },
+        {
+        "f": "reī gerendae",
+        "src": "pattern",
+        "s": "reī gerend",
+        "e": "ae"
+        }
+       ]
+      },
+      {
+       "k": "ns",
+       "label": "N.",
+       "name": "neuter singular",
+       "cells": [
+        {
+        "f": "dōnum dandum",
+        "src": "pattern",
+        "s": "dōnum dand",
+        "e": "um"
+        },
+        {
+        "f": "dōnī dandī",
+        "src": "pattern",
+        "s": "dōnī dand",
+        "e": "ī"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "ad …",
+       "entry": "",
+       "gloss": ""
+      },
+      {
+       "w": "… causā",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "mp",
+       "label": "M.",
+       "name": "masculine plural",
+       "cells": [
+        {
+        "f": "ducēs legendōs",
+        "src": "pattern",
+        "s": "ducēs legend",
+        "e": "ōs"
+        },
+        {
+        "f": "ducum legendōrum",
+        "src": "pattern",
+        "s": "ducum legend",
+        "e": "ōrum"
+        }
+       ]
+      },
+      {
+       "k": "fp",
+       "label": "F.",
+       "name": "feminine plural",
+       "cells": [
+        {
+        "f": "rēs gerendās",
+        "src": "pattern",
+        "s": "rēs gerend",
+        "e": "ās"
+        },
+        {
+        "f": "rērum gerendārum",
+        "src": "pattern",
+        "s": "rērum gerend",
+        "e": "ārum"
+        }
+       ]
+      },
+      {
+       "k": "np",
+       "label": "N.",
+       "name": "neuter plural",
+       "cells": [
+        {
+        "f": "dōna danda",
+        "src": "pattern",
+        "s": "dōna dand",
+        "e": "a"
+        },
+        {
+        "f": "dōnōrum dandōrum",
+        "src": "pattern",
+        "s": "dōnōrum dand",
+        "e": "ōrum"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Both mean in order to: ad urbem capiendam or urbis capiendae causā, to take the city. With no object, the gerund: ad discendum, discendī causā, for learning."
+  },
+  {
+   "id": "c39-reading",
+   "ch": 39,
+   "kind": "noun",
+   "title": "Which “reading” is it?",
+   "sub": "English says “reading” each time. Latin has a verb, a noun and a describing word",
+   "blocks": [
+    {
+     "label": "The main verb",
+     "cols": [
+      {
+       "w": "Latin",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "is",
+       "label": "“is reading”",
+       "name": "is reading: the main verb",
+       "cells": [
+        {
+        "f": "legit",
+        "src": "own",
+        "s": "leg",
+        "e": "it"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "A noun",
+     "cols": [
+      {
+       "w": "Latin",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "subj",
+       "label": "“Reading is good”",
+       "name": "reading, the subject: the infinitive",
+       "cells": [
+        {
+        "f": "legere",
+        "src": "own",
+        "s": "leg",
+        "e": "ere"
+        }
+       ]
+      },
+      {
+       "k": "of",
+       "label": "“of reading”",
+       "name": "of reading: the gerund, a genitive",
+       "cells": [
+        {
+        "f": "legendī",
+        "src": "own",
+        "s": "lege",
+        "e": "ndī"
+        }
+       ]
+      },
+      {
+       "k": "by",
+       "label": "“by reading”",
+       "name": "by reading: the gerund, an ablative",
+       "cells": [
+        {
+        "f": "legendō",
+        "src": "own",
+        "s": "lege",
+        "e": "ndō"
+        }
+       ]
+      },
+      {
+       "k": "for",
+       "label": "“for reading”",
+       "name": "for reading: ad and the gerund",
+       "cells": [
+        {
+        "f": "ad legendum",
+        "src": "own",
+        "s": "ad lege",
+        "e": "ndum"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "A describing word",
+     "cols": [
+      {
+       "w": "Latin",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "who",
+       "label": "“while reading”",
+       "name": "while reading: a person who reads, the participle",
+       "cells": [
+        {
+        "f": "legēns",
+        "src": "own",
+        "s": "leg",
+        "e": "ēns"
+        }
+       ]
+      },
+      {
+       "k": "what",
+       "label": "“by reading books”",
+       "name": "by reading books: the gerundive beside its noun",
+       "cells": [
+        {
+        "f": "librīs legendīs",
+        "src": "own",
+        "s": "librīs lege",
+        "e": "ndīs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "Two tests. With “while” before it, it is the participle, puella legēns. With “of, by, for, about” before it, it is the gerund, or the gerundive beside a noun."
   }
  ]
 };

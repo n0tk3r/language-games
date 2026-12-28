@@ -264,6 +264,8 @@
  *   infinitive(verb, cell)          (2.28.1) { f, en } an infinitive of the verb and its English, or null
  *   supCells(verb, chapter)         (2.41) the two supines a file of that chapter may ask of the verb (from 38)
  *   supine(verb, cell)              (2.41) { f, en } a supine of the verb and its English, or null
+ *   gerCells(verb, chapter)         (2.42) the cases of the gerund a file of that chapter may ask of the verb (from 39)
+ *   gerund(verb, cell)              (2.42) { f, en } the verb's gerund in a case and its English, or null
  *   form(verb, cell)                { f, stem, sign, end, ... } the form and its parts, or null
  *   english(verb, cell)             the English of a cell, every version: "they praise, are praising, do praise"
  *   versions(verb, cell)            the English versions one by one, with the pronoun
@@ -381,7 +383,9 @@
      this game; peregrīnor and soleō are the deponents' kinds' */
   /* (2.41) 38: impediō and suspendō take it; metuō, recognōscō and vēndō do not (passive:no in the table); queror is the
      deponents' kinds' */
-  var PASS_TO = 38;
+  /* (2.42) 39: ōrnō alone takes it; ambulō, pernoctō and trānseō have no object here, lībō and oppugnō read badly in it
+     (passive:no in the table); experior is the deponents' kinds' */
+  var PASS_TO = 39;
   /* (2.24) the chapter from which a file may ask the passive of a verb, by its conjugation: nothing of the third, the
      fourth or the -iō verbs before chapter 21 */
   var PASS_FROM_OF = { "1": PASS_FROM, "2": PASS_FROM, "3": 21, "4": 21, "3-io": 21 };
@@ -442,6 +446,7 @@
     "ch35-ignosco", "ch35-impero", "ch35-noceo", "ch35-nubo", "ch35-persuadeo", "ch35-placeo", "ch35-servio", "ch35-subrideo",
     "ch36-accedo",
     "ch37-eo", "ch37-abeo", "ch37-exeo", "ch37-ineo", "ch37-obeo", "ch37-redeo", "ch37-requiesco",
+    "ch39-ambulo", "ch39-pernocto", "ch39-transeo",   /* (2.42) */
     "ch03-habeo", "ch01-cogito", "ch06-tolero", "ch04-iuvo", "ch13-alo", "ch25-nescio", "ch25-spero"];
   /* (2.28.1) the infinitives, from chapter 25, in two kinds (inf: the infinitive by its name, Latin cards; infen: its
      English, English cards) on four cells, the four infinitives the chapter adds to the entry's second part: the
@@ -466,6 +471,15 @@
   var SUP_CELLS = ["sup.um", "sup.u"];
   /* the example of file(38)'s lesson is never asked */
   var SUP_EXAMPLE = "ch01-laudo";
+  /* (2.42) chapter 39 brings the gerund, a noun made of the present stem with -nd- and the endings of dōnum: "ger.gen"
+     (laudandī, "of praising"), "ger.ad" (laudandum, after ad) and "ger.abl" (laudandō, "by praising"). Its dative is
+     rare and looks like the ablative, and it has no nominative: neither is asked. These cells too stay OUT of every
+     list an older kind reads: only the kind ger asks them */
+  var GER_FROM = 39;
+  var GER_CELLS = ["ger.gen", "ger.ad", "ger.abl"];
+  var GER_END = { "ger.gen": "ī", "ger.ad": "um", "ger.abl": "ō" }, GER_SAYS = { "ger.gen": "of ", "ger.ad": "for ", "ger.abl": "by " };
+  /* the example of file(39)'s lesson is never asked */
+  var GER_EXAMPLE = "ch01-laudo";
   /* (2.22) the look-alike fourth parts of each verb, in the order its cards take them (the first three; D12: at least two
      real fourth parts of other verbs of the pool that look like it, never a made-up form). T8's groups: ductum, doctum,
      dictum; missum, āmissum, commissum, admissum; āctum, captum, factum, iactum; lēctum, dīlēctum, neglēctum,
@@ -682,7 +696,15 @@
        vēnditum beside crēditum, trāditum and inventum. No list of an earlier verb names them, so the cards of chapters 19 to
        37 stay */
     "ch38-impedio": ["ch29-mollio", "ch10-audio", "ch23-peto"], "ch38-recognosco": ["ch24-recipio", "ch21-relinquo", "ch36-requiro"],
-    "ch38-suspendo": ["ch20-defendo", "ch25-suscipio", "ch23-ostendo"], "ch38-vendo": ["ch25-credo", "ch33-trado", "ch10-invenio"] };
+    "ch38-suspendo": ["ch20-defendo", "ch25-suscipio", "ch23-ostendo"], "ch38-vendo": ["ch25-credo", "ch33-trado", "ch10-invenio"],
+    /* (2.42) chapter 39's six: ambulātum beside sublātum, allātum and appellātum; lībātum beside līberātum, vītātum and
+       habitum; oppugnātum beside oppressum, appellātum and nāvigātum (never pugnātum: both entries say “fight”, APART);
+       ōrnātum beside ōrātum (one letter apart), creātum and parātum; pernoctātum beside spectātum, probātum and recitātum;
+       trānsitum beside trāditum, tractum and tāctum. No list of an earlier verb names them, so the cards of chapters 19 to
+       38 stay */
+    "ch39-ambulo": ["ch22-tollo", "ch31-adfero", "ch14-appello"], "ch39-libo": ["ch19-libero", "ch14-vito", "ch03-habeo"],
+    "ch39-oppugno": ["ch23-opprimo", "ch14-appello", "ch17-navigo"], "ch39-orno": ["ch36-oro", "ch12-creo", "ch19-paro"],
+    "ch39-pernocto": ["ch34-specto", "ch27-probo", "ch17-recito"], "ch39-transeo": ["ch33-trado", "ch08-traho", "ch21-tango"] };
   /* (2.22) the verb's own forms that may fill the cards where it has two look-alikes only, in this order: none is in the
      prompt (the first three parts), none ends in -um */
   var FOURTH_OWN = ["pres.2p", "perf.3s", "fut.1s"];
@@ -877,7 +899,12 @@
        counts only from chapter 38, so the cards of chapters 1 to 37 stay */
     ["ch38-impedio", "ch23-peto"], ["ch38-impedio", "ch10-audio"], ["ch38-metuo", "ch01-moneo"], ["ch38-metuo", "ch08-doceo"],
     ["ch38-recognosco", "ch21-relinquo"], ["ch38-recognosco", "ch24-recipio"], ["ch38-suspendo", "ch23-ostendo"],
-    ["ch38-suspendo", "ch20-defendo"], ["ch38-vendo", "ch25-credo"], ["ch38-vendo", "ch33-trado"]];
+    ["ch38-suspendo", "ch20-defendo"], ["ch38-vendo", "ch25-credo"], ["ch38-vendo", "ch33-trado"],
+    /* (2.42) the look-alikes of chapter 39's verbs, in pairs: ambulāvī beside appellāvī; lībāvī beside līberāvī; oppugnāvī
+       beside oppressī; ōrnāvī beside ōrāvī; pernoctāvī beside spectāvī; trānsiī beside trādidī and trāxī. Each pair counts
+       only from chapter 39, so the cards of chapters 1 to 38 stay */
+    ["ch39-ambulo", "ch14-appello"], ["ch39-libo", "ch19-libero"], ["ch39-oppugno", "ch23-opprimo"], ["ch39-orno", "ch36-oro"],
+    ["ch39-pernocto", "ch34-specto"], ["ch39-transeo", "ch33-trado"], ["ch39-transeo", "ch08-traho"]];
   /* (2.17) verbs that never stand on the cards of one question: appellō names, vocō calls (the plan of chapter 14, T15).
      appellō is in no pool before chapter 14, so the cards of chapters 1 to 13 stay as they were. (2.20) Nor cupiō and
      dēsīderō, whose entries both say “desire, long for” (the plan of chapter 17, T16); both are of chapter 17 */
@@ -907,7 +934,10 @@
     ["ch37-ineo", "ch17-incipio"], ["ch37-redeo", "ch23-reverto"], ["ch37-peregrinor", "ch01-erro"],
     /* (2.41) nor three pairs of chapter 38: impediō and prohibeō (“prevent”), metuō and timeō (“fear”), recognōscō and
        cognōscō (“recognize”) */
-    ["ch38-impedio", "ch20-prohibeo"], ["ch38-metuo", "ch15-timeo"], ["ch38-recognosco", "ch30-cognosco"]];
+    ["ch38-impedio", "ch20-prohibeo"], ["ch38-metuo", "ch15-timeo"], ["ch38-recognosco", "ch30-cognosco"],
+    /* (2.42) nor three pairs of chapter 39: experior and cōnor (“try”), oppugnō and pugnō (“fight”), ōrnō and praestō
+       (“furnish”) */
+    ["ch39-experior", "ch34-conor"], ["ch39-oppugno", "ch29-pugno"], ["ch39-orno", "ch28-praesto"]];
   /* (2.17) a third part that doubles a syllable, set beside an earlier one in its note (thirdNote): cucurrī as cecidī */
   /* (2.24) and tetigī (tangō) as cecidī */
   /* (2.27) and pepulī (pellō) as cecidī */
@@ -980,7 +1010,9 @@
     "ch37-requiesco": "ch34-cresco",
     /* (2.41) and two for chapter 38: recognōvī is cognōvī of cognōscō with re- in front (the words of recēpī's note), vēndidī as
        crēdidī of crēdō (the words of trādidī's) */
-    "ch38-recognosco": "ch30-cognosco", "ch38-vendo": "ch25-credo" };
+    "ch38-recognosco": "ch30-cognosco", "ch38-vendo": "ch25-credo",
+    /* (2.42) and one for chapter 39: trānsiī is iī of eō with trāns- in front, in the words of abiī's */
+    "ch39-transeo": "ch37-eo" };
   function apart(v, w) { return APART.some(function (g) { return (g[0] === v.id && g[1] === w.id) || (g[1] === v.id && g[0] === w.id); }); }
   var PERSON = { "1s": "1st person singular", "2s": "2nd person singular", "3s": "3rd person singular", "1p": "1st person plural", "2p": "2nd person plural", "3p": "3rd person plural" };
   var PSHORT = { "1s": "1st sg.", "2s": "2nd sg.", "3s": "3rd sg.", "1p": "1st pl.", "2p": "2nd pl.", "3p": "3rd pl." };
@@ -1049,7 +1081,7 @@
      case files' and the Notebook's */
   /* (2.37) and 34, its three active verbs (crēscō, sedeō, spectō) as every verb before them, and its deponents in the
      four kinds of their own, held against their golden lists */
-  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38];
+  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39];
   var LAST = READY[READY.length - 1];
   /* the chapters with an "Every verb" file in this release (chapters 2 and 3 add no verb grammar; (2.9) chapter 7 has
      one for its new verb audeō, chapter 8 for the 3rd conjugation; (2.13) chapter 9 has none: it teaches no verb;
@@ -1073,7 +1105,8 @@
   /* (2.39) and chapter 36 one for fīō and its fourteen regular verbs */
   /* (2.40) and chapter 37 one for eō, its five drilled compounds, requiēscō, peregrīnor and soleō */
   /* (2.41) and chapter 38 one for impediō, metuō, queror, recognōscō, suspendō and vēndō, with the two supines of every verb */
-  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38];
+  /* (2.42) and chapter 39 one for ambulō, experior, lībō, oppugnō, ōrnō, pernoctō and trānseō, with the gerund of every verb */
+  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39];
   /* the book's model verbs: the chart question draws them twice as often ((2.9) agō, the book's model of the 3rd
      conjugation; (2.13) audiō and capiō, the book's models of the 4th conjugation and the -iō verbs) */
   var MODELS = { "ch01-laudo": 1, "ch01-moneo": 1, "ch08-ago": 1, "ch10-audio": 1, "ch10-capio": 1 };
@@ -1641,6 +1674,8 @@
     if (has(INF_CELLS, cell)) { return v && (cell === "inf.perf" ? perfStem(v) !== null : infMade(v)) ? infBuild(v, cell) : null; }
     /* (2.41) one of the two supines of chapter 38 */
     if (has(SUP_CELLS, cell)) { return v && supMade(v) ? supBuild(v, cell) : null; }
+    /* (2.42) a case of the gerund of chapter 39 */
+    if (has(GER_CELLS, cell)) { return v && gerStem(v) !== null ? gerBuild(v, cell) : null; }
     return v && has(ALL_CELLS, cell) && presentActive(v) ? build(v, cell) : null;
   }
   function f(v, cell) { var d = build(v, cell); return d ? d.f : null; }
@@ -1655,6 +1690,8 @@
     if (has(INF_CELLS, cell)) { return infMade(v) ? [infEnglish(v, cell)] : []; }
     /* (2.41) a supine says what the infinitive says: "to praise" */
     if (has(SUP_CELLS, cell)) { return supMade(v) ? ["to " + e.v] : []; }
+    /* (2.42) a gerund is the noun in -ing with "of", "for" or "by": "of praising" */
+    if (has(GER_CELLS, cell)) { return gerStem(v) !== null ? [GER_SAYS[cell] + e.ing] : []; }
     if (cell === "imp.sg" || cell === "imp.pl") { return [e.v + "!"]; }
     /* (2.21) the passive, from the past participle (en.pp): the present "I am praised" and "I am being praised" (two
        versions of one form, never one against the other); the imperfect "I was being praised" and "I used to be
@@ -2481,6 +2518,7 @@
   var KINDS = ["en", "name", "tense", "number", "versions", "mood", "chart", "third", "entry", "synopsis", "voice", "fourth", "ptc", "ptcen", "inf", "infen"];
   KINDS = KINDS.concat(["subj", "subjname"]);   /* (2.31.1) */
   KINDS = KINDS.concat(["sup"]);   /* (2.41) from chapter 38, the two supines (SUP_FROM) */
+  KINDS = KINDS.concat(["ger"]);   /* (2.42) from chapter 39, the gerund (GER_FROM) */
   function idOf(v, kind, cell) { return "v-" + v.id + "-" + kind + "-" + cell; }
   /* a small stable number from a text: the versions kind turns it into the version the prompt gives */
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) % 1000003; } return h; }
@@ -2967,6 +3005,8 @@
     if (kind === "inf" || kind === "infen") { return infAsks(v, kind, cell, C) ? infQuestion(v, kind, cell, C) : null; }
     /* (2.41) the kind sup: from chapter 38, on the two supines only */
     if (kind === "sup") { return supCells(v, C).indexOf(cell) >= 0 ? supQuestion(v, kind, cell) : null; }
+    /* (2.42) the kind ger: from chapter 39, on the gerund's three cells only */
+    if (kind === "ger") { return gerCells(v, C).indexOf(cell) >= 0 ? gerQuestion(v, kind, cell) : null; }
     /* (2.31.1) the kinds subj and subjname: from chapter 28, the present subjunctive's own questions; and no older
        kind takes a cell of the subjunctive */
     if (kind === "subj" || kind === "subjname") { return subjQuestion(v, kind, cell, C); }
@@ -3643,6 +3683,68 @@
   function supShows(v, cell) {
     return SUP_CELLS.concat(PTC_CELLS, INF_CELLS).map(function (c) { return v.id + ":" + c; }).concat([v.id + ":" + FOURTH_KEY, v.id + ":perf.1s", v.id + ":inf.pres", "*:" + cell]);
   }
+  /* ------------------------------------------------------------ (2.42) the gerund */
+  /* the gerund less its ending, laudand-, monend-, agend-, audiend-, capiend-, or null where the drill makes none. It needs
+     the present stem alone, so a verb without a fourth part has it too (timendī), a verb without an object (dormiendī), a
+     deponent (loquendī) and eō with its compounds, whose stem is e- before -u- (redeundī). Not sum, possum, volō, nōlō,
+     mālō and fīō, which have none, and not the four semi-deponents */
+  function gerStem(v) {
+    if (!v || !v.parts || !v.parts[1]) { return null; }
+    if (isDep(v)) { return ptcForm(depModel(v), "ptc.fpp").slice(0, -2); }
+    if (v.voice !== "active") { return null; }
+    if (isGo(v)) { return v.parts[1].slice(0, -3) + "eund"; }
+    return has(["1", "2", "3", "3-io", "4"], v.conj) && (noVowel(v) || /(?:[āa]re|[ēe]re|īre)$/.test(v.parts[1])) && !isBecome(v) ? v.parts[1].slice(0, noVowel(v) ? -2 : -3) +
+      (v.conj === "1" ? "and" : (v.conj === "4" || v.conj === "3-io" ? "i" : "") + "end") : null;
+  }
+  function gerOK(v) { return gerStem(v) !== null && drilled(v) && v.id !== GER_EXAMPLE; }
+  /* every verb the kind ger asks in a file of chapter C: the pool's and the deponents */
+  function gerPool(C) { return C >= GER_FROM ? drillable(C).concat(depVerbs(C)).filter(gerOK) : []; }
+  /* the cases a file of chapter C may ask of the verb: all three from chapter 39, or none */
+  function gerCells(verb, chapter) {
+    var v = verbOf(verb), C = askChapter(chapter);
+    return v && has(gerPool(C), v) ? GER_CELLS.slice() : [];
+  }
+  function gerBuild(v, cell) { var st = gerStem(v), e = GER_END[cell]; return { f: st + e, stem: st.slice(0, -2), sign: "nd", end: e }; }
+  function gerund(verb, cell) {
+    var v = verbOf(verb);
+    return v && gerStem(v) !== null && has(GER_CELLS, cell) ? { f: gerBuild(v, cell).f, en: GER_SAYS[cell] + v.en.ing } : null;
+  }
+  /* the present participle that stands on its cards: laudāns, loquēns, exiēns */
+  function gerPtc(v) { return isGo(v) ? v.parts[1].slice(0, -3) + "iēns" : isDep(v) ? depForm(v, "ptc.ppa") : v.parts[1].slice(0, noVowel(v) ? -2 : -3) + (v.conj === "1" ? "āns" : (v.conj === "4" || v.conj === "3-io" ? "i" : "") + "ēns"); }
+  /* the kind ger: "scrībō, scrībere, scrīpsī, scrīptum: which form says “of writing”?" (scrībendī), "... “by writing”?"
+     (scrībendō) and "...: which form stands after ad, “for writing”?" (scrībendum). Four Latin cards, each a form that
+     English may put as "writing" or "to write": the case asked, another case of the gerund, the infinitive, and the
+     present participle, or after ad the supine where the kind sup asks one (scrīptum: it stands without ad). A card's key is
+     its cell. The why says what a gerund is and which case the English asks for; a why-not says what its card is and
+     what the place wants; the two clues rule out the other case and the fourth card, and leave the infinitive */
+  function gerQuestion(v, kind, cell) {
+    var ad = cell === "ger.ad", other = cell === "ger.abl" ? "ger.gen" : "ger.abl", last = ad && supMade(v) ? "sup.um" : "ptc.ppa", keys = [cell, other, last, "inf.pres"];
+    var F = { "ptc.ppa": gerPtc(v), "sup.um": last === "sup.um" ? supBuild(v, "sup.um").f : "", "inf.pres": v.parts[1] };
+    GER_CELLS.forEach(function (c) { F[c] = gerBuild(v, c).f; });
+    var says = function (c) { return q(GER_SAYS[c] + v.en.ing); }, form = la(F[cell]), adL = la("ad"), nd = function (c) { return end("nd" + GER_END[c]); };
+    var o = { id: idOf(v, kind, cell), type: "choice", shuffle: true };
+    o.prompt = la(v.parts.join(", ")) + ": which form " + (ad ? "stands after " + adL + ", " : "says ") + says(cell) + "?";
+    o.options = keys.map(function (c) { return { k: c, label: F[c], latin: true }; });
+    o.answer = cell;
+    o.why = "The <b>gerund</b> is the verb as a noun: " + sign("nd") + " and the endings of " + la("dōnum") + ". " + (cell === "ger.gen" ? "“Of” is its genitive: " + form + "." :
+      cell === "ger.abl" ? "“By” is its ablative: " + form + "." : "After " + adL + " stands its accusative: " + form + ", " + says(cell) + ".");
+    var wants = cell === "ger.gen" ? " “Of” has the genitive in " + nd(cell) + "." : cell === "ger.abl" ? " “By” has the ablative in " + nd(cell) + "." : " After " + adL + " stands the accusative in " + nd(cell) + ".";
+    o.whyNot = {};
+    o.whyNot[other] = la(F[other]) + " is the " + (other === "ger.gen" ? "genitive" : "ablative") + ", " + says(other) + "." + wants;
+    o.whyNot[last] = last === "sup.um" ? la(F[last]) + " is the supine: it tells the aim after a verb of going, without " + adL + "." + wants :
+      la(F[last]) + " is the present participle, " + q(v.en.ing) + ": it describes a noun." + wants;
+    o.whyNot["inf.pres"] = la(F["inf.pres"]) + " is the infinitive, " + q("to " + v.en.v) + ". It has no cases" + (ad ? " and never follows " + adL : "") + "." + wants;
+    o.clues = [
+      { say: "The gerund in " + nd(other) + " says " + (other === "ger.gen" ? "“of”" : "“by”") + "." + thatRulesOut(la(F[other])), eliminates: other },
+      { say: (last === "sup.um" ? "The supine stands without " + adL + "." : "A form in " + end("ns") + " is a participle and describes a noun.") + thatRulesOut(la(F[last])), eliminates: last }
+    ];
+    return o;
+  }
+  /* what a question of the kind shows, for the draw: the verb's gerund, its participles, infinitives and supines (two of its
+     cards are such forms), its entry, and a key of the case alone, so that no round asks one case twice */
+  function gerShows(v, cell) {
+    return GER_CELLS.concat(SUP_CELLS, PTC_CELLS, INF_CELLS).map(function (c) { return v.id + ":" + c; }).concat([v.id + ":" + FOURTH_KEY, v.id + ":perf.1s", v.id + ":inf.pres", "*:" + cell]);
+  }
   /* (2.15) the kind entry: "cecidit: which verb is it from?" Entry cards (the first two parts): the right verb (key the
      cell), up to two look-alikes, then other verbs of the pool (key "<cell>/<verb>"), none of which has the form */
   /* (2.26) " (the present looks the same)" for a form that another cell of the verb has too in chapter C (twin), else "" */
@@ -3767,7 +3869,8 @@
   /* the verbs whose English passive may stand on a card: 1, in every person ("we are followed"); 3, of a thing, so in the
      third persons alone ("it is built"). Not fateor and loquor ("we are confessed", "we are spoken") */
   var DEP_TRAP = { "ch34-arbitror": 1, "ch34-conor": 1, "ch34-molior": 3, "ch34-patior": 1, "ch34-sequor": 1, "ch34-utor": 1,
-    "ch35-miror": 1 };   /* (2.38) “is admired” can be said of a person */
+    "ch35-miror": 1,   /* (2.38) “is admired” can be said of a person */
+    "ch39-experior": 1 };   /* (2.42) and so can “is tested” */
   /* the third parts that stand on the cards of each verb's: secūtus beside locūtus, passus beside fassus */
   var DEP_LOOK = {
     "ch34-arbitror": ["ch34-conor", "ch34-rusticor", "ch34-nascor"], "ch34-conor": ["ch34-arbitror", "ch34-rusticor", "ch34-nascor"],
@@ -3781,7 +3884,8 @@
     "ch36-fio": ["ch34-proficiscor", "ch34-fateor", "ch34-patior"],   /* (2.39) factus sum beside profectus, fassus and passus sum */
     /* (2.40) peregrīnātus sum beside arbitrātus, cōnātus and mīrātus sum; solitus sum beside ausus, gāvīsus and mōlītus sum */
     "ch37-peregrinor": ["ch34-arbitror", "ch34-conor", "ch35-miror"], "ch37-soleo": ["ch07-audeo", "ch23-gaudeo", "ch34-molior"],
-    "ch38-queror": ["ch34-sequor", "ch34-patior", "ch34-utor"] };   /* (2.41) questus sum beside secūtus, passus and ūsus sum */
+    "ch38-queror": ["ch34-sequor", "ch34-patior", "ch34-utor"],   /* (2.41) questus sum beside secūtus, passus and ūsus sum */
+    "ch39-experior": ["ch34-egredior", "ch34-molior", "ch34-patior"] };   /* (2.42) expertus sum beside ēgressus, mōlītus and passus sum */
   function isDep(v) { return !!v && v.voice === "deponent"; }
   function isHalf(v) { return !!v && v.voice === "semi-deponent"; }
   /* the deponents a file of chapter C asks, in the table's order: none before chapter 34 */
@@ -4026,7 +4130,8 @@
     if (isBecome(v)) {
       o.why = "The third part is the perfect’s “I”, in two words: " + la(v.parts[2]) + ", " + q(depEnglish(v, "perf.1s")) + ". " + cap(la(v.headword)) + " borrows it from " + la("faciō") + ": " + la(ptc + "us") + " is that verb’s participle.";
     } else { o.why = (isHalf(v) ? "A semi-deponent has two active parts, and a third that looks passive, the perfect’s “I”: " : "A deponent has three parts, and the third is the perfect’s “I”, in two words: ") + la(v.parts[2]) + ", " + q(depEnglish(v, "perf.1s")) + ". " +
-      (v.conj === "1" || v.conj === "4" ? "Here it is the stem " + stem + ", " + end("tus") + " and " + la("sum") + "." : "It is one to learn: " + la(root + "-") + " becomes " + la(ptc + "-") + "."); }
+      /* (2.42) the stem and -tus where the entry has them: mōlītus sum, but expertus sum of experior */
+      (ptc === presStemOf(v) + "t" ? "Here it is the stem " + stem + ", " + end("tus") + " and " + la("sum") + "." : "It is one to learn: " + la((v.conj === "4" ? presStemOf(v) : root) + "-") + " becomes " + la(ptc + "-") + "."); }
     look.forEach(function (w) { keyOf[key(w)] = key(w); o.whyNot[key(w)] = la(w.parts[2]) + " is the third part of " + la(w.headword) + ", " + q(w.gloss) + ". Here the verb is " + la(v.headword) + "."; });
     return finish(o, v, keyOf, look.slice(0, 2).map(function (w) { return { c: { say: la(w.parts[2]) + " is the third part of " + la(w.headword) + ", " + q(w.gloss) + "." }, out: key(w) }; }),
       function (k) { return la(look.filter(function (w) { return key(w) === k; })[0].parts[2]); });
@@ -4112,6 +4217,8 @@
     if (C >= INF_FROM) { drillable(C).forEach(function (v) { if (infOK(v)) { INF_CELLS.forEach(function (c) { ["inf", "infen"].forEach(function (k) { if (infAsks(v, k, c, C)) { out.push({ v: v, kind: k, cell: c }); } }); }); } }); }
     /* (2.41) from chapter 38 the two supines of every verb the kind sup takes */
     if (C >= SUP_FROM) { drillable(C).forEach(function (v) { if (supOK(v)) { SUP_CELLS.forEach(function (c) { out.push({ v: v, kind: "sup", cell: c }); }); } }); }
+    /* (2.42) from chapter 39 the three cases of the gerund of every verb the kind ger takes, the deponents too */
+    gerPool(C).forEach(function (v) { GER_CELLS.forEach(function (c) { out.push({ v: v, kind: "ger", cell: c }); }); });
     /* (2.31.1) from chapter 28 the present subjunctive of every verb that has one here but the five models, in its two
        kinds: subj from the present of each person and voice, subjname on each of the four cells of that person and
        voice (new on a verb of the chapter) */
@@ -4184,9 +4291,12 @@
          slot of two or of four kinds takes one of them, each as often) */
       if (C >= DEP_FROM) { b12 = ["subj|subjname", "chart", "synopsis", "third|fourth", "ptc|ptcen|inf|infen", "en", "entry", "name", "tense", "versions"]; }
       /* (2.41) in chapter 38 every round has one on a supine, and one slot holds the parts, the participles and the
-         infinitives; from chapter 39 the supine is a fifth kind of the last slot */
+         infinitives; after it the supine is a kind more of the last slot */
       if (C === SUP_FROM) { b12 = ["subj|subjname", "chart", "synopsis", "sup", "third|fourth|ptc|ptcen|inf|infen", "en", "entry", "name", "tense", "versions"]; }
-      if (C > SUP_FROM) { b12 = ["subj|subjname", "chart", "synopsis", "third|fourth", "ptc|ptcen|inf|infen|sup", "en", "entry", "name", "tense", "versions"]; }
+      /* (2.42) in chapter 39 every round has one on the gerund, and one slot holds the parts, the participles, the
+         infinitives and the supines; from chapter 40 the gerund is a sixth kind of the last slot */
+      if (C === GER_FROM) { b12 = ["subj|subjname", "chart", "synopsis", "ger", "third|fourth|ptc|ptcen|inf|infen|sup", "en", "entry", "name", "tense", "versions"]; }
+      if (C > GER_FROM) { b12 = ["subj|subjname", "chart", "synopsis", "third|fourth", "ptc|ptcen|inf|infen|sup|ger", "en", "entry", "name", "tense", "versions"]; }
       for (var j = 0; j < count; j++) { o12.push(b12[j % b12.length]); }
       return o12;
     }
@@ -4408,7 +4518,7 @@
      times as much as each other new verb, so that it comes up in about two rounds of three, each compound in about one of
      three. The chart of every round there is the present of one of the six (ownChart) */
   var GO_WEIGHT = 2.5;
-  function lateKind(k) { return k === "ptc" || k === "ptcen" || k === "inf" || k === "infen" || k === "sup"; }   /* (2.41) */
+  function lateKind(k) { return k === "ptc" || k === "ptcen" || k === "inf" || k === "infen" || k === "sup" || k === "ger"; }   /* (2.41), (2.42) */
   function weightsEven28(list, w) {
     var n = {};
     list.forEach(function (x) { n[x.v.id] = (n[x.v.id] || 0) + 1; });
@@ -4461,13 +4571,15 @@
     /* (2.28.1) and the infinitives after them, by the same rule */
     if (C >= INF_FROM) { ORDER = ORDER.concat(["inf", "infen"]); }
     if (C >= SUP_FROM) { ORDER = ORDER.concat(["sup"]); }   /* (2.41) and the supine, by the same rule */
+    if (C >= GER_FROM) { ORDER = ORDER.concat(["ger"]); }   /* (2.42) and the gerund */
     /* (2.31.1) the subjunctive's two kinds before the participles: open kinds, on a new verb or an older one */
     if (C >= SUBJ_FROM) { ORDER.splice(ORDER.indexOf("ptc"), 0, "subj", "subjname"); }
     /* (2.34) in the chapter of the no-vowel verbs (31: ferō and the four made from it) the round's chart is the present of
        one of them, which no other kind of a round of ten asks: the slot comes first, so that it is one of the round's
        questions on the new verbs (chartNew, pick) */
     /* (2.35) and in chapter 32 the present of volō, nōlō or mālō (ownChart) */
-    var chartNew = drillable(C).some(function (v) { return newVerb(v, C) && ownChart(v); });
+    /* (2.42) but not in chapter 39, whose one such verb is trānseō: it goes like eō, and all of the seven get their share */
+    var chartNew = C !== GER_FROM && drillable(C).some(function (v) { return newVerb(v, C) && ownChart(v); });
     if (chartNew) { ORDER = ["chart"].concat(ORDER.filter(function (k) { return k !== "chart"; })); }
     var slots = kinds.slice().sort(function (a, b) { return ORDER.indexOf(a) - ORDER.indexOf(b); });
     var target = plan.all ? count0 : plan.n, freshSoFar = pass21.filter(function (x) { return newVerb(x.v, C); }).length;
@@ -4488,6 +4600,7 @@
       /* (2.28.1) or on an infinitive (infShows) */
       if (x.kind === "inf" || x.kind === "infen") { return infShows(x.v, x.cell); }
       if (x.kind === "sup") { return supShows(x.v, x.cell); }   /* (2.41) */
+      if (x.kind === "ger") { return gerShows(x.v, x.cell); }   /* (2.42) */
       return String(x.cell).split(">").map(function (c) { return x.v.id + ":" + c; });
     };
     var pick = function (kind, fresh, capped, keepLate) {
@@ -4498,6 +4611,9 @@
         if (x.kind !== kind || x.fresh !== fresh || own(inPass, x.v.id) || own(usedId, x.id) || shows(x).some(function (k) { return own(seen, k); })) { return false; }
         /* (2.26.1) a question on a participle is on a verb the round has not asked yet */
         if (lateKind(kind) && perVerb[x.v.id]) { return false; }   /* (2.28.1) and so is one on an infinitive; (2.41) and one on a supine */
+        /* (2.42) a gerund of a deponent: never one of the round's own two deponents (depDraw), nor one whose third part
+           stands on the cards of deppart (the gerund's question opens with the whole entry: arbitror, arbitrārī, arbitrātus sum) */
+        if (kind === "ger" && isDep(x.v) && depQs.some(function (d) { return d.id.indexOf("v-" + x.v.id + "-") === 0 || d.id.indexOf("-deppart-") > 0 && d.options.some(function (o) { return o.label.indexOf(x.v.parts[2]) >= 0; }); })) { return false; }
         /* (2.31.1) the round's two questions on the subjunctive are on two verbs */
         if ((kind === "subj" || kind === "subjname") && own(subjIn, x.v.id)) { return false; }
         /* (2.32) from chapter 29 one of them is on the imperfect, the other on the present (impfKind) */
@@ -5050,6 +5166,20 @@
         bP = "<b>The supine</b> stands on the fourth part and has two forms: " + la(um38 + " veniō") + ", “I come to " + au38.en.v + "”, and " + la("facile " + u38) + ", “easy to " + au38.en.v + "”.";
         b3 = cap(numWord(size)) + " questions: " + numWord(FRESH_VERB_ONLY) + " on the new verbs, one on a supine, " + numWord(DEP_ROUND_LATER) + " on the deponents, " + numWord(PASS_ROUND_25) + " on the real passive. " + (chart38 ? "The charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
       }
+      /* (2.42) chapter 39: seven verbs, none with a form of its own to learn, and the gerund of every verb. Beat 1 says so.
+         Beat 2, beside the recap's rows, says what a gerund is; the rows are the three cases of laudō's and the infinitive,
+         which does the nominative's work. Beat 3 the verb each new one goes like. The last beat what a round holds, and the
+         charts; no chart lies on the desk, since the rows show the gerund's */
+      if (C === 39 && new13.length > 1) {
+        var n39 = new13.length + depVerbs(C).filter(function (x) { return x.chapter === C; }).length, like39 = new13.filter(function (x) { return x.conj === "1"; }).map(function (x) { return la(x.headword); });
+        var chart39 = hasChart("c39-gerund");
+        blurb = "New: " + numWord(n39) + " verbs, and the gerund. " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+        b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to " + C + ". New: " + numWord(n39) + " verbs, and the gerund.";
+        b2 = "<b>The gerund</b> is the verb as a noun: the stem, " + sign("nd") + " and the endings of " + la("dōnum") + ", singular only.";
+        bP = cap(like39.slice(0, -1).join(", ") + " and " + like39[like39.length - 1]) + " go like " + la(MODEL13["1"]) + ", " + la(byId("ch39-experior").headword) + " like " + la(byId("ch34-molior").headword) + ", " +
+          la(byId("ch39-transeo").headword) + " like " + la(byId("ch37-eo").headword) + ".";
+        b3 = cap(numWord(size)) + " questions: " + numWord(FRESH_VERB_ONLY) + " on the new verbs, one on a gerund, " + numWord(DEP_ROUND_LATER) + " on the deponents, " + numWord(PASS_ROUND_25) + " on the real passive. " + (chart39 ? "The charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
+      }
       /* (2.21) chapter 18 opens the Notebook at the chart of the present passive (beat 3 above); (2.22) so does chapter 19;
          (2.24) chapter 21 at its own */
       /* (2.26.1) chapter 23 at the participles of laudō and moneō, which its round asks of every verb */
@@ -5075,8 +5205,9 @@
       if (C >= 36 && hasChart("c36-fio-indicative")) { chart3 = "c36-fio-indicative"; }
       /* (2.40) chapter 37 at the same three tenses of eō */
       if (C >= 37 && hasChart("c37-eo-indicative")) { chart3 = "c37-eo-indicative"; }
-      /* (2.41) chapter 38 at the supines of the five model verbs */
-      if (C === 38 && hasChart("c38-supines")) { chart3 = "c38-supines"; }
+      /* (2.41) chapter 38 at the supines of the five model verbs, (2.42) chapter 39 at their gerunds */
+      if (C >= 38 && hasChart("c38-supines")) { chart3 = "c38-supines"; }
+      if (C >= 39 && hasChart("c39-gerund")) { chart3 = "c39-gerund"; }
       var row13 = function (v) { return { ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 3).join(", "), meaning: en1(v, "perf.1s") }; };
       rows12 = new13.map(row13);
       if (C >= 14) {
@@ -5225,6 +5356,13 @@
         if (C === 38 && new13.length > 1) {
           rows12 = ["ch38-impedio", "ch38-recognosco", "ch38-suspendo", "ch38-vendo"].map(byId)
             .map(function (v) { return { ending: v.parts[3], k: "verb", number: "fourth part", example: v.parts.slice(0, 2).join(", "), meaning: v.en.v }; });
+        }
+        /* (2.42) chapter 39: four rows, the gerund of laudō in its three cases, and the infinitive for the subject */
+        if (C === 39 && new13.length > 1) {
+          rows12 = GER_CELLS.map(function (c) {
+            var g = gerund(laudo, c), ad = c === "ger.ad";
+            return { ending: g.f, k: "verb", number: c === "ger.gen" ? "genitive" : ad ? "accusative" : "ablative", example: c === "ger.gen" ? "ars " + g.f : ad ? "ad " + g.f : g.f + " docē", meaning: c === "ger.gen" ? "the art " + g.en : c === "ger.abl" ? "teach " + g.en : g.en };
+          }).concat([{ ending: laudo.parts[1], k: "verb", number: "as a subject", example: laudo.parts[1] + " iuvat", meaning: laudo.en.ing + " helps" }]);
         }
         /* (2.35) chapter 32: four rows, volō, nōlō, mālō and pateō with their third parts (they have no fourth). Beat 2 gives
            the parts of praebeō and prōmittō */
@@ -5454,6 +5592,8 @@
     infinitive: infinitive,
     supCells: supCells,   /* (2.41) */
     supine: supine,
+    gerCells: gerCells,   /* (2.42) */
+    gerund: gerund,
     subjCells: subjCells,
     isubjCells: isubjCells,
     pfsubjCells: pfsubjCells,
