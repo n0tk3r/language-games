@@ -6280,13 +6280,16 @@
         x2 = Math.max(x2, nb.right);
         foot = Math.min(sr.bottom, low + (parseFloat(getComputedStyle(s).paddingBottom) || 0));
       }
-      cs.left = Math.round(sr.left) + "px"; cs.width = Math.round(x2 - sr.left) + "px";
+      /* (a sentence that is acted out: the case note is only a mark there, and its note is as wide as the desk) */
+      var vr = s.parentNode && s.parentNode.classList.contains("has-act") ? s.parentNode.getBoundingClientRect() : null, xl = vr ? vr.left : sr.left;
+      if (vr) { x2 = vr.right; foot = sr.bottom; }
+      cs.left = Math.round(xl) + "px"; cs.width = Math.round(x2 - xl) + "px";
       hh = card.offsetHeight;
       if (foot + 12 + hh <= ih - 8) { wide = true; top = foot + 12; }
       else if (sr.top - 12 - hh >= floor) { wide = true; up = true; top = sr.top - 12 - hh; }
       if (wide) {
         cs.top = Math.round(top) + "px";
-        cs.setProperty("--ax", Math.round(br.left + br.width / 2 - sr.left) + "px");
+        cs.setProperty("--ax", Math.round(br.left + br.width / 2 - xl) + "px");
         if (up) { p.classList.add("up"); }
       } else { p.classList.remove("wide"); cs.left = cs.width = ""; }
     }
@@ -6343,7 +6346,7 @@
      is one click away; a click on the note itself only closes it) */
   document.addEventListener("click", function (e) {
     if (!why.on || !why.pinned || !why.wide) { return; }
-    if (e.target && e.target.closest && e.target.closest(".why-btn")) { return; }
+    if (e.target && e.target.closest && (e.target.closest(".why-btn") || e.target.closest(".act-in"))) { return; }     /* (the scene in the note plays on and stops) */
     whyClose(false, true);
   }, true);
   /* (a note closed by a press may open by pointing again once the pointer has moved anywhere but on its button) */
@@ -6639,10 +6642,12 @@
     var c = R.cur, parts = [{ html: c.line, cls: "b-lead" }];
     if (c.extra) { parts.push({ html: c.extra, cls: "b-lead" }); }
     if (!inNote) { parts.push({ html: c.q.prompt, cls: "b-q", type: false }); }
+    if (!inNote && actIdea(c)) { parts[parts.length - 1].html = actIdea(c); }     /* acted out: the idea of the scene */
     return parts;
   }
   function sayReaction(instant) {
-    var compact = app.classList.contains("compact"), into = desk.querySelector(".sh-say");
+    var compact = app.classList.contains("compact"), into = desk.querySelector(".sh-say"), a = R.cur.act;
+    if (a) { a.said = actIdea(R.cur); }
     if (compact && into) {
       say(reactionParts(true), { into: into, live: false, instant: instant });
       return;
@@ -6798,6 +6803,126 @@
        (fitPlay's "opt-ab"). The "Why?" note keeps the long names, and a screen reader always hears them. */
     if (pageOver() > 0 && sheet.querySelector(".sh-head .ol-a")) { sheet.classList.add("ver-ab"); }
   }
+  /* ------------------------------------------------------- the sentence after the answer (js/lines.js, js/acts/)
+     Lines run on the parchment from the verb to its subject and objects, for every sentence of every chapter. They
+     come last, when the screen is fitted, and take only the room that is left. Many sentences are acted out as well:
+     a stage opens under the parchment and figures do what the sentence says. The stage takes the place of the older
+     small picture (js/scenes.js) there. Without these files, or without the room, the screen is as it was. */
+  function linesClear() { var X = window.Lines; if (X && X.clear) { try { X.clear(); } catch (e) { /* ignore */ } } }
+  /* one more step that makes room on the answered screen (each costs nothing that is not said elsewhere too). true: a
+     step was taken. The spacing closes up; the words stand closer where that saves a row of them; beside the desk the
+     words take the size of a lower screen; above it the Inspector gets smaller, then folds into the case note, and his
+     line leaves the note; the names of the jobs give way to their short ones where that saves a row. */
+  function rowsLess(v, cls) {
+    var sc = v.querySelector(".scroll"), n = sc ? sc.querySelectorAll(".s-row").length : 0;
+    if (n < 2 || v.classList.contains(cls)) { return false; }
+    v.classList.add(cls);
+    layoutScroll();
+    if (sc.querySelectorAll(".s-row").length < n) { return true; }
+    v.classList.remove(cls);
+    layoutScroll();
+    return false;
+  }
+  function moreRoom(v, still) {
+    var sheet = v.querySelector(".sheet"), wide = wideLayout(), from, slot, floor;
+    if (!v.classList.contains("dense")) { v.classList.add("dense"); return true; }
+    if (wide && !v.classList.contains("lean") && v.classList.contains("is-sentence")) { v.classList.add("lean"); layoutScroll(); return true; }
+    if (rowsLess(v, "ln-close")) { return true; }
+    if (!wide && !docked) {
+      from = inspFig.getBoundingClientRect();
+      floor = inspVariant === "full" ? 190 : window.innerWidth < 600 ? 104 : 120;
+      if (from.height > floor + 6) { app.style.setProperty("--insp", floor + "px"); fitInspector(); applyReserve(); return true; }
+      slot = v.querySelector(".sh-insp");
+      if (!slot) { return false; }
+      hopRect = still ? null : from;
+      app.classList.add("compact");
+      stage.style.minHeight = "";
+      dockInspector(slot, still ? null : from);
+      sayReaction(true);
+      return true;
+    }
+    if (docked && sheet && !sheet.classList.contains("tr-say")) { sheet.classList.add("tr-say"); return true; }
+    if (v.querySelector(".scroll .wl-a") && rowsLess(v, "lab-ab")) { return true; }
+    if (!v.classList.contains("dense2")) { v.classList.add("dense2"); return true; }
+    return false;
+  }
+  function linesShow(v, words, still, when) {
+    var X = window.Lines, sc = v ? v.querySelector(".scroll-wrap .scroll") : null;
+    if (!X || !X.show || !sc || !words) { return; }
+    try { X.show(sc, { words: words, over: pageOver, quiet: still || reduced(), when: when || null, more: function () { return moreRoom(v, still); } }); } catch (e) { linesClear(); }
+  }
+  /* the words that stand on the parchment now: the question's, or those of the ending the player has switched to */
+  function wordsNow(c) { return c.act && c.act.words ? c.act.words : c.q.words; }
+  function actOf(c) {
+    var X = window.Acts, a = null;
+    if (!X || !X.find || !X.open || !c.q.words) { return null; }
+    try { a = X.find(c.q.words, c.q.translation); } catch (e) { a = null; }
+    return a ? { s: a.s, i: a.i, ctl: null, words: null, keep: null } : null;
+  }
+  function actHold(c) { if (c.act && c.act.ctl) { try { c.act.ctl.hold(); } catch (e) { /* ignore */ } } }
+  /* after a right answer the case note may shrink to its mark and "Why?", when that is all it has to say */
+  function noteIsMark(v) { var s = v.querySelector(".sheet.has-why"); return !!s && s.children.length < 3; }
+  /* the idea of the scene that is on the stage now ("": no stage). He says it in the place of the question he asked; when
+     the stage goes or comes back, or shows another ending, he says what is true then (a.said: what he said last) */
+  function actIdea(c) { var x = c.act && c.act.ctl; return x && !x.gone() && x.idea() || ""; }
+  function actSay(c, instant) { if (c.act && (c.act.said || "") !== actIdea(c)) { sayReaction(instant); } }
+  /* keep: the player has asked for another ending, so the stage stays even where the page gets a little too long for it */
+  function actShow(v, c, still, keep) {
+    var a = c.act, X = window.Acts, Y = window.Lines, tap = function () { Sfx.play("tap"); }, ctl, ok = false, n = 0;
+    if (a && a.ctl && a.ctl.gone()) { a.ctl = null; }
+    if (a && keep) { a.w = window.innerWidth; } else { keep = !!(a && a.words && a.w === window.innerWidth); }     /* (the bars of a phone's browser come and go) */
+    if (a && !a.ctl) {
+      try {
+        a.ctl = X.open(v, a, { over: pageOver, more: function () { return moreRoom(v, still); }, wide: wideLayout, phone: function () { return window.innerWidth < 600; }, right: c.ok && noteIsMark(v), quiet: reduced(), icon: icon,
+          tap: tap, en: function (i) { return plain(i === a.i ? c.q.translation || "" : a.s.v[i].en); }, swap: function (i) { actSwap(v, c, i); } });
+      } catch (e) { a.ctl = null; }
+    }
+    ctl = a ? a.ctl : null;
+    try { ok = !!ctl && ctl.fit(keep); if (ok) { actSay(c, still); } } catch (e1) { ok = false; }
+    if (a && !ok && a.words) { actRows(v, c, a.i); }     /* no stage any more: the question's own words again */
+    linesShow(v, wordsNow(c), still, ok ? ctl.when() : null);
+    /* the lines come first: a stage that leaves them no room gets a smaller place, or goes */
+    while (ok && Y && Y.now && !Y.now() && Y.links(wordsNow(c)).l.length && n++ < 8) {
+      if (!ctl.less()) { if (keep) { ctl.fit(keep); break; } ctl.drop(); ok = false; }
+      if (!ok && a.words) { actRows(v, c, a.i); }
+      linesShow(v, wordsNow(c), still, ok ? ctl.when() : null);
+    }
+    if (ok) { try { ctl.grow(); } catch (e2) { ctl.drop(); ok = false; } }
+    if (a && !ok) { if (ctl && !ctl.gone()) { ctl.drop(); } }
+    actSay(c, true);
+    /* no room at all: then the scene waits in the "Why?" note */
+    if (a && why.body && why.btn) {
+      if (ok && a.note) { a.note.stop(); if (a.note.box.parentNode) { why.body.removeChild(a.note.box.parentNode); } a.note = null; }
+      if (!ok && !a.note) { try { a.note = X.note(why.body, a, { en: plain(c.q.translation || ""), quiet: reduced(), tap: tap }); } catch (e3) { a.note = null; } }
+    }
+  }
+  /* the parchment shows sentence i: its words with their labels, and its English. The tag says that another ending is no
+     evidence but a game with the ending. */
+  function actRows(v, c, i) {
+    var a = c.act, wrap = v.querySelector(".scroll-wrap"), sc = wrap.querySelector(".scroll"), tr = wrap.querySelector(".s-tr"), tag = wrap.querySelector(".ev-tag"), own = i === a.i, g = gloss, w, units;
+    if (!a.keep) { a.keep = { rows: Array.prototype.slice.call(sc.querySelectorAll(".wu")), tr: tr ? tr.innerHTML : "", tag: tag ? tag.textContent : "" }; }
+    a.words = own ? null : window.Acts.words(a, i, c.q.words);
+    if (own) { units = a.keep.rows; } else { w = buildScroll(a.words); gloss = g; units = Array.prototype.slice.call(w.querySelectorAll(".wu")); }
+    sc.textContent = "";
+    var row = el("div", "s-row");
+    units.forEach(function (u) { u.classList.add("show"); row.appendChild(u); });
+    sc.appendChild(row);
+    sc.removeAttribute("data-rows");
+    sc.setAttribute("aria-label", sentenceString(wordsNow(c)));
+    if (tr) { tr.innerHTML = own ? a.keep.tr : "“" + esc(a.s.v[i].en) + "”"; }
+    if (tag) { tag.textContent = own ? a.keep.tag : "What if?"; }
+    layoutScroll();
+  }
+  /* the player has switched to another ending: the Inspector says what has changed */
+  function actSwap(v, c, i) {
+    hideGloss();
+    linesClear();
+    actRows(v, c, i);
+    sayReaction(true);
+    actShow(v, c, false, true);
+    i = c.act.words ? i : c.act.i;
+    announce(sentenceString(wordsNow(c)) + " “" + plain(i === c.act.i ? c.q.translation || "" : c.act.s.v[i].en) + "” " + plain(actIdea(c)));
+  }
   function answer(k) {
     var c = R && R.cur;
     if (view !== "play" || !c || c.answered) { return; }
@@ -6860,7 +6985,8 @@
     wholeOff();
     app.style.removeProperty("--insp");
     fitInspector();
-    sceneAnswered(v, q);
+    c.act = actOf(c);
+    if (c.act) { dropScene(); } else { sceneAnswered(v, q); }
 
     /* (a tile question fixed at a later check is praised too: only the stars remember the first check) */
     var glad = tr ? tr.how !== "shown" : ok;
@@ -6893,8 +7019,9 @@
     sayReaction(false);
     trimAnswered(!!SC);
     if (SC && pageOver() > 0) { sceneGiveAnswered(); }
-    sceneLate(v, q);
+    if (!c.act) { sceneLate(v, q); }
     sceneSettle();
+    actShow(v, c, false);
     /* now the screen has its shape: what moved glides from where it was, and he hops from where he stood */
     if (docked && hopRect) { hopFrom(docked, hopRect); }
     hopRect = null;
@@ -8041,7 +8168,7 @@
     if (t.hasAttribute("data-word")) {
       var wi = +t.getAttribute("data-word");
       if (view === "training" && T) { trainWord(wi, t); }
-      else if (view === "play" && R && R.cur && R.cur.q.words && R.cur.q.words[wi]) { Sfx.play("tap"); showGloss(t, R.cur.q.words[wi]); scenePulse(wi); }
+      else if (view === "play" && R && R.cur && R.cur.q.words && wordsNow(R.cur)[wi]) { Sfx.play("tap"); showGloss(t, wordsNow(R.cur)[wi]); scenePulse(wi); }
       else if (view === "briefing" && B && B.lesson && B.lesson.words[wi]) {
         Sfx.play("tap");
         showGloss(t, B.lesson.words[wi]);
@@ -8145,18 +8272,22 @@
     layoutScroll();
     fitAnswers();
     if (c && c.answered) {
-      var av = desk.querySelector(".v-play.answered"), tier = sceneLay(), late = tier === "late";
+      linesClear();
+      var av = desk.querySelector(".v-play.answered"), tier = c.act ? "" : sceneLay(), late = tier === "late";
+      actHold(c);
+      if (av && av.classList.contains("ln-close")) { av.classList.remove("ln-close"); layoutScroll(); }
       if (SC && SC.tier !== tier) { dropScene(); }
       /* (late: the screen is fitted without the picture, which then stays only if it still has the room) */
-      if (late) { if (SC) { SC.box.hidden = true; } } else if (!SC && av) { sceneAnswered(av, c.q); }
+      if (late) { if (SC) { SC.box.hidden = true; } } else if (!SC && av && !c.act) { sceneAnswered(av, c.q); }
       if (!docked) { app.style.removeProperty("--insp"); fitInspector(); applyReserve(); }
       fitAnswered(false);
       hopRect = null;
       if (!docked) { fitInspector(); applyReserve(); }
       trimAnswered(!!SC && !late);
       if (SC && !late && pageOver() > 0) { sceneGiveAnswered(); }
-      sceneLate(av, c.q);
+      if (!c.act) { sceneLate(av, c.q); }
       sceneSettle();
+      actShow(av, c, true);
       return;
     }
     app.classList.remove("tr-small");

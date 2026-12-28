@@ -1,0 +1,14 @@
+/* Case Detective: the lines on the parchment (js/lines.js) */
+/* where it saves a row, the words stand closer after the answer */
+.v-play.ln-close .scroll.s-close .wu { margin: 0 2px; }
+.v-play.ln-close .scroll.s-close .w-lab, .v-play.ln-close .scroll.s-close .wu.show .w-lab { padding-left: 4px; padding-right: 4px; }
+.ln { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.ln-p { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: ln-draw .42s ease-out var(--d, 0s) backwards; }
+.ln-g.dash .ln-p { stroke-dasharray: .1 6; animation-name: ln-in; }
+.ln-h { fill: currentColor; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; animation: ln-in .18s ease calc(var(--d, 0s) + .34s) backwards; }
+.ln-dot { fill: #f3c659; stroke: #3a2416; stroke-width: 1.7; animation: ln-in .2s ease .25s backwards; }
+.ln-box { fill: rgba(255, 255, 255, .5); stroke: #8a6a3a; stroke-width: 1.8; stroke-dasharray: 6 5; animation: ln-in .3s ease .2s backwards; }
+@keyframes ln-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ln-in { from { opacity: 0; } to { opacity: 1; } }
+.ln.still * { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ln * { animation: none; } }
