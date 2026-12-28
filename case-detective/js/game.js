@@ -6707,6 +6707,7 @@
     if (v.classList.contains("dense3")) { v.classList.remove("dense3"); fitAnswers(true); } else if (few) { fitAnswers(true); }
     if (v.classList.contains("lean")) { v.classList.remove("lean"); layoutScroll(); }
     if (v.classList.contains("w-close")) { v.classList.remove("w-close"); layoutScroll(); }
+    if (v.classList.contains("tr-lab2")) { v.classList.remove("tr-lab2"); layoutScroll(); }
     v.classList.remove("tr-dup");
     v.classList.remove("tr-bare");
     sheet.classList.remove("tr-say");
@@ -6760,6 +6761,14 @@
     if (pageOver() > 0 && v.classList.contains("tr") && !docked) { app.classList.add("tr-noq"); applyReserve(); }
     if (pageOver() > 0 && v.classList.contains("tr") && docked) { sheet.classList.add("tr-insp"); fitDocked(); }
     if (pageOver() > 0 && v.classList.contains("tr") && docked) { sheet.classList.add("tr-say"); }
+    /* (2.34) And where the page is still too long because a two-word verb (oblāta esset) has its long tag under both of
+       its words, so that each of them stands in a row of its own, such a tag takes two lines ("tr-lab2"); but only where
+       that brings the words into fewer rows, since the tags themselves get taller. */
+    if (pageOver() > 0 && v.classList.contains("tr") && docked && v.querySelector(".scroll .wu")) {
+      var overNow = pageOver();
+      v.classList.add("tr-lab2"); layoutScroll();
+      if (pageOver() >= overNow) { v.classList.remove("tr-lab2"); layoutScroll(); }
+    }
     /* (2.6.1) The notes of the "Every verb" file are the longest in the game (they name the stem, the sign and
        the ending, and say what the form means). If one still runs under the Next bar, two last steps there:
        the question goes from the note ("no-q"; the note's first line and its reason answer it), and then the

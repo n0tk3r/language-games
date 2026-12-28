@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of eighty-nine charts of the game Row the Endings, and four charts of its own
+ * Case Detective: its own copy of ninety-nine charts of the game Row the Endings, and five charts of its own
  * (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
@@ -67,10 +67,15 @@
  * subjunctive of sum and of possum, each verb's two tenses side by side; the cells of the six have the game's own
  * stem and ending (see charts). (2.33) Eighty-nine: chapter 30's perfect and pluperfect subjunctive active in the
  * same four charts; laudō's passive of both tenses, sum's and possum's two tenses, side by side; and agō in an
- * indirect question in the two sequences of tenses (the same time, a time before, a time after).
+ * indirect question in the two sequences of tenses (the same time, a time before, a time after). (2.34) Ninety-nine:
+ * chapter 31's ten of ferō: the active and the passive of the present, imperfect and future; of the perfect,
+ * pluperfect and future perfect; the four tenses of the subjunctive, two side by side, active and passive; the
+ * orders and the five infinitives; the four participles. And before them the game's own chart c31-cum: cum with an
+ * ablative (with), with an indicative (when, the exact time) and with a subjunctive (when, since, although), each
+ * row's heading the English and its cell a short Latin example with what decides in bold.
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
- *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam); ids: the others.
+ *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam; (2.34) c31-cum); ids: the others.
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
  *   c19-perfect-passive, (2.26) of c23-participles-1 and c23-participles-2, (2.27) of c24-periphrastic and (2.28)
@@ -90,7 +95,10 @@
  *   sequences have no second forms (Row the Endings has the feminine and the neuter beside each; here the notes
  *   say that the participle agrees with the subject), as chapter 19's and chapter 24's have none; and the block
  *   of c30-sequence-secondary is headed "Historical sequence", the book's name for it (Row the Endings:
- *   "Secondary sequence"). { id, ch, kind: "verb" | "noun" |
+ *   "Secondary sequence"); (2.34) of chapter 31's ten, the imperfect subjunctive is ferre|m, ferrē|s, ferre|r and the
+ *   pluperfect tulisse|m, as chapter 29's and 30's; the cells of two words, the infinitives and the participles have
+ *   no second forms; and the four subjunctive charts' columns are headed with the tense alone, as c30-passive's
+ *   (their blocks say "Subjunctive active" and "Subjunctive passive"). { id, ch, kind: "verb" | "noun" |
  *   "pronoun" | (2.29) "adjective", title, sub,
  *   note, vocOn?, blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s,
  *   e, src, given?, alts? } ] } ] } ] }; (2.12) the game draws a "pronoun" chart as a "noun" chart (only "verb"
@@ -123,7 +131,9 @@
  *   c29-impf-active-1 and c29-impf-passive-1 the same; c29-sum and c29-possum: the verb's own entry, as chapter 6's;
  *   (2.33) c30-perf-active-1 and c30-plupf-active-1 as chapter 29's first; c30-passive: laudō's entry; c30-sum and
  *   c30-possum: the verb's own; the two sequences: the three forms of "I", each with its English in an indirect
- *   question (agam, I am doing; ēgerim, I did; āctūrus sim, I will do).
+ *   question (agam, I am doing; ēgerim, I did; āctūrus sim, I will do); (2.34) c31-cum: the two words cum;
+ *   c31-fero-perfect and c31-fero-perfect-passive: the three forms of "I", as chapter 12's and 19's; ferō's other
+ *   eight: the verb's own entry.
  *   Every other chart joins the entries and meanings of its first block's columns.
  * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
  *   eight, whose titles differ in one word; chapter 21's three, c22-ablatives and chapter 23's three; (2.27)
@@ -132,7 +142,9 @@
  *   c26-quam ("Than and quam"); (2.30) c27-errimus ("-rimus and -limus"); (2.31) chapter 28's four, by voice and
  *   verbs ("Active: laudō, moneō"); (2.32) chapter 29's four the same, c29-sum ("sum") and c29-possum ("possum");
  *   (2.33) chapter 30's nine: the four active ones by tense and verbs ("Perfect: laudō, moneō"), "Passive: laudō",
- *   "sum", "possum", "Primary sequence" and "Historical sequence"; every other chart's button has its title.
+ *   "sum", "possum", "Primary sequence" and "Historical sequence"; (2.34) chapter 31's eleven, ferō's by voice or
+ *   mood and the form of "I" ("Passive: feror", "Subjunctive: feram, ferrem"); every other chart's button has its
+ *   title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -178,6 +190,10 @@
  *   perfect infinitive and an ending), the forms to keep apart (laudāverō and laudāverim; laudāverat and
  *   laudāvisset; laudātus est and laudātus sit), and the indirect question in the files' plain English (they ask
  *   what I did; they asked what I had done).
+ *   (2.34) So are those of chapter 31's eleven: where ferō has no vowel and agō has one, the forms to keep apart
+ *   (fert and feret; ferris and ferēris; feret and ferat; fertur, ferātur and ferrētur), the family on tulī
+ *   (attulī, contulī, obtulī, rettulī), a clause of cum in plain English (when they were bringing help), and the
+ *   book's four names for the clauses of cum.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -270,13 +286,24 @@ window.CD_ROW_CHARTS = {
   "c30-sum",
   "c30-possum",
   "c30-sequence-primary",
-  "c30-sequence-secondary"
+  "c30-sequence-secondary",
+  "c31-fero-active",
+  "c31-fero-passive",
+  "c31-fero-perfect",
+  "c31-fero-perfect-passive",
+  "c31-fero-subj-1",
+  "c31-fero-subj-2",
+  "c31-fero-subj-passive-1",
+  "c31-fero-subj-passive-2",
+  "c31-fero-infinitives",
+  "c31-fero-participles"
  ],
  "own": [
   "c22-ablatives",
   "c24-absolute",
   "c25-statement",
-  "c26-quam"
+  "c26-quam",
+  "c31-cum"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -371,7 +398,18 @@ window.CD_ROW_CHARTS = {
   "c30-sum": "<i>sum</i>: the perfect and the pluperfect subjunctive",
   "c30-possum": "<i>possum</i>: the perfect and the pluperfect subjunctive",
   "c30-sequence-primary": "<i>agō</i> in an indirect question: the primary sequence",
-  "c30-sequence-secondary": "<i>agō</i> in an indirect question: the historical sequence"
+  "c30-sequence-secondary": "<i>agō</i> in an indirect question: the historical sequence",
+  "c31-cum": "The clauses of <i>cum</i>",
+  "c31-fero-active": "<i>ferō</i>: present, imperfect, future",
+  "c31-fero-passive": "<i>ferō</i>: the passive of the present, imperfect, future",
+  "c31-fero-perfect": "<i>ferō</i>: perfect, pluperfect, future perfect",
+  "c31-fero-perfect-passive": "<i>ferō</i>: the perfect passive system",
+  "c31-fero-subj-1": "<i>ferō</i>: the present and the imperfect subjunctive",
+  "c31-fero-subj-2": "<i>ferō</i>: the perfect and the pluperfect subjunctive",
+  "c31-fero-subj-passive-1": "<i>ferō</i>: the present and the imperfect subjunctive passive",
+  "c31-fero-subj-passive-2": "<i>ferō</i>: the perfect and the pluperfect subjunctive passive",
+  "c31-fero-infinitives": "<i>ferō</i>: orders and infinitives",
+  "c31-fero-participles": "<i>ferō</i>: the four participles"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -466,7 +504,18 @@ window.CD_ROW_CHARTS = {
   "c30-sum": "From the third part, <i>fuī</i>: <i>fuerim</i>; and <i>fuissem</i> is the infinitive <i>fuisse</i> and an ending",
   "c30-possum": "From the third part, <i>potuī</i>: <i>potuerim</i>; and <i>potuissem</i> is <i>potuisse</i> and an ending",
   "c30-sequence-primary": "After a present or future main verb, or after an order",
-  "c30-sequence-secondary": "After a past main verb"
+  "c30-sequence-secondary": "After a past main verb",
+  "c31-cum": "The case or the mood after <i>cum</i> decides, and <i>tamen</i>",
+  "c31-fero-active": "Like <i>agō</i>, but three forms have no vowel before the ending: <i>fers</i>, <i>fert</i>, <i>fertis</i>",
+  "c31-fero-passive": "Like <i>agō</i>, but two forms have no vowel before the ending: <i>ferris</i>, <i>fertur</i>",
+  "c31-fero-perfect": "The third part, <i>tulī</i>, without <b>-ī</b>: the stem <b>tul-</b>",
+  "c31-fero-perfect-passive": "The participle <i>lātus, -a, -um</i> with a form of <i>sum</i>: it agrees with the subject",
+  "c31-fero-subj-1": "The present like <i>agam</i>, <i>agās</i>; the imperfect is the infinitive <i>ferre</i> and an ending",
+  "c31-fero-subj-2": "<i>tulī</i> without its <b>-ī</b>, and <b>-erim</b>; the infinitive <i>tulisse</i> and an ending",
+  "c31-fero-subj-passive-1": "The present like <i>agar</i>, <i>agāris</i>; the imperfect is <i>ferre</i> and a passive ending",
+  "c31-fero-subj-passive-2": "The participle <i>lātus, -a, -um</i> with <i>sim</i> or with <i>essem</i>: it agrees with the subject",
+  "c31-fero-infinitives": "Four are short: <i>fer</i>, <i>ferte</i>, <i>ferre</i>, <i>ferrī</i>; <i>agō</i> has <i>age</i>, <i>agite</i>, <i>agere</i>, <i>agī</i>",
+  "c31-fero-participles": "Two on <b>fer-</b>, two on <b>lāt-</b>"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -561,7 +610,18 @@ window.CD_ROW_CHARTS = {
   "c30-sum": "Now <i>sum</i> has all four tenses of the subjunctive: <i>sim</i>, <i>essem</i>, <i>fuerim</i>, <i>fuissem</i>. <i>Rogant ubi fuerīs</i>, they ask where you (sg.) have been.",
   "c30-possum": "Both tenses stand on <i>potu-</i>. An infinitive still completes them: <i>Rogāvērunt cūr venīre nōn potuissem</i>, they asked why I had not been able to come.",
   "c30-sequence-primary": "<i>Rogant quid agās</i>, they ask what you (sg.) are doing; <i>quid ēgerīs</i>, what you (sg.) did; <i>quid āctūrus sīs</i>, what you (sg.) will do. The participle agrees: <i>āctūra sīs</i>.",
-  "c30-sequence-secondary": "<i>Rogāvērunt quid agerēs</i>, they asked what you (sg.) were doing; <i>quid ēgissēs</i>, what you (sg.) had done; <i>quid āctūrus essēs</i>, what you (sg.) would do."
+  "c30-sequence-secondary": "<i>Rogāvērunt quid agerēs</i>, they asked what you (sg.) were doing; <i>quid ēgissēs</i>, what you (sg.) had done; <i>quid āctūrus essēs</i>, what you (sg.) would do.",
+  "c31-cum": "The book’s names: <b>temporal</b> (the exact time), <b>circumstantial</b> (the scene), <b>causal</b> (since), <b>adversative</b> (although). After a past verb <i>sit</i> becomes <i>esset</i>.",
+  "c31-fero-active": "<i>Agis</i>, <i>agit</i>, <i>agitis</i> have a vowel there. The future keeps one too: <i>fert</i>, he / she / it carries; <i>feret</i>, he / she / it will carry.",
+  "c31-fero-passive": "<i>Ferris</i> has two <i>r</i>’s, one of the stem and one of <b>-ris</b>. Look out: <i>ferēris</i> is the future. <i>Fertur</i>, he / she / it is carried; <i>ferētur</i>, will be carried.",
+  "c31-fero-perfect": "Its family has the same stem: <i>attulī</i>, I brought to; <i>contulī</i>, I compared; <i>obtulī</i>, I offered; <i>rettulī</i>, I brought back, I reported.",
+  "c31-fero-perfect-passive": "One word is present, two are completed: <i>fertur</i>, he / she / it is carried; <i>lātus est</i>, was carried. For “I”, “you”, “we” any gender is right here.",
+  "c31-fero-subj-1": "“I” looks like the future, <i>feram</i>; the others differ: <i>feret</i>, will carry; <i>ferat</i>, subjunctive. <i>Cum auxilium ferrent</i>, when they were bringing help.",
+  "c31-fero-subj-2": "Both tell an earlier time: <i>tulerim</i> after a present verb, <i>tulissem</i> after a past one. <i>Cum auxilium tulissent</i>, when they had brought help.",
+  "c31-fero-subj-passive-1": "Three look-alikes: <i>fertur</i>, a plain fact; <i>ferātur</i>, the present subjunctive; <i>ferrētur</i>, the imperfect. <i>Cum auxilium ferrētur</i>, when help was being brought.",
+  "c31-fero-subj-passive-2": "The helping verb tells the mood: <i>lātum est</i>, a plain fact; <i>lātum sit</i>, subjunctive. <i>Cum auxilium lātum esset</i>, when help had been brought.",
+  "c31-fero-infinitives": "<i>Ferre</i>, to carry; <i>ferrī</i>, to be carried; <i>tulisse</i>, to have carried; <i>lātus esse</i>, to have been carried; <i>lātūrus esse</i>, to be about to carry.",
+  "c31-fero-participles": "<i>Ferēns</i>, carrying; <i>lātus</i>, carried; <i>lātūrus</i>, about to carry; <i>ferendus</i>, to be carried. The three in <b>-us</b> go like <i>magnus</i>: <i>-us, -a, -um</i>."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -604,7 +664,18 @@ window.CD_ROW_CHARTS = {
   "c30-sum": "<i>sum, esse, fuī, futūrum</i>, be",
   "c30-possum": "<i>possum, posse, potuī</i>, be able, can",
   "c30-sequence-primary": "<i>agam</i>, I am doing; <i>ēgerim</i>, I did; <i>āctūrus sim</i>, I will do",
-  "c30-sequence-secondary": "<i>agerem</i>, I was doing; <i>ēgissem</i>, I had done; <i>āctūrus essem</i>, I would do"
+  "c30-sequence-secondary": "<i>agerem</i>, I was doing; <i>ēgissem</i>, I had done; <i>āctūrus essem</i>, I would do",
+  "c31-cum": "<i>cum</i> (+ abl.), with; <i>cum</i>, when, since, although",
+  "c31-fero-active": "<i>ferō, ferre, tulī, lātum</i>, carry, bring; endure",
+  "c31-fero-passive": "<i>ferō, ferre, tulī, lātum</i>, carry, bring; endure",
+  "c31-fero-perfect": "<i>tulī</i>, I carried, I have carried; <i>tuleram</i>, I had carried; <i>tulerō</i>, I will have carried",
+  "c31-fero-perfect-passive": "<i>lātus sum</i>, I was carried; <i>lātus eram</i>, I had been carried; <i>lātus erō</i>, I will have been carried",
+  "c31-fero-subj-1": "<i>ferō, ferre, tulī, lātum</i>, carry, bring; endure",
+  "c31-fero-subj-2": "<i>ferō, ferre, tulī, lātum</i>, carry, bring; endure",
+  "c31-fero-subj-passive-1": "<i>ferō, ferre, tulī, lātum</i>, carry, bring; endure",
+  "c31-fero-subj-passive-2": "<i>ferō, ferre, tulī, lātum</i>, carry, bring; endure",
+  "c31-fero-infinitives": "<i>ferō, ferre, tulī, lātum</i>, carry, bring; endure",
+  "c31-fero-participles": "<i>ferō, ferre, tulī, lātum</i>, carry, bring; endure"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -647,7 +718,18 @@ window.CD_ROW_CHARTS = {
   "c30-sum": "<i>sum</i>",
   "c30-possum": "<i>possum</i>",
   "c30-sequence-primary": "Primary sequence",
-  "c30-sequence-secondary": "Historical sequence"
+  "c30-sequence-secondary": "Historical sequence",
+  "c31-cum": "The clauses of <i>cum</i>",
+  "c31-fero-active": "Active: <i>ferō</i>",
+  "c31-fero-passive": "Passive: <i>feror</i>",
+  "c31-fero-perfect": "Perfect: <i>tulī</i>",
+  "c31-fero-perfect-passive": "Perfect passive: <i>lātus sum</i>",
+  "c31-fero-subj-1": "Subjunctive: <i>feram</i>, <i>ferrem</i>",
+  "c31-fero-subj-2": "Subjunctive: <i>tulerim</i>, <i>tulissem</i>",
+  "c31-fero-subj-passive-1": "Subjunctive: <i>ferar</i>, <i>ferrer</i>",
+  "c31-fero-subj-passive-2": "Subjunctive: <i>lātus sim</i>, <i>essem</i>",
+  "c31-fero-infinitives": "Orders and infinitives",
+  "c31-fero-participles": "Participles"
  },
  "charts": [
   {
@@ -19133,6 +19215,1612 @@ window.CD_ROW_CHARTS = {
     }
    ],
    "note": "scīvērunt quid agerēs, they knew what you were doing; quid ēgissēs, what you had done; quid āctūrus essēs, what you would do."
+  },
+  {
+   "id": "c31-cum",
+   "ch": 31,
+   "kind": "noun",
+   "title": "The clauses of cum",
+   "sub": "The case or the mood after cum decides, and tamen",
+   "blocks": [
+    {
+     "label": "Ablative",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "with",
+       "label": "“with”",
+       "name": "with a friend",
+       "cells": [
+        {
+        "f": "cum amīcō",
+        "src": "own",
+        "s": "cum ",
+        "e": "amīcō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Indicative: the exact time",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "time",
+       "label": "“when”",
+       "name": "when I see you (sg.), the exact time",
+       "cells": [
+        {
+        "f": "cum tē videō",
+        "src": "own",
+        "s": "cum tē ",
+        "e": "videō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Subjunctive",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "scene",
+       "label": "“when”",
+       "name": "when it was night, the scene",
+       "cells": [
+        {
+        "f": "cum nox esset",
+        "src": "own",
+        "s": "cum nox ",
+        "e": "esset"
+        }
+       ]
+      },
+      {
+       "k": "reason",
+       "label": "“since”",
+       "name": "since it is night, the reason",
+       "cells": [
+        {
+        "f": "cum nox sit",
+        "src": "own",
+        "s": "cum nox ",
+        "e": "sit"
+        }
+       ]
+      },
+      {
+       "k": "although",
+       "label": "“although”",
+       "name": "although it is night, with nevertheless",
+       "cells": [
+        {
+        "f": "cum nox sit, tamen",
+        "src": "own",
+        "s": "cum nox sit, ",
+        "e": "tamen"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "Temporal, circumstantial, causal and adversative are the book’s names of the four clauses."
+  },
+  {
+   "id": "c31-fero-active",
+   "ch": 31,
+   "kind": "verb",
+   "title": "ferō: present, imperfect, future active",
+   "sub": "Like agō, but fers, fert, fertis: no i before s and t",
+   "blocks": [
+    {
+     "label": "Active",
+     "cols": [
+      {
+       "w": "present",
+       "entry": "ferō",
+       "gloss": "carry"
+      },
+      {
+       "w": "imperfect",
+       "entry": "ferēbam",
+       "gloss": "was carrying"
+      },
+      {
+       "w": "future",
+       "entry": "feram",
+       "gloss": "will carry"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "ferō",
+        "src": "ref",
+        "s": "fer",
+        "e": "ō"
+        },
+        {
+        "f": "ferēbam",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēbam"
+        },
+        {
+        "f": "feram",
+        "src": "pattern",
+        "s": "fer",
+        "e": "am"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "fers",
+        "src": "ref",
+        "s": "fer",
+        "e": "s"
+        },
+        {
+        "f": "ferēbās",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēbās"
+        },
+        {
+        "f": "ferēs",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "fert",
+        "src": "ref",
+        "s": "fer",
+        "e": "t"
+        },
+        {
+        "f": "ferēbat",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēbat"
+        },
+        {
+        "f": "feret",
+        "src": "pattern",
+        "s": "fer",
+        "e": "et"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "ferimus",
+        "src": "ref",
+        "s": "fer",
+        "e": "imus"
+        },
+        {
+        "f": "ferēbāmus",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēbāmus"
+        },
+        {
+        "f": "ferēmus",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "fertis",
+        "src": "ref",
+        "s": "fer",
+        "e": "tis"
+        },
+        {
+        "f": "ferēbātis",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēbātis"
+        },
+        {
+        "f": "ferētis",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ētis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "ferunt",
+        "src": "ref",
+        "s": "fer",
+        "e": "unt"
+        },
+        {
+        "f": "ferēbant",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēbant"
+        },
+        {
+        "f": "ferent",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Only the present has short forms: fers, fert, fertis, beside agis, agit, agitis. ferēbam and feram, ferēs go like agēbam and agam, agēs."
+  },
+  {
+   "id": "c31-fero-passive",
+   "ch": 31,
+   "kind": "verb",
+   "title": "ferō: present, imperfect, future passive",
+   "sub": "Like agor, but ferris, fertur: no i or e before r and t",
+   "blocks": [
+    {
+     "label": "Passive",
+     "cols": [
+      {
+       "w": "present",
+       "entry": "feror",
+       "gloss": "am carried"
+      },
+      {
+       "w": "imperfect",
+       "entry": "ferēbar",
+       "gloss": "was carried"
+      },
+      {
+       "w": "future",
+       "entry": "ferar",
+       "gloss": "will be carried"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "feror",
+        "src": "pattern",
+        "s": "fer",
+        "e": "or"
+        },
+        {
+        "f": "ferēbar",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēbar"
+        },
+        {
+        "f": "ferar",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ar"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "ferris",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ris"
+        },
+        {
+        "f": "ferēbāris",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēbāris"
+        },
+        {
+        "f": "ferēris",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "fertur",
+        "src": "pattern",
+        "s": "fer",
+        "e": "tur"
+        },
+        {
+        "f": "ferēbātur",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēbātur"
+        },
+        {
+        "f": "ferētur",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ētur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "ferimur",
+        "src": "pattern",
+        "s": "fer",
+        "e": "imur"
+        },
+        {
+        "f": "ferēbāmur",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēbāmur"
+        },
+        {
+        "f": "ferēmur",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēmur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "feriminī",
+        "src": "pattern",
+        "s": "fer",
+        "e": "iminī"
+        },
+        {
+        "f": "ferēbāminī",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēbāminī"
+        },
+        {
+        "f": "ferēminī",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "feruntur",
+        "src": "pattern",
+        "s": "fer",
+        "e": "untur"
+        },
+        {
+        "f": "ferēbantur",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ēbantur"
+        },
+        {
+        "f": "ferentur",
+        "src": "pattern",
+        "s": "fer",
+        "e": "entur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Beside ageris, agitur: ferris, fertur. The rest is regular: ferimur, feriminī, feruntur; ferēbar; ferar, ferēris."
+  },
+  {
+   "id": "c31-fero-perfect",
+   "ch": 31,
+   "kind": "verb",
+   "title": "ferō: perfect, pluperfect, future perfect active",
+   "sub": "The 3rd principal part tulī gives the stem tul-",
+   "blocks": [
+    {
+     "label": "Active",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "tulī",
+       "gloss": "carried"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "tuleram",
+       "gloss": "had carried"
+      },
+      {
+       "w": "future perfect",
+       "entry": "tulerō",
+       "gloss": "will have carried"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "tulī",
+        "src": "pattern",
+        "s": "tul",
+        "e": "ī"
+        },
+        {
+        "f": "tuleram",
+        "src": "pattern",
+        "s": "tul",
+        "e": "eram"
+        },
+        {
+        "f": "tulerō",
+        "src": "pattern",
+        "s": "tul",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "tulistī",
+        "src": "pattern",
+        "s": "tul",
+        "e": "istī"
+        },
+        {
+        "f": "tulerās",
+        "src": "pattern",
+        "s": "tul",
+        "e": "erās"
+        },
+        {
+        "f": "tuleris",
+        "src": "pattern",
+        "s": "tul",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "tulit",
+        "src": "pattern",
+        "s": "tul",
+        "e": "it"
+        },
+        {
+        "f": "tulerat",
+        "src": "pattern",
+        "s": "tul",
+        "e": "erat"
+        },
+        {
+        "f": "tulerit",
+        "src": "pattern",
+        "s": "tul",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "tulimus",
+        "src": "pattern",
+        "s": "tul",
+        "e": "imus"
+        },
+        {
+        "f": "tulerāmus",
+        "src": "pattern",
+        "s": "tul",
+        "e": "erāmus"
+        },
+        {
+        "f": "tulerimus",
+        "src": "pattern",
+        "s": "tul",
+        "e": "erimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "tulistis",
+        "src": "pattern",
+        "s": "tul",
+        "e": "istis"
+        },
+        {
+        "f": "tulerātis",
+        "src": "pattern",
+        "s": "tul",
+        "e": "erātis"
+        },
+        {
+        "f": "tuleritis",
+        "src": "pattern",
+        "s": "tul",
+        "e": "eritis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "tulērunt",
+        "src": "pattern",
+        "s": "tul",
+        "e": "ērunt",
+        "alts": [
+        "tulēre"
+        ]
+        },
+        {
+        "f": "tulerant",
+        "src": "pattern",
+        "s": "tul",
+        "e": "erant"
+        },
+        {
+        "f": "tulerint",
+        "src": "pattern",
+        "s": "tul",
+        "e": "erint"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The perfect system is regular: tulī, tulistī; tuleram; tulerō, tuleris, but tulerint. tulēre is right for tulērunt too."
+  },
+  {
+   "id": "c31-fero-perfect-passive",
+   "ch": 31,
+   "kind": "verb",
+   "title": "ferō: perfect, pluperfect, future perfect passive",
+   "sub": "The participle lātus, -a, -um with sum, eram, erō",
+   "blocks": [
+    {
+     "label": "Passive",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "lātus sum",
+       "gloss": "was carried"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "lātus eram",
+       "gloss": "had been carried"
+      },
+      {
+       "w": "future perfect",
+       "entry": "lātus erō",
+       "gloss": "will have been carried"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "lātus sum",
+        "src": "pattern",
+        "s": "lātus ",
+        "e": "sum"
+        },
+        {
+        "f": "lātus eram",
+        "src": "pattern",
+        "s": "lātus ",
+        "e": "eram"
+        },
+        {
+        "f": "lātus erō",
+        "src": "pattern",
+        "s": "lātus ",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "lātus es",
+        "src": "pattern",
+        "s": "lātus ",
+        "e": "es"
+        },
+        {
+        "f": "lātus erās",
+        "src": "pattern",
+        "s": "lātus ",
+        "e": "erās"
+        },
+        {
+        "f": "lātus eris",
+        "src": "pattern",
+        "s": "lātus ",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "lātus est",
+        "src": "pattern",
+        "s": "lātus ",
+        "e": "est"
+        },
+        {
+        "f": "lātus erat",
+        "src": "pattern",
+        "s": "lātus ",
+        "e": "erat"
+        },
+        {
+        "f": "lātus erit",
+        "src": "pattern",
+        "s": "lātus ",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "lātī sumus",
+        "src": "pattern",
+        "s": "lātī ",
+        "e": "sumus"
+        },
+        {
+        "f": "lātī erāmus",
+        "src": "pattern",
+        "s": "lātī ",
+        "e": "erāmus"
+        },
+        {
+        "f": "lātī erimus",
+        "src": "pattern",
+        "s": "lātī ",
+        "e": "erimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "lātī estis",
+        "src": "pattern",
+        "s": "lātī ",
+        "e": "estis"
+        },
+        {
+        "f": "lātī erātis",
+        "src": "pattern",
+        "s": "lātī ",
+        "e": "erātis"
+        },
+        {
+        "f": "lātī eritis",
+        "src": "pattern",
+        "s": "lātī ",
+        "e": "eritis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "lātī sunt",
+        "src": "pattern",
+        "s": "lātī ",
+        "e": "sunt"
+        },
+        {
+        "f": "lātī erant",
+        "src": "pattern",
+        "s": "lātī ",
+        "e": "erant"
+        },
+        {
+        "f": "lātī erunt",
+        "src": "pattern",
+        "s": "lātī ",
+        "e": "erunt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "lātus comes from the 4th principal part lātum, and agrees with the subject: lāta est (a woman), lātum est (a thing). Any of them is right here."
+  },
+  {
+   "id": "c31-fero-subj-1",
+   "ch": 31,
+   "kind": "verb",
+   "title": "ferō: present and imperfect subjunctive",
+   "sub": "Present feram, ferās (like agam, agās); imperfect ferre + -m",
+   "blocks": [
+    {
+     "label": "Subjunctive active",
+     "cols": [
+      {
+       "w": "present",
+       "entry": "feram",
+       "gloss": "carry"
+      },
+      {
+       "w": "imperfect",
+       "entry": "ferrem",
+       "gloss": "carry"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "feram",
+        "src": "pattern",
+        "s": "fer",
+        "e": "am"
+        },
+        {
+        "f": "ferrem",
+        "src": "pattern",
+        "s": "ferre",
+        "e": "m"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "ferās",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ās"
+        },
+        {
+        "f": "ferrēs",
+        "src": "pattern",
+        "s": "ferrē",
+        "e": "s"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "ferat",
+        "src": "pattern",
+        "s": "fer",
+        "e": "at"
+        },
+        {
+        "f": "ferret",
+        "src": "pattern",
+        "s": "ferre",
+        "e": "t"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "ferāmus",
+        "src": "pattern",
+        "s": "fer",
+        "e": "āmus"
+        },
+        {
+        "f": "ferrēmus",
+        "src": "pattern",
+        "s": "ferrē",
+        "e": "mus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "ferātis",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ātis"
+        },
+        {
+        "f": "ferrētis",
+        "src": "pattern",
+        "s": "ferrē",
+        "e": "tis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "ferant",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ant"
+        },
+        {
+        "f": "ferrent",
+        "src": "pattern",
+        "s": "ferre",
+        "e": "nt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Time: cum haec ferret, when he was carrying these things. Cause: cum haec ferat, since he carries these things. Concession: cum haec ferret, tamen ..., although he carried these things, still ..."
+  },
+  {
+   "id": "c31-fero-subj-2",
+   "ch": 31,
+   "kind": "verb",
+   "title": "ferō: perfect and pluperfect subjunctive",
+   "sub": "tul- + -erim; the perfect infinitive tulisse + -m",
+   "blocks": [
+    {
+     "label": "Subjunctive active",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "tulerim",
+       "gloss": "carry"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "tulissem",
+       "gloss": "carry"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "tulerim",
+        "src": "pattern",
+        "s": "tul",
+        "e": "erim"
+        },
+        {
+        "f": "tulissem",
+        "src": "pattern",
+        "s": "tulisse",
+        "e": "m"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "tulerīs",
+        "src": "pattern",
+        "s": "tul",
+        "e": "erīs"
+        },
+        {
+        "f": "tulissēs",
+        "src": "pattern",
+        "s": "tulissē",
+        "e": "s"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "tulerit",
+        "src": "pattern",
+        "s": "tul",
+        "e": "erit"
+        },
+        {
+        "f": "tulisset",
+        "src": "pattern",
+        "s": "tulisse",
+        "e": "t"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "tulerīmus",
+        "src": "pattern",
+        "s": "tul",
+        "e": "erīmus"
+        },
+        {
+        "f": "tulissēmus",
+        "src": "pattern",
+        "s": "tulissē",
+        "e": "mus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "tulerītis",
+        "src": "pattern",
+        "s": "tul",
+        "e": "erītis"
+        },
+        {
+        "f": "tulissētis",
+        "src": "pattern",
+        "s": "tulissē",
+        "e": "tis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "tulerint",
+        "src": "pattern",
+        "s": "tul",
+        "e": "erint"
+        },
+        {
+        "f": "tulissent",
+        "src": "pattern",
+        "s": "tulisse",
+        "e": "nt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "cum + subjunctive: when (circumstance), since, although. cum + indicative: when (the very time): cum vēnit, tulit, when he came, he brought it."
+  },
+  {
+   "id": "c31-fero-subj-passive-1",
+   "ch": 31,
+   "kind": "verb",
+   "title": "ferō: present and imperfect subjunctive passive",
+   "sub": "Present ferar, ferāris; imperfect ferre + -r: ferrer",
+   "blocks": [
+    {
+     "label": "Subjunctive passive",
+     "cols": [
+      {
+       "w": "present",
+       "entry": "ferar",
+       "gloss": "be carried"
+      },
+      {
+       "w": "imperfect",
+       "entry": "ferrer",
+       "gloss": "be carried"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "ferar",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ar"
+        },
+        {
+        "f": "ferrer",
+        "src": "pattern",
+        "s": "ferre",
+        "e": "r"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "ferāris",
+        "src": "pattern",
+        "s": "fer",
+        "e": "āris"
+        },
+        {
+        "f": "ferrēris",
+        "src": "pattern",
+        "s": "ferrē",
+        "e": "ris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "ferātur",
+        "src": "pattern",
+        "s": "fer",
+        "e": "ātur"
+        },
+        {
+        "f": "ferrētur",
+        "src": "pattern",
+        "s": "ferrē",
+        "e": "tur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "ferāmur",
+        "src": "pattern",
+        "s": "fer",
+        "e": "āmur"
+        },
+        {
+        "f": "ferrēmur",
+        "src": "pattern",
+        "s": "ferrē",
+        "e": "mur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "ferāminī",
+        "src": "pattern",
+        "s": "fer",
+        "e": "āminī"
+        },
+        {
+        "f": "ferrēminī",
+        "src": "pattern",
+        "s": "ferrē",
+        "e": "minī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "ferantur",
+        "src": "pattern",
+        "s": "fer",
+        "e": "antur"
+        },
+        {
+        "f": "ferrentur",
+        "src": "pattern",
+        "s": "ferre",
+        "e": "ntur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "cum auxilium ferrētur, when help was being brought. The imperfect is built on the active infinitive ferre, not on ferrī."
+  },
+  {
+   "id": "c31-fero-subj-passive-2",
+   "ch": 31,
+   "kind": "verb",
+   "title": "ferō: perfect and pluperfect subjunctive passive",
+   "sub": "The participle lātus, -a, -um with sim and with essem",
+   "blocks": [
+    {
+     "label": "Subjunctive passive",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "lātus sim",
+       "gloss": "be carried"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "lātus essem",
+       "gloss": "be carried"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "lātus sim",
+        "src": "pattern",
+        "s": "lātus ",
+        "e": "sim"
+        },
+        {
+        "f": "lātus essem",
+        "src": "pattern",
+        "s": "lātus ",
+        "e": "essem"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "lātus sīs",
+        "src": "pattern",
+        "s": "lātus ",
+        "e": "sīs"
+        },
+        {
+        "f": "lātus essēs",
+        "src": "pattern",
+        "s": "lātus ",
+        "e": "essēs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "lātus sit",
+        "src": "pattern",
+        "s": "lātus ",
+        "e": "sit"
+        },
+        {
+        "f": "lātus esset",
+        "src": "pattern",
+        "s": "lātus ",
+        "e": "esset"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "lātī sīmus",
+        "src": "pattern",
+        "s": "lātī ",
+        "e": "sīmus"
+        },
+        {
+        "f": "lātī essēmus",
+        "src": "pattern",
+        "s": "lātī ",
+        "e": "essēmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "lātī sītis",
+        "src": "pattern",
+        "s": "lātī ",
+        "e": "sītis"
+        },
+        {
+        "f": "lātī essētis",
+        "src": "pattern",
+        "s": "lātī ",
+        "e": "essētis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "lātī sint",
+        "src": "pattern",
+        "s": "lātī ",
+        "e": "sint"
+        },
+        {
+        "f": "lātī essent",
+        "src": "pattern",
+        "s": "lātī ",
+        "e": "essent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "cum auxilium lātum esset, when help had been brought. Any gender of lātus is right here."
+  },
+  {
+   "id": "c31-fero-infinitives",
+   "ch": 31,
+   "kind": "verb",
+   "title": "ferō: the imperative and infinitives",
+   "sub": "fer, ferte, ferre, ferrī: shorter than age, agite, agere, agī",
+   "blocks": [
+    {
+     "label": "Imperative",
+     "cols": [
+      {
+       "w": "ferō",
+       "entry": "ferō, ferre, tulī, lātum",
+       "gloss": "carry"
+      }
+     ],
+     "rows": [
+      {
+       "k": "imps",
+       "label": "Sg.",
+       "name": "imperative singular",
+       "cells": [
+        {
+        "f": "fer",
+        "src": "pattern",
+        "s": "",
+        "e": "fer"
+        }
+       ]
+      },
+      {
+       "k": "impp",
+       "label": "Pl.",
+       "name": "imperative plural",
+       "cells": [
+        {
+        "f": "ferte",
+        "src": "pattern",
+        "s": "",
+        "e": "ferte"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "ferō",
+       "entry": "ferō, ferre, tulī, lātum",
+       "gloss": "carry"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ipa",
+       "label": "Pres. act.",
+       "name": "present active infinitive",
+       "cells": [
+        {
+        "f": "ferre",
+        "src": "pattern",
+        "s": "",
+        "e": "ferre"
+        }
+       ]
+      },
+      {
+       "k": "ipp",
+       "label": "Pres. pass.",
+       "name": "present passive infinitive",
+       "cells": [
+        {
+        "f": "ferrī",
+        "src": "pattern",
+        "s": "",
+        "e": "ferrī"
+        }
+       ]
+      },
+      {
+       "k": "ifa",
+       "label": "Perf. act.",
+       "name": "perfect active infinitive",
+       "cells": [
+        {
+        "f": "tulisse",
+        "src": "pattern",
+        "s": "",
+        "e": "tulisse"
+        }
+       ]
+      },
+      {
+       "k": "ifp",
+       "label": "Perf. pass.",
+       "name": "perfect passive infinitive",
+       "cells": [
+        {
+        "f": "lātus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "lātus esse"
+        }
+       ]
+      },
+      {
+       "k": "iua",
+       "label": "Fut. act.",
+       "name": "future active infinitive",
+       "cells": [
+        {
+        "f": "lātūrus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "lātūrus esse"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "fer, carry! ferte, carry! (like dīc, dūc, fac). ferre, to carry; ferrī, to be carried; tulisse, to have carried; lātus esse, to have been carried; lātūrus esse, to be about to carry."
+  },
+  {
+   "id": "c31-fero-participles",
+   "ch": 31,
+   "kind": "verb",
+   "title": "ferō: the participles",
+   "sub": "ferēns, lātus, lātūrus, ferendus",
+   "blocks": [
+    {
+     "label": "Participle",
+     "cols": [
+      {
+       "w": "ferō",
+       "entry": "ferō, ferre, tulī, lātum",
+       "gloss": "carry"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ppa",
+       "label": "Pres. act.",
+       "name": "present active participle",
+       "cells": [
+        {
+        "f": "ferēns",
+        "src": "pattern",
+        "s": "",
+        "e": "ferēns"
+        }
+       ]
+      },
+      {
+       "k": "ppp",
+       "label": "Perf. pass.",
+       "name": "perfect passive participle",
+       "cells": [
+        {
+        "f": "lātus",
+        "src": "pattern",
+        "s": "",
+        "e": "lātus"
+        }
+       ]
+      },
+      {
+       "k": "fap",
+       "label": "Fut. act.",
+       "name": "future active participle",
+       "cells": [
+        {
+        "f": "lātūrus",
+        "src": "pattern",
+        "s": "",
+        "e": "lātūrus"
+        }
+       ]
+      },
+      {
+       "k": "fpp",
+       "label": "Fut. pass.",
+       "name": "future passive participle",
+       "cells": [
+        {
+        "f": "ferendus",
+        "src": "pattern",
+        "s": "",
+        "e": "ferendus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "ferēns, carrying (gen. ferentis); lātus, carried, having been carried; lātūrus, about to carry; ferendus (the gerundive), to be carried. Any gender is right here."
   }
  ]
 };

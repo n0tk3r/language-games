@@ -164,7 +164,8 @@ window.CD_COURSES = {
     { chapter: 27, grade: 8, src: "js/units/ch27.js", more: ["js/units/ch27t.js", "js/units/ch27l.js"] },
     { chapter: 28, grade: 9, src: "js/units/ch28.js", more: ["js/units/ch28t.js", "js/units/ch28l.js"] },
     { chapter: 29, grade: 9, src: "js/units/ch29.js", more: ["js/units/ch29t.js", "js/units/ch29l.js"] },
-    { chapter: 30, grade: 9, src: "js/units/ch30.js", more: ["js/units/ch30t.js", "js/units/ch30l.js"] }
+    { chapter: 30, grade: 9, src: "js/units/ch30.js", more: ["js/units/ch30t.js", "js/units/ch30l.js"] },
+    { chapter: 31, grade: 9, src: "js/units/ch31.js", more: ["js/units/ch31t.js", "js/units/ch31l.js"] }
   ],
 
   jobColors: {

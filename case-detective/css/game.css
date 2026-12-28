@@ -1157,6 +1157,9 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .app.compact .dense .tr-sheet .sh-first { margin-top: 5px; }
 .app.compact .dense .tr-sheet .sh-usual { margin-top: 4px; }
 .app.compact .dense2 .tr-sheet .sh-first, .app.compact .dense2 .tr-sheet .sh-usual { line-height: 21px; }
+/* (2.34) the last step for a tile question's answer on a small phone: a tag too long to stand beside its neighbour's ("3rd
+   sg. plup. passive subjunctive") takes two lines */
+.v-play.tr.answered.tr-lab2 .wu.show .w-lab span { white-space: normal; max-width: 118px; text-wrap: balance; }
 /* (2.8) where a tile question's answer is still too long after all that (trimAnswered): the strip lets go of its
    Evidence tag and of its padding, as before the answer, and on a phone the pieces stand a little closer ("tr-bare");
    on a laptop his bubble lets go of the question he asked, now done ("tr-noq"); on a phone he sits smaller beside his
