@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of one hundred and twenty-eight charts of the game Row the Endings, and eight charts of
+ * Case Detective: its own copy of one hundred and thirty-three charts of the game Row the Endings, and nine charts of
  * its own
  * (window.CD_ROW_CHARTS).
  *
@@ -87,11 +87,15 @@
  * the five, and of loquor and morior; the semi-deponents audeō, gaudeō and fīdō; the ablative beside ūtor, fruor,
  * fungor, potior and vēscor. And after them the game's own chart c34-voices: an active verb, a real passive and a
  * deponent, one under the other in the present, the perfect and the infinitive, each beside its English, and the three
- * forms of a deponent whose form and meaning agree.
+ * forms of a deponent whose form and meaning agree. (2.38) One hundred and thirty-three: chapter 35's five of the dative
+ * over the accusative: eleven special verbs on two charts (serviō, imperō), the adjectives fidēlis, cārus and iūcundus,
+ * five compounds (antepōnō, subrīdeō) and the pronouns ego, tū and is. And after them the game's own chart c35-eleven:
+ * the eleven special verbs, each beside what it says word for word (crēdō: “give trust to”).
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
  *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam; (2.34) c31-cum; (2.35) c32-dummodo;
- *   (2.36) c33-if; (2.37) c34-voices); ids: the others.
+ *   (2.36) c33-if; (2.37) c34-voices; (2.38) c35-eleven); ids: the
+ *   others.
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
  *   c19-perfect-passive, (2.26) of c23-participles-1 and c23-participles-2, (2.27) of c24-periphrastic and (2.28)
@@ -122,7 +126,8 @@
  *   faciēbat, faciet or fēcerit); (2.37) of chapter 34's seventeen the imperfect subjunctive is hortāre|r, hortārē|ris,
  *   as chapter 29's, and the semi-deponents' perfect system ausus |sum, as chapter 19's; the cells of two words, the
  *   infinitives and the participles have no second forms; the perfect charts' columns are glossed without "I" and the
- *   heads of c34-ablative have a comma (ūtor, liber: the verb and the noun of its two cells).
+ *   heads of c34-ablative have a comma (ūtor, liber: the verb and the noun of its two cells); (2.38) so have those of
+ *   chapter 35's (serviō, patria), and c35-pronouns has eīs alone, as chapter 11's own copy.
  *   { id, ch, kind: "verb" | "noun" |
  *   "pronoun" | (2.29) "adjective", title, sub,
  *   note, vocOn?, blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s,
@@ -159,7 +164,7 @@
  *   question (agam, I am doing; ēgerim, I did; āctūrus sim, I will do); (2.34) c31-cum: the two words cum;
  *   c31-fero-perfect and c31-fero-perfect-passive: the three forms of "I", as chapter 12's and 19's; ferō's other
  *   eight: the verb's own entry; (2.37) chapter 34's eighteen: the entries of their verbs with three parts, and
- *   c34-hortor-perfect the three forms of "I", as chapter 19's.
+ *   c34-hortor-perfect the three forms of "I", as chapter 19's; (2.38) chapter 35's six: each word with its English.
  *   Every other chart joins the entries and meanings of its first block's columns.
  * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
  *   eight, whose titles differ in one word; chapter 21's three, c22-ablatives and chapter 23's three; (2.27)
@@ -172,7 +177,8 @@
  *   mood and the form of "I" ("Passive: feror", "Subjunctive: feram, ferrem"); (2.35) chapter 32's ten, the three
  *   verbs' by tense and the form of "I" ("Future: volam"); (2.36) chapter 33's four, Row's three by their condition
  *   ("Sī id facit"); (2.37) chapter 34's eighteen, by tense or mood and the form of "I" ("Future: sequar"), and
- *   c34-voices ("Deponent or passive?"); every other chart's button has its title.
+ *   c34-voices ("Deponent or passive?"); (2.38) chapter 35's six, by a word of the chart ("Dative with serviō") and
+ *   c35-eleven ("The eleven verbs"); every other chart's button has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -230,6 +236,8 @@
  *   (2.37) So are those of chapter 34's eighteen: how the word list tells a deponent from a real passive, the order that
  *   looks like an active infinitive (hortāre!), the forms to keep apart (sequeris, sequēris and sequere; sequitur,
  *   sequētur and sequātur), the gerundive that is passive after all, and the five verbs with an ablative.
+ *   (2.38) So are those of chapter 35's six: the dative of a special verb that English makes a plain object (obeys the
+ *   king), the compounds that have an object too, “me” for mihi and for mē, and the “to” inside each of the eleven.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -361,7 +369,12 @@ window.CD_ROW_CHARTS = {
   "c34-participles-2",
   "c34-loquor-morior",
   "c34-semi-deponents",
-  "c34-ablative"
+  "c34-ablative",
+  "c35-special-1",
+  "c35-special-2",
+  "c35-adjectives",
+  "c35-compounds",
+  "c35-pronouns"
  ],
  "own": [
   "c22-ablatives",
@@ -371,7 +384,8 @@ window.CD_ROW_CHARTS = {
   "c31-cum",
   "c32-dummodo",
   "c33-if",
-  "c34-voices"
+  "c34-voices",
+  "c35-eleven"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -509,7 +523,13 @@ window.CD_ROW_CHARTS = {
   "c34-loquor-morior": "<i>loquor</i> and <i>morior</i>: participles and infinitives",
   "c34-semi-deponents": "<i>audeō</i>, <i>gaudeō</i>, <i>fīdō</i>: the semi-deponents",
   "c34-ablative": "Five deponents and their ablative",
-  "c34-voices": "Deponent or real passive?"
+  "c34-voices": "Deponent or real passive?",
+  "c35-special-1": "Six special verbs and their dative",
+  "c35-special-2": "Five more special verbs and their dative",
+  "c35-adjectives": "Adjectives with a dative",
+  "c35-compounds": "Compound verbs with a dative",
+  "c35-pronouns": "<i>ego</i>, <i>tū</i>, <i>is</i>: the dative and the accusative",
+  "c35-eleven": "The eleven special verbs, word for word"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -647,7 +667,13 @@ window.CD_ROW_CHARTS = {
   "c34-loquor-morior": "From the third part: <i>locūtus sum</i>, <i>mortuus sum</i>",
   "c34-semi-deponents": "Half and half: active forms, but two words like <i>ausus sum</i> in the perfect system",
   "c34-ablative": "The verb <i>habet</i> has an accusative, <i>librum habet</i>; these five have an ablative",
-  "c34-voices": "<i>Hortātur</i> ends like <i>laudātur</i>, but its English is active, like that of <i>laudat</i>"
+  "c34-voices": "<i>Hortātur</i> ends like <i>laudātur</i>, but its English is active, like that of <i>laudat</i>",
+  "c35-special-1": "The verb <i>videt</i> has an accusative, <i>rēgem videt</i>; these six have a dative",
+  "c35-special-2": "The verb <i>videt</i> has an accusative, <i>puerōs videt</i>; these five have a dative",
+  "c35-adjectives": "The dative answers “to whom?”: dear to, loyal to, pleasant to",
+  "c35-compounds": "The prefix asks “before what?” or “upon whom?”, and a dative answers",
+  "c35-pronouns": "English has “me” both times: <i>mihi crēdit</i>, but <i>mē amat</i>",
+  "c35-eleven": "Hear the “to” or the “for” inside the verb, and the dative makes sense"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -785,7 +811,13 @@ window.CD_ROW_CHARTS = {
   "c34-loquor-morior": "<i>Locūtus</i>, having spoken; <i>locūtūrus</i>, about to speak. <i>Mortuus</i> is “dead”; <i>moritūrus</i>, about to die, has an <b>i</b> and is not built on <i>mortuus</i>.",
   "c34-semi-deponents": "The meaning is active all the time: <i>audeō</i>, I dare; <i>ausus sum</i>, I dared; <i>ausī erant</i>, they had dared. <i>Gaudēbat</i>, was rejoicing; <i>gāvīsus est</i>, rejoiced.",
   "c34-ablative": "<i>Librō ūtitur</i>, uses a book; <i>vītā fruitur</i>, enjoys life; <i>officiō fungitur</i>, does a duty; <i>urbe potītur</i>, gets possession of a city; <i>cibō vēscitur</i>, eats food.",
-  "c34-voices": "The word list decides. <i>Laudō</i> has active parts, so <i>laudātur</i> is a real passive; <i>hortor, hortārī, hortātus sum</i> has none, so its English is active."
+  "c34-voices": "The word list decides. <i>Laudō</i> has active parts, so <i>laudātur</i> is a real passive; <i>hortor, hortārī, hortātus sum</i> has none, so its English is active.",
+  "c35-special-1": "<i>Patriae servit</i>, serves the country; <i>rēgī pāret</i>, obeys the king; <i>senātuī placet</i>, pleases the senate; <i>cīvī parcit</i>, spares a citizen; <i>virō nūbit</i>, marries the man.",
+  "c35-special-2": "<i>Mīlitibus imperat</i>, commands the soldiers; <i>fēminīs persuādet</i>, persuades the women; <i>puerīs ignōscit</i>, forgives the boys; <i>litterīs studet</i>, studies literature.",
+  "c35-adjectives": "<i>Mātrī cāra</i>, dear to her mother; <i>puellīs iūcundus</i>, pleasant to the girls. English does not always say “to”: <i>mātrī similis</i>, like her mother; <i>puellae īrātus</i>, angry at the girl.",
+  "c35-compounds": "<i>Antepōnō</i> and <i>praepōnō</i> have an object too, the thing put first: <i>pācem pecūniae antepōnit</i>, puts peace before money. <i>Fīliae subrīdet</i>, smiles upon the daughter.",
+  "c35-pronouns": "<i>Eī</i> is for all three genders: <i>eī pārent</i>, they obey him, they obey her. The accusatives are <i>eum</i>, <i>eam</i>, <i>id</i>, in the plural <i>eōs</i>, <i>eās</i>, <i>ea</i>.",
+  "c35-eleven": "<i>Rēgī pārent</i>, they are obedient to the king: they obey the king. But <i>amō</i>, <i>videō</i>, <i>iuvō</i>, <i>iubeō</i> and most other verbs keep their accusative."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -871,7 +903,13 @@ window.CD_ROW_CHARTS = {
   "c34-loquor-morior": "<i>loquor, loquī, locūtus sum</i>, say, speak, tell; <i>morior, morī, mortuus sum</i>, die",
   "c34-semi-deponents": "<i>audeō, audēre, ausus sum</i>, dare; <i>gaudeō, gaudēre, gāvīsus sum</i>, be glad, rejoice; <i>fīdō, fīdere, fīsus sum</i>, trust",
   "c34-ablative": "<i>ūtor</i>, use; <i>fruor</i>, enjoy; <i>fungor</i>, perform; <i>potior</i>, get possession of; <i>vēscor</i>, eat",
-  "c34-voices": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>hortor, hortārī, hortātus sum</i>, encourage, urge"
+  "c34-voices": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>hortor, hortārī, hortātus sum</i>, encourage, urge",
+  "c35-special-1": "<i>serviō</i>, serve; <i>noceō</i>, harm; <i>pāreō</i>, obey; <i>placeō</i>, please; <i>parcō</i>, spare; <i>nūbō</i>, marry (of a bride)",
+  "c35-special-2": "<i>imperō</i>, command; <i>persuādeō</i>, persuade; <i>ignōscō</i>, forgive; <i>studeō</i>, study; <i>crēdō</i>, believe",
+  "c35-adjectives": "<i>fidēlis</i>, faithful, loyal; <i>cārus</i>, dear; <i>iūcundus</i>, pleasant",
+  "c35-compounds": "<i>antepōnō</i>, <i>praepōnō</i>, put before, prefer; <i>invideō</i>, envy; <i>praestō</i>, excel; <i>subrīdeō</i>, smile upon",
+  "c35-pronouns": "<i>ego</i>, I; <i>nōs</i>, we; <i>tū</i>, you (sg.); <i>vōs</i>, you (pl.); <i>is, ea, id</i>, he, she, it",
+  "c35-eleven": "In a word list: <i>crēdō</i> with a dative, believe, trust; <i>pāreō</i> with a dative, obey"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -957,7 +995,13 @@ window.CD_ROW_CHARTS = {
   "c34-loquor-morior": "<i>loquor</i> and <i>morior</i>",
   "c34-semi-deponents": "Semi-deponents",
   "c34-ablative": "Ablative with <i>ūtor</i>",
-  "c34-voices": "Deponent or passive?"
+  "c34-voices": "Deponent or passive?",
+  "c35-special-1": "Dative with <i>serviō</i>",
+  "c35-special-2": "Dative with <i>imperō</i>",
+  "c35-adjectives": "Dative with <i>cārus</i>",
+  "c35-compounds": "Dative with <i>antepōnō</i>",
+  "c35-pronouns": "<i>mihi</i> and <i>mē</i>",
+  "c35-eleven": "The eleven verbs"
  },
  "charts": [
   {
@@ -26848,6 +26892,932 @@ window.CD_ROW_CHARTS = {
    ],
    "vocOn": false,
    "note": "The word list decides. Laudō has active parts, so laudātur is a real passive; hortor, hortārī, hortātus sum has none, so its English is active."
+  },
+  {
+   "id": "c35-special-1",
+   "ch": 35,
+   "kind": "noun",
+   "title": "Special verbs: the dative",
+   "sub": "These verbs take the dative where English has a direct object",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "serviō",
+       "entry": "serviō, patria",
+       "gloss": "serve, be a slave to"
+      },
+      {
+       "w": "noceō",
+       "entry": "noceō, amīcus",
+       "gloss": "harm, do harm to"
+      },
+      {
+       "w": "pāreō",
+       "entry": "pāreō, rēx",
+       "gloss": "obey, be obedient to"
+      }
+     ],
+     "rows": [
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular, after the verb",
+       "cells": [
+        {
+        "f": "patriae",
+        "src": "pattern",
+        "s": "patri",
+        "e": "ae"
+        },
+        {
+        "f": "amīcō",
+        "src": "pattern",
+        "s": "amīc",
+        "e": "ō"
+        },
+        {
+        "f": "rēgī",
+        "src": "ref",
+        "s": "rēg",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular, after videt",
+       "cells": [
+        {
+        "f": "patriam",
+        "src": "pattern",
+        "s": "patri",
+        "e": "am"
+        },
+        {
+        "f": "amīcum",
+        "src": "pattern",
+        "s": "amīc",
+        "e": "um"
+        },
+        {
+        "f": "rēgem",
+        "src": "ref",
+        "s": "rēg",
+        "e": "em"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "placeō",
+       "entry": "placeō, senātus",
+       "gloss": "please, be pleasing to"
+      },
+      {
+       "w": "parcō",
+       "entry": "parcō, cīvis",
+       "gloss": "spare, be lenient to"
+      },
+      {
+       "w": "nūbō",
+       "entry": "nūbō, vir",
+       "gloss": "(of a bride) marry"
+      }
+     ],
+     "rows": [
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular, after the verb",
+       "cells": [
+        {
+        "f": "senātuī",
+        "src": "pattern",
+        "s": "senāt",
+        "e": "uī"
+        },
+        {
+        "f": "cīvī",
+        "src": "ref",
+        "s": "cīv",
+        "e": "ī"
+        },
+        {
+        "f": "virō",
+        "src": "pattern",
+        "s": "vir",
+        "e": "ō"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular, after videt",
+       "cells": [
+        {
+        "f": "senātum",
+        "src": "pattern",
+        "s": "senāt",
+        "e": "um"
+        },
+        {
+        "f": "cīvem",
+        "src": "ref",
+        "s": "cīv",
+        "e": "em"
+        },
+        {
+        "f": "virum",
+        "src": "pattern",
+        "s": "vir",
+        "e": "um"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "crēde mihi, believe me; ignōsce nōbīs, forgive us; Iūlia Pompeiō nūpsit, Julia married Pompey. But iubeō and iuvō take the accusative: iubet eōs, he orders them (compare imperat eīs, he gives orders to them)."
+  },
+  {
+   "id": "c35-special-2",
+   "ch": 35,
+   "kind": "noun",
+   "title": "More special verbs: the dative plural",
+   "sub": "Command, persuade, forgive, be eager for, believe: a dative in Latin",
+   "blocks": [
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "imperō",
+       "entry": "imperō, mīles",
+       "gloss": "command, give orders to"
+      },
+      {
+       "w": "persuādeō",
+       "entry": "persuādeō, fēmina",
+       "gloss": "persuade"
+      },
+      {
+       "w": "ignōscō",
+       "entry": "ignōscō, puer",
+       "gloss": "forgive, pardon"
+      }
+     ],
+     "rows": [
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural, after the verb",
+       "cells": [
+        {
+        "f": "mīlitibus",
+        "src": "pattern",
+        "s": "mīlit",
+        "e": "ibus"
+        },
+        {
+        "f": "fēminīs",
+        "src": "pattern",
+        "s": "fēmin",
+        "e": "īs"
+        },
+        {
+        "f": "puerīs",
+        "src": "ref",
+        "s": "puer",
+        "e": "īs"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural, after videt",
+       "cells": [
+        {
+        "f": "mīlitēs",
+        "src": "pattern",
+        "s": "mīlit",
+        "e": "ēs"
+        },
+        {
+        "f": "fēminās",
+        "src": "pattern",
+        "s": "fēmin",
+        "e": "ās"
+        },
+        {
+        "f": "puerōs",
+        "src": "ref",
+        "s": "puer",
+        "e": "ōs"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "studeō",
+       "entry": "studeō, litterae",
+       "gloss": "be eager for, study"
+      },
+      {
+       "w": "crēdō",
+       "entry": "crēdō, verbum",
+       "gloss": "believe, trust"
+      }
+     ],
+     "rows": [
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural, after the verb",
+       "cells": [
+        {
+        "f": "litterīs",
+        "src": "pattern",
+        "s": "litter",
+        "e": "īs"
+        },
+        {
+        "f": "verbīs",
+        "src": "pattern",
+        "s": "verb",
+        "e": "īs"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural, after videt",
+       "cells": [
+        {
+        "f": "litterās",
+        "src": "pattern",
+        "s": "litter",
+        "e": "ās"
+        },
+        {
+        "f": "verba",
+        "src": "pattern",
+        "s": "verb",
+        "e": "a"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "studet linguae Latīnae, he is eager for (studies) Latin; persuāsit hostibus, he persuaded the enemy; imperāvit servīs, he gave orders to the slaves."
+  },
+  {
+   "id": "c35-adjectives",
+   "ch": 35,
+   "kind": "noun",
+   "title": "fidēlis, cārus, iūcundus: the dative",
+   "sub": "Adjectives of friendly, dear, faithful, pleasing, like, equal, useful take the dative",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "fidēlis",
+       "entry": "fidēlis, dominus",
+       "gloss": "faithful, loyal (to)"
+      },
+      {
+       "w": "cārus",
+       "entry": "cārus, māter",
+       "gloss": "dear (to)"
+      },
+      {
+       "w": "iūcundus",
+       "entry": "iūcundus, puella",
+       "gloss": "pleasing, pleasant (to)"
+      }
+     ],
+     "rows": [
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular, after the adjective",
+       "cells": [
+        {
+        "f": "dominō",
+        "src": "pattern",
+        "s": "domin",
+        "e": "ō"
+        },
+        {
+        "f": "mātrī",
+        "src": "pattern",
+        "s": "mātr",
+        "e": "ī"
+        },
+        {
+        "f": "puellae",
+        "src": "pattern",
+        "s": "puell",
+        "e": "ae"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular, after videt",
+       "cells": [
+        {
+        "f": "dominum",
+        "src": "pattern",
+        "s": "domin",
+        "e": "um"
+        },
+        {
+        "f": "mātrem",
+        "src": "pattern",
+        "s": "mātr",
+        "e": "em"
+        },
+        {
+        "f": "puellam",
+        "src": "pattern",
+        "s": "puell",
+        "e": "am"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "fidēlis",
+       "entry": "fidēlis, dominus",
+       "gloss": "faithful, loyal (to)"
+      },
+      {
+       "w": "cārus",
+       "entry": "cārus, māter",
+       "gloss": "dear (to)"
+      },
+      {
+       "w": "iūcundus",
+       "entry": "iūcundus, puella",
+       "gloss": "pleasing, pleasant (to)"
+      }
+     ],
+     "rows": [
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural, after the adjective",
+       "cells": [
+        {
+        "f": "dominīs",
+        "src": "pattern",
+        "s": "domin",
+        "e": "īs"
+        },
+        {
+        "f": "mātribus",
+        "src": "pattern",
+        "s": "mātr",
+        "e": "ibus"
+        },
+        {
+        "f": "puellīs",
+        "src": "pattern",
+        "s": "puell",
+        "e": "īs"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural, after videt",
+       "cells": [
+        {
+        "f": "dominōs",
+        "src": "pattern",
+        "s": "domin",
+        "e": "ōs"
+        },
+        {
+        "f": "mātrēs",
+        "src": "pattern",
+        "s": "mātr",
+        "e": "ēs"
+        },
+        {
+        "f": "puellās",
+        "src": "pattern",
+        "s": "puell",
+        "e": "ās"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "similis patrī, like his father; amīcus rēgī, friendly to the king; pār frātrī, equal to his brother; ūtilis cīvibus, useful to the citizens; inimīcus, unfriendly; dissimilis, unlike."
+  },
+  {
+   "id": "c35-compounds",
+   "ch": 35,
+   "kind": "noun",
+   "title": "Compound verbs: the dative",
+   "sub": "ante, prae, in, sub and other prefixes: many such verbs take a dative",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "antepōnō",
+       "entry": "antepōnō, pecūnia",
+       "gloss": "put before, prefer"
+      },
+      {
+       "w": "praepōnō",
+       "entry": "praepōnō, vīta",
+       "gloss": "put before, prefer"
+      },
+      {
+       "w": "invideō",
+       "entry": "invideō, vīcīnus",
+       "gloss": "envy, be jealous of"
+      }
+     ],
+     "rows": [
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular, after the compound",
+       "cells": [
+        {
+        "f": "pecūniae",
+        "src": "pattern",
+        "s": "pecūni",
+        "e": "ae"
+        },
+        {
+        "f": "vītae",
+        "src": "pattern",
+        "s": "vīt",
+        "e": "ae"
+        },
+        {
+        "f": "vīcīnō",
+        "src": "pattern",
+        "s": "vīcīn",
+        "e": "ō"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular, after videt",
+       "cells": [
+        {
+        "f": "pecūniam",
+        "src": "pattern",
+        "s": "pecūni",
+        "e": "am"
+        },
+        {
+        "f": "vītam",
+        "src": "pattern",
+        "s": "vīt",
+        "e": "am"
+        },
+        {
+        "f": "vīcīnum",
+        "src": "pattern",
+        "s": "vīcīn",
+        "e": "um"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "praestō",
+       "entry": "praestō, frāter",
+       "gloss": "excel, surpass"
+      },
+      {
+       "w": "subrīdeō",
+       "entry": "subrīdeō, fīlia",
+       "gloss": "smile (down) upon"
+      }
+     ],
+     "rows": [
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular, after the compound",
+       "cells": [
+        {
+        "f": "frātrī",
+        "src": "pattern",
+        "s": "frātr",
+        "e": "ī"
+        },
+        {
+        "f": "fīliae",
+        "src": "pattern",
+        "s": "fīli",
+        "e": "ae"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular, after videt",
+       "cells": [
+        {
+        "f": "frātrem",
+        "src": "pattern",
+        "s": "frātr",
+        "e": "em"
+        },
+        {
+        "f": "fīliam",
+        "src": "pattern",
+        "s": "fīli",
+        "e": "am"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Some compounds of ad, ante, con, in, inter, ob, post, prae, prō, sub, super. A transitive compound takes both: virtūtem dīvitiīs antepōnit, he puts virtue before riches. praestat omnibus, he excels everyone."
+  },
+  {
+   "id": "c35-pronouns",
+   "ch": 35,
+   "kind": "pronoun",
+   "title": "ego, tū, is: the dative after special verbs",
+   "sub": "Believe me, forgive us, obey him: the pronoun is a dative",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "ego",
+       "entry": "ego, meī",
+       "gloss": "I"
+      },
+      {
+       "w": "tū",
+       "entry": "tū, tuī",
+       "gloss": "you (sg.)"
+      },
+      {
+       "w": "is",
+       "entry": "is, ea, id",
+       "gloss": "he, she, it"
+      }
+     ],
+     "rows": [
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative singular",
+       "cells": [
+        {
+        "f": "mihi",
+        "src": "ref",
+        "s": "",
+        "e": "mihi"
+        },
+        {
+        "f": "tibi",
+        "src": "ref",
+        "s": "",
+        "e": "tibi"
+        },
+        {
+        "f": "eī",
+        "src": "ref",
+        "s": "",
+        "e": "eī"
+        }
+       ]
+      },
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular",
+       "cells": [
+        {
+        "f": "mē",
+        "src": "ref",
+        "s": "",
+        "e": "mē"
+        },
+        {
+        "f": "tē",
+        "src": "ref",
+        "s": "",
+        "e": "tē"
+        },
+        {
+        "f": "eum",
+        "src": "ref",
+        "s": "",
+        "e": "eum"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "nōs",
+       "entry": "nōs, nostrum",
+       "gloss": "we"
+      },
+      {
+       "w": "vōs",
+       "entry": "vōs, vestrum",
+       "gloss": "you (pl.)"
+      },
+      {
+       "w": "is",
+       "entry": "is, ea, id",
+       "gloss": "they"
+      }
+     ],
+     "rows": [
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative plural",
+       "cells": [
+        {
+        "f": "nōbīs",
+        "src": "ref",
+        "s": "",
+        "e": "nōbīs"
+        },
+        {
+        "f": "vōbīs",
+        "src": "ref",
+        "s": "",
+        "e": "vōbīs"
+        },
+        {
+        "f": "eīs",
+        "src": "ref",
+        "s": "",
+        "e": "eīs"
+        }
+       ]
+      },
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural",
+       "cells": [
+        {
+        "f": "nōs",
+        "src": "ref",
+        "s": "",
+        "e": "nōs"
+        },
+        {
+        "f": "vōs",
+        "src": "ref",
+        "s": "",
+        "e": "vōs"
+        },
+        {
+        "f": "eōs",
+        "src": "ref",
+        "s": "",
+        "e": "eōs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The dative of a pronoun with a special verb: placet illī, it pleases him; huic parcit, he spares this man. The accusative is the object of most verbs: videt illum."
+  },
+  {
+   "id": "c35-eleven",
+   "ch": 35,
+   "kind": "noun",
+   "title": "The eleven special verbs, word for word",
+   "sub": "Hear the “to” or the “for” inside the verb, and the dative makes sense",
+   "blocks": [
+    {
+     "label": "Give … to",
+     "cols": [
+      {
+       "w": "Verb",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "believe",
+       "label": "believe: “give trust to”",
+       "name": "give trust to: believe",
+       "cells": [
+        {
+        "f": "crēdō",
+        "src": "own",
+        "s": "crēd",
+        "e": "ō"
+        }
+       ]
+      },
+      {
+       "k": "forgive",
+       "label": "forgive: “grant pardon to”",
+       "name": "grant pardon to: forgive",
+       "cells": [
+        {
+        "f": "ignōscō",
+        "src": "own",
+        "s": "ignōsc",
+        "e": "ō"
+        }
+       ]
+      },
+      {
+       "k": "command",
+       "label": "command: “give orders to”",
+       "name": "give orders to: command",
+       "cells": [
+        {
+        "f": "imperō",
+        "src": "own",
+        "s": "imper",
+        "e": "ō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Do … to or for",
+     "cols": [
+      {
+       "w": "Verb",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "harm",
+       "label": "harm: “do harm to”",
+       "name": "do harm to: harm",
+       "cells": [
+        {
+        "f": "noceō",
+        "src": "own",
+        "s": "noc",
+        "e": "eō"
+        }
+       ]
+      },
+      {
+       "k": "persuade",
+       "label": "persuade: “make sweet to”",
+       "name": "make sweet to: persuade",
+       "cells": [
+        {
+        "f": "persuādeō",
+        "src": "own",
+        "s": "persuād",
+        "e": "eō"
+        }
+       ]
+      },
+      {
+       "k": "marry",
+       "label": "marry: “put on a veil for”",
+       "name": "put on a veil for: marry",
+       "cells": [
+        {
+        "f": "nūbō",
+        "src": "own",
+        "s": "nūb",
+        "e": "ō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Be … to or for",
+     "cols": [
+      {
+       "w": "Verb",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "spare",
+       "label": "spare: “be lenient to”",
+       "name": "be lenient to: spare",
+       "cells": [
+        {
+        "f": "parcō",
+        "src": "own",
+        "s": "parc",
+        "e": "ō"
+        }
+       ]
+      },
+      {
+       "k": "obey",
+       "label": "obey: “be obedient to”",
+       "name": "be obedient to: obey",
+       "cells": [
+        {
+        "f": "pāreō",
+        "src": "own",
+        "s": "pār",
+        "e": "eō"
+        }
+       ]
+      },
+      {
+       "k": "please",
+       "label": "please: “be pleasing to”",
+       "name": "be pleasing to: please",
+       "cells": [
+        {
+        "f": "placeō",
+        "src": "own",
+        "s": "plac",
+        "e": "eō"
+        }
+       ]
+      },
+      {
+       "k": "serve",
+       "label": "serve: “be a slave to”",
+       "name": "be a slave to: serve",
+       "cells": [
+        {
+        "f": "serviō",
+        "src": "own",
+        "s": "serv",
+        "e": "iō"
+        }
+       ]
+      },
+      {
+       "k": "study",
+       "label": "study: “be eager for”",
+       "name": "be eager for: study",
+       "cells": [
+        {
+        "f": "studeō",
+        "src": "own",
+        "s": "stud",
+        "e": "eō"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "Rēgī pārent, they are obedient to the king: they obey the king. But amō, videō, iuvō, iubeō and most other verbs keep their accusative."
   }
  ]
 };
