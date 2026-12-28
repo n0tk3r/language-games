@@ -4560,7 +4560,7 @@
   function fitChartCard(start) {
     var box = B && B.chart ? B.chart.querySelector(".rc-tables") : null;
     if (!box) { return; }
-    if (start) { box.style.removeProperty("--rc-fs"); box.classList.remove("close"); }
+    if (start) { box.style.removeProperty("--rc-fs"); box.classList.remove("close"); box.classList.remove("closer"); }
     if (!box.clientWidth) { return; }
     var ts = box.querySelectorAll("table"), i = 0, cur = parseFloat(box.style.getPropertyValue("--rc-fs")) || 0;
     function wide() {
@@ -4570,11 +4570,17 @@
       }
       return false;
     }
-    if (wide()) { box.classList.add("close"); }
-    while (wide() && i < RC_SIZES.length) {
-      var sz = RC_SIZES[i++];
-      if (!cur || sz < cur) { box.style.setProperty("--rc-fs", sz + "px"); }
+    function narrow() {
+      for (i = 0; wide() && i < RC_SIZES.length; i++) {
+        if (!cur || RC_SIZES[i] < cur) { box.style.setProperty("--rc-fs", RC_SIZES[i] + "px"); }
+      }
     }
+    if (wide()) { box.classList.add("close"); }
+    narrow();
+    /* (2.36) smaller forms do not narrow a column whose heading is wider than they are (Condition and Conclusion over
+       chapter 33's kinds of "if", 2 px too wide on the smallest phone): then the headings close up, and the forms are
+       fitted again from their whole size */
+    if (wide()) { box.classList.add("closer"); box.style.removeProperty("--rc-fs"); cur = 0; narrow(); }
   }
   function briefFit(start) {
     if (!B || !B.view) { return; }
@@ -4604,6 +4610,19 @@
       if (cls === "bf-lean3" && box.querySelectorAll("table").length !== 1) { return; }
       v.classList.add(cls);
       if (pageOver() >= over) { v.classList.remove(cls); }
+    }
+    /* (2.36) and last the forms of the chart on the card step down in size, where even that much is still under the bar:
+       chapter 33's seven kinds of "if" (two tables) on a phone of 360x560 or 375x553 (14 and 13.5 px there). The smallest
+       phone has them at 13 px already, for the width's sake (fitChartCard); the Notebook has the chart in full size. */
+    function chartType() {
+      var box = B.chart ? B.chart.querySelector(".rc-tables") : null, cur, i, over;
+      if (!box || pageOver() <= 0) { return; }
+      cur = parseFloat(box.style.getPropertyValue("--rc-fs")) || 99;
+      for (i = 0; i < RC_SIZES.length; i++) {
+        over = pageOver();
+        if (over <= 0) { break; }
+        if (RC_SIZES[i] < cur) { box.style.setProperty("--rc-fs", RC_SIZES[i] + "px"); if (start) { applyReserve(true); } }
+      }
     }
     if (!B.cards) {
       /* A briefing without cards looks as it always did. Only where its recap would still run under the
@@ -4639,6 +4658,7 @@
     }
     step(BF_STEPS[3]);
     BF_LEAN.forEach(function (c) { leanStep(c); });
+    chartType();
     applyReserve();
     if (start) { lessonSceneFit(); }
   }

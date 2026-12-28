@@ -3,7 +3,7 @@
  * Data only: this file sets window.CD_VERBS and has no other effect. Do not edit it by hand: it is written by a
  * build script from the vocabulary file of the build (wheelock-vocabulary-by-chapter.json) and a short list of
  * overrides, each with its reason (the short a of dō, the irregular and defective verbs, the semi-deponents,
- * the short imperatives, the split of (re)maneō and (cog)nōscō, the glosses of chapters 1 to 32, the verbs
+ * the short imperatives, the split of (re)maneō and (cog)nōscō, the glosses of chapters 1 to 33, the verbs
  * never drilled). The forms are not stored here: js/verbdrill.js makes them from the principal parts, and its
  * tests hold them against the charts of the reference (section 7) and a reviewed list of every form a ready
  * chapter may ask.
@@ -11,8 +11,8 @@
  * Shape: { source, persons, verbs: [ { id, chapter, grade, entry, headword, parts, conj, voice, meaning, gloss,
  *   glossReviewed, en: { v, s?, ing?, past?, pp? }, note?, special?, forms?, idioms?, splitFrom? } ] }
  * conj: 1, 2, 3, 3-io, 4, irregular, defective. voice: active, deponent, semi-deponent, passive.
- * gloss: the English verb the drill's prompts use (reviewed by hand for chapters 1 to 32; by rule after that).
- * en.past, en.pp: the English past and past participle (chapters 1 to 32; ōdī's none), for the perfect tenses.
+ * gloss: the English verb the drill's prompts use (reviewed by hand for chapters 1 to 33; by rule after that).
+ * en.past, en.pp: the English past and past participle (chapters 1 to 33; ōdī's none), for the perfect tenses.
  * en.s, en.ing: every verb but coepī (“began”), which has no present: its English lines are given by hand.
  * forms: single cells that the rule does not give (dō: dās, dā). special: points the drill must know (perf:has: the
  * perfect's English is “has ___” alone, as the plain past fits the imperfect too; passive:no: from chapter 18 the
@@ -189,8 +189,8 @@ window.CD_VERBS = {
 {"id":"ch32-praebeo","chapter":32,"grade":9,"entry":"praebeō, praebēre, praebuī, praebitum","headword":"praebeō","parts":["praebeō","praebēre","praebuī","praebitum"],"conj":"2","voice":"active","meaning":"offer, provide","gloss":"provide","glossReviewed":true,"en":{"v":"provide","s":"provides","ing":"providing","past":"provided","pp":"provided"},"special":["passive:no"]},
 {"id":"ch32-promitto","chapter":32,"grade":9,"entry":"prōmittō, prōmittere, prōmīsī, prōmissum","headword":"prōmittō","parts":["prōmittō","prōmittere","prōmīsī","prōmissum"],"conj":"3","voice":"active","meaning":"send forth; promise","gloss":"promise","glossReviewed":true,"en":{"v":"promise","s":"promises","ing":"promising","past":"promised","pp":"promised"},"special":["passive:no"]},
 {"id":"ch32-volo","chapter":32,"grade":9,"entry":"volō, velle, voluī","headword":"volō","parts":["volō","velle","voluī"],"conj":"3","voice":"active","meaning":"wish, want, be willing, will","gloss":"want","glossReviewed":true,"en":{"v":"want","s":"wants","ing":"wanting","past":"wanted","pp":"wanted"},"special":["no-ing","imp:no","own-present","passive:no","no-4th"]},
-{"id":"ch33-recuso","chapter":33,"grade":9,"entry":"recūsō, recūsāre, recūsāvī, recūsātum","headword":"recūsō","parts":["recūsō","recūsāre","recūsāvī","recūsātum"],"conj":"1","voice":"active","meaning":"refuse","gloss":"refuse","glossReviewed":false,"en":{"v":"refuse","s":"refuses","ing":"refusing"}},
-{"id":"ch33-trado","chapter":33,"grade":9,"entry":"trādō, trādere, trādidī, trāditum","headword":"trādō","parts":["trādō","trādere","trādidī","trāditum"],"conj":"3","voice":"active","meaning":"give over, surrender; hand down, transmit, teach","gloss":"give over","glossReviewed":false,"en":{"v":"give over","s":"gives over","ing":"giving over"}},
+{"id":"ch33-recuso","chapter":33,"grade":9,"entry":"recūsō, recūsāre, recūsāvī, recūsātum","headword":"recūsō","parts":["recūsō","recūsāre","recūsāvī","recūsātum"],"conj":"1","voice":"active","meaning":"refuse","gloss":"refuse","glossReviewed":true,"en":{"v":"refuse","s":"refuses","ing":"refusing","past":"refused","pp":"refused"}},
+{"id":"ch33-trado","chapter":33,"grade":9,"entry":"trādō, trādere, trādidī, trāditum","headword":"trādō","parts":["trādō","trādere","trādidī","trāditum"],"conj":"3","voice":"active","meaning":"give over, surrender; hand down, transmit, teach","gloss":"hand over","glossReviewed":true,"en":{"v":"hand over","s":"hands over","ing":"handing over","past":"handed over","pp":"handed over"}},
 {"id":"ch34-arbitror","chapter":34,"grade":9,"entry":"arbitror, arbitrārī, arbitrātus sum","headword":"arbitror","parts":["arbitror","arbitrārī","arbitrātus sum"],"conj":"1","voice":"deponent","meaning":"judge, think","gloss":"judge","glossReviewed":false,"en":{"v":"judge","s":"judges","ing":"judging"}},
 {"id":"ch34-conor","chapter":34,"grade":9,"entry":"cōnor, cōnārī, cōnātus sum","headword":"cōnor","parts":["cōnor","cōnārī","cōnātus sum"],"conj":"1","voice":"deponent","meaning":"try, attempt","gloss":"try","glossReviewed":false,"en":{"v":"try","s":"tries","ing":"trying"}},
 {"id":"ch34-cresco","chapter":34,"grade":9,"entry":"crēscō, crēscere, crēvī, crētum","headword":"crēscō","parts":["crēscō","crēscere","crēvī","crētum"],"conj":"3","voice":"active","meaning":"increase","gloss":"increase","glossReviewed":false,"en":{"v":"increase","s":"increases","ing":"increasing"}},

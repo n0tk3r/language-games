@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of one hundred and eight charts of the game Row the Endings, and six charts of its own
+ * Case Detective: its own copy of one hundred and eleven charts of the game Row the Endings, and seven charts of its own
  * (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
@@ -77,10 +77,13 @@
  * nōlō and mālō side by side (present, imperfect, future; the first and the third person of the perfect system; the
  * present and the imperfect subjunctive; the infinitives, the participles, nōlī and nōlīte). And the game's own chart
  * c32-dummodo: “so long as” and “so long as … not” beside a present or a future and beside a past verb, each row's cell
- * a short Latin example with the subjunctive in bold.
+ * a short Latin example with the subjunctive in bold. (2.36) One hundred and eleven: chapter 33's three, the six
+ * conditions as rows of two verbs (faciō and sum, dīcō and errō, legō and discō). And the game's own chart c33-if: the
+ * English sign of each kind (does … will, should … would), the mixed one too, with maneō in both halves.
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
- *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam; (2.34) c31-cum; (2.35) c32-dummodo); ids: the others.
+ *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam; (2.34) c31-cum; (2.35) c32-dummodo;
+ *   (2.36) c33-if); ids: the others.
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
  *   c19-perfect-passive, (2.26) of c23-participles-1 and c23-participles-2, (2.27) of c24-periphrastic and (2.28)
@@ -106,7 +109,9 @@
  *   (their blocks say "Subjunctive active" and "Subjunctive passive"); (2.35) of chapter 32's nine, the regular
  *   adverbs are cut as the chapter teaches them (fort|iter, fort|ius, fort|issimē, celer|rimē, facil|limē), the
  *   imperfect subjunctive is velle|m, vellē|s and the pluperfect voluisse|m, the participles have no second forms, and
- *   the three verbs' columns are glossed in the chapter's words. { id, ch, kind: "verb" | "noun" |
+ *   the three verbs' columns are glossed in the chapter's words; (2.36) of chapter 33's three every form is cut as the
+ *   older charts cut its like (fac|it, fēc|it, fac|iat, facere|t, fēcisse|t), and the second forms stay (fēcit or
+ *   faciēbat, faciet or fēcerit). { id, ch, kind: "verb" | "noun" |
  *   "pronoun" | (2.29) "adjective", title, sub,
  *   note, vocOn?, blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s,
  *   e, src, given?, alts? } ] } ] } ] }; (2.12) the game draws a "pronoun" chart as a "noun" chart (only "verb"
@@ -152,7 +157,8 @@
  *   (2.33) chapter 30's nine: the four active ones by tense and verbs ("Perfect: laudō, moneō"), "Passive: laudō",
  *   "sum", "possum", "Primary sequence" and "Historical sequence"; (2.34) chapter 31's eleven, ferō's by voice or
  *   mood and the form of "I" ("Passive: feror", "Subjunctive: feram, ferrem"); (2.35) chapter 32's ten, the three
- *   verbs' by tense and the form of "I" ("Future: volam"); every other chart's button has its title.
+ *   verbs' by tense and the form of "I" ("Future: volam"); (2.36) chapter 33's four, Row's three by their condition
+ *   ("Sī id facit"); every other chart's button has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -205,6 +211,8 @@
  *   (2.35) So are those of chapter 32's ten: an adverb's ending against its adjective's, magis against plūs, the odd
  *   forms of volō, the letter that tells volunt from volent and volēs from velīs, the plain past as a perfect
  *   (voluī, I wanted) against the imperfect (volēbam, I used to want), and the clause of dummodo.
+ *   (2.36) So are those of chapter 33's four: the names protasis and apodosis, the future that English hides after “if”,
+ *   the imperfect subjunctive that is about now, and the book's names of the kinds.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -316,7 +324,10 @@ window.CD_ROW_CHARTS = {
   "c32-volo-perfect",
   "c32-volo-subj",
   "c32-volo-impf-subj",
-  "c32-volo-infinitives"
+  "c32-volo-infinitives",
+  "c33-conditions-1",
+  "c33-conditions-2",
+  "c33-conditions-3"
  ],
  "own": [
   "c22-ablatives",
@@ -324,7 +335,8 @@ window.CD_ROW_CHARTS = {
   "c25-statement",
   "c26-quam",
   "c31-cum",
-  "c32-dummodo"
+  "c32-dummodo",
+  "c33-if"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -440,7 +452,11 @@ window.CD_ROW_CHARTS = {
   "c32-volo-subj": "<i>volō</i>, <i>nōlō</i>, <i>mālō</i>: the present subjunctive",
   "c32-volo-impf-subj": "<i>volō</i>, <i>nōlō</i>, <i>mālō</i>: the imperfect subjunctive",
   "c32-volo-infinitives": "<i>volō</i>, <i>nōlō</i>, <i>mālō</i>: infinitives, participles, orders",
-  "c32-dummodo": "The clause of <i>dummodo</i>"
+  "c32-dummodo": "The clause of <i>dummodo</i>",
+  "c33-conditions-1": "Conditions: <i>sī id facit</i>",
+  "c33-conditions-2": "Conditions: <i>sī hoc dīcit</i>",
+  "c33-conditions-3": "Conditions: <i>sī hoc legis</i>",
+  "c33-if": "The kinds of “if”"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -556,7 +572,11 @@ window.CD_ROW_CHARTS = {
   "c32-volo-subj": "The vowel of <i>sim</i>, <i>sīs</i>, <i>sit</i>: <b>-im</b>, <b>-īs</b>, <b>-it</b>",
   "c32-volo-impf-subj": "The infinitive and an ending: <i>velle</i>, <i>nōlle</i>, <i>mālle</i>",
   "c32-volo-infinitives": "<i>Nōlī</i> and <i>nōlīte</i> with an infinitive say “don’t”",
-  "c32-dummodo": "One condition, “so long as”: its verb is a subjunctive"
+  "c32-dummodo": "One condition, “so long as”: its verb is a subjunctive",
+  "c33-conditions-1": "The protasis has <i>sī</i>, the apodosis says what follows",
+  "c33-conditions-2": "With <i>nisi</i>, if … not, unless, the verbs are the same",
+  "c33-conditions-3": "Both halves are about you (sg.): <b>-s</b>, in the perfect <b>-istī</b>",
+  "c33-if": "The mood and the tense of the two verbs name the kind"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -672,7 +692,11 @@ window.CD_ROW_CHARTS = {
   "c32-volo-subj": "<i>Volō</i> has <b>e</b> here: <i>velim</i>. One mark apart: <i>nōlīte</i> is an order, <i>nōlītis</i> a subjunctive. <i>Dummodo velīs</i>, so long as you (sg.) are willing.",
   "c32-volo-impf-subj": "As in every verb: <i>agere</i>, <i>agerem</i>; <i>velle</i>, <i>vellem</i>. The last <b>e</b> is long before <b>-s</b>, <b>-mus</b>, <b>-tis</b>. <i>Rogāvī quid vellent</i>, I asked what they wanted.",
   "c32-volo-infinitives": "<i>Nōlī timēre</i>, don’t be afraid, is said to one, <i>nōlīte timēre</i> to more than one. <i>Volō</i> and <i>mālō</i> have no order here, and none of the three has a passive.",
-  "c32-dummodo": "The main verb sets the tense: a present or a future takes the present subjunctive, a past verb the imperfect. “Not” is <i>nē</i>. The book’s name for such a clause is <b>proviso</b>."
+  "c32-dummodo": "The main verb sets the tense: a present or a future takes the present subjunctive, a past verb the imperfect. “Not” is <i>nē</i>. The book’s name for such a clause is <b>proviso</b>.",
+  "c33-conditions-1": "<i>Sī id facit, sapiēns est</i>: if someone does this, that person is wise. A fact of the past may be an imperfect, and after <i>sī</i> a future perfect may stand for the future.",
+  "c33-conditions-2": "<i>Sī hoc dīcet, errābit</i>: will say, will be wrong. English hides the first “will”: if someone says this. <i>Sī hoc dīcat, erret</i>: should say, would be wrong.",
+  "c33-conditions-3": "The imperfect subjunctive sounds past, but it is about now: were reading, would learn. The pluperfect is about the past: had read, would have learned.",
+  "c33-if": "The book’s names, from the top: <b>simple fact</b>, present and past; <b>future more vivid</b>; <b>future less vivid</b>; <b>contrary to fact</b>, present and past; <b>mixed</b>."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -736,7 +760,11 @@ window.CD_ROW_CHARTS = {
   "c32-volo-subj": "<i>volō, velle, voluī</i>, want, wish; <i>nōlō, nōlle, nōluī</i>, not want, be unwilling; <i>mālō, mālle, māluī</i>, prefer",
   "c32-volo-impf-subj": "<i>volō, velle, voluī</i>, want, wish; <i>nōlō, nōlle, nōluī</i>, not want, be unwilling; <i>mālō, mālle, māluī</i>, prefer",
   "c32-volo-infinitives": "<i>volō, velle, voluī</i>, want, wish; <i>nōlō, nōlle, nōluī</i>, not want, be unwilling; <i>mālō, mālle, māluī</i>, prefer",
-  "c32-dummodo": "<i>dummodo</i> (+ subj.), provided that, so long as"
+  "c32-dummodo": "<i>dummodo</i> (+ subj.), provided that, so long as",
+  "c33-conditions-1": "<i>faciō, facere, fēcī, factum</i>, make, do; <i>sum, esse, fuī</i>, be",
+  "c33-conditions-2": "<i>dīcō, dīcere, dīxī, dictum</i>, say, tell; <i>errō, errāre, errāvī</i>, make a mistake",
+  "c33-conditions-3": "<i>legō, legere, lēgī, lēctum</i>, read; <i>discō, discere, didicī</i>, learn",
+  "c33-if": "<i>sī</i>, if; <i>nisi</i>, if … not, unless; <i>sī quis</i>, if anyone; <i>nē quis</i>, so that no one"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -800,7 +828,11 @@ window.CD_ROW_CHARTS = {
   "c32-volo-subj": "Subjunctive: <i>velim</i>",
   "c32-volo-impf-subj": "Subjunctive: <i>vellem</i>",
   "c32-volo-infinitives": "Infinitives, <i>nōlī</i>",
-  "c32-dummodo": "The clause of <i>dummodo</i>"
+  "c32-dummodo": "The clause of <i>dummodo</i>",
+  "c33-conditions-1": "<i>Sī id facit</i>",
+  "c33-conditions-2": "<i>Sī hoc dīcit</i>",
+  "c33-conditions-3": "<i>Sī hoc legis</i>",
+  "c33-if": "The kinds of “if”"
  },
  "charts": [
   {
@@ -22817,6 +22849,634 @@ window.CD_ROW_CHARTS = {
    ],
    "vocOn": false,
    "note": "The book’s name for such a clause is proviso. Its not is nē."
+  },
+  {
+   "id": "c33-conditions-1",
+   "ch": 33,
+   "kind": "verb",
+   "title": "sī id facit, prūdēns est: the six conditions",
+   "sub": "Protasis: the sī clause; apodosis: the conclusion",
+   "blocks": [
+    {
+     "label": "Conditions",
+     "cols": [
+      {
+       "w": "protasis",
+       "entry": "sī id facit",
+       "gloss": "if he does this"
+      },
+      {
+       "w": "apodosis",
+       "entry": "prūdēns est",
+       "gloss": "he is wise"
+      }
+     ],
+     "rows": [
+      {
+       "k": "sp",
+       "label": "Simple, pres.",
+       "name": "simple fact, present",
+       "cells": [
+        {
+        "f": "facit",
+        "src": "pattern",
+        "s": "fac",
+        "e": "it"
+        },
+        {
+        "f": "est",
+        "src": "pattern",
+        "s": "",
+        "e": "est"
+        }
+       ]
+      },
+      {
+       "k": "spa",
+       "label": "Simple, past",
+       "name": "simple fact, past",
+       "cells": [
+        {
+        "f": "fēcit",
+        "src": "pattern",
+        "s": "fēc",
+        "e": "it",
+        "alts": [
+        "faciēbat"
+        ]
+        },
+        {
+        "f": "fuit",
+        "src": "pattern",
+        "s": "fu",
+        "e": "it",
+        "alts": [
+        "erat"
+        ]
+        }
+       ]
+      },
+      {
+       "k": "fmv",
+       "label": "Fut. more vivid",
+       "name": "future more vivid",
+       "cells": [
+        {
+        "f": "faciet",
+        "src": "pattern",
+        "s": "fac",
+        "e": "iet",
+        "alts": [
+        "fēcerit"
+        ]
+        },
+        {
+        "f": "erit",
+        "src": "pattern",
+        "s": "er",
+        "e": "it"
+        }
+       ]
+      },
+      {
+       "k": "flv",
+       "label": "Fut. less vivid",
+       "name": "future less vivid",
+       "cells": [
+        {
+        "f": "faciat",
+        "src": "pattern",
+        "s": "fac",
+        "e": "iat"
+        },
+        {
+        "f": "sit",
+        "src": "pattern",
+        "s": "",
+        "e": "sit"
+        }
+       ]
+      },
+      {
+       "k": "ctp",
+       "label": "Contrary, pres.",
+       "name": "contrary to fact, present",
+       "cells": [
+        {
+        "f": "faceret",
+        "src": "pattern",
+        "s": "facere",
+        "e": "t"
+        },
+        {
+        "f": "esset",
+        "src": "pattern",
+        "s": "esse",
+        "e": "t"
+        }
+       ]
+      },
+      {
+       "k": "ctpa",
+       "label": "Contrary, past",
+       "name": "contrary to fact, past",
+       "cells": [
+        {
+        "f": "fēcisset",
+        "src": "pattern",
+        "s": "fēcisse",
+        "e": "t"
+        },
+        {
+        "f": "fuisset",
+        "src": "pattern",
+        "s": "fuisse",
+        "e": "t"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Indicative: what is, was or will be (sī id faciet, prūdēns erit). Subjunctive: sī id faciat, prūdēns sit, if he should do this, he would be wise."
+  },
+  {
+   "id": "c33-conditions-2",
+   "ch": 33,
+   "kind": "verb",
+   "title": "sī hoc dīcit, errat: the six conditions",
+   "sub": "If he says this, he is mistaken",
+   "blocks": [
+    {
+     "label": "Conditions",
+     "cols": [
+      {
+       "w": "protasis",
+       "entry": "sī hoc dīcit",
+       "gloss": "if he says this"
+      },
+      {
+       "w": "apodosis",
+       "entry": "errat",
+       "gloss": "he is mistaken"
+      }
+     ],
+     "rows": [
+      {
+       "k": "sp",
+       "label": "Simple, pres.",
+       "name": "simple fact, present",
+       "cells": [
+        {
+        "f": "dīcit",
+        "src": "pattern",
+        "s": "dīc",
+        "e": "it"
+        },
+        {
+        "f": "errat",
+        "src": "pattern",
+        "s": "err",
+        "e": "at"
+        }
+       ]
+      },
+      {
+       "k": "spa",
+       "label": "Simple, past",
+       "name": "simple fact, past",
+       "cells": [
+        {
+        "f": "dīxit",
+        "src": "pattern",
+        "s": "dīx",
+        "e": "it",
+        "alts": [
+        "dīcēbat"
+        ]
+        },
+        {
+        "f": "errāvit",
+        "src": "pattern",
+        "s": "errāv",
+        "e": "it",
+        "alts": [
+        "errābat"
+        ]
+        }
+       ]
+      },
+      {
+       "k": "fmv",
+       "label": "Fut. more vivid",
+       "name": "future more vivid",
+       "cells": [
+        {
+        "f": "dīcet",
+        "src": "pattern",
+        "s": "dīc",
+        "e": "et",
+        "alts": [
+        "dīxerit"
+        ]
+        },
+        {
+        "f": "errābit",
+        "src": "pattern",
+        "s": "errā",
+        "e": "bit"
+        }
+       ]
+      },
+      {
+       "k": "flv",
+       "label": "Fut. less vivid",
+       "name": "future less vivid",
+       "cells": [
+        {
+        "f": "dīcat",
+        "src": "pattern",
+        "s": "dīc",
+        "e": "at"
+        },
+        {
+        "f": "erret",
+        "src": "pattern",
+        "s": "err",
+        "e": "et"
+        }
+       ]
+      },
+      {
+       "k": "ctp",
+       "label": "Contrary, pres.",
+       "name": "contrary to fact, present",
+       "cells": [
+        {
+        "f": "dīceret",
+        "src": "pattern",
+        "s": "dīcere",
+        "e": "t"
+        },
+        {
+        "f": "errāret",
+        "src": "pattern",
+        "s": "errāre",
+        "e": "t"
+        }
+       ]
+      },
+      {
+       "k": "ctpa",
+       "label": "Contrary, past",
+       "name": "contrary to fact, past",
+       "cells": [
+        {
+        "f": "dīxisset",
+        "src": "pattern",
+        "s": "dīxisse",
+        "e": "t"
+        },
+        {
+        "f": "errāvisset",
+        "src": "pattern",
+        "s": "errāvisse",
+        "e": "t"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "sī hoc dīcet, errābit: if he says this, he will be mistaken (English: a present; Latin: the future). nisi, if ... not, unless."
+  },
+  {
+   "id": "c33-conditions-3",
+   "ch": 33,
+   "kind": "verb",
+   "title": "sī hoc legis, discis: the six conditions",
+   "sub": "If you read this, you learn: the 2nd person",
+   "blocks": [
+    {
+     "label": "Conditions",
+     "cols": [
+      {
+       "w": "protasis",
+       "entry": "sī hoc legis",
+       "gloss": "if you read this"
+      },
+      {
+       "w": "apodosis",
+       "entry": "discis",
+       "gloss": "you learn"
+      }
+     ],
+     "rows": [
+      {
+       "k": "sp",
+       "label": "Simple, pres.",
+       "name": "simple fact, present",
+       "cells": [
+        {
+        "f": "legis",
+        "src": "pattern",
+        "s": "leg",
+        "e": "is"
+        },
+        {
+        "f": "discis",
+        "src": "pattern",
+        "s": "disc",
+        "e": "is"
+        }
+       ]
+      },
+      {
+       "k": "spa",
+       "label": "Simple, past",
+       "name": "simple fact, past",
+       "cells": [
+        {
+        "f": "lēgistī",
+        "src": "pattern",
+        "s": "lēg",
+        "e": "istī",
+        "alts": [
+        "legēbās"
+        ]
+        },
+        {
+        "f": "didicistī",
+        "src": "pattern",
+        "s": "didic",
+        "e": "istī",
+        "alts": [
+        "discēbās"
+        ]
+        }
+       ]
+      },
+      {
+       "k": "fmv",
+       "label": "Fut. more vivid",
+       "name": "future more vivid",
+       "cells": [
+        {
+        "f": "legēs",
+        "src": "pattern",
+        "s": "leg",
+        "e": "ēs",
+        "alts": [
+        "lēgeris"
+        ]
+        },
+        {
+        "f": "discēs",
+        "src": "pattern",
+        "s": "disc",
+        "e": "ēs"
+        }
+       ]
+      },
+      {
+       "k": "flv",
+       "label": "Fut. less vivid",
+       "name": "future less vivid",
+       "cells": [
+        {
+        "f": "legās",
+        "src": "pattern",
+        "s": "leg",
+        "e": "ās"
+        },
+        {
+        "f": "discās",
+        "src": "pattern",
+        "s": "disc",
+        "e": "ās"
+        }
+       ]
+      },
+      {
+       "k": "ctp",
+       "label": "Contrary, pres.",
+       "name": "contrary to fact, present",
+       "cells": [
+        {
+        "f": "legerēs",
+        "src": "pattern",
+        "s": "legerē",
+        "e": "s"
+        },
+        {
+        "f": "discerēs",
+        "src": "pattern",
+        "s": "discerē",
+        "e": "s"
+        }
+       ]
+      },
+      {
+       "k": "ctpa",
+       "label": "Contrary, past",
+       "name": "contrary to fact, past",
+       "cells": [
+        {
+        "f": "lēgissēs",
+        "src": "pattern",
+        "s": "lēgissē",
+        "e": "s"
+        },
+        {
+        "f": "didicissēs",
+        "src": "pattern",
+        "s": "didicissē",
+        "e": "s"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Contrary to fact: the imperfect subjunctive is now (sī hoc legerēs, discerēs: if you were reading this, you would learn), the pluperfect is past."
+  },
+  {
+   "id": "c33-if",
+   "ch": 33,
+   "kind": "noun",
+   "title": "The kinds of “if”",
+   "sub": "The mood and the tense of the two verbs name the kind",
+   "blocks": [
+    {
+     "label": "Indicative: a fact",
+     "cols": [
+      {
+       "w": "Condition",
+       "entry": "",
+       "gloss": ""
+      },
+      {
+       "w": "Conclusion",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "now",
+       "label": "does … does",
+       "name": "simple fact, present: if you (sg.) stay, I stay",
+       "cells": [
+        {
+        "f": "sī manēs",
+        "src": "own",
+        "s": "sī man",
+        "e": "ēs"
+        },
+        {
+        "f": "maneō",
+        "src": "own",
+        "s": "man",
+        "e": "eō"
+        }
+       ]
+      },
+      {
+       "k": "then",
+       "label": "did … did",
+       "name": "simple fact, past: if you (sg.) stayed, I stayed",
+       "cells": [
+        {
+        "f": "sī mānsistī",
+        "src": "own",
+        "s": "sī māns",
+        "e": "istī"
+        },
+        {
+        "f": "mānsī",
+        "src": "own",
+        "s": "māns",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "later",
+       "label": "does … will",
+       "name": "future more vivid: if you (sg.) stay, I will stay",
+       "cells": [
+        {
+        "f": "sī manēbis",
+        "src": "own",
+        "s": "sī manē",
+        "e": "bis"
+        },
+        {
+        "f": "manēbō",
+        "src": "own",
+        "s": "manē",
+        "e": "bō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Subjunctive: a picture",
+     "cols": [
+      {
+       "w": "Condition",
+       "entry": "",
+       "gloss": ""
+      },
+      {
+       "w": "Conclusion",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "should",
+       "label": "should … would",
+       "name": "future less vivid: if you (sg.) should stay, I would stay",
+       "cells": [
+        {
+        "f": "sī maneās",
+        "src": "own",
+        "s": "sī man",
+        "e": "eās"
+        },
+        {
+        "f": "maneam",
+        "src": "own",
+        "s": "man",
+        "e": "eam"
+        }
+       ]
+      },
+      {
+       "k": "were",
+       "label": "were … would",
+       "name": "contrary to fact, present: if you (sg.) were staying, I would stay",
+       "cells": [
+        {
+        "f": "sī manērēs",
+        "src": "own",
+        "s": "sī manērē",
+        "e": "s"
+        },
+        {
+        "f": "manērem",
+        "src": "own",
+        "s": "manēre",
+        "e": "m"
+        }
+       ]
+      },
+      {
+       "k": "had",
+       "label": "had … would have",
+       "name": "contrary to fact, past: if you (sg.) had stayed, I would have stayed",
+       "cells": [
+        {
+        "f": "sī mānsissēs",
+        "src": "own",
+        "s": "sī mānsissē",
+        "e": "s"
+        },
+        {
+        "f": "mānsissem",
+        "src": "own",
+        "s": "mānsisse",
+        "e": "m"
+        }
+       ]
+      },
+      {
+       "k": "mixed",
+       "label": "had … would now",
+       "name": "mixed: if you (sg.) had stayed, I would stay now",
+       "cells": [
+        {
+        "f": "sī mānsissēs",
+        "src": "own",
+        "s": "sī mānsissē",
+        "e": "s"
+        },
+        {
+        "f": "manērem",
+        "src": "own",
+        "s": "manēre",
+        "e": "m"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "The book’s names, from the top: simple fact, present and past; future more vivid; future less vivid; contrary to fact, present and past; mixed."
   }
  ]
 };

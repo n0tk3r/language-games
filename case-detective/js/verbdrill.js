@@ -366,7 +366,9 @@
   /* (2.35) 32: none of its six verbs takes it, each with passive:no in the table. volō, nōlō and mālō have no passive,
      pateō is “be open”, and “you are provided” (praebeō) and “you are promised” (prōmittō) read as something given or
      promised to you, as offerō's “you are offered” */
-  var PASS_TO = 32;
+  /* (2.36) 33: both of its verbs take it, recūsō (recūsor, “I am refused”) and trādō (trādor, “I am handed over”): a
+     person is refused, and a person is handed over. A round's passive questions leave new verbs out, as before */
+  var PASS_TO = 33;
   /* (2.24) the chapter from which a file may ask the passive of a verb, by its conjugation: nothing of the third, the
      fourth or the -iō verbs before chapter 21 */
   var PASS_FROM_OF = { "1": PASS_FROM, "2": PASS_FROM, "3": 21, "4": 21, "3-io": 21 };
@@ -591,7 +593,12 @@
        missum (its own verb with prō- in front: the slip to teach), āmissum and prōnūntiātum (prō-). No list of an
        earlier verb names them, so the cards of chapters 19 to 31 stay. Every list names older verbs alone, as chapter
        31's */
-    "ch32-praebeo": ["ch03-habeo", "ch20-prohibeo", "ch01-debeo"], "ch32-promitto": ["ch11-mitto", "ch12-amitto", "ch20-pronuntio"] };
+    "ch32-praebeo": ["ch03-habeo", "ch20-prohibeo", "ch01-debeo"], "ch32-promitto": ["ch11-mitto", "ch12-amitto", "ch20-pronuntio"],
+    /* (2.36) chapter 33's two: recūsātum beside recitātum (rec- and -ātum: the slip to teach), receptum (rec-) and
+       mūtātum (a long ū before -ātum's t); trāditum beside datum (trādō is dō with trāns- in front, and its a is an i
+       here: the slip to teach), crēditum and conditum (the same -ditum). No list of an earlier verb names them, so the
+       cards of chapters 19 to 32 stay. Every list names older verbs alone, as chapter 32's */
+    "ch33-recuso": ["ch17-recito", "ch24-recipio", "ch14-muto"], "ch33-trado": ["ch01-do", "ch25-credo", "ch29-condo"] };
   /* (2.22) the verb's own forms that may fill the cards where it has two look-alikes only, in this order: none is in the
      prompt (the first three parts), none ends in -um */
   var FOURTH_OWN = ["pres.2p", "perf.3s", "fut.1s"];
@@ -742,13 +749,19 @@
        older verbs of these pairs have two look-alikes already, so their third parts keep their cards. Each group counts
        only from chapter 32, where its first verb is in the pool, so the cards of chapters 1 to 31 stay */
     ["ch32-volo", "ch32-nolo", "ch32-malo"], ["ch32-pateo", "ch25-patefacio"], ["ch32-pateo", "ch28-taceo"],
-    ["ch32-praebeo", "ch03-habeo"], ["ch32-praebeo", "ch20-prohibeo"], ["ch32-promitto", "ch11-mitto"], ["ch32-promitto", "ch12-amitto"]];
+    ["ch32-praebeo", "ch03-habeo"], ["ch32-praebeo", "ch20-prohibeo"], ["ch32-promitto", "ch11-mitto"], ["ch32-promitto", "ch12-amitto"],
+    /* (2.36) the look-alikes of chapter 33's trādō, two pairs: trādidī beside dedī (dō with trāns- in front: its e is an
+       i here) and crēdidī (crēdō, made of dō as well). recūsō has none: its third part is the family's -āvī. Each pair
+       counts only from chapter 33, where trādō is in the pool, so the cards of chapters 1 to 32 stay */
+    ["ch33-trado", "ch01-do"], ["ch33-trado", "ch25-credo"]];
   /* (2.17) verbs that never stand on the cards of one question: appellō names, vocō calls (the plan of chapter 14, T15).
      appellō is in no pool before chapter 14, so the cards of chapters 1 to 13 stay as they were. (2.20) Nor cupiō and
      dēsīderō, whose entries both say “desire, long for” (the plan of chapter 17, T16); both are of chapter 17 */
   /* (2.35) Nor three pairs of chapter 32, each with an older verb whose entry has the same English word: volō and cupiō
      (“wish”), mālō and praepōnō (“prefer”), praebeō and offerō (“offer”) */
-  var APART = [["ch14-appello", "ch01-voco"], ["ch17-cupio", "ch17-desidero"], ["ch32-volo", "ch17-cupio"], ["ch32-malo", "ch26-praepono"], ["ch32-praebeo", "ch31-offero"]];
+  var APART = [["ch14-appello", "ch01-voco"], ["ch17-cupio", "ch17-desidero"], ["ch32-volo", "ch17-cupio"], ["ch32-malo", "ch26-praepono"], ["ch32-praebeo", "ch31-offero"],
+    /* (2.36) nor trādō and doceō, whose entries both say “teach” */
+    ["ch33-trado", "ch08-doceo"]];
   /* (2.17) a third part that doubles a syllable, set beside an earlier one in its note (thirdNote): cucurrī as cecidī */
   /* (2.24) and tetigī (tangō) as cecidī */
   /* (2.27) and pepulī (pellō) as cecidī */
@@ -792,7 +805,10 @@
     "ch31-adfero": "ch31-fero", "ch31-confero": "ch31-fero", "ch31-offero": "ch31-fero", "ch31-refero": "ch31-fero", "ch31-invideo": "ch01-video",
     /* (2.35) and four for chapter 32: voluī as monuī (its -uī), nōluī and māluī as voluī, prōmīsī is mīsī with prō- in
        front. patuī and praebuī are the second conjugation's own rule */
-    "ch32-volo": "ch01-moneo", "ch32-nolo": "ch32-volo", "ch32-malo": "ch32-volo", "ch32-promitto": "ch11-mitto" };
+    "ch32-volo": "ch01-moneo", "ch32-nolo": "ch32-volo", "ch32-malo": "ch32-volo", "ch32-promitto": "ch11-mitto",
+    /* (2.36) and one for chapter 33: trādidī as dedī (trādō is dō with trāns- in front), in the words of crēdidī's note.
+       recūsāvī is the first conjugation's own rule */
+    "ch33-trado": "ch01-do" };
   function apart(v, w) { return APART.some(function (g) { return (g[0] === v.id && g[1] === w.id) || (g[1] === v.id && g[0] === w.id); }); }
   var PERSON = { "1s": "1st person singular", "2s": "2nd person singular", "3s": "3rd person singular", "1p": "1st person plural", "2p": "2nd person plural", "3p": "3rd person plural" };
   var PSHORT = { "1s": "1st sg.", "2s": "2nd sg.", "3s": "3rd sg.", "1p": "1st pl.", "2p": "2nd pl.", "3p": "3rd pl." };
@@ -856,7 +872,10 @@
      passive of none, the participles, the infinitives and the fourth parts of two (praebeō, prōmittō), held against
      their golden lists. The chapter's adverbs, the orders nōlī and nōlīte and the participles volēns and nōlēns are its
      case files' and the Notebook's */
-  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32];
+  /* (2.36) and 33, its two verbs (recūsō, trādō) in the six tenses and the four of the subjunctive, their passive, the
+     participles, the infinitives and the fourth parts, held against their golden lists. The chapter's conditions are its
+     case files' and the Notebook's */
+  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33];
   var LAST = READY[READY.length - 1];
   /* the chapters with an "Every verb" file in this release (chapters 2 and 3 add no verb grammar; (2.9) chapter 7 has
      one for its new verb audeō, chapter 8 for the 3rd conjugation; (2.13) chapter 9 has none: it teaches no verb;
@@ -874,7 +893,8 @@
   /* (2.33) and chapter 30 one for its eight new verbs */
   /* (2.34) and chapter 31 one for its nine new verbs */
   /* (2.35) and chapter 32 one for its six new verbs */
-  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32];
+  /* (2.36) and chapter 33 one for its two new verbs (no new form in the drill) */
+  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33];
   /* the book's model verbs: the chart question draws them twice as often ((2.9) agō, the book's model of the 3rd
      conjugation; (2.13) audiō and capiō, the book's models of the 4th conjugation and the -iō verbs) */
   var MODELS = { "ch01-laudo": 1, "ch01-moneo": 1, "ch08-ago": 1, "ch10-audio": 1, "ch10-capio": 1 };
@@ -2921,7 +2941,7 @@
       if (v.id === "ch21-relinquo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + ", with a long " + la("ī") + " and no " + la("n") + "."; }
       /* (2.28) chapter 25: crēdidī beside dedī, in the words of quaesīvī's note; patefēcī is fēcī with pate- in front
          and suscēpī is cēpī with sus- in front, in the words of accēpī's note */
-      if (v.id === "ch25-credo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; }
+      if (v.id === "ch25-credo" || v.id === "ch33-trado") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; }
       if (v.id === "ch25-patefacio" || v.id === "ch25-suscipio") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la(v.id === "ch25-patefacio" ? "pate-" : "sus-") + " in front."; }
       /* (2.27) chapter 24: accēpī, excēpī and recēpī are cēpī with ac-, ex-, re- in front, in the words of āvertī's note;
          expulī is pellō's third part with ex- in front and without its doubled sound (pepulī); quaesīvī as petīvī, in
@@ -4262,6 +4282,21 @@
         if (chart32) { chartP = "c32-volo-present"; }
         b3 = cap(numWord(size)) + " questions: " + numWord(SUBJ_ROUND) + " each on the subjunctive and the passive, " + numWord(FRESH_VERB_ONLY) + " on the new verbs. " + (chart32 ? "The charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
       }
+      /* (2.36) chapter 33: two new verbs (recūsō, trādō) and no new form in the drill (the chapter's conditions are its case
+         files' and the Notebook's). The blurb as chapter 26's. Beat 1 as chapter 20's. Beat 2 each verb's family, then what
+         the class knows already: trādō is dō with trāns-, so its third and fourth parts are crēdō's (the parts read from
+         the verb). Beat 3 what the drill's subjunctives are for now: each tense has its place after sī, with the
+         Notebook's chart of the conditions on the desk where the game's js/charts-cd.js holds it. The last beat what a
+         round holds; with two new verbs it promises both of them, as chapter 26's */
+      if (C === 33 && new13.length > 1) {
+        var rec33 = byId("ch33-recuso"), tra33 = byId("ch33-trado"), do33 = byId("ch01-do"), chart33 = hasChart("c33-if");
+        blurb = "New: " + joinWords([rec33, tra33].map(function (x) { return x.headword; }), "and") + ". " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+        b2 = cap(la(rec33.headword)) + " goes like " + la(MODEL13[rec33.conj]) + "; " + la(tra33.headword) + " goes like " + la(MODEL13[tra33.conj]) + ". " +
+          cap(la(tra33.headword)) + " is " + la(do33.headword) + " with " + la("trāns-") + ", “across”: " + la(tra33.parts[2]) + ", " + la(tra33.parts[3]) + ".";
+        bP = "Every <b>subjunctive</b> has its job after " + la("sī") + ": the present is “should”, the imperfect “were”, the pluperfect “had”. So know your forms!";
+        if (chart33) { chartP = "c33-if"; }
+        b3 = cap(numWord(size)) + " questions: " + numWord(SUBJ_ROUND) + " each on the subjunctive and the passive. Both new verbs come up each time. " + (chart33 ? "The charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
+      }
       /* (2.21) chapter 18 opens the Notebook at the chart of the present passive (beat 3 above); (2.22) so does chapter 19;
          (2.24) chapter 21 at its own */
       /* (2.26.1) chapter 23 at the participles of laudō and moneō, which its round asks of every verb */
@@ -4277,6 +4312,8 @@
       if (C >= 31 && hasChart("c31-fero-active")) { chart3 = "c31-fero-active"; }
       /* (2.35) chapter 32 at the present of volō, nōlō and mālō */
       if (C >= 32 && hasChart("c32-volo-present")) { chart3 = "c32-volo-present"; }
+      /* (2.36) chapter 33 at the kinds of conditions */
+      if (C >= 33 && hasChart("c33-if")) { chart3 = "c33-if"; }
       var row13 = function (v) { return { ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 3).join(", "), meaning: en1(v, "perf.1s") }; };
       rows12 = new13.map(row13);
       if (C >= 14) {
@@ -4360,8 +4397,8 @@
         }
         /* (2.29) chapter 26: two rows, a row a new verb, as chapter 22's rows: its third and fourth parts, its first two
            and its English */
-        /* (2.30) and chapter 27's two */
-        if ((C === 26 || C === 27) && new13.length > 1) {
+        /* (2.30) and chapter 27's two; (2.36) and chapter 33's two */
+        if ((C === 26 || C === 27 || C === 33) && new13.length > 1) {
           rows12 = new13.map(function (v) { return { ending: v.parts[2] + ", " + v.parts[3], k: "verb", number: "parts 3 and 4", example: v.parts.slice(0, 2).join(", "), meaning: v.en.v }; });
         }
         /* (2.31) chapter 28: four rows, the verbs whose parts are not their family's rule, each as chapter 25's rows:

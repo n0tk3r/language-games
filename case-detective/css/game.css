@@ -1579,6 +1579,8 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
    their headings lose their spacing and the pronouns under the persons may wrap, so that the three columns fit at
    320 px; no text of the Notebook goes under 12.5 px */
 .rc-tables.close .rc-t thead th { letter-spacing: 0; font-size: 12.5px; }
+/* (2.36) a lesson's chart whose headings are wider than the forms under them (fitChartCard): they close up last */
+.rc-tables.closer .rc-t thead th { padding-left: 1px; padding-right: 1px; }
 .rc-tables.close .rc-who { font-size: 12.5px; white-space: normal; }
 .rc-tables.close .rc-t tbody th { font-size: 12.5px; }
 /* (2.13) on a phone narrower than 360 px a chart's entry line is 17 px: each of the three entries of chapter 10's

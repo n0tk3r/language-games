@@ -17,6 +17,7 @@ function low(s) { return String(s || "").toLowerCase(); }
 var FINITE = { subjunctive: 1, imperative: 1, passive: 1, present: 1, imperfect: 1, future: 1, perfect: 1, pluperfect: 1 };
 var PREPS = "ā ab abs in cum ad dē ē ex sine sub ultrā per post prō trāns prae ante inter propter contrā circum apud intrā extrā super suprā praeter".split(" ");
 var INTR = "veniō currō errō labōrō rīdeō vīvō cēnō stō gaudeō valeō fugiō nāvigō taceō surgō maneō (re)maneō remaneō discēdō cadō cēdō iaceō".split(" ");
+var DEP = /^(arbitror|cōnor|ēgredior|experior|fateor|fruor|fungor|hortor|loquor|mīror|mōlior|morior|nāscor|patior|potior|proficīscor|rūsticor|sequor|ūtor|vēscor)$/;
 var OPEN = "utrum ut nē sī nisi dum quoniam quod quia postquam ubi quandō cūr quārē unde num utrum quot quamquam etsi cum quōmodo dummodo antequam priusquam dōnec".split(" ");
 function key(words) { return arr(words).map(function (w) { return low(w.w); }).join(" ").replace(/[.,!?;:“”‘’"]/g, ""); }
 function links(words) {
@@ -185,11 +186,13 @@ function links(words) {
   }
   /* a describing word that is a participle (its headword is a verb) */
   function ptc(q) {
-    return q >= 0 && q < n && R(q) !== "verb" && hd[q] >= 0 && (/participle/.test(f[q]) || /(ō|or)$/.test(lem[q]) && !/(or)$/.test(lem[q]) ||
-      /^(sequor|morior|hortor|loquor|patior|ūtor|proficīscor|cōnor|arbitror|nāscor|ēgredior|experior|fateor|mīror)$/.test(lem[q]));
+    return q >= 0 && q < n && R(q) !== "verb" && (hd[q] >= 0 || R(q) === "nom" && DEP.test(lem[q])) && (/participle/.test(f[q]) || /(ō|or)$/.test(lem[q]) && !/(or)$/.test(lem[q]) ||
+      DEP.test(lem[q]));
   }
+  /* (the perfect participle of a deponent is active too: stēllam secūtī, having followed the star) */
   function active(q) {
-    return /(ns|ntem|ntēs|ntis|ntī|nte|ntium|ntibus|ntia)$/.test(w[q]) || /(ūrus|ūra|ūrum|ūrī|ūrae|ūrō|ūram|ūrōs|ūrās|ūrīs|ūrōrum|ūrārum)$/.test(w[q]);
+    return /(ns|ntem|ntēs|ntis|ntī|nte|ntium|ntibus|ntia)$/.test(w[q]) || /(ūrus|ūra|ūrum|ūrī|ūrae|ūrō|ūram|ūrōs|ūrās|ūrīs|ūrōrum|ūrārum)$/.test(w[q]) ||
+      DEP.test(lem[q]) && !/nd(us|a|um|ī|ae|ō|am|ōs|ās|īs|ōrum|ārum)$/.test(w[q]);
   }
   function clauseVerbs(q, all) { return verbs.filter(function (v) { return seg[v] === seg[q] && (all || !inf[v]); }); }
   function nearest(list, q) { var b = -1; list.forEach(function (v) { if (b < 0 || Math.abs(v - q) < Math.abs(b - q)) { b = v; } }); return b; }
@@ -230,7 +233,7 @@ function links(words) {
   function like(q) {
     var y, b = -1;
     for (y = 0; y < n; y++) {
-      if (/^(similis|dissimilis|cārus|grātus|pār|fīnitimus|idōneus|ūtilis|dignus|plēnus|contentus)$/.test(lem[y]) && R(y) !== "verb" && seg[y] === seg[q] &&
+      if (/^(similis|dissimilis|cārus|grātus|pār|fīnitimus|idōneus|ūtilis|īrātus|dignus|plēnus|contentus)$/.test(lem[y]) && R(y) !== "verb" && seg[y] === seg[q] &&
             (b < 0 || Math.abs(y - q) < Math.abs(b - q))) {
         b = y;
       }
@@ -319,6 +322,14 @@ function links(words) {
         continue;
       }
     }
+    /* the word that asks for this case stands in its tag (goes with cārus) */
+    var gw = pre < 0 ? /^goes with (.+)$/.exec(tag[i]) : null, gq = -1;
+    if (gw) { for (j = 0; j < n; j++) { if (j !== i && lem[j] === low(gw[1]) && (gq < 0 || Math.abs(j - i) < Math.abs(gq - i))) { gq = j; } } }
+    if (gq >= 0) { put(head(gq), i); continue; }
+    /* vae mihi, woe to me: the dative belongs to the cry */
+    if (r === "dat" && i > 0 && lem[i - 1] === "vae") { put(i - 1, i); continue; }
+    /* a preposition's words between a noun and its active participle: dē stēllīs loquentem */
+    if (pre >= 0 && i + 1 < n && ptc(i + 1) && active(i + 1) && hd[i + 1] < pre) { put(i + 1, i); continue; }
     var to = -1, qm = i - 1;
     while (qm > 0 && hd[qm] === i) { qm--; }
     /* the other side of a comparison: quam and its word */
@@ -351,6 +362,12 @@ function links(words) {
       for (j = 0; j < n; j++) { if (ptc(j) && cuts[j] === cuts[i] && hd[j] !== i) { pc = j; } }
       if (pc >= 0) { put(pc, i); continue; }
     }
+    /* an object beside a verb that takes none belongs to the active participle of the clause: Mātrem puer secūtūrus surgit */
+    if (r === "acc" && pre < 0 && v >= 0 && nf < 0 && INTR.indexOf(lem[v]) >= 0) {
+      var ap = [];
+      for (j = 0; j < n; j++) { if (ptc(j) && active(j) && hd[j] !== i && seg[j] === seg[i]) { ap.push(j); } }
+      if (ap.length === 1) { put(ap[0], i); continue; }
+    }
     /* what a participle takes: the word right before an active one (aquam petēns), the agent of a passive one */
     var pt = -1;
     for (j = i + 1; j <= i + 2 && j < n; j++) {
@@ -382,7 +399,7 @@ function links(words) {
       to = v;
     } else if (r === "acc" && pre < 0) {
       to = nf >= 0 ? accHome(i, v, nf) : v;
-      if (to === nf && nf >= 0 && lem[nf] === "sum") { for (j = 0; j < n; j++) { if (ptc(j) && active(j) && /^(acc)/.test(R(j))) { to = j; } } }
+      if (to === nf && nf >= 0 && lem[nf] === "sum") { for (j = 0; j < n; j++) { if (ptc(j) && active(j) && /^(acc)/.test(R(j)) && hd[j] !== i) { to = j; } } }     /* (its own noun is the subject of esse) */
     } else if (r === "compar") {
       to = compHome(i);
     } else {
