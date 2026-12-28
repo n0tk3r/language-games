@@ -2022,6 +2022,17 @@
      dūc-, -ēs shows the future.": monēs, scrībit are presents); an imperfect by its own letters from the vowel before
      the b ("Its -ābat", "-iēbant", dō's "-abat": scrībam ends in -bam); a present by the stem it is not made on; sum's
      and possum's future by its own vowel after er- */
+  /* (2.43.1) dēfendō, ostendō, vertō, bibō, respondeō ...: the third part's stem stands at the head of the present system's
+     forms too (dēfend-ēbat, dēfend-it), so naming the stem tells such forms apart from nothing: the letters after it do */
+  function sameStem(v, cell) {   /* all of dēfendō's forms; of alō and volō only alunt and volunt (alu-nt) */
+    var ps = perfStem(v); if (ps === null || irr(v) || isGo(v) || (isVelle(v) && cell !== "pres.3p")) { return false; }
+    var x = f(v, cell);
+    return typeof x === "string" && x.indexOf(ps) === 0;
+  }
+  function afterStem(v, cell) {
+    var t = tenseOf(cell), x = f(v, cell), ps = perfStem(v);
+    return "n the stem " + la(ps + "-") + ", " + end(x.slice(ps.length)) + " shows the " + (t === "pres" && x === f(v, "perf." + personOf(cell)) ? "present or the perfect" : TENSE[t]) + ".";
+  }
   function tenseLetters12(v, cell, target) {
     var t = tenseOf(cell), lm = longMarks(v, cell, target), x = f(v, cell), ps = la(perfStem(v) + "-");
     if (lm) { return lm; }
@@ -2029,7 +2040,7 @@
       if (isVelle(v) && target === "pres.1p" && cell === "perf.1p") { return " It is " + ps + " and " + end("imus") + "; the present is " + la(root3(v) + "-") + " and " + end("umus") + "."; }   /* (2.35) voluimus beside volumus */
       /* (2.40) eō: iit is i- and -it, where it is ī- and -t: the ending with the stem */
       if (isGo(v) && !has(PERF_T, tenseOf(target))) { var dG = build(v, cell); return " It is the third part’s stem " + ps + " and " + end(dG.whole3) + (dG.run ? ", run together." : "."); }
-      if (!has(PERF_T, tenseOf(target))) { return " It has the third part’s stem " + ps + "."; }
+      if (!has(PERF_T, tenseOf(target)) && !sameStem(v, target)) { return " It has the third part’s stem " + ps + "."; }
       return " On the stem " + ps + ", " + end(build(v, cell).whole3) + " shows the " + TENSE[t] + ".";
     }
     if (irr(v)) {
@@ -2051,6 +2062,7 @@
       return " On the present stem " + la(st + "-") + ", " + end(x.slice(st.length)) + " shows the future.";
     }
     if (isGo(v) && t === "pres") { return " It has only " + end(PERS_END.pres[P.indexOf(personOf(cell))]) + ", the present’s ending."; }   /* (2.40) */
+    if (t === "pres" && sameStem(v, cell)) { return " O" + afterStem(v, cell); }   /* (2.43.1) */
     return " It is not made on the third part’s stem " + ps + ".";
   }
   /* the why of a form: what it is, how it is built, and its English */
@@ -2487,6 +2499,8 @@
       if (isVelle(v) && target === "pres.1p") { list.push({ say: "Here the present ends in " + end("umus") + ", the perfect in " + end("uimus") + ".", out: function (c) { return c === "perf.1p"; } }); }
       /* (2.40) eō: a clue for each card of the perfect system, with its ending: iit is i- and -it */
       else if (isGo(v)) { PERF_T.forEach(function (T) { P.forEach(function (p) { list.push({ say: "The " + TENSE[t] + " is not built on the third part’s stem " + st + " and " + end(build(v, T + "." + p).whole3) + ".", out: function (c) { return c === T + "." + p; } }); }); }); }
+      /* (2.43.1) dēfendō ...: a clue for each card of the perfect system, by the letters after the stem */
+      else if (sameStem(v, target)) { PERF_T.forEach(function (T) { P.forEach(function (p) { list.push({ say: "O" + afterStem(v, T + "." + p), out: function (c) { return c === T + "." + p; } }); }); }); }
       else if (ps !== null) { list.push({ say: "The " + TENSE[t] + " is not built on the third part’s stem " + st + ".", out: isP }); }
       return list;
     }
@@ -2501,8 +2515,14 @@
       return [{ say: pre + "The perfect has an ending of its own, not " + end(PERS_END.pres[P.indexOf(pt)]) + " alone.", out: function (c) { return c === "pres." + pt; } },
         { say: say2, out: function (c) { return isP(c) && tenseOf(c) !== t; } }];
     }
-    return near.concat([
-      { say: pre + "The " + TENSE[t] + " is built on the third part’s stem " + st + (isGo(v) ? ", with a short " + la("i") : "") + ".", out: function (c) { return !isP(c) && !(near.length && c === "pres.1p"); } },
+    /* (2.43.1) a clue for each card of the present system that begins with the same stem, by the letters after it: all of
+       dēfendō's, and alunt, volunt */
+    var all = sameStem(v, "impf.1s"), own = [], cells = all ? [] : sameStem(v, "pres.3p") ? ["pres.3p"] : [];
+    if (all) { ["impf", "fut", "pres"].forEach(function (T) { P.forEach(function (p) { cells.push(T + "." + p); }); }); }
+    cells.forEach(function (k) { own.push({ say: pre + "O" + afterStem(v, k), out: function (c) { return c === k; } }); });
+    if (all) { return own.concat([{ say: say2, out: function (c) { return isP(c) && tenseOf(c) !== t; } }]); }
+    return near.concat(own, [
+      { say: pre + "The " + TENSE[t] + " is built on the third part’s stem " + st + (isGo(v) ? ", with a short " + la("i") : "") + ".", out: function (c) { return !isP(c) && !(near.length && c === "pres.1p") && !(own.length && c === "pres.3p"); } },
       { say: say2, out: function (c) { return isP(c) && tenseOf(c) !== t; } }
     ]);
   }
