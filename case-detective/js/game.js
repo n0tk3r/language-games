@@ -6855,8 +6855,8 @@
   function wordsNow(c) { return c.act && c.act.words ? c.act.words : c.q.words; }
   function actOf(c) {
     var X = window.Acts, a = null;
-    if (!X || !X.find || !X.open || c.tr || !c.q.words) { return null; }
-    try { a = X.find(c.q.words); } catch (e) { a = null; }
+    if (!X || !X.find || !X.open || !c.q.words) { return null; }
+    try { a = X.find(c.q.words, c.q.translation); } catch (e) { a = null; }
     return a ? { s: a.s, i: a.i, ctl: null, words: null, keep: null } : null;
   }
   function actHold(c) { if (c.act && c.act.ctl) { try { c.act.ctl.hold(); } catch (e) { /* ignore */ } } }

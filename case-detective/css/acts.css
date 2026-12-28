@@ -111,3 +111,7 @@
 .ph-next .fig [stroke-width="2.1"],.ph-next .fig [stroke-width="2.4"]{stroke-dasharray:5.5 3.4}
 .ph-next .fig [fill="#1c110b"]{fill:#4d6189!important}
 
+/* the sketch of what is still to come, for the sentences that put themselves together */
+.ph-sk .fig [stroke]:not([stroke="#3a2416"]):not([stroke="none"]){stroke:#b4c1dc}
+.ph-sk .fig text{fill:#4d6189!important}
+.ph-sk .fig path[stroke="#3a2416"][stroke-width="5.4"]{stroke-dasharray:none}
