@@ -1,0 +1,113 @@
+/* Case Detective: the sentence that is acted out (js/acts/): the stage under the parchment, after the answer */
+.act { position: relative; flex: none; box-sizing: border-box; width: calc(100% - 10px); max-width: calc(var(--act-h, 200px) * 3.18); height: var(--act-h, 200px); margin: 5px auto 4px; overflow: hidden; border-radius: 13px; background: #fbf5e2; box-shadow: 0 0 0 2px #d9b46a, 0 0 0 5px #5a3316, 0 5px 12px 4px rgba(20, 10, 4, .4); }
+.act-scene { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+.stg { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100%; -webkit-user-select: none; user-select: none; }
+.act-tap { position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 13px; background: none; cursor: pointer; }
+.app .v-play.act-pill > .sheet .why-btn { margin: 0; }
+/* in the "Why?" note of a small phone */
+.act-in { width: auto; max-width: none; height: 0; padding-bottom: 43.3%; margin: 2px 3px 13px; }
+/* (beside the Inspector the note is wide: the scene on its left, all the texts on its right) */
+.why-pop.wide .act-in { grid-column: 1; grid-row: 1 / span 3; align-self: center; margin: 0; }
+.why-pop.wide .act-in ~ .wp-part, .why-pop.wide .act-in ~ .wp-note { grid-column: 2; }
+.why-pop.wide .act-in ~ .wp-part + .wp-part { margin-top: 9px; padding-left: 0; border-left: 0; }
+.why-pop.wide .wp-body.one, .why-pop.wide .wp-body.one .act-in ~ .wp-part { display: flow-root; }
+.why-pop.wide .wp-body.one .act-in { float: left; width: 48%; padding-bottom: 20.8%; margin: 0 24px 0 0; }
+/* the curtain */
+.act-cur { position: absolute; z-index: 2; top: -2%; width: 52%; height: 104%; visibility: hidden; pointer-events: none; background: repeating-linear-gradient(90deg, #7b1219 0, #b3202a 5%, #cf3b40 9%, #a51c26 14%, #7b1219 18%); box-shadow: inset 0 -14px 0 -4px #e2a93c; }
+.act-cur.l { left: 0; }
+.act-cur.r { right: 0; }
+.act.shut .act-cur { visibility: visible; }
+.act.go .act-cur { visibility: visible; transition: transform .7s cubic-bezier(.6, 0, .3, 1) .06s; }
+.act.go .act-cur.l { transform: translateX(-101%) skewX(5deg); }
+.act.go .act-cur.r { transform: translateX(101%) skewX(-5deg); }
+/* play again, pause, and the switch that changes an ending */
+.act-rail { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.act-rb { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 246, 220, .14); box-shadow: inset 0 0 0 1.5px rgba(248, 236, 208, .5); color: var(--cream); cursor: pointer; }
+.act-rb .ic { width: 22px; height: 22px; }
+.act-pp { box-sizing: border-box; width: 13px; height: 15px; border: solid currentColor; border-width: 0 4px; }
+.act-rb.off .act-pp { width: 0; margin-left: 4px; border-width: 8px 0 8px 14px; border-color: transparent transparent transparent currentColor; height: 0; }
+.act-sw { position: relative; flex: 1 1 auto; display: flex; min-width: 0; padding: 3px; border-radius: 14px; background: rgba(24, 12, 5, .55); box-shadow: inset 0 0 0 1.5px rgba(255, 220, 150, .35); }
+.act-sw button { position: relative; z-index: 1; flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 2px 6px; border: 0; border-radius: 11px; background: none; color: var(--cream); font: 700 19px/1.1 var(--f-serif); white-space: nowrap; cursor: pointer; }
+.act-sw b { font-weight: 800; color: #ffb3a6; }
+.act-sw button[aria-checked="true"] { background: linear-gradient(180deg, #fffaf0, #f4e6c1); color: var(--ink); box-shadow: 0 2px 5px rgba(10, 5, 2, .5); }
+.act-sw button[aria-checked="true"] b { color: #b3202a; }
+.act-rb:focus-visible, .act-sw button:focus-visible { outline: 3px solid #ffd24f; outline-offset: 2px; }
+.act-tap:focus-visible { outline: 3px solid #b3202a; outline-offset: -6px; box-shadow: inset 0 0 0 9px #ffd24f; }
+/* the three times of a verb stand on a line that runs from the past to the future */
+.act-sw.time::before { content: ""; position: absolute; left: 14px; right: 16px; bottom: 7px; height: 2px; background: var(--brass); opacity: .8; }
+.act-sw.time::after { content: ""; position: absolute; right: 10px; bottom: 3px; border-left: 9px solid var(--brass); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.act-sw.time button { padding-bottom: 7px; }
+.act-sw.time button::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0 2px #3a2416; }
+.act-sw.time button[aria-checked="true"]::after { background: #b3202a; }
+/* the word whose moment it is */
+.w.act-hot { background: var(--ct, #f3e3bd); box-shadow: 0 0 0 2px var(--c, currentColor); border-radius: 8px; }
+/* the note and the way on in one row, or the stage beside the note */
+.v-play.act-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; column-gap: 10px; }
+.v-play.act-row > *, .v-play.act-side > * { grid-column: 1 / -1; min-width: 0; }
+.v-play.act-row > .sheet { grid-column: 1; }
+.v-play.act-row.act-pill { grid-template-columns: auto minmax(0, 1fr); }
+.app .v-play.act-pill > .sheet { align-self: center; display: flex; align-items: center; padding: 3px 5px 3px 9px; border-width: 2px; border-radius: 30px; }
+.app .act-pill > .sheet .sh-q { display: none; }
+.app .v-play.act-pill > .sheet.has-why .sh-head { flex-wrap: nowrap; align-items: center; gap: 8px; min-height: 44px; padding: 0; }
+.app .v-play.act-pill > .sheet.has-why .sh-ttl { display: block; position: absolute; width: 1px; min-width: 0; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); }
+.app .v-play.act-pill > .sheet.has-why .sh-line > * { display: block; position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; }
+.app .v-play.act-pill > .sheet.has-why .sh-insp { display: none; }
+.app .v-play.act-pill > .sheet .sh-ic { position: static; width: 34px; height: 34px; }
+.app .v-play.act-pill > .sheet .sh-ic .ic { width: 22px; height: 22px; }
+/* (on a low screen the way on waits in the Inspector's column, as everywhere in the game) */
+@media (max-width: 639.98px), (max-width: 899.98px) and (min-height: 520.02px), (min-height: 620px) {
+  .v-play.act-row > .dock.stick { grid-column: 2; position: static; align-self: center; margin: 0; padding: 0; border-radius: 0; background: none; }
+  .v-play.act-row > .dock.stick .btn.primary { flex: 1 1 auto; min-width: 0; margin: 0; }
+}
+@media (max-width: 599.98px) {
+  .v-play.act-row { grid-template-rows: auto auto auto 1fr; }
+  .app .v-play.act-row > .sheet, .v-play.act-row > .dock.stick { align-self: end; }
+}
+@media (max-width: 374.98px) { .act-sw button { padding: 2px 3px; font-size: 17px; } .act-rail { gap: 5px; } }
+@media (min-width: 600px) {
+  .act-sw { flex: 0 1 auto; }
+  .act-sw button { padding: 2px 13px; font-size: 20px; }
+  .v-play.act-row > .dock.stick .btn.primary { min-width: 130px; }
+}
+/* laptops: play again, pause and the switch stand in the row of the note and the way on */
+@media (min-width: 900px) {
+  .v-play.act-row { grid-template-columns: max-content minmax(0, 1fr) auto; }
+  .v-play.act-row > .act-rail { grid-column: 1; }
+  .v-play.act-row > .sheet { grid-column: 2; }
+  .v-play.act-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(51%, calc(var(--act-h, 180px) * 1.95))); grid-auto-flow: row dense; align-content: start; column-gap: 12px; }
+  .v-play.act-side .act-sw { flex: 1 1 auto; }
+  .v-play.act-side .act-sw button { padding: 2px 6px; font-size: 18px; }
+  .v-play.act-side > .act { grid-column: 2; grid-row: span 3; align-self: start; }
+  .v-play.act-side > .act-rail, .v-play.act-side > .sheet { grid-column: 1; }
+  .v-play.act-row.act-pill { grid-template-columns: max-content max-content minmax(0, 1fr); }
+}
+@media (min-width: 900px) and (min-height: 620px) {
+  .v-play.act-row > .dock.stick { grid-column: 3; }
+  .v-play.act-row.act-pill { grid-template-columns: max-content max-content minmax(130px, 1fr); }
+  .v-play.act-row.act-pill > .dock.stick .btn.primary { max-width: 280px; margin-left: auto; }
+  .v-play.act-side > .dock.stick { grid-column: 1; position: static; align-self: end; margin: 0; padding: 0; border-radius: 0; background: none; }
+  .v-play.act-side > .dock.stick .btn.primary { flex: 1 1 auto; margin: 0; }
+}
+@media (min-width: 900px) and (max-width: 1199.98px) {
+  .act-sw button, .v-play.act-side .act-sw button { padding: 2px 6px; font-size: 17px; }
+  .v-play.act-row { column-gap: 8px; }
+  /* (pressing the chosen ending, or the stage, plays the scene again) */
+  .v-play.act-side .act-rail.has-sw .act-again { display: none; }
+}
+@media (min-width: 900px) and (max-width: 1199.98px) and (min-height: 620px) { .v-play.act-row.act-pill { grid-template-columns: max-content max-content minmax(104px, 1fr); } }
+/* a phone after a wrong answer: where there is no room for both, the figures stand and the Inspector leaves the note */
+.app .v-play.act-slim > .sheet.has-why .sh-insp { display: none; }
+.app .v-play.act-slim > .sheet.has-why .sh-head { min-height: 0; padding-left: 40px; }
+.app .v-play.act-slim > .sheet.has-why .sh-ic { position: absolute; left: 0; top: 2px; width: 30px; height: 30px; }
+/* the past is an old photograph */
+.ph-past { filter:sepia(.86) saturate(.72) contrast(.94) brightness(1.03); }
+/* the future: a pencil sketch, not yet colored in */
+.ph-next>:not(.fig):not(.grid){filter:grayscale(1);opacity:.17}
+.ph-next .fig [fill]:not([fill="none"]){fill:#fffdf6}
+.ph-next .fig [stroke]:not([stroke="#3a2416"]):not([stroke="none"]){stroke:#fffdf6}
+.ph-next .fig [stroke="#3a2416"]{stroke:#4d6189}
+.ph-past .ph-next .fig [stroke="#3a2416"]{stroke:#33415f}
+.ph-next .fig [stroke="#c99b3f"]{stroke:#8296bd!important}
+.ph-next .fig [stroke-width="2.1"],.ph-next .fig [stroke-width="2.4"]{stroke-dasharray:5.5 3.4}
+.ph-next .fig [fill="#1c110b"]{fill:#4d6189!important}
+
