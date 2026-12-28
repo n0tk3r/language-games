@@ -5123,11 +5123,13 @@
   /* what he says about a slip: the decoy's own line, the line about a tile not yet on the line, the order line */
   /* (2.14) Say It in Latin: the missing tile (res.words, one word) is a subject pronoun, a nominative of ego or tū
      (ego, tū, nōs, vōs) as the subject of a sentence with a verb: the verb's ending already says the person, and the
-     pronoun is there for the stress (c11-lat-4, Ego cēnō, tū scrībis). Returns the word, or null. */
+     pronoun is there for the stress (c11-lat-4, Ego cēnō, tū scrībis). (2.35) Only beside a verb of its own person: in
+     Tū melius scrībis quam ego (c32-lat-12) no verb says “I”, so ego is missed like a noun. Returns the word, or null. */
   function trStressWord(q, res) {
-    var ws = arr(res && res.words), w = ws.length === 1 && q && Array.isArray(q.words) ? q.words[ws[0]] : null;
+    var ws = arr(res && res.words), w = ws.length === 1 && q && Array.isArray(q.words) ? q.words[ws[0]] : null, who;
     if (!w || w.r !== "nom" || (w.lemma !== "ego" && w.lemma !== "tū") || !/^nom\./.test(String(w.f || ""))) { return null; }
-    return q.words.some(function (x) { return x && x.r === "verb"; }) ? w : null;
+    who = (w.lemma === "ego" ? "1st " : "2nd ") + (/^nom\. pl\./.test(w.f) ? "pl." : "sg.");
+    return q.words.some(function (x) { return x && x.r === "verb" && String(x.f || "").indexOf(who) === 0; }) ? w : null;
   }
   function trSlipText(q, tr, res) {
     if (!res || res.ok) { return ""; }

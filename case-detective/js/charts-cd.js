@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of ninety-nine charts of the game Row the Endings, and five charts of its own
+ * Case Detective: its own copy of one hundred and eight charts of the game Row the Endings, and six charts of its own
  * (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
@@ -72,10 +72,15 @@
  * pluperfect and future perfect; the four tenses of the subjunctive, two side by side, active and passive; the
  * orders and the five infinitives; the four participles. And before them the game's own chart c31-cum: cum with an
  * ablative (with), with an indicative (when, the exact time) and with a subjunctive (when, since, although), each
- * row's heading the English and its cell a short Latin example with what decides in bold.
+ * row's heading the English and its cell a short Latin example with what decides in bold. (2.35) One hundred and
+ * eight: chapter 32's nine, two of adverbs (nine regular ones in three degrees, seven irregular sets) and seven of volō,
+ * nōlō and mālō side by side (present, imperfect, future; the first and the third person of the perfect system; the
+ * present and the imperfect subjunctive; the infinitives, the participles, nōlī and nōlīte). And the game's own chart
+ * c32-dummodo: “so long as” and “so long as … not” beside a present or a future and beside a past verb, each row's cell
+ * a short Latin example with the subjunctive in bold.
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
- *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam; (2.34) c31-cum); ids: the others.
+ *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam; (2.34) c31-cum; (2.35) c32-dummodo); ids: the others.
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
  *   c19-perfect-passive, (2.26) of c23-participles-1 and c23-participles-2, (2.27) of c24-periphrastic and (2.28)
@@ -98,7 +103,10 @@
  *   "Secondary sequence"); (2.34) of chapter 31's ten, the imperfect subjunctive is ferre|m, ferrē|s, ferre|r and the
  *   pluperfect tulisse|m, as chapter 29's and 30's; the cells of two words, the infinitives and the participles have
  *   no second forms; and the four subjunctive charts' columns are headed with the tense alone, as c30-passive's
- *   (their blocks say "Subjunctive active" and "Subjunctive passive"). { id, ch, kind: "verb" | "noun" |
+ *   (their blocks say "Subjunctive active" and "Subjunctive passive"); (2.35) of chapter 32's nine, the regular
+ *   adverbs are cut as the chapter teaches them (fort|iter, fort|ius, fort|issimē, celer|rimē, facil|limē), the
+ *   imperfect subjunctive is velle|m, vellē|s and the pluperfect voluisse|m, the participles have no second forms, and
+ *   the three verbs' columns are glossed in the chapter's words. { id, ch, kind: "verb" | "noun" |
  *   "pronoun" | (2.29) "adjective", title, sub,
  *   note, vocOn?, blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s,
  *   e, src, given?, alts? } ] } ] } ] }; (2.12) the game draws a "pronoun" chart as a "noun" chart (only "verb"
@@ -143,8 +151,8 @@
  *   verbs ("Active: laudō, moneō"); (2.32) chapter 29's four the same, c29-sum ("sum") and c29-possum ("possum");
  *   (2.33) chapter 30's nine: the four active ones by tense and verbs ("Perfect: laudō, moneō"), "Passive: laudō",
  *   "sum", "possum", "Primary sequence" and "Historical sequence"; (2.34) chapter 31's eleven, ferō's by voice or
- *   mood and the form of "I" ("Passive: feror", "Subjunctive: feram, ferrem"); every other chart's button has its
- *   title.
+ *   mood and the form of "I" ("Passive: feror", "Subjunctive: feram, ferrem"); (2.35) chapter 32's ten, the three
+ *   verbs' by tense and the form of "I" ("Future: volam"); every other chart's button has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -194,6 +202,9 @@
  *   (fert and feret; ferris and ferēris; feret and ferat; fertur, ferātur and ferrētur), the family on tulī
  *   (attulī, contulī, obtulī, rettulī), a clause of cum in plain English (when they were bringing help), and the
  *   book's four names for the clauses of cum.
+ *   (2.35) So are those of chapter 32's ten: an adverb's ending against its adjective's, magis against plūs, the odd
+ *   forms of volō, the letter that tells volunt from volent and volēs from velīs, the plain past as a perfect
+ *   (voluī, I wanted) against the imperfect (volēbam, I used to want), and the clause of dummodo.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -296,14 +307,24 @@ window.CD_ROW_CHARTS = {
   "c31-fero-subj-passive-1",
   "c31-fero-subj-passive-2",
   "c31-fero-infinitives",
-  "c31-fero-participles"
+  "c31-fero-participles",
+  "c32-adverbs",
+  "c32-adverbs-irregular",
+  "c32-volo-present",
+  "c32-volo-imperfect",
+  "c32-volo-future",
+  "c32-volo-perfect",
+  "c32-volo-subj",
+  "c32-volo-impf-subj",
+  "c32-volo-infinitives"
  ],
  "own": [
   "c22-ablatives",
   "c24-absolute",
   "c25-statement",
   "c26-quam",
-  "c31-cum"
+  "c31-cum",
+  "c32-dummodo"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -409,7 +430,17 @@ window.CD_ROW_CHARTS = {
   "c31-fero-subj-passive-1": "<i>ferō</i>: the present and the imperfect subjunctive passive",
   "c31-fero-subj-passive-2": "<i>ferō</i>: the perfect and the pluperfect subjunctive passive",
   "c31-fero-infinitives": "<i>ferō</i>: orders and infinitives",
-  "c31-fero-participles": "<i>ferō</i>: the four participles"
+  "c31-fero-participles": "<i>ferō</i>: the four participles",
+  "c32-adverbs": "Adverbs, formed and compared",
+  "c32-adverbs-irregular": "Adverbs with an irregular comparison",
+  "c32-volo-present": "<i>volō</i>, <i>nōlō</i>, <i>mālō</i>: the present",
+  "c32-volo-imperfect": "<i>volō</i>, <i>nōlō</i>, <i>mālō</i>: the imperfect",
+  "c32-volo-future": "<i>volō</i>, <i>nōlō</i>, <i>mālō</i>: the future",
+  "c32-volo-perfect": "<i>volō</i>, <i>nōlō</i>, <i>mālō</i>: the perfect system",
+  "c32-volo-subj": "<i>volō</i>, <i>nōlō</i>, <i>mālō</i>: the present subjunctive",
+  "c32-volo-impf-subj": "<i>volō</i>, <i>nōlō</i>, <i>mālō</i>: the imperfect subjunctive",
+  "c32-volo-infinitives": "<i>volō</i>, <i>nōlō</i>, <i>mālō</i>: infinitives, participles, orders",
+  "c32-dummodo": "The clause of <i>dummodo</i>"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -515,7 +546,17 @@ window.CD_ROW_CHARTS = {
   "c31-fero-subj-passive-1": "The present like <i>agar</i>, <i>agāris</i>; the imperfect is <i>ferre</i> and a passive ending",
   "c31-fero-subj-passive-2": "The participle <i>lātus, -a, -um</i> with <i>sim</i> or with <i>essem</i>: it agrees with the subject",
   "c31-fero-infinitives": "Four are short: <i>fer</i>, <i>ferte</i>, <i>ferre</i>, <i>ferrī</i>; <i>agō</i> has <i>age</i>, <i>agite</i>, <i>agere</i>, <i>agī</i>",
-  "c31-fero-participles": "Two on <b>fer-</b>, two on <b>lāt-</b>"
+  "c31-fero-participles": "Two on <b>fer-</b>, two on <b>lāt-</b>",
+  "c32-adverbs": "From the adjective: <b>-ē</b>, or <b>-iter</b> in the third declension",
+  "c32-adverbs-irregular": "Well, better, best: <i>bene</i>, <i>melius</i>, <i>optimē</i>",
+  "c32-volo-present": "Learn the odd forms: <i>vīs</i>, <i>vult</i>, <i>vultis</i>",
+  "c32-volo-imperfect": "Like <i>agēbam</i>: the stem and <b>-ēbam</b>, <b>-ēbās</b>, <b>-ēbat</b>",
+  "c32-volo-future": "Like <i>agam</i>, <i>agēs</i>: “I” has <b>-am</b>, the others <b>-ē-</b> or <b>-e-</b>",
+  "c32-volo-perfect": "The third part without <b>-ī</b>: the stems <b>volu-</b>, <b>nōlu-</b>, <b>mālu-</b>",
+  "c32-volo-subj": "The vowel of <i>sim</i>, <i>sīs</i>, <i>sit</i>: <b>-im</b>, <b>-īs</b>, <b>-it</b>",
+  "c32-volo-impf-subj": "The infinitive and an ending: <i>velle</i>, <i>nōlle</i>, <i>mālle</i>",
+  "c32-volo-infinitives": "<i>Nōlī</i> and <i>nōlīte</i> with an infinitive say “don’t”",
+  "c32-dummodo": "One condition, “so long as”: its verb is a subjunctive"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -621,7 +662,17 @@ window.CD_ROW_CHARTS = {
   "c31-fero-subj-passive-1": "Three look-alikes: <i>fertur</i>, a plain fact; <i>ferātur</i>, the present subjunctive; <i>ferrētur</i>, the imperfect. <i>Cum auxilium ferrētur</i>, when help was being brought.",
   "c31-fero-subj-passive-2": "The helping verb tells the mood: <i>lātum est</i>, a plain fact; <i>lātum sit</i>, subjunctive. <i>Cum auxilium lātum esset</i>, when help had been brought.",
   "c31-fero-infinitives": "<i>Ferre</i>, to carry; <i>ferrī</i>, to be carried; <i>tulisse</i>, to have carried; <i>lātus esse</i>, to have been carried; <i>lātūrus esse</i>, to be about to carry.",
-  "c31-fero-participles": "<i>Ferēns</i>, carrying; <i>lātus</i>, carried; <i>lātūrus</i>, about to carry; <i>ferendus</i>, to be carried. The three in <b>-us</b> go like <i>magnus</i>: <i>-us, -a, -um</i>."
+  "c31-fero-participles": "<i>Ferēns</i>, carrying; <i>lātus</i>, carried; <i>lātūrus</i>, about to carry; <i>ferendus</i>, to be carried. The three in <b>-us</b> go like <i>magnus</i>: <i>-us, -a, -um</i>.",
+  "c32-adverbs": "After <b>-nt-</b> only <b>-er</b>: <i>sapienter</i>. <i>Facile</i> is a neuter. So is the comparative, in <b>-ius</b>. The superlative has <b>-ē</b> for <b>-us</b>: <i>fortissimus</i>, <i>fortissimē</i>.",
+  "c32-adverbs-irregular": "<i>Magis</i> is more in degree, <i>plūs</i> more in amount. <i>Prius</i>, before, earlier, belongs to the preposition <i>prō</i>. <i>Prīmum</i> is first, in the first place; <i>prīmō</i>, at first.",
+  "c32-volo-present": "<i>Nōlō</i> is <i>nōn</i> and <i>volō</i>. Three forms keep the two words: <i>nōn vīs</i>, <i>nōn vult</i>, <i>nōn vultis</i>. <i>Mālō</i> is <i>magis</i> and <i>volō</i>, want more: <i>māvīs</i>, <i>māvult</i>.",
+  "c32-volo-imperfect": "<i>Volēbam</i>, I used to want; <i>nōlēbam</i>, I used to be unwilling; <i>mālēbam</i>, I used to prefer. For the plain past, I wanted, Romans say the perfect: <i>voluī</i>.",
+  "c32-volo-future": "One letter tells the time: <i>volunt</i>, they want; <i>volent</i>, they will want. Look out: <i>volēs</i> is you (sg.) will want, <i>velīs</i> is the subjunctive.",
+  "c32-volo-perfect": "Regular, as in every verb: <i>voluī</i>, I wanted; <i>volueram</i>, I had wanted; <i>voluerō</i>, I will have wanted. <i>Voluerit</i> is two forms, a future perfect and a subjunctive.",
+  "c32-volo-subj": "<i>Volō</i> has <b>e</b> here: <i>velim</i>. One mark apart: <i>nōlīte</i> is an order, <i>nōlītis</i> a subjunctive. <i>Dummodo velīs</i>, so long as you (sg.) are willing.",
+  "c32-volo-impf-subj": "As in every verb: <i>agere</i>, <i>agerem</i>; <i>velle</i>, <i>vellem</i>. The last <b>e</b> is long before <b>-s</b>, <b>-mus</b>, <b>-tis</b>. <i>Rogāvī quid vellent</i>, I asked what they wanted.",
+  "c32-volo-infinitives": "<i>Nōlī timēre</i>, don’t be afraid, is said to one, <i>nōlīte timēre</i> to more than one. <i>Volō</i> and <i>mālō</i> have no order here, and none of the three has a passive.",
+  "c32-dummodo": "The main verb sets the tense: a present or a future takes the present subjunctive, a past verb the imperfect. “Not” is <i>nē</i>. The book’s name for such a clause is <b>proviso</b>."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -675,7 +726,17 @@ window.CD_ROW_CHARTS = {
   "c31-fero-subj-passive-1": "<i>ferō, ferre, tulī, lātum</i>, carry, bring; endure",
   "c31-fero-subj-passive-2": "<i>ferō, ferre, tulī, lātum</i>, carry, bring; endure",
   "c31-fero-infinitives": "<i>ferō, ferre, tulī, lātum</i>, carry, bring; endure",
-  "c31-fero-participles": "<i>ferō, ferre, tulī, lātum</i>, carry, bring; endure"
+  "c31-fero-participles": "<i>ferō, ferre, tulī, lātum</i>, carry, bring; endure",
+  "c32-adverbs": "<i>fortiter</i>, bravely; <i>fortius</i>, more bravely; <i>fortissimē</i>, most bravely or very bravely",
+  "c32-adverbs-irregular": "<i>bene</i>, well; <i>melius</i>, better; <i>optimē</i>, best or very well",
+  "c32-volo-present": "<i>volō, velle, voluī</i>, want, wish; <i>nōlō, nōlle, nōluī</i>, not want, be unwilling; <i>mālō, mālle, māluī</i>, prefer",
+  "c32-volo-imperfect": "<i>volō, velle, voluī</i>, want, wish; <i>nōlō, nōlle, nōluī</i>, not want, be unwilling; <i>mālō, mālle, māluī</i>, prefer",
+  "c32-volo-future": "<i>volō, velle, voluī</i>, want, wish; <i>nōlō, nōlle, nōluī</i>, not want, be unwilling; <i>mālō, mālle, māluī</i>, prefer",
+  "c32-volo-perfect": "<i>volō, velle, voluī</i>, want, wish; <i>nōlō, nōlle, nōluī</i>, not want, be unwilling; <i>mālō, mālle, māluī</i>, prefer",
+  "c32-volo-subj": "<i>volō, velle, voluī</i>, want, wish; <i>nōlō, nōlle, nōluī</i>, not want, be unwilling; <i>mālō, mālle, māluī</i>, prefer",
+  "c32-volo-impf-subj": "<i>volō, velle, voluī</i>, want, wish; <i>nōlō, nōlle, nōluī</i>, not want, be unwilling; <i>mālō, mālle, māluī</i>, prefer",
+  "c32-volo-infinitives": "<i>volō, velle, voluī</i>, want, wish; <i>nōlō, nōlle, nōluī</i>, not want, be unwilling; <i>mālō, mālle, māluī</i>, prefer",
+  "c32-dummodo": "<i>dummodo</i> (+ subj.), provided that, so long as"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -729,7 +790,17 @@ window.CD_ROW_CHARTS = {
   "c31-fero-subj-passive-1": "Subjunctive: <i>ferar</i>, <i>ferrer</i>",
   "c31-fero-subj-passive-2": "Subjunctive: <i>lātus sim</i>, <i>essem</i>",
   "c31-fero-infinitives": "Orders and infinitives",
-  "c31-fero-participles": "Participles"
+  "c31-fero-participles": "Participles",
+  "c32-adverbs": "Adverbs, compared",
+  "c32-adverbs-irregular": "Irregular: <i>bene</i>, <i>melius</i>",
+  "c32-volo-present": "Present: <i>volō</i>, <i>vīs</i>",
+  "c32-volo-imperfect": "Imperfect: <i>volēbam</i>",
+  "c32-volo-future": "Future: <i>volam</i>",
+  "c32-volo-perfect": "Perfect: <i>voluī</i>",
+  "c32-volo-subj": "Subjunctive: <i>velim</i>",
+  "c32-volo-impf-subj": "Subjunctive: <i>vellem</i>",
+  "c32-volo-infinitives": "Infinitives, <i>nōlī</i>",
+  "c32-dummodo": "The clause of <i>dummodo</i>"
  },
  "charts": [
   {
@@ -20821,6 +20892,1931 @@ window.CD_ROW_CHARTS = {
     }
    ],
    "note": "ferēns, carrying (gen. ferentis); lātus, carried, having been carried; lātūrus, about to carry; ferendus (the gerundive), to be carried. Any gender is right here."
+  },
+  {
+   "id": "c32-adverbs",
+   "ch": 32,
+   "kind": "adjective",
+   "title": "Adverbs: formed and compared",
+   "sub": "1st and 2nd declension -ē; 3rd declension -iter, -ter",
+   "blocks": [
+    {
+     "label": "Adverb from the adjective",
+     "cols": [
+      {
+       "w": "adverb",
+       "entry": "-ē, -iter",
+       "gloss": "...-ly"
+      },
+      {
+       "w": "comparative",
+       "entry": "-ius",
+       "gloss": "more ...-ly"
+      },
+      {
+       "w": "superlative",
+       "entry": "-issimē",
+       "gloss": "most ...-ly"
+      }
+     ],
+     "rows": [
+      {
+       "k": "longus",
+       "label": "longus",
+       "name": "longus (long)",
+       "cells": [
+        {
+        "f": "longē",
+        "src": "pattern",
+        "s": "long",
+        "e": "ē"
+        },
+        {
+        "f": "longius",
+        "src": "pattern",
+        "s": "long",
+        "e": "ius"
+        },
+        {
+        "f": "longissimē",
+        "src": "pattern",
+        "s": "long",
+        "e": "issimē"
+        }
+       ]
+      },
+      {
+       "k": "liber",
+       "label": "līber",
+       "name": "līber (free)",
+       "cells": [
+        {
+        "f": "līberē",
+        "src": "pattern",
+        "s": "līber",
+        "e": "ē"
+        },
+        {
+        "f": "līberius",
+        "src": "pattern",
+        "s": "līber",
+        "e": "ius"
+        },
+        {
+        "f": "līberrimē",
+        "src": "pattern",
+        "s": "līber",
+        "e": "rimē"
+        }
+       ]
+      },
+      {
+       "k": "pulcher",
+       "label": "pulcher",
+       "name": "pulcher (beautiful)",
+       "cells": [
+        {
+        "f": "pulchrē",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ē"
+        },
+        {
+        "f": "pulchrius",
+        "src": "pattern",
+        "s": "pulchr",
+        "e": "ius"
+        },
+        {
+        "f": "pulcherrimē",
+        "src": "pattern",
+        "s": "pulcher",
+        "e": "rimē"
+        }
+       ]
+      },
+      {
+       "k": "fortis",
+       "label": "fortis",
+       "name": "fortis (brave)",
+       "cells": [
+        {
+        "f": "fortiter",
+        "src": "pattern",
+        "s": "fort",
+        "e": "iter"
+        },
+        {
+        "f": "fortius",
+        "src": "pattern",
+        "s": "fort",
+        "e": "ius"
+        },
+        {
+        "f": "fortissimē",
+        "src": "pattern",
+        "s": "fort",
+        "e": "issimē"
+        }
+       ]
+      },
+      {
+       "k": "celer",
+       "label": "celer",
+       "name": "celer (swift)",
+       "cells": [
+        {
+        "f": "celeriter",
+        "src": "pattern",
+        "s": "celer",
+        "e": "iter"
+        },
+        {
+        "f": "celerius",
+        "src": "pattern",
+        "s": "celer",
+        "e": "ius"
+        },
+        {
+        "f": "celerrimē",
+        "src": "pattern",
+        "s": "celer",
+        "e": "rimē"
+        }
+       ]
+      },
+      {
+       "k": "acer",
+       "label": "ācer",
+       "name": "ācer (sharp)",
+       "cells": [
+        {
+        "f": "ācriter",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "iter"
+        },
+        {
+        "f": "ācrius",
+        "src": "pattern",
+        "s": "ācr",
+        "e": "ius"
+        },
+        {
+        "f": "ācerrimē",
+        "src": "pattern",
+        "s": "ācer",
+        "e": "rimē"
+        }
+       ]
+      },
+      {
+       "k": "felix",
+       "label": "fēlīx",
+       "name": "fēlīx (lucky)",
+       "cells": [
+        {
+        "f": "fēlīciter",
+        "src": "pattern",
+        "s": "fēlīc",
+        "e": "iter"
+        },
+        {
+        "f": "fēlīcius",
+        "src": "pattern",
+        "s": "fēlīc",
+        "e": "ius"
+        },
+        {
+        "f": "fēlīcissimē",
+        "src": "pattern",
+        "s": "fēlīc",
+        "e": "issimē"
+        }
+       ]
+      },
+      {
+       "k": "sapiens",
+       "label": "sapiēns",
+       "name": "sapiēns (wise)",
+       "cells": [
+        {
+        "f": "sapienter",
+        "src": "pattern",
+        "s": "sapient",
+        "e": "er"
+        },
+        {
+        "f": "sapientius",
+        "src": "pattern",
+        "s": "sapient",
+        "e": "ius"
+        },
+        {
+        "f": "sapientissimē",
+        "src": "pattern",
+        "s": "sapient",
+        "e": "issimē"
+        }
+       ]
+      },
+      {
+       "k": "facilis",
+       "label": "facilis",
+       "name": "facilis (easy)",
+       "cells": [
+        {
+        "f": "facile",
+        "src": "pattern",
+        "s": "facil",
+        "e": "e"
+        },
+        {
+        "f": "facilius",
+        "src": "pattern",
+        "s": "facil",
+        "e": "ius"
+        },
+        {
+        "f": "facillimē",
+        "src": "pattern",
+        "s": "facil",
+        "e": "limē"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Comparative: the neuter of the comparative adjective, fortius. Superlative in -ē: fortissimē. Note sapienter and facile."
+  },
+  {
+   "id": "c32-adverbs-irregular",
+   "ch": 32,
+   "kind": "adjective",
+   "title": "Adverbs: irregular comparison",
+   "sub": "From the adjectives with irregular comparison (chapter 27)",
+   "blocks": [
+    {
+     "label": "Adverb from the adjective",
+     "cols": [
+      {
+       "w": "adverb",
+       "entry": "bene",
+       "gloss": "well"
+      },
+      {
+       "w": "comparative",
+       "entry": "melius",
+       "gloss": "better"
+      },
+      {
+       "w": "superlative",
+       "entry": "optimē",
+       "gloss": "best"
+      }
+     ],
+     "rows": [
+      {
+       "k": "bonus",
+       "label": "bonus",
+       "name": "bonus (good)",
+       "cells": [
+        {
+        "f": "bene",
+        "src": "pattern",
+        "s": "",
+        "e": "bene"
+        },
+        {
+        "f": "melius",
+        "src": "pattern",
+        "s": "",
+        "e": "melius"
+        },
+        {
+        "f": "optimē",
+        "src": "pattern",
+        "s": "",
+        "e": "optimē"
+        }
+       ]
+      },
+      {
+       "k": "malus",
+       "label": "malus",
+       "name": "malus (bad)",
+       "cells": [
+        {
+        "f": "male",
+        "src": "pattern",
+        "s": "",
+        "e": "male"
+        },
+        {
+        "f": "peius",
+        "src": "pattern",
+        "s": "",
+        "e": "peius"
+        },
+        {
+        "f": "pessimē",
+        "src": "pattern",
+        "s": "",
+        "e": "pessimē"
+        }
+       ]
+      },
+      {
+       "k": "magnus",
+       "label": "magnus",
+       "name": "magnus (great)",
+       "cells": [
+        {
+        "f": "magnopere",
+        "src": "pattern",
+        "s": "",
+        "e": "magnopere"
+        },
+        {
+        "f": "magis",
+        "src": "pattern",
+        "s": "",
+        "e": "magis"
+        },
+        {
+        "f": "maximē",
+        "src": "pattern",
+        "s": "",
+        "e": "maximē"
+        }
+       ]
+      },
+      {
+       "k": "parvus",
+       "label": "parvus",
+       "name": "parvus (small)",
+       "cells": [
+        {
+        "f": "parum",
+        "src": "pattern",
+        "s": "",
+        "e": "parum"
+        },
+        {
+        "f": "minus",
+        "src": "pattern",
+        "s": "",
+        "e": "minus"
+        },
+        {
+        "f": "minimē",
+        "src": "pattern",
+        "s": "",
+        "e": "minimē"
+        }
+       ]
+      },
+      {
+       "k": "multus",
+       "label": "multus",
+       "name": "multus (much)",
+       "cells": [
+        {
+        "f": "multum",
+        "src": "pattern",
+        "s": "",
+        "e": "multum"
+        },
+        {
+        "f": "plūs",
+        "src": "pattern",
+        "s": "",
+        "e": "plūs"
+        },
+        {
+        "f": "plūrimum",
+        "src": "pattern",
+        "s": "",
+        "e": "plūrimum"
+        }
+       ]
+      },
+      {
+       "k": "pro",
+       "label": "(prō)",
+       "name": "prō (before)",
+       "cells": [
+        {
+        "f": "prō",
+        "src": "pattern",
+        "s": "",
+        "e": "prō",
+        "given": true
+        },
+        {
+        "f": "prius",
+        "src": "pattern",
+        "s": "",
+        "e": "prius"
+        },
+        {
+        "f": "prīmō",
+        "src": "pattern",
+        "s": "",
+        "e": "prīmō",
+        "alts": [
+        "prīmum"
+        ]
+        }
+       ]
+      },
+      {
+       "k": "diu",
+       "label": "(diū)",
+       "name": "diū (for a long time)",
+       "cells": [
+        {
+        "f": "diū",
+        "src": "pattern",
+        "s": "",
+        "e": "diū"
+        },
+        {
+        "f": "diūtius",
+        "src": "pattern",
+        "s": "",
+        "e": "diūtius"
+        },
+        {
+        "f": "diūtissimē",
+        "src": "pattern",
+        "s": "",
+        "e": "diūtissimē"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "multum, much; plūs, more; plūrimum, most. prīmō, at first; prīmum, first, in the first place: either is right here. quam with a superlative: quam celerrimē, as quickly as possible."
+  },
+  {
+   "id": "c32-volo-present",
+   "ch": 32,
+   "kind": "verb",
+   "title": "volō, nōlō, mālō: the present",
+   "sub": "Irregular: learn the forms as words",
+   "blocks": [
+    {
+     "label": "Present",
+     "cols": [
+      {
+       "w": "volō",
+       "entry": "volō, velle, voluī",
+       "gloss": "want, wish"
+      },
+      {
+       "w": "nōlō",
+       "entry": "nōlō, nōlle, nōluī",
+       "gloss": "not want, be unwilling"
+      },
+      {
+       "w": "mālō",
+       "entry": "mālō, mālle, māluī",
+       "gloss": "prefer"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "volō",
+        "src": "ref",
+        "s": "",
+        "e": "volō"
+        },
+        {
+        "f": "nōlō",
+        "src": "ref",
+        "s": "",
+        "e": "nōlō"
+        },
+        {
+        "f": "mālō",
+        "src": "ref",
+        "s": "",
+        "e": "mālō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "vīs",
+        "src": "ref",
+        "s": "",
+        "e": "vīs"
+        },
+        {
+        "f": "nōn vīs",
+        "src": "ref",
+        "s": "",
+        "e": "nōn vīs"
+        },
+        {
+        "f": "māvīs",
+        "src": "ref",
+        "s": "",
+        "e": "māvīs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "vult",
+        "src": "ref",
+        "s": "",
+        "e": "vult"
+        },
+        {
+        "f": "nōn vult",
+        "src": "ref",
+        "s": "",
+        "e": "nōn vult"
+        },
+        {
+        "f": "māvult",
+        "src": "ref",
+        "s": "",
+        "e": "māvult"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "volumus",
+        "src": "ref",
+        "s": "",
+        "e": "volumus"
+        },
+        {
+        "f": "nōlumus",
+        "src": "ref",
+        "s": "",
+        "e": "nōlumus"
+        },
+        {
+        "f": "mālumus",
+        "src": "ref",
+        "s": "",
+        "e": "mālumus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "vultis",
+        "src": "ref",
+        "s": "",
+        "e": "vultis"
+        },
+        {
+        "f": "nōn vultis",
+        "src": "ref",
+        "s": "",
+        "e": "nōn vultis"
+        },
+        {
+        "f": "māvultis",
+        "src": "ref",
+        "s": "",
+        "e": "māvultis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "volunt",
+        "src": "ref",
+        "s": "",
+        "e": "volunt"
+        },
+        {
+        "f": "nōlunt",
+        "src": "ref",
+        "s": "",
+        "e": "nōlunt"
+        },
+        {
+        "f": "mālunt",
+        "src": "ref",
+        "s": "",
+        "e": "mālunt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "nōlō is nōn + volō: nōn vīs, nōn vult, nōn vultis are two words. mālō is magis + volō: māvīs, māvult."
+  },
+  {
+   "id": "c32-volo-imperfect",
+   "ch": 32,
+   "kind": "verb",
+   "title": "volō, nōlō, mālō: the imperfect",
+   "sub": "Regular, like agēbam: volēbam, nōlēbam, mālēbam",
+   "blocks": [
+    {
+     "label": "Imperfect",
+     "cols": [
+      {
+       "w": "volō",
+       "entry": "volō, velle, voluī",
+       "gloss": "want, wish"
+      },
+      {
+       "w": "nōlō",
+       "entry": "nōlō, nōlle, nōluī",
+       "gloss": "not want, be unwilling"
+      },
+      {
+       "w": "mālō",
+       "entry": "mālō, mālle, māluī",
+       "gloss": "prefer"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "volēbam",
+        "src": "pattern",
+        "s": "vol",
+        "e": "ēbam"
+        },
+        {
+        "f": "nōlēbam",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "ēbam"
+        },
+        {
+        "f": "mālēbam",
+        "src": "pattern",
+        "s": "māl",
+        "e": "ēbam"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "volēbās",
+        "src": "pattern",
+        "s": "vol",
+        "e": "ēbās"
+        },
+        {
+        "f": "nōlēbās",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "ēbās"
+        },
+        {
+        "f": "mālēbās",
+        "src": "pattern",
+        "s": "māl",
+        "e": "ēbās"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "volēbat",
+        "src": "pattern",
+        "s": "vol",
+        "e": "ēbat"
+        },
+        {
+        "f": "nōlēbat",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "ēbat"
+        },
+        {
+        "f": "mālēbat",
+        "src": "pattern",
+        "s": "māl",
+        "e": "ēbat"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "volēbāmus",
+        "src": "pattern",
+        "s": "vol",
+        "e": "ēbāmus"
+        },
+        {
+        "f": "nōlēbāmus",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "ēbāmus"
+        },
+        {
+        "f": "mālēbāmus",
+        "src": "pattern",
+        "s": "māl",
+        "e": "ēbāmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "volēbātis",
+        "src": "pattern",
+        "s": "vol",
+        "e": "ēbātis"
+        },
+        {
+        "f": "nōlēbātis",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "ēbātis"
+        },
+        {
+        "f": "mālēbātis",
+        "src": "pattern",
+        "s": "māl",
+        "e": "ēbātis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "volēbant",
+        "src": "pattern",
+        "s": "vol",
+        "e": "ēbant"
+        },
+        {
+        "f": "nōlēbant",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "ēbant"
+        },
+        {
+        "f": "mālēbant",
+        "src": "pattern",
+        "s": "māl",
+        "e": "ēbant"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Only the present is irregular in the indicative: the imperfect and the future go like agō's. volēbat, he was wishing; nōlēbant, they were unwilling."
+  },
+  {
+   "id": "c32-volo-future",
+   "ch": 32,
+   "kind": "verb",
+   "title": "volō, nōlō, mālō: the future",
+   "sub": "Like agam, agēs: volam, nōlam, mālam",
+   "blocks": [
+    {
+     "label": "Future",
+     "cols": [
+      {
+       "w": "volō",
+       "entry": "volō, velle, voluī",
+       "gloss": "want, wish"
+      },
+      {
+       "w": "nōlō",
+       "entry": "nōlō, nōlle, nōluī",
+       "gloss": "not want, be unwilling"
+      },
+      {
+       "w": "mālō",
+       "entry": "mālō, mālle, māluī",
+       "gloss": "prefer"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "volam",
+        "src": "pattern",
+        "s": "vol",
+        "e": "am"
+        },
+        {
+        "f": "nōlam",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "am"
+        },
+        {
+        "f": "mālam",
+        "src": "pattern",
+        "s": "māl",
+        "e": "am"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "volēs",
+        "src": "pattern",
+        "s": "vol",
+        "e": "ēs"
+        },
+        {
+        "f": "nōlēs",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "ēs"
+        },
+        {
+        "f": "mālēs",
+        "src": "pattern",
+        "s": "māl",
+        "e": "ēs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "volet",
+        "src": "pattern",
+        "s": "vol",
+        "e": "et"
+        },
+        {
+        "f": "nōlet",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "et"
+        },
+        {
+        "f": "mālet",
+        "src": "pattern",
+        "s": "māl",
+        "e": "et"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "volēmus",
+        "src": "pattern",
+        "s": "vol",
+        "e": "ēmus"
+        },
+        {
+        "f": "nōlēmus",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "ēmus"
+        },
+        {
+        "f": "mālēmus",
+        "src": "pattern",
+        "s": "māl",
+        "e": "ēmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "volētis",
+        "src": "pattern",
+        "s": "vol",
+        "e": "ētis"
+        },
+        {
+        "f": "nōlētis",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "ētis"
+        },
+        {
+        "f": "mālētis",
+        "src": "pattern",
+        "s": "māl",
+        "e": "ētis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "volent",
+        "src": "pattern",
+        "s": "vol",
+        "e": "ent"
+        },
+        {
+        "f": "nōlent",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "ent"
+        },
+        {
+        "f": "mālent",
+        "src": "pattern",
+        "s": "māl",
+        "e": "ent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "volam, I shall wish; nōlēs, you will be unwilling; mālet, he will prefer. The 1st singular ends in -am, like agam."
+  },
+  {
+   "id": "c32-volo-perfect",
+   "ch": 32,
+   "kind": "verb",
+   "title": "volō, nōlō, mālō: the perfect system",
+   "sub": "volu-, nōlu-, mālu- + the regular endings",
+   "blocks": [
+    {
+     "label": "1st person singular",
+     "cols": [
+      {
+       "w": "volō",
+       "entry": "volō, velle, voluī",
+       "gloss": "want, wish"
+      },
+      {
+       "w": "nōlō",
+       "entry": "nōlō, nōlle, nōluī",
+       "gloss": "not want, be unwilling"
+      },
+      {
+       "w": "mālō",
+       "entry": "mālō, mālle, māluī",
+       "gloss": "prefer"
+      }
+     ],
+     "rows": [
+      {
+       "k": "pf1",
+       "label": "Perf.",
+       "name": "perfect",
+       "cells": [
+        {
+        "f": "voluī",
+        "src": "pattern",
+        "s": "volu",
+        "e": "ī"
+        },
+        {
+        "f": "nōluī",
+        "src": "pattern",
+        "s": "nōlu",
+        "e": "ī"
+        },
+        {
+        "f": "māluī",
+        "src": "pattern",
+        "s": "mālu",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "plpf1",
+       "label": "Plupf.",
+       "name": "pluperfect",
+       "cells": [
+        {
+        "f": "volueram",
+        "src": "pattern",
+        "s": "volu",
+        "e": "eram"
+        },
+        {
+        "f": "nōlueram",
+        "src": "pattern",
+        "s": "nōlu",
+        "e": "eram"
+        },
+        {
+        "f": "mālueram",
+        "src": "pattern",
+        "s": "mālu",
+        "e": "eram"
+        }
+       ]
+      },
+      {
+       "k": "fpf1",
+       "label": "Fut. perf.",
+       "name": "future perfect",
+       "cells": [
+        {
+        "f": "voluerō",
+        "src": "pattern",
+        "s": "volu",
+        "e": "erō"
+        },
+        {
+        "f": "nōluerō",
+        "src": "pattern",
+        "s": "nōlu",
+        "e": "erō"
+        },
+        {
+        "f": "māluerō",
+        "src": "pattern",
+        "s": "mālu",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "pfs1",
+       "label": "Perf. subj.",
+       "name": "perfect subjunctive",
+       "cells": [
+        {
+        "f": "voluerim",
+        "src": "pattern",
+        "s": "volu",
+        "e": "erim"
+        },
+        {
+        "f": "nōluerim",
+        "src": "pattern",
+        "s": "nōlu",
+        "e": "erim"
+        },
+        {
+        "f": "māluerim",
+        "src": "pattern",
+        "s": "mālu",
+        "e": "erim"
+        }
+       ]
+      },
+      {
+       "k": "plpfs1",
+       "label": "Plupf. subj.",
+       "name": "pluperfect subjunctive",
+       "cells": [
+        {
+        "f": "voluissem",
+        "src": "pattern",
+        "s": "voluisse",
+        "e": "m"
+        },
+        {
+        "f": "nōluissem",
+        "src": "pattern",
+        "s": "nōluisse",
+        "e": "m"
+        },
+        {
+        "f": "māluissem",
+        "src": "pattern",
+        "s": "māluisse",
+        "e": "m"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "3rd person singular",
+     "cols": [
+      {
+       "w": "volō",
+       "entry": "volō, velle, voluī",
+       "gloss": "want, wish"
+      },
+      {
+       "w": "nōlō",
+       "entry": "nōlō, nōlle, nōluī",
+       "gloss": "not want, be unwilling"
+      },
+      {
+       "w": "mālō",
+       "entry": "mālō, mālle, māluī",
+       "gloss": "prefer"
+      }
+     ],
+     "rows": [
+      {
+       "k": "pf3",
+       "label": "Perf.",
+       "name": "perfect",
+       "cells": [
+        {
+        "f": "voluit",
+        "src": "pattern",
+        "s": "volu",
+        "e": "it"
+        },
+        {
+        "f": "nōluit",
+        "src": "pattern",
+        "s": "nōlu",
+        "e": "it"
+        },
+        {
+        "f": "māluit",
+        "src": "pattern",
+        "s": "mālu",
+        "e": "it"
+        }
+       ]
+      },
+      {
+       "k": "plpf3",
+       "label": "Plupf.",
+       "name": "pluperfect",
+       "cells": [
+        {
+        "f": "voluerat",
+        "src": "pattern",
+        "s": "volu",
+        "e": "erat"
+        },
+        {
+        "f": "nōluerat",
+        "src": "pattern",
+        "s": "nōlu",
+        "e": "erat"
+        },
+        {
+        "f": "māluerat",
+        "src": "pattern",
+        "s": "mālu",
+        "e": "erat"
+        }
+       ]
+      },
+      {
+       "k": "fpf3",
+       "label": "Fut. perf.",
+       "name": "future perfect",
+       "cells": [
+        {
+        "f": "voluerit",
+        "src": "pattern",
+        "s": "volu",
+        "e": "erit"
+        },
+        {
+        "f": "nōluerit",
+        "src": "pattern",
+        "s": "nōlu",
+        "e": "erit"
+        },
+        {
+        "f": "māluerit",
+        "src": "pattern",
+        "s": "mālu",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "pfs3",
+       "label": "Perf. subj.",
+       "name": "perfect subjunctive",
+       "cells": [
+        {
+        "f": "voluerit",
+        "src": "pattern",
+        "s": "volu",
+        "e": "erit"
+        },
+        {
+        "f": "nōluerit",
+        "src": "pattern",
+        "s": "nōlu",
+        "e": "erit"
+        },
+        {
+        "f": "māluerit",
+        "src": "pattern",
+        "s": "mālu",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "plpfs3",
+       "label": "Plupf. subj.",
+       "name": "pluperfect subjunctive",
+       "cells": [
+        {
+        "f": "voluisset",
+        "src": "pattern",
+        "s": "voluisse",
+        "e": "t"
+        },
+        {
+        "f": "nōluisset",
+        "src": "pattern",
+        "s": "nōluisse",
+        "e": "t"
+        },
+        {
+        "f": "māluisset",
+        "src": "pattern",
+        "s": "māluisse",
+        "e": "t"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Regular: voluī, I wished; voluerat, he had wished. The perfect subjunctive has a long ī: voluerīs, voluerīmus, voluerītis."
+  },
+  {
+   "id": "c32-volo-subj",
+   "ch": 32,
+   "kind": "verb",
+   "title": "volō, nōlō, mālō: present subjunctive",
+   "sub": "vel-, nōl-, māl- + -im, -īs, -it, like sim, sīs, sit",
+   "blocks": [
+    {
+     "label": "Present subjunctive",
+     "cols": [
+      {
+       "w": "volō",
+       "entry": "volō, velle, voluī",
+       "gloss": "want, wish"
+      },
+      {
+       "w": "nōlō",
+       "entry": "nōlō, nōlle, nōluī",
+       "gloss": "not want, be unwilling"
+      },
+      {
+       "w": "mālō",
+       "entry": "mālō, mālle, māluī",
+       "gloss": "prefer"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "velim",
+        "src": "pattern",
+        "s": "vel",
+        "e": "im"
+        },
+        {
+        "f": "nōlim",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "im"
+        },
+        {
+        "f": "mālim",
+        "src": "pattern",
+        "s": "māl",
+        "e": "im"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "velīs",
+        "src": "pattern",
+        "s": "vel",
+        "e": "īs"
+        },
+        {
+        "f": "nōlīs",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "īs"
+        },
+        {
+        "f": "mālīs",
+        "src": "pattern",
+        "s": "māl",
+        "e": "īs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "velit",
+        "src": "pattern",
+        "s": "vel",
+        "e": "it"
+        },
+        {
+        "f": "nōlit",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "it"
+        },
+        {
+        "f": "mālit",
+        "src": "pattern",
+        "s": "māl",
+        "e": "it"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "velīmus",
+        "src": "pattern",
+        "s": "vel",
+        "e": "īmus"
+        },
+        {
+        "f": "nōlīmus",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "īmus"
+        },
+        {
+        "f": "mālīmus",
+        "src": "pattern",
+        "s": "māl",
+        "e": "īmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "velītis",
+        "src": "pattern",
+        "s": "vel",
+        "e": "ītis"
+        },
+        {
+        "f": "nōlītis",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "ītis"
+        },
+        {
+        "f": "mālītis",
+        "src": "pattern",
+        "s": "māl",
+        "e": "ītis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "velint",
+        "src": "pattern",
+        "s": "vel",
+        "e": "int"
+        },
+        {
+        "f": "nōlint",
+        "src": "pattern",
+        "s": "nōl",
+        "e": "int"
+        },
+        {
+        "f": "mālint",
+        "src": "pattern",
+        "s": "māl",
+        "e": "int"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Proviso: dum, modo or dummodo + subjunctive, provided that: ōderint dum metuant, let them hate, provided that they fear. dummodo nē, provided that ... not."
+  },
+  {
+   "id": "c32-volo-impf-subj",
+   "ch": 32,
+   "kind": "verb",
+   "title": "volō, nōlō, mālō: imperfect subjunctive",
+   "sub": "The infinitive + -m, -s, -t: velle-m, nōlle-m, mālle-m",
+   "blocks": [
+    {
+     "label": "Imperfect subjunctive",
+     "cols": [
+      {
+       "w": "volō",
+       "entry": "volō, velle, voluī",
+       "gloss": "want, wish"
+      },
+      {
+       "w": "nōlō",
+       "entry": "nōlō, nōlle, nōluī",
+       "gloss": "not want, be unwilling"
+      },
+      {
+       "w": "mālō",
+       "entry": "mālō, mālle, māluī",
+       "gloss": "prefer"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "vellem",
+        "src": "pattern",
+        "s": "velle",
+        "e": "m"
+        },
+        {
+        "f": "nōllem",
+        "src": "pattern",
+        "s": "nōlle",
+        "e": "m"
+        },
+        {
+        "f": "māllem",
+        "src": "pattern",
+        "s": "mālle",
+        "e": "m"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "vellēs",
+        "src": "pattern",
+        "s": "vellē",
+        "e": "s"
+        },
+        {
+        "f": "nōllēs",
+        "src": "pattern",
+        "s": "nōllē",
+        "e": "s"
+        },
+        {
+        "f": "māllēs",
+        "src": "pattern",
+        "s": "māllē",
+        "e": "s"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "vellet",
+        "src": "pattern",
+        "s": "velle",
+        "e": "t"
+        },
+        {
+        "f": "nōllet",
+        "src": "pattern",
+        "s": "nōlle",
+        "e": "t"
+        },
+        {
+        "f": "māllet",
+        "src": "pattern",
+        "s": "mālle",
+        "e": "t"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "vellēmus",
+        "src": "pattern",
+        "s": "vellē",
+        "e": "mus"
+        },
+        {
+        "f": "nōllēmus",
+        "src": "pattern",
+        "s": "nōllē",
+        "e": "mus"
+        },
+        {
+        "f": "māllēmus",
+        "src": "pattern",
+        "s": "māllē",
+        "e": "mus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "vellētis",
+        "src": "pattern",
+        "s": "vellē",
+        "e": "tis"
+        },
+        {
+        "f": "nōllētis",
+        "src": "pattern",
+        "s": "nōllē",
+        "e": "tis"
+        },
+        {
+        "f": "māllētis",
+        "src": "pattern",
+        "s": "māllē",
+        "e": "tis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "vellent",
+        "src": "pattern",
+        "s": "velle",
+        "e": "nt"
+        },
+        {
+        "f": "nōllent",
+        "src": "pattern",
+        "s": "nōlle",
+        "e": "nt"
+        },
+        {
+        "f": "māllent",
+        "src": "pattern",
+        "s": "mālle",
+        "e": "nt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The ē is long before -s, -mus, -tis: vellēs, vellēmus, vellētis. cum hoc vellet, since he wanted this."
+  },
+  {
+   "id": "c32-volo-infinitives",
+   "ch": 32,
+   "kind": "verb",
+   "title": "volō, nōlō, mālō: infinitives, participle, nōlī",
+   "sub": "velle, nōlle, mālle; volēns, nōlēns; nōlī, nōlīte: don't!",
+   "blocks": [
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "volō",
+       "entry": "volō, velle, voluī",
+       "gloss": "want, wish"
+      },
+      {
+       "w": "nōlō",
+       "entry": "nōlō, nōlle, nōluī",
+       "gloss": "not want, be unwilling"
+      },
+      {
+       "w": "mālō",
+       "entry": "mālō, mālle, māluī",
+       "gloss": "prefer"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ipa",
+       "label": "Pres.",
+       "name": "present infinitive",
+       "cells": [
+        {
+        "f": "velle",
+        "src": "pattern",
+        "s": "",
+        "e": "velle"
+        },
+        {
+        "f": "nōlle",
+        "src": "pattern",
+        "s": "",
+        "e": "nōlle"
+        },
+        {
+        "f": "mālle",
+        "src": "pattern",
+        "s": "",
+        "e": "mālle"
+        }
+       ]
+      },
+      {
+       "k": "ifa",
+       "label": "Perf.",
+       "name": "perfect infinitive",
+       "cells": [
+        {
+        "f": "voluisse",
+        "src": "pattern",
+        "s": "",
+        "e": "voluisse"
+        },
+        {
+        "f": "nōluisse",
+        "src": "pattern",
+        "s": "",
+        "e": "nōluisse"
+        },
+        {
+        "f": "māluisse",
+        "src": "pattern",
+        "s": "",
+        "e": "māluisse"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Participle",
+     "cols": [
+      {
+       "w": "volō",
+       "entry": "volō, velle, voluī",
+       "gloss": "want, wish"
+      },
+      {
+       "w": "nōlō",
+       "entry": "nōlō, nōlle, nōluī",
+       "gloss": "not want, be unwilling"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ppa",
+       "label": "Pres.",
+       "name": "present participle",
+       "cells": [
+        {
+        "f": "volēns",
+        "src": "pattern",
+        "s": "",
+        "e": "volēns"
+        },
+        {
+        "f": "nōlēns",
+        "src": "pattern",
+        "s": "",
+        "e": "nōlēns"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Imperative",
+     "cols": [
+      {
+       "w": "nōlō",
+       "entry": "nōlō, nōlle, nōluī",
+       "gloss": "not want, be unwilling"
+      }
+     ],
+     "rows": [
+      {
+       "k": "imps",
+       "label": "Sg.",
+       "name": "imperative singular",
+       "cells": [
+        {
+        "f": "nōlī",
+        "src": "pattern",
+        "s": "",
+        "e": "nōlī"
+        }
+       ]
+      },
+      {
+       "k": "impp",
+       "label": "Pl.",
+       "name": "imperative plural",
+       "cells": [
+        {
+        "f": "nōlīte",
+        "src": "pattern",
+        "s": "",
+        "e": "nōlīte"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "A negative command: nōlī (to one person) or nōlīte (to more) with an infinitive. nōlī discēdere, don't leave! nōlīte timēre, don't be afraid! volō and mālō have no imperative. volēns, willing (gen. volentis); nōlēns, unwilling (gen. nōlentis); mālō has no participle."
+  },
+  {
+   "id": "c32-dummodo",
+   "ch": 32,
+   "kind": "noun",
+   "title": "The clause of dummodo",
+   "sub": "One condition, “so long as”: its verb is a subjunctive",
+   "blocks": [
+    {
+     "label": "Beside a present or a future",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "now",
+       "label": "“so long as”",
+       "name": "I will speak, so long as you (sg.) listen",
+       "cells": [
+        {
+        "f": "dīcam, dummodo audiās",
+        "src": "own",
+        "s": "dīcam, dummodo ",
+        "e": "audiās"
+        }
+       ]
+      },
+      {
+       "k": "nownot",
+       "label": "“so long as … not”",
+       "name": "so long as you (sg.) do not run",
+       "cells": [
+        {
+        "f": "dummodo nē currās",
+        "src": "own",
+        "s": "dummodo ",
+        "e": "nē currās"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Beside a past verb",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "past",
+       "label": "“so long as”",
+       "name": "I spoke, so long as you (sg.) listened",
+       "cells": [
+        {
+        "f": "dīxī, dummodo audīrēs",
+        "src": "own",
+        "s": "dīxī, dummodo ",
+        "e": "audīrēs"
+        }
+       ]
+      },
+      {
+       "k": "pastnot",
+       "label": "“so long as … not”",
+       "name": "so long as you (sg.) did not run",
+       "cells": [
+        {
+        "f": "dummodo nē currerēs",
+        "src": "own",
+        "s": "dummodo ",
+        "e": "nē currerēs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "The book’s name for such a clause is proviso. Its not is nē."
   }
  ]
 };
