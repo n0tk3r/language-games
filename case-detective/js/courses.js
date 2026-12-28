@@ -170,7 +170,8 @@ window.CD_COURSES = {
     { chapter: 33, grade: 9, src: "js/units/ch33.js", more: ["js/units/ch33t.js", "js/units/ch33l.js"] },
     { chapter: 34, grade: 9, src: "js/units/ch34.js", more: ["js/units/ch34t.js", "js/units/ch34l.js"] },
     { chapter: 35, grade: 9, src: "js/units/ch35.js", more: ["js/units/ch35t.js", "js/units/ch35l.js"] },
-    { chapter: 36, grade: 9, src: "js/units/ch36.js", more: ["js/units/ch36t.js", "js/units/ch36l.js"] }
+    { chapter: 36, grade: 9, src: "js/units/ch36.js", more: ["js/units/ch36t.js", "js/units/ch36l.js"] },
+    { chapter: 37, grade: 9, src: "js/units/ch37.js", more: ["js/units/ch37t.js", "js/units/ch37l.js"] }
   ],
 
   jobColors: {
@@ -183,7 +184,8 @@ window.CD_COURSES = {
     from: { color: "#885040", ink: "#7d4a3b", tint: "#e6d6c0" },     /* clay */
     sep: { color: "#b04858", ink: "#8d3a46", tint: "#eed4c4" },      /* rose */
     where: { color: "#185a50", ink: "#185a50", tint: "#d5e0d2" },    /* spruce */
-    pred: { color: "#1060a0", ink: "#0d5690", tint: "#d4dde3" }      /* steel blue */
+    pred: { color: "#1060a0", ink: "#0d5690", tint: "#d4dde3" },     /* steel blue */
+    loc: { color: "#6e1414", ink: "#6e1414", tint: "#ebcdbd" }       /* oxblood */
   },
   jobFallback: { ofCase: true, none: { color: "#5c4636", ink: "#5c4636", tint: "#e9dfcc" } },
 

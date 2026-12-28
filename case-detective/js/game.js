@@ -2501,11 +2501,12 @@
       /* (2.8) a name of one word with a hyphen in it (a sound in chapter 1's Sounds and Letters, "“yoo-woh”") does not
          break at the hyphen ("one" in the stylesheet): the net of fitAnswers measures it whole */
       var one = !o.latin && !ab && /^\S*[^\s-]-[^\s-]\S*$/.test(String(o.label));
+      /* (2.40) and an ending on a Latin card ("peregrīnātus, -a, -um sum") does not break at its hyphen either: txt() keeps it whole */
       var b = el("button", "opt" + (o.latin ? " latin" : "") + (ck ? " colored c-" + ck : "") + (p ? " has-pic" : ""));
       b.type = "button";
       b.setAttribute("data-k", o.k);
       b.innerHTML = '<span class="o-key" aria-hidden="true">' + (i + 1) + "</span>" + p + '<span class="o-txt"><span class="o-lab' + (one ? " one" : "") + '"' + (o.latin ? ' lang="la"' : "") + ">" +
-        (ab ? twoNames(o, ab) : esc(o.label)) + "</span>" +
+        (ab ? twoNames(o, ab) : o.latin ? txt(o.label) : esc(o.label)) + "</span>" +
         (o.sub ? '<span class="o-sub">' + esc(o.sub) + "</span>" : "") + '<span class="o-stamp" aria-hidden="true">' + esc(L.eliminated) + '</span></span><span class="o-mark" aria-hidden="true"></span>';
       box.appendChild(b);
     });

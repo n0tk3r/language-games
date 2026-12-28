@@ -17,7 +17,7 @@ function low(s) { return String(s || "").toLowerCase(); }
 var FINITE = { subjunctive: 1, imperative: 1, passive: 1, present: 1, imperfect: 1, future: 1, perfect: 1, pluperfect: 1 };
 var PREPS = "ā ab abs in cum ad dē ē ex sine sub ultrā per post prō trāns prae ante inter propter contrā circum apud intrā extrā super suprā praeter".split(" ");
 var INTR = "veniō currō errō labōrō rīdeō vīvō cēnō stō gaudeō valeō fugiō nāvigō taceō surgō maneō (re)maneō remaneō discēdō cadō cēdō iaceō".split(" ");
-var DEP = /^(arbitror|cōnor|ēgredior|experior|fateor|fruor|fungor|hortor|loquor|mīror|mōlior|morior|nāscor|patior|potior|proficīscor|rūsticor|sequor|ūtor|vēscor)$/;
+var DEP = /^(arbitror|cōnor|ēgredior|experior|fateor|fruor|fungor|hortor|loquor|mīror|mōlior|morior|nāscor|patior|peregrīnor|potior|proficīscor|rūsticor|sequor|ūtor|vēscor)$/;
 var OPEN = "utrum ut nē sī nisi dum quoniam quod quia postquam ubi quandō cūr quārē unde num utrum quot quamquam etsi cum quōmodo dummodo antequam priusquam dōnec".split(" ");
 function key(words) { return arr(words).map(function (w) { return low(w.w); }).join(" ").replace(/[.,!?;:“”‘’"]/g, ""); }
 function links(words) {
@@ -328,6 +328,8 @@ function links(words) {
     if (gq >= 0) { put(head(gq), i); continue; }
     /* vae mihi, woe to me: the dative belongs to the cry */
     if (r === "dat" && i > 0 && lem[i - 1] === "vae") { put(i - 1, i); continue; }
+    /* the person who may: the dative belongs to licet, not to the infinitive next to it (Vōbīs exīre licet) */
+    if (r === "dat" && pre < 0 && v >= 0 && lem[v] === "licet") { put(v, i); continue; }
     /* a preposition's words between a noun and its active participle: dē stēllīs loquentem */
     if (pre >= 0 && i + 1 < n && ptc(i + 1) && active(i + 1) && hd[i + 1] < pre) { put(i + 1, i); continue; }
     var to = -1, qm = i - 1;

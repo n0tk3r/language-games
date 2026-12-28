@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of one hundred and thirty-nine charts of the game Row the Endings, and ten charts of
+ * Case Detective: its own copy of one hundred and forty-eight charts of the game Row the Endings, and eleven charts of
  * its own
  * (window.CD_ROW_CHARTS).
  *
@@ -94,11 +94,15 @@
  * thirty-nine: chapter 36's six, fīō in its present system, its subjunctives, its perfect system with the participle of
  * faciō, its orders and infinitives, and veniō in a clause after imperat and imperāvit. And after them the game's own
  * chart c36-asking: eleven verbs of asking and ordering, each with “them” in the case it wants (imperō eīs, rogō eōs).
+ * (2.40) One hundred and forty-eight: chapter 37's nine, eō in its present system, its perfect system, its two pairs
+ * of subjunctives, its orders and infinitives, its participles with the gerundive, three compounds of eō, the cases of
+ * place (Rōma, domus, rūs) and the cases of time (hōra, nox, annus). And after them the game's own chart c37-licet:
+ * licet with six datives beside soleō with its six endings.
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
  *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam; (2.34) c31-cum; (2.35) c32-dummodo;
- *   (2.36) c33-if; (2.37) c34-voices; (2.38) c35-eleven; (2.39) c36-asking);
- *   ids: the others.
+ *   (2.36) c33-if; (2.37) c34-voices; (2.38) c35-eleven; (2.39) c36-asking;
+ *   (2.40) c37-licet); ids: the others.
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
  *   c19-perfect-passive, (2.26) of c23-participles-1 and c23-participles-2, (2.27) of c24-periphrastic and (2.28)
@@ -131,7 +135,10 @@
  *   infinitives and the participles have no second forms; the perfect charts' columns are glossed without "I" and the
  *   heads of c34-ablative have a comma (ūtor, liber: the verb and the noun of its two cells); (2.38) so have those of
  *   chapter 35's (serviō, patria), and c35-pronouns has eīs alone, as chapter 11's own copy; (2.39) of chapter 36's six
- *   the two-word cells have the masculine alone (factus est), and the imperfect subjunctive is fi|erem, as ag|erem.
+ *   the two-word cells have the masculine alone (factus est), and the imperfect subjunctive is fi|erem, as ag|erem;
+ *   (2.40) of chapter 37's nine the forms of eō show the stem the lessons teach (ī|s, e|unt, i|it, where Row has the
+ *   short forms whole), the second forms (īvī, iistī, itūra) are left out, and c37-eo-participles has no gerund, which
+ *   is chapter 39's.
  *   { id, ch, kind: "verb" | "noun" |
  *   "pronoun" | (2.29) "adjective", title, sub,
  *   note, vocOn?, blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s,
@@ -170,7 +177,8 @@
  *   eight: the verb's own entry; (2.37) chapter 34's eighteen: the entries of their verbs with three parts, and
  *   c34-hortor-perfect the three forms of "I", as chapter 19's; (2.38) chapter 35's six: each word with its
  *   English; (2.39) chapter 36's: fīō with its three parts, c36-fio-perfect the three forms of "I", c36-asking its
- *   verbs.
+ *   verbs; (2.40) chapter 37's: eō with its four parts, c37-eo-perfect the three forms of "I", c37-eo-compounds and
+ *   c37-licet their verbs, c37-place and c37-time their nouns with the English.
  *   Every other chart joins the entries and meanings of its first block's columns.
  * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
  *   eight, whose titles differ in one word; chapter 21's three, c22-ablatives and chapter 23's three; (2.27)
@@ -185,7 +193,8 @@
  *   ("Sī id facit"); (2.37) chapter 34's eighteen, by tense or mood and the form of "I" ("Future: sequar"), and
  *   c34-voices ("Deponent or passive?"); (2.38) chapter 35's six, by a word of the chart ("Dative with serviō") and
  *   c35-eleven ("The eleven verbs"); (2.39) chapter 36's seven, by tense or mood and the form of "I" ("Subjunctive:
- *   fīam") and c36-asking ("Verbs of asking"); every other chart's button has its title.
+ *   fīam") and c36-asking ("Verbs of asking"); (2.40) chapter 37's ten in the same way ("Perfect: iī", "Place: Rōmam",
+ *   "licet, soleō"); every other chart's button has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -248,6 +257,8 @@
  *   (2.39) So are those of chapter 36's seven: the short i of fit and fierī, the nominative beside fīō, fīet and fīat,
  *   what is borrowed from faciō, the subject of the clause after a verb of asking, and the two verbs that keep an
  *   infinitive.
+ *   (2.40) So are those of chapter 37's ten: the stem of eō with its two vowels, it against iit and erat against ierat,
+ *   the places that keep their preposition, the three answers of time, and licet, whose person stands in the dative.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -390,7 +401,16 @@ window.CD_ROW_CHARTS = {
   "c36-fio-perfect",
   "c36-fio-perfect-subj",
   "c36-fio-infinitives",
-  "c36-jussive"
+  "c36-jussive",
+  "c37-eo-indicative",
+  "c37-eo-perfect",
+  "c37-eo-subj",
+  "c37-eo-perfect-subj",
+  "c37-eo-infinitives",
+  "c37-eo-participles",
+  "c37-eo-compounds",
+  "c37-place",
+  "c37-time"
  ],
  "own": [
   "c22-ablatives",
@@ -402,7 +422,8 @@ window.CD_ROW_CHARTS = {
   "c33-if",
   "c34-voices",
   "c35-eleven",
-  "c36-asking"
+  "c36-asking",
+  "c37-licet"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -553,7 +574,17 @@ window.CD_ROW_CHARTS = {
   "c36-fio-perfect-subj": "<i>fīō</i>: the perfect and the pluperfect subjunctive",
   "c36-fio-infinitives": "<i>fīō</i>: the orders and the infinitives",
   "c36-jussive": "<i>veniō</i> in a clause after “commands” and “commanded”",
-  "c36-asking": "Verbs of asking: which case is “them”?"
+  "c36-asking": "Verbs of asking: which case is “them”?",
+  "c37-eo-indicative": "<i>eō</i>: the present, the imperfect, the future",
+  "c37-eo-perfect": "<i>eō</i>: the perfect, the pluperfect, the future perfect",
+  "c37-eo-subj": "<i>eō</i>: the present and the imperfect subjunctive",
+  "c37-eo-perfect-subj": "<i>eō</i>: the perfect and the pluperfect subjunctive",
+  "c37-eo-infinitives": "<i>eō</i>: the orders and the infinitives",
+  "c37-eo-participles": "<i>eō</i>: the participles and the gerundive",
+  "c37-eo-compounds": "<i>abeō</i>, <i>redeō</i>, <i>pereō</i>: three compounds of <i>eō</i>",
+  "c37-place": "<i>Rōma</i>, <i>domus</i>, <i>rūs</i>: to where, from where, at what place",
+  "c37-time": "<i>hōra</i>, <i>nox</i>, <i>annus</i>: how long, and when",
+  "c37-licet": "<i>licet</i> and <i>soleō</i>: “may” and “usually”"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -704,7 +735,17 @@ window.CD_ROW_CHARTS = {
   "c36-fio-perfect-subj": "The participle <i>factus, -a, -um</i> with <i>sim</i> or with <i>essem</i>: it agrees with the subject",
   "c36-fio-infinitives": "<i>Fierī</i> ends like a passive; <i>factus esse</i> has the participle of <i>faciō</i>",
   "c36-jussive": "After “commands” the present subjunctive, after “commanded” the imperfect",
-  "c36-asking": "<i>Eīs</i>, <i>eōs</i> or <i>ab eīs</i>: the verb decides, and English has the same “them” each time"
+  "c36-asking": "<i>Eīs</i>, <i>eōs</i> or <i>ab eīs</i>: the verb decides, and English has the same “them” each time",
+  "c37-eo-indicative": "The stem is <b>ī-</b>, but <b>e-</b> before <b>a</b>, <b>o</b> and <b>u</b>: <i>eō</i>, <i>eunt</i>",
+  "c37-eo-perfect": "The stem is <b>i-</b>, from <i>iī</i>. Before an <b>s</b> two of them make one long <b>ī</b>: <i>īstī</i>",
+  "c37-eo-subj": "The present has <b>e-</b> and the vowel <b>-a-</b>; the imperfect stands on the infinitive <i>īre</i>",
+  "c37-eo-perfect-subj": "<i>Ierim</i> has the stem of <i>iī</i>; <i>īssem</i> stands on the infinitive <i>īsse</i>",
+  "c37-eo-infinitives": "The shortest order in Latin has one letter: <i>ī</i>, go!",
+  "c37-eo-participles": "The nominative singular is <i>iēns</i>; all its other forms begin with <b>eunt-</b>",
+  "c37-eo-compounds": "A small word in front, and then the forms of <i>eō</i>: <i>it</i>, <i>abit</i>",
+  "c37-place": "No preposition with the name of a city, with <i>domus</i> or with <i>rūs</i>",
+  "c37-time": "How long? The accusative. When, or within what time? The ablative",
+  "c37-licet": "<i>Licet</i> stays as it is, and the person stands in the dative. <i>Soleō</i> has all six endings"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -855,7 +896,17 @@ window.CD_ROW_CHARTS = {
   "c36-fio-perfect-subj": "<i>Nesciō quid factum sit</i>, I do not know what has happened; <i>nesciēbam quid factum esset</i>, what had happened. For “I”, “you”, “we” any gender is right here.",
   "c36-fio-infinitives": "<i>Rēx fierī vult</i>, wants to become king; <i>crēdō hoc factum esse</i>, I believe that this has happened. The orders <i>fī</i> and <i>fīte</i> are rare.",
   "c36-jussive": "<i>Imperat mihi ut veniam</i>, commands me to come; <i>imperāvit eīs ut venīrent</i>, commanded them to come. With <i>nē</i>: not to come. The one who is asked is the subject of the clause.",
-  "c36-asking": "Then comes the order: <i>ut maneant</i>, to stay, or <i>nē maneant</i>, not to stay. Only <i>iubeō</i> and <i>cōgō</i> have an infinitive here: <i>eōs manēre iubeō</i>, I order them to stay."
+  "c36-asking": "Then comes the order: <i>ut maneant</i>, to stay, or <i>nē maneant</i>, not to stay. Only <i>iubeō</i> and <i>cōgō</i> have an infinitive here: <i>eōs manēre iubeō</i>, I order them to stay.",
+  "c37-eo-indicative": "The <b>i</b> of <i>it</i> is short, as before every final <b>-t</b>. <i>Ībat</i>, was going; <i>ībit</i>, will go. The compounds go the same way: <i>abit</i>, goes away; <i>redībit</i>, will return.",
+  "c37-eo-perfect": "<i>It</i>, goes; <i>iit</i>, went. <i>Erat</i>, was; <i>ierat</i>, had gone. The compounds go the same way: <i>rediit</i>, returned; <i>abierat</i>, had gone away.",
+  "c37-eo-subj": "<i>Eāmus</i>, let us go. <i>Imperat eīs ut eant</i>, commands them to go; <i>imperāvit eīs ut īrent</i>, commanded them to go. <i>Eam</i> is also “her”: <i>eam videō</i>, I see her.",
+  "c37-eo-perfect-subj": "<i>Sciō cūr abierint</i>, I know why they went away; <i>sciēbam cūr abīssent</i>, I knew why they had gone away. <i>Sī īssem</i>, if I had gone.",
+  "c37-eo-infinitives": "<i>Īre</i>, to go; <i>īsse</i>, to have gone; <i>itūrus esse</i>, to be about to go. So too the compounds: <i>redī</i>, go back! <i>exīte</i>, go out! <i>nōlī abīre</i>, do not go away!",
+  "c37-eo-participles": "<i>Iēns</i>, going; <i>itūrus</i>, about to go. The gerundive is always neuter, with a form of <i>sum</i>: <i>nōbīs eundum est</i>, we must go. The person stands in the dative.",
+  "c37-eo-compounds": "So too <i>adeō</i>, approach; <i>exeō</i>, go out; <i>ineō</i>, enter; <i>obeō</i>, meet, die. One letter tells the time: <i>exit</i>, goes out; <i>exiit</i>, went out.",
+  "c37-place": "Other places keep it: <i>ad urbem</i>, <i>ex urbe</i>, <i>in urbe</i>; a country too, <i>in Graeciā</i>. <i>Carthāgine</i> is “from Carthage” and “in Carthage”; <i>humī</i> is “on the ground”.",
+  "c37-time": "<i>Trēs hōrās</i>, for three hours; <i>tribus hōrīs</i>, within three hours; <i>nocte</i>, at night; <i>illō annō</i>, in that year. An age: <i>decem annōs nātus</i>, ten years old.",
+  "c37-licet": "An infinitive follows both: <i>licet mihi īre</i>, I may go; <i>īre soleō</i>, I usually go. In the past: <i>licēbat</i>, it was permitted; <i>solitus sum</i>, I was accustomed."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -954,7 +1005,17 @@ window.CD_ROW_CHARTS = {
   "c36-fio-perfect-subj": "<i>fīō, fierī, factus sum</i>, become, happen, be made",
   "c36-fio-infinitives": "<i>fīō, fierī, factus sum</i>, become, happen, be made",
   "c36-jussive": "<i>veniō, venīre, vēnī, ventum</i>, come",
-  "c36-asking": "<i>imperō</i>, command; <i>persuādeō</i>, persuade; <i>rogō</i>, <i>quaerō</i>, ask; <i>ōrō</i>, <i>petō</i>, beg; <i>iubeō</i>, order; <i>cōgō</i>, force"
+  "c36-asking": "<i>imperō</i>, command; <i>persuādeō</i>, persuade; <i>rogō</i>, <i>quaerō</i>, ask; <i>ōrō</i>, <i>petō</i>, beg; <i>iubeō</i>, order; <i>cōgō</i>, force",
+  "c37-eo-indicative": "<i>eō, īre, iī, itum</i>, go",
+  "c37-eo-perfect": "<i>iī</i>, I went; <i>ieram</i>, I had gone; <i>ierō</i>, I will have gone",
+  "c37-eo-subj": "<i>eō, īre, iī, itum</i>, go",
+  "c37-eo-perfect-subj": "<i>eō, īre, iī, itum</i>, go",
+  "c37-eo-infinitives": "<i>eō, īre, iī, itum</i>, go",
+  "c37-eo-participles": "<i>eō, īre, iī, itum</i>, go",
+  "c37-eo-compounds": "<i>abeō, abīre, abiī, abitum</i>, go away; <i>redeō, redīre, rediī, reditum</i>, go back, return; <i>pereō, perīre, periī, peritum</i>, perish",
+  "c37-place": "<i>Rōma</i>, Rome; <i>domus</i>, home; <i>rūs</i>, the country; <i>Athēnae</i>, Athens; <i>Syrācūsae</i>, Syracuse",
+  "c37-time": "<i>hōra</i>, hour; <i>nox</i>, night; <i>annus</i>, year",
+  "c37-licet": "<i>licet, licēre, licuit</i>, it is permitted, one may; <i>soleō, solēre, solitus sum</i>, be accustomed"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -1053,7 +1114,17 @@ window.CD_ROW_CHARTS = {
   "c36-fio-perfect-subj": "Perfect: <i>factus sim</i>",
   "c36-fio-infinitives": "Infinitives: <i>fierī</i>",
   "c36-jussive": "Clause: <i>ut veniam</i>",
-  "c36-asking": "Verbs of asking"
+  "c36-asking": "Verbs of asking",
+  "c37-eo-indicative": "Indicative: <i>eō</i>",
+  "c37-eo-perfect": "Perfect: <i>iī</i>",
+  "c37-eo-subj": "Subjunctive: <i>eam</i>",
+  "c37-eo-perfect-subj": "Perfect: <i>ierim</i>",
+  "c37-eo-infinitives": "Infinitives: <i>īre</i>",
+  "c37-eo-participles": "Participles: <i>iēns</i>",
+  "c37-eo-compounds": "Compounds: <i>abeō</i>",
+  "c37-place": "Place: <i>Rōmam</i>",
+  "c37-time": "Time: <i>trēs hōrās</i>",
+  "c37-licet": "<i>licet</i>, <i>soleō</i>"
  },
  "charts": [
   {
@@ -28945,6 +29016,1502 @@ window.CD_ROW_CHARTS = {
    ],
    "vocOn": false,
    "note": "Then comes the order: ut maneant, to stay, or nē maneant, not to stay. Only iubeō and cōgō have an infinitive here: eōs manēre iubeō, I order them to stay."
+  },
+  {
+   "id": "c37-eo-indicative",
+   "ch": 37,
+   "kind": "verb",
+   "title": "eō: present, imperfect, future",
+   "sub": "The stem i- (ī- before a consonant, short before final -t), but e- before a, o, u",
+   "blocks": [
+    {
+     "label": "Indicative",
+     "cols": [
+      {
+       "w": "present",
+       "entry": "eō",
+       "gloss": "go"
+      },
+      {
+       "w": "imperfect",
+       "entry": "ībam",
+       "gloss": "was going"
+      },
+      {
+       "w": "future",
+       "entry": "ībō",
+       "gloss": "will go"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "eō",
+        "src": "ref",
+        "s": "e",
+        "e": "ō"
+        },
+        {
+        "f": "ībam",
+        "src": "pattern",
+        "s": "ī",
+        "e": "bam"
+        },
+        {
+        "f": "ībō",
+        "src": "pattern",
+        "s": "ī",
+        "e": "bō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "īs",
+        "src": "ref",
+        "s": "ī",
+        "e": "s"
+        },
+        {
+        "f": "ībās",
+        "src": "pattern",
+        "s": "ī",
+        "e": "bās"
+        },
+        {
+        "f": "ībis",
+        "src": "pattern",
+        "s": "ī",
+        "e": "bis"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "it",
+        "src": "ref",
+        "s": "i",
+        "e": "t"
+        },
+        {
+        "f": "ībat",
+        "src": "pattern",
+        "s": "ī",
+        "e": "bat"
+        },
+        {
+        "f": "ībit",
+        "src": "pattern",
+        "s": "ī",
+        "e": "bit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "īmus",
+        "src": "ref",
+        "s": "ī",
+        "e": "mus"
+        },
+        {
+        "f": "ībāmus",
+        "src": "pattern",
+        "s": "ī",
+        "e": "bāmus"
+        },
+        {
+        "f": "ībimus",
+        "src": "pattern",
+        "s": "ī",
+        "e": "bimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "ītis",
+        "src": "ref",
+        "s": "ī",
+        "e": "tis"
+        },
+        {
+        "f": "ībātis",
+        "src": "pattern",
+        "s": "ī",
+        "e": "bātis"
+        },
+        {
+        "f": "ībitis",
+        "src": "pattern",
+        "s": "ī",
+        "e": "bitis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "eunt",
+        "src": "ref",
+        "s": "e",
+        "e": "unt"
+        },
+        {
+        "f": "ībant",
+        "src": "pattern",
+        "s": "ī",
+        "e": "bant"
+        },
+        {
+        "f": "ībunt",
+        "src": "pattern",
+        "s": "ī",
+        "e": "bunt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The stem is e- before a, o or u: eam, euntis. The imperfect and future take -bam and -bō, like laudābam and laudābō. The compounds go the same way: abībat, he was going away."
+  },
+  {
+   "id": "c37-eo-perfect",
+   "ch": 37,
+   "kind": "verb",
+   "title": "iī: perfect, pluperfect, future perfect",
+   "sub": "The 3rd principal part iī gives the stem i- (īv- is right too)",
+   "blocks": [
+    {
+     "label": "Indicative",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "iī",
+       "gloss": "went"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "ieram",
+       "gloss": "had gone"
+      },
+      {
+       "w": "future perfect",
+       "entry": "ierō",
+       "gloss": "will have gone"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "iī",
+        "src": "pattern",
+        "s": "i",
+        "e": "ī"
+        },
+        {
+        "f": "ieram",
+        "src": "pattern",
+        "s": "i",
+        "e": "eram"
+        },
+        {
+        "f": "ierō",
+        "src": "pattern",
+        "s": "i",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "īstī",
+        "src": "pattern",
+        "s": "ī",
+        "e": "stī"
+        },
+        {
+        "f": "ierās",
+        "src": "pattern",
+        "s": "i",
+        "e": "erās"
+        },
+        {
+        "f": "ieris",
+        "src": "pattern",
+        "s": "i",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "iit",
+        "src": "pattern",
+        "s": "i",
+        "e": "it"
+        },
+        {
+        "f": "ierat",
+        "src": "pattern",
+        "s": "i",
+        "e": "erat"
+        },
+        {
+        "f": "ierit",
+        "src": "pattern",
+        "s": "i",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "iimus",
+        "src": "pattern",
+        "s": "i",
+        "e": "imus"
+        },
+        {
+        "f": "ierāmus",
+        "src": "pattern",
+        "s": "i",
+        "e": "erāmus"
+        },
+        {
+        "f": "ierimus",
+        "src": "pattern",
+        "s": "i",
+        "e": "erimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "īstis",
+        "src": "pattern",
+        "s": "ī",
+        "e": "stis"
+        },
+        {
+        "f": "ierātis",
+        "src": "pattern",
+        "s": "i",
+        "e": "erātis"
+        },
+        {
+        "f": "ieritis",
+        "src": "pattern",
+        "s": "i",
+        "e": "eritis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "iērunt",
+        "src": "pattern",
+        "s": "i",
+        "e": "ērunt"
+        },
+        {
+        "f": "ierant",
+        "src": "pattern",
+        "s": "i",
+        "e": "erant"
+        },
+        {
+        "f": "ierint",
+        "src": "pattern",
+        "s": "i",
+        "e": "erint"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Before s, ii- usually contracts to ī- (one long ī), as in īsse, to have gone. The full forms on ii- and the forms on īv- are right here too."
+  },
+  {
+   "id": "c37-eo-subj",
+   "ch": 37,
+   "kind": "verb",
+   "title": "eō: present and imperfect subjunctive",
+   "sub": "The present on e-; the imperfect on the infinitive īre",
+   "blocks": [
+    {
+     "label": "Subjunctive",
+     "cols": [
+      {
+       "w": "present",
+       "entry": "eam",
+       "gloss": "go"
+      },
+      {
+       "w": "imperfect",
+       "entry": "īrem",
+       "gloss": "go"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "eam",
+        "src": "pattern",
+        "s": "e",
+        "e": "am"
+        },
+        {
+        "f": "īrem",
+        "src": "pattern",
+        "s": "ī",
+        "e": "rem"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "eās",
+        "src": "pattern",
+        "s": "e",
+        "e": "ās"
+        },
+        {
+        "f": "īrēs",
+        "src": "pattern",
+        "s": "ī",
+        "e": "rēs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "eat",
+        "src": "pattern",
+        "s": "e",
+        "e": "at"
+        },
+        {
+        "f": "īret",
+        "src": "pattern",
+        "s": "ī",
+        "e": "ret"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "eāmus",
+        "src": "pattern",
+        "s": "e",
+        "e": "āmus"
+        },
+        {
+        "f": "īrēmus",
+        "src": "pattern",
+        "s": "ī",
+        "e": "rēmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "eātis",
+        "src": "pattern",
+        "s": "e",
+        "e": "ātis"
+        },
+        {
+        "f": "īrētis",
+        "src": "pattern",
+        "s": "ī",
+        "e": "rētis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "eant",
+        "src": "pattern",
+        "s": "e",
+        "e": "ant"
+        },
+        {
+        "f": "īrent",
+        "src": "pattern",
+        "s": "ī",
+        "e": "rent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "imperat ut redeant, he orders them to go back; rogāvit ut abīrem, he asked me to go away. The compounds go the same way."
+  },
+  {
+   "id": "c37-eo-perfect-subj",
+   "ch": 37,
+   "kind": "verb",
+   "title": "ierim: perfect and pluperfect subjunctive",
+   "sub": "i- + -erim; the perfect infinitive īsse + -m",
+   "blocks": [
+    {
+     "label": "Subjunctive",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "ierim",
+       "gloss": "went"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "īssem",
+       "gloss": "had gone"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "ierim",
+        "src": "pattern",
+        "s": "i",
+        "e": "erim"
+        },
+        {
+        "f": "īssem",
+        "src": "pattern",
+        "s": "ī",
+        "e": "ssem"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "ierīs",
+        "src": "pattern",
+        "s": "i",
+        "e": "erīs"
+        },
+        {
+        "f": "īssēs",
+        "src": "pattern",
+        "s": "ī",
+        "e": "ssēs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "ierit",
+        "src": "pattern",
+        "s": "i",
+        "e": "erit"
+        },
+        {
+        "f": "īsset",
+        "src": "pattern",
+        "s": "ī",
+        "e": "sset"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "ierīmus",
+        "src": "pattern",
+        "s": "i",
+        "e": "erīmus"
+        },
+        {
+        "f": "īssēmus",
+        "src": "pattern",
+        "s": "ī",
+        "e": "ssēmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "ierītis",
+        "src": "pattern",
+        "s": "i",
+        "e": "erītis"
+        },
+        {
+        "f": "īssētis",
+        "src": "pattern",
+        "s": "ī",
+        "e": "ssētis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "ierint",
+        "src": "pattern",
+        "s": "i",
+        "e": "erint"
+        },
+        {
+        "f": "īssent",
+        "src": "pattern",
+        "s": "ī",
+        "e": "ssent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "nescit quō abierit, he does not know where he went; cum rediisset, when he had returned. The full forms on ii- and the forms on īv- are right here too."
+  },
+  {
+   "id": "c37-eo-infinitives",
+   "ch": 37,
+   "kind": "verb",
+   "title": "eō: imperative and infinitives",
+   "sub": "The imperative and the present, perfect and future infinitives",
+   "blocks": [
+    {
+     "label": "Imperative",
+     "cols": [
+      {
+       "w": "eō",
+       "entry": "eō, īre, iī, itum",
+       "gloss": "go"
+      }
+     ],
+     "rows": [
+      {
+       "k": "imps",
+       "label": "Sg.",
+       "name": "imperative singular",
+       "cells": [
+        {
+        "f": "ī",
+        "src": "pattern",
+        "s": "",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "impp",
+       "label": "Pl.",
+       "name": "imperative plural",
+       "cells": [
+        {
+        "f": "īte",
+        "src": "pattern",
+        "s": "",
+        "e": "īte"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "eō",
+       "entry": "eō, īre, iī, itum",
+       "gloss": "go"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ipr",
+       "label": "Present",
+       "name": "present infinitive",
+       "cells": [
+        {
+        "f": "īre",
+        "src": "pattern",
+        "s": "",
+        "e": "īre"
+        }
+       ]
+      },
+      {
+       "k": "ipf",
+       "label": "Perfect",
+       "name": "perfect infinitive",
+       "cells": [
+        {
+        "f": "īsse",
+        "src": "pattern",
+        "s": "",
+        "e": "īsse"
+        }
+       ]
+      },
+      {
+       "k": "ifu",
+       "label": "Future",
+       "name": "future infinitive",
+       "cells": [
+        {
+        "f": "itūrus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "itūrus esse"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The compounds go the same way: redī, go back! exīre, to go out. Any gender of the future infinitive is right here."
+  },
+  {
+   "id": "c37-eo-participles",
+   "ch": 37,
+   "kind": "verb",
+   "title": "eō: participles, gerundive, gerund",
+   "sub": "The present and future participles, the gerundive and the gerund; e- before u, as in eunt",
+   "blocks": [
+    {
+     "label": "Participle",
+     "cols": [
+      {
+       "w": "eō",
+       "entry": "eō, īre, iī, itum",
+       "gloss": "go"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ppr",
+       "label": "Present",
+       "name": "present participle",
+       "cells": [
+        {
+        "f": "iēns",
+        "src": "pattern",
+        "s": "",
+        "e": "iēns"
+        }
+       ]
+      },
+      {
+       "k": "pprg",
+       "label": "Pres. gen.",
+       "name": "present participle, genitive",
+       "cells": [
+        {
+        "f": "euntis",
+        "src": "pattern",
+        "s": "",
+        "e": "euntis"
+        }
+       ]
+      },
+      {
+       "k": "pfu",
+       "label": "Future",
+       "name": "future participle",
+       "cells": [
+        {
+        "f": "itūrus",
+        "src": "pattern",
+        "s": "",
+        "e": "itūrus"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Gerundive",
+     "cols": [
+      {
+       "w": "eō",
+       "entry": "eō, īre, iī, itum",
+       "gloss": "go"
+      }
+     ],
+     "rows": [
+      {
+       "k": "gdv",
+       "label": "Neuter",
+       "name": "gerundive (neuter)",
+       "cells": [
+        {
+        "f": "eundum",
+        "src": "pattern",
+        "s": "",
+        "e": "eundum"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The present participle means going, the future about to go; the gerund (chapter 39) is the verb as a noun: of going. eō takes no object, so its gerundive is only neuter, with est: one must go. Any gender of the future participle is right."
+  },
+  {
+   "id": "c37-eo-compounds",
+   "ch": 37,
+   "kind": "verb",
+   "title": "abeō, redeō, pereō: compounds of eō",
+   "sub": "The prefix and then eō's own forms: exit, inībat, obiit",
+   "blocks": [
+    {
+     "label": "Third person",
+     "cols": [
+      {
+       "w": "abeō",
+       "entry": "abeō, abīre, abiī, abitum",
+       "gloss": "go away"
+      },
+      {
+       "w": "redeō",
+       "entry": "redeō, redīre, rediī, reditum",
+       "gloss": "go back, return"
+      },
+      {
+       "w": "pereō",
+       "entry": "pereō, perīre, periī, peritum",
+       "gloss": "perish"
+      }
+     ],
+     "rows": [
+      {
+       "k": "pr",
+       "label": "Present",
+       "name": "third person singular, present",
+       "cells": [
+        {
+        "f": "abit",
+        "src": "pattern",
+        "s": "ab",
+        "e": "it"
+        },
+        {
+        "f": "redit",
+        "src": "pattern",
+        "s": "red",
+        "e": "it"
+        },
+        {
+        "f": "perit",
+        "src": "pattern",
+        "s": "per",
+        "e": "it"
+        }
+       ]
+      },
+      {
+       "k": "im",
+       "label": "Imperfect",
+       "name": "third person singular, imperfect",
+       "cells": [
+        {
+        "f": "abībat",
+        "src": "pattern",
+        "s": "ab",
+        "e": "ībat"
+        },
+        {
+        "f": "redībat",
+        "src": "pattern",
+        "s": "red",
+        "e": "ībat"
+        },
+        {
+        "f": "perībat",
+        "src": "pattern",
+        "s": "per",
+        "e": "ībat"
+        }
+       ]
+      },
+      {
+       "k": "fu",
+       "label": "Future",
+       "name": "third person singular, future",
+       "cells": [
+        {
+        "f": "abībit",
+        "src": "pattern",
+        "s": "ab",
+        "e": "ībit"
+        },
+        {
+        "f": "redībit",
+        "src": "pattern",
+        "s": "red",
+        "e": "ībit"
+        },
+        {
+        "f": "perībit",
+        "src": "pattern",
+        "s": "per",
+        "e": "ībit"
+        }
+       ]
+      },
+      {
+       "k": "pf",
+       "label": "Perfect",
+       "name": "third person singular, perfect",
+       "cells": [
+        {
+        "f": "abiit",
+        "src": "pattern",
+        "s": "ab",
+        "e": "iit"
+        },
+        {
+        "f": "rediit",
+        "src": "pattern",
+        "s": "red",
+        "e": "iit"
+        },
+        {
+        "f": "periit",
+        "src": "pattern",
+        "s": "per",
+        "e": "iit"
+        }
+       ]
+      },
+      {
+       "k": "ps",
+       "label": "Pres. subj.",
+       "name": "third person singular, present subjunctive",
+       "cells": [
+        {
+        "f": "abeat",
+        "src": "pattern",
+        "s": "ab",
+        "e": "eat"
+        },
+        {
+        "f": "redeat",
+        "src": "pattern",
+        "s": "red",
+        "e": "eat"
+        },
+        {
+        "f": "pereat",
+        "src": "pattern",
+        "s": "per",
+        "e": "eat"
+        }
+       ]
+      },
+      {
+       "k": "is",
+       "label": "Impf. subj.",
+       "name": "third person singular, imperfect subjunctive",
+       "cells": [
+        {
+        "f": "abīret",
+        "src": "pattern",
+        "s": "ab",
+        "e": "īret"
+        },
+        {
+        "f": "redīret",
+        "src": "pattern",
+        "s": "red",
+        "e": "īret"
+        },
+        {
+        "f": "perīret",
+        "src": "pattern",
+        "s": "per",
+        "e": "īret"
+        }
+       ]
+      },
+      {
+       "k": "pr3p",
+       "label": "Pres. 3rd pl.",
+       "name": "third person plural, present",
+       "cells": [
+        {
+        "f": "abeunt",
+        "src": "pattern",
+        "s": "ab",
+        "e": "eunt"
+        },
+        {
+        "f": "redeunt",
+        "src": "pattern",
+        "s": "red",
+        "e": "eunt"
+        },
+        {
+        "f": "pereunt",
+        "src": "pattern",
+        "s": "per",
+        "e": "eunt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "red- has a d before a vowel (redīre, but re- before a consonant). The perfect has no v: exiit, he went out; adiit, he approached."
+  },
+  {
+   "id": "c37-place",
+   "ch": 37,
+   "kind": "noun",
+   "title": "Rōma, domus, rūs: place to which, from which, where",
+   "sub": "Names of cities and towns, domus and rūs take no preposition",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "Rōma",
+       "entry": "Rōma, Rōmae, f.",
+       "gloss": "Rome"
+      },
+      {
+       "w": "domus",
+       "entry": "domus, domūs (domī), f.",
+       "gloss": "home"
+      },
+      {
+       "w": "rūs",
+       "entry": "rūs, rūris, n.",
+       "gloss": "the country"
+      }
+     ],
+     "rows": [
+      {
+       "k": "to",
+       "label": "To",
+       "name": "place to which (accusative)",
+       "cells": [
+        {
+        "f": "Rōmam",
+        "src": "pattern",
+        "s": "Rōm",
+        "e": "am"
+        },
+        {
+        "f": "domum",
+        "src": "pattern",
+        "s": "dom",
+        "e": "um"
+        },
+        {
+        "f": "rūs",
+        "src": "pattern",
+        "s": "rūs",
+        "e": ""
+        }
+       ]
+      },
+      {
+       "k": "from",
+       "label": "From",
+       "name": "place from which (ablative)",
+       "cells": [
+        {
+        "f": "Rōmā",
+        "src": "pattern",
+        "s": "Rōm",
+        "e": "ā"
+        },
+        {
+        "f": "domō",
+        "src": "pattern",
+        "s": "dom",
+        "e": "ō"
+        },
+        {
+        "f": "rūre",
+        "src": "pattern",
+        "s": "rūr",
+        "e": "e"
+        }
+       ]
+      },
+      {
+       "k": "at",
+       "label": "Where",
+       "name": "place where (locative)",
+       "cells": [
+        {
+        "f": "Rōmae",
+        "src": "pattern",
+        "s": "Rōm",
+        "e": "ae"
+        },
+        {
+        "f": "domī",
+        "src": "pattern",
+        "s": "dom",
+        "e": "ī"
+        },
+        {
+        "f": "rūrī",
+        "src": "pattern",
+        "s": "rūr",
+        "e": "ī"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "Athēnae",
+       "entry": "Athēnae, Athēnārum, f. pl.",
+       "gloss": "Athens"
+      },
+      {
+       "w": "Syrācūsae",
+       "entry": "Syrācūsae, Syrācūsārum, f. pl.",
+       "gloss": "Syracuse"
+      }
+     ],
+     "rows": [
+      {
+       "k": "to",
+       "label": "To",
+       "name": "place to which (accusative)",
+       "cells": [
+        {
+        "f": "Athēnās",
+        "src": "pattern",
+        "s": "Athēn",
+        "e": "ās"
+        },
+        {
+        "f": "Syrācūsās",
+        "src": "pattern",
+        "s": "Syrācūs",
+        "e": "ās"
+        }
+       ]
+      },
+      {
+       "k": "fromat",
+       "label": "From, where",
+       "name": "place from which or where (ablative, locative)",
+       "cells": [
+        {
+        "f": "Athēnīs",
+        "src": "pattern",
+        "s": "Athēn",
+        "e": "īs"
+        },
+        {
+        "f": "Syrācūsīs",
+        "src": "pattern",
+        "s": "Syrācūs",
+        "e": "īs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Other places take a preposition: in urbem, to the city; ex urbe, from the city; in urbe, in the city. Also humī, on the ground; Carthāginī, at Carthage."
+  },
+  {
+   "id": "c37-time",
+   "ch": 37,
+   "kind": "noun",
+   "title": "hōra, nox, annus: time when, within which, how long",
+   "sub": "How long: the accusative; time when or within which: the ablative",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "hōra",
+       "entry": "hōra, hōrae, f.",
+       "gloss": "hour"
+      },
+      {
+       "w": "nox",
+       "entry": "nox, noctis, f.",
+       "gloss": "night"
+      },
+      {
+       "w": "annus",
+       "entry": "annus, annī, m.",
+       "gloss": "year"
+      }
+     ],
+     "rows": [
+      {
+       "k": "accs",
+       "label": "Acc.",
+       "name": "accusative singular, how long",
+       "cells": [
+        {
+        "f": "hōram",
+        "src": "pattern",
+        "s": "hōr",
+        "e": "am"
+        },
+        {
+        "f": "noctem",
+        "src": "pattern",
+        "s": "noct",
+        "e": "em"
+        },
+        {
+        "f": "annum",
+        "src": "pattern",
+        "s": "ann",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "abls",
+       "label": "Abl.",
+       "name": "ablative singular, time when or within which",
+       "cells": [
+        {
+        "f": "hōrā",
+        "src": "pattern",
+        "s": "hōr",
+        "e": "ā"
+        },
+        {
+        "f": "nocte",
+        "src": "pattern",
+        "s": "noct",
+        "e": "e"
+        },
+        {
+        "f": "annō",
+        "src": "pattern",
+        "s": "ann",
+        "e": "ō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "hōra",
+       "entry": "hōra, hōrae, f.",
+       "gloss": "hour"
+      },
+      {
+       "w": "nox",
+       "entry": "nox, noctis, f.",
+       "gloss": "night"
+      },
+      {
+       "w": "annus",
+       "entry": "annus, annī, m.",
+       "gloss": "year"
+      }
+     ],
+     "rows": [
+      {
+       "k": "accp",
+       "label": "Acc.",
+       "name": "accusative plural, how long",
+       "cells": [
+        {
+        "f": "hōrās",
+        "src": "pattern",
+        "s": "hōr",
+        "e": "ās"
+        },
+        {
+        "f": "noctēs",
+        "src": "pattern",
+        "s": "noct",
+        "e": "ēs"
+        },
+        {
+        "f": "annōs",
+        "src": "pattern",
+        "s": "ann",
+        "e": "ōs"
+        }
+       ]
+      },
+      {
+       "k": "ablp",
+       "label": "Abl.",
+       "name": "ablative plural, time when or within which",
+       "cells": [
+        {
+        "f": "hōrīs",
+        "src": "pattern",
+        "s": "hōr",
+        "e": "īs"
+        },
+        {
+        "f": "noctibus",
+        "src": "pattern",
+        "s": "noct",
+        "e": "ibus"
+        },
+        {
+        "f": "annīs",
+        "src": "pattern",
+        "s": "ann",
+        "e": "īs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "prīmā lūce, at dawn; paucīs diēbus, within a few days; tōtam aestātem, for the whole summer; decem mēnsēs, for ten months. No preposition."
+  },
+  {
+   "id": "c37-licet",
+   "ch": 37,
+   "kind": "verb",
+   "title": "licet and soleō: “may” and “usually”",
+   "sub": "Licet stays as it is, and the person stands in the dative. Soleō has all six endings",
+   "blocks": [
+    {
+     "label": "Present",
+     "cols": [
+      {
+       "w": "may",
+       "entry": "licet",
+       "gloss": "it is permitted"
+      },
+      {
+       "w": "usually",
+       "entry": "soleō",
+       "gloss": "be accustomed"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "licet mihi",
+        "src": "own",
+        "s": "licet ",
+        "e": "mihi"
+        },
+        {
+        "f": "soleō",
+        "src": "own",
+        "s": "sol",
+        "e": "eō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "licet tibi",
+        "src": "own",
+        "s": "licet ",
+        "e": "tibi"
+        },
+        {
+        "f": "solēs",
+        "src": "own",
+        "s": "sol",
+        "e": "ēs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "licet eī",
+        "src": "own",
+        "s": "licet ",
+        "e": "eī"
+        },
+        {
+        "f": "solet",
+        "src": "own",
+        "s": "sol",
+        "e": "et"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "licet nōbīs",
+        "src": "own",
+        "s": "licet ",
+        "e": "nōbīs"
+        },
+        {
+        "f": "solēmus",
+        "src": "own",
+        "s": "sol",
+        "e": "ēmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "licet vōbīs",
+        "src": "own",
+        "s": "licet ",
+        "e": "vōbīs"
+        },
+        {
+        "f": "solētis",
+        "src": "own",
+        "s": "sol",
+        "e": "ētis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "licet eīs",
+        "src": "own",
+        "s": "licet ",
+        "e": "eīs"
+        },
+        {
+        "f": "solent",
+        "src": "own",
+        "s": "sol",
+        "e": "ent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "An infinitive follows both: licet mihi īre, I may go; īre soleō, I usually go. In the past: licēbat, it was permitted; solitus sum, I was accustomed."
   }
  ]
 };
