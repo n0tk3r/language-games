@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of one hundred and fifty-five charts of the game Row the Endings, and thirteen charts of
+ * Case Detective: its own copy of one hundred and fifty-eight charts of the game Row the Endings, and fourteen charts of
  * its own
  * (window.CD_ROW_CHARTS).
  *
@@ -104,11 +104,16 @@
  * (2.42) One hundred and fifty-five: chapter 39's three, the gerund of the five model verbs, the gerund beside the
  * gerundive (petendī, pācis petendae), and the two ways to say what for, with ad and with causā. And after them the
  * game's own chart c39-reading: the forms of legō that English says as "reading".
+ * (2.43) One hundred and fifty-eight: chapter 40's three, the last of the book: three verbs asked with -ne, nōnne and
+ * num, the clauses of fearing with nē and ut (Row's second forms with nē nōn stand in the note), and the genitive and
+ * the ablative of description (pulcher vultus where Row says laetus vultus, a word of no list of the book). And after
+ * them the game's own chart c40-clauses: nē audiat and ut audiat after a deed, an asking, a sign word and a fear.
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
  *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam; (2.34) c31-cum; (2.35) c32-dummodo;
  *   (2.36) c33-if; (2.37) c34-voices; (2.38) c35-eleven; (2.39) c36-asking;
- *   (2.40) c37-licet; (2.41) c38-datives; (2.42) c39-reading); ids: the others.
+ *   (2.40) c37-licet; (2.41) c38-datives; (2.42) c39-reading;
+ *   (2.43) c40-clauses); ids: the others.
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
  *   c19-perfect-passive, (2.26) of c23-participles-1 and c23-participles-2, (2.27) of c24-periphrastic and (2.28)
@@ -186,7 +191,8 @@
  *   verbs; (2.40) chapter 37's: eō with its four parts, c37-eo-perfect the three forms of "I", c37-eo-compounds and
  *   c37-licet their verbs, c37-place and c37-time their nouns with the English; (2.41) chapter 38's: the verbs of the
  *   supines, crēdō with its four parts, the four nouns of the dative of reference, c38-datives the word mihi;
- *   (2.42) chapter 39's: the verbs of the gerund, petō and pāx, the three nouns and verbs of c39-purpose, legō.
+ *   (2.42) chapter 39's: the verbs of the gerund, petō and pāx, the three nouns and verbs of c39-purpose, legō;
+ *   (2.43) chapter 40's: the three verbs asked, the verbs after a fear, the four nouns of a description, audiō.
  *   Every other chart joins the entries and meanings of its first block's columns.
  * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
  *   eight, whose titles differ in one word; chapter 21's three, c22-ablatives and chapter 23's three; (2.27)
@@ -203,7 +209,8 @@
  *   c35-eleven ("The eleven verbs"); (2.39) chapter 36's seven, by tense or mood and the form of "I" ("Subjunctive:
  *   fīam") and c36-asking ("Verbs of asking"); (2.40) chapter 37's ten in the same way ("Perfect: iī", "Place: Rōmam",
  *   "licet, soleō"); (2.41) chapter 38's five ("Supine: dictū", "quī crēdat", "Six datives"); (2.42) chapter 39's four
- *   ("Gerund: laudandī", "ad or causā"); every other chart's button has its title.
+ *   ("Gerund: laudandī", "ad or causā"); (2.43) chapter 40's four ("nōnne and num", "Fear: timeō nē"); every other
+ *   chart's button has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -272,6 +279,8 @@
  *   the dative that a whole statement can do without. c38-characteristic has "a fact" and "a kind" above its columns.
  *   (2.42) So are those of chapter 39's four: the noun that a verb becomes, the describing word beside its noun, and the
  *   tests that tell one "reading" from another. c39-purpose has "ad …" and "… causā" above its columns.
+ *   (2.43) So are those of chapter 40's four: the English of the three questions, what nē and ut say after a fear, and
+ *   when a description has the one case and when the other.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -430,7 +439,10 @@ window.CD_ROW_CHARTS = {
   "c38-reference",
   "c39-gerund",
   "c39-phrases",
-  "c39-purpose"
+  "c39-purpose",
+  "c40-questions",
+  "c40-fear",
+  "c40-description"
  ],
  "own": [
   "c22-ablatives",
@@ -445,7 +457,8 @@ window.CD_ROW_CHARTS = {
   "c36-asking",
   "c37-licet",
   "c38-datives",
-  "c39-reading"
+  "c39-reading",
+  "c40-clauses"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -615,7 +628,11 @@ window.CD_ROW_CHARTS = {
   "c39-gerund": "The gerund: <i>laudandī</i>, <i>laudandō</i>",
   "c39-phrases": "Gerund and gerundive: <i>petendī</i>, <i>pācis petendae</i>",
   "c39-purpose": "“In order to”: <i>ad</i> or <i>causā</i>",
-  "c39-reading": "Which “reading” is it?"
+  "c39-reading": "Which “reading” is it?",
+  "c40-questions": "Questions with <b>-ne</b>, <i>nōnne</i> and <i>num</i>",
+  "c40-fear": "Afraid that: <i>timeō nē</i>, <i>timeō ut</i>",
+  "c40-description": "What kind: <i>magnae virtūtis</i>, <i>magnā virtūte</i>",
+  "c40-clauses": "Four clauses with <i>nē</i> and <i>ut</i>"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -785,7 +802,11 @@ window.CD_ROW_CHARTS = {
   "c39-gerund": "A verb as a noun: the stem, <b>-nd-</b> and the endings of <i>dōnum</i>, singular only",
   "c39-phrases": "The gerund is a noun. The gerundive describes a noun and agrees with it",
   "c39-purpose": "<i>Ad</i> with an accusative, or a genitive with <i>causā</i> after it",
-  "c39-reading": "English says “reading” each time. Latin has a verb, a noun and a describing word"
+  "c39-reading": "English says “reading” each time. Latin has a verb, a noun and a describing word",
+  "c40-questions": "<b>-ne</b> on the first word leaves the answer open, <i>nōnne</i> hopes for a yes, <i>num</i> expects a no",
+  "c40-fear": "<i>Nē</i> says “that”, <i>ut</i> says “that … not”: the reverse of a purpose",
+  "c40-description": "A noun and its adjective, genitive or ablative, tell what kind of person or thing",
+  "c40-clauses": "The words before the clause decide what <i>nē</i> and <i>ut</i> mean"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -955,7 +976,11 @@ window.CD_ROW_CHARTS = {
   "c39-gerund": "No nominative: the infinitive does that work, <i>legere bonum est</i>, reading is good. <i>Ars scrībendī</i>, the art of writing; <i>legendō discimus</i>, we learn by reading.",
   "c39-phrases": "With an object Latin takes the gerundive: <i>cupidus librōrum legendōrum</i>, eager to read books; after a preposition always, <i>ad pācem petendam</i>. The dative is rare.",
   "c39-purpose": "<i>Ad urbem videndam</i> and <i>urbis videndae causā</i> both say “to see the city”. With no noun the gerund stands: <i>ad discendum</i>, <i>discendī causā</i>, to learn.",
-  "c39-reading": "Two tests. With “while” before it, it is the participle, <i>puella legēns</i>. With “of, by, for, about” before it, it is the gerund, or the gerundive beside a noun."
+  "c39-reading": "Two tests. With “while” before it, it is the participle, <i>puella legēns</i>. With “of, by, for, about” before it, it is the gerund, or the gerundive beside a noun.",
+  "c40-questions": "<i>Vēnēruntne?</i> “Did they come?” <i>Nōnne vēnērunt?</i> “They came, didn’t they?” <i>Num vēnērunt?</i> “They didn’t come, did they?”",
+  "c40-fear": "<i>Timeō nē veniant</i>, I am afraid that they will come; <i>timuī ut venīrent</i>, I was afraid that they would not come. So too <i>metuō</i> and <i>vereor</i>. <i>Nē nōn</i> can stand for <i>ut</i>.",
+  "c40-description": "<i>Fēmina magnae virtūtis</i>, a woman of great courage; <i>puer ingentī nāsō</i>, a boy with a huge nose. The body has the ablative, a number the genitive: <i>puer novem annōrum</i>.",
+  "c40-clauses": "<i>Fugit</i> is a deed with an aim, <i>rogat</i> an asking, <i>tam</i> a sign word, <i>timet</i> a fear. After a fear the two change places: <i>nē</i> is “that”, <i>ut</i> is “that … not”."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -1073,7 +1098,11 @@ window.CD_ROW_CHARTS = {
   "c39-gerund": "<i>laudō</i>, praise; <i>moneō</i>, warn; <i>agō</i>, do; <i>audiō</i>, hear; <i>capiō</i>, take",
   "c39-phrases": "<i>petō, petere, petīvī, petītum</i>, seek; <i>pāx, pācis</i>, peace",
   "c39-purpose": "<i>dux</i>, leader; <i>rēs</i>, affair; <i>dōnum</i>, gift; <i>legō</i>, choose; <i>gerō</i>, manage; <i>dō</i>, give",
-  "c39-reading": "<i>legō, legere, lēgī, lēctum</i>, read"
+  "c39-reading": "<i>legō, legere, lēgī, lēctum</i>, read",
+  "c40-questions": "<i>videō</i>, see; <i>crēdō</i>, believe; <i>veniō</i>, come",
+  "c40-fear": "<i>crēdō</i>, believe; <i>veniō</i>, come; <i>sum</i>, be",
+  "c40-description": "<i>virtūs, virtūtis</i>, courage; <i>ingenium</i>, talent; <i>nāsus</i>, nose; <i>vultus</i>, face",
+  "c40-clauses": "<i>audiō, audīre, audīvī, audītum</i>, hear, listen to"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -1191,7 +1220,11 @@ window.CD_ROW_CHARTS = {
   "c39-gerund": "Gerund: <i>laudandī</i>",
   "c39-phrases": "<i>pācis petendae</i>",
   "c39-purpose": "<i>ad</i> or <i>causā</i>",
-  "c39-reading": "Which “reading”?"
+  "c39-reading": "Which “reading”?",
+  "c40-questions": "<i>nōnne</i> and <i>num</i>",
+  "c40-fear": "Fear: <i>timeō nē</i>",
+  "c40-description": "<i>magnā virtūte</i>",
+  "c40-clauses": "<i>nē</i> and <i>ut</i>"
  },
  "charts": [
   {
@@ -31814,6 +31847,491 @@ window.CD_ROW_CHARTS = {
    ],
    "vocOn": false,
    "note": "Two tests. With “while” before it, it is the participle, puella legēns. With “of, by, for, about” before it, it is the gerund, or the gerundive beside a noun."
+  },
+  {
+   "id": "c40-questions",
+   "ch": 40,
+   "kind": "verb",
+   "title": "vidēs, crēdit, vēnērunt: questions with -ne, nōnne and num",
+   "sub": "Each column's verb, asked three ways",
+   "blocks": [
+    {
+     "label": "Question",
+     "cols": [
+      {
+       "w": "vidēs",
+       "entry": "vidēs",
+       "gloss": "you (sg.) see"
+      },
+      {
+       "w": "crēdit",
+       "entry": "crēdit",
+       "gloss": "he, she or it believes"
+      },
+      {
+       "w": "vēnērunt",
+       "entry": "vēnērunt",
+       "gloss": "they came"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ne",
+       "label": "Plain",
+       "name": "plain yes-or-no question",
+       "cells": [
+        {
+        "f": "vidēsne",
+        "src": "pattern",
+        "s": "vidēs",
+        "e": "ne"
+        },
+        {
+        "f": "crēditne",
+        "src": "pattern",
+        "s": "crēdit",
+        "e": "ne"
+        },
+        {
+        "f": "vēnēruntne",
+        "src": "pattern",
+        "s": "vēnērunt",
+        "e": "ne"
+        }
+       ]
+      },
+      {
+       "k": "nonne",
+       "label": "Expects yes",
+       "name": "question expecting the answer yes",
+       "cells": [
+        {
+        "f": "nōnne vidēs",
+        "src": "pattern",
+        "s": "nōnne vidēs",
+        "e": ""
+        },
+        {
+        "f": "nōnne crēdit",
+        "src": "pattern",
+        "s": "nōnne crēdit",
+        "e": ""
+        },
+        {
+        "f": "nōnne vēnērunt",
+        "src": "pattern",
+        "s": "nōnne vēnērunt",
+        "e": ""
+        }
+       ]
+      },
+      {
+       "k": "num",
+       "label": "Expects no",
+       "name": "question expecting the answer no",
+       "cells": [
+        {
+        "f": "num vidēs",
+        "src": "pattern",
+        "s": "num vidēs",
+        "e": ""
+        },
+        {
+        "f": "num crēdit",
+        "src": "pattern",
+        "s": "num crēdit",
+        "e": ""
+        },
+        {
+        "f": "num vēnērunt",
+        "src": "pattern",
+        "s": "num vēnērunt",
+        "e": ""
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "-ne goes on the first word and asks plainly: audīsne mē? do you hear me? nōnne expects yes: you hear me, don't you? num expects no: you don't hear me, do you?"
+  },
+  {
+   "id": "c40-fear",
+   "ch": 40,
+   "kind": "verb",
+   "title": "timeō nē, timeō ut: clauses of fearing",
+   "sub": "nē for that, ut for that ... not: the subjunctive, in sequence",
+   "blocks": [
+    {
+     "label": "Third person plural",
+     "cols": [
+      {
+       "w": "crēdō",
+       "entry": "crēdō, crēdere, crēdidī, crēditum",
+       "gloss": "believe, trust"
+      },
+      {
+       "w": "veniō",
+       "entry": "veniō, venīre, vēnī, ventum",
+       "gloss": "come"
+      },
+      {
+       "w": "sum",
+       "entry": "sum, esse, fuī, futūrum",
+       "gloss": "be"
+      }
+     ],
+     "rows": [
+      {
+       "k": "pn",
+       "label": "timeō: that",
+       "name": "third person plural, after timeō, that",
+       "cells": [
+        {
+        "f": "nē crēdant",
+        "src": "pattern",
+        "s": "nē crēd",
+        "e": "ant"
+        },
+        {
+        "f": "nē veniant",
+        "src": "pattern",
+        "s": "nē ven",
+        "e": "iant"
+        },
+        {
+        "f": "nē sint",
+        "src": "pattern",
+        "s": "nē si",
+        "e": "nt"
+        }
+       ]
+      },
+      {
+       "k": "pu",
+       "label": "timeō: that not",
+       "name": "third person plural, after timeō, that ... not",
+       "cells": [
+        {
+        "f": "ut crēdant",
+        "src": "pattern",
+        "s": "ut crēd",
+        "e": "ant"
+        },
+        {
+        "f": "ut veniant",
+        "src": "pattern",
+        "s": "ut ven",
+        "e": "iant"
+        },
+        {
+        "f": "ut sint",
+        "src": "pattern",
+        "s": "ut si",
+        "e": "nt"
+        }
+       ]
+      },
+      {
+       "k": "sn",
+       "label": "timuī: that",
+       "name": "third person plural, after timuī, that",
+       "cells": [
+        {
+        "f": "nē crēderent",
+        "src": "pattern",
+        "s": "nē crēd",
+        "e": "erent"
+        },
+        {
+        "f": "nē venīrent",
+        "src": "pattern",
+        "s": "nē ven",
+        "e": "īrent"
+        },
+        {
+        "f": "nē essent",
+        "src": "pattern",
+        "s": "nē esse",
+        "e": "nt"
+        }
+       ]
+      },
+      {
+       "k": "su",
+       "label": "timuī: that not",
+       "name": "third person plural, after timuī, that ... not",
+       "cells": [
+        {
+        "f": "ut crēderent",
+        "src": "pattern",
+        "s": "ut crēd",
+        "e": "erent"
+        },
+        {
+        "f": "ut venīrent",
+        "src": "pattern",
+        "s": "ut ven",
+        "e": "īrent"
+        },
+        {
+        "f": "ut essent",
+        "src": "pattern",
+        "s": "ut esse",
+        "e": "nt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "timeō nē cadat, I fear that he will fall; timuī ut audīret, I feared that he would not hear: the reverse of purpose. For a fear of what may happen, the present subjunctive after a present or future verb of fearing, the imperfect after a past one; metuō and vereor too."
+  },
+  {
+   "id": "c40-description",
+   "ch": 40,
+   "kind": "noun",
+   "title": "virtūs, ingenium, nāsus, vultus: the genitive and ablative of description",
+   "sub": "A noun and its adjective tell what kind of person or thing",
+   "blocks": [
+    {
+     "label": "Description",
+     "cols": [
+      {
+       "w": "virtūs",
+       "entry": "magna virtūs, magnae virtūtis, f.",
+       "gloss": "great courage"
+      },
+      {
+       "w": "ingenium",
+       "entry": "summum ingenium, summī ingeniī, n.",
+       "gloss": "the highest talent"
+      }
+     ],
+     "rows": [
+      {
+       "k": "gen",
+       "label": "Gen.",
+       "name": "genitive of description",
+       "cells": [
+        {
+        "f": "magnae virtūtis",
+        "src": "pattern",
+        "s": "magnae virtūt",
+        "e": "is"
+        },
+        {
+        "f": "summī ingeniī",
+        "src": "pattern",
+        "s": "summī ingeni",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "abl",
+       "label": "Abl.",
+       "name": "ablative of description",
+       "cells": [
+        {
+        "f": "magnā virtūte",
+        "src": "pattern",
+        "s": "magnā virtūt",
+        "e": "e"
+        },
+        {
+        "f": "summō ingeniō",
+        "src": "pattern",
+        "s": "summō ingeni",
+        "e": "ō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Description",
+     "cols": [
+      {
+       "w": "nāsus",
+       "entry": "ingēns nāsus, ingentis nāsī, m.",
+       "gloss": "a huge nose"
+      },
+      {
+       "w": "vultus",
+       "entry": "pulcher vultus, pulchrī vultūs, m.",
+       "gloss": "a handsome face"
+      }
+     ],
+     "rows": [
+      {
+       "k": "gen",
+       "label": "Gen.",
+       "name": "genitive of description",
+       "cells": [
+        {
+        "f": "ingentis nāsī",
+        "src": "pattern",
+        "s": "ingentis nās",
+        "e": "ī"
+        },
+        {
+        "f": "pulchrī vultūs",
+        "src": "pattern",
+        "s": "pulchrī vult",
+        "e": "ūs"
+        }
+       ]
+      },
+      {
+       "k": "abl",
+       "label": "Abl.",
+       "name": "ablative of description",
+       "cells": [
+        {
+        "f": "ingentī nāsō",
+        "src": "pattern",
+        "s": "ingentī nās",
+        "e": "ō"
+        },
+        {
+        "f": "pulchrō vultū",
+        "src": "pattern",
+        "s": "pulchrō vult",
+        "e": "ū"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Never the noun alone: vir summae sapientiae or summā sapientiā, a man of the greatest wisdom. The ablative is usual for the body and looks, the genitive for measure and number: fossa decem pedum, a ditch ten feet wide."
+  },
+  {
+   "id": "c40-clauses",
+   "ch": 40,
+   "kind": "noun",
+   "title": "Four clauses with nē and ut",
+   "sub": "The words before the clause decide what nē and ut mean",
+   "blocks": [
+    {
+     "label": "nē",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "npurp",
+       "label": "“so that … not”",
+       "name": "so that … not: a purpose clause",
+       "cells": [
+        {
+        "f": "fugit nē audiat",
+        "src": "own",
+        "s": "fugit nē audi",
+        "e": "at"
+        }
+       ]
+      },
+      {
+       "k": "njnc",
+       "label": "“not to”",
+       "name": "not to: a jussive noun clause",
+       "cells": [
+        {
+        "f": "rogat nē audiat",
+        "src": "own",
+        "s": "rogat nē audi",
+        "e": "at"
+        }
+       ]
+      },
+      {
+       "k": "nfear",
+       "label": "“that”",
+       "name": "that: a clause of fearing",
+       "cells": [
+        {
+        "f": "timet nē audiat",
+        "src": "own",
+        "s": "timet nē audi",
+        "e": "at"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "ut",
+     "cols": [
+      {
+       "w": "Example",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "upurp",
+       "label": "“to, so that”",
+       "name": "to, so that: a purpose clause",
+       "cells": [
+        {
+        "f": "tacet ut audiat",
+        "src": "own",
+        "s": "tacet ut audi",
+        "e": "at"
+        }
+       ]
+      },
+      {
+       "k": "ujnc",
+       "label": "“to”",
+       "name": "to: a jussive noun clause",
+       "cells": [
+        {
+        "f": "rogat ut audiat",
+        "src": "own",
+        "s": "rogat ut audi",
+        "e": "at"
+        }
+       ]
+      },
+      {
+       "k": "ures",
+       "label": "“that”",
+       "name": "that: a result clause",
+       "cells": [
+        {
+        "f": "tam bonus est ut audiat",
+        "src": "own",
+        "s": "tam bonus est ut audi",
+        "e": "at"
+        }
+       ]
+      },
+      {
+       "k": "ufear",
+       "label": "“that … not”",
+       "name": "that … not: a clause of fearing",
+       "cells": [
+        {
+        "f": "timet ut audiat",
+        "src": "own",
+        "s": "timet ut audi",
+        "e": "at"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "Fugit is a deed with an aim, rogat an asking, tam a sign word, timet a fear. After a fear the two change places: nē is “that”, ut is “that … not”."
   }
  ]
 };

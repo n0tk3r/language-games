@@ -3,7 +3,7 @@
  * Data only: this file sets window.CD_VERBS and has no other effect. Do not edit it by hand: it is written by a
  * build script from the vocabulary file of the build (wheelock-vocabulary-by-chapter.json) and a short list of
  * overrides, each with its reason (the short a of dō, the irregular and defective verbs, the semi-deponents,
- * the short imperatives, the split of (re)maneō and (cog)nōscō, the glosses of chapters 1 to 39, the verbs
+ * the short imperatives, the split of (re)maneō and (cog)nōscō, the glosses of chapters 1 to 40, the verbs
  * never drilled). The forms are not stored here: js/verbdrill.js makes them from the principal parts, and its
  * tests hold them against the charts of the reference (section 7) and a reviewed list of every form a ready
  * chapter may ask.
@@ -11,8 +11,8 @@
  * Shape: { source, persons, verbs: [ { id, chapter, grade, entry, headword, parts, conj, voice, meaning, gloss,
  *   glossReviewed, en: { v, s?, ing?, past?, pp? }, note?, special?, forms?, idioms?, splitFrom? } ] }
  * conj: 1, 2, 3, 3-io, 4, irregular, defective. voice: active, deponent, semi-deponent, passive.
- * gloss: the English verb the drill's prompts use (reviewed by hand for chapters 1 to 39; by rule after that).
- * en.past, en.pp: the English past and past participle (chapters 1 to 39; ōdī's none), for the perfect tenses.
+ * gloss: the English verb the drill's prompts use (reviewed by hand for chapters 1 to 40).
+ * en.past, en.pp: the English past and past participle (chapters 1 to 40; ōdī's none), for the perfect tenses.
  * en.s, en.ing: every verb but coepī (“began”), which has no present: its English lines are given by hand.
  * forms: single cells that the rule does not give (dō: dās, dā). special: points the drill must know (perf:has: the
  * perfect's English is “has ___” alone, as the plain past fits the imperfect too; passive:no: from chapter 18 the
@@ -265,11 +265,11 @@ window.CD_VERBS = {
 {"id":"ch39-orno","chapter":39,"grade":9,"entry":"ōrnō, ōrnāre, ōrnāvī, ōrnātum","headword":"ōrnō","parts":["ōrnō","ōrnāre","ōrnāvī","ōrnātum"],"conj":"1","voice":"active","meaning":"equip, furnish, adorn, decorate","gloss":"decorate","glossReviewed":true,"en":{"v":"decorate","s":"decorates","ing":"decorating","past":"decorated","pp":"decorated"}},
 {"id":"ch39-pernocto","chapter":39,"grade":9,"entry":"pernoctō, pernoctāre, pernoctāvī, pernoctātum","headword":"pernoctō","parts":["pernoctō","pernoctāre","pernoctāvī","pernoctātum"],"conj":"1","voice":"active","meaning":"spend/occupy the night","gloss":"spend the night","glossReviewed":true,"en":{"v":"spend the night","s":"spends the night","ing":"spending the night","past":"spent the night","pp":"spent the night"},"special":["passive:no"]},
 {"id":"ch39-transeo","chapter":39,"grade":9,"entry":"trānseō, trānsīre, trānsiī, trānsitum","headword":"trānseō","parts":["trānseō","trānsīre","trānsiī","trānsitum"],"conj":"2","voice":"active","meaning":"go across, cross; pass over, ignore","gloss":"cross","glossReviewed":true,"en":{"v":"cross","s":"crosses","ing":"crossing","past":"crossed","pp":"crossed"},"special":["go","passive:no"]},
-{"id":"ch40-explico","chapter":40,"grade":9,"entry":"explicō, explicāre, explicāvī, explicātum","headword":"explicō","parts":["explicō","explicāre","explicāvī","explicātum"],"conj":"1","voice":"active","meaning":"unfold, explain, spread out, deploy","gloss":"unfold","glossReviewed":false,"en":{"v":"unfold","s":"unfolds","ing":"unfolding"}},
-{"id":"ch40-fatigo","chapter":40,"grade":9,"entry":"fatīgō, fatīgāre, fatīgāvī, fatīgātum","headword":"fatīgō","parts":["fatīgō","fatīgāre","fatīgāvī","fatīgātum"],"conj":"1","voice":"active","meaning":"weary, tire out","gloss":"weary","glossReviewed":false,"en":{"v":"weary","s":"wearies","ing":"wearying"}},
-{"id":"ch40-for","chapter":40,"grade":9,"entry":"for, fārī, fātus sum","headword":"for","parts":["for","fārī","fātus sum"],"conj":"1","voice":"deponent","meaning":"speak (prophetically), talk, foretell","gloss":"speak","glossReviewed":false,"en":{"v":"speak","s":"speaks","ing":"speaking"},"special":["defective"]},
-{"id":"ch40-opinor","chapter":40,"grade":9,"entry":"opīnor, opīnārī, opīnātus sum","headword":"opīnor","parts":["opīnor","opīnārī","opīnātus sum"],"conj":"1","voice":"deponent","meaning":"suppose","gloss":"suppose","glossReviewed":false,"en":{"v":"suppose","s":"supposes","ing":"supposing"}},
-{"id":"ch40-reperio","chapter":40,"grade":9,"entry":"reperiō, reperīre, repperī, repertum","headword":"reperiō","parts":["reperiō","reperīre","repperī","repertum"],"conj":"4","voice":"active","meaning":"find, discover, learn, get","gloss":"find","glossReviewed":false,"en":{"v":"find","s":"finds","ing":"finding"}},
-{"id":"ch40-vereor","chapter":40,"grade":9,"entry":"vereor, verērī, veritus sum","headword":"vereor","parts":["vereor","verērī","veritus sum"],"conj":"2","voice":"deponent","meaning":"show reverence for, respect, be afraid of, fear","gloss":"show reverence for","glossReviewed":false,"en":{"v":"show reverence for","s":"shows reverence for","ing":"showing reverence for"}}
+{"id":"ch40-explico","chapter":40,"grade":9,"entry":"explicō, explicāre, explicāvī, explicātum","headword":"explicō","parts":["explicō","explicāre","explicāvī","explicātum"],"conj":"1","voice":"active","meaning":"unfold, explain, spread out, deploy","gloss":"unfold","glossReviewed":true,"en":{"v":"unfold","s":"unfolds","ing":"unfolding","past":"unfolded","pp":"unfolded"},"special":["passive:no"]},
+{"id":"ch40-fatigo","chapter":40,"grade":9,"entry":"fatīgō, fatīgāre, fatīgāvī, fatīgātum","headword":"fatīgō","parts":["fatīgō","fatīgāre","fatīgāvī","fatīgātum"],"conj":"1","voice":"active","meaning":"weary, tire out","gloss":"tire out","glossReviewed":true,"en":{"v":"tire out","s":"tires out","ing":"tiring out","past":"tired out","pp":"tired out"},"special":["imp:no"]},
+{"id":"ch40-for","chapter":40,"grade":9,"entry":"for, fārī, fātus sum","headword":"for","parts":["for","fārī","fātus sum"],"conj":"1","voice":"deponent","meaning":"speak (prophetically), talk, foretell","gloss":"foretell","glossReviewed":true,"en":{"v":"foretell","s":"foretells","ing":"foretelling","past":"foretold","pp":"foretold"},"special":["defective","drill:no"]},
+{"id":"ch40-opinor","chapter":40,"grade":9,"entry":"opīnor, opīnārī, opīnātus sum","headword":"opīnor","parts":["opīnor","opīnārī","opīnātus sum"],"conj":"1","voice":"deponent","meaning":"suppose","gloss":"suppose so","glossReviewed":true,"en":{"v":"suppose so","s":"supposes so","ing":"supposing so","past":"supposed so","pp":"supposed so"},"special":["imp:no"]},
+{"id":"ch40-reperio","chapter":40,"grade":9,"entry":"reperiō, reperīre, repperī, repertum","headword":"reperiō","parts":["reperiō","reperīre","repperī","repertum"],"conj":"4","voice":"active","meaning":"find, discover, learn, get","gloss":"discover","glossReviewed":true,"en":{"v":"discover","s":"discovers","ing":"discovering","past":"discovered","pp":"discovered"}},
+{"id":"ch40-vereor","chapter":40,"grade":9,"entry":"vereor, verērī, veritus sum","headword":"vereor","parts":["vereor","verērī","veritus sum"],"conj":"2","voice":"deponent","meaning":"show reverence for, respect, be afraid of, fear","gloss":"respect","glossReviewed":true,"en":{"v":"respect","s":"respects","ing":"respecting","past":"respected","pp":"respected"}}
 ]
 };

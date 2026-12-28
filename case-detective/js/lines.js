@@ -1,7 +1,8 @@
 /* Case Detective: which words of a sentence belong together (the lines on the parchment).
    links(words) reads the words of a question as the chapter files write them (r the job, tag, of, rel, pv, abs, stmt,
    cl) and returns { l: [[from, to, kind], …], box: [[word, …], …] }. kind: "" from a verb to its subject, object or
-   any other word it needs; "adj" from a word to one that describes it; "of" from a thing to its owner; "abs" inside an
+   any other word it needs; "adj" from a word to one that describes it; "of" from a thing to its owner, or to the noun
+   that tells what kind it is (puer parvō nāsō); "abs" inside an
    ablative absolute; "cl" from a verb to a clause or an infinitive that hangs on it. A sentence the rule cannot read
    with certainty is written out in FIX, by its Latin. */
 (function (root) {
@@ -95,6 +96,13 @@ function links(words) {
       own(ws, { rel: a });
     }
   }
+  /* a direct question opens no clause of its own when a clause hangs on it: Num timēs nē cadat? Cūr timēs nē cadat? */
+  function asks(q) {
+    var a = fin.filter(function (y) { return y > q; });
+    if (q > 0 || a.length < 2 || !/^(num|cūr|quārē|ubi|unde|quandō)$/.test(lem[q]) || /subjunctive/.test(tag[a[0]] + f[a[0]])) { return false; }
+    for (var z = a[0] + 1; z < a[1]; z++) { if (/^(nē|ut)$/.test(lem[z]) && !R(z)) { return true; } }
+    return false;
+  }
   /* a clause opened by a conjunction or a question word */
   var cl = [];
   for (i = 0; i < n; i++) { if (W[i].cl === true) { cl.push(i); } }
@@ -108,7 +116,7 @@ function links(words) {
         own(qv, { sub: i });
         break;
       }
-      if (seg[i] !== 0) { continue; }
+      if (seg[i] !== 0 || asks(i)) { continue; }
       var wh = i > 0 && /^(quis|quī\??|quid|uter|quālis|quantus|quot)$/.test(lem[i]) && fin.some(function (q) { return q > i; }) &&
           fin.some(function (q) { return q < i; }) && !/points back/.test(tag[i]);
       if (wh && isPrep(i - 1) && seg[i - 1] === 0 && i > 1) { i--; }
@@ -154,6 +162,8 @@ function links(words) {
   function find(t, near) {
     var q, b = -1, c = low(t).replace(/[.,!?;:]/g, "");
     for (q = 0; q < n; q++) { if (q !== near && w[q] === c && (b < 0 || Math.abs(q - near) < Math.abs(b - near))) { b = q; } }
+    /* (a word that asks with -ne: Librumne meum habēs?) */
+    for (q = 0; b < 0 && q < n; q++) { if (q !== near && w[q] === c + "ne") { b = q; } }
     return b;
   }
   /* ---- who describes whom, who owns what */
@@ -247,16 +257,29 @@ function links(words) {
     }
     return b;
   }
-  /* cupidus and its genitive, the nearest one of its clause */
+  /* cupidus or plēnus and its genitive, the nearest one of its clause */
   var eager = {};
   for (i = 0; i < n; i++) {
-    if (lem[i] !== "cupidus") { continue; }
+    if (!/^(cupidus|plēnus)$/.test(lem[i])) { continue; }
     k = -1;
     for (j = 0; j < n; j++) { if (R(j) === "gen" && hd[j] < 0 && seg[j] === seg[i] && (k < 0 || Math.abs(j - i) < Math.abs(k - i))) { k = j; } }
     if (k >= 0) { eager[k] = i; }
   }
+  /* a noun that tells what kind, in the genitive or the ablative (fēmina magnae sapientiae, puer parvō nāsō): it belongs to the
+     nearest noun on its left, past est and its own describing words; else to the first on its right; else to the verb */
+  var told = {};
+  function kindOf(q) {
+    var y, ok = function (o) {
+      return R(o) && R(o) !== "verb" && !/^tells what kind/.test(tag[o]) && seg[o] === seg[q] &&
+        (hd[o] < 0 || R(o) === "app" || R(hd[o]) === R(o) && cuts[hd[o]] !== cuts[o] && !ptc(o));
+    };
+    for (y = q - 1; y >= 0; y--) { if (ok(y)) { return y; } }
+    for (y = q + 1; y < n; y++) { if (ok(y)) { return y; } }
+    return -1;
+  }
   /* owners: a genitive that describes nothing belongs to the nearest thing beside it */
   for (i = 0; i < n; i++) {
+    if (/^tells what kind/.test(tag[i]) && hd[i] < 0 && kindOf(i) >= 0) { put(kindOf(i), i, "of"); told[i] = 1; continue; }
     if (R(i) !== "gen" && R(i) !== "whole") { continue; }
     if (hd[i] >= 0) {
       put(hd[i], i, R(hd[i]) === R(i) && (/describes/.test(tag[i]) || f[i] && f[i].slice(0, 8) === f[hd[i]].slice(0, 8)) ? "adj" : "of");
@@ -304,7 +327,7 @@ function links(words) {
     }
   }
   for (i = 0; i < n - 1; i++) {
-    if (lem[i] === "quot" && !R(i)) {
+    if (/^(quot|tot|totidem)$/.test(lem[i]) && !R(i)) {
       for (j = i + 1; j < n && !(R(j) && R(j) !== "verb" && hd[j] < 0); j++) { /* the noun */ }
       if (j < n) { put(j, i, "adj"); }
     }
@@ -312,7 +335,7 @@ function links(words) {
   /* ---- the words round a verb */
   for (i = 0; i < n; i++) {
     var r = R(i), v = finOf(i), nf = infOf(i), st0 = W[i].stmt;
-    if (!r || r === "verb" || r === "gen" || r === "whole" || r === "voc" || inAbs[i]) { continue; }
+    if (!r || r === "verb" || r === "gen" || r === "whole" || r === "voc" || inAbs[i] || told[i]) { continue; }
     if (hd[i] >= 0 && r === "nom" && v >= 0 && lem[v] === "videor" && R(hd[i]) === "nom" && !ptc(i) && Math.abs(i - v) === 1) {
       L = L.filter(function (l) { return l[1] !== i; });
       put(v, i);
@@ -328,6 +351,14 @@ function links(words) {
     if (pre < 0 && hd.indexOf(i) === i - 2 && isPrep(i - 1)) { pre = i - 1; }
     if (pre >= 0) {
       put(i, pre, "adj");
+      /* everyone except, nothing but: praeter and its word belong to the word they take away from */
+      if (lem[pre] === "praeter") {
+        var less = -1;
+        for (j = 0; j < n; j++) {
+          if (/^(omnis|omnēs|omnia|nēmō|nihil|nūllus|cēterī|quis|quid|ūllus|tōtus)$/.test(lem[j]) && seg[j] === seg[i] && hd[j] !== i && (less < 0 || Math.abs(j - i) < Math.abs(less - i))) { less = j; }
+        }
+        if (less >= 0) { put(hd[less] >= 0 ? hd[less] : less, i, "adj"); continue; }
+      }
       if (pre > 0 && /^(ex|ē|dē)$/.test(w[pre]) &&
             /^(ūnus|duo|trēs|quattuor|quīnque|sex|septem|octō|novem|decem|multī|nēmō|quis|aliquis|pars)$/.test(lem[pre - 1]) && R(pre - 1) !== "verb") {
         put(pre - 1, i, "of");
@@ -376,9 +407,9 @@ function links(words) {
       if (j < n && j !== i && (R(j) === "pred" || hd[j] >= 0 && R(j) === "nom")) { put(j, i); continue; }
     }
     if (r === "dat" && pre < 0 && like(i) >= 0 && (v < 0 || lem[v] === "sum" || lem[v] === "videor" || /with/.test(tag[i]))) { put(like(i), i); continue; }
-    if (r === "abl" && pre < 0 && f[i] && v >= 0 && lem[v] === "sum") {
+    if (r === "abl" && pre < 0 && v >= 0 && lem[v] === "sum") {
       var cp = -1;
-      for (j = 0; j < n; j++) { if (/comparative/.test(f[j])) { cp = j; } }
+      for (j = 0; j < n; j++) { if (/comparative/.test(f[j]) && f[i] || !f[j] && /^(nom|pred)$/.test(R(j)) && comp(j) && w[j] !== lem[j] && !/(ius|ior)$/.test(lem[j])) { cp = j; } }
       if (cp >= 0) { put(cp, i); continue; }
     }
     if (/^(abl|sep|means)$/.test(r) && pre < 0) {

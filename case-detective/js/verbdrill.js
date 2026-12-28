@@ -385,7 +385,9 @@
      deponents' kinds' */
   /* (2.42) 39: ōrnō alone takes it; ambulō, pernoctō and trānseō have no object here, lībō and oppugnō read badly in it
      (passive:no in the table); experior is the deponents' kinds' */
-  var PASS_TO = 39;
+  /* (2.43) 40, the last chapter: fatīgō and reperiō take it, explicō not (passive:no in the table); opīnor and vereor are the
+     deponents' kinds' */
+  var PASS_TO = 40;
   /* (2.24) the chapter from which a file may ask the passive of a verb, by its conjugation: nothing of the third, the
      fourth or the -iō verbs before chapter 21 */
   var PASS_FROM_OF = { "1": PASS_FROM, "2": PASS_FROM, "3": 21, "4": 21, "3-io": 21 };
@@ -704,7 +706,12 @@
        38 stay */
     "ch39-ambulo": ["ch22-tollo", "ch31-adfero", "ch14-appello"], "ch39-libo": ["ch19-libero", "ch14-vito", "ch03-habeo"],
     "ch39-oppugno": ["ch23-opprimo", "ch14-appello", "ch17-navigo"], "ch39-orno": ["ch36-oro", "ch12-creo", "ch19-paro"],
-    "ch39-pernocto": ["ch34-specto", "ch27-probo", "ch17-recito"], "ch39-transeo": ["ch33-trado", "ch08-traho", "ch21-tango"] };
+    "ch39-pernocto": ["ch34-specto", "ch27-probo", "ch17-recito"], "ch39-transeo": ["ch33-trado", "ch08-traho", "ch21-tango"],
+    /* (2.43) chapter 40's three: explicātum beside dēdicātum, explētum and vocātum; fatīgātum beside nāvigātum, rogātum and
+       negātum; repertum beside receptum, relictum and reditum (never inventum: both entries say “find”, APART). No list of
+       an earlier verb names them, so the cards of chapters 19 to 39 stay */
+    "ch40-explico": ["ch28-dedico", "ch28-expleo", "ch01-voco"], "ch40-fatigo": ["ch17-navigo", "ch30-rogo", "ch25-nego"],
+    "ch40-reperio": ["ch24-recipio", "ch21-relinquo", "ch37-redeo"] };
   /* (2.22) the verb's own forms that may fill the cards where it has two look-alikes only, in this order: none is in the
      prompt (the first three parts), none ends in -um */
   var FOURTH_OWN = ["pres.2p", "perf.3s", "fut.1s"];
@@ -904,7 +911,12 @@
        beside oppressī; ōrnāvī beside ōrāvī; pernoctāvī beside spectāvī; trānsiī beside trādidī and trāxī. Each pair counts
        only from chapter 39, so the cards of chapters 1 to 38 stay */
     ["ch39-ambulo", "ch14-appello"], ["ch39-libo", "ch19-libero"], ["ch39-oppugno", "ch23-opprimo"], ["ch39-orno", "ch36-oro"],
-    ["ch39-pernocto", "ch34-specto"], ["ch39-transeo", "ch33-trado"], ["ch39-transeo", "ch08-traho"]];
+    ["ch39-pernocto", "ch34-specto"], ["ch39-transeo", "ch33-trado"], ["ch39-transeo", "ch08-traho"],
+    /* (2.43) the look-alikes of chapter 40's verbs, in pairs: explicāvī beside dēdicāvī and explēvī; fatīgāvī beside nāvigāvī
+       and rogāvī; repperī beside recēpī and pepercī. Each pair counts only from chapter 40, so the cards of chapters 1 to 39
+       stay */
+    ["ch40-explico", "ch28-dedico"], ["ch40-explico", "ch28-expleo"], ["ch40-fatigo", "ch17-navigo"], ["ch40-fatigo", "ch30-rogo"],
+    ["ch40-reperio", "ch24-recipio"], ["ch40-reperio", "ch35-parco"]];
   /* (2.17) verbs that never stand on the cards of one question: appellō names, vocō calls (the plan of chapter 14, T15).
      appellō is in no pool before chapter 14, so the cards of chapters 1 to 13 stay as they were. (2.20) Nor cupiō and
      dēsīderō, whose entries both say “desire, long for” (the plan of chapter 17, T16); both are of chapter 17 */
@@ -937,7 +949,11 @@
     ["ch38-impedio", "ch20-prohibeo"], ["ch38-metuo", "ch15-timeo"], ["ch38-recognosco", "ch30-cognosco"],
     /* (2.42) nor three pairs of chapter 39: experior and cōnor (“try”), oppugnō and pugnō (“fight”), ōrnō and praestō
        (“furnish”) */
-    ["ch39-experior", "ch34-conor"], ["ch39-oppugno", "ch29-pugno"], ["ch39-orno", "ch28-praesto"]];
+    ["ch39-experior", "ch34-conor"], ["ch39-oppugno", "ch29-pugno"], ["ch39-orno", "ch28-praesto"],
+    /* (2.43) nor five pairs of chapter 40: explicō and expōnō (“explain”), reperiō and inveniō (“find, discover”), opīnor and
+       putō (“suppose”), vereor with timeō and metuō (“fear”) */
+    ["ch40-explico", "ch30-expono"], ["ch40-reperio", "ch10-invenio"], ["ch40-opinor", "ch25-puto"], ["ch40-vereor", "ch15-timeo"],
+    ["ch40-vereor", "ch38-metuo"]];
   /* (2.17) a third part that doubles a syllable, set beside an earlier one in its note (thirdNote): cucurrī as cecidī */
   /* (2.24) and tetigī (tangō) as cecidī */
   /* (2.27) and pepulī (pellō) as cecidī */
@@ -1081,7 +1097,7 @@
      case files' and the Notebook's */
   /* (2.37) and 34, its three active verbs (crēscō, sedeō, spectō) as every verb before them, and its deponents in the
      four kinds of their own, held against their golden lists */
-  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39];
+  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40];
   var LAST = READY[READY.length - 1];
   /* the chapters with an "Every verb" file in this release (chapters 2 and 3 add no verb grammar; (2.9) chapter 7 has
      one for its new verb audeō, chapter 8 for the 3rd conjugation; (2.13) chapter 9 has none: it teaches no verb;
@@ -1106,7 +1122,9 @@
   /* (2.40) and chapter 37 one for eō, its five drilled compounds, requiēscō, peregrīnor and soleō */
   /* (2.41) and chapter 38 one for impediō, metuō, queror, recognōscō, suspendō and vēndō, with the two supines of every verb */
   /* (2.42) and chapter 39 one for ambulō, experior, lībō, oppugnō, ōrnō, pernoctō and trānseō, with the gerund of every verb */
-  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39];
+  /* (2.43) and chapter 40 one for explicō, fatīgō, reperiō, opīnor and vereor (no new form in the drill); for, fārī has only a
+     few forms and is asked by the chapter's case files */
+  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40];
   /* the book's model verbs: the chart question draws them twice as often ((2.9) agō, the book's model of the 3rd
      conjugation; (2.13) audiō and capiō, the book's models of the 4th conjugation and the -iō verbs) */
   var MODELS = { "ch01-laudo": 1, "ch01-moneo": 1, "ch08-ago": 1, "ch10-audio": 1, "ch10-capio": 1 };
@@ -3865,12 +3883,14 @@
   KINDS = KINDS.concat(DEP_KINDS);
   var DEP_EXAMPLE = "ch34-hortor", DEP_PART_ONLY = ["ch34-nascor"], DEP_LONG = ["ch34-rusticor", "ch37-peregrinor"];   /* (2.40) “travel abroad” is long too */
   /* the verbs with no object here: no participle in -ndus, no English passive */
-  var DEP_NO_OBJECT = ["ch34-egredior", "ch34-nascor", "ch34-proficiscor", "ch34-rusticor", "ch37-peregrinor", "ch38-queror"];   /* (2.41) “complain” takes no object in this drill */
+  var DEP_NO_OBJECT = ["ch34-egredior", "ch34-nascor", "ch34-proficiscor", "ch34-rusticor", "ch37-peregrinor", "ch38-queror",   /* (2.41) “complain” takes no object in this drill */
+    "ch40-opinor"];   /* (2.43) nor does “suppose so” */
   /* the verbs whose English passive may stand on a card: 1, in every person ("we are followed"); 3, of a thing, so in the
      third persons alone ("it is built"). Not fateor and loquor ("we are confessed", "we are spoken") */
   var DEP_TRAP = { "ch34-arbitror": 1, "ch34-conor": 1, "ch34-molior": 3, "ch34-patior": 1, "ch34-sequor": 1, "ch34-utor": 1,
     "ch35-miror": 1,   /* (2.38) “is admired” can be said of a person */
-    "ch39-experior": 1 };   /* (2.42) and so can “is tested” */
+    "ch39-experior": 1,   /* (2.42) and so can “is tested” */
+    "ch40-vereor": 1 };   /* (2.43) and “is respected” */
   /* the third parts that stand on the cards of each verb's: secūtus beside locūtus, passus beside fassus */
   var DEP_LOOK = {
     "ch34-arbitror": ["ch34-conor", "ch34-rusticor", "ch34-nascor"], "ch34-conor": ["ch34-arbitror", "ch34-rusticor", "ch34-nascor"],
@@ -3885,7 +3905,9 @@
     /* (2.40) peregrīnātus sum beside arbitrātus, cōnātus and mīrātus sum; solitus sum beside ausus, gāvīsus and mōlītus sum */
     "ch37-peregrinor": ["ch34-arbitror", "ch34-conor", "ch35-miror"], "ch37-soleo": ["ch07-audeo", "ch23-gaudeo", "ch34-molior"],
     "ch38-queror": ["ch34-sequor", "ch34-patior", "ch34-utor"],   /* (2.41) questus sum beside secūtus, passus and ūsus sum */
-    "ch39-experior": ["ch34-egredior", "ch34-molior", "ch34-patior"] };   /* (2.42) expertus sum beside ēgressus, mōlītus and passus sum */
+    "ch39-experior": ["ch34-egredior", "ch34-molior", "ch34-patior"],   /* (2.42) expertus sum beside ēgressus, mōlītus and passus sum */
+    /* (2.43) opīnātus sum beside cōnātus, arbitrātus and peregrīnātus sum; veritus sum beside solitus, mōlītus and fassus sum */
+    "ch40-opinor": ["ch34-conor", "ch34-arbitror", "ch37-peregrinor"], "ch40-vereor": ["ch37-soleo", "ch34-molior", "ch34-fateor"] };
   function isDep(v) { return !!v && v.voice === "deponent"; }
   function isHalf(v) { return !!v && v.voice === "semi-deponent"; }
   /* the deponents a file of chapter C asks, in the table's order: none before chapter 34 */
@@ -3972,6 +3994,8 @@
       /* (2.39) of fīō the perfect system alone: factus and factus esse are faciō's too, and faciō's meaning fits them there */
       if (isBecome(v)) { return depGroup(c) === "perf"; }
       if (isHalf(v)) { return depGroup(c) === "perf" || c === "inf.perf" || c === "ptc.ppp"; }
+      /* (2.43) opīnor: no order (“suppose so!”), by the table's mark imp:no, as with the active verbs */
+      if ((c === "imp.sg" || c === "imp.pl") && special(v, "imp:no")) { return false; }
       return !(c === "ptc.fpp" && has(DEP_NO_OBJECT, v.id)) && !((c === "ptc.fap" || c === "inf.fut") && has(DEP_PART_ONLY, v.id));
     });
   }
@@ -5180,6 +5204,20 @@
           la(byId("ch39-transeo").headword) + " like " + la(byId("ch37-eo").headword) + ".";
         b3 = cap(numWord(size)) + " questions: " + numWord(FRESH_VERB_ONLY) + " on the new verbs, one on a gerund, " + numWord(DEP_ROUND_LATER) + " on the deponents, " + numWord(PASS_ROUND_25) + " on the real passive. " + (chart39 ? "The charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
       }
+      /* (2.43) chapter 40, the last: five verbs, none with a form of its own to learn but repperī and repertum. Beat 1 says so.
+         Beat 2, beside the recap's rows, says what stands after a word of fearing; the rows are the four subjunctives of laudō,
+         each after timeō or timuī, with the time of what is feared. Beat 3 the verb each new one goes like. The last beat what
+         a round holds, and the charts; no chart lies on the desk, since the rows show the clause of fearing's */
+      if (C === 40 && new13.length > 1) {
+        var dep40 = depVerbs(C).filter(function (x) { return x.chapter === C; }), n40 = new13.length + dep40.length, like40 = new13.filter(function (x) { return x.conj === "1"; }).map(function (x) { return la(x.headword); });
+        var rep40 = byId("ch40-reperio"), chart40 = hasChart("c40-fear");
+        blurb = "New: " + numWord(n40) + " verbs, the last of the book. " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+        b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to " + C + ". New: " + numWord(n40) + " verbs, the last of the book.";
+        b2 = "After " + la("timeō nē") + ", “I fear that”, stands a subjunctive. The main verb decides its tense.";
+        bP = cap(like40.join(" and ")) + " go like " + la(MODEL13["1"]) + ", " + la(byId("ch40-opinor").headword) + " like " + la(byId(DEP_EXAMPLE).headword) + ", " + la(byId("ch40-vereor").headword) + " like " + la(byId("ch34-fateor").headword) + ", " +
+          la(rep40.headword) + " like " + la(MODEL13["4"]) + ". Learn " + la(rep40.parts[2]) + " and " + la(rep40.parts[3]) + ".";
+        b3 = cap(numWord(size)) + " questions: " + numWord(FRESH_VERB_ONLY) + " on the new verbs, " + numWord(DEP_ROUND_LATER) + " on the deponents, " + numWord(PASS_ROUND_25) + " on the real passive. " + (chart40 ? "The charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
+      }
       /* (2.21) chapter 18 opens the Notebook at the chart of the present passive (beat 3 above); (2.22) so does chapter 19;
          (2.24) chapter 21 at its own */
       /* (2.26.1) chapter 23 at the participles of laudō and moneō, which its round asks of every verb */
@@ -5205,9 +5243,11 @@
       if (C >= 36 && hasChart("c36-fio-indicative")) { chart3 = "c36-fio-indicative"; }
       /* (2.40) chapter 37 at the same three tenses of eō */
       if (C >= 37 && hasChart("c37-eo-indicative")) { chart3 = "c37-eo-indicative"; }
-      /* (2.41) chapter 38 at the supines of the five model verbs, (2.42) chapter 39 at their gerunds */
+      /* (2.41) chapter 38 at the supines of the five model verbs, (2.42) chapter 39 at their gerunds,
+         (2.43) chapter 40 at the clauses of fearing */
       if (C >= 38 && hasChart("c38-supines")) { chart3 = "c38-supines"; }
       if (C >= 39 && hasChart("c39-gerund")) { chart3 = "c39-gerund"; }
+      if (C >= 40 && hasChart("c40-fear")) { chart3 = "c40-fear"; }
       var row13 = function (v) { return { ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 3).join(", "), meaning: en1(v, "perf.1s") }; };
       rows12 = new13.map(row13);
       if (C >= 14) {
@@ -5363,6 +5403,12 @@
             var g = gerund(laudo, c), ad = c === "ger.ad";
             return { ending: g.f, k: "verb", number: c === "ger.gen" ? "genitive" : ad ? "accusative" : "ablative", example: c === "ger.gen" ? "ars " + g.f : ad ? "ad " + g.f : g.f + " docē", meaning: c === "ger.gen" ? "the art " + g.en : c === "ger.abl" ? "teach " + g.en : g.en };
           }).concat([{ ending: laudo.parts[1], k: "verb", number: "as a subject", example: laudo.parts[1] + " iuvat", meaning: laudo.en.ing + " helps" }]);
+        }
+        /* (2.43) chapter 40: four rows, the subjunctives of laudō after timeō nē and timuī nē; the meaning is the time of what is
+           feared, seen from the main verb (no subjunctive has an English in the drill) */
+        if (C === 40 && new13.length > 1) {
+          rows12 = [["subj.3s", "present", "timeō nē", "now or later"], ["isubj.3s", "imperfect", "timuī nē", "then or later"], ["pfsubj.3s", "perfect", "timeō nē", "before now"], ["plsubj.3s", "pluperfect", "timuī nē", "before then"]]
+            .map(function (r) { var w = f(laudo, r[0]); return { ending: w, k: "verb", number: r[1], example: r[2] + " " + w, meaning: r[3] }; });
         }
         /* (2.35) chapter 32: four rows, volō, nōlō, mālō and pateō with their third parts (they have no fourth). Beat 2 gives
            the parts of praebeō and prōmittō */
@@ -5553,7 +5599,7 @@
       return {
         id: v.id, word: v.headword, entry: v.entry, meaning: v.meaning, gloss: v.gloss,
         tenses: TENSES.map(function (t) { return { key: t, name: TENSE[t], rows: P.map(function (p) { var c = t + "." + p; return { p: p, who: WHO[p], label: PERSON[p], form: depForm(v, c), en: depEnglish(v, c) }; }) }; }),
-        imp: { sg: depForm(v, "imp.sg"), pl: depForm(v, "imp.pl"), en: depEn(v, "imp.sg") },
+        imp: special(v, "imp:no") ? null : { sg: depForm(v, "imp.sg"), pl: depForm(v, "imp.pl"), en: depEn(v, "imp.sg") },   /* (2.43) opīnor's card has no order */
         inf: { form: depForm(v, "inf.pres"), en: depEn(v, "inf.pres") },
         lines: ["A deponent: its forms look passive, its meaning is active."]
       };
