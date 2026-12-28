@@ -373,7 +373,9 @@
   /* (2.38) 35: of its fourteen active verbs one takes it, foveō (foveor, “I am comforted”). The person a special verb is
      about stands in the dative, so no person “is obeyed” in the first or second person's form (passive:no in the table);
      antepōnō, sapiō and subrīdeō have none either */
-  var PASS_TO = 35;
+  /* (2.39) 36: of its fourteen regular verbs six take it, those that can be said of a person: cōgō (cōgor, “I am forced”),
+     contemnō, cūrō, ērudiō, oblectō and recreō. The other eight have none (passive:no in the table) */
+  var PASS_TO = 36;
   /* (2.24) the chapter from which a file may ask the passive of a verb, by its conjugation: nothing of the third, the
      fourth or the -iō verbs before chapter 21 */
   var PASS_FROM_OF = { "1": PASS_FROM, "2": PASS_FROM, "3": 21, "4": 21, "3-io": 21 };
@@ -420,7 +422,9 @@
      object in this game. spectō is asked. (2.38) And eight of chapter 35, on the line after chapter 34's: the person of
      the seven special verbs with a fourth part of their own and of subrīdeō stands in the dative, so nobody is "having
      been harmed" there. parcō's fourth part is a future participle, as doleō's; pāreō, sapiō and studeō have none.
-     antepōnō and foveō are asked */
+     antepōnō and foveō are asked. (2.39) And one of chapter 36, on the line after chapter 35's: accēdō, "approach", takes
+     ad and no object, as its own family's cēdō and discēdō take none. The chapter's other thirteen regular verbs are asked;
+     fīō has no such participles (its third part is a phrase) */
   var PTC_OUT = ["ch10-venio", "ch14-curro", "ch05-maneo", "ch05-remaneo", "ch13-sto", "ch10-vivo", "ch20-discedo", "ch01-erro", "ch05-ceno", "ch21-laboro", "ch17-navigo", "ch18-fluo", "ch23-reverto", "ch24-rideo",
     "ch28-cedo", "ch28-praesto", "ch28-taceo",
     "ch29-contendo", "ch29-pugno", "ch29-respondeo", "ch29-surgo",
@@ -428,6 +432,7 @@
     "ch31-dormio", "ch31-invideo", "ch31-occido",
     "ch34-cresco", "ch34-sedeo",
     "ch35-ignosco", "ch35-impero", "ch35-noceo", "ch35-nubo", "ch35-persuadeo", "ch35-placeo", "ch35-servio", "ch35-subrideo",
+    "ch36-accedo",
     "ch03-habeo", "ch01-cogito", "ch06-tolero", "ch04-iuvo", "ch13-alo", "ch25-nescio", "ch25-spero"];
   /* (2.28.1) the infinitives, from chapter 25, in two kinds (inf: the infinitive by its name, Latin cards; infen: its
      English, English cards) on four cells, the four infinitives the chapter adds to the entry's second part: the
@@ -628,7 +633,24 @@
     "ch35-ignosco": ["ch30-cognosco", "ch18-moveo", "ch34-cresco"], "ch35-impero": ["ch19-paro", "ch05-supero", "ch06-tolero"],
     "ch35-noceo": ["ch28-taceo", "ch01-moneo", "ch08-doceo"], "ch35-nubo": ["ch08-scribo", "ch30-consumo", "ch10-capio"],
     "ch35-persuadeo": ["ch24-rideo", "ch05-maneo", "ch29-respondeo"], "ch35-placeo": ["ch28-taceo", "ch03-habeo", "ch01-moneo"],
-    "ch35-servio": ["ch01-servo", "ch10-audio", "ch01-conservo"], "ch35-subrideo": ["ch24-rideo", "ch01-video", "ch05-maneo"] };
+    "ch35-servio": ["ch01-servo", "ch10-audio", "ch01-conservo"], "ch35-subrideo": ["ch24-rideo", "ch01-video", "ch05-maneo"],
+    /* (2.39) chapter 36's fourteen: accessum beside cessum and discessum (cēdō and its other compound) and oppressum;
+       carptum beside captum (one letter apart), scrīptum and nūptum; coāctum beside āctum (agō with co- in front), factum
+       and tāctum; contemptum beside contentum (one letter apart), cōnsūmptum and captum; contūsum beside contentum,
+       expulsum and rīsum; cūrātum beside parātum, superātum and tolerātum; dēcrētum beside crētum (cernō with dē- in
+       front), dēlētum and explētum; ērudītum beside audītum, servītum and petītum; exāctum beside āctum (agō with ex- in
+       front), factum and tāctum; oblectātum beside exspectātum, spectātum and dēmōnstrātum; ōrātum beside parātum,
+       superātum and nārrātum; recreātum beside creātum (creō with re- in front), recitātum and līberātum; requīsītum
+       beside quaesītum (quaerō with re- in front), cupītum and positum; serēnātum beside servātum, cēnātum and tolerātum.
+       No list of an earlier verb names them, so the cards of chapters 19 to 35 stay. Every list names older verbs alone,
+       as chapter 35's */
+    "ch36-accedo": ["ch28-cedo", "ch20-discedo", "ch23-opprimo"], "ch36-carpo": ["ch10-capio", "ch08-scribo", "ch35-nubo"],
+    "ch36-cogo": ["ch08-ago", "ch10-facio", "ch21-tango"], "ch36-contemno": ["ch29-contendo", "ch30-consumo", "ch10-capio"],
+    "ch36-contundo": ["ch29-contendo", "ch24-expello", "ch24-rideo"], "ch36-curo": ["ch19-paro", "ch05-supero", "ch06-tolero"],
+    "ch36-decerno": ["ch22-cerno", "ch17-deleo", "ch28-expleo"], "ch36-erudio": ["ch10-audio", "ch35-servio", "ch23-peto"],
+    "ch36-exigo": ["ch08-ago", "ch10-facio", "ch21-tango"], "ch36-oblecto": ["ch15-exspecto", "ch34-specto", "ch08-demonstro"],
+    "ch36-oro": ["ch19-paro", "ch05-supero", "ch24-narro"], "ch36-recreo": ["ch12-creo", "ch17-recito", "ch19-libero"],
+    "ch36-requiro": ["ch24-quaero", "ch17-cupio", "ch27-pono"], "ch36-sereno": ["ch01-servo", "ch05-ceno", "ch06-tolero"] };
   /* (2.22) the verb's own forms that may fill the cards where it has two look-alikes only, in this order: none is in the
      prompt (the first three parts), none ends in -um */
   var FOURTH_OWN = ["pres.2p", "perf.3s", "fut.1s"];
@@ -799,7 +821,17 @@
     ["ch35-ignosco", "ch30-cognosco"], ["ch35-ignosco", "ch18-moveo"], ["ch35-noceo", "ch08-doceo"], ["ch35-nubo", "ch08-scribo"], ["ch35-nubo", "ch30-consumo"],
     ["ch35-parco", "ch24-pello"], ["ch35-parco", "ch12-cado"], ["ch35-pareo", "ch19-paro"], ["ch35-persuadeo", "ch24-rideo"], ["ch35-persuadeo", "ch05-maneo"],
     ["ch35-placeo", "ch28-taceo"], ["ch35-sapio", "ch17-cupio"], ["ch35-sapio", "ch21-rapio"], ["ch35-servio", "ch01-servo"], ["ch35-studeo", "ch15-timeo"],
-    ["ch35-subrideo", "ch24-rideo"], ["ch35-subrideo", "ch05-maneo"]];
+    ["ch35-subrideo", "ch24-rideo"], ["ch35-subrideo", "ch05-maneo"],
+    /* (2.39) the look-alikes of chapter 36's verbs, in pairs: accessī beside cessī and discessī; carpsī beside scrīpsī and
+       nūpsī; coēgī beside ēgī and cōgitāvī (cōgitō, “think”: the look-alike verb); contempsī beside cōnsūmpsī and contendī;
+       contudī beside contendī and condidī; cūrāvī beside cucurrī (currō, “run”: the look-alike verb); dēcrēvī beside crēvī
+       (cernō's) and dēlēvī; exēgī beside ēgī and coēgī (agō's other compound); requīsīvī beside quaesīvī and cupīvī.
+       ērudiō, oblectō, ōrō, recreō and serēnō have none: their third parts are their families' -īvī and -āvī. Each pair
+       counts only from chapter 36, so the cards of chapters 1 to 35 stay */
+    ["ch36-accedo", "ch28-cedo"], ["ch36-accedo", "ch20-discedo"], ["ch36-carpo", "ch08-scribo"], ["ch36-carpo", "ch35-nubo"],
+    ["ch36-cogo", "ch08-ago"], ["ch36-cogo", "ch01-cogito"], ["ch36-contemno", "ch30-consumo"], ["ch36-contemno", "ch29-contendo"],
+    ["ch36-contundo", "ch29-contendo"], ["ch36-contundo", "ch29-condo"], ["ch36-curo", "ch14-curro"], ["ch36-decerno", "ch22-cerno"], ["ch36-decerno", "ch17-deleo"],
+    ["ch36-exigo", "ch08-ago"], ["ch36-exigo", "ch36-cogo"], ["ch36-requiro", "ch24-quaero"], ["ch36-requiro", "ch17-cupio"]];
   /* (2.17) verbs that never stand on the cards of one question: appellō names, vocō calls (the plan of chapter 14, T15).
      appellō is in no pool before chapter 14, so the cards of chapters 1 to 13 stay as they were. (2.20) Nor cupiō and
      dēsīderō, whose entries both say “desire, long for” (the plan of chapter 17, T16); both are of chapter 17 */
@@ -814,7 +846,14 @@
        prefer” both) and with mālō (“prefer”), foveō and alō (“cherish”), imperō and iubeō (“command”), placeō with iuvō
        and with dēlectō (“please”) */
     ["ch35-antepono", "ch26-praepono"], ["ch35-antepono", "ch32-malo"], ["ch35-foveo", "ch13-alo"], ["ch35-impero", "ch21-iubeo"],
-    ["ch35-placeo", "ch04-iuvo"], ["ch35-placeo", "ch19-delecto"]];
+    ["ch35-placeo", "ch04-iuvo"], ["ch35-placeo", "ch19-delecto"],
+    /* (2.39) nor twelve pairs of chapter 36, where the English one verb has in this drill stands in the entry of the other:
+       accēdō and veniō (“come”), contundō and dēleō (“destroy”), ērudiō with doceō (“teach”) and with ēducō (“educate”),
+       exigō with expellō (“drive out”) and with expleō (“complete”), oblectō with dēlectō (“delight”) and with placeō
+       (“please”), ōrō and petō (“beg”), requīrō with dēsīderō (“miss”), with egeō (“need”) and with petō (“seek”) */
+    ["ch36-accedo", "ch10-venio"], ["ch36-contundo", "ch17-deleo"], ["ch36-erudio", "ch08-doceo"], ["ch36-erudio", "ch23-educo"],
+    ["ch36-exigo", "ch24-expello"], ["ch36-exigo", "ch28-expleo"], ["ch36-oblecto", "ch19-delecto"], ["ch36-oblecto", "ch35-placeo"],
+    ["ch36-oro", "ch23-peto"], ["ch36-requiro", "ch17-desidero"], ["ch36-requiro", "ch28-egeo"], ["ch36-requiro", "ch23-peto"]];
   /* (2.17) a third part that doubles a syllable, set beside an earlier one in its note (thirdNote): cucurrī as cecidī */
   /* (2.24) and tetigī (tangō) as cecidī */
   /* (2.27) and pepulī (pellō) as cecidī */
@@ -872,7 +911,14 @@
        as rīsī and sapīvī as cupīvī, in the words of crēdidī's. nocuī, pāruī, placuī and studuī are the second
        conjugation's own rule, imperāvī the first's, servīvī the fourth's; pepercī stands in DOUBLED_LIKE */
     "ch35-antepono": "ch27-pono", "ch35-subrideo": "ch24-rideo", "ch35-foveo": "ch18-moveo", "ch35-ignosco": "ch30-cognosco",
-    "ch35-nubo": "ch08-scribo", "ch35-persuadeo": "ch24-rideo", "ch35-sapio": "ch17-cupio" };
+    "ch35-nubo": "ch08-scribo", "ch35-persuadeo": "ch24-rideo", "ch35-sapio": "ch17-cupio",
+    /* (2.39) and seven for chapter 36: accessī is cessī with ac- in front, dēcrēvī is cernō's crēvī with dē- in front and
+       exēgī is ēgī with ex- in front (the words of exposuī's note); coēgī is ēgī with co- in front, in the words of
+       surrēxī's, since cōgō is co- and agō, made short; carpsī as scrīpsī, contempsī as cōnsūmpsī and requīsīvī as
+       quaesīvī, in the words of crēdidī's. contudī has the note of a stem that changes (contund- to contud-); cūrāvī,
+       oblectāvī, ōrāvī, recreāvī and serēnāvī are the first conjugation's own rule, ērudīvī the fourth's */
+    "ch36-accedo": "ch28-cedo", "ch36-decerno": "ch22-cerno", "ch36-exigo": "ch08-ago", "ch36-cogo": "ch08-ago",
+    "ch36-carpo": "ch08-scribo", "ch36-contemno": "ch30-consumo", "ch36-requiro": "ch24-quaero" };
   function apart(v, w) { return APART.some(function (g) { return (g[0] === v.id && g[1] === w.id) || (g[1] === v.id && g[0] === w.id); }); }
   var PERSON = { "1s": "1st person singular", "2s": "2nd person singular", "3s": "3rd person singular", "1p": "1st person plural", "2p": "2nd person plural", "3p": "3rd person plural" };
   var PSHORT = { "1s": "1st sg.", "2s": "2nd sg.", "3s": "3rd sg.", "1p": "1st pl.", "2p": "2nd pl.", "3p": "3rd pl." };
@@ -941,7 +987,7 @@
      case files' and the Notebook's */
   /* (2.37) and 34, its three active verbs (crēscō, sedeō, spectō) as every verb before them, and its deponents in the
      four kinds of their own, held against their golden lists */
-  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35];
+  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36];
   var LAST = READY[READY.length - 1];
   /* the chapters with an "Every verb" file in this release (chapters 2 and 3 add no verb grammar; (2.9) chapter 7 has
      one for its new verb audeō, chapter 8 for the 3rd conjugation; (2.13) chapter 9 has none: it teaches no verb;
@@ -962,7 +1008,8 @@
   /* (2.36) and chapter 33 one for its two new verbs (no new form in the drill) */
   /* (2.37) and chapter 34 one for its deponents and its three new active verbs */
   /* (2.38) and chapter 35 one for its fourteen active verbs and the deponent mīror */
-  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35];
+  /* (2.39) and chapter 36 one for fīō and its fourteen regular verbs */
+  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36];
   /* the book's model verbs: the chart question draws them twice as often ((2.9) agō, the book's model of the 3rd
      conjugation; (2.13) audiō and capiō, the book's models of the 4th conjugation and the -iō verbs) */
   var MODELS = { "ch01-laudo": 1, "ch01-moneo": 1, "ch08-ago": 1, "ch10-audio": 1, "ch10-capio": 1 };
@@ -1207,7 +1254,7 @@
     if (v.conj === "2" && ends(inf, "ēre")) { return inf.slice(0, -2); }
     return null;
   }
-  function root3(v) { var inf = v.parts[1] || ""; return isVelle(v) ? v.headword.slice(0, -1) : noVowel(v) ? (ends(inf, "re") ? inf.slice(0, -2) : null) : ends(inf, "ere") ? inf.slice(0, -3) : (ends(inf, "īre") ? inf.slice(0, -3) : null); }
+  function root3(v) { var inf = v.parts[1] || ""; return isBecome(v) ? "f" : isVelle(v) ? v.headword.slice(0, -1) : noVowel(v) ? (ends(inf, "re") ? inf.slice(0, -2) : null) : ends(inf, "ere") ? inf.slice(0, -3) : (ends(inf, "īre") ? inf.slice(0, -3) : null); }
   /* (2.34) ferō and the verbs made from it (adferō, cōnferō, offerō, referō), the table's mark no-vowel: they go like agō,
      but the short vowel is gone before -s, -t and -tis (fers, fert, fertis), before the -te of an order and the -re of the
      infinitive (ferte, ferre), before -ris and -tur (ferris, fertur), and an order to one person is the stem alone (fer).
@@ -1230,9 +1277,15 @@
   };
   function isVelle(v) { return special(v, "own-present") && own(OWN_PRES, v.headword); }
   function oddPres(v, cell) { return isVelle(v) && has(["pres.2s", "pres.3s", "pres.2p"], cell); }
+  /* (2.39) fīō, "become", the table's mark become: it goes like audiō (its infinitive less -erī is fī-), but its ī stays
+     long before another vowel (fīō, fīunt, fīēbam, fīam, fīet), where audiō's is short; short is only fit. The
+     infinitive is the second part (fierī), the imperfect subjunctive stands on fiere- (fierem), both with a short i; the
+     orders are not asked (imp:no). It has no perfect of its own: factus sum is the perfect passive of faciō, and the
+     table's voice is “semi-deponent”, so its perfect system is asked by the deponents' kinds, from chapter 36 */
+  function isBecome(v) { return special(v, "become"); }
   /* (2.35) a verb whose present is asked in a chart long after chapter 8, since it is not its family's: ferō and the four
-     made from it, volō, nōlō and mālō */
-  function ownChart(v) { return noVowel(v) || isVelle(v); }
+     made from it, volō, nōlō and mālō; (2.39) and fīō */
+  function ownChart(v) { return noVowel(v) || isVelle(v) || isBecome(v); }
   /* the parts of a form: { f, stem, sign, end, drop?, short?, keep?, over? }
      drop: the stem's vowel drops out before -ō (laudō); keep: the 2nd conjugation keeps its e, short (moneō);
      short: a long vowel is short before -m, -t, -nt (laudat, laudābam); over: the cell is one of the verb's own
@@ -1305,6 +1358,11 @@
         fut: (io ? ["iam", "iēs", "iet", "iēmus", "iētis", "ient"] : ["am", "ēs", "et", "ēmus", "ētis", "ent"])
       };
       if (noVowel(v)) { T3.pres = ["ō", "s", "t", "imus", "tis", "unt"]; }   /* (2.34) */
+      /* (2.39) fīō: audiō's letters with a long ī, but in fit; the infinitive is typed, and it has no orders here */
+      if (isBecome(v)) {
+        if (i < 0) { return cell === "inf.pres" ? { f: v.parts[1], stem: "", sign: "", end: "", whole: true, own: true } : null; }
+        T3 = { pres: ["īō", "īs", "it", "īmus", "ītis", "īunt"], impf: ["īēbam", "īēbās", "īēbat", "īēbāmus", "īēbātis", "īēbant"], fut: ["īam", "īēs", "īet", "īēmus", "īētis", "īent"] };
+      }
       /* (2.35) volō, nōlō and mālō: the infinitive (and nōlō's orders) typed; the present typed, own: true */
       if (isVelle(v) && i < 0) {
         if (cell === "inf.pres") { return { f: v.parts[1], stem: "", sign: "", end: "", whole: true, own: true }; }
@@ -1336,7 +1394,7 @@
         if (v.conj === "4") {
           d.stem = r + "ī";
           d.vow = t === "pres" ? (i === 5 ? "u" : "") : fv;
-          d.shortI = t !== "pres" || i === 0 || i === 2 || i === 5;
+          d.shortI = isBecome(v) ? t === "pres" && i === 2 : t !== "pres" || i === 0 || i === 2 || i === 5;   /* (2.39) */
         } else {
           d.vow = t === "pres" ? (i === 5 ? "iu" : "i") : "i" + fv;
         }
@@ -1439,11 +1497,12 @@
       return { f: stV + (shV ? "i" : "ī") + SUBJ_END[i], stem: stV, sign: "", vow: "i", as: shV ? "i" : "ī", end: SUBJ_END[i], short: shV, subj: true, velle: true };
     }
     var one = v.conj === "1", two = v.conj === "2", st = one || two ? presStem(v) : null, r = st === null ? root3(v) : null;
-    /* the letters before the mood's vowel: laud-, mone-, ag-, audi-, capi- */
-    var base = one ? st.slice(0, -1) : two ? shortLast(st) : v.conj === "3" ? r : r + "i";
+    /* the letters before the mood's vowel: laud-, mone-, ag-, audi-, capi-; (2.39) and fī-, its ī long */
+    var iS = isBecome(v) ? "ī" : "i";
+    var base = one ? st.slice(0, -1) : two ? shortLast(st) : v.conj === "3" ? r : r + iS;
     var e = pass ? PASS_END[i] : SUBJ_END[i], sh = pass ? (i === 0 || i === 5) : (i === 0 || i === 2 || i === 5);
     var mv = one ? (sh ? "e" : "ē") : (sh ? "a" : "ā");
-    var d = { f: base + mv + e, stem: one || two ? st : v.conj === "4" ? r + "ī" : r, sign: "", vow: one ? "e" : two ? "ea" : v.conj === "3" ? "a" : "ia", as: one || v.conj === "3" ? mv : two ? "e" + mv : "i" + mv, end: e, short: sh, subj: true };
+    var d = { f: base + mv + e, stem: one || two ? st : v.conj === "4" ? r + "ī" : r, sign: "", vow: one ? "e" : two ? "ea" : v.conj === "3" ? "a" : "ia", as: one || v.conj === "3" ? mv : two ? "e" + mv : iS + mv, end: e, short: sh, subj: true };
     if (pass) { d.pass = true; }
     if (v.forms && own(v.forms, cell)) { d.f = v.forms[cell]; d.over = true; }
     return d;
@@ -1456,13 +1515,14 @@
      true of the passive. null for a verb with no subjunctive here and for the passive of a verb that takes none
      (never a made-up form) */
   function buildISubj(v, cell) {
-    var t = tenseOf(cell), i = P.indexOf(personOf(cell)), pass = t === "isubjpass", inf = (v.parts && v.parts[1]) || "";
+    var t = tenseOf(cell), i = P.indexOf(personOf(cell)), pass = t === "isubjpass", inf = isBecome(v) ? "fiere" : (v.parts && v.parts[1]) || "";   /* (2.39) fierem stands on fiere- */
     if (!has(ISUBJ_T, t) || i < 0 || !ends(inf, "e")) { return null; }
     if (irr(v) ? (pass || !drilled(v)) : (!takesSubj(v) || (pass && !takesPassive(v)))) { return null; }
     var e = pass ? PASS_END[i] : SUBJ_END[i], sh = pass ? (i === 0 || i === 5) : (i === 0 || i === 2 || i === 5), st = inf.slice(0, -1);
     var d = { f: st + (sh ? "e" : "ē") + e, inf: inf, stem: st, sign: "", vow: "e", as: sh ? "e" : "ē", end: e, short: sh, subj: true, isubj: true };
     if (pass) { d.pass = true; }
     if (irr(v)) { d.irr = true; }
+    if (isBecome(v)) { d.fio = true; }   /* (2.39) for the texts: no infinitive inside, but fiere- */
     if (v.forms && own(v.forms, cell)) { d.f = v.forms[cell]; d.over = true; }
     return d;
   }
@@ -1671,12 +1731,12 @@
   function howBuiltNew(v, cell, d) {
     var st = la(d.stem + "-"), t = tenseOf(cell), notes = [], s = "";
     if (v.conj === "4") {
-      var shortI = "the " + la("ī") + " is short before another vowel";
+      var shortI = isBecome(v) ? "here the " + la("ī") + " stays long before another vowel" : "the " + la("ī") + " is short before another vowel";   /* (2.39) */
       if (t === "pres") {
         if (d.vow) { s = "the stem " + st + ", the vowel " + la(d.vow) + " and the ending " + end(d.end); notes.push("a " + la("u") + " comes in before " + end("nt") + ", and " + shortI); }
         else {
           s = "the stem " + st + " plus the ending " + end(d.end);
-          if (d.shortI) { notes.push(d.end === "t" ? "the " + la("ī") + " is short before " + end("t") : shortI); }
+          if (d.shortI || (isBecome(v) && d.end === "ō")) { notes.push(d.end === "t" ? "the " + la("ī") + " is short before " + end("t") : shortI); }
         }
       } else if (t === "impf") {
         s = "the stem " + st + ", the sign " + sign("ēbā") + " and the ending " + end(d.end);
@@ -1734,6 +1794,7 @@
     if (v.conj === "2" && V === "ē") { return "Its " + end("ēre") + " shows the second conjugation."; }
     if (noVowel(v)) { return "It has no " + la("e") + " before " + end("re") + ": it is irregular, but most of its forms go like " + la("agō") + "."; }   /* (2.34) */
     if (isVelle(v)) { return "It ends in " + end("lle") + ", not in " + end("re") + ": it is irregular."; }   /* (2.35) */
+    if (isBecome(v)) { return "It ends in " + end("erī") + ", not in " + end("īre") + ": it is irregular."; }   /* (2.39) */
     if (v.conj === "3") { return "Its " + end("ere") + ", with a short " + la("e") + ", shows the third conjugation."; }
     /* (2.13) the two new kinds: the 4th by its -īre; an -iō verb by its -ere and its first form in -iō */
     if (v.conj === "4") { return "Its " + end("īre") + " shows the fourth conjugation."; }
@@ -1863,7 +1924,7 @@
       s += " of " + la("sum") + (cell === "inf.pres" ? ", the second form of its dictionary entry." : ", which is irregular: learn its forms as words.");
     } else if (isPossum(v)) {
       s += " of " + la("possum") + (cell === "inf.pres" ? ", the second form of its dictionary entry." : ": " + la(d.pre + "-") + " plus " + la(d.of) + ", the same form of " + la("sum") + ".");
-    } else if (isVelle(v) && cell === "inf.pres") {
+    } else if ((isVelle(v) || isBecome(v)) && cell === "inf.pres") {   /* (2.39) fierī too */
       s += " of " + la(v.headword) + ", the second form of its dictionary entry.";   /* (2.35) in the words of esse's and posse's */
     } else {
       var how = howBuilt(v, cell);
@@ -1925,7 +1986,7 @@
     var t = tenseOf(cell), x = f(v, cell).slice(root3(v).length);
     if (t === "impf") { return " Its " + end(x) + " shows the imperfect."; }
     if (t === "fut") { return " Its " + end(x) + " shows the future."; }
-    if (cell === "pres.1s") { return " Its " + end(x) + " shows the present" + (tenseOf(target) === "fut" ? "; the future has " + end("iam") + "." : "."); }
+    if (cell === "pres.1s") { return " Its " + end(x) + " shows the present" + (tenseOf(target) === "fut" ? "; the future has " + end(isBecome(v) ? "īam" : "iam") + "." : "."); }
     return " Its " + end(x) + ", with no " + la("e") + " after the " + la("i") + ", shows the present.";
   }
 
@@ -2205,18 +2266,19 @@
            person singular; none is the present (audīs, audiunt), -iō its 1st person singular; -iēbā- the imperfect. One
            clue for the other tense of the pair, one for the imperfect, which names -iēbā- (before the ending: with the
            stem audī- the sign is -ēbā-, so -iēbā- does not stand between the stem and the ending) */
-        var fp = f(v, "fut." + pt), pp = f(v, "pres." + pt), lt = fp ? fp.charAt(root3(v).length + 1) : "";
-        if (tt === "impf") { s = "The imperfect has " + sign("iēbā") + " before the ending."; }
+        /* (2.39) fīō's letters have a long ī (-īēbā-, -īō, -īam), but for fit */
+        var fp = f(v, "fut." + pt), pp = f(v, "pres." + pt), lt = fp ? fp.charAt(root3(v).length + 1) : "", iL = isBecome(v) ? "ī" : "i", iP = pt === "3s" ? "i" : iL;
+        if (tt === "impf") { s = "The imperfect has " + sign(iL + "ēbā") + " before the ending."; }
         else if (pt === "1s") {
-          s = tt === "pres" ? "The present’s 1st person singular ends in " + end("iō") + ": " + la(pp) + ". The future’s ends in " + end("iam") + ": " + la(fp) + "." :
-            "The future’s 1st person singular ends in " + end("iam") + ": " + la(fp) + ". The present’s ends in " + end("iō") + ": " + la(pp) + ".";
-          sImpf = tt === "pres" ? "The present has no " + sign("iēbā") + ", the mark of the imperfect." : "The future has no " + sign("iēbā") + ": its 1st person singular ends in " + end("iam") + ": " + la(fp) + ".";
+          s = tt === "pres" ? "The present’s 1st person singular ends in " + end(iL + "ō") + ": " + la(pp) + ". The future’s ends in " + end(iL + "am") + ": " + la(fp) + "." :
+            "The future’s 1st person singular ends in " + end(iL + "am") + ": " + la(fp) + ". The present’s ends in " + end(iL + "ō") + ": " + la(pp) + ".";
+          sImpf = tt === "pres" ? "The present has no " + sign(iL + "ēbā") + ", the mark of the imperfect." : "The future has no " + sign(iL + "ēbā") + ": its 1st person singular ends in " + end(iL + "am") + ": " + la(fp) + ".";
         } else if (tt === "pres") {
-          s = "Now or later? The present has no " + la("e") + " after the " + la("i") + ": " + la(pp) + ". The future has one: " + la(fp) + ".";
-          sImpf = "The present has no " + sign("iēbā") + ", the mark of the imperfect.";
+          s = "Now or later? The present has no " + la("e") + " after the " + la(iP) + ": " + la(pp) + ". The future has one: " + la(fp) + ".";
+          sImpf = "The present has no " + sign(iL + "ēbā") + ", the mark of the imperfect.";
         } else {
-          s = "Now or later? The future has an " + la(lt) + " after the " + la("i") + ": " + la(fp) + ". The present has none: " + la(pp) + ".";
-          sImpf = "The future has no " + sign("iēbā") + ": just " + la(lt) + " after the " + la("i") + ", then the ending.";
+          s = "Now or later? The future has an " + la(lt) + " after the " + la(iL) + ": " + la(fp) + ". The present has none: " + la(pp) + ".";
+          sImpf = "The future has no " + sign(iL + "ēbā") + ": just " + la(lt) + " after the " + la(iL) + ", then the ending.";
         }
       } else if (tt === "pres") { s = "The present has no tense sign: no " + sign("bā") + " and no " + sign("bi") + "."; }
       else if (tt === "impf") { s = "Here the imperfect has the sign " + sign("bā") + " between stem and ending."; }
@@ -2250,7 +2312,7 @@
       list.push({ say: ns, out: function (c) { return numberOf(c) !== pt.charAt(1); } });
     } else if (target === "inf.pres") {
       /* (2.18) a regular verb's infinitive clue says "Here": esse and posse do not end in -re */
-      list.push({ say: irr(v) || isVelle(v) ? "The infinitive is the second form of the dictionary entry." : "Here the infinitive ends in " + end("re") + ": " + qEnd(en1(v, target)), out: function (c) { return c !== "inf.pres"; } });
+      list.push({ say: irr(v) || isVelle(v) || isBecome(v) ? "The infinitive is the second form of the dictionary entry." : "Here the infinitive ends in " + end("re") + ": " + qEnd(en1(v, target)), out: function (c) { return c !== "inf.pres"; } });
     } else if (target === "imp.sg") {
       /* (2.13) an -iō verb's order goes like agō's (cape; fac short), the 4th conjugation's like laudā (audī); (2.17) the
          clue is true of this verb's family only: it says “Here” */
@@ -2556,6 +2618,7 @@
     var s = "the stem " + la(d.stem + "-") + (v.conj === "3-io" ? ", the vowels " + la("i" + a) : ", the vowel " + la(a)) + " and the ending " + end(d.end);
     if (v.conj === "1") { return s + "; the " + la(d.stem.slice(-1)) + " of the stem drops out before the " + la(a) + "."; }
     if (v.conj === "2") { return s + "; the stem keeps its " + la("e") + ", short, before the " + la(a) + "."; }
+    if (isBecome(v)) { return s + "; here the " + la("ī") + " stays long before another vowel."; }   /* (2.39) */
     if (v.conj === "4") { return s + "; the " + la("ī") + " is short before another vowel."; }
     if (v.conj === "3-io") { return s + (like ? "; like " + la(like) + "." : "."); }
     return s + ".";
@@ -2563,7 +2626,8 @@
   function subjWhy(v, cell, d) { return la(d.f) + " is the <b>" + PERSON[personOf(cell)] + " of the present subjunctive" + (d.pass ? " passive" : "") + "</b>: " + subjBuilt(v, cell, d); }
   /* (2.32) how a form of the imperfect subjunctive is built, in the words of the Notebook's chart: the infinitive and
      the ending; and where the infinitive's last e is long, that too */
-  function isubjBuilt(d) { return "the infinitive " + la(d.inf) + " and the ending " + end(d.end) + (d.short ? "." : "; the last " + la("e") + " of the infinitive is long before it."); }
+  /* (2.39) fierem has no infinitive inside (that is fierī), but fiere- */
+  function isubjBuilt(d) { return (d.fio ? la("fiere-") : "the infinitive " + la(d.inf)) + " and the ending " + end(d.end) + (d.short ? "." : "; the last " + la("e") + (d.fio ? "" : " of the infinitive") + " is long before it."); }
   function isubjWhy(v, cell, d) { return la(d.f) + " is the <b>" + PERSON[personOf(cell)] + " of the imperfect subjunctive" + (d.pass ? " passive" : "") + "</b>: " + isubjBuilt(d); }
   /* (2.32) the kind subj on the imperfect, from chapter 29: the imperfect indicative into the imperfect subjunctive,
      the same person, number and voice (dūcēbat to dūceret, dūcēbātur to dūcerētur), on Latin cards: the answer, the
@@ -2582,11 +2646,11 @@
     o.why = "Same tense, person and number, now subjunctive: " + la(from) + ", " + en0 + ", becomes " + la(right) + ". " + isubjWhy(v, target, d);
     /* the start form's why-not without its English: the why beside it gives that, and with it the longest forms of
        the passive made a text longer than any of the older kinds */
-    o.whyNot[src] = la(from) + " is the form you started from, the indicative. Its subjunctive is the infinitive " + la(d.inf) + " and " + end(d.end) + ".";
+    o.whyNot[src] = la(from) + " is the form you started from, the indicative. Its subjunctive is " + (d.fio ? la("fiere-") : "the infinitive " + la(d.inf)) + " and " + end(d.end) + ".";
     o.whyNot[num] = la(pf(v, num)) + " is the " + PERSON[personOf(num)] + ". Keep the number: " + q(WHO[p]) + ", " + end(d.end) + ".";
-    o.whyNot[oth] = la(pf(v, oth)) + " is the present subjunctive. Keep the tense: the imperfect has the whole infinitive, " + la(d.inf) + ", inside.";
+    o.whyNot[oth] = la(pf(v, oth)) + " is the present subjunctive. Keep the tense: the imperfect has " + (d.fio ? la("fiere-") + " inside." : "the whole infinitive, " + la(d.inf) + ", inside.");
     var clues = [{ say: "Keep the number: " + la(from) + " is " + numberWord(p) + ".", out: num },
-      { say: "Keep the tense: the imperfect subjunctive has the whole infinitive inside.", out: oth }];
+      { say: d.fio ? "Keep the tense: the imperfect subjunctive has a short " + la("i") + " here." : "Keep the tense: the imperfect subjunctive has the whole infinitive inside.", out: oth }];
     wrong.forEach(function (c) { keyOf[c] = c; });
     return finish(o, v, keyOf, clues.map(function (x) { return { c: { say: x.say }, out: x.out }; }), function (c) { return la(pf(v, c)); });
   }
@@ -2658,7 +2722,7 @@
       o.whyNot[num] = la(pf(v, num)) + " is the " + PERSON[personOf(num)] + ". Keep the number: " + q(WHO[p]) + ", " + end(d.end) + ".";
       /* the future of the third, the fourth and the -iō conjugations by its letters there, as the form writes them:
          e or ē (dūcet, dūcēs), ie or iē (audiet, capiēs) */
-      o.whyNot[oth] = la(pf(v, oth)) + " is the " + othName + (near ? ", with " + la((v.conj === "4" ? "i" : "") + dF.vow) : "") + ": " + q(en1(v, oth)) + ". Keep the tense: the present.";
+      o.whyNot[oth] = la(pf(v, oth)) + " is the " + othName + (near ? ", with " + la((isBecome(v) ? "ī" : v.conj === "4" ? "i" : "") + dF.vow) : "") + ": " + q(en1(v, oth)) + ". Keep the tense: the present.";
       clues = [{ say: "Keep the number: " + la(from) + " is " + numberWord(p) + ".", out: num },
         /* (2.32) sum and possum: the stem of their imperfect and future, which the card to rule out has (erit, poterit) */
         { say: d.irr ? "Keep the tense: " + la(isPossum(v) ? "poter-" : "er-") + " marks the imperfect and the future of " + la(v.headword) + "." : near ? "Keep the tense: the present subjunctive here has " + la(d.as) + at + "." : "Keep the tense: the present subjunctive has no tense sign.", out: oth }];
@@ -2718,20 +2782,20 @@
     } else if (setI) {
       /* (2.32) a form of the imperfect: the subjunctive by how it is built (the infinitive inside), the indicative by
          its English; each wrong name by the form it would be */
-      var isub = four[0], dI = buildISubj(v, isub);
+      var isub = four[0], dI = buildISubj(v, isub), inI = dI.fio ? la("fiere-") : "the infinitive";   /* (2.39) */
       if (mood === "isubj") {
         o.why = isubjWhy(v, tg, dI) + " The imperfect indicative is " + la(forms[1]) + ".";
-        others.forEach(function (c) { o.whyNot[c] = "The " + low(c) + " would be " + la(pf(v, c)) + ". But " + la(F) + " has the whole infinitive " + la(dI.inf) + " inside: the imperfect subjunctive."; });
+        others.forEach(function (c) { o.whyNot[c] = "The " + low(c) + " would be " + la(pf(v, c)) + ". But " + la(F) + " has " + (dI.fio ? inI : "the whole infinitive " + la(dI.inf)) + " inside: the imperfect subjunctive."; });
       } else {
-        o.why = la(F) + " is the <b>imperfect indicative</b>" + (pass ? ", passive" : "") + ": " + q(en1(v, tg)) + ". The imperfect subjunctive would be " + la(forms[0]) + ", the infinitive and an ending.";
+        o.why = la(F) + " is the <b>imperfect indicative</b>" + (pass ? ", passive" : "") + ": " + q(en1(v, tg)) + ". The imperfect subjunctive would be " + la(forms[0]) + ", " + inI + " and an ending.";
         others.forEach(function (c) {
-          o.whyNot[c] = c === isub ? "The imperfect subjunctive would be " + la(forms[0]) + ", the infinitive and an ending. But " + la(F) + " is the imperfect indicative." :
+          o.whyNot[c] = c === isub ? "The imperfect subjunctive would be " + la(forms[0]) + ", " + inI + " and an ending. But " + la(F) + " is the imperfect indicative." :
             "The " + low(c) + " would be " + la(pf(v, c)) + ". But " + la(F) + " is the imperfect indicative.";
         });
       }
     } else if (mood === "subj") {
       o.why = subjWhy(v, tg, dS) + " The indicative is " + la(forms[1]) + (pass3(v) ? ", the future " + la(forms[2]) : "") + ".";
-      others.forEach(function (c) { o.whyNot[c] = moodOf(c) === "isubj" ? "The imperfect subjunctive would be " + la(pf(v, c)) + ". But " + la(F) + " has no infinitive inside: the present subjunctive." : "The " + low(c) + " would be " + la(pf(v, c)) + ". But " + la(F) + " has " + (dS.irr ? (isPossum(v) ? la(SUM_SUBJ[P.indexOf(p)]) + " inside" : la("s-") + " and " + sv) : dS.velle ? la(dS.stem + "-") + " and " + sv : sv) + ": the present subjunctive."; });
+      others.forEach(function (c) { o.whyNot[c] = moodOf(c) === "isubj" ? "The imperfect subjunctive would be " + la(pf(v, c)) + ". But " + la(F) + " has no " + (isBecome(v) ? la("fiere-") : "infinitive") + " inside: the present subjunctive." : "The " + low(c) + " would be " + la(pf(v, c)) + ". But " + la(F) + " has " + (dS.irr ? (isPossum(v) ? la(SUM_SUBJ[P.indexOf(p)]) + " inside" : la("s-") + " and " + sv) : dS.velle ? la(dS.stem + "-") + " and " + sv : sv) + ": the present subjunctive."; });
     } else {
       /* a present of the first or second conjugation: its a or e is the stem's own, no sign of a mood (laudat is
          no agat, monet no laudet), named as the form writes it (the ē of tenēs, the e of tenet); not said of the
@@ -3011,7 +3075,7 @@
       if (v.id === "ch21-relinquo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + ", with a long " + la("ī") + " and no " + la("n") + "."; }
       /* (2.28) chapter 25: crēdidī beside dedī, in the words of quaesīvī's note; patefēcī is fēcī with pate- in front
          and suscēpī is cēpī with sus- in front, in the words of accēpī's note */
-      if (v.id === "ch25-credo" || v.id === "ch33-trado" || v.id === "ch34-cresco" || v.id === "ch35-ignosco" || v.id === "ch35-nubo" || v.id === "ch35-sapio") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; }
+      if (v.id === "ch25-credo" || v.id === "ch33-trado" || v.id === "ch34-cresco" || v.id === "ch35-ignosco" || v.id === "ch35-nubo" || v.id === "ch35-sapio" || v.id === "ch36-carpo" || v.id === "ch36-contemno" || v.id === "ch36-requiro") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; }
       if (v.id === "ch25-patefacio" || v.id === "ch25-suscipio") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la(v.id === "ch25-patefacio" ? "pate-" : "sus-") + " in front."; }
       /* (2.27) chapter 24: accēpī, excēpī and recēpī are cēpī with ac-, ex-, re- in front, in the words of āvertī's note;
          expulī is pellō's third part with ex- in front and without its doubled sound (pepulī); quaesīvī as petīvī, in
@@ -3047,7 +3111,9 @@
       if (v.id === "ch30-consumo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; }
       /* (2.38) chapter 35: anteposuī and subrīsī in exposuī's words (what stands in front read from the two third parts);
          persuāsī beside rīsī, both stems without their ē (persuād-, rīd-) */
-      if (v.id === "ch35-antepono" || v.id === "ch35-subrideo") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la(v.parts[2].slice(0, v.parts[2].length - kn.parts[2].length) + "-") + " in front."; }
+      /* (2.39) and so chapter 36's accessī, dēcrēvī and exēgī; coēgī in surrēxī's words, with why its present does not show it */
+      if (v.id === "ch36-cogo") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la("co-") + " in front: " + la(v.headword) + " is " + la("co-") + " and " + la(kn.headword) + ", made short."; }
+      if (v.id === "ch35-antepono" || v.id === "ch35-subrideo" || v.id === "ch36-accedo" || v.id === "ch36-decerno" || v.id === "ch36-exigo") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la(v.parts[2].slice(0, v.parts[2].length - kn.parts[2].length) + "-") + " in front."; }
       if (v.id === "ch35-persuadeo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st.slice(0, -1) + "-") + " becomes " + la(ps + "-") + "."; }
       if (v.id === "ch30-expono") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la("ex-") + " in front."; }
       /* (2.34) chapter 31: attulī, contulī, obtulī and rettulī are tulī of ferō with the letters they have in front (at-,
@@ -3558,7 +3624,8 @@
     "ch34-proficiscor": ["ch34-egredior", "ch34-fateor", "ch34-sequor"], "ch34-rusticor": ["ch34-arbitror", "ch34-conor", "ch34-nascor"],
     "ch34-sequor": ["ch34-loquor", "ch34-utor", "ch34-molior"], "ch34-utor": ["ch34-fateor", "ch34-patior", "ch07-audeo"],
     "ch35-miror": ["ch34-conor", "ch34-arbitror", "ch34-molior"],   /* (2.38) mīrātus sum beside cōnātus, arbitrātus and mōlītus sum */
-    "ch07-audeo": ["ch23-gaudeo", "ch34-patior", "ch34-utor"], "ch23-gaudeo": ["ch34-patior", "ch34-molior", "ch07-audeo"] };
+    "ch07-audeo": ["ch23-gaudeo", "ch34-patior", "ch34-utor"], "ch23-gaudeo": ["ch34-patior", "ch34-molior", "ch07-audeo"],
+    "ch36-fio": ["ch34-proficiscor", "ch34-fateor", "ch34-patior"] };   /* (2.39) factus sum beside profectus, fassus and passus sum */
   function isDep(v) { return !!v && v.voice === "deponent"; }
   function isHalf(v) { return !!v && v.voice === "semi-deponent"; }
   /* the deponents a file of chapter C asks, in the table's order: none before chapter 34 */
@@ -3642,6 +3709,8 @@
     .concat(["imp.sg", "imp.pl", "inf.perf", "inf.fut"], PTC_CELLS);
   function depCells(v) {
     return DEP_CELLS.filter(function (c) {
+      /* (2.39) of fīō the perfect system alone: factus and factus esse are faciō's too, and faciō's meaning fits them there */
+      if (isBecome(v)) { return depGroup(c) === "perf"; }
       if (isHalf(v)) { return depGroup(c) === "perf" || c === "inf.perf" || c === "ptc.ppp"; }
       return !(c === "ptc.fpp" && has(DEP_NO_OBJECT, v.id)) && !((c === "ptc.fap" || c === "inf.fut") && has(DEP_PART_ONLY, v.id));
     });
@@ -3697,7 +3766,8 @@
       cell === "inf.pres" ? "ends in " + end(isHalf(v) ? "re" : "ī") : cell === "inf.perf" ? "has " + la("esse") + " after the perfect participle" : "has " + sign("ūr") + " and " + la("esse");
   }
   function depWord(v) { return isHalf(v) ? "semi-deponent" : "deponent"; }
-  function depActive(v) { return " It looks passive, but " + la(v.headword) + " is a " + depWord(v) + ": its meaning is active."; }
+  /* (2.39) fīō is no semi-deponent in the book's words: it borrows faciō's perfect passive */
+  function depActive(v) { return isBecome(v) ? " " + cap(la(v.headword)) + " has no perfect of its own: it borrows the perfect passive of " + la("faciō") + "." : " It looks passive, but " + la(v.headword) + " is a " + depWord(v) + ": its meaning is active."; }
   function depWhy(v, cell) {
     var F = la(depForm(v, cell)), E = q(has(DEP_LONG, v.id) ? depEn(v, cell) : depEnglish(v, cell)), t = tenseOf(cell);
     if (own(DEP_OF, t)) { return F + " is the <b>" + cellName(cell) + "</b>, " + E + ": " + passBuilt(depModel(v), depPass(cell)) + (cell === "pres.2p" ? " The order to more than one person is the same form." : "") + depActive(v); }
@@ -3797,8 +3867,10 @@
     var look = depLook(v, C), root = v.conj === "2" ? v.parts[1].slice(0, -3) : root3(depModel(v)), keyOf = {}, key = function (w) { return "part3/" + shortId(w); }, stem = la(presStemOf(v) + "-"), ptc = v.parts[2].replace(/us sum$/, "");
     var o = { id: idOf(v, "deppart", "perf.1s"), type: "choice", shuffle: true, prompt: la(v.parts[0] + ", " + v.parts[1]) + ", ___: which is the third part?",
       options: [{ k: "perf.1s", label: v.parts[2], latin: true }].concat(look.map(function (w) { return { k: key(w), label: w.parts[2], latin: true }; })), answer: "perf.1s", whyNot: {} };
-    o.why = (isHalf(v) ? "A semi-deponent has two active parts, and a third that looks passive, the perfect’s “I”: " : "A deponent has three parts, and the third is the perfect’s “I”, in two words: ") + la(v.parts[2]) + ", " + q(depEnglish(v, "perf.1s")) + ". " +
-      (v.conj === "1" || v.conj === "4" ? "Here it is the stem " + stem + ", " + end("tus") + " and " + la("sum") + "." : "It is one to learn: " + la(root + "-") + " becomes " + la(ptc + "-") + ".");
+    if (isBecome(v)) {
+      o.why = "The third part is the perfect’s “I”, in two words: " + la(v.parts[2]) + ", " + q(depEnglish(v, "perf.1s")) + ". " + cap(la(v.headword)) + " borrows it from " + la("faciō") + ": " + la(ptc + "us") + " is that verb’s participle.";
+    } else { o.why = (isHalf(v) ? "A semi-deponent has two active parts, and a third that looks passive, the perfect’s “I”: " : "A deponent has three parts, and the third is the perfect’s “I”, in two words: ") + la(v.parts[2]) + ", " + q(depEnglish(v, "perf.1s")) + ". " +
+      (v.conj === "1" || v.conj === "4" ? "Here it is the stem " + stem + ", " + end("tus") + " and " + la("sum") + "." : "It is one to learn: " + la(root + "-") + " becomes " + la(ptc + "-") + "."); }
     look.forEach(function (w) { keyOf[key(w)] = key(w); o.whyNot[key(w)] = la(w.parts[2]) + " is the third part of " + la(w.headword) + ", " + q(w.gloss) + ". Here the verb is " + la(v.headword) + "."; });
     return finish(o, v, keyOf, look.slice(0, 2).map(function (w) { return { c: { say: la(w.parts[2]) + " is the third part of " + la(w.headword) + ", " + q(w.gloss) + "." }, out: key(w) }; }),
       function (k) { return la(look.filter(function (w) { return key(w) === k; })[0].parts[2]); });
@@ -4093,6 +4165,10 @@
      or its English, the other of any of the three other kinds, each as often; and a deponent of the class's own chapter
      counts DEP_NEW_WEIGHT times, so that chapter 35's mīror comes up in about two rounds of five */
   var DEP_ROUND_LATER = 2, DEP_NEW_WEIGHT = 4;
+  /* (2.39) fīō has its perfect system alone among these kinds (factus sum), so in chapter 36 it counts BECOME_WEIGHT times: a
+     question on factus sum in about one round of four. Its present stands in the chart of every round of that chapter
+     (ownChart), so it has no share more in the other kinds (weightsEven28) */
+  var BECOME_WEIGHT = 10;
   function depRound(C) { return C > DEP_FROM ? DEP_ROUND_LATER : DEP_ROUND; }
   var DEP_REST = [["perf", 0.4], ["ptc", 0.3], ["inf", 0.15], ["imp", 0.15]];
   function depN(C, count) { return C >= DEP_FROM ? Math.min(depRound(C), Math.floor(count * depRound(C) / COUNT)) : 0; }
@@ -4115,7 +4191,7 @@
         /* (2.38) a third-part question drawn second prints no third part of the verb asked first */
         var cs = own(taken, v.id) || kind === "deppart" && depLook(v, C).some(function (w) { return own(taken, w.id); }) ? [] : (kind === "deppart" ? ["perf.1s"] : kind === "depname" ? ["subj", "subj", "isubj", "pres", "fut"].reduce(function (a, t) { return a.concat(P.map(function (p) { return t + "." + p; })); }, []) :
           DEP_CELLS.filter(function (c) { return depGroup(c) === (kind === near ? "pres" : rest || "perf"); })).filter(function (c) { return depAsks(v, kind, c, C); });
-        for (var k = 0; cs.length && k < (later && v.chapter === C ? DEP_NEW_WEIGHT : 1); k++) { by.push({ v: v, cells: cs }); }
+        for (var k = 0; cs.length && k < (later && v.chapter === C ? (isBecome(v) ? BECOME_WEIGHT : DEP_NEW_WEIGHT) : 1); k++)   /* (2.39) */ { by.push({ v: v, cells: cs }); }
       });
       if (!by.length) { return; }
       /* depen: a verb whose English passive can stand on a card counts double (DEP_TRAP), so that about half of these
@@ -4172,7 +4248,7 @@
     list.forEach(function (x) { n[x.v.id] = (n[x.v.id] || 0) + 1; });
     return w.map(function (y, i) {
       var v = list[i].v;
-      return y / n[v.id] * (perfStem(v) === null ? PRES_ONLY_WEIGHT : (!ptcOK(v) ? NO_PTC_WEIGHT_28 : !infOK(v) ? NO_INF_WEIGHT : 1) * (fourthOK(v) ? 1 : NO_FOURTH_WEIGHT));
+      return y / n[v.id] * (perfStem(v) === null ? (isBecome(v) ? 1 : PRES_ONLY_WEIGHT) : (!ptcOK(v) ? NO_PTC_WEIGHT_28 : !infOK(v) ? NO_INF_WEIGHT : 1) * (fourthOK(v) ? 1 : NO_FOURTH_WEIGHT));
     });
   }
   function weightsEven(list, w) {
@@ -4263,6 +4339,9 @@
         if (pfKind && (kind === "subj" || kind === "subjname") && (perfQ(x) !== (kind === pfKind) || (kind !== pfKind && impfQ(x) !== oldImpf))) { return false; }
         if (lateLast !== null && x.v.id === lateLast) { return false; }   /* (2.31.1) */
         if (chartNew && kind === "chart" && !(ownChart(x.v) && tenseOf(x.cell) === "pres")) { return false; }   /* (2.34) */
+        /* (2.39) fīō stands twice in a round at most: in the chart of its present, and once more, in a question on factus sum
+           (depDraw) or in one of these kinds */
+        if (kind !== "chart" && isBecome(x.v) && depQs.some(function (q) { return q.id.indexOf("v-" + x.v.id + "-") === 0; })) { return false; }
         var capV = own(isNewV, x.v.id) ? capNew : 2;
         return !capped || (perVerb[x.v.id] || 0) < capV;
       });
@@ -4756,6 +4835,22 @@
         bP = "Two pairs to keep apart: " + pair35.join("; ") + ". The vowel before the " + end("t") + " tells the family.";
         b3 = cap(numWord(size)) + " questions: " + numWord(FRESH_VERB_ONLY) + " on the new verbs, " + numWord(DEP_ROUND_LATER) + " on the deponents, " + numWord(PASS_ROUND_25) + " on the real passive. " + (chart35 ? "The eleven special verbs are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
       }
+      /* (2.39) chapter 36: the irregular fīō and fourteen regular verbs. Beat 1 says so. Beat 2, beside the recap's rows,
+         names three that go like a verb the class knows; the rows are five third parts no rule gives. Beat 3 fīō: which of
+         its forms have a long ī where audiō's is short, and the three that have not, with the Notebook's chart of its
+         present, imperfect and future on the desk where the game's js/charts-cd.js holds it. The last beat what a round
+         holds (its two questions on the deponents may be on fīō's perfect, which it borrows from faciō), and the charts */
+      if (C === 36 && new13.length > 1) {
+        var fio36 = byId("ch36-fio"), chart36 = hasChart("c36-fio-indicative");
+        var like36 = [["ch36-accedo", "ch28-cedo"], ["ch36-exigo", "ch08-ago"], ["ch36-requiro", "ch24-quaero"]].map(function (p, k) { return la(byId(p[0]).headword) + (k ? "" : " goes") + " like " + la(byId(p[1]).headword); });
+        blurb = "New: " + numWord(new13.length) + " verbs, " + fio36.headword + " among them. " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+        b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to " + C + ". New: " + la(fio36.headword) + " and " + numWord(new13.length - 1) + " regular verbs.";
+        b2 = cap(like36.join(", ")) + ". Learn these five third parts.";
+        bP = "<b>" + cap(fio36.headword) + "</b>, " + q(fio36.en.v) + ", goes like " + la(MODEL13["4"]) + ", but its " + la("ī") + " stays long before another vowel: " + ["pres.1s", "pres.3p", "fut.3s"].map(function (c) { return la(f(fio36, c)); }).join(", ") + ". It is short in " +
+          la(f(fio36, "pres.3s")) + ", " + la(f(fio36, "inf.pres")) + " and " + la(f(fio36, "isubj.1s")) + ".";
+        if (chart36) { chartP = "c36-fio-indicative"; }
+        b3 = cap(numWord(size)) + " questions: " + numWord(FRESH_VERB_ONLY) + " on the new verbs, " + numWord(DEP_ROUND_LATER) + " on the deponents and " + la(fio36.parts[2]) + ", " + numWord(PASS_ROUND_25) + " on the real passive. " + (chart36 ? "The charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
+      }
       /* (2.21) chapter 18 opens the Notebook at the chart of the present passive (beat 3 above); (2.22) so does chapter 19;
          (2.24) chapter 21 at its own */
       /* (2.26.1) chapter 23 at the participles of laudō and moneō, which its round asks of every verb */
@@ -4777,6 +4872,8 @@
       if (C >= DEP_FROM && hasChart("c34-present-1")) { chart3 = "c34-present-1"; }
       /* (2.38) chapter 35 at the eleven special verbs, each word for word */
       if (C >= 35 && hasChart("c35-eleven")) { chart3 = "c35-eleven"; }
+      /* (2.39) chapter 36 at the present, the imperfect and the future of fīō */
+      if (C >= 36 && hasChart("c36-fio-indicative")) { chart3 = "c36-fio-indicative"; }
       var row13 = function (v) { return { ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 3).join(", "), meaning: en1(v, "perf.1s") }; };
       rows12 = new13.map(row13);
       if (C >= 14) {
@@ -4907,6 +5004,12 @@
            its English. Beat 2 names the three that go like a known verb; the other six follow their family's rule */
         if (C === 35 && new13.length > 1) {
           rows12 = ["ch35-parco", "ch35-nubo", "ch35-ignosco", "ch35-persuadeo", "ch35-sapio"].map(byId)
+            .map(function (v) { return { ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 2).join(", "), meaning: v.en.v }; });
+        }
+        /* (2.39) chapter 36: five rows, the new verbs whose third parts are their own to learn, as chapter 35's. Beat 2 names
+           the three that go like a known verb, six more follow their family's rule, and fīō's two words are in the last beat */
+        if (C === 36 && new13.length > 1) {
+          rows12 = ["ch36-carpo", "ch36-cogo", "ch36-contemno", "ch36-contundo", "ch36-decerno"].map(byId)
             .map(function (v) { return { ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 2).join(", "), meaning: v.en.v }; });
         }
         /* (2.35) chapter 32: four rows, volō, nōlō, mālō and pateō with their third parts (they have no fourth). Beat 2 gives
@@ -5112,7 +5215,8 @@
       }),
       imp: has(cs, "imp.sg") ? { sg: f(v, "imp.sg"), pl: f(v, "imp.pl"), en: en1(v, "imp.sg") } : null,
       inf: has(cs, "inf.pres") ? { form: f(v, "inf.pres"), en: en1(v, "inf.pres") } : null,
-      lines: half ? ["A semi-deponent: its perfect system looks passive, its meaning is active."] : special(v, "short-a") ? ["<i>" + v.headword + "</i> has a short a: " + ["inf.pres", "pres.1p"].concat(C >= 5 ? ["impf.1s", "fut.1s"] : []).map(function (c) { return "<i>" + f(v, c) + "</i>"; }).join(", ") + "."] : []
+      lines: half && isBecome(v) ? ["Its perfect system is the perfect passive of <i>faciō</i>."] :   /* (2.39) */
+        half ? ["A semi-deponent: its perfect system looks passive, its meaning is active."] : special(v, "short-a") ? ["<i>" + v.headword + "</i> has a short a: " + ["inf.pres", "pres.1p"].concat(C >= 5 ? ["impf.1s", "fut.1s"] : []).map(function (c) { return "<i>" + f(v, c) + "</i>"; }).join(", ") + "."] : []
     };
   }
   function groups(chapterMax) {

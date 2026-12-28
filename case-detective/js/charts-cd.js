@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of one hundred and thirty-three charts of the game Row the Endings, and nine charts of
+ * Case Detective: its own copy of one hundred and thirty-nine charts of the game Row the Endings, and ten charts of
  * its own
  * (window.CD_ROW_CHARTS).
  *
@@ -90,12 +90,15 @@
  * forms of a deponent whose form and meaning agree. (2.38) One hundred and thirty-three: chapter 35's five of the dative
  * over the accusative: eleven special verbs on two charts (serviō, imperō), the adjectives fidēlis, cārus and iūcundus,
  * five compounds (antepōnō, subrīdeō) and the pronouns ego, tū and is. And after them the game's own chart c35-eleven:
- * the eleven special verbs, each beside what it says word for word (crēdō: “give trust to”).
+ * the eleven special verbs, each beside what it says word for word (crēdō: “give trust to”). (2.39) One hundred and
+ * thirty-nine: chapter 36's six, fīō in its present system, its subjunctives, its perfect system with the participle of
+ * faciō, its orders and infinitives, and veniō in a clause after imperat and imperāvit. And after them the game's own
+ * chart c36-asking: eleven verbs of asking and ordering, each with “them” in the case it wants (imperō eīs, rogō eōs).
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
  *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam; (2.34) c31-cum; (2.35) c32-dummodo;
- *   (2.36) c33-if; (2.37) c34-voices; (2.38) c35-eleven); ids: the
- *   others.
+ *   (2.36) c33-if; (2.37) c34-voices; (2.38) c35-eleven; (2.39) c36-asking);
+ *   ids: the others.
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
  *   c19-perfect-passive, (2.26) of c23-participles-1 and c23-participles-2, (2.27) of c24-periphrastic and (2.28)
@@ -127,7 +130,8 @@
  *   as chapter 29's, and the semi-deponents' perfect system ausus |sum, as chapter 19's; the cells of two words, the
  *   infinitives and the participles have no second forms; the perfect charts' columns are glossed without "I" and the
  *   heads of c34-ablative have a comma (ūtor, liber: the verb and the noun of its two cells); (2.38) so have those of
- *   chapter 35's (serviō, patria), and c35-pronouns has eīs alone, as chapter 11's own copy.
+ *   chapter 35's (serviō, patria), and c35-pronouns has eīs alone, as chapter 11's own copy; (2.39) of chapter 36's six
+ *   the two-word cells have the masculine alone (factus est), and the imperfect subjunctive is fi|erem, as ag|erem.
  *   { id, ch, kind: "verb" | "noun" |
  *   "pronoun" | (2.29) "adjective", title, sub,
  *   note, vocOn?, blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s,
@@ -164,7 +168,9 @@
  *   question (agam, I am doing; ēgerim, I did; āctūrus sim, I will do); (2.34) c31-cum: the two words cum;
  *   c31-fero-perfect and c31-fero-perfect-passive: the three forms of "I", as chapter 12's and 19's; ferō's other
  *   eight: the verb's own entry; (2.37) chapter 34's eighteen: the entries of their verbs with three parts, and
- *   c34-hortor-perfect the three forms of "I", as chapter 19's; (2.38) chapter 35's six: each word with its English.
+ *   c34-hortor-perfect the three forms of "I", as chapter 19's; (2.38) chapter 35's six: each word with its
+ *   English; (2.39) chapter 36's: fīō with its three parts, c36-fio-perfect the three forms of "I", c36-asking its
+ *   verbs.
  *   Every other chart joins the entries and meanings of its first block's columns.
  * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
  *   eight, whose titles differ in one word; chapter 21's three, c22-ablatives and chapter 23's three; (2.27)
@@ -178,7 +184,8 @@
  *   verbs' by tense and the form of "I" ("Future: volam"); (2.36) chapter 33's four, Row's three by their condition
  *   ("Sī id facit"); (2.37) chapter 34's eighteen, by tense or mood and the form of "I" ("Future: sequar"), and
  *   c34-voices ("Deponent or passive?"); (2.38) chapter 35's six, by a word of the chart ("Dative with serviō") and
- *   c35-eleven ("The eleven verbs"); every other chart's button has its title.
+ *   c35-eleven ("The eleven verbs"); (2.39) chapter 36's seven, by tense or mood and the form of "I" ("Subjunctive:
+ *   fīam") and c36-asking ("Verbs of asking"); every other chart's button has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -238,6 +245,9 @@
  *   sequētur and sequātur), the gerundive that is passive after all, and the five verbs with an ablative.
  *   (2.38) So are those of chapter 35's six: the dative of a special verb that English makes a plain object (obeys the
  *   king), the compounds that have an object too, “me” for mihi and for mē, and the “to” inside each of the eleven.
+ *   (2.39) So are those of chapter 36's seven: the short i of fit and fierī, the nominative beside fīō, fīet and fīat,
+ *   what is borrowed from faciō, the subject of the clause after a verb of asking, and the two verbs that keep an
+ *   infinitive.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -374,7 +384,13 @@ window.CD_ROW_CHARTS = {
   "c35-special-2",
   "c35-adjectives",
   "c35-compounds",
-  "c35-pronouns"
+  "c35-pronouns",
+  "c36-fio-indicative",
+  "c36-fio-subj",
+  "c36-fio-perfect",
+  "c36-fio-perfect-subj",
+  "c36-fio-infinitives",
+  "c36-jussive"
  ],
  "own": [
   "c22-ablatives",
@@ -385,7 +401,8 @@ window.CD_ROW_CHARTS = {
   "c32-dummodo",
   "c33-if",
   "c34-voices",
-  "c35-eleven"
+  "c35-eleven",
+  "c36-asking"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -529,7 +546,14 @@ window.CD_ROW_CHARTS = {
   "c35-adjectives": "Adjectives with a dative",
   "c35-compounds": "Compound verbs with a dative",
   "c35-pronouns": "<i>ego</i>, <i>tū</i>, <i>is</i>: the dative and the accusative",
-  "c35-eleven": "The eleven special verbs, word for word"
+  "c35-eleven": "The eleven special verbs, word for word",
+  "c36-fio-indicative": "<i>fīō</i>: the present, the imperfect, the future",
+  "c36-fio-subj": "<i>fīō</i>: the present and the imperfect subjunctive",
+  "c36-fio-perfect": "<i>fīō</i>: the perfect system",
+  "c36-fio-perfect-subj": "<i>fīō</i>: the perfect and the pluperfect subjunctive",
+  "c36-fio-infinitives": "<i>fīō</i>: the orders and the infinitives",
+  "c36-jussive": "<i>veniō</i> in a clause after “commands” and “commanded”",
+  "c36-asking": "Verbs of asking: which case is “them”?"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -673,7 +697,14 @@ window.CD_ROW_CHARTS = {
   "c35-adjectives": "The dative answers “to whom?”: dear to, loyal to, pleasant to",
   "c35-compounds": "The prefix asks “before what?” or “upon whom?”, and a dative answers",
   "c35-pronouns": "English has “me” both times: <i>mihi crēdit</i>, but <i>mē amat</i>",
-  "c35-eleven": "Hear the “to” or the “for” inside the verb, and the dative makes sense"
+  "c35-eleven": "Hear the “to” or the “for” inside the verb, and the dative makes sense",
+  "c36-fio-indicative": "The endings of <i>audiō</i>, but an English of its own: become, happen, be made",
+  "c36-fio-subj": "The present like <i>audiam</i>, <i>audiās</i>; the imperfect like <i>agerem</i>, <i>agerēs</i>",
+  "c36-fio-perfect": "The participle <i>factus, -a, -um</i> with a form of <i>sum</i>: it agrees with the subject",
+  "c36-fio-perfect-subj": "The participle <i>factus, -a, -um</i> with <i>sim</i> or with <i>essem</i>: it agrees with the subject",
+  "c36-fio-infinitives": "<i>Fierī</i> ends like a passive; <i>factus esse</i> has the participle of <i>faciō</i>",
+  "c36-jussive": "After “commands” the present subjunctive, after “commanded” the imperfect",
+  "c36-asking": "<i>Eīs</i>, <i>eōs</i> or <i>ab eīs</i>: the verb decides, and English has the same “them” each time"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -817,7 +848,14 @@ window.CD_ROW_CHARTS = {
   "c35-adjectives": "<i>Mātrī cāra</i>, dear to her mother; <i>puellīs iūcundus</i>, pleasant to the girls. English does not always say “to”: <i>mātrī similis</i>, like her mother; <i>puellae īrātus</i>, angry at the girl.",
   "c35-compounds": "<i>Antepōnō</i> and <i>praepōnō</i> have an object too, the thing put first: <i>pācem pecūniae antepōnit</i>, puts peace before money. <i>Fīliae subrīdet</i>, smiles upon the daughter.",
   "c35-pronouns": "<i>Eī</i> is for all three genders: <i>eī pārent</i>, they obey him, they obey her. The accusatives are <i>eum</i>, <i>eam</i>, <i>id</i>, in the plural <i>eōs</i>, <i>eās</i>, <i>ea</i>.",
-  "c35-eleven": "<i>Rēgī pārent</i>, they are obedient to the king: they obey the king. But <i>amō</i>, <i>videō</i>, <i>iuvō</i>, <i>iubeō</i> and most other verbs keep their accusative."
+  "c35-eleven": "<i>Rēgī pārent</i>, they are obedient to the king: they obey the king. But <i>amō</i>, <i>videō</i>, <i>iuvō</i>, <i>iubeō</i> and most other verbs keep their accusative.",
+  "c36-fio-indicative": "The first <b>i</b> is short only in <i>fit</i>, <i>fierī</i> and <i>fierem</i>. After <i>fīō</i> stands a nominative, as after <i>sum</i>: <i>rēx fit</i>, becomes king; <i>rēx fīet</i>, will become king.",
+  "c36-fio-subj": "One vowel apart: <i>fīet</i>, will become, is a future; <i>fīat</i> is a subjunctive: <i>fīat lūx</i>, let there be light. For “I” both are <i>fīam</i>.",
+  "c36-fio-perfect": "<i>Fīō</i> borrows it from <i>faciō</i>: <i>rēx factus est</i>, was made king, became king; <i>rēgīna facta est</i>, became queen. For “I”, “you”, “we” any gender is right here.",
+  "c36-fio-perfect-subj": "<i>Nesciō quid factum sit</i>, I do not know what has happened; <i>nesciēbam quid factum esset</i>, what had happened. For “I”, “you”, “we” any gender is right here.",
+  "c36-fio-infinitives": "<i>Rēx fierī vult</i>, wants to become king; <i>crēdō hoc factum esse</i>, I believe that this has happened. The orders <i>fī</i> and <i>fīte</i> are rare.",
+  "c36-jussive": "<i>Imperat mihi ut veniam</i>, commands me to come; <i>imperāvit eīs ut venīrent</i>, commanded them to come. With <i>nē</i>: not to come. The one who is asked is the subject of the clause.",
+  "c36-asking": "Then comes the order: <i>ut maneant</i>, to stay, or <i>nē maneant</i>, not to stay. Only <i>iubeō</i> and <i>cōgō</i> have an infinitive here: <i>eōs manēre iubeō</i>, I order them to stay."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -909,7 +947,14 @@ window.CD_ROW_CHARTS = {
   "c35-adjectives": "<i>fidēlis</i>, faithful, loyal; <i>cārus</i>, dear; <i>iūcundus</i>, pleasant",
   "c35-compounds": "<i>antepōnō</i>, <i>praepōnō</i>, put before, prefer; <i>invideō</i>, envy; <i>praestō</i>, excel; <i>subrīdeō</i>, smile upon",
   "c35-pronouns": "<i>ego</i>, I; <i>nōs</i>, we; <i>tū</i>, you (sg.); <i>vōs</i>, you (pl.); <i>is, ea, id</i>, he, she, it",
-  "c35-eleven": "In a word list: <i>crēdō</i> with a dative, believe, trust; <i>pāreō</i> with a dative, obey"
+  "c35-eleven": "In a word list: <i>crēdō</i> with a dative, believe, trust; <i>pāreō</i> with a dative, obey",
+  "c36-fio-indicative": "<i>fīō, fierī, factus sum</i>, become, happen, be made",
+  "c36-fio-subj": "<i>fīō, fierī, factus sum</i>, become, happen, be made",
+  "c36-fio-perfect": "<i>factus sum</i>, I became; <i>factus eram</i>, I had become; <i>factus erō</i>, I will have become",
+  "c36-fio-perfect-subj": "<i>fīō, fierī, factus sum</i>, become, happen, be made",
+  "c36-fio-infinitives": "<i>fīō, fierī, factus sum</i>, become, happen, be made",
+  "c36-jussive": "<i>veniō, venīre, vēnī, ventum</i>, come",
+  "c36-asking": "<i>imperō</i>, command; <i>persuādeō</i>, persuade; <i>rogō</i>, <i>quaerō</i>, ask; <i>ōrō</i>, <i>petō</i>, beg; <i>iubeō</i>, order; <i>cōgō</i>, force"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -1001,7 +1046,14 @@ window.CD_ROW_CHARTS = {
   "c35-adjectives": "Dative with <i>cārus</i>",
   "c35-compounds": "Dative with <i>antepōnō</i>",
   "c35-pronouns": "<i>mihi</i> and <i>mē</i>",
-  "c35-eleven": "The eleven verbs"
+  "c35-eleven": "The eleven verbs",
+  "c36-fio-indicative": "Indicative: <i>fīō</i>",
+  "c36-fio-subj": "Subjunctive: <i>fīam</i>",
+  "c36-fio-perfect": "Perfect: <i>factus sum</i>",
+  "c36-fio-perfect-subj": "Perfect: <i>factus sim</i>",
+  "c36-fio-infinitives": "Infinitives: <i>fierī</i>",
+  "c36-jussive": "Clause: <i>ut veniam</i>",
+  "c36-asking": "Verbs of asking"
  },
  "charts": [
   {
@@ -27818,6 +27870,1081 @@ window.CD_ROW_CHARTS = {
    ],
    "vocOn": false,
    "note": "Rēgī pārent, they are obedient to the king: they obey the king. But amō, videō, iuvō, iubeō and most other verbs keep their accusative."
+  },
+  {
+   "id": "c36-fio-indicative",
+   "ch": 36,
+   "kind": "verb",
+   "title": "fīō: present, imperfect, future",
+   "sub": "Like audiō: the passive of faciō, I am made, I become, I happen",
+   "blocks": [
+    {
+     "label": "Indicative",
+     "cols": [
+      {
+       "w": "present",
+       "entry": "fīō",
+       "gloss": "become"
+      },
+      {
+       "w": "imperfect",
+       "entry": "fīēbam",
+       "gloss": "was becoming"
+      },
+      {
+       "w": "future",
+       "entry": "fīam",
+       "gloss": "will become"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "fīō",
+        "src": "ref",
+        "s": "fī",
+        "e": "ō"
+        },
+        {
+        "f": "fīēbam",
+        "src": "pattern",
+        "s": "fī",
+        "e": "ēbam"
+        },
+        {
+        "f": "fīam",
+        "src": "pattern",
+        "s": "fī",
+        "e": "am"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "fīs",
+        "src": "ref",
+        "s": "fī",
+        "e": "s"
+        },
+        {
+        "f": "fīēbās",
+        "src": "pattern",
+        "s": "fī",
+        "e": "ēbās"
+        },
+        {
+        "f": "fīēs",
+        "src": "pattern",
+        "s": "fī",
+        "e": "ēs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "fit",
+        "src": "ref",
+        "s": "fi",
+        "e": "t"
+        },
+        {
+        "f": "fīēbat",
+        "src": "pattern",
+        "s": "fī",
+        "e": "ēbat"
+        },
+        {
+        "f": "fīet",
+        "src": "pattern",
+        "s": "fī",
+        "e": "et"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "fīmus",
+        "src": "ref",
+        "s": "fī",
+        "e": "mus"
+        },
+        {
+        "f": "fīēbāmus",
+        "src": "pattern",
+        "s": "fī",
+        "e": "ēbāmus"
+        },
+        {
+        "f": "fīēmus",
+        "src": "pattern",
+        "s": "fī",
+        "e": "ēmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "fītis",
+        "src": "ref",
+        "s": "fī",
+        "e": "tis"
+        },
+        {
+        "f": "fīēbātis",
+        "src": "pattern",
+        "s": "fī",
+        "e": "ēbātis"
+        },
+        {
+        "f": "fīētis",
+        "src": "pattern",
+        "s": "fī",
+        "e": "ētis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "fīunt",
+        "src": "ref",
+        "s": "fī",
+        "e": "unt"
+        },
+        {
+        "f": "fīēbant",
+        "src": "pattern",
+        "s": "fī",
+        "e": "ēbant"
+        },
+        {
+        "f": "fīent",
+        "src": "pattern",
+        "s": "fī",
+        "e": "ent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The i is long except before -er (fierī, fierem) and in the 3rd singular present. After fīō a noun is nominative, as after sum: Cicerō cōnsul factus est, Cicero became consul."
+  },
+  {
+   "id": "c36-fio-subj",
+   "ch": 36,
+   "kind": "verb",
+   "title": "fīō: present and imperfect subjunctive",
+   "sub": "The present like audiam, audiās; the imperfect like agerem, agerēs",
+   "blocks": [
+    {
+     "label": "Subjunctive",
+     "cols": [
+      {
+       "w": "present",
+       "entry": "fīam",
+       "gloss": "become"
+      },
+      {
+       "w": "imperfect",
+       "entry": "fierem",
+       "gloss": "become"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "fīam",
+        "src": "pattern",
+        "s": "fī",
+        "e": "am"
+        },
+        {
+        "f": "fierem",
+        "src": "pattern",
+        "s": "fi",
+        "e": "erem"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "fīās",
+        "src": "pattern",
+        "s": "fī",
+        "e": "ās"
+        },
+        {
+        "f": "fierēs",
+        "src": "pattern",
+        "s": "fi",
+        "e": "erēs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "fīat",
+        "src": "pattern",
+        "s": "fī",
+        "e": "at"
+        },
+        {
+        "f": "fieret",
+        "src": "pattern",
+        "s": "fi",
+        "e": "eret"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "fīāmus",
+        "src": "pattern",
+        "s": "fī",
+        "e": "āmus"
+        },
+        {
+        "f": "fierēmus",
+        "src": "pattern",
+        "s": "fi",
+        "e": "erēmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "fīātis",
+        "src": "pattern",
+        "s": "fī",
+        "e": "ātis"
+        },
+        {
+        "f": "fierētis",
+        "src": "pattern",
+        "s": "fi",
+        "e": "erētis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "fīant",
+        "src": "pattern",
+        "s": "fī",
+        "e": "ant"
+        },
+        {
+        "f": "fierent",
+        "src": "pattern",
+        "s": "fi",
+        "e": "erent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "fierī potest ut errēs, it is possible that you are wrong. The imperfect is built on fiere- (the active infinitive's shape, like agere-m), with a short i before -er."
+  },
+  {
+   "id": "c36-fio-perfect",
+   "ch": 36,
+   "kind": "verb",
+   "title": "factus sum: the perfect system",
+   "sub": "fīō's perfect system is faciō's passive: factus, -a, -um with sum, eram, erō",
+   "blocks": [
+    {
+     "label": "Indicative",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "factus sum",
+       "gloss": "became"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "factus eram",
+       "gloss": "had become"
+      },
+      {
+       "w": "future perfect",
+       "entry": "factus erō",
+       "gloss": "will have become"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "factus sum",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "sum"
+        },
+        {
+        "f": "factus eram",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "eram"
+        },
+        {
+        "f": "factus erō",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "factus es",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "es"
+        },
+        {
+        "f": "factus erās",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "erās"
+        },
+        {
+        "f": "factus eris",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "factus est",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "est"
+        },
+        {
+        "f": "factus erat",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "erat"
+        },
+        {
+        "f": "factus erit",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "factī sumus",
+        "src": "pattern",
+        "s": "factī ",
+        "e": "sumus"
+        },
+        {
+        "f": "factī erāmus",
+        "src": "pattern",
+        "s": "factī ",
+        "e": "erāmus"
+        },
+        {
+        "f": "factī erimus",
+        "src": "pattern",
+        "s": "factī ",
+        "e": "erimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "factī estis",
+        "src": "pattern",
+        "s": "factī ",
+        "e": "estis"
+        },
+        {
+        "f": "factī erātis",
+        "src": "pattern",
+        "s": "factī ",
+        "e": "erātis"
+        },
+        {
+        "f": "factī eritis",
+        "src": "pattern",
+        "s": "factī ",
+        "e": "eritis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "factī sunt",
+        "src": "pattern",
+        "s": "factī ",
+        "e": "sunt"
+        },
+        {
+        "f": "factī erant",
+        "src": "pattern",
+        "s": "factī ",
+        "e": "erant"
+        },
+        {
+        "f": "factī erunt",
+        "src": "pattern",
+        "s": "factī ",
+        "e": "erunt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "factus agrees with its subject in gender and number, as laudātus does in laudātus sum. Any gender is right here."
+  },
+  {
+   "id": "c36-fio-perfect-subj",
+   "ch": 36,
+   "kind": "verb",
+   "title": "factus sim: perfect and pluperfect subjunctive",
+   "sub": "factus, -a, -um with sim and with essem",
+   "blocks": [
+    {
+     "label": "Subjunctive",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "factus sim",
+       "gloss": "became"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "factus essem",
+       "gloss": "had become"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "factus sim",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "sim"
+        },
+        {
+        "f": "factus essem",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "essem"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "factus sīs",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "sīs"
+        },
+        {
+        "f": "factus essēs",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "essēs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "factus sit",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "sit"
+        },
+        {
+        "f": "factus esset",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "esset"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "factī sīmus",
+        "src": "pattern",
+        "s": "factī ",
+        "e": "sīmus"
+        },
+        {
+        "f": "factī essēmus",
+        "src": "pattern",
+        "s": "factī ",
+        "e": "essēmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "factī sītis",
+        "src": "pattern",
+        "s": "factī ",
+        "e": "sītis"
+        },
+        {
+        "f": "factī essētis",
+        "src": "pattern",
+        "s": "factī ",
+        "e": "essētis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "factī sint",
+        "src": "pattern",
+        "s": "factī ",
+        "e": "sint"
+        },
+        {
+        "f": "factī essent",
+        "src": "pattern",
+        "s": "factī ",
+        "e": "essent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "For an action before the main verb: after a present main verb the perfect, after a past one the pluperfect: nescit quid acciderit, he does not know what happened. Any gender is right here."
+  },
+  {
+   "id": "c36-fio-infinitives",
+   "ch": 36,
+   "kind": "verb",
+   "title": "fīō: the imperative and infinitives",
+   "sub": "The imperative and the present and perfect infinitives",
+   "blocks": [
+    {
+     "label": "Imperative",
+     "cols": [
+      {
+       "w": "fīō",
+       "entry": "fīō, fierī, factus sum",
+       "gloss": "become, be made"
+      }
+     ],
+     "rows": [
+      {
+       "k": "imps",
+       "label": "Sg.",
+       "name": "imperative singular",
+       "cells": [
+        {
+        "f": "fī",
+        "src": "pattern",
+        "s": "f",
+        "e": "ī"
+        }
+       ]
+      },
+      {
+       "k": "impp",
+       "label": "Pl.",
+       "name": "imperative plural",
+       "cells": [
+        {
+        "f": "fīte",
+        "src": "pattern",
+        "s": "f",
+        "e": "īte"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "fīō",
+       "entry": "fīō, fierī, factus sum",
+       "gloss": "become, be made"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ipr",
+       "label": "Present",
+       "name": "present infinitive",
+       "cells": [
+        {
+        "f": "fierī",
+        "src": "pattern",
+        "s": "fi",
+        "e": "erī"
+        }
+       ]
+      },
+      {
+       "k": "ipf",
+       "label": "Perfect",
+       "name": "perfect infinitive",
+       "cells": [
+        {
+        "f": "factus esse",
+        "src": "pattern",
+        "s": "factus ",
+        "e": "esse"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The present infinitive has a passive ending, like audīrī, though fīō means become. The perfect is faciō's passive infinitive, with any gender right here."
+  },
+  {
+   "id": "c36-jussive",
+   "ch": 36,
+   "kind": "verb",
+   "title": "veniō: the jussive noun clause",
+   "sub": "An indirect command: ut, or nē, with the subjunctive",
+   "blocks": [
+    {
+     "label": "Jussive noun clause",
+     "cols": [
+      {
+       "w": "after imperat",
+       "entry": "imperat ut veniam",
+       "gloss": "to come"
+      },
+      {
+       "w": "after imperāvit",
+       "entry": "imperāvit ut venīrem",
+       "gloss": "to come"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "veniam",
+        "src": "pattern",
+        "s": "ven",
+        "e": "iam"
+        },
+        {
+        "f": "venīrem",
+        "src": "pattern",
+        "s": "ven",
+        "e": "īrem"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "veniās",
+        "src": "pattern",
+        "s": "ven",
+        "e": "iās"
+        },
+        {
+        "f": "venīrēs",
+        "src": "pattern",
+        "s": "ven",
+        "e": "īrēs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "veniat",
+        "src": "pattern",
+        "s": "ven",
+        "e": "iat"
+        },
+        {
+        "f": "venīret",
+        "src": "pattern",
+        "s": "ven",
+        "e": "īret"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "veniāmus",
+        "src": "pattern",
+        "s": "ven",
+        "e": "iāmus"
+        },
+        {
+        "f": "venīrēmus",
+        "src": "pattern",
+        "s": "ven",
+        "e": "īrēmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "veniātis",
+        "src": "pattern",
+        "s": "ven",
+        "e": "iātis"
+        },
+        {
+        "f": "venīrētis",
+        "src": "pattern",
+        "s": "ven",
+        "e": "īrētis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "veniant",
+        "src": "pattern",
+        "s": "ven",
+        "e": "iant"
+        },
+        {
+        "f": "venīrent",
+        "src": "pattern",
+        "s": "ven",
+        "e": "īrent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "imperō + dat., ōrō, rogō, petō ab, quaerō ab, moneō, hortor, persuādeō + dat.: ut or nē with the subjunctive. But iubeō takes the infinitive: iubet eōs venīre."
+  },
+  {
+   "id": "c36-asking",
+   "ch": 36,
+   "kind": "noun",
+   "title": "Verbs of asking: which case is “them”?",
+   "sub": "Eīs, eōs or ab eīs: the verb decides, and English has the same “them” each time",
+   "blocks": [
+    {
+     "label": "Dative",
+     "cols": [
+      {
+       "w": "Verb and person",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "command",
+       "label": "“I command them”",
+       "name": "I command them: a dative",
+       "cells": [
+        {
+        "f": "imperō eīs",
+        "src": "own",
+        "s": "imperō ",
+        "e": "eīs"
+        }
+       ]
+      },
+      {
+       "k": "persuade",
+       "label": "“I persuade them”",
+       "name": "I persuade them: a dative",
+       "cells": [
+        {
+        "f": "persuādeō eīs",
+        "src": "own",
+        "s": "persuādeō ",
+        "e": "eīs"
+        }
+       ]
+      },
+      {
+       "k": "tell",
+       "label": "“I tell them”",
+       "name": "I tell them: a dative",
+       "cells": [
+        {
+        "f": "dīcō eīs",
+        "src": "own",
+        "s": "dīcō ",
+        "e": "eīs"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Accusative",
+     "cols": [
+      {
+       "w": "Verb and person",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "ask",
+       "label": "“I ask them”",
+       "name": "I ask them: an accusative",
+       "cells": [
+        {
+        "f": "rogō eōs",
+        "src": "own",
+        "s": "rogō ",
+        "e": "eōs"
+        }
+       ]
+      },
+      {
+       "k": "beg",
+       "label": "“I beg them”",
+       "name": "I beg them: an accusative",
+       "cells": [
+        {
+        "f": "ōrō eōs",
+        "src": "own",
+        "s": "ōrō ",
+        "e": "eōs"
+        }
+       ]
+      },
+      {
+       "k": "warn",
+       "label": "“I warn them”",
+       "name": "I warn them: an accusative",
+       "cells": [
+        {
+        "f": "moneō eōs",
+        "src": "own",
+        "s": "moneō ",
+        "e": "eōs"
+        }
+       ]
+      },
+      {
+       "k": "urge",
+       "label": "“I urge them”",
+       "name": "I urge them: an accusative",
+       "cells": [
+        {
+        "f": "hortor eōs",
+        "src": "own",
+        "s": "hortor ",
+        "e": "eōs"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "ab and an ablative",
+     "cols": [
+      {
+       "w": "Verb and person",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "begfrom",
+       "label": "“I beg them”",
+       "name": "I beg them: ab with an ablative",
+       "cells": [
+        {
+        "f": "petō ab eīs",
+        "src": "own",
+        "s": "petō ",
+        "e": "ab eīs"
+        }
+       ]
+      },
+      {
+       "k": "askfrom",
+       "label": "“I ask them”",
+       "name": "I ask them: ab with an ablative",
+       "cells": [
+        {
+        "f": "quaerō ab eīs",
+        "src": "own",
+        "s": "quaerō ",
+        "e": "ab eīs"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "No ut: an infinitive",
+     "cols": [
+      {
+       "w": "Verb and person",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "order",
+       "label": "“I order them”",
+       "name": "I order them: an accusative, and an infinitive follows",
+       "cells": [
+        {
+        "f": "iubeō eōs",
+        "src": "own",
+        "s": "iubeō ",
+        "e": "eōs"
+        }
+       ]
+      },
+      {
+       "k": "force",
+       "label": "“I force them”",
+       "name": "I force them: an accusative, and an infinitive follows",
+       "cells": [
+        {
+        "f": "cōgō eōs",
+        "src": "own",
+        "s": "cōgō ",
+        "e": "eōs"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "Then comes the order: ut maneant, to stay, or nē maneant, not to stay. Only iubeō and cōgō have an infinitive here: eōs manēre iubeō, I order them to stay."
   }
  ]
 };
