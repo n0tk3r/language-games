@@ -368,7 +368,9 @@
      promised to you, as offerō's “you are offered” */
   /* (2.36) 33: both of its verbs take it, recūsō (recūsor, “I am refused”) and trādō (trādor, “I am handed over”): a
      person is refused, and a person is handed over. A round's passive questions leave new verbs out, as before */
-  var PASS_TO = 33;
+  /* (2.37) 34: of its three active verbs one takes it, spectō (spector, “I am looked at”); crēscō and sedeō take no
+     object (passive:no in the table). The chapter's deponents have questions of their own (DEP_FROM) */
+  var PASS_TO = 34;
   /* (2.24) the chapter from which a file may ask the passive of a verb, by its conjugation: nothing of the third, the
      fourth or the -iō verbs before chapter 21 */
   var PASS_FROM_OF = { "1": PASS_FROM, "2": PASS_FROM, "3": 21, "4": 21, "3-io": 21 };
@@ -410,12 +412,15 @@
      has no participle to ask. The chapter's other six (cognōscō, comprehendō, cōnsūmō, expōnō, minuō, rogō) are
      asked. (2.34) And three of chapter 31, on the line after chapter 30's, all as the first list's: dormiō, "sleep", and
      occidō, "fall down", take no object, and the one whom invideō envies stands in the dative. doleō's fourth part is a
-     future participle, so it has none to ask. The chapter's other five, ferō and its family, are asked */
+     future participle, so it has none to ask. The chapter's other five, ferō and its family, are asked. (2.37) And two
+     of chapter 34, on the line after chapter 31's, as the first list's: crēscō, "increase", and sedeō, "sit", take no
+     object in this game. spectō is asked */
   var PTC_OUT = ["ch10-venio", "ch14-curro", "ch05-maneo", "ch05-remaneo", "ch13-sto", "ch10-vivo", "ch20-discedo", "ch01-erro", "ch05-ceno", "ch21-laboro", "ch17-navigo", "ch18-fluo", "ch23-reverto", "ch24-rideo",
     "ch28-cedo", "ch28-praesto", "ch28-taceo",
     "ch29-contendo", "ch29-pugno", "ch29-respondeo", "ch29-surgo",
     "ch30-dubito",
     "ch31-dormio", "ch31-invideo", "ch31-occido",
+    "ch34-cresco", "ch34-sedeo",
     "ch03-habeo", "ch01-cogito", "ch06-tolero", "ch04-iuvo", "ch13-alo", "ch25-nescio", "ch25-spero"];
   /* (2.28.1) the infinitives, from chapter 25, in two kinds (inf: the infinitive by its name, Latin cards; infen: its
      English, English cards) on four cells, the four infinitives the chapter adds to the entry's second part: the
@@ -598,7 +603,13 @@
        mūtātum (a long ū before -ātum's t); trāditum beside datum (trādō is dō with trāns- in front, and its a is an i
        here: the slip to teach), crēditum and conditum (the same -ditum). No list of an earlier verb names them, so the
        cards of chapters 19 to 32 stay. Every list names older verbs alone, as chapter 32's */
-    "ch33-recuso": ["ch17-recito", "ch24-recipio", "ch14-muto"], "ch33-trado": ["ch01-do", "ch25-credo", "ch29-condo"] };
+    "ch33-recuso": ["ch17-recito", "ch24-recipio", "ch14-muto"], "ch33-trado": ["ch01-do", "ch25-credo", "ch29-condo"],
+    /* (2.37) chapter 34's three: crētum beside dēlētum (the same -ētum), creātum and crēditum (cre-, crē-); sessum
+       beside cessum (one letter apart), vīsum (videō, whose vīdī is made as sēdī is) and missum (-ssum); spectātum
+       beside exspectātum (spectō with ex- in front), dēlectātum (-ectātum) and dēmōnstrātum. No list of an earlier
+       verb names them, so the cards of chapters 19 to 33 stay. Every list names older verbs alone, as chapter 33's */
+    "ch34-cresco": ["ch17-deleo", "ch12-creo", "ch25-credo"], "ch34-sedeo": ["ch28-cedo", "ch01-video", "ch11-mitto"],
+    "ch34-specto": ["ch15-exspecto", "ch19-delecto", "ch08-demonstro"] };
   /* (2.22) the verb's own forms that may fill the cards where it has two look-alikes only, in this order: none is in the
      prompt (the first three parts), none ends in -um */
   var FOURTH_OWN = ["pres.2p", "perf.3s", "fut.1s"];
@@ -753,7 +764,12 @@
     /* (2.36) the look-alikes of chapter 33's trādō, two pairs: trādidī beside dedī (dō with trāns- in front: its e is an
        i here) and crēdidī (crēdō, made of dō as well). recūsō has none: its third part is the family's -āvī. Each pair
        counts only from chapter 33, where trādō is in the pool, so the cards of chapters 1 to 32 stay */
-    ["ch33-trado", "ch01-do"], ["ch33-trado", "ch25-credo"]];
+    ["ch33-trado", "ch01-do"], ["ch33-trado", "ch25-credo"],
+    /* (2.37) the look-alikes of chapter 34's crēscō and sedeō, two pairs each: crēvī beside cognōvī (cognōscō, the other
+       verb whose -sc- drops) and creāvī; sēdī beside vīdī (the vowel made long) and cessī (c and s sound alike).
+       spectō has none: its third part is the family's -āvī. Each pair counts only from chapter 34, so the cards of
+       chapters 1 to 33 stay */
+    ["ch34-cresco", "ch30-cognosco"], ["ch34-cresco", "ch12-creo"], ["ch34-sedeo", "ch01-video"], ["ch34-sedeo", "ch28-cedo"]];
   /* (2.17) verbs that never stand on the cards of one question: appellō names, vocō calls (the plan of chapter 14, T15).
      appellō is in no pool before chapter 14, so the cards of chapters 1 to 13 stay as they were. (2.20) Nor cupiō and
      dēsīderō, whose entries both say “desire, long for” (the plan of chapter 17, T16); both are of chapter 17 */
@@ -761,7 +777,9 @@
      (“wish”), mālō and praepōnō (“prefer”), praebeō and offerō (“offer”) */
   var APART = [["ch14-appello", "ch01-voco"], ["ch17-cupio", "ch17-desidero"], ["ch32-volo", "ch17-cupio"], ["ch32-malo", "ch26-praepono"], ["ch32-praebeo", "ch31-offero"],
     /* (2.36) nor trādō and doceō, whose entries both say “teach” */
-    ["ch33-trado", "ch08-doceo"]];
+    ["ch33-trado", "ch08-doceo"],
+    /* (2.37) nor spectō and videō, whose entries both say “see” */
+    ["ch34-specto", "ch01-video"]];
   /* (2.17) a third part that doubles a syllable, set beside an earlier one in its note (thirdNote): cucurrī as cecidī */
   /* (2.24) and tetigī (tangō) as cecidī */
   /* (2.27) and pepulī (pellō) as cecidī */
@@ -808,7 +826,11 @@
     "ch32-volo": "ch01-moneo", "ch32-nolo": "ch32-volo", "ch32-malo": "ch32-volo", "ch32-promitto": "ch11-mitto",
     /* (2.36) and one for chapter 33: trādidī as dedī (trādō is dō with trāns- in front), in the words of crēdidī's note.
        recūsāvī is the first conjugation's own rule */
-    "ch33-trado": "ch01-do" };
+    "ch33-trado": "ch01-do",
+    /* (2.37) and two for chapter 34: crēvī as cognōvī (the -sc- of the present drops), in the words of crēdidī's note;
+       sēdī as vīdī (the vowel of the stem made long), in the words of mōvī's. spectāvī is the first conjugation's own
+       rule */
+    "ch34-cresco": "ch30-cognosco", "ch34-sedeo": "ch01-video" };
   function apart(v, w) { return APART.some(function (g) { return (g[0] === v.id && g[1] === w.id) || (g[1] === v.id && g[0] === w.id); }); }
   var PERSON = { "1s": "1st person singular", "2s": "2nd person singular", "3s": "3rd person singular", "1p": "1st person plural", "2p": "2nd person plural", "3p": "3rd person plural" };
   var PSHORT = { "1s": "1st sg.", "2s": "2nd sg.", "3s": "3rd sg.", "1p": "1st pl.", "2p": "2nd pl.", "3p": "3rd pl." };
@@ -875,7 +897,9 @@
   /* (2.36) and 33, its two verbs (recūsō, trādō) in the six tenses and the four of the subjunctive, their passive, the
      participles, the infinitives and the fourth parts, held against their golden lists. The chapter's conditions are its
      case files' and the Notebook's */
-  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33];
+  /* (2.37) and 34, its three active verbs (crēscō, sedeō, spectō) as every verb before them, and its deponents in the
+     four kinds of their own, held against their golden lists */
+  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34];
   var LAST = READY[READY.length - 1];
   /* the chapters with an "Every verb" file in this release (chapters 2 and 3 add no verb grammar; (2.9) chapter 7 has
      one for its new verb audeō, chapter 8 for the 3rd conjugation; (2.13) chapter 9 has none: it teaches no verb;
@@ -894,7 +918,8 @@
   /* (2.34) and chapter 31 one for its nine new verbs */
   /* (2.35) and chapter 32 one for its six new verbs */
   /* (2.36) and chapter 33 one for its two new verbs (no new form in the drill) */
-  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33];
+  /* (2.37) and chapter 34 one for its deponents and its three new active verbs */
+  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34];
   /* the book's model verbs: the chart question draws them twice as often ((2.9) agō, the book's model of the 3rd
      conjugation; (2.13) audiō and capiō, the book's models of the 4th conjugation and the -iō verbs) */
   var MODELS = { "ch01-laudo": 1, "ch01-moneo": 1, "ch08-ago": 1, "ch10-audio": 1, "ch10-capio": 1 };
@@ -2358,7 +2383,7 @@
     if (d.lost) { return say + " No vowel before " + end(d.end) + ": the present. The future is " + la(pf(v, "futpass." + p)) + "."; }   /* (2.34) ferris, fertur */
     if (t === "pres") {
       if (p === "2s") { say += (four ? " No tense sign: the present." : " Short " + la("-e-") + ": the present.") + " The future is " + la(pf(v, "futpass.2s")) + "."; }
-      if (p === "3s" && four) { say += " Its " + la("ī") + " is long here, short in " + la(pf(v, "pres.3s")) + "."; }
+      if (p === "3s" && four && !v.dep) { say += " Its " + la("ī") + " is long here, short in " + la(pf(v, "pres.3s")) + "."; }
       if (p === "3p") { say += " Here only the 3rd person plural has " + la("-u-") + "."; }
     } else if (t === "fut") {
       say += p === "1s" ? " Here only the 1st person singular of the future has " + la("-a-") + "." : p === "2s" ? " Long " + la("-ē-") + ": the future. The present is " + la(pf(v, "prespass.2s")) + "." :   /* (2.34) of ferō's family too: ferēris, ferris */
@@ -2729,6 +2754,8 @@
   function question(verb, kind, cell, chapter) {
     var v = verbOf(verb), C = askChapter(chapter);
     if (!v || !C || !has(KINDS, kind) || !drilled(v)) { return null; }
+    /* (2.37) the four kinds of the deponents, and nothing else of a deponent */
+    if (has(DEP_KINDS, kind)) { return depQuestion(v, kind, cell, C); }
     /* (2.22) the kind fourth: from chapter 19, on its own key only (no cell of the active or the passive) */
     if (kind === "fourth") { return C >= FOURTH_FROM && cell === FOURTH_KEY && fourthOK(v) && has(drillable(C), v) ? fourthQuestion(v, C) : null; }
     /* (2.26.1) the kinds ptc and ptcen: from chapter 23, on the four participle cells only */
@@ -2941,7 +2968,7 @@
       if (v.id === "ch21-relinquo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + ", with a long " + la("ī") + " and no " + la("n") + "."; }
       /* (2.28) chapter 25: crēdidī beside dedī, in the words of quaesīvī's note; patefēcī is fēcī with pate- in front
          and suscēpī is cēpī with sus- in front, in the words of accēpī's note */
-      if (v.id === "ch25-credo" || v.id === "ch33-trado") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; }
+      if (v.id === "ch25-credo" || v.id === "ch33-trado" || v.id === "ch34-cresco") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; }
       if (v.id === "ch25-patefacio" || v.id === "ch25-suscipio") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la(v.id === "ch25-patefacio" ? "pate-" : "sus-") + " in front."; }
       /* (2.27) chapter 24: accēpī, excēpī and recēpī are cēpī with ac-, ex-, re- in front, in the words of āvertī's note;
          expulī is pellō's third part with ex- in front and without its doubled sound (pepulī); quaesīvī as petīvī, in
@@ -2987,7 +3014,7 @@
       if (v.id === "ch32-promitto") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la("prō-") + " in front."; }
       /* (2.25) ēripuī as rapuī: ēripiō is rapiō with ē- in front, the a of rap- an i */
       if (v.id === "ch22-eripio") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la("ē-") + " in front and an " + la("i") + " for the " + la("a") + ": " + la(st + "-") + " to " + la(ps + "-") + "."; }
-      if (v.id === "ch18-moveo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st.slice(0, -1) + "-") + " becomes " + la(ps + "-") + ", with a long " + la("ō") + "."; } /* (2.19) rēxī as dīxī: the stem reg- becomes rēx-, its e made long */ /* (2.18) "with ē in front": the entry kind's "has ē- in front" */
+      if (v.id === "ch18-moveo" || v.id === "ch34-sedeo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st.slice(0, -1) + "-") + " becomes " + la(ps + "-") + ", with a long " + la(v.id === "ch18-moveo" ? "ō" : "ē") + "."; } /* (2.19) rēxī as dīxī: the stem reg- becomes rēx-, its e made long */ /* (2.18) "with ē in front": the entry kind's "has ē- in front" */
     }
     /* (2.20) dēleō's dēlēvī: no verb of chapters 1 to 16 has a third part in -ēvī (the moneō family's have -uī): its own
        note (the plan's section 6 and D8) */
@@ -3440,6 +3467,304 @@
     if (!own(NEW_CELLS, C)) { NEW_CELLS[C] = drillable(C).some(function (v) { return cells(v, C).some(function (c) { return cellFrom(v, c) === C; }); }); }
     return NEW_CELLS[C];
   }
+  /* ------------------------------------------------------------ (2.37) the deponent verbs */
+  /* From chapter 34 (DEP_FROM) the drill asks the deponents, the verbs whose entry has passive parts alone (sequor, sequī,
+     secūtus sum; voice "deponent" in the table), in four kinds of their own. They stand in no list an older kind reads
+     (drillable, cells, candidates): chapters 1 to 33 draw as before, and no older kind can ask a deponent for a form it
+     does not have.
+     Their cells have the active's names, for their meaning is active: the six tenses ("pres.1p"), the two orders, the
+     infinitives inf.perf and inf.fut (the present one is printed in the entry), the four participles; and, for their
+     names alone, the present and the imperfect subjunctive (subj.1p, isubj.1p). The perfect system has the participle
+     in its three genders, as the book prints it ("secūtus, -a, -um est"), so that "he / she / it" fits the form.
+     The forms are the passive of an active verb the language does not have (depModel: sequere, secūtum), built by the
+     functions that build every passive. No text prints that active, but for the two places where the book itself sets
+     a deponent beside it: the order to one person and the imperfect subjunctive have the shape of an active infinitive.
+     The kinds:
+       dep      English to Latin: "Which form of sequor, sequī means “we will follow”?", four forms of the verb
+       depen    Latin to English: "sequor, sequī, secūtus sum: what does sequēmur mean?", four English cards; where the
+                English passive reads well (DEP_TRAP), one of them is that passive, “we will be followed”, the slip to teach
+       depname  a form's mood and tense by name: sequāmur, sequimur, sequēmur, sequerēmur
+       deppart  the third part of the entry, beside other deponents' (DEP_LOOK)
+     hortor is the lesson's example, asked by no kind and on no card (DEP_EXAMPLE); nāscor, whose English is itself a
+     passive ("be born"), is asked by deppart alone (DEP_PART_ONLY); rūsticor, whose English is long ("live in the
+     country"), never stands with it on cards (DEP_LONG); morior is drill:no in the table; fruor, fungor, potior and
+     vēscor stand in the chapter's grammar, not in its word list, so not in the table.
+     The two semi-deponents (audeō, gaudeō: ausus sum, gāvīsus sum; isHalf) are asked for their present system by the
+     older kinds, since chapters 7 and 23. From chapter 34 dep, depen and deppart ask the other half: the perfect system,
+     the perfect infinitive and the perfect participle */
+  var DEP_FROM = 34;
+  var DEP_KINDS = ["dep", "depen", "depname", "deppart"];
+  KINDS = KINDS.concat(DEP_KINDS);
+  var DEP_EXAMPLE = "ch34-hortor", DEP_PART_ONLY = ["ch34-nascor"], DEP_LONG = ["ch34-rusticor"];
+  /* the verbs with no object here: no participle in -ndus, no English passive */
+  var DEP_NO_OBJECT = ["ch34-egredior", "ch34-nascor", "ch34-proficiscor", "ch34-rusticor"];
+  /* the verbs whose English passive may stand on a card: 1, in every person ("we are followed"); 3, of a thing, so in the
+     third persons alone ("it is built"). Not fateor and loquor ("we are confessed", "we are spoken") */
+  var DEP_TRAP = { "ch34-arbitror": 1, "ch34-conor": 1, "ch34-molior": 3, "ch34-patior": 1, "ch34-sequor": 1, "ch34-utor": 1 };
+  /* the third parts that stand on the cards of each verb's: secūtus beside locūtus, passus beside fassus */
+  var DEP_LOOK = {
+    "ch34-arbitror": ["ch34-conor", "ch34-rusticor", "ch34-nascor"], "ch34-conor": ["ch34-arbitror", "ch34-rusticor", "ch34-nascor"],
+    "ch34-egredior": ["ch34-patior", "ch34-fateor", "ch34-proficiscor"], "ch34-fateor": ["ch34-patior", "ch34-egredior", "ch34-utor"],
+    "ch34-loquor": ["ch34-sequor", "ch34-utor", "ch34-patior"], "ch34-molior": ["ch34-conor", "ch34-loquor", "ch34-arbitror"],
+    "ch34-nascor": ["ch34-conor", "ch34-patior", "ch34-fateor"], "ch34-patior": ["ch34-fateor", "ch34-egredior", "ch34-nascor"],
+    "ch34-proficiscor": ["ch34-egredior", "ch34-fateor", "ch34-sequor"], "ch34-rusticor": ["ch34-arbitror", "ch34-conor", "ch34-nascor"],
+    "ch34-sequor": ["ch34-loquor", "ch34-utor", "ch34-molior"], "ch34-utor": ["ch34-fateor", "ch34-patior", "ch07-audeo"],
+    "ch07-audeo": ["ch23-gaudeo", "ch34-patior", "ch34-utor"], "ch23-gaudeo": ["ch34-patior", "ch34-molior", "ch07-audeo"] };
+  function isDep(v) { return !!v && v.voice === "deponent"; }
+  function isHalf(v) { return !!v && v.voice === "semi-deponent"; }
+  /* the deponents a file of chapter C asks, in the table's order: none before chapter 34 */
+  function depVerbs(chapter) {
+    var C = askChapter(chapter);
+    return C >= DEP_FROM ? table().filter(function (v) { return v.chapter <= C && isDep(v) && drilled(v) && v.id !== DEP_EXAMPLE; }) : [];
+  }
+  /* those and the semi-deponents: every verb the kinds below ask */
+  function depPool(chapter) {
+    var C = askChapter(chapter);
+    return C >= DEP_FROM ? depVerbs(C).concat(table().filter(function (v) { return v.chapter <= C && isHalf(v) && drilled(v); })) : [];
+  }
+  /* the active verb the language does not have: its infinitive (hortāre, fatēre, sequere, patere, mōlīre) and its fourth
+     part (hortātum, secūtum). dep: true, for the texts that would print another active form */
+  function depModel(v) {
+    var stem = v.parts[1].slice(0, -1), third = v.conj === "3" || v.conj === "3-io";
+    return { id: v.id, chapter: v.chapter, headword: v.headword, parts: [v.headword, stem + (third ? "ere" : "e"), null, v.parts[2].replace(/us sum$/, "um")],
+      conj: v.conj, voice: "active", gloss: v.gloss, en: v.en, dep: true };
+  }
+  var DEP_OF = { pres: "prespass", impf: "impfpass", fut: "futpass", subj: "subjpass", isubj: "isubjpass" };
+  /* the forms of sum in the perfect system: -erunt in the future perfect, as in every passive (never -erint) */
+  var DEP_SUM = { perf: ["sum", "es", "est", "sumus", "estis", "sunt"], plup: ["eram", "erās", "erat", "erāmus", "erātis", "erant"],
+    futp: ["erō", "eris", "erit", "erimus", "eritis", "erunt"] };
+  var DEP_SUM_TENSE = { perf: "present", plup: "imperfect", futp: "future" };
+  function depPass(cell) { return DEP_OF[tenseOf(cell)] + "." + personOf(cell); }
+  function depSum(cell) { return DEP_SUM[tenseOf(cell)][P.indexOf(personOf(cell))]; }
+  /* the participle a two-word form has, in the singular or the plural: secūtus, secūtī */
+  function depPtc(v, cell) { return v.parts[2].replace(/us sum$/, numberWord(personOf(cell)) === "singular" ? "us" : "ī"); }
+  function depForm(v, cell) {
+    var m = depModel(v), t = tenseOf(cell);
+    if (own(DEP_OF, t)) { return isHalf(v) ? f(v, cell) : pf(m, depPass(cell)); }
+    if (own(DEP_SUM, t)) { return depPtc(v, cell) + (numberWord(personOf(cell)) === "singular" ? ", -a, -um " : ", -ae, -a ") + depSum(cell); }
+    if (cell === "imp.sg") { return m.parts[1]; }
+    if (cell === "imp.pl") { return pf(m, "prespass.2p"); }
+    if (cell === "inf.pres") { return v.parts[1]; }
+    if (cell === "inf.perf") { return ptcForm(m, "ptc.ppp") + " esse"; }
+    if (cell === "inf.fut") { return ptcForm(m, "ptc.fap") + " esse"; }
+    return has(PTC_CELLS, cell) ? ptcForm(m, cell) : null;
+  }
+  /* every version of its English, one line a cell. The subjunctive has none of its own */
+  function depVersions(v, cell) {
+    var t = tenseOf(cell), p = personOf(cell);
+    if (t === "subj" || t === "isubj") { return []; }
+    if (cell === "ptc.ppp") { return ["having " + v.en.pp]; }
+    if (has(PTC_CELLS, cell)) { return [ptcEnglish(v, cell)]; }
+    if (cell === "inf.perf" || cell === "inf.fut") { return [infEnglish(v, cell)]; }
+    /* nāscor: "I am born, am being born", "I was being born, used to be born" (its perfect is “I was born”) */
+    if (isDep(v) && beVerb(v) && has(P, p) && (t === "pres" || t === "impf")) {
+      var tail = v.en.v.slice(2), one = p === "1s" || p === "3s", w = WHO[p] + " ";
+      return t === "pres" ? [w + (p === "1s" ? "am" : one ? "is" : "are") + tail, w + (p === "1s" ? "am" : one ? "is" : "are") + " being" + tail] : [w + (one ? "was" : "were") + " being" + tail, w + "used to " + v.en.v];
+    }
+    /* “set out” is its own past, so “we set out” is the present's: the perfect is “we have set out” first */
+    var list = versions(v, cell);
+    return t === "perf" && depSame(v) ? list.slice().reverse() : list;
+  }
+  function depSame(v) { return v.en.past === v.en.v; }
+  /* have two cells an English in common? “we set out” is proficīscor's present and its perfect, “I was glad” gaudeō's
+     imperfect and its perfect: such a pair never stands on the cards of one question */
+  function depShare(v, a, b) { var x = depVersions(v, a); return depVersions(v, b).some(function (s) { return has(x, s); }); }
+  function depEn(v, cell) { return depVersions(v, cell)[0] || ""; }
+  function depEnglish(v, cell) {
+    var list = depVersions(v, cell), w = finite(cell) ? WHO[personOf(cell)] + " " : "";
+    return list.length ? list[0] + list.slice(1).map(function (s) { return ", " + s.slice(w.length); }).join("") : "";
+  }
+  /* the English passive of a cell, the card to beware of, or "" where it does not read well: never in the future perfect
+     ("he / she / it will have been followed" is too long for a card), the future participle and the future infinitive */
+  function depTrap(v, cell) {
+    var way = own(DEP_TRAP, v.id) ? DEP_TRAP[v.id] : 0, t = tenseOf(cell), p = personOf(cell), pp = v.en.pp;
+    if (!way) { return ""; }
+    if (cell === "ptc.ppp") { return "having been " + pp; }
+    if (cell === "inf.perf") { return "to have been " + pp; }
+    if (!has(P, p) || (way === 3 && p.charAt(0) !== "3")) { return ""; }
+    if (t === "pres" || t === "impf" || t === "fut") { return en1(depModel(v), depPass(cell)); }
+    return t === "perf" ? WHO[p] + (p === "1s" || p === "3s" ? " was " : " were ") + pp : t === "plup" ? WHO[p] + " had been " + pp : "";
+  }
+  /* the cells dep and depen ask of a verb: every personal form but the first of the present (the headword), the two
+     orders, two infinitives and the participles (no -ndus of a verb with no object; no future participle, and so no future
+     infinitive, of nāscor: nāscitūrus is no form of the book's lists); of a semi-deponent the perfect system, the perfect
+     infinitive and the perfect participle */
+  var DEP_CELLS = TENSES.reduce(function (out, t) { return out.concat(P.map(function (p) { return t + "." + p; })); }, []).filter(function (c) { return c !== "pres.1s"; })
+    .concat(["imp.sg", "imp.pl", "inf.perf", "inf.fut"], PTC_CELLS);
+  function depCells(v) {
+    return DEP_CELLS.filter(function (c) {
+      if (isHalf(v)) { return depGroup(c) === "perf" || c === "inf.perf" || c === "ptc.ppp"; }
+      return !(c === "ptc.fpp" && has(DEP_NO_OBJECT, v.id)) && !((c === "ptc.fap" || c === "inf.fut") && has(DEP_PART_ONLY, v.id));
+    });
+  }
+  /* is a form of the present system two of the verb's cells? sequar and patiar are the future's "I" and the present
+     subjunctive's (in the first two conjugations -bor keeps them apart) */
+  function depTwin(v, cell) { return v.conj !== "1" && v.conj !== "2" && (cell === "fut.1s" || cell === "subj.1s"); }
+  function depAsks(v, kind, cell, C) {
+    if (!has(depPool(C), v)) { return false; }
+    if (kind === "deppart") { return cell === "perf.1s" && depLook(v, C).length === 3; }
+    if (has(DEP_PART_ONLY, v.id)) { return false; }
+    if (kind === "depname") { return isDep(v) && has(["subj", "pres", "fut", "isubj"], tenseOf(cell)) && has(P, personOf(cell)) && cell !== "pres.1s" && !depTwin(v, "fut." + personOf(cell)); }
+    /* depen: never a form with two readings but the 2nd person plural of the present, whose cards hold no order */
+    if (kind === "depen") { return has(depCells(v), cell) && !has(DEP_LONG, v.id) && cell !== "imp.pl" && !depTwin(v, cell); }
+    return kind === "dep" && has(depCells(v), cell);
+  }
+  /* the other verbs of a third-part question that are in the pool */
+  function depLook(v, C) { return (DEP_LOOK[v.id] || []).map(byId).filter(function (w) { return has(depPool(C), w); }).slice(0, 3); }
+  /* a personal form's three wrong cells: another person of its tense (the other number; for "we follow" "they", since "I
+     follow" is the headword), and two other tenses of its person, the nearest first, none with an English
+     of the form asked (depShare) */
+  function depOthers(v, cell) {
+    var t = tenseOf(cell), p = personOf(cell), near = { pres: ["fut", "impf"], impf: ["fut", "pres", "perf"], fut: ["pres", "impf", "perf"], perf: ["plup", "pres", "impf", "fut"], plup: ["perf", "futp"], futp: ["plup", "fut"] }[t];
+    return [t + "." + (cell === "pres.1p" ? "3p" : otherNumber(p))].concat(near.map(function (x) { return x + "." + p; }).filter(function (c) { return c !== "pres.1s" && !depShare(v, cell, c); }).slice(0, 2));
+  }
+  function depWrong(v, kind, cell) {
+    var en = kind === "depen", trap = en && depTrap(v, cell) ? ["passive"] : [], w;
+    if (finite(cell)) { w = depOthers(v, cell); return trap.concat(w).slice(0, 3); }
+    if (cell === "imp.sg") { return en ? ["inf.pres", "pres.2s", "fut.2s"] : ["inf.pres", "imp.pl", "pres.2s"]; }
+    if (cell === "imp.pl") { return ["inf.pres", "imp.sg", "fut.2p"]; }
+    if (cell === "inf.perf") { return trap.concat(["inf.pres", "inf.fut", "ptc.ppp"]).slice(0, 3); }
+    if (cell === "inf.fut") { return ["inf.pres", "inf.perf", "ptc.fap"]; }
+    /* a participle: the verb's other participles; beside "having followed" its passive; where the verb has three, the
+       perfect infinitive is the fourth card */
+    if (isHalf(v)) { return ["ptc.ppa", "ptc.fap", "inf.perf"]; }
+    w = PTC_CELLS.filter(function (c) { return c !== cell && has(depCells(v), c); });
+    if (trap.length) { return ["passive", "ptc.ppa", "ptc.fap"]; }
+    return w.length === 3 ? w : w.concat(["inf.perf"]);
+  }
+  var DEP_PTC_NAME = { "ptc.ppa": "present", "ptc.ppp": "perfect", "ptc.fap": "future", "ptc.fpp": "future passive" };
+  function depCellName(cell) {
+    if (has(PTC_CELLS, cell)) { return DEP_PTC_NAME[cell] + " participle"; }
+    return cell === "inf.perf" ? "perfect infinitive" : cell === "inf.fut" ? "future infinitive" : cell === "inf.pres" ? "present infinitive" : cellName(cell);
+  }
+  /* what shows the tense of a personal form: the passive's own signs; in the perfect system the form of sum */
+  function depSign(v, cell) {
+    return own(DEP_OF, tenseOf(cell)) ? passSign(depPass(cell), buildPass(depModel(v), depPass(cell))) : la(depSum(cell)) + ", the " + DEP_SUM_TENSE[tenseOf(cell)] + " of " + la("sum");
+  }
+  function depEnd(v, cell) { return own(DEP_OF, tenseOf(cell)) ? end(buildPass(depModel(v), depPass(cell)).end) : la(depSum(cell)); }
+  /* a participle's or an infinitive's mark, after its name; it never prints the form */
+  function depMark(cell, v) {
+    return cell === "ptc.ppa" ? "ends in " + end("ns") : cell === "ptc.ppp" ? "is the first word of the third part" : cell === "ptc.fap" ? "has " + sign("ūr") : cell === "ptc.fpp" ? "has " + sign("nd") :
+      cell === "inf.pres" ? "ends in " + end(isHalf(v) ? "re" : "ī") : cell === "inf.perf" ? "has " + la("esse") + " after the perfect participle" : "has " + sign("ūr") + " and " + la("esse");
+  }
+  function depWord(v) { return isHalf(v) ? "semi-deponent" : "deponent"; }
+  function depActive(v) { return " It looks passive, but " + la(v.headword) + " is a " + depWord(v) + ": its meaning is active."; }
+  function depWhy(v, cell) {
+    var F = la(depForm(v, cell)), E = q(has(DEP_LONG, v.id) ? depEn(v, cell) : depEnglish(v, cell)), t = tenseOf(cell);
+    if (own(DEP_OF, t)) { return F + " is the <b>" + cellName(cell) + "</b>, " + E + ": " + passBuilt(depModel(v), depPass(cell)) + (cell === "pres.2p" ? " The order to more than one person is the same form." : "") + depActive(v); }
+    if (own(DEP_SUM, t)) { return F + " is the <b>" + cellName(cell) + "</b>, " + E + ": the participle " + la(depPtc(v, cell)) + " and " + depSign(v, cell) + "." + depActive(v); }
+    if (cell === "imp.sg") { return F + " is the <b>imperative singular</b>, an order to one person: “" + v.en.v + "!” It has the shape of an active infinitive. The infinitive of a deponent ends in " + end("ī") + ": " + la(v.parts[1]) + "."; }
+    if (cell === "imp.pl") { return F + " is the <b>imperative plural</b>, an order to more than one person: “" + v.en.v + "!” The 2nd person plural of the present is the same form."; }
+    if (cell === "inf.perf") { return F + " is the <b>perfect infinitive</b>, " + E + ": the participle " + la(depForm(v, "ptc.ppp")) + " and " + la("esse") + "." + depActive(v); }
+    if (cell === "inf.fut") { return F + " is the <b>future infinitive</b>, " + E + ": the participle " + la(depForm(v, "ptc.fap")) + " and " + la("esse") + ". Here even a deponent has an active form."; }
+    if (cell === "ptc.ppp") { return F + " is the <b>perfect participle</b>, the first word of " + la(v.parts[2]) + ". A " + depWord(v) + "’s has an active meaning: " + E + "."; }
+    if (cell === "ptc.fpp") { return F + " has " + sign("nd") + ": the <b>future passive participle</b>, " + E + ". It is the one form of a deponent with a passive meaning."; }
+    return F + " " + depMark(cell, v) + ": the <b>" + DEP_PTC_NAME[cell] + " participle</b>, " + E + ". Here even a deponent has an active form.";
+  }
+  /* dep: why another form is not the one */
+  function depNotLatin(v, c, cell) {
+    var F = la(depForm(v, c)), E = q(depEn(v, c)), t = tenseOf(cell), order = "The question asks for an order to " + (cell === "imp.sg" ? "one person." : "more than one person.");
+    if (finite(cell)) {
+      if (tenseOf(c) === t) { return F + " is the " + PERSON[personOf(c)] + ": " + E + ". Here " + q(WHO[personOf(cell)]) + " has " + depEnd(v, cell) + "."; }
+      return q(cap(depEn(v, cell))) + " is the " + TENSE[t] + ". " + F + " is the " + TENSE[tenseOf(c)] + ": " + E + "." + (own(DEP_OF, t) && own(DEP_OF, tenseOf(c)) ? pairSay(depModel(v), depPass(cell), depPass(c)) : "");
+    }
+    if (cell === "imp.sg" || cell === "imp.pl") {
+      return c === "inf.pres" ? F + " is the infinitive: " + E + ". " + order : c === "imp.sg" ? F + " is the order to one person: " + E + " " + order : c === "imp.pl" ? F + " is the order to more than one person: " + E + " " + order :
+        F + " is the " + cellName(c) + ": " + E + ". " + order;
+    }
+    return F + " is the " + depCellName(c) + ": " + E + ". The " + depCellName(cell) + " " + depMark(cell, v) + ".";
+  }
+  /* depen: why another English is not the form's */
+  function depNotEnglish(v, c, cell) {
+    var F = la(depForm(v, cell));
+    if (c === "passive") { return q(cap(depTrap(v, cell))) + " is the English of a real passive. " + la(v.headword) + " is a deponent: its forms look passive, and their meaning is active."; }
+    var E = q(cap(depEn(v, c))), G = la(depForm(v, c));
+    if (finite(cell)) {
+      if (tenseOf(c) === tenseOf(cell)) { return E + " would be " + G + ". But " + F + " has " + depEnd(v, cell) + ": " + q(WHO[personOf(cell)]) + "."; }
+      return E + " would be " + G + ". But " + F + " has " + depSign(v, cell) + ": the " + TENSE[tenseOf(cell)] + ".";
+    }
+    if (cell === "imp.sg") { return E + " is " + G + (c === "inf.pres" ? ": the infinitive of a deponent ends in " + end("ī") + ". " : ", with the ending " + end("ris") + ". ") + F + " is an order to one person."; }
+    return E + " is " + G + ", the " + depCellName(c) + ". " + F + " is the " + depCellName(cell) + ": it " + depMark(cell, v) + ".";
+  }
+  /* the two clues of a form's question: for depen the first is the word list's (it rules out the English passive), where
+     that card stands; the last choice is left between the two cards that are nearest. No clue prints the right card */
+  function depClues(v, kind, cell, wrong) {
+    var F = la(depForm(v, cell)), en = kind === "depen", list = [];
+    var rule = function (say, out) { list.push({ c: { say: say }, out: out }); };
+    if (has(wrong, "passive")) { rule("The entry of " + la(v.headword) + " has passive parts alone: a deponent, with an active meaning.", "passive"); }
+    if (finite(cell)) {
+      var t = tenseOf(cell), w = WHO[personOf(cell)], other = wrong.filter(function (c) { return c !== "passive" && tenseOf(c) !== t; })[0];
+      if (!list.length) { rule(en ? depEnd(v, cell) + " is " + q(w) + "." : q(cap(w)) + " has " + depEnd(v, cell) + " here.", wrong[0]); }
+      rule(en ? F + " has " + depSign(v, cell) + ": the " + TENSE[t] + "." : q(cap(depEn(v, cell))) + " is the " + TENSE[t] + ": here it has " + depSign(v, cell) + ".", other);
+      return list;
+    }
+    if (cell === "imp.sg" || cell === "imp.pl") {
+      rule("The infinitive of a deponent ends in " + end("ī") + ".", "inf.pres");
+      if (en) { rule("The future “you (sg.)” is " + la(depForm(v, "fut.2s")) + ".", "fut.2s"); }
+      else if (cell === "imp.sg") { rule("The order to more than one person ends in " + end("minī") + ".", "imp.pl"); }
+      else { rule("The order to one person has the shape of an active infinitive.", "imp.sg"); }
+      return list;
+    }
+    /* the infinitives, then the participles made on the other part (PTC_MATE is left) */
+    wrong.filter(function (c) { return c !== "passive" && (has(PTC_CELLS, cell) ? c !== PTC_MATE[cell] : !has(PTC_CELLS, c)); }).sort(function (a, b) { return (has(PTC_CELLS, a) ? 1 : 0) - (has(PTC_CELLS, b) ? 1 : 0); })
+      .slice(0, 2 - list.length).forEach(function (c) { rule(c === "inf.perf" && !en ? "With " + la("esse") + " it is an infinitive: " + q(depEn(v, c)) + "." : "The " + depCellName(c) + " " + depMark(c, v) + ".", c); });
+    return list;
+  }
+  function depFormQuestion(v, kind, cell) {
+    var wrong = depWrong(v, kind, cell), en = kind === "depen", keyOf = {}, order = cell === "imp.sg" || cell === "imp.pl";
+    var text = function (c) { return en ? (c === "passive" ? depTrap(v, cell) : depEn(v, c)) : depForm(v, c); };
+    var o = { id: idOf(v, kind, cell), type: "choice", shuffle: true, prompt: "", options: [cell].concat(wrong).map(function (c) { var x = { k: c, label: text(c) }; if (!en) { x.latin = true; } return x; }), answer: cell, why: depWhy(v, cell), whyNot: {} };
+    o.prompt = en ? la(v.parts.join(", ")) + ": what does " + la(depForm(v, cell)) + " mean?" :
+      order ? "Which form of " + la(v.headword) + " gives an order to " + (cell === "imp.sg" ? "one person" : "more than one person") + ": " + q(depEn(v, cell)) + "?" :
+      "Which form of " + named(v) + " means " + q(depEn(v, cell)) + "?";
+    wrong.forEach(function (c) { keyOf[c] = c; o.whyNot[c] = en ? depNotEnglish(v, c, cell) : depNotLatin(v, c, cell); });
+    return finish(o, v, keyOf, depClues(v, kind, cell, wrong), function (c) { return en ? q(text(c)) : la(text(c)); });
+  }
+  /* depname, on the four cards of the kind subjname: the form's mood and tense. The imperfect subjunctive has the
+     imperfect indicative beside it, in place of the present */
+  function depNameQuestion(v, cell) {
+    var t = tenseOf(cell), p = personOf(cell), m = depModel(v), F = la(depForm(v, cell)), keyOf = {}, d = buildSubj(m, "subjpass." + p);
+    var moods = t === "isubj" ? ["isubj", "impf", "subj", "fut"] : ["subj", "pres", "fut", "isubj"], vow = la(v.conj === "1" ? (d.short ? "e" : "ē") : (d.short ? "a" : "ā"));
+    var shape = "the shape of an active infinitive, " + la(m.parts[1]);
+    var low = function (x) { return x.charAt(0).toLowerCase() + x.slice(1); };
+    var has2 = t === "subj" ? " has " + vow + ": the present subjunctive." : t === "isubj" ? " has " + shape + ", inside: the imperfect subjunctive." : " is the " + low(MOOD_LABEL[t]) + ".";
+    var o = { id: idOf(v, "depname", cell), type: "choice", shuffle: true, prompt: "Which mood and tense of " + named(v) + " is " + F + "?",
+      options: moods.map(function (k) { return { k: k + "." + p, label: MOOD_LABEL[k] }; }), answer: cell, why: "", whyNot: {} };
+    var is = F + " is the <b>" + PERSON[p] + " of the ";
+    o.why = t === "subj" ? is + "present subjunctive</b>: " + subjBuilt(m, "subjpass." + p, d) + " The present indicative is " + la(depForm(v, "pres." + p)) + "." :
+      t === "isubj" ? is + "imperfect subjunctive</b>: " + shape + ", and the ending " + end(PASS_END[P.indexOf(p)]) + (p === "1s" || p === "3p" ? "." : "; the last " + la("e") + " is long before it.") :
+      F + " is the <b>" + low(MOOD_LABEL[t]) + "</b>: " + q(depEn(v, cell)) + ". The present subjunctive would be " + la(d.f) + ", with " + vow + ".";
+    moods.forEach(function (k) {
+      var c = k + "." + p;
+      keyOf[c] = c;
+      if (k === "isubj" && k !== t) { o.whyNot[c] = "The imperfect subjunctive would be " + la(depForm(v, c)) + ", with " + shape + ", inside. " + F + " is the " + low(MOOD_LABEL[t]) + "."; }
+      else if (k !== t) { o.whyNot[c] = "The " + low(MOOD_LABEL[k]) + " would be " + la(depForm(v, c)) + ". But " + F + has2; }
+    });
+    var outs = t === "isubj" ? ["subj", "fut"] : t === "subj" ? ["pres", "isubj"] : t === "pres" ? ["fut", "isubj"] : ["pres", "isubj"];
+    return finish(o, v, keyOf, outs.map(function (k) { return { c: { say: "The " + low(MOOD_LABEL[k]) + " would be " + la(depForm(v, k + "." + p)) + "." }, out: k + "." + p }; }), function (c) { return "<b>" + MOOD_LABEL[tenseOf(c)] + "</b>"; });
+  }
+  /* deppart: the third part of the entry, two words, beside three other deponents' */
+  function depPartQuestion(v, C) {
+    var look = depLook(v, C), root = v.conj === "2" ? v.parts[1].slice(0, -3) : root3(depModel(v)), keyOf = {}, key = function (w) { return "part3/" + shortId(w); }, stem = la(presStemOf(v) + "-"), ptc = v.parts[2].replace(/us sum$/, "");
+    var o = { id: idOf(v, "deppart", "perf.1s"), type: "choice", shuffle: true, prompt: la(v.parts[0] + ", " + v.parts[1]) + ", ___: which is the third part?",
+      options: [{ k: "perf.1s", label: v.parts[2], latin: true }].concat(look.map(function (w) { return { k: key(w), label: w.parts[2], latin: true }; })), answer: "perf.1s", whyNot: {} };
+    o.why = (isHalf(v) ? "A semi-deponent has two active parts, and a third that looks passive, the perfect’s “I”: " : "A deponent has three parts, and the third is the perfect’s “I”, in two words: ") + la(v.parts[2]) + ", " + q(depEnglish(v, "perf.1s")) + ". " +
+      (v.conj === "1" || v.conj === "4" ? "Here it is the stem " + stem + ", " + end("tus") + " and " + la("sum") + "." : "It is one to learn: " + la(root + "-") + " becomes " + la(ptc + "-") + ".");
+    look.forEach(function (w) { keyOf[key(w)] = key(w); o.whyNot[key(w)] = la(w.parts[2]) + " is the third part of " + la(w.headword) + ", " + q(w.gloss) + ". Here the verb is " + la(v.headword) + "."; });
+    return finish(o, v, keyOf, look.slice(0, 2).map(function (w) { return { c: { say: la(w.parts[2]) + " is the third part of " + la(w.headword) + ", " + q(w.gloss) + "." }, out: key(w) }; }),
+      function (k) { return la(look.filter(function (w) { return key(w) === k; })[0].parts[2]); });
+  }
+  /* the stem of a deponent of the first or the fourth conjugation: hortā-, mōlī- */
+  function presStemOf(v) { return v.parts[1].slice(0, -2); }
+  function depQuestion(v, kind, cell, C) {
+    if (!depAsks(v, kind, cell, C)) { return null; }
+    return kind === "deppart" ? depPartQuestion(v, C) : kind === "depname" ? depNameQuestion(v, cell) : depFormQuestion(v, kind, cell);
+  }
+  /* a form of a deponent, or of a semi-deponent's perfect system, and its English, or null: for the tests */
+  function deponent(verb, cell) {
+    var v = verbOf(verb), more = isDep(v) && (cell === "pres.1s" || cell === "inf.pres" || /^i?subj\.[123][sp]$/.test(cell));
+    return (isDep(v) || isHalf(v)) && (more || has(depCells(v), cell)) ? { f: depForm(v, cell), en: depEnglish(v, cell) } : null;
+  }
   /* ------------------------------------------------------------ what a chapter may ask, kind by kind */
   /* the new things of a chapter: from chapter 5 the cells first taught in it (chapter 5 the imperfect and the future;
      chapter 6 sum's imperfect and future and every form of possum); before that the chapter's own verbs. (2.9) A
@@ -3575,6 +3900,10 @@
          passive's two, subj, subjname, chart, synopsis, third and fourth, and two of the four kinds of the participles
          and the infinitives, one of each pair (a slot "a|b": draw() takes one of the two, each in half of the rounds) */
       if (C >= SUBJ_FROM) { b12 = ["subj", "subjname", "chart", "synopsis", "third", "fourth", "ptc|ptcen", "inf|infen", "en", "entry"]; }
+      /* (2.37) from chapter 34 a round of ten keeps five beside the passive's two and the deponents' three: a chart, a
+         synopsis, one on the subjunctive, one of the two parts to learn and one of the participles or infinitives (a
+         slot of two or of four kinds takes one of them, each as often) */
+      if (C >= DEP_FROM) { b12 = ["subj|subjname", "chart", "synopsis", "third|fourth", "ptc|ptcen|inf|infen", "en", "entry", "name", "tense", "versions"]; }
       for (var j = 0; j < count; j++) { o12.push(b12[j % b12.length]); }
       return o12;
     }
@@ -3609,6 +3938,9 @@
     var all = list || candidates(C), fresh = all.some(function (x) { return x.fresh; }), old = all.some(function (x) { return !x.fresh; });
     if (fresh && !old) { return { all: true, n: count }; }
     if (!fresh) { return { all: false, n: 0 }; }
+    /* (2.37) the deponents' chapter has three new active verbs beside them: DEP_FRESH of the round's questions are on
+       these, and three on the deponents, so half of the round is new */
+    if (C === DEP_FROM) { return { all: false, n: Math.min(Math.ceil(count / 2), DEP_FRESH) }; }
     /* (2.14) a chapter whose new things are several verbs and no form (11: intellegō, mittō, sentiō) asks them in half
        the round, as chapter 10 does its verbs; one such verb alone (7: audeō) keeps FRESH_VERB_ONLY */
     /* (2.16) from chapter 13 (four verbs of two families the class knows: alō, dīligō, iungō like agō, stō like laudō)
@@ -3700,6 +4032,40 @@
     });
     return out;
   }
+  /* (2.37) from chapter 34 three of a round's ten questions are on the deponents, drawn apart (depDraw) and before the
+     others: one of the kinds depname and deppart (each in half of the rounds), one dep and one depen, each on its own
+     verb. One of the last two is on a personal form of the present system (in two rounds of three depen, whose cards hold
+     the English passive there), the other on the rest: the perfect system, the participles, the infinitives, an order
+     (DEP_REST, their shares). A third-part question prints other deponents'
+     third parts, so no other question of the round is on those verbs. The present subjunctive counts double in depname:
+     it is the form a sentence of the chapter asks for most */
+  var DEP_ROUND = 3, DEP_FRESH = 2;
+  var DEP_REST = [["perf", 0.4], ["ptc", 0.3], ["inf", 0.15], ["imp", 0.15]];
+  function depN(C, count) { return C >= DEP_FROM ? Math.min(DEP_ROUND, Math.floor(count * DEP_ROUND / COUNT)) : 0; }
+  function depGroup(cell) { var t = tenseOf(cell); return own(DEP_SUM, t) ? "perf" : finite(cell) ? "pres" : t; }
+  function depDraw(C, n, rng) {
+    var out = [], taken = {};
+    if (!(n > 0)) { return out; }
+    var third = unit(rng) < 0.5 ? "depname" : "deppart", near = unit(rng) < 1 / 3 ? "dep" : "depen", r = unit(rng), rest = "", sum = 0;
+    DEP_REST.forEach(function (g) { sum += g[1]; if (!rest && r < sum) { rest = g[0]; } });
+    [third, "dep", "depen"].slice(0, n).forEach(function (kind) {
+      var by = [];
+      depPool(C).forEach(function (v) {
+        var cs = own(taken, v.id) ? [] : (kind === "deppart" ? ["perf.1s"] : kind === "depname" ? ["subj", "subj", "isubj", "pres", "fut"].reduce(function (a, t) { return a.concat(P.map(function (p) { return t + "." + p; })); }, []) :
+          DEP_CELLS.filter(function (c) { return depGroup(c) === (kind === near ? "pres" : rest || "perf"); })).filter(function (c) { return depAsks(v, kind, c, C); });
+        if (cs.length) { by.push({ v: v, cells: cs }); }
+      });
+      if (!by.length) { return; }
+      /* depen: a verb whose English passive can stand on a card counts double (DEP_TRAP), so that about half of these
+         questions hold the slip the chapter is about */
+      if (kind === "depen") { by = by.concat(by.filter(function (x) { return DEP_TRAP[x.v.id] === 1; })); }
+      var x = by[Math.floor(unit(rng) * by.length)], qn = depQuestion(x.v, kind, x.cells[Math.floor(unit(rng) * x.cells.length)], C);
+      taken[x.v.id] = true;
+      if (kind === "deppart") { depLook(x.v, C).forEach(function (w) { taken[w.id] = true; }); }
+      if (qn) { out.push(qn); }
+    });
+    return out;
+  }
   /* (2.15) chapter 12's weights: sum and possum come up twice as often in a chart, as the five models do; in a synopsis
      the models, sum and possum twice as often, and the empty row is one of the three new tenses two times in three */
   function weights12(list, w, kind) {
@@ -3766,14 +4132,15 @@
     if (!C || !(count > 0)) { return []; }
     rng = typeof rng === "function" ? rng : Math.random;
     /* (2.21) from chapter 18 the passive's questions are drawn apart (passDraw), after the others */
-    var nPass = passN(C, count), count0 = count - nPass;
+    /* (2.37) and from chapter 34 the deponents' (depDraw), before all others; no round before it draws a number there */
+    var nPass = passN(C, count), nDep = depN(C, count), depQs = depDraw(C, nDep, rng), count0 = count - nPass - nDep;
     /* (2.24) from chapter 21 before them (passDraw21): inPass, the verbs no other question of the round asks */
     var late = C >= PASS_FROM_OF["3"], pass21 = late ? passDraw21(C, nPass, rng) : [], inPass = {};
     pass21.forEach(function (x) { inPass[x.v.id] = true; });
     var all = candidates(C), plan = freshPlan(C, count0, all), kinds = mix(C, count0);   /* (one list for both) */
     /* (2.31.1) a slot of two kinds (mix: "ptc|ptcen", "inf|infen") takes one of them, each in half of the rounds; no
        round before chapter 28 has such a slot, and none draws a number here */
-    kinds = kinds.map(function (k) { var two = k.split("|"); return two.length > 1 ? two[unit(rng) < 0.5 ? 0 : 1] : k; });
+    kinds = kinds.map(function (k) { var two = k.split("|"); return two.length > 1 ? two[Math.floor(unit(rng) * two.length)] : k; });
     var canFresh = {}, canOld = {};
     all.forEach(function (x) { if (x.fresh) { canFresh[x.kind] = true; } else { canOld[x.kind] = true; } });
     /* The slots are filled in this order, the narrow kinds first (the chart, then the kinds that can ask only
@@ -3912,7 +4279,7 @@
       if (kind === "subj" || kind === "subjname") { subjIn[done.x.v.id] = true; subjVow[subjVowel(done.x.v)] = true; }   /* (2.31.1) */
       out.push(done.q);
     });
-    return shuffled(out.concat(late ? pass21.map(function (x) { return x.q; }) : passDraw(C, nPass, rng, perVerb)), rng);
+    return shuffled(out.concat(late ? pass21.map(function (x) { return x.q; }) : passDraw(C, nPass, rng, perVerb), depQs), rng);
   }
 
   /* -------------------------------------------------------------- the file */
@@ -3926,7 +4293,8 @@
     if (!C || !has(FILES, C)) { return null; }
     var pool = drillable(C);
     if (!pool.length) { return null; }
-    var total = pool.length, first = pool.reduce(function (m, x) { return Math.min(m, x.chapter); }, C);
+    /* (2.37) from chapter 34 the deponents count too: they stand in no pool of the older kinds (depVerbs) */
+    var total = pool.length + depVerbs(C).length, first = pool.reduce(function (m, x) { return Math.min(m, x.chapter); }, C);
     var every = total === table().filter(function (x) { return x.chapter <= C && x.chapter >= first; }).length;
     var span = first === C ? "chapter " + C : (C === first + 1 ? "chapters " + first + " and " + C : "chapters " + first + " to " + C);
     var g = Math.floor(+grade), before = [];
@@ -4297,6 +4665,20 @@
         if (chart33) { chartP = "c33-if"; }
         b3 = cap(numWord(size)) + " questions: " + numWord(SUBJ_ROUND) + " each on the subjunctive and the passive. Both new verbs come up each time. " + (chart33 ? "The charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
       }
+      /* (2.37) chapter 34: the deponents and three active verbs (crēscō, sedeō, spectō). Beat 1 says both. Beat 2, beside
+         the recap's rows, names the three with their families and says what the rows are: the deponents' third parts that no rule gives.
+         Beat 3 what a deponent is, on hortor (DEP_EXAMPLE, which no question asks), with the Notebook's chart of its
+         future on the desk where the game's js/charts-cd.js holds it (the chart of its present has the orders and the
+         infinitive under it, too tall for a phone). The last beat what a round holds, and the charts */
+      if (C === DEP_FROM && new13.length > 1) {
+        var hortor34 = byId(DEP_EXAMPLE), chart34 = hasChart("c34-present-1");
+        blurb = "New: the deponents, and " + joinWords(new13.map(function (x) { return x.headword; }), "and") + ". " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+        b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to " + C + ". New: the <b>deponents</b> and " + numWord(new13.length) + " active verbs.";
+        b2 = cap(new13.map(function (x, k) { return la(x.headword) + (k ? "" : " goes") + " like " + la(MODEL13[x.conj]); }).join(", ")) + ". A deponent’s third part has two words: learn these.";
+        bP = "<b>" + cap(hortor34.headword) + "</b> has passive parts alone: " + la(hortor34.parts.join(", ")) + ". " + cap(la(depForm(hortor34, "fut.3s"))) + " looks passive, but it means " + q(depEn(hortor34, "fut.3s")) + ": a deponent.";
+        if (hasChart("c34-future-1")) { chartP = "c34-future-1"; }
+        b3 = cap(numWord(size)) + " questions: " + numWord(DEP_ROUND) + " on the deponents, " + numWord(PASS_ROUND_25) + " on the real passive, " + numWord(DEP_FRESH) + " on the new active verbs. " + (chart34 ? "The charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
+      }
       /* (2.21) chapter 18 opens the Notebook at the chart of the present passive (beat 3 above); (2.22) so does chapter 19;
          (2.24) chapter 21 at its own */
       /* (2.26.1) chapter 23 at the participles of laudō and moneō, which its round asks of every verb */
@@ -4314,6 +4696,8 @@
       if (C >= 32 && hasChart("c32-volo-present")) { chart3 = "c32-volo-present"; }
       /* (2.36) chapter 33 at the kinds of conditions */
       if (C >= 33 && hasChart("c33-if")) { chart3 = "c33-if"; }
+      /* (2.37) chapter 34 at the present of hortor and fateor */
+      if (C >= DEP_FROM && hasChart("c34-present-1")) { chart3 = "c34-present-1"; }
       var row13 = function (v) { return { ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 3).join(", "), meaning: en1(v, "perf.1s") }; };
       rows12 = new13.map(row13);
       if (C >= 14) {
@@ -4433,6 +4817,12 @@
         if (C === 31 && new13.length > 1) {
           rows12 = new13.filter(noVowel)
             .map(function (v) { return { ending: v.parts[2] + ", " + v.parts[3], k: "verb", number: "parts 3 and 4", example: v.parts.slice(0, 2).join(", "), meaning: v.en.v }; });
+        }
+        /* (2.37) chapter 34: four rows, deponents whose third parts are their own to learn, each with its infinitive and its
+           English. The active verbs' parts stand in each of their questions */
+        if (C === DEP_FROM && new13.length > 1) {
+          rows12 = ["ch34-loquor", "ch34-patior", "ch34-proficiscor", "ch34-sequor"].map(byId)
+            .map(function (v) { return { ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 2).join(", "), meaning: v.en.v }; });
         }
         /* (2.35) chapter 32: four rows, volō, nōlō, mālō and pateō with their third parts (they have no fourth). Beat 2 gives
            the parts of praebeō and prōmittō */
@@ -4618,15 +5008,26 @@
   function tableOf(verb, chapter) {
     var v = verbOf(verb), C = readyChapter(chapter) || LAST;
     if (!v) { return null; }
-    var cs = cells(v, C), tenses = TENSES.filter(function (t) { return has(cs, t + ".1s"); });
+    /* (2.37) a deponent: its six tenses, its two orders, its infinitive, and what it is */
+    if (isDep(v)) {
+      return {
+        id: v.id, word: v.headword, entry: v.entry, meaning: v.meaning, gloss: v.gloss,
+        tenses: TENSES.map(function (t) { return { key: t, name: TENSE[t], rows: P.map(function (p) { var c = t + "." + p; return { p: p, who: WHO[p], label: PERSON[p], form: depForm(v, c), en: depEnglish(v, c) }; }) }; }),
+        imp: { sg: depForm(v, "imp.sg"), pl: depForm(v, "imp.pl"), en: depEn(v, "imp.sg") },
+        inf: { form: depForm(v, "inf.pres"), en: depEn(v, "inf.pres") },
+        lines: ["A deponent: its forms look passive, its meaning is active."]
+      };
+    }
+    var half = isHalf(v) && C >= DEP_FROM;   /* (2.37) audeō and gaudeō: from chapter 34 their perfect system too */
+    var cs = cells(v, C), tenses = TENSES.filter(function (t) { return has(cs, t + ".1s") || (half && own(DEP_SUM, t)); });
     return {
       id: v.id, word: v.headword, entry: v.entry, meaning: v.meaning, gloss: v.gloss,
       tenses: tenses.map(function (t) {
-        return { key: t, name: TENSE[t], rows: P.map(function (p) { var c = t + "." + p; return { p: p, who: WHO[p], label: PERSON[p], form: f(v, c), en: english(v, c) }; }) };
+        return { key: t, name: TENSE[t], rows: P.map(function (p) { var c = t + "." + p, two = half && own(DEP_SUM, t); return { p: p, who: WHO[p], label: PERSON[p], form: two ? depForm(v, c) : f(v, c), en: two ? depEnglish(v, c) : english(v, c) }; }) };
       }),
       imp: has(cs, "imp.sg") ? { sg: f(v, "imp.sg"), pl: f(v, "imp.pl"), en: en1(v, "imp.sg") } : null,
       inf: has(cs, "inf.pres") ? { form: f(v, "inf.pres"), en: en1(v, "inf.pres") } : null,
-      lines: special(v, "short-a") ? ["<i>" + v.headword + "</i> has a short a: " + ["inf.pres", "pres.1p"].concat(C >= 5 ? ["impf.1s", "fut.1s"] : []).map(function (c) { return "<i>" + f(v, c) + "</i>"; }).join(", ") + "."] : []
+      lines: half ? ["A semi-deponent: its perfect system looks passive, its meaning is active."] : special(v, "short-a") ? ["<i>" + v.headword + "</i> has a short a: " + ["inf.pres", "pres.1p"].concat(C >= 5 ? ["impf.1s", "fut.1s"] : []).map(function (c) { return "<i>" + f(v, c) + "</i>"; }).join(", ") + "."] : []
     };
   }
   function groups(chapterMax) {
@@ -4634,7 +5035,7 @@
     table().forEach(function (x) {
       if (!(x.chapter <= C)) { return; }
       if (!own(byCh, x.chapter)) { byCh[x.chapter] = { chapter: x.chapter, verbs: [] }; out.push(byCh[x.chapter]); }
-      byCh[x.chapter].verbs.push({ id: x.id, word: x.headword, entry: x.entry, meaning: x.meaning, drill: drilled(x) && cells(x, readyChapter(Math.min(C, LAST)) || LAST).length > 0 });
+      byCh[x.chapter].verbs.push({ id: x.id, word: x.headword, entry: x.entry, meaning: x.meaning, drill: drilled(x) && (cells(x, readyChapter(Math.min(C, LAST)) || LAST).length > 0 || (isDep(x) && Math.min(C, LAST) >= DEP_FROM)) });
     });
     return out.sort(function (a, b) { return b.chapter - a.chapter; });
   }
@@ -4651,6 +5052,9 @@
     subjCells: subjCells,
     isubjCells: isubjCells,
     pfsubjCells: pfsubjCells,
+    deponents: depVerbs,
+    depCells: function (verb, chapter) { var v = verbOf(verb); return has(depPool(chapter), v) ? depCells(v) : []; },
+    deponent: deponent,
     form: form,
     english: english,
     versions: versions,

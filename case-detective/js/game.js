@@ -3003,7 +3003,7 @@
      table (Wheelock's six rows for a verb, the English pronoun under each row's name; the three genders side by
      side for magnus), every form "stem|ending" with the ending in bold, and Test yourself as the noun chart has
      it. It opens on the newest verb chart of the class's chapter (chapter 5: the imperfect). */
-  var nbRc = { i: 0, test: false, open: {}, split: false };
+  var nbRc = { i: 0, test: false, open: {}, split: false, all: false };
   var RC_WHO = { "1s": "I", "2s": "you (sg.)", "3s": "he / she / it", "1p": "we", "2p": "you (pl.)", "3p": "they" };
   function cleanRowChart(c) {
     if (!c || typeof c.id !== "string" || !ID_RE.test(c.id) || !(+c.ch >= 1) || !Array.isArray(c.blocks) || !c.blocks.length) { return false; }
@@ -3067,6 +3067,12 @@
     RCS.forEach(function (c) { if (chs.indexOf(+c.ch) < 0) { chs.push(+c.ch); } });
     return chs.length > 1 && RCS.length > 6 ? chs : [];
   }
+  /* (2.37) A chapter of more than RC_MANY charts (12, 30, 31, 32, 34) keeps its buttons in an index: chapter 34 has eighteen,
+     two screens of a phone before the chart. Shut, its tray holds one button, "All 18 charts"; open (nbRc.all), the charts
+     stand in a grid, the words before a short name's colon in small type over the form. A card shuts the index and shows
+     its chart; another chapter's button opens it, for who goes there wants one of its charts. */
+  var RC_MANY = 6;
+  function rcMany(ch) { return RCS.filter(function (c) { return +c.ch === ch; }).length > RC_MANY; }
   function rcSection() {
     RCS = rowCharts();
     if (!RCS.length) { return ""; }
@@ -3078,10 +3084,12 @@
     }
     if (RCS.length > 1) {
       h += '<div class="dc-tabs rc-tabs' + (by ? " by-ch" : "") + '" role="group" aria-label="Charts of verbs, adjectives and pronouns">';
+      if (by) { h += '<button type="button" class="rc-idx" id="rcIdx" aria-expanded="false" hidden><span id="rcIdxN"></span><span class="rc-idx-c" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 5l7 7-7 7"/></svg></span></button>'; }
       RCS.forEach(function (c, i) {
         /* (2.31) a chart with a short name goes by it in one row too, under its chapter (until 2.30 in a chapter's tray
            alone; no class with one row had such a chart): chapter 28's four, whose titles differ in a word or two */
         var short = RC.tabs && typeof RC.tabs[c.id] === "string" ? rich(RC.tabs[c.id]) : "";
+        if (by && rcMany(+c.ch)) { short = short.replace(/^([^<:]+)(: )/, '<span class="rc-k">$1<span class="rc-co">$2</span></span>'); }
         h += '<button type="button" class="dc-tab" data-rc="' + i + '" aria-pressed="false">' + (by ? "" : "<small>Ch. " + (+c.ch) + "</small> ") + '<span class="rc-tt">' + (short || rcWords("titles", c, "title")) + "</span></button>";
       });
       h += "</div>";
@@ -3143,7 +3151,7 @@
     /* (2.23.1) by chapter: the chart's chapter is the one chosen, and only its charts stand in the tray */
     var chs = nbPages.querySelectorAll("[data-rcch]");
     for (i = 0; i < chs.length; i++) { chs[i].setAttribute("aria-pressed", +chs[i].getAttribute("data-rcch") === +c.ch ? "true" : "false"); }
-    if (chs.length) { for (i = 0; i < tabs.length; i++) { tabs[i].hidden = +RCS[+tabs[i].getAttribute("data-rc")].ch !== +c.ch; } }
+    if (chs.length) { rcTray(tabs, +c.ch); }
     $("rcTitle").innerHTML = rcWords("titles", c, "title");
     $("rcSub").innerHTML = rcWords("subs", c, "sub");
     $("rcEntry").innerHTML = rcEntries(c);
@@ -3198,9 +3206,30 @@
     }
   }
   function rcChart(i) { if (!RCS[i] || i === nbRc.i) { return; } nbRc.i = i; nbRc.open = {}; rcShow(); }
+  /* (2.37) the tray by chapter: the chapter's buttons, or its index, shut or open */
+  function rcTray(tabs, ch) {
+    var many = rcMany(ch), shut = many && !nbRc.all, all = $("rcIdx"), box = all && all.parentNode, n = 0, i;
+    for (i = 0; i < tabs.length; i++) { var here = +RCS[+tabs[i].getAttribute("data-rc")].ch === ch; tabs[i].hidden = !here || shut; if (here) { n++; } }
+    if (!all) { return; }
+    all.hidden = !many;
+    all.setAttribute("aria-expanded", nbRc.all ? "true" : "false");
+    $("rcIdxN").textContent = "All " + n + " charts";
+    box.classList[many ? "add" : "remove"]("idx");
+  }
+  function rcIndex(open) { nbRc.all = open; rcTray(nbPages.querySelectorAll("[data-rc]"), +RCS[nbRc.i].ch); }
+  /* a card of an open index: the index shuts, and the page goes to the chart's title, which was over it */
+  function rcPick(i) {
+    var was = nbRc.all && rcMany(+RCS[i].ch);
+    nbRc.all = false;
+    if (i === nbRc.i) { rcIndex(false); } else { rcChart(i); }
+    if (!was) { return; }
+    nbPages.scrollTop = Math.max(0, nbPages.scrollTop + Math.round($("rcTitle").getBoundingClientRect().top - nbPages.getBoundingClientRect().top) - 12);
+    try { $("rcIdx").focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+  }
   /* (2.23.1) a chapter's button: its first chart; the chapter on show keeps the chart on show */
   function rcChapter(n) {
     if (RCS[nbRc.i] && +RCS[nbRc.i].ch === n) { return; }
+    nbRc.all = rcMany(n);
     for (var i = 0; i < RCS.length; i++) { if (+RCS[i].ch === n) { rcChart(i); return; } }
   }
   /* (2.7) the file at hand: the briefing's or the round's */
@@ -3412,7 +3441,7 @@
     nbPages.setAttribute("aria-label", "Notebook pages");
     nbDecl.chart = homeChart(); nbDecl.model = 0; nbDecl.shown = ""; nbDecl.chips = "";
     declShow();
-    nbRc.i = rcHome(); nbRc.test = false; nbRc.open = {};
+    nbRc.i = rcHome(); nbRc.test = false; nbRc.open = {}; nbRc.all = false;
     rcShow();
     syncMusic();
   }
@@ -3435,7 +3464,7 @@
     hideGloss();
     nbDecl.chart = homeChart(); nbDecl.model = 0; nbDecl.adj = false; nbDecl.test = false; nbDecl.open = {};
     declShow();
-    nbRc.i = rcStart(); nbRc.test = false; nbRc.open = {};
+    nbRc.i = rcStart(); nbRc.test = false; nbRc.open = {}; nbRc.all = false;
     rcShow();
     var noun = nounsReset(), verb = verbsReset();
     noun = noun || verb;
@@ -8162,7 +8191,8 @@
     if (t.hasAttribute("data-an")) { Sfx.play("tap"); nounOpen(t, t.getAttribute("aria-expanded") !== "true"); return; }
     /* (2.6) the charts of verbs and adjectives, and All verbs */
     if (t.hasAttribute("data-rcch")) { Sfx.play("tap"); rcChapter(+t.getAttribute("data-rcch")); return; }
-    if (t.hasAttribute("data-rc")) { Sfx.play("tap"); rcChart(+t.getAttribute("data-rc")); return; }
+    if (t.hasAttribute("data-rc")) { Sfx.play("tap"); rcPick(+t.getAttribute("data-rc")); return; }
+    if (t.id === "rcIdx") { Sfx.play("tap"); rcIndex(!nbRc.all); return; }
     if (t.hasAttribute("data-rcsw")) { Sfx.play("tap"); rcSwitch(); return; }
     if (t.hasAttribute("data-rcbox")) { if (!t.classList.contains("open")) { Sfx.play("tap"); rcOpen(t); } return; }
     if (t.hasAttribute("data-av")) { Sfx.play("tap"); verbOpen(t, t.getAttribute("aria-expanded") !== "true"); return; }

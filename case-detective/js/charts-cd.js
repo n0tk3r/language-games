@@ -1,5 +1,6 @@
 /*!
- * Case Detective: its own copy of one hundred and eleven charts of the game Row the Endings, and seven charts of its own
+ * Case Detective: its own copy of one hundred and twenty-eight charts of the game Row the Endings, and eight charts of
+ * its own
  * (window.CD_ROW_CHARTS).
  *
  * DATA ONLY: it sets window.CD_ROW_CHARTS and has no other effect. The game loads it with the "Every noun" and
@@ -79,11 +80,18 @@
  * c32-dummodo: “so long as” and “so long as … not” beside a present or a future and beside a past verb, each row's cell
  * a short Latin example with the subjunctive in bold. (2.36) One hundred and eleven: chapter 33's three, the six
  * conditions as rows of two verbs (faciō and sum, dīcō and errō, legō and discō). And the game's own chart c33-if: the
- * English sign of each kind (does … will, should … would), the mixed one too, with maneō in both halves.
+ * English sign of each kind (does … will, should … would), the mixed one too, with maneō in both halves. (2.37) One
+ * hundred and twenty-eight: chapter 34's seventeen of the deponent verbs: hortor and fateor, then sequor, mōlior and
+ * patior, in the present (with the orders and the infinitive), the imperfect, the future, the present and the imperfect
+ * subjunctive; hortor's perfect system; sequor's perfect and pluperfect subjunctive; the participles and infinitives of
+ * the five, and of loquor and morior; the semi-deponents audeō, gaudeō and fīdō; the ablative beside ūtor, fruor,
+ * fungor, potior and vēscor. And after them the game's own chart c34-voices: an active verb, a real passive and a
+ * deponent, one under the other in the present, the perfect and the infinitive, each beside its English, and the three
+ * forms of a deponent whose form and meaning agree.
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
  *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam; (2.34) c31-cum; (2.35) c32-dummodo;
- *   (2.36) c33-if); ids: the others.
+ *   (2.36) c33-if; (2.37) c34-voices); ids: the others.
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
  *   c19-perfect-passive, (2.26) of c23-participles-1 and c23-participles-2, (2.27) of c24-periphrastic and (2.28)
@@ -111,7 +119,11 @@
  *   imperfect subjunctive is velle|m, vellē|s and the pluperfect voluisse|m, the participles have no second forms, and
  *   the three verbs' columns are glossed in the chapter's words; (2.36) of chapter 33's three every form is cut as the
  *   older charts cut its like (fac|it, fēc|it, fac|iat, facere|t, fēcisse|t), and the second forms stay (fēcit or
- *   faciēbat, faciet or fēcerit). { id, ch, kind: "verb" | "noun" |
+ *   faciēbat, faciet or fēcerit); (2.37) of chapter 34's seventeen the imperfect subjunctive is hortāre|r, hortārē|ris,
+ *   as chapter 29's, and the semi-deponents' perfect system ausus |sum, as chapter 19's; the cells of two words, the
+ *   infinitives and the participles have no second forms; the perfect charts' columns are glossed without "I" and the
+ *   heads of c34-ablative have a comma (ūtor, liber: the verb and the noun of its two cells).
+ *   { id, ch, kind: "verb" | "noun" |
  *   "pronoun" | (2.29) "adjective", title, sub,
  *   note, vocOn?, blocks: [ { label, cols: [ { w, entry, gloss } ], rows: [ { k, label, name, voc?, cells: [ { f, s,
  *   e, src, given?, alts? } ] } ] } ] }; (2.12) the game draws a "pronoun" chart as a "noun" chart (only "verb"
@@ -146,7 +158,8 @@
  *   c30-possum: the verb's own; the two sequences: the three forms of "I", each with its English in an indirect
  *   question (agam, I am doing; ēgerim, I did; āctūrus sim, I will do); (2.34) c31-cum: the two words cum;
  *   c31-fero-perfect and c31-fero-perfect-passive: the three forms of "I", as chapter 12's and 19's; ferō's other
- *   eight: the verb's own entry.
+ *   eight: the verb's own entry; (2.37) chapter 34's eighteen: the entries of their verbs with three parts, and
+ *   c34-hortor-perfect the three forms of "I", as chapter 19's.
  *   Every other chart joins the entries and meanings of its first block's columns.
  * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
  *   eight, whose titles differ in one word; chapter 21's three, c22-ablatives and chapter 23's three; (2.27)
@@ -158,7 +171,8 @@
  *   "sum", "possum", "Primary sequence" and "Historical sequence"; (2.34) chapter 31's eleven, ferō's by voice or
  *   mood and the form of "I" ("Passive: feror", "Subjunctive: feram, ferrem"); (2.35) chapter 32's ten, the three
  *   verbs' by tense and the form of "I" ("Future: volam"); (2.36) chapter 33's four, Row's three by their condition
- *   ("Sī id facit"); every other chart's button has its title.
+ *   ("Sī id facit"); (2.37) chapter 34's eighteen, by tense or mood and the form of "I" ("Future: sequar"), and
+ *   c34-voices ("Deponent or passive?"); every other chart's button has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -213,6 +227,9 @@
  *   (voluī, I wanted) against the imperfect (volēbam, I used to want), and the clause of dummodo.
  *   (2.36) So are those of chapter 33's four: the names protasis and apodosis, the future that English hides after “if”,
  *   the imperfect subjunctive that is about now, and the book's names of the kinds.
+ *   (2.37) So are those of chapter 34's eighteen: how the word list tells a deponent from a real passive, the order that
+ *   looks like an active infinitive (hortāre!), the forms to keep apart (sequeris, sequēris and sequere; sequitur,
+ *   sequētur and sequātur), the gerundive that is passive after all, and the five verbs with an ablative.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -327,7 +344,24 @@ window.CD_ROW_CHARTS = {
   "c32-volo-infinitives",
   "c33-conditions-1",
   "c33-conditions-2",
-  "c33-conditions-3"
+  "c33-conditions-3",
+  "c34-present-1",
+  "c34-present-2",
+  "c34-imperfect-1",
+  "c34-imperfect-2",
+  "c34-future-1",
+  "c34-future-2",
+  "c34-subj-1",
+  "c34-subj-2",
+  "c34-impf-subj-1",
+  "c34-impf-subj-2",
+  "c34-hortor-perfect",
+  "c34-sequor-perfect-subj",
+  "c34-participles-1",
+  "c34-participles-2",
+  "c34-loquor-morior",
+  "c34-semi-deponents",
+  "c34-ablative"
  ],
  "own": [
   "c22-ablatives",
@@ -336,7 +370,8 @@ window.CD_ROW_CHARTS = {
   "c26-quam",
   "c31-cum",
   "c32-dummodo",
-  "c33-if"
+  "c33-if",
+  "c34-voices"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -456,7 +491,25 @@ window.CD_ROW_CHARTS = {
   "c33-conditions-1": "Conditions: <i>sī id facit</i>",
   "c33-conditions-2": "Conditions: <i>sī hoc dīcit</i>",
   "c33-conditions-3": "Conditions: <i>sī hoc legis</i>",
-  "c33-if": "The kinds of “if”"
+  "c33-if": "The kinds of “if”",
+  "c34-present-1": "<i>hortor</i> and <i>fateor</i>: the present",
+  "c34-present-2": "<i>sequor</i>, <i>mōlior</i>, <i>patior</i>: the present",
+  "c34-imperfect-1": "<i>hortor</i> and <i>fateor</i>: the imperfect",
+  "c34-imperfect-2": "<i>sequor</i>, <i>mōlior</i>, <i>patior</i>: the imperfect",
+  "c34-future-1": "<i>hortor</i> and <i>fateor</i>: the future",
+  "c34-future-2": "<i>sequor</i>, <i>mōlior</i>, <i>patior</i>: the future",
+  "c34-subj-1": "<i>hortor</i> and <i>fateor</i>: the present subjunctive",
+  "c34-subj-2": "<i>sequor</i>, <i>mōlior</i>, <i>patior</i>: the present subjunctive",
+  "c34-impf-subj-1": "<i>hortor</i> and <i>fateor</i>: the imperfect subjunctive",
+  "c34-impf-subj-2": "<i>sequor</i>, <i>mōlior</i>, <i>patior</i>: the imperfect subjunctive",
+  "c34-hortor-perfect": "<i>hortor</i>: the perfect system",
+  "c34-sequor-perfect-subj": "<i>sequor</i>: the perfect and the pluperfect subjunctive",
+  "c34-participles-1": "<i>hortor</i> and <i>fateor</i>: participles and infinitives",
+  "c34-participles-2": "<i>sequor</i>, <i>mōlior</i>, <i>patior</i>: participles and infinitives",
+  "c34-loquor-morior": "<i>loquor</i> and <i>morior</i>: participles and infinitives",
+  "c34-semi-deponents": "<i>audeō</i>, <i>gaudeō</i>, <i>fīdō</i>: the semi-deponents",
+  "c34-ablative": "Five deponents and their ablative",
+  "c34-voices": "Deponent or real passive?"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -576,7 +629,25 @@ window.CD_ROW_CHARTS = {
   "c33-conditions-1": "The protasis has <i>sī</i>, the apodosis says what follows",
   "c33-conditions-2": "With <i>nisi</i>, if … not, unless, the verbs are the same",
   "c33-conditions-3": "Both halves are about you (sg.): <b>-s</b>, in the perfect <b>-istī</b>",
-  "c33-if": "The mood and the tense of the two verbs name the kind"
+  "c33-if": "The mood and the tense of the two verbs name the kind",
+  "c34-present-1": "Passive endings, active meanings; with the orders and the infinitive",
+  "c34-present-2": "Passive endings, active meanings; with the orders and the infinitive",
+  "c34-imperfect-1": "The tense sign <b>-bā-</b> and the passive endings: was …ing, used to",
+  "c34-imperfect-2": "<b>-ēbā-</b> in <i>sequor</i>, <b>-iēbā-</b> in <i>mōlior</i> and <i>patior</i>: was …ing, used to",
+  "c34-future-1": "The tense sign <b>-bi-</b> (<b>-bo-</b>, <b>-be-</b>, <b>-bu-</b>) and the passive endings: will",
+  "c34-future-2": "<b>-ar</b>, then a long <b>-ē-</b>, with an <b>i</b> before them in <i>mōlior</i> and <i>patior</i>: will",
+  "c34-subj-1": "The passive endings on the changed vowels: <b>e</b> in <i>hortor</i>, <b>ea</b> in <i>fateor</i>",
+  "c34-subj-2": "The passive endings on <b>a</b>, and on <b>ia</b> in <i>mōlior</i> and <i>patior</i>",
+  "c34-impf-subj-1": "The shape of an active infinitive and a passive ending: <i>hortāre</i>, <i>fatēre</i> + <b>-r</b>",
+  "c34-impf-subj-2": "The shape of an active infinitive and a passive ending: <i>sequere</i>, <i>mōlīre</i>, <i>patere</i> + <b>-r</b>",
+  "c34-hortor-perfect": "The participle <i>hortātus, -a, -um</i> with a form of <i>sum</i>: it agrees with the subject",
+  "c34-sequor-perfect-subj": "The participle <i>secūtus, -a, -um</i> with <i>sim</i> or with <i>essem</i>: it agrees with the subject",
+  "c34-participles-1": "Active in meaning, all but the gerundive in <b>-ndus</b>",
+  "c34-participles-2": "Active in meaning, all but the gerundive in <b>-ndus</b>",
+  "c34-loquor-morior": "From the third part: <i>locūtus sum</i>, <i>mortuus sum</i>",
+  "c34-semi-deponents": "Half and half: active forms, but two words like <i>ausus sum</i> in the perfect system",
+  "c34-ablative": "The verb <i>habet</i> has an accusative, <i>librum habet</i>; these five have an ablative",
+  "c34-voices": "<i>Hortātur</i> ends like <i>laudātur</i>, but its English is active, like that of <i>laudat</i>"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -696,7 +767,25 @@ window.CD_ROW_CHARTS = {
   "c33-conditions-1": "<i>Sī id facit, sapiēns est</i>: if someone does this, that person is wise. A fact of the past may be an imperfect, and after <i>sī</i> a future perfect may stand for the future.",
   "c33-conditions-2": "<i>Sī hoc dīcet, errābit</i>: will say, will be wrong. English hides the first “will”: if someone says this. <i>Sī hoc dīcat, erret</i>: should say, would be wrong.",
   "c33-conditions-3": "The imperfect subjunctive sounds past, but it is about now: were reading, would learn. The pluperfect is about the past: had read, would have learned.",
-  "c33-if": "The book’s names, from the top: <b>simple fact</b>, present and past; <b>future more vivid</b>; <b>future less vivid</b>; <b>contrary to fact</b>, present and past; <b>mixed</b>."
+  "c33-if": "The book’s names, from the top: <b>simple fact</b>, present and past; <b>future more vivid</b>; <b>future less vivid</b>; <b>contrary to fact</b>, present and past; <b>mixed</b>.",
+  "c34-present-1": "<i>Hortātur</i>, he / she / it encourages. The order to one person looks like an active infinitive: <i>hortāre!</i>, encourage! The infinitive ends in <b>-ī</b>: <i>hortārī</i>.",
+  "c34-present-2": "Three to tell apart: <i>sequeris</i>, you (sg.) follow; <i>sequere!</i>, follow!; <i>sequī</i>, to follow. The infinitives <i>sequī</i> and <i>patī</i> have no <b>r</b>, <i>mōlīrī</i> has one.",
+  "c34-imperfect-1": "<i>Hortābar</i>, I was encouraging, I used to encourage. Mind “they”: <i>hortābantur</i>, they were encouraging; <i>hortābuntur</i>, they will encourage.",
+  "c34-imperfect-2": "<i>Sequēbar</i>, I was following, I used to follow. Mind “they”: <i>sequēbantur</i>, they were following; <i>sequentur</i>, they will follow.",
+  "c34-future-1": "<i>Hortābitur</i>, he / she / it will encourage. Mind “you (sg.)”: <i>hortāris</i> now, <i>hortābāris</i> then, <i>hortāberis</i> to come; <i>fatēris</i>, <i>fatēbāris</i>, <i>fatēberis</i>.",
+  "c34-future-2": "Mind the long mark: <i>sequeris</i>, you (sg.) follow; <i>sequēris</i>, you (sg.) will follow. <i>Sequar</i> is two forms: “I will follow”, and the present subjunctive.",
+  "c34-subj-1": "<i>Hortēmur!</i>, let us encourage! <i>Fateantur!</i>, let them confess! After <i>ut</i>: <i>ut hortentur</i>, so that they may encourage, to encourage.",
+  "c34-subj-2": "<i>Sequāmur!</i>, let us follow! One vowel decides: <i>sequitur</i>, follows; <i>sequētur</i>, will follow; <i>sequātur</i>, may follow. <i>Veniunt ut sequantur</i>, they come to follow.",
+  "c34-impf-subj-1": "After a past verb: <i>Vēnērunt ut hortārentur</i>, they came to encourage. <i>Hortāre</i> alone is the order to one person: encourage!",
+  "c34-impf-subj-2": "After a past verb: <i>Vēnērunt ut sequerentur</i>, they came to follow. <i>Sequere</i> alone is the order to one person: follow!",
+  "c34-hortor-perfect": "Two words, an active English: <i>hortātus est</i>, encouraged, has encouraged; <i>hortātī erant</i>, they had encouraged. For “I”, “you”, “we” any gender is right here.",
+  "c34-sequor-perfect-subj": "In an indirect question: <i>Rogō quem secūtī sint</i>, I ask whom they followed; <i>rogāvī quem secūtī essent</i>, I asked whom they had followed.",
+  "c34-participles-1": "<i>Hortāns</i>, encouraging; <i>hortātus</i>, having encouraged; <i>hortātūrus</i>, about to encourage; but <i>hortandus</i>, to be encouraged. <i>Hortātus esse</i>, to have encouraged.",
+  "c34-participles-2": "<i>Sequēns</i>, following; <i>secūtus</i>, having followed; <i>secūtūrus</i>, about to follow; but <i>sequendus</i>, to be followed. <i>Secūtus esse</i>, to have followed.",
+  "c34-loquor-morior": "<i>Locūtus</i>, having spoken; <i>locūtūrus</i>, about to speak. <i>Mortuus</i> is “dead”; <i>moritūrus</i>, about to die, has an <b>i</b> and is not built on <i>mortuus</i>.",
+  "c34-semi-deponents": "The meaning is active all the time: <i>audeō</i>, I dare; <i>ausus sum</i>, I dared; <i>ausī erant</i>, they had dared. <i>Gaudēbat</i>, was rejoicing; <i>gāvīsus est</i>, rejoiced.",
+  "c34-ablative": "<i>Librō ūtitur</i>, uses a book; <i>vītā fruitur</i>, enjoys life; <i>officiō fungitur</i>, does a duty; <i>urbe potītur</i>, gets possession of a city; <i>cibō vēscitur</i>, eats food.",
+  "c34-voices": "The word list decides. <i>Laudō</i> has active parts, so <i>laudātur</i> is a real passive; <i>hortor, hortārī, hortātus sum</i> has none, so its English is active."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -764,7 +853,25 @@ window.CD_ROW_CHARTS = {
   "c33-conditions-1": "<i>faciō, facere, fēcī, factum</i>, make, do; <i>sum, esse, fuī</i>, be",
   "c33-conditions-2": "<i>dīcō, dīcere, dīxī, dictum</i>, say, tell; <i>errō, errāre, errāvī</i>, make a mistake",
   "c33-conditions-3": "<i>legō, legere, lēgī, lēctum</i>, read; <i>discō, discere, didicī</i>, learn",
-  "c33-if": "<i>sī</i>, if; <i>nisi</i>, if … not, unless; <i>sī quis</i>, if anyone; <i>nē quis</i>, so that no one"
+  "c33-if": "<i>sī</i>, if; <i>nisi</i>, if … not, unless; <i>sī quis</i>, if anyone; <i>nē quis</i>, so that no one",
+  "c34-present-1": "<i>hortor, hortārī, hortātus sum</i>, encourage, urge; <i>fateor, fatērī, fassus sum</i>, confess, admit",
+  "c34-present-2": "<i>sequor, sequī, secūtus sum</i>, follow; <i>mōlior, mōlīrī, mōlītus sum</i>, work at, build, plan; <i>patior, patī, passus sum</i>, suffer, endure, permit",
+  "c34-imperfect-1": "<i>hortor, hortārī, hortātus sum</i>, encourage, urge; <i>fateor, fatērī, fassus sum</i>, confess, admit",
+  "c34-imperfect-2": "<i>sequor, sequī, secūtus sum</i>, follow; <i>mōlior, mōlīrī, mōlītus sum</i>, work at, build, plan; <i>patior, patī, passus sum</i>, suffer, endure, permit",
+  "c34-future-1": "<i>hortor, hortārī, hortātus sum</i>, encourage, urge; <i>fateor, fatērī, fassus sum</i>, confess, admit",
+  "c34-future-2": "<i>sequor, sequī, secūtus sum</i>, follow; <i>mōlior, mōlīrī, mōlītus sum</i>, work at, build, plan; <i>patior, patī, passus sum</i>, suffer, endure, permit",
+  "c34-subj-1": "<i>hortor, hortārī, hortātus sum</i>, encourage, urge; <i>fateor, fatērī, fassus sum</i>, confess, admit",
+  "c34-subj-2": "<i>sequor, sequī, secūtus sum</i>, follow; <i>mōlior, mōlīrī, mōlītus sum</i>, work at, build, plan; <i>patior, patī, passus sum</i>, suffer, endure, permit",
+  "c34-impf-subj-1": "<i>hortor, hortārī, hortātus sum</i>, encourage, urge; <i>fateor, fatērī, fassus sum</i>, confess, admit",
+  "c34-impf-subj-2": "<i>sequor, sequī, secūtus sum</i>, follow; <i>mōlior, mōlīrī, mōlītus sum</i>, work at, build, plan; <i>patior, patī, passus sum</i>, suffer, endure, permit",
+  "c34-hortor-perfect": "<i>hortātus sum</i>, I encouraged; <i>hortātus eram</i>, I had encouraged; <i>hortātus erō</i>, I will have encouraged",
+  "c34-sequor-perfect-subj": "<i>sequor, sequī, secūtus sum</i>, follow",
+  "c34-participles-1": "<i>hortor, hortārī, hortātus sum</i>, encourage, urge; <i>fateor, fatērī, fassus sum</i>, confess, admit",
+  "c34-participles-2": "<i>sequor, sequī, secūtus sum</i>, follow; <i>mōlior, mōlīrī, mōlītus sum</i>, work at, build, plan; <i>patior, patī, passus sum</i>, suffer, endure, permit",
+  "c34-loquor-morior": "<i>loquor, loquī, locūtus sum</i>, say, speak, tell; <i>morior, morī, mortuus sum</i>, die",
+  "c34-semi-deponents": "<i>audeō, audēre, ausus sum</i>, dare; <i>gaudeō, gaudēre, gāvīsus sum</i>, be glad, rejoice; <i>fīdō, fīdere, fīsus sum</i>, trust",
+  "c34-ablative": "<i>ūtor</i>, use; <i>fruor</i>, enjoy; <i>fungor</i>, perform; <i>potior</i>, get possession of; <i>vēscor</i>, eat",
+  "c34-voices": "<i>laudō, laudāre, laudāvī, laudātum</i>, praise; <i>hortor, hortārī, hortātus sum</i>, encourage, urge"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -832,7 +939,25 @@ window.CD_ROW_CHARTS = {
   "c33-conditions-1": "<i>Sī id facit</i>",
   "c33-conditions-2": "<i>Sī hoc dīcit</i>",
   "c33-conditions-3": "<i>Sī hoc legis</i>",
-  "c33-if": "The kinds of “if”"
+  "c33-if": "The kinds of “if”",
+  "c34-present-1": "Present: <i>hortor</i>",
+  "c34-present-2": "Present: <i>sequor</i>",
+  "c34-imperfect-1": "Imperfect: <i>hortābar</i>",
+  "c34-imperfect-2": "Imperfect: <i>sequēbar</i>",
+  "c34-future-1": "Future: <i>hortābor</i>",
+  "c34-future-2": "Future: <i>sequar</i>",
+  "c34-subj-1": "Subjunctive: <i>horter</i>",
+  "c34-subj-2": "Subjunctive: <i>sequar</i>",
+  "c34-impf-subj-1": "Subjunctive: <i>hortārer</i>",
+  "c34-impf-subj-2": "Subjunctive: <i>sequerer</i>",
+  "c34-hortor-perfect": "Perfect: <i>hortātus sum</i>",
+  "c34-sequor-perfect-subj": "Subjunctive: <i>secūtus sim</i>",
+  "c34-participles-1": "Participles: <i>hortāns</i>",
+  "c34-participles-2": "Participles: <i>sequēns</i>",
+  "c34-loquor-morior": "<i>loquor</i> and <i>morior</i>",
+  "c34-semi-deponents": "Semi-deponents",
+  "c34-ablative": "Ablative with <i>ūtor</i>",
+  "c34-voices": "Deponent or passive?"
  },
  "charts": [
   {
@@ -23477,6 +23602,3252 @@ window.CD_ROW_CHARTS = {
    ],
    "vocOn": false,
    "note": "The book’s names, from the top: simple fact, present and past; future more vivid; future less vivid; contrary to fact, present and past; mixed."
+  },
+  {
+   "id": "c34-present-1",
+   "ch": 34,
+   "kind": "verb",
+   "title": "hortor and fateor: the present",
+   "sub": "Deponents: passive forms, active meanings. hortor, I urge",
+   "blocks": [
+    {
+     "label": "Present",
+     "cols": [
+      {
+       "w": "hortor",
+       "entry": "hortor, hortārī, hortātus sum",
+       "gloss": "encourage, urge"
+      },
+      {
+       "w": "fateor",
+       "entry": "fateor, fatērī, fassus sum",
+       "gloss": "confess, admit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "hortor",
+        "src": "pattern",
+        "s": "hort",
+        "e": "or"
+        },
+        {
+        "f": "fateor",
+        "src": "pattern",
+        "s": "fat",
+        "e": "eor"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "hortāris",
+        "src": "pattern",
+        "s": "hort",
+        "e": "āris"
+        },
+        {
+        "f": "fatēris",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "hortātur",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ātur"
+        },
+        {
+        "f": "fatētur",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ētur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "hortāmur",
+        "src": "pattern",
+        "s": "hort",
+        "e": "āmur"
+        },
+        {
+        "f": "fatēmur",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēmur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "hortāminī",
+        "src": "pattern",
+        "s": "hort",
+        "e": "āminī"
+        },
+        {
+        "f": "fatēminī",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "hortantur",
+        "src": "pattern",
+        "s": "hort",
+        "e": "antur"
+        },
+        {
+        "f": "fatentur",
+        "src": "pattern",
+        "s": "fat",
+        "e": "entur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Imperative",
+     "cols": [
+      {
+       "w": "hortor",
+       "entry": "hortor, hortārī, hortātus sum",
+       "gloss": "encourage, urge"
+      },
+      {
+       "w": "fateor",
+       "entry": "fateor, fatērī, fassus sum",
+       "gloss": "confess, admit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "imps",
+       "label": "Sg.",
+       "name": "imperative singular",
+       "cells": [
+        {
+        "f": "hortāre",
+        "src": "pattern",
+        "s": "hort",
+        "e": "āre"
+        },
+        {
+        "f": "fatēre",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēre"
+        }
+       ]
+      },
+      {
+       "k": "impp",
+       "label": "Pl.",
+       "name": "imperative plural",
+       "cells": [
+        {
+        "f": "hortāminī",
+        "src": "pattern",
+        "s": "hort",
+        "e": "āminī"
+        },
+        {
+        "f": "fatēminī",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēminī"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "hortor",
+       "entry": "hortor, hortārī, hortātus sum",
+       "gloss": "encourage, urge"
+      },
+      {
+       "w": "fateor",
+       "entry": "fateor, fatērī, fassus sum",
+       "gloss": "confess, admit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "inf",
+       "label": "Inf.",
+       "name": "present infinitive",
+       "cells": [
+        {
+        "f": "hortārī",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ārī"
+        },
+        {
+        "f": "fatērī",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ērī"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The imperative singular looks like an active infinitive: hortāre, urge! fatēre, confess! The infinitive: hortārī, to urge."
+  },
+  {
+   "id": "c34-present-2",
+   "ch": 34,
+   "kind": "verb",
+   "title": "sequor, mōlior, patior: the present",
+   "sub": "Passive forms, active meanings: sequor, I follow",
+   "blocks": [
+    {
+     "label": "Present",
+     "cols": [
+      {
+       "w": "sequor",
+       "entry": "sequor, sequī, secūtus sum",
+       "gloss": "follow"
+      },
+      {
+       "w": "mōlior",
+       "entry": "mōlior, mōlīrī, mōlītus sum",
+       "gloss": "work at, build, undertake, plan"
+      },
+      {
+       "w": "patior",
+       "entry": "patior, patī, passus sum",
+       "gloss": "suffer, endure; permit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "sequor",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "or"
+        },
+        {
+        "f": "mōlior",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "ior"
+        },
+        {
+        "f": "patior",
+        "src": "pattern",
+        "s": "pat",
+        "e": "ior"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "sequeris",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "eris"
+        },
+        {
+        "f": "mōlīris",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "īris"
+        },
+        {
+        "f": "pateris",
+        "src": "pattern",
+        "s": "pat",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "sequitur",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "itur"
+        },
+        {
+        "f": "mōlītur",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "ītur"
+        },
+        {
+        "f": "patitur",
+        "src": "pattern",
+        "s": "pat",
+        "e": "itur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "sequimur",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "imur"
+        },
+        {
+        "f": "mōlīmur",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "īmur"
+        },
+        {
+        "f": "patimur",
+        "src": "pattern",
+        "s": "pat",
+        "e": "imur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "sequiminī",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "iminī"
+        },
+        {
+        "f": "mōlīminī",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "īminī"
+        },
+        {
+        "f": "patiminī",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "sequuntur",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "untur"
+        },
+        {
+        "f": "mōliuntur",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iuntur"
+        },
+        {
+        "f": "patiuntur",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iuntur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Imperative",
+     "cols": [
+      {
+       "w": "sequor",
+       "entry": "sequor, sequī, secūtus sum",
+       "gloss": "follow"
+      },
+      {
+       "w": "mōlior",
+       "entry": "mōlior, mōlīrī, mōlītus sum",
+       "gloss": "work at, build, undertake, plan"
+      },
+      {
+       "w": "patior",
+       "entry": "patior, patī, passus sum",
+       "gloss": "suffer, endure; permit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "imps",
+       "label": "Sg.",
+       "name": "imperative singular",
+       "cells": [
+        {
+        "f": "sequere",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "ere"
+        },
+        {
+        "f": "mōlīre",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "īre"
+        },
+        {
+        "f": "patere",
+        "src": "pattern",
+        "s": "pat",
+        "e": "ere"
+        }
+       ]
+      },
+      {
+       "k": "impp",
+       "label": "Pl.",
+       "name": "imperative plural",
+       "cells": [
+        {
+        "f": "sequiminī",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "iminī"
+        },
+        {
+        "f": "mōlīminī",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "īminī"
+        },
+        {
+        "f": "patiminī",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iminī"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "sequor",
+       "entry": "sequor, sequī, secūtus sum",
+       "gloss": "follow"
+      },
+      {
+       "w": "mōlior",
+       "entry": "mōlior, mōlīrī, mōlītus sum",
+       "gloss": "work at, build, undertake, plan"
+      },
+      {
+       "w": "patior",
+       "entry": "patior, patī, passus sum",
+       "gloss": "suffer, endure; permit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "inf",
+       "label": "Inf.",
+       "name": "present infinitive",
+       "cells": [
+        {
+        "f": "sequī",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "ī"
+        },
+        {
+        "f": "mōlīrī",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "īrī"
+        },
+        {
+        "f": "patī",
+        "src": "pattern",
+        "s": "pat",
+        "e": "ī"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "sequere, follow! is the imperative; the infinitive is sequī, to follow. ūtor, fruor, fungor, potior, vēscor take the ablative."
+  },
+  {
+   "id": "c34-imperfect-1",
+   "ch": 34,
+   "kind": "verb",
+   "title": "hortor and fateor: the imperfect",
+   "sub": "The passive endings after -bā-: hortābar, I was urging",
+   "blocks": [
+    {
+     "label": "Imperfect",
+     "cols": [
+      {
+       "w": "hortor",
+       "entry": "hortor, hortārī, hortātus sum",
+       "gloss": "encourage, urge"
+      },
+      {
+       "w": "fateor",
+       "entry": "fateor, fatērī, fassus sum",
+       "gloss": "confess, admit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "hortābar",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ābar"
+        },
+        {
+        "f": "fatēbar",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēbar"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "hortābāris",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ābāris"
+        },
+        {
+        "f": "fatēbāris",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēbāris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "hortābātur",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ābātur"
+        },
+        {
+        "f": "fatēbātur",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēbātur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "hortābāmur",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ābāmur"
+        },
+        {
+        "f": "fatēbāmur",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēbāmur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "hortābāminī",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ābāminī"
+        },
+        {
+        "f": "fatēbāminī",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēbāminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "hortābantur",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ābantur"
+        },
+        {
+        "f": "fatēbantur",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēbantur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "hortābātur, he was urging; fatēbāmur, we were admitting. A deponent has no passive meaning."
+  },
+  {
+   "id": "c34-imperfect-2",
+   "ch": 34,
+   "kind": "verb",
+   "title": "sequor, mōlior, patior: the imperfect",
+   "sub": "-ēbā- and the passive endings: sequēbar, mōliēbar, patiēbar",
+   "blocks": [
+    {
+     "label": "Imperfect",
+     "cols": [
+      {
+       "w": "sequor",
+       "entry": "sequor, sequī, secūtus sum",
+       "gloss": "follow"
+      },
+      {
+       "w": "mōlior",
+       "entry": "mōlior, mōlīrī, mōlītus sum",
+       "gloss": "work at, build, undertake, plan"
+      },
+      {
+       "w": "patior",
+       "entry": "patior, patī, passus sum",
+       "gloss": "suffer, endure; permit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "sequēbar",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "ēbar"
+        },
+        {
+        "f": "mōliēbar",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iēbar"
+        },
+        {
+        "f": "patiēbar",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iēbar"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "sequēbāris",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "ēbāris"
+        },
+        {
+        "f": "mōliēbāris",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iēbāris"
+        },
+        {
+        "f": "patiēbāris",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iēbāris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "sequēbātur",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "ēbātur"
+        },
+        {
+        "f": "mōliēbātur",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iēbātur"
+        },
+        {
+        "f": "patiēbātur",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iēbātur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "sequēbāmur",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "ēbāmur"
+        },
+        {
+        "f": "mōliēbāmur",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iēbāmur"
+        },
+        {
+        "f": "patiēbāmur",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iēbāmur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "sequēbāminī",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "ēbāminī"
+        },
+        {
+        "f": "mōliēbāminī",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iēbāminī"
+        },
+        {
+        "f": "patiēbāminī",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iēbāminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "sequēbantur",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "ēbantur"
+        },
+        {
+        "f": "mōliēbantur",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iēbantur"
+        },
+        {
+        "f": "patiēbantur",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iēbantur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "sequēbātur, he was following; patiēbantur, they were suffering."
+  },
+  {
+   "id": "c34-future-1",
+   "ch": 34,
+   "kind": "verb",
+   "title": "hortor and fateor: the future",
+   "sub": "-bor, -beris, -bitur: hortābor, I shall urge",
+   "blocks": [
+    {
+     "label": "Future",
+     "cols": [
+      {
+       "w": "hortor",
+       "entry": "hortor, hortārī, hortātus sum",
+       "gloss": "encourage, urge"
+      },
+      {
+       "w": "fateor",
+       "entry": "fateor, fatērī, fassus sum",
+       "gloss": "confess, admit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "hortābor",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ābor"
+        },
+        {
+        "f": "fatēbor",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēbor"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "hortāberis",
+        "src": "pattern",
+        "s": "hort",
+        "e": "āberis"
+        },
+        {
+        "f": "fatēberis",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēberis"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "hortābitur",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ābitur"
+        },
+        {
+        "f": "fatēbitur",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēbitur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "hortābimur",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ābimur"
+        },
+        {
+        "f": "fatēbimur",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēbimur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "hortābiminī",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ābiminī"
+        },
+        {
+        "f": "fatēbiminī",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēbiminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "hortābuntur",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ābuntur"
+        },
+        {
+        "f": "fatēbuntur",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ēbuntur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Watch the second singular: hortāberis, you will urge; fatēberis, you will admit."
+  },
+  {
+   "id": "c34-future-2",
+   "ch": 34,
+   "kind": "verb",
+   "title": "sequor, mōlior, patior: the future",
+   "sub": "-ar, -ēris, -ētur: sequar, I shall follow",
+   "blocks": [
+    {
+     "label": "Future",
+     "cols": [
+      {
+       "w": "sequor",
+       "entry": "sequor, sequī, secūtus sum",
+       "gloss": "follow"
+      },
+      {
+       "w": "mōlior",
+       "entry": "mōlior, mōlīrī, mōlītus sum",
+       "gloss": "work at, build, undertake, plan"
+      },
+      {
+       "w": "patior",
+       "entry": "patior, patī, passus sum",
+       "gloss": "suffer, endure; permit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "sequar",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "ar"
+        },
+        {
+        "f": "mōliar",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iar"
+        },
+        {
+        "f": "patiar",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iar"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "sequēris",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "ēris"
+        },
+        {
+        "f": "mōliēris",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iēris"
+        },
+        {
+        "f": "patiēris",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iēris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "sequētur",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "ētur"
+        },
+        {
+        "f": "mōliētur",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iētur"
+        },
+        {
+        "f": "patiētur",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iētur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "sequēmur",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "ēmur"
+        },
+        {
+        "f": "mōliēmur",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iēmur"
+        },
+        {
+        "f": "patiēmur",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iēmur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "sequēminī",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "ēminī"
+        },
+        {
+        "f": "mōliēminī",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iēminī"
+        },
+        {
+        "f": "patiēminī",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iēminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "sequentur",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "entur"
+        },
+        {
+        "f": "mōlientur",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "ientur"
+        },
+        {
+        "f": "patientur",
+        "src": "pattern",
+        "s": "pat",
+        "e": "ientur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Future sequēris, you will follow; present sequeris, you follow: only the long ē tells them apart."
+  },
+  {
+   "id": "c34-subj-1",
+   "ch": 34,
+   "kind": "verb",
+   "title": "hortor and fateor: present subjunctive",
+   "sub": "e in the 1st, ea in the 2nd: horter, fatear",
+   "blocks": [
+    {
+     "label": "Present subjunctive",
+     "cols": [
+      {
+       "w": "hortor",
+       "entry": "hortor, hortārī, hortātus sum",
+       "gloss": "encourage, urge"
+      },
+      {
+       "w": "fateor",
+       "entry": "fateor, fatērī, fassus sum",
+       "gloss": "confess, admit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "horter",
+        "src": "pattern",
+        "s": "hort",
+        "e": "er"
+        },
+        {
+        "f": "fatear",
+        "src": "pattern",
+        "s": "fat",
+        "e": "ear"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "hortēris",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ēris"
+        },
+        {
+        "f": "fateāris",
+        "src": "pattern",
+        "s": "fat",
+        "e": "eāris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "hortētur",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ētur"
+        },
+        {
+        "f": "fateātur",
+        "src": "pattern",
+        "s": "fat",
+        "e": "eātur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "hortēmur",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ēmur"
+        },
+        {
+        "f": "fateāmur",
+        "src": "pattern",
+        "s": "fat",
+        "e": "eāmur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "hortēminī",
+        "src": "pattern",
+        "s": "hort",
+        "e": "ēminī"
+        },
+        {
+        "f": "fateāminī",
+        "src": "pattern",
+        "s": "fat",
+        "e": "eāminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "hortentur",
+        "src": "pattern",
+        "s": "hort",
+        "e": "entur"
+        },
+        {
+        "f": "fateantur",
+        "src": "pattern",
+        "s": "fat",
+        "e": "eantur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Jussive: hortēmur, let us urge. Purpose: ut fateātur, so that he may confess."
+  },
+  {
+   "id": "c34-subj-2",
+   "ch": 34,
+   "kind": "verb",
+   "title": "sequor, mōlior, patior: present subjunctive",
+   "sub": "a in the 3rd, ia in the 4th and -iō: sequar, mōliar, patiar",
+   "blocks": [
+    {
+     "label": "Present subjunctive",
+     "cols": [
+      {
+       "w": "sequor",
+       "entry": "sequor, sequī, secūtus sum",
+       "gloss": "follow"
+      },
+      {
+       "w": "mōlior",
+       "entry": "mōlior, mōlīrī, mōlītus sum",
+       "gloss": "work at, build, undertake, plan"
+      },
+      {
+       "w": "patior",
+       "entry": "patior, patī, passus sum",
+       "gloss": "suffer, endure; permit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "sequar",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "ar"
+        },
+        {
+        "f": "mōliar",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iar"
+        },
+        {
+        "f": "patiar",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iar"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "sequāris",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "āris"
+        },
+        {
+        "f": "mōliāris",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iāris"
+        },
+        {
+        "f": "patiāris",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iāris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "sequātur",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "ātur"
+        },
+        {
+        "f": "mōliātur",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iātur"
+        },
+        {
+        "f": "patiātur",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iātur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "sequāmur",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "āmur"
+        },
+        {
+        "f": "mōliāmur",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iāmur"
+        },
+        {
+        "f": "patiāmur",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iāmur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "sequāminī",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "āminī"
+        },
+        {
+        "f": "mōliāminī",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iāminī"
+        },
+        {
+        "f": "patiāminī",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iāminī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "sequantur",
+        "src": "pattern",
+        "s": "sequ",
+        "e": "antur"
+        },
+        {
+        "f": "mōliantur",
+        "src": "pattern",
+        "s": "mōl",
+        "e": "iantur"
+        },
+        {
+        "f": "patiantur",
+        "src": "pattern",
+        "s": "pat",
+        "e": "iantur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "sequar is both present subjunctive and future. Purpose: veniunt ut sequantur, they come (in order) to follow."
+  },
+  {
+   "id": "c34-impf-subj-1",
+   "ch": 34,
+   "kind": "verb",
+   "title": "hortor and fateor: imperfect subjunctive",
+   "sub": "On hortāre-, fatēre- (the active infinitive's shape) + the passive endings",
+   "blocks": [
+    {
+     "label": "Imperfect subjunctive",
+     "cols": [
+      {
+       "w": "hortor",
+       "entry": "hortor, hortārī, hortātus sum",
+       "gloss": "encourage, urge"
+      },
+      {
+       "w": "fateor",
+       "entry": "fateor, fatērī, fassus sum",
+       "gloss": "confess, admit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "hortārer",
+        "src": "pattern",
+        "s": "hortāre",
+        "e": "r"
+        },
+        {
+        "f": "fatērer",
+        "src": "pattern",
+        "s": "fatēre",
+        "e": "r"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "hortārēris",
+        "src": "pattern",
+        "s": "hortārē",
+        "e": "ris"
+        },
+        {
+        "f": "fatērēris",
+        "src": "pattern",
+        "s": "fatērē",
+        "e": "ris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "hortārētur",
+        "src": "pattern",
+        "s": "hortārē",
+        "e": "tur"
+        },
+        {
+        "f": "fatērētur",
+        "src": "pattern",
+        "s": "fatērē",
+        "e": "tur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "hortārēmur",
+        "src": "pattern",
+        "s": "hortārē",
+        "e": "mur"
+        },
+        {
+        "f": "fatērēmur",
+        "src": "pattern",
+        "s": "fatērē",
+        "e": "mur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "hortārēminī",
+        "src": "pattern",
+        "s": "hortārē",
+        "e": "minī"
+        },
+        {
+        "f": "fatērēminī",
+        "src": "pattern",
+        "s": "fatērē",
+        "e": "minī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "hortārentur",
+        "src": "pattern",
+        "s": "hortāre",
+        "e": "ntur"
+        },
+        {
+        "f": "fatērentur",
+        "src": "pattern",
+        "s": "fatēre",
+        "e": "ntur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "ut hortārētur, so that he might urge; nē fatērēmur, so that we might not confess."
+  },
+  {
+   "id": "c34-impf-subj-2",
+   "ch": 34,
+   "kind": "verb",
+   "title": "sequor, mōlior, patior: imperfect subjunctive",
+   "sub": "On sequere-, mōlīre-, patere- + the passive endings",
+   "blocks": [
+    {
+     "label": "Imperfect subjunctive",
+     "cols": [
+      {
+       "w": "sequor",
+       "entry": "sequor, sequī, secūtus sum",
+       "gloss": "follow"
+      },
+      {
+       "w": "mōlior",
+       "entry": "mōlior, mōlīrī, mōlītus sum",
+       "gloss": "work at, build, undertake, plan"
+      },
+      {
+       "w": "patior",
+       "entry": "patior, patī, passus sum",
+       "gloss": "suffer, endure; permit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "sequerer",
+        "src": "pattern",
+        "s": "sequere",
+        "e": "r"
+        },
+        {
+        "f": "mōlīrer",
+        "src": "pattern",
+        "s": "mōlīre",
+        "e": "r"
+        },
+        {
+        "f": "paterer",
+        "src": "pattern",
+        "s": "patere",
+        "e": "r"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "sequerēris",
+        "src": "pattern",
+        "s": "sequerē",
+        "e": "ris"
+        },
+        {
+        "f": "mōlīrēris",
+        "src": "pattern",
+        "s": "mōlīrē",
+        "e": "ris"
+        },
+        {
+        "f": "paterēris",
+        "src": "pattern",
+        "s": "paterē",
+        "e": "ris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "sequerētur",
+        "src": "pattern",
+        "s": "sequerē",
+        "e": "tur"
+        },
+        {
+        "f": "mōlīrētur",
+        "src": "pattern",
+        "s": "mōlīrē",
+        "e": "tur"
+        },
+        {
+        "f": "paterētur",
+        "src": "pattern",
+        "s": "paterē",
+        "e": "tur"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "sequerēmur",
+        "src": "pattern",
+        "s": "sequerē",
+        "e": "mur"
+        },
+        {
+        "f": "mōlīrēmur",
+        "src": "pattern",
+        "s": "mōlīrē",
+        "e": "mur"
+        },
+        {
+        "f": "paterēmur",
+        "src": "pattern",
+        "s": "paterē",
+        "e": "mur"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "sequerēminī",
+        "src": "pattern",
+        "s": "sequerē",
+        "e": "minī"
+        },
+        {
+        "f": "mōlīrēminī",
+        "src": "pattern",
+        "s": "mōlīrē",
+        "e": "minī"
+        },
+        {
+        "f": "paterēminī",
+        "src": "pattern",
+        "s": "paterē",
+        "e": "minī"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "sequerentur",
+        "src": "pattern",
+        "s": "sequere",
+        "e": "ntur"
+        },
+        {
+        "f": "mōlīrentur",
+        "src": "pattern",
+        "s": "mōlīre",
+        "e": "ntur"
+        },
+        {
+        "f": "paterentur",
+        "src": "pattern",
+        "s": "patere",
+        "e": "ntur"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Result: tam celeriter fūgērunt ut nēmō eōs sequerētur, they fled so fast that no one followed them."
+  },
+  {
+   "id": "c34-hortor-perfect",
+   "ch": 34,
+   "kind": "verb",
+   "title": "hortātus sum: the perfect system",
+   "sub": "hortor's participle hortātus, -a, -um with sum, eram, erō",
+   "blocks": [
+    {
+     "label": "Perfect system",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "hortātus sum",
+       "gloss": "encouraged"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "hortātus eram",
+       "gloss": "had encouraged"
+      },
+      {
+       "w": "future perfect",
+       "entry": "hortātus erō",
+       "gloss": "will have encouraged"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "hortātus sum",
+        "src": "pattern",
+        "s": "hortātus ",
+        "e": "sum"
+        },
+        {
+        "f": "hortātus eram",
+        "src": "pattern",
+        "s": "hortātus ",
+        "e": "eram"
+        },
+        {
+        "f": "hortātus erō",
+        "src": "pattern",
+        "s": "hortātus ",
+        "e": "erō"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "hortātus es",
+        "src": "pattern",
+        "s": "hortātus ",
+        "e": "es"
+        },
+        {
+        "f": "hortātus erās",
+        "src": "pattern",
+        "s": "hortātus ",
+        "e": "erās"
+        },
+        {
+        "f": "hortātus eris",
+        "src": "pattern",
+        "s": "hortātus ",
+        "e": "eris"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "hortātus est",
+        "src": "pattern",
+        "s": "hortātus ",
+        "e": "est"
+        },
+        {
+        "f": "hortātus erat",
+        "src": "pattern",
+        "s": "hortātus ",
+        "e": "erat"
+        },
+        {
+        "f": "hortātus erit",
+        "src": "pattern",
+        "s": "hortātus ",
+        "e": "erit"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "hortātī sumus",
+        "src": "pattern",
+        "s": "hortātī ",
+        "e": "sumus"
+        },
+        {
+        "f": "hortātī erāmus",
+        "src": "pattern",
+        "s": "hortātī ",
+        "e": "erāmus"
+        },
+        {
+        "f": "hortātī erimus",
+        "src": "pattern",
+        "s": "hortātī ",
+        "e": "erimus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "hortātī estis",
+        "src": "pattern",
+        "s": "hortātī ",
+        "e": "estis"
+        },
+        {
+        "f": "hortātī erātis",
+        "src": "pattern",
+        "s": "hortātī ",
+        "e": "erātis"
+        },
+        {
+        "f": "hortātī eritis",
+        "src": "pattern",
+        "s": "hortātī ",
+        "e": "eritis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "hortātī sunt",
+        "src": "pattern",
+        "s": "hortātī ",
+        "e": "sunt"
+        },
+        {
+        "f": "hortātī erant",
+        "src": "pattern",
+        "s": "hortātī ",
+        "e": "erant"
+        },
+        {
+        "f": "hortātī erunt",
+        "src": "pattern",
+        "s": "hortātī ",
+        "e": "erunt"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Passive in form, active in meaning: hortātus sum, I urged (not I was urged). hortāta sum (a woman); plural hortātī, -ae, -a sumus."
+  },
+  {
+   "id": "c34-sequor-perfect-subj",
+   "ch": 34,
+   "kind": "verb",
+   "title": "secūtus sim: perfect and pluperfect subjunctive",
+   "sub": "sequor's participle secūtus, -a, -um with sim and with essem",
+   "blocks": [
+    {
+     "label": "Subjunctive",
+     "cols": [
+      {
+       "w": "perfect",
+       "entry": "secūtus sim",
+       "gloss": "have followed"
+      },
+      {
+       "w": "pluperfect",
+       "entry": "secūtus essem",
+       "gloss": "had followed"
+      }
+     ],
+     "rows": [
+      {
+       "k": "1s",
+       "label": "1st sg.",
+       "name": "first person singular",
+       "cells": [
+        {
+        "f": "secūtus sim",
+        "src": "pattern",
+        "s": "secūtus ",
+        "e": "sim"
+        },
+        {
+        "f": "secūtus essem",
+        "src": "pattern",
+        "s": "secūtus ",
+        "e": "essem"
+        }
+       ]
+      },
+      {
+       "k": "2s",
+       "label": "2nd sg.",
+       "name": "second person singular",
+       "cells": [
+        {
+        "f": "secūtus sīs",
+        "src": "pattern",
+        "s": "secūtus ",
+        "e": "sīs"
+        },
+        {
+        "f": "secūtus essēs",
+        "src": "pattern",
+        "s": "secūtus ",
+        "e": "essēs"
+        }
+       ]
+      },
+      {
+       "k": "3s",
+       "label": "3rd sg.",
+       "name": "third person singular",
+       "cells": [
+        {
+        "f": "secūtus sit",
+        "src": "pattern",
+        "s": "secūtus ",
+        "e": "sit"
+        },
+        {
+        "f": "secūtus esset",
+        "src": "pattern",
+        "s": "secūtus ",
+        "e": "esset"
+        }
+       ]
+      },
+      {
+       "k": "1p",
+       "label": "1st pl.",
+       "name": "first person plural",
+       "cells": [
+        {
+        "f": "secūtī sīmus",
+        "src": "pattern",
+        "s": "secūtī ",
+        "e": "sīmus"
+        },
+        {
+        "f": "secūtī essēmus",
+        "src": "pattern",
+        "s": "secūtī ",
+        "e": "essēmus"
+        }
+       ]
+      },
+      {
+       "k": "2p",
+       "label": "2nd pl.",
+       "name": "second person plural",
+       "cells": [
+        {
+        "f": "secūtī sītis",
+        "src": "pattern",
+        "s": "secūtī ",
+        "e": "sītis"
+        },
+        {
+        "f": "secūtī essētis",
+        "src": "pattern",
+        "s": "secūtī ",
+        "e": "essētis"
+        }
+       ]
+      },
+      {
+       "k": "3p",
+       "label": "3rd pl.",
+       "name": "third person plural",
+       "cells": [
+        {
+        "f": "secūtī sint",
+        "src": "pattern",
+        "s": "secūtī ",
+        "e": "sint"
+        },
+        {
+        "f": "secūtī essent",
+        "src": "pattern",
+        "s": "secūtī ",
+        "e": "essent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "Indirect question: rogat quem secūtus sīs, he asks whom you followed; rogāvit quem secūtus essēs, he asked whom you had followed."
+  },
+  {
+   "id": "c34-participles-1",
+   "ch": 34,
+   "kind": "verb",
+   "title": "hortor and fateor: participles and infinitives",
+   "sub": "All active in meaning, except the gerundive",
+   "note": "hortāns, urging; hortātus, having urged; hortātūrus, about to urge; hortandus, to be urged. hortārī, hortātus esse, hortātūrus esse.",
+   "blocks": [
+    {
+     "label": "Participle",
+     "cols": [
+      {
+       "w": "hortor",
+       "entry": "hortor, hortārī, hortātus sum",
+       "gloss": "encourage, urge"
+      },
+      {
+       "w": "fateor",
+       "entry": "fateor, fatērī, fassus sum",
+       "gloss": "confess, admit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ppa",
+       "label": "Present",
+       "name": "present participle",
+       "cells": [
+        {
+        "f": "hortāns",
+        "src": "pattern",
+        "s": "",
+        "e": "hortāns"
+        },
+        {
+        "f": "fatēns",
+        "src": "pattern",
+        "s": "",
+        "e": "fatēns"
+        }
+       ]
+      },
+      {
+       "k": "ppp",
+       "label": "Perfect",
+       "name": "perfect participle",
+       "cells": [
+        {
+        "f": "hortātus",
+        "src": "pattern",
+        "s": "",
+        "e": "hortātus"
+        },
+        {
+        "f": "fassus",
+        "src": "pattern",
+        "s": "",
+        "e": "fassus"
+        }
+       ]
+      },
+      {
+       "k": "fap",
+       "label": "Future",
+       "name": "future participle",
+       "cells": [
+        {
+        "f": "hortātūrus",
+        "src": "pattern",
+        "s": "",
+        "e": "hortātūrus"
+        },
+        {
+        "f": "fassūrus",
+        "src": "pattern",
+        "s": "",
+        "e": "fassūrus"
+        }
+       ]
+      },
+      {
+       "k": "ger",
+       "label": "Gerundive",
+       "name": "gerundive (future passive participle)",
+       "cells": [
+        {
+        "f": "hortandus",
+        "src": "pattern",
+        "s": "",
+        "e": "hortandus"
+        },
+        {
+        "f": "fatendus",
+        "src": "pattern",
+        "s": "",
+        "e": "fatendus"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "hortor",
+       "entry": "hortor, hortārī, hortātus sum",
+       "gloss": "encourage, urge"
+      },
+      {
+       "w": "fateor",
+       "entry": "fateor, fatērī, fassus sum",
+       "gloss": "confess, admit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ipr",
+       "label": "Present",
+       "name": "present infinitive",
+       "cells": [
+        {
+        "f": "hortārī",
+        "src": "pattern",
+        "s": "",
+        "e": "hortārī"
+        },
+        {
+        "f": "fatērī",
+        "src": "pattern",
+        "s": "",
+        "e": "fatērī"
+        }
+       ]
+      },
+      {
+       "k": "ipf",
+       "label": "Perfect",
+       "name": "perfect infinitive",
+       "cells": [
+        {
+        "f": "hortātus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "hortātus esse"
+        },
+        {
+        "f": "fassus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "fassus esse"
+        }
+       ]
+      },
+      {
+       "k": "ifu",
+       "label": "Future",
+       "name": "future infinitive",
+       "cells": [
+        {
+        "f": "hortātūrus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "hortātūrus esse"
+        },
+        {
+        "f": "fassūrus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "fassūrus esse"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c34-participles-2",
+   "ch": 34,
+   "kind": "verb",
+   "title": "sequor, mōlior, patior: participles and infinitives",
+   "sub": "All active in meaning, except the gerundive",
+   "note": "secūtus, having followed: a deponent's perfect participle is active. sequī, to follow; secūtus esse, to have followed.",
+   "blocks": [
+    {
+     "label": "Participle",
+     "cols": [
+      {
+       "w": "sequor",
+       "entry": "sequor, sequī, secūtus sum",
+       "gloss": "follow"
+      },
+      {
+       "w": "mōlior",
+       "entry": "mōlior, mōlīrī, mōlītus sum",
+       "gloss": "work at, build, undertake, plan"
+      },
+      {
+       "w": "patior",
+       "entry": "patior, patī, passus sum",
+       "gloss": "suffer, endure; permit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ppa",
+       "label": "Present",
+       "name": "present participle",
+       "cells": [
+        {
+        "f": "sequēns",
+        "src": "pattern",
+        "s": "",
+        "e": "sequēns"
+        },
+        {
+        "f": "mōliēns",
+        "src": "pattern",
+        "s": "",
+        "e": "mōliēns"
+        },
+        {
+        "f": "patiēns",
+        "src": "pattern",
+        "s": "",
+        "e": "patiēns"
+        }
+       ]
+      },
+      {
+       "k": "ppp",
+       "label": "Perfect",
+       "name": "perfect participle",
+       "cells": [
+        {
+        "f": "secūtus",
+        "src": "pattern",
+        "s": "",
+        "e": "secūtus"
+        },
+        {
+        "f": "mōlītus",
+        "src": "pattern",
+        "s": "",
+        "e": "mōlītus"
+        },
+        {
+        "f": "passus",
+        "src": "pattern",
+        "s": "",
+        "e": "passus"
+        }
+       ]
+      },
+      {
+       "k": "fap",
+       "label": "Future",
+       "name": "future participle",
+       "cells": [
+        {
+        "f": "secūtūrus",
+        "src": "pattern",
+        "s": "",
+        "e": "secūtūrus"
+        },
+        {
+        "f": "mōlītūrus",
+        "src": "pattern",
+        "s": "",
+        "e": "mōlītūrus"
+        },
+        {
+        "f": "passūrus",
+        "src": "pattern",
+        "s": "",
+        "e": "passūrus"
+        }
+       ]
+      },
+      {
+       "k": "ger",
+       "label": "Gerundive",
+       "name": "gerundive (future passive participle)",
+       "cells": [
+        {
+        "f": "sequendus",
+        "src": "pattern",
+        "s": "",
+        "e": "sequendus"
+        },
+        {
+        "f": "mōliendus",
+        "src": "pattern",
+        "s": "",
+        "e": "mōliendus"
+        },
+        {
+        "f": "patiendus",
+        "src": "pattern",
+        "s": "",
+        "e": "patiendus"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "sequor",
+       "entry": "sequor, sequī, secūtus sum",
+       "gloss": "follow"
+      },
+      {
+       "w": "mōlior",
+       "entry": "mōlior, mōlīrī, mōlītus sum",
+       "gloss": "work at, build, undertake, plan"
+      },
+      {
+       "w": "patior",
+       "entry": "patior, patī, passus sum",
+       "gloss": "suffer, endure; permit"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ipr",
+       "label": "Present",
+       "name": "present infinitive",
+       "cells": [
+        {
+        "f": "sequī",
+        "src": "pattern",
+        "s": "",
+        "e": "sequī"
+        },
+        {
+        "f": "mōlīrī",
+        "src": "pattern",
+        "s": "",
+        "e": "mōlīrī"
+        },
+        {
+        "f": "patī",
+        "src": "pattern",
+        "s": "",
+        "e": "patī"
+        }
+       ]
+      },
+      {
+       "k": "ipf",
+       "label": "Perfect",
+       "name": "perfect infinitive",
+       "cells": [
+        {
+        "f": "secūtus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "secūtus esse"
+        },
+        {
+        "f": "mōlītus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "mōlītus esse"
+        },
+        {
+        "f": "passus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "passus esse"
+        }
+       ]
+      },
+      {
+       "k": "ifu",
+       "label": "Future",
+       "name": "future infinitive",
+       "cells": [
+        {
+        "f": "secūtūrus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "secūtūrus esse"
+        },
+        {
+        "f": "mōlītūrus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "mōlītūrus esse"
+        },
+        {
+        "f": "passūrus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "passūrus esse"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c34-loquor-morior",
+   "ch": 34,
+   "kind": "verb",
+   "title": "loquor and morior: participles and infinitives",
+   "sub": "locūtus, having spoken; mortuus, dead; moritūrus, about to die",
+   "note": "morior's future participle is moritūrus (not mortūrus): avē, Imperātor, moritūrī tē salūtant. loquī, to speak; locūtus esse, to have spoken.",
+   "blocks": [
+    {
+     "label": "Participle",
+     "cols": [
+      {
+       "w": "loquor",
+       "entry": "loquor, loquī, locūtus sum",
+       "gloss": "say, speak, tell"
+      },
+      {
+       "w": "morior",
+       "entry": "morior, morī, mortuus sum",
+       "gloss": "die"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ppa",
+       "label": "Present",
+       "name": "present participle",
+       "cells": [
+        {
+        "f": "loquēns",
+        "src": "pattern",
+        "s": "",
+        "e": "loquēns"
+        },
+        {
+        "f": "moriēns",
+        "src": "pattern",
+        "s": "",
+        "e": "moriēns"
+        }
+       ]
+      },
+      {
+       "k": "ppp",
+       "label": "Perfect",
+       "name": "perfect participle",
+       "cells": [
+        {
+        "f": "locūtus",
+        "src": "pattern",
+        "s": "",
+        "e": "locūtus"
+        },
+        {
+        "f": "mortuus",
+        "src": "pattern",
+        "s": "",
+        "e": "mortuus"
+        }
+       ]
+      },
+      {
+       "k": "fap",
+       "label": "Future",
+       "name": "future participle",
+       "cells": [
+        {
+        "f": "locūtūrus",
+        "src": "pattern",
+        "s": "",
+        "e": "locūtūrus"
+        },
+        {
+        "f": "moritūrus",
+        "src": "pattern",
+        "s": "",
+        "e": "moritūrus"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "loquor",
+       "entry": "loquor, loquī, locūtus sum",
+       "gloss": "say, speak, tell"
+      },
+      {
+       "w": "morior",
+       "entry": "morior, morī, mortuus sum",
+       "gloss": "die"
+      }
+     ],
+     "rows": [
+      {
+       "k": "ipr",
+       "label": "Present",
+       "name": "present infinitive",
+       "cells": [
+        {
+        "f": "loquī",
+        "src": "pattern",
+        "s": "",
+        "e": "loquī"
+        },
+        {
+        "f": "morī",
+        "src": "pattern",
+        "s": "",
+        "e": "morī"
+        }
+       ]
+      },
+      {
+       "k": "ipf",
+       "label": "Perfect",
+       "name": "perfect infinitive",
+       "cells": [
+        {
+        "f": "locūtus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "locūtus esse"
+        },
+        {
+        "f": "mortuus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "mortuus esse"
+        }
+       ]
+      },
+      {
+       "k": "ifu",
+       "label": "Future",
+       "name": "future infinitive",
+       "cells": [
+        {
+        "f": "locūtūrus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "locūtūrus esse"
+        },
+        {
+        "f": "moritūrus esse",
+        "src": "pattern",
+        "s": "",
+        "e": "moritūrus esse"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c34-semi-deponents",
+   "ch": 34,
+   "kind": "verb",
+   "title": "audeō, gaudeō, fīdō: semi-deponents",
+   "sub": "Active forms in the present system, passive forms in the perfect system",
+   "blocks": [
+    {
+     "label": "First person singular",
+     "cols": [
+      {
+       "w": "audeō",
+       "entry": "audeō, audēre, ausus sum",
+       "gloss": "dare"
+      },
+      {
+       "w": "gaudeō",
+       "entry": "gaudeō, gaudēre, gāvīsus sum",
+       "gloss": "be glad, rejoice"
+      },
+      {
+       "w": "fīdō",
+       "entry": "fīdō, fīdere, fīsus sum",
+       "gloss": "trust"
+      }
+     ],
+     "rows": [
+      {
+       "k": "pr",
+       "label": "Present",
+       "name": "present, first person singular",
+       "cells": [
+        {
+        "f": "audeō",
+        "src": "pattern",
+        "s": "aud",
+        "e": "eō"
+        },
+        {
+        "f": "gaudeō",
+        "src": "pattern",
+        "s": "gaud",
+        "e": "eō"
+        },
+        {
+        "f": "fīdō",
+        "src": "pattern",
+        "s": "fīd",
+        "e": "ō"
+        }
+       ]
+      },
+      {
+       "k": "im",
+       "label": "Imperfect",
+       "name": "imperfect, first person singular",
+       "cells": [
+        {
+        "f": "audēbam",
+        "src": "pattern",
+        "s": "aud",
+        "e": "ēbam"
+        },
+        {
+        "f": "gaudēbam",
+        "src": "pattern",
+        "s": "gaud",
+        "e": "ēbam"
+        },
+        {
+        "f": "fīdēbam",
+        "src": "pattern",
+        "s": "fīd",
+        "e": "ēbam"
+        }
+       ]
+      },
+      {
+       "k": "fu",
+       "label": "Future",
+       "name": "future, first person singular",
+       "cells": [
+        {
+        "f": "audēbō",
+        "src": "pattern",
+        "s": "aud",
+        "e": "ēbō"
+        },
+        {
+        "f": "gaudēbō",
+        "src": "pattern",
+        "s": "gaud",
+        "e": "ēbō"
+        },
+        {
+        "f": "fīdam",
+        "src": "pattern",
+        "s": "fīd",
+        "e": "am"
+        }
+       ]
+      },
+      {
+       "k": "pf",
+       "label": "Perfect",
+       "name": "perfect, first person singular",
+       "cells": [
+        {
+        "f": "ausus sum",
+        "src": "pattern",
+        "s": "ausus ",
+        "e": "sum"
+        },
+        {
+        "f": "gāvīsus sum",
+        "src": "pattern",
+        "s": "gāvīsus ",
+        "e": "sum"
+        },
+        {
+        "f": "fīsus sum",
+        "src": "pattern",
+        "s": "fīsus ",
+        "e": "sum"
+        }
+       ]
+      },
+      {
+       "k": "pl",
+       "label": "Pluperfect",
+       "name": "pluperfect, first person singular",
+       "cells": [
+        {
+        "f": "ausus eram",
+        "src": "pattern",
+        "s": "ausus ",
+        "e": "eram"
+        },
+        {
+        "f": "gāvīsus eram",
+        "src": "pattern",
+        "s": "gāvīsus ",
+        "e": "eram"
+        },
+        {
+        "f": "fīsus eram",
+        "src": "pattern",
+        "s": "fīsus ",
+        "e": "eram"
+        }
+       ]
+      },
+      {
+       "k": "fpf",
+       "label": "Fut. perf.",
+       "name": "future perfect, first person singular",
+       "cells": [
+        {
+        "f": "ausus erō",
+        "src": "pattern",
+        "s": "ausus ",
+        "e": "erō"
+        },
+        {
+        "f": "gāvīsus erō",
+        "src": "pattern",
+        "s": "gāvīsus ",
+        "e": "erō"
+        },
+        {
+        "f": "fīsus erō",
+        "src": "pattern",
+        "s": "fīsus ",
+        "e": "erō"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "audeō, I dare; ausus sum, I dared. gaudeō, I rejoice; gāvīsus sum, I rejoiced. fīdō, I trust; fīsus sum, I trusted (+ dative)."
+  },
+  {
+   "id": "c34-ablative",
+   "ch": 34,
+   "kind": "noun",
+   "title": "ūtor, fruor, fungor, potior, vēscor: the ablative",
+   "sub": "These five deponents take the ablative; most verbs, like habet, the accusative",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "ūtor",
+       "entry": "ūtor, liber",
+       "gloss": "use"
+      },
+      {
+       "w": "fruor",
+       "entry": "fruor, vīta",
+       "gloss": "enjoy"
+      },
+      {
+       "w": "fungor",
+       "entry": "fungor, officium",
+       "gloss": "perform"
+      }
+     ],
+     "rows": [
+      {
+       "k": "acc",
+       "label": "Acc.",
+       "name": "accusative, after habet",
+       "cells": [
+        {
+        "f": "librum",
+        "src": "pattern",
+        "s": "libr",
+        "e": "um"
+        },
+        {
+        "f": "vītam",
+        "src": "pattern",
+        "s": "vīt",
+        "e": "am"
+        },
+        {
+        "f": "officium",
+        "src": "pattern",
+        "s": "offici",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "abl",
+       "label": "Abl.",
+       "name": "ablative, after the verb",
+       "cells": [
+        {
+        "f": "librō",
+        "src": "pattern",
+        "s": "libr",
+        "e": "ō"
+        },
+        {
+        "f": "vītā",
+        "src": "pattern",
+        "s": "vīt",
+        "e": "ā"
+        },
+        {
+        "f": "officiō",
+        "src": "pattern",
+        "s": "offici",
+        "e": "ō"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "potior",
+       "entry": "potior, urbs",
+       "gloss": "possess"
+      },
+      {
+       "w": "vēscor",
+       "entry": "vēscor, cibus",
+       "gloss": "eat"
+      }
+     ],
+     "rows": [
+      {
+       "k": "acc",
+       "label": "Acc.",
+       "name": "accusative, after habet",
+       "cells": [
+        {
+        "f": "urbem",
+        "src": "pattern",
+        "s": "urb",
+        "e": "em"
+        },
+        {
+        "f": "cibum",
+        "src": "pattern",
+        "s": "cib",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "abl",
+       "label": "Abl.",
+       "name": "ablative, after the verb",
+       "cells": [
+        {
+        "f": "urbe",
+        "src": "pattern",
+        "s": "urb",
+        "e": "e"
+        },
+        {
+        "f": "cibō",
+        "src": "pattern",
+        "s": "cib",
+        "e": "ō"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "ūtitur arte, he uses skill (but habet artem); fruitur pāce, he enjoys peace; fungitur mūnere, he performs a duty; potītur imperiō, he gains power; vēscitur pāne, he eats bread."
+  },
+  {
+   "id": "c34-voices",
+   "ch": 34,
+   "kind": "noun",
+   "title": "Deponent or real passive?",
+   "sub": "Hortātur ends like laudātur, but its English is active, like that of laudat",
+   "blocks": [
+    {
+     "label": "Present",
+     "cols": [
+      {
+       "w": "Form",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "praises",
+       "label": "Active: “praises”",
+       "name": "active: praises",
+       "cells": [
+        {
+        "f": "laudat",
+        "src": "own",
+        "s": "laud",
+        "e": "at"
+        }
+       ]
+      },
+      {
+       "k": "ispraised",
+       "label": "Passive: “is praised”",
+       "name": "real passive: is praised",
+       "cells": [
+        {
+        "f": "laudātur",
+        "src": "own",
+        "s": "laud",
+        "e": "ātur"
+        }
+       ]
+      },
+      {
+       "k": "encourages",
+       "label": "Deponent: “encourages”",
+       "name": "deponent, passive in form, active in meaning: encourages",
+       "cells": [
+        {
+        "f": "hortātur",
+        "src": "own",
+        "s": "hort",
+        "e": "ātur"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Perfect",
+     "cols": [
+      {
+       "w": "Form",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "praised",
+       "label": "Active: “praised”",
+       "name": "active: praised",
+       "cells": [
+        {
+        "f": "laudāvit",
+        "src": "own",
+        "s": "laudāv",
+        "e": "it"
+        }
+       ]
+      },
+      {
+       "k": "waspraised",
+       "label": "Passive: “was praised”",
+       "name": "real passive: was praised",
+       "cells": [
+        {
+        "f": "laudātus est",
+        "src": "own",
+        "s": "laudātus ",
+        "e": "est"
+        }
+       ]
+      },
+      {
+       "k": "encouraged",
+       "label": "Deponent: “encouraged”",
+       "name": "deponent, passive in form, active in meaning: encouraged",
+       "cells": [
+        {
+        "f": "hortātus est",
+        "src": "own",
+        "s": "hortātus ",
+        "e": "est"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Infinitive",
+     "cols": [
+      {
+       "w": "Form",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "topraise",
+       "label": "Active: “to praise”",
+       "name": "active: to praise",
+       "cells": [
+        {
+        "f": "laudāre",
+        "src": "own",
+        "s": "laud",
+        "e": "āre"
+        }
+       ]
+      },
+      {
+       "k": "tobepraised",
+       "label": "Passive: “to be praised”",
+       "name": "real passive: to be praised",
+       "cells": [
+        {
+        "f": "laudārī",
+        "src": "own",
+        "s": "laud",
+        "e": "ārī"
+        }
+       ]
+      },
+      {
+       "k": "toencourage",
+       "label": "Deponent: “to encourage”",
+       "name": "deponent, passive in form, active in meaning: to encourage",
+       "cells": [
+        {
+        "f": "hortārī",
+        "src": "own",
+        "s": "hort",
+        "e": "ārī"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Form and meaning agree",
+     "cols": [
+      {
+       "w": "Form",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "encouraging",
+       "label": "Active: “encouraging”",
+       "name": "active in form and in meaning: encouraging",
+       "cells": [
+        {
+        "f": "hortāns",
+        "src": "own",
+        "s": "hort",
+        "e": "āns"
+        }
+       ]
+      },
+      {
+       "k": "aboutto",
+       "label": "Active: “about to encourage”",
+       "name": "active in form and in meaning: about to encourage",
+       "cells": [
+        {
+        "f": "hortātūrus",
+        "src": "own",
+        "s": "hortāt",
+        "e": "ūrus"
+        }
+       ]
+      },
+      {
+       "k": "tobe",
+       "label": "Passive: “to be encouraged”",
+       "name": "passive in form and in meaning: to be encouraged",
+       "cells": [
+        {
+        "f": "hortandus",
+        "src": "own",
+        "s": "hort",
+        "e": "andus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "The word list decides. Laudō has active parts, so laudātur is a real passive; hortor, hortārī, hortātus sum has none, so its English is active."
   }
  ]
 };

@@ -1371,6 +1371,16 @@ i { font-family: var(--f-serif); font-style: italic; font-size: 1.08em; }
 .rc-ch { min-width: 44px; height: 44px; padding: 0 10px; border: 2px solid var(--parch-edge); border-radius: 22px; background: var(--parch-2); color: var(--ink); font: 800 16px/1 var(--f-ui); cursor: pointer; }
 .rc-ch[aria-pressed="true"] { border-color: var(--red-dk); background: var(--red); color: #fff; }
 .rc-tabs.by-ch { margin: 0 0 12px; padding: 8px; border-radius: 14px; background: var(--parch-2); }
+/* (2.37) the index of a chapter with many charts: one button, and under it, when it is open, the charts as equal cards */
+.rc-tabs.idx { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); }
+.rc-tabs.idx .dc-tab { min-height: 54px; }
+.rc-tabs.idx .rc-k { display: block; font: 800 12.5px/1.3 var(--f-ui); color: var(--ink-2); }
+.rc-tabs.idx .rc-co { display: none; }
+.rc-tabs.idx [aria-pressed="true"] .rc-k { color: var(--cream-2); }
+.rc-idx { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 4px 8px 4px 14px; border: 2px solid var(--ink-2); border-radius: 12px; background: #fff; color: var(--ink); font: 800 15px/1.2 var(--f-ui); cursor: pointer; }
+.rc-idx-c { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--parch-2); }
+.rc-idx-c svg { width: 13px; height: 13px; fill: none; stroke: var(--ink-2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); }
+.rc-idx[aria-expanded="true"] .rc-idx-c svg { transform: rotate(-90deg); }
 /* closer on a small phone: five chapters (a 6th grader of chapter 8) keep to one row at 360 px, nine (a 7th grader of
    chapter 17) to two rows at 320 px */
 @media (max-width: 379.98px) {
