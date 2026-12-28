@@ -1,5 +1,5 @@
 /*!
- * Case Detective: its own copy of one hundred and forty-eight charts of the game Row the Endings, and eleven charts of
+ * Case Detective: its own copy of one hundred and fifty-two charts of the game Row the Endings, and twelve charts of
  * its own
  * (window.CD_ROW_CHARTS).
  *
@@ -98,11 +98,14 @@
  * of subjunctives, its orders and infinitives, its participles with the gerundive, three compounds of eō, the cases of
  * place (Rōma, domus, rūs) and the cases of time (hōra, nox, annus). And after them the game's own chart c37-licet:
  * licet with six datives beside soleō with its six endings.
+ * (2.41) One hundred and fifty-two: chapter 38's four, the supine of the five model verbs and of dīcō, faciō and
+ * videō, crēdō in a clause of characteristic beside a plain fact, and the dative of reference. And after them the
+ * game's own chart c38-datives: one word, mihi, in the six jobs of the dative.
  *
  * own (2.25): the ids of the charts that are the game's own, not Row the Endings' (c22-ablatives; (2.27)
  *   c24-absolute; (2.28) c25-statement; (2.29) c26-quam; (2.34) c31-cum; (2.35) c32-dummodo;
  *   (2.36) c33-if; (2.37) c34-voices; (2.38) c35-eleven; (2.39) c36-asking;
- *   (2.40) c37-licet); ids: the others.
+ *   (2.40) c37-licet; (2.41) c38-datives); ids: the others.
  * charts: the charts exactly as Row the Endings has them (do not edit them by hand: a test holds every cell of
  *   this copy against Row the Endings' own file), but for one difference the test knows: (2.23) the cells of
  *   c19-perfect-passive, (2.26) of c23-participles-1 and c23-participles-2, (2.27) of c24-periphrastic and (2.28)
@@ -178,7 +181,8 @@
  *   c34-hortor-perfect the three forms of "I", as chapter 19's; (2.38) chapter 35's six: each word with its
  *   English; (2.39) chapter 36's: fīō with its three parts, c36-fio-perfect the three forms of "I", c36-asking its
  *   verbs; (2.40) chapter 37's: eō with its four parts, c37-eo-perfect the three forms of "I", c37-eo-compounds and
- *   c37-licet their verbs, c37-place and c37-time their nouns with the English.
+ *   c37-licet their verbs, c37-place and c37-time their nouns with the English; (2.41) chapter 38's: the verbs of the
+ *   supines, crēdō with its four parts, the four nouns of the dative of reference, c38-datives the word mihi.
  *   Every other chart joins the entries and meanings of its first block's columns.
  * tabs (2.23.1): a chart's short name on its button, where the Notebook has the buttons by chapter: chapter 12's
  *   eight, whose titles differ in one word; chapter 21's three, c22-ablatives and chapter 23's three; (2.27)
@@ -194,7 +198,8 @@
  *   c34-voices ("Deponent or passive?"); (2.38) chapter 35's six, by a word of the chart ("Dative with serviō") and
  *   c35-eleven ("The eleven verbs"); (2.39) chapter 36's seven, by tense or mood and the form of "I" ("Subjunctive:
  *   fīam") and c36-asking ("Verbs of asking"); (2.40) chapter 37's ten in the same way ("Perfect: iī", "Place: Rōmam",
- *   "licet, soleō"); every other chart's button has its title.
+ *   "licet, soleō"); (2.41) chapter 38's five ("Supine: dictū", "quī crēdat", "Six datives"); every other chart's button
+ *   has its title.
  * (2.9) The words of chapter 8's three charts are the game's own (Row the Endings' differ): they teach the book's
  *   points of the chapter (agit against aget, the short e of agere, dūc). (2.12) So are those of chapter 9's four:
  *   they say "with a noun" and "alone" where Row the Endings says "adjective" and "pronoun". (2.13) So are
@@ -259,6 +264,8 @@
  *   infinitive.
  *   (2.40) So are those of chapter 37's ten: the stem of eō with its two vowels, it against iit and erat against ierat,
  *   the places that keep their preposition, the three answers of time, and licet, whose person stands in the dative.
+ *   (2.41) So are those of chapter 38's five: the two supines with their two neighbors, the fact beside the kind, and
+ *   the dative that a whole statement can do without. c38-characteristic has "a fact" and "a kind" above its columns.
  */
 window.CD_ROW_CHARTS = {
  "version": 1,
@@ -410,7 +417,11 @@ window.CD_ROW_CHARTS = {
   "c37-eo-participles",
   "c37-eo-compounds",
   "c37-place",
-  "c37-time"
+  "c37-time",
+  "c38-supines",
+  "c38-supines-2",
+  "c38-characteristic",
+  "c38-reference"
  ],
  "own": [
   "c22-ablatives",
@@ -423,7 +434,8 @@ window.CD_ROW_CHARTS = {
   "c34-voices",
   "c35-eleven",
   "c36-asking",
-  "c37-licet"
+  "c37-licet",
+  "c38-datives"
  ],
  "titles": {
   "c01-present": "<i>laudō</i> and <i>moneō</i>: the present",
@@ -584,7 +596,12 @@ window.CD_ROW_CHARTS = {
   "c37-eo-compounds": "<i>abeō</i>, <i>redeō</i>, <i>pereō</i>: three compounds of <i>eō</i>",
   "c37-place": "<i>Rōma</i>, <i>domus</i>, <i>rūs</i>: to where, from where, at what place",
   "c37-time": "<i>hōra</i>, <i>nox</i>, <i>annus</i>: how long, and when",
-  "c37-licet": "<i>licet</i> and <i>soleō</i>: “may” and “usually”"
+  "c37-licet": "<i>licet</i> and <i>soleō</i>: “may” and “usually”",
+  "c38-supines": "The supine: <i>laudātum</i> and <i>laudātū</i>",
+  "c38-supines-2": "The supines of <i>dīcō</i>, <i>faciō</i> and <i>videō</i>",
+  "c38-characteristic": "<i>crēdit</i> or <i>crēdat</i>: a fact or a kind",
+  "c38-reference": "The dative of reference: <i>satōrī</i>, <i>amīcō</i>",
+  "c38-datives": "One <i>mihi</i>, six jobs: which dative is it?"
  },
  "subs": {
   "c01-present": "Present active, with the imperative and the infinitive",
@@ -745,7 +762,12 @@ window.CD_ROW_CHARTS = {
   "c37-eo-compounds": "A small word in front, and then the forms of <i>eō</i>: <i>it</i>, <i>abit</i>",
   "c37-place": "No preposition with the name of a city, with <i>domus</i> or with <i>rūs</i>",
   "c37-time": "How long? The accusative. When, or within what time? The ablative",
-  "c37-licet": "<i>Licet</i> stays as it is, and the person stands in the dative. <i>Soleō</i> has all six endings"
+  "c37-licet": "<i>Licet</i> stays as it is, and the person stands in the dative. <i>Soleō</i> has all six endings",
+  "c38-supines": "The stem of the fourth part with two endings only: <b>-um</b> and <b>-ū</b>",
+  "c38-supines-2": "The stem stands in the fourth part: <i>dictum</i>, <i>factum</i>, <i>vīsum</i>",
+  "c38-characteristic": "After <i>nēmō est quī</i> a subjunctive, about a known person an indicative",
+  "c38-reference": "For whom, or in whose eyes, it is so. The forms are the dative’s",
+  "c38-datives": "The word beside <i>mihi</i> tells. The dative of reference has a whole statement beside it"
  },
  "notes": {
   "c01-present": "Each present ending is the stem vowel plus a personal ending: <i>laud</i> + <b>ās</b>, <i>mon</i> + <b>ēs</b>. In <i>laudō</i> the <i>ā</i> drops out. Endings: <b>-ō, -s, -t, -mus, -tis, -nt</b>.",
@@ -906,7 +928,12 @@ window.CD_ROW_CHARTS = {
   "c37-eo-compounds": "So too <i>adeō</i>, approach; <i>exeō</i>, go out; <i>ineō</i>, enter; <i>obeō</i>, meet, die. One letter tells the time: <i>exit</i>, goes out; <i>exiit</i>, went out.",
   "c37-place": "Other places keep it: <i>ad urbem</i>, <i>ex urbe</i>, <i>in urbe</i>; a country too, <i>in Graeciā</i>. <i>Carthāgine</i> is “from Carthage” and “in Carthage”; <i>humī</i> is “on the ground”.",
   "c37-time": "<i>Trēs hōrās</i>, for three hours; <i>tribus hōrīs</i>, within three hours; <i>nocte</i>, at night; <i>illō annō</i>, in that year. An age: <i>decem annōs nātus</i>, ten years old.",
-  "c37-licet": "An infinitive follows both: <i>licet mihi īre</i>, I may go; <i>īre soleō</i>, I usually go. In the past: <i>licēbat</i>, it was permitted; <i>solitus sum</i>, I was accustomed."
+  "c37-licet": "An infinitive follows both: <i>licet mihi īre</i>, I may go; <i>īre soleō</i>, I usually go. In the past: <i>licēbat</i>, it was permitted; <i>solitus sum</i>, I was accustomed.",
+  "c38-supines": "<b>-um</b> after a verb of going tells the aim: <i>pācem petītum veniunt</i>, they come to seek peace. <b>-ū</b> stands beside an adjective: <i>facile factū</i>, easy to do.",
+  "c38-supines-2": "<i>Mīrābile dictū</i>, amazing to say; <i>iūcundum vīsū</i>, pleasant to see. Deponents have supines too: <i>questum eunt</i>, they go to complain.",
+  "c38-characteristic": "<i>Is est quī crēdit</i>, this is the one who believes: a fact. <i>Nēmō est quī crēdat</i>, there is no one who believes: a kind. So too after <i>sunt quī</i> and <i>nihil est quod</i>.",
+  "c38-reference": "<i>Mihi dīves es</i>, in my eyes you (sg.) are rich; <i>amīcīs satis est</i>, for the friends it is enough. Beside it stands a form of <i>sum</i> with a word that says what someone is.",
+  "c38-datives": "Take <i>mihi</i> away: <i>dīves est</i> is still a whole statement, and <i>mihi</i> only adds in whose eyes it is so. After <i>crēdit</i> or <i>similis</i> something is missing without it."
  },
  "entries": {
   "c06-sum": "<i>sum, esse, fuī, futūrum</i>, be",
@@ -1015,7 +1042,12 @@ window.CD_ROW_CHARTS = {
   "c37-eo-compounds": "<i>abeō, abīre, abiī, abitum</i>, go away; <i>redeō, redīre, rediī, reditum</i>, go back, return; <i>pereō, perīre, periī, peritum</i>, perish",
   "c37-place": "<i>Rōma</i>, Rome; <i>domus</i>, home; <i>rūs</i>, the country; <i>Athēnae</i>, Athens; <i>Syrācūsae</i>, Syracuse",
   "c37-time": "<i>hōra</i>, hour; <i>nox</i>, night; <i>annus</i>, year",
-  "c37-licet": "<i>licet, licēre, licuit</i>, it is permitted, one may; <i>soleō, solēre, solitus sum</i>, be accustomed"
+  "c37-licet": "<i>licet, licēre, licuit</i>, it is permitted, one may; <i>soleō, solēre, solitus sum</i>, be accustomed",
+  "c38-supines": "<i>laudō</i>, praise; <i>moneō</i>, warn; <i>agō</i>, do; <i>audiō</i>, hear; <i>capiō</i>, take",
+  "c38-supines-2": "<i>dīcō</i>, say; <i>faciō</i>, make, do; <i>videō</i>, see",
+  "c38-characteristic": "<i>crēdō, crēdere, crēdidī, crēditum</i>, believe, trust",
+  "c38-reference": "<i>sator, satōris</i>, sower; founder; <i>amīcus</i>, friend; <i>fēmina</i>, woman; <i>cīvis</i>, citizen",
+  "c38-datives": "<i>mihi</i>, the dative of <i>ego</i>: to me, for me; beside many verbs “me”"
  },
  "tabs": {
   "c12-laudo": "<i>laudō</i>",
@@ -1124,7 +1156,12 @@ window.CD_ROW_CHARTS = {
   "c37-eo-compounds": "Compounds: <i>abeō</i>",
   "c37-place": "Place: <i>Rōmam</i>",
   "c37-time": "Time: <i>trēs hōrās</i>",
-  "c37-licet": "<i>licet</i>, <i>soleō</i>"
+  "c37-licet": "<i>licet</i>, <i>soleō</i>",
+  "c38-supines": "Supine: <i>laudātum</i>",
+  "c38-supines-2": "Supine: <i>dictū</i>",
+  "c38-characteristic": "<i>quī crēdat</i>",
+  "c38-reference": "Reference: <i>satōrī</i>",
+  "c38-datives": "Six datives"
  },
  "charts": [
   {
@@ -30512,6 +30549,617 @@ window.CD_ROW_CHARTS = {
    ],
    "vocOn": false,
    "note": "An infinitive follows both: licet mihi īre, I may go; īre soleō, I usually go. In the past: licēbat, it was permitted; solitus sum, I was accustomed."
+  },
+  {
+   "id": "c38-supines",
+   "ch": 38,
+   "kind": "noun",
+   "title": "laudō, moneō, agō, audiō, capiō: the supine",
+   "sub": "A 4th declension noun on the 4th principal part, in two cases only: -um and -ū",
+   "blocks": [
+    {
+     "label": "Supine",
+     "cols": [
+      {
+       "w": "laudō",
+       "entry": "laudō, laudāre, laudāvī, laudātum",
+       "gloss": "praise"
+      },
+      {
+       "w": "moneō",
+       "entry": "moneō, monēre, monuī, monitum",
+       "gloss": "remind, advise, warn"
+      },
+      {
+       "w": "agō",
+       "entry": "agō, agere, ēgī, āctum",
+       "gloss": "drive, lead, do"
+      }
+     ],
+     "rows": [
+      {
+       "k": "acc",
+       "label": "Acc.",
+       "name": "supine, accusative (purpose)",
+       "cells": [
+        {
+        "f": "laudātum",
+        "src": "pattern",
+        "s": "laudāt",
+        "e": "um"
+        },
+        {
+        "f": "monitum",
+        "src": "pattern",
+        "s": "monit",
+        "e": "um"
+        },
+        {
+        "f": "āctum",
+        "src": "pattern",
+        "s": "āct",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "abl",
+       "label": "Abl.",
+       "name": "supine, ablative (with an adjective)",
+       "cells": [
+        {
+        "f": "laudātū",
+        "src": "pattern",
+        "s": "laudāt",
+        "e": "ū"
+        },
+        {
+        "f": "monitū",
+        "src": "pattern",
+        "s": "monit",
+        "e": "ū"
+        },
+        {
+        "f": "āctū",
+        "src": "pattern",
+        "s": "āct",
+        "e": "ū"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Supine",
+     "cols": [
+      {
+       "w": "audiō",
+       "entry": "audiō, audīre, audīvī, audītum",
+       "gloss": "hear"
+      },
+      {
+       "w": "capiō",
+       "entry": "capiō, capere, cēpī, captum",
+       "gloss": "take"
+      }
+     ],
+     "rows": [
+      {
+       "k": "acc",
+       "label": "Acc.",
+       "name": "supine, accusative (purpose)",
+       "cells": [
+        {
+        "f": "audītum",
+        "src": "pattern",
+        "s": "audīt",
+        "e": "um"
+        },
+        {
+        "f": "captum",
+        "src": "pattern",
+        "s": "capt",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "abl",
+       "label": "Abl.",
+       "name": "supine, ablative (with an adjective)",
+       "cells": [
+        {
+        "f": "audītū",
+        "src": "pattern",
+        "s": "audīt",
+        "e": "ū"
+        },
+        {
+        "f": "captū",
+        "src": "pattern",
+        "s": "capt",
+        "e": "ū"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "The accusative, after a verb of motion, gives purpose: vēnērunt pācem petītum, they came to seek peace. The ablative goes with an adjective: mīrābile dictū, amazing to say; facile factū, easy to do."
+  },
+  {
+   "id": "c38-supines-2",
+   "ch": 38,
+   "kind": "noun",
+   "title": "dīcō, faciō, videō: more supines",
+   "sub": "The stem comes from the 4th principal part, however irregular",
+   "blocks": [
+    {
+     "label": "Supine",
+     "cols": [
+      {
+       "w": "dīcō",
+       "entry": "dīcō, dīcere, dīxī, dictum",
+       "gloss": "say, tell"
+      },
+      {
+       "w": "faciō",
+       "entry": "faciō, facere, fēcī, factum",
+       "gloss": "make, do"
+      },
+      {
+       "w": "videō",
+       "entry": "videō, vidēre, vīdī, vīsum",
+       "gloss": "see"
+      }
+     ],
+     "rows": [
+      {
+       "k": "acc",
+       "label": "Acc.",
+       "name": "supine, accusative (purpose)",
+       "cells": [
+        {
+        "f": "dictum",
+        "src": "pattern",
+        "s": "dict",
+        "e": "um"
+        },
+        {
+        "f": "factum",
+        "src": "pattern",
+        "s": "fact",
+        "e": "um"
+        },
+        {
+        "f": "vīsum",
+        "src": "pattern",
+        "s": "vīs",
+        "e": "um"
+        }
+       ]
+      },
+      {
+       "k": "abl",
+       "label": "Abl.",
+       "name": "supine, ablative (with an adjective)",
+       "cells": [
+        {
+        "f": "dictū",
+        "src": "pattern",
+        "s": "dict",
+        "e": "ū"
+        },
+        {
+        "f": "factū",
+        "src": "pattern",
+        "s": "fact",
+        "e": "ū"
+        },
+        {
+        "f": "vīsū",
+        "src": "pattern",
+        "s": "vīs",
+        "e": "ū"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "dīxī but dict-, fēcī but fact-, vīdī but vīs-. Deponents have supines too, active in form: questum, to complain (queror, questus sum)."
+  },
+  {
+   "id": "c38-characteristic",
+   "ch": 38,
+   "kind": "verb",
+   "title": "crēdō: the relative clause of characteristic",
+   "sub": "The subjunctive for the kind of person, the indicative for a plain fact",
+   "blocks": [
+    {
+     "label": "Relative clause",
+     "cols": [
+      {
+       "w": "a fact",
+       "entry": "",
+       "gloss": ""
+      },
+      {
+       "w": "a kind",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "p3s",
+       "label": "Pres. 3rd sg.",
+       "name": "third person singular, present",
+       "cells": [
+        {
+        "f": "crēdit",
+        "src": "pattern",
+        "s": "crēd",
+        "e": "it"
+        },
+        {
+        "f": "crēdat",
+        "src": "pattern",
+        "s": "crēd",
+        "e": "at"
+        }
+       ]
+      },
+      {
+       "k": "p3p",
+       "label": "Pres. 3rd pl.",
+       "name": "third person plural, present",
+       "cells": [
+        {
+        "f": "crēdunt",
+        "src": "pattern",
+        "s": "crēd",
+        "e": "unt"
+        },
+        {
+        "f": "crēdant",
+        "src": "pattern",
+        "s": "crēd",
+        "e": "ant"
+        }
+       ]
+      },
+      {
+       "k": "i3s",
+       "label": "Impf. 3rd sg.",
+       "name": "third person singular, imperfect",
+       "cells": [
+        {
+        "f": "crēdēbat",
+        "src": "pattern",
+        "s": "crēd",
+        "e": "ēbat"
+        },
+        {
+        "f": "crēderet",
+        "src": "pattern",
+        "s": "crēd",
+        "e": "eret"
+        }
+       ]
+      },
+      {
+       "k": "i3p",
+       "label": "Impf. 3rd pl.",
+       "name": "third person plural, imperfect",
+       "cells": [
+        {
+        "f": "crēdēbant",
+        "src": "pattern",
+        "s": "crēd",
+        "e": "ēbant"
+        },
+        {
+        "f": "crēderent",
+        "src": "pattern",
+        "s": "crēd",
+        "e": "erent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "After nēmō est quī, sunt quī, quis est quī and sōlus est quī the verb is subjunctive: nēmō erat quī hoc scīret, there was no one who knew this. A plain relative clause states a fact, in the indicative."
+  },
+  {
+   "id": "c38-reference",
+   "ch": 38,
+   "kind": "noun",
+   "title": "sator, amīcus, fēmina, cīvis: the dative of reference",
+   "sub": "The person for whom, or in whose eyes, a thing is so",
+   "blocks": [
+    {
+     "label": "Singular",
+     "cols": [
+      {
+       "w": "sator",
+       "entry": "sator, satōris, m.",
+       "gloss": "sower; founder"
+      },
+      {
+       "w": "amīcus",
+       "entry": "amīcus, amīcī, m.",
+       "gloss": "friend"
+      },
+      {
+       "w": "fēmina",
+       "entry": "fēmina, fēminae, f.",
+       "gloss": "woman"
+      },
+      {
+       "w": "cīvis",
+       "entry": "cīvis, cīvis, m. and f.",
+       "gloss": "citizen"
+      }
+     ],
+     "rows": [
+      {
+       "k": "dats",
+       "label": "Dat.",
+       "name": "dative of reference, singular",
+       "cells": [
+        {
+        "f": "satōrī",
+        "src": "pattern",
+        "s": "satōr",
+        "e": "ī"
+        },
+        {
+        "f": "amīcō",
+        "src": "pattern",
+        "s": "amīc",
+        "e": "ō"
+        },
+        {
+        "f": "fēminae",
+        "src": "pattern",
+        "s": "fēmin",
+        "e": "ae"
+        },
+        {
+        "f": "cīvī",
+        "src": "ref",
+        "s": "cīv",
+        "e": "ī"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Plural",
+     "cols": [
+      {
+       "w": "sator",
+       "entry": "sator, satōris, m.",
+       "gloss": "sower; founder"
+      },
+      {
+       "w": "amīcus",
+       "entry": "amīcus, amīcī, m.",
+       "gloss": "friend"
+      },
+      {
+       "w": "fēmina",
+       "entry": "fēmina, fēminae, f.",
+       "gloss": "woman"
+      },
+      {
+       "w": "cīvis",
+       "entry": "cīvis, cīvis, m. and f.",
+       "gloss": "citizen"
+      }
+     ],
+     "rows": [
+      {
+       "k": "datp",
+       "label": "Dat.",
+       "name": "dative of reference, plural",
+       "cells": [
+        {
+        "f": "satōribus",
+        "src": "pattern",
+        "s": "satōr",
+        "e": "ibus"
+        },
+        {
+        "f": "amīcīs",
+        "src": "pattern",
+        "s": "amīc",
+        "e": "īs"
+        },
+        {
+        "f": "fēminīs",
+        "src": "pattern",
+        "s": "fēmin",
+        "e": "īs"
+        },
+        {
+        "f": "cīvibus",
+        "src": "ref",
+        "s": "cīv",
+        "e": "ibus"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "līber mihi nōn erit umquam, he will never be free in my eyes (Horace). English says for, to, or in the opinion of. Its forms are the dative's."
+  },
+  {
+   "id": "c38-datives",
+   "ch": 38,
+   "kind": "noun",
+   "title": "One mihi, six jobs: which dative is it?",
+   "sub": "The word beside mihi tells. The dative of reference has a whole statement beside it",
+   "blocks": [
+    {
+     "label": "Beside a verb",
+     "cols": [
+      {
+       "w": "Latin",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "give",
+       "label": "“gives it to me”",
+       "name": "gives it to me: the receiver",
+       "cells": [
+        {
+        "f": "dat mihi",
+        "src": "own",
+        "s": "dat ",
+        "e": "mihi"
+        }
+       ]
+      },
+      {
+       "k": "trust",
+       "label": "“trusts me”",
+       "name": "trusts me: a special verb",
+       "cells": [
+        {
+        "f": "crēdit mihi",
+        "src": "own",
+        "s": "crēdit ",
+        "e": "mihi"
+        }
+       ]
+      },
+      {
+       "k": "before",
+       "label": "“puts it before me”",
+       "name": "puts it before me: a compound verb",
+       "cells": [
+        {
+        "f": "antepōnit mihi",
+        "src": "own",
+        "s": "antepōnit ",
+        "e": "mihi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Beside an adjective",
+     "cols": [
+      {
+       "w": "Latin",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "dear",
+       "label": "“dear to me”",
+       "name": "dear to me: an adjective wants it",
+       "cells": [
+        {
+        "f": "cārus mihi",
+        "src": "own",
+        "s": "cārus ",
+        "e": "mihi"
+        }
+       ]
+      },
+      {
+       "k": "like",
+       "label": "“like me”",
+       "name": "like me: an adjective wants it",
+       "cells": [
+        {
+        "f": "similis mihi",
+        "src": "own",
+        "s": "similis ",
+        "e": "mihi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Beside a form in -ndus",
+     "cols": [
+      {
+       "w": "Latin",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "doer",
+       "label": "“to be done by me”",
+       "name": "to be done by me: the doer",
+       "cells": [
+        {
+        "f": "agendum mihi",
+        "src": "own",
+        "s": "agendum ",
+        "e": "mihi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "Beside a whole statement",
+     "cols": [
+      {
+       "w": "Latin",
+       "entry": "",
+       "gloss": ""
+      }
+     ],
+     "rows": [
+      {
+       "k": "eyes",
+       "label": "“is rich in my eyes”",
+       "name": "is rich in my eyes: the dative of reference",
+       "cells": [
+        {
+        "f": "dīves est mihi",
+        "src": "own",
+        "s": "dīves est ",
+        "e": "mihi"
+        }
+       ]
+      },
+      {
+       "k": "enough",
+       "label": "“is enough for me”",
+       "name": "is enough for me: the dative of reference",
+       "cells": [
+        {
+        "f": "satis est mihi",
+        "src": "own",
+        "s": "satis est ",
+        "e": "mihi"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "vocOn": false,
+   "note": "Take mihi away: dīves est is still a whole statement, and mihi only adds in whose eyes it is so. After crēdit or similis something is missing without it."
   }
  ]
 };

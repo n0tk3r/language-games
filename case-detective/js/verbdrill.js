@@ -262,6 +262,8 @@
  *   participle(verb, cell)          (2.26.1) { f, en } a participle of the verb and its English, or null
  *   infCells(verb, chapter)         (2.28.1) the infinitive cells a file of that chapter may ask of the verb (from 25)
  *   infinitive(verb, cell)          (2.28.1) { f, en } an infinitive of the verb and its English, or null
+ *   supCells(verb, chapter)         (2.41) the two supines a file of that chapter may ask of the verb (from 38)
+ *   supine(verb, cell)              (2.41) { f, en } a supine of the verb and its English, or null
  *   form(verb, cell)                { f, stem, sign, end, ... } the form and its parts, or null
  *   english(verb, cell)             the English of a cell, every version: "they praise, are praising, do praise"
  *   versions(verb, cell)            the English versions one by one, with the pronoun
@@ -377,7 +379,9 @@
      contemnō, cūrō, ērudiō, oblectō and recreō. The other eight have none (passive:no in the table) */
   /* (2.40) 37: none of its verbs takes it (passive:no in the table): eō and its compounds and requiēscō have no object in
      this game; peregrīnor and soleō are the deponents' kinds' */
-  var PASS_TO = 37;
+  /* (2.41) 38: impediō and suspendō take it; metuō, recognōscō and vēndō do not (passive:no in the table); queror is the
+     deponents' kinds' */
+  var PASS_TO = 38;
   /* (2.24) the chapter from which a file may ask the passive of a verb, by its conjugation: nothing of the third, the
      fourth or the -iō verbs before chapter 21 */
   var PASS_FROM_OF = { "1": PASS_FROM, "2": PASS_FROM, "3": 21, "4": 21, "3-io": 21 };
@@ -453,7 +457,15 @@
   var INF_EXAMPLE = "ch01-laudo";
   /* the verbs the two kinds leave out though the participles' kinds ask them: faciō and patefaciō, whose passive
      infinitives (fierī, patefierī) are a later chapter's */
-  var INF_OUT = ["ch10-facio", "ch25-patefacio"];
+  /* (2.41) and vēndō: the Romans had another verb for “be sold”, so nobody asks for its present passive infinitive */
+  var INF_OUT = ["ch10-facio", "ch25-patefacio", "ch38-vendo"];
+  /* (2.41) chapter 38 brings the supine, a noun on the fourth part with two cases only: "sup.um" (laudātum, after a verb of
+     going, the aim) and "sup.u" (laudātū, beside an adjective). The two cells stay OUT of every list an older kind reads, as
+     the infinitives' do: only the kind sup asks them */
+  var SUP_FROM = 38;
+  var SUP_CELLS = ["sup.um", "sup.u"];
+  /* the example of file(38)'s lesson is never asked */
+  var SUP_EXAMPLE = "ch01-laudo";
   /* (2.22) the look-alike fourth parts of each verb, in the order its cards take them (the first three; D12: at least two
      real fourth parts of other verbs of the pool that look like it, never a made-up form). T8's groups: ductum, doctum,
      dictum; missum, āmissum, commissum, admissum; āctum, captum, factum, iactum; lēctum, dīlēctum, neglēctum,
@@ -664,7 +676,13 @@
     "ch37-eo": ["ch01-do", "ch23-peto", "ch13-sto"], "ch37-abeo": ["ch03-habeo", "ch01-debeo", "ch20-prohibeo"],
     "ch37-exeo": ["ch36-exigo", "ch24-excipio", "ch30-expono"], "ch37-ineo": ["ch10-invenio", "ch26-invito", "ch31-invideo"],
     "ch37-obeo": ["ch31-offero", "ch36-oblecto", "ch03-habeo"], "ch37-redeo": ["ch25-credo", "ch33-trado", "ch24-recipio"],
-    "ch37-requiesco": ["ch36-requiro", "ch17-deleo", "ch36-decerno"] };
+    "ch37-requiesco": ["ch36-requiro", "ch17-deleo", "ch36-decerno"],
+    /* (2.41) chapter 38's four: impedītum beside mollītum, audītum and petītum; recognitum beside receptum, relictum and
+       requīsītum (never cognitum: both entries say “recognize”, APART); suspēnsum beside dēfēnsum, susceptum and ostentum;
+       vēnditum beside crēditum, trāditum and inventum. No list of an earlier verb names them, so the cards of chapters 19 to
+       37 stay */
+    "ch38-impedio": ["ch29-mollio", "ch10-audio", "ch23-peto"], "ch38-recognosco": ["ch24-recipio", "ch21-relinquo", "ch36-requiro"],
+    "ch38-suspendo": ["ch20-defendo", "ch25-suscipio", "ch23-ostendo"], "ch38-vendo": ["ch25-credo", "ch33-trado", "ch10-invenio"] };
   /* (2.22) the verb's own forms that may fill the cards where it has two look-alikes only, in this order: none is in the
      prompt (the first three parts), none ends in -um */
   var FOURTH_OWN = ["pres.2p", "perf.3s", "fut.1s"];
@@ -853,7 +871,13 @@
     ["ch37-eo", "ch10-audio"], ["ch37-eo", "ch08-ago"], ["ch37-abeo", "ch03-habeo"], ["ch37-abeo", "ch12-amitto"],
     ["ch37-exeo", "ch36-exigo"], ["ch37-exeo", "ch24-excipio"], ["ch37-ineo", "ch10-invenio"], ["ch37-ineo", "ch31-invideo"],
     ["ch37-obeo", "ch31-offero"], ["ch37-obeo", "ch31-occido"], ["ch37-redeo", "ch01-do"], ["ch37-redeo", "ch25-credo"],
-    ["ch37-requiesco", "ch36-requiro"], ["ch37-requiesco", "ch34-cresco"]];
+    ["ch37-requiesco", "ch36-requiro"], ["ch37-requiesco", "ch34-cresco"],
+    /* (2.41) the look-alikes of chapter 38's verbs, in pairs: impedīvī beside petīvī and audīvī; metuī beside monuī and docuī;
+       recognōvī beside relīquī and recēpī; suspendī beside ostendī and dēfendī; vēndidī beside crēdidī and trādidī. Each pair
+       counts only from chapter 38, so the cards of chapters 1 to 37 stay */
+    ["ch38-impedio", "ch23-peto"], ["ch38-impedio", "ch10-audio"], ["ch38-metuo", "ch01-moneo"], ["ch38-metuo", "ch08-doceo"],
+    ["ch38-recognosco", "ch21-relinquo"], ["ch38-recognosco", "ch24-recipio"], ["ch38-suspendo", "ch23-ostendo"],
+    ["ch38-suspendo", "ch20-defendo"], ["ch38-vendo", "ch25-credo"], ["ch38-vendo", "ch33-trado"]];
   /* (2.17) verbs that never stand on the cards of one question: appellō names, vocō calls (the plan of chapter 14, T15).
      appellō is in no pool before chapter 14, so the cards of chapters 1 to 13 stay as they were. (2.20) Nor cupiō and
      dēsīderō, whose entries both say “desire, long for” (the plan of chapter 17, T16); both are of chapter 17 */
@@ -880,7 +904,10 @@
        says the same: eō and cēdō (“go”), abeō with discēdō (“go away”) and with relinquō (“leave”), exeō and ēgredior (“go
        out”), ineō and incipiō (“begin”), redeō and revertō (“turn back”, “go back”), peregrīnor and errō (“wander”) */
     ["ch37-eo", "ch28-cedo"], ["ch37-abeo", "ch20-discedo"], ["ch37-abeo", "ch21-relinquo"], ["ch37-exeo", "ch34-egredior"],
-    ["ch37-ineo", "ch17-incipio"], ["ch37-redeo", "ch23-reverto"], ["ch37-peregrinor", "ch01-erro"]];
+    ["ch37-ineo", "ch17-incipio"], ["ch37-redeo", "ch23-reverto"], ["ch37-peregrinor", "ch01-erro"],
+    /* (2.41) nor three pairs of chapter 38: impediō and prohibeō (“prevent”), metuō and timeō (“fear”), recognōscō and
+       cognōscō (“recognize”) */
+    ["ch38-impedio", "ch20-prohibeo"], ["ch38-metuo", "ch15-timeo"], ["ch38-recognosco", "ch30-cognosco"]];
   /* (2.17) a third part that doubles a syllable, set beside an earlier one in its note (thirdNote): cucurrī as cecidī */
   /* (2.24) and tetigī (tangō) as cecidī */
   /* (2.27) and pepulī (pellō) as cecidī */
@@ -950,7 +977,10 @@
        (the words of exposuī's note); requiēvī as crēvī of crēscō (the -sc- of the present drops), in the words of
        crēdidī's. iī has a note of its own (thirdNote) */
     "ch37-abeo": "ch37-eo", "ch37-exeo": "ch37-eo", "ch37-ineo": "ch37-eo", "ch37-obeo": "ch37-eo", "ch37-redeo": "ch37-eo",
-    "ch37-requiesco": "ch34-cresco" };
+    "ch37-requiesco": "ch34-cresco",
+    /* (2.41) and two for chapter 38: recognōvī is cognōvī of cognōscō with re- in front (the words of recēpī's note), vēndidī as
+       crēdidī of crēdō (the words of trādidī's) */
+    "ch38-recognosco": "ch30-cognosco", "ch38-vendo": "ch25-credo" };
   function apart(v, w) { return APART.some(function (g) { return (g[0] === v.id && g[1] === w.id) || (g[1] === v.id && g[0] === w.id); }); }
   var PERSON = { "1s": "1st person singular", "2s": "2nd person singular", "3s": "3rd person singular", "1p": "1st person plural", "2p": "2nd person plural", "3p": "3rd person plural" };
   var PSHORT = { "1s": "1st sg.", "2s": "2nd sg.", "3s": "3rd sg.", "1p": "1st pl.", "2p": "2nd pl.", "3p": "3rd pl." };
@@ -1019,7 +1049,7 @@
      case files' and the Notebook's */
   /* (2.37) and 34, its three active verbs (crēscō, sedeō, spectō) as every verb before them, and its deponents in the
      four kinds of their own, held against their golden lists */
-  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37];
+  var READY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38];
   var LAST = READY[READY.length - 1];
   /* the chapters with an "Every verb" file in this release (chapters 2 and 3 add no verb grammar; (2.9) chapter 7 has
      one for its new verb audeō, chapter 8 for the 3rd conjugation; (2.13) chapter 9 has none: it teaches no verb;
@@ -1042,7 +1072,8 @@
   /* (2.38) and chapter 35 one for its fourteen active verbs and the deponent mīror */
   /* (2.39) and chapter 36 one for fīō and its fourteen regular verbs */
   /* (2.40) and chapter 37 one for eō, its five drilled compounds, requiēscō, peregrīnor and soleō */
-  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37];
+  /* (2.41) and chapter 38 one for impediō, metuō, queror, recognōscō, suspendō and vēndō, with the two supines of every verb */
+  var FILES = [1, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38];
   /* the book's model verbs: the chart question draws them twice as often ((2.9) agō, the book's model of the 3rd
      conjugation; (2.13) audiō and capiō, the book's models of the 4th conjugation and the -iō verbs) */
   var MODELS = { "ch01-laudo": 1, "ch01-moneo": 1, "ch08-ago": 1, "ch10-audio": 1, "ch10-capio": 1 };
@@ -1608,6 +1639,8 @@
     /* (2.28.1) one of the four infinitives of chapter 25: the perfect active of any verb with a perfect in -ī (sum's
        fuisse, veniō's vēnisse); the other three of a verb whose four the drill makes by rule (infMade) */
     if (has(INF_CELLS, cell)) { return v && (cell === "inf.perf" ? perfStem(v) !== null : infMade(v)) ? infBuild(v, cell) : null; }
+    /* (2.41) one of the two supines of chapter 38 */
+    if (has(SUP_CELLS, cell)) { return v && supMade(v) ? supBuild(v, cell) : null; }
     return v && has(ALL_CELLS, cell) && presentActive(v) ? build(v, cell) : null;
   }
   function f(v, cell) { var d = build(v, cell); return d ? d.f : null; }
@@ -1620,6 +1653,8 @@
     if (cell === "inf.pres") { return ["to " + e.v]; }
     /* (2.28.1) one of the four infinitives of chapter 25, of a verb that has them by rule */
     if (has(INF_CELLS, cell)) { return infMade(v) ? [infEnglish(v, cell)] : []; }
+    /* (2.41) a supine says what the infinitive says: "to praise" */
+    if (has(SUP_CELLS, cell)) { return supMade(v) ? ["to " + e.v] : []; }
     if (cell === "imp.sg" || cell === "imp.pl") { return [e.v + "!"]; }
     /* (2.21) the passive, from the past participle (en.pp): the present "I am praised" and "I am being praised" (two
        versions of one form, never one against the other); the imperfect "I was being praised" and "I used to be
@@ -2445,6 +2480,7 @@
   /* (2.31.1) subj and subjname: from chapter 28, the present subjunctive (SUBJ_FROM) */
   var KINDS = ["en", "name", "tense", "number", "versions", "mood", "chart", "third", "entry", "synopsis", "voice", "fourth", "ptc", "ptcen", "inf", "infen"];
   KINDS = KINDS.concat(["subj", "subjname"]);   /* (2.31.1) */
+  KINDS = KINDS.concat(["sup"]);   /* (2.41) from chapter 38, the two supines (SUP_FROM) */
   function idOf(v, kind, cell) { return "v-" + v.id + "-" + kind + "-" + cell; }
   /* a small stable number from a text: the versions kind turns it into the version the prompt gives */
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) % 1000003; } return h; }
@@ -2929,6 +2965,8 @@
     if (kind === "ptc" || kind === "ptcen") { return ptcCells(v, C).indexOf(cell) >= 0 ? ptcQuestion(v, kind, cell, C) : null; }
     /* (2.28.1) the kinds inf and infen: from chapter 25, on the four infinitive cells only */
     if (kind === "inf" || kind === "infen") { return infAsks(v, kind, cell, C) ? infQuestion(v, kind, cell, C) : null; }
+    /* (2.41) the kind sup: from chapter 38, on the two supines only */
+    if (kind === "sup") { return supCells(v, C).indexOf(cell) >= 0 ? supQuestion(v, kind, cell) : null; }
     /* (2.31.1) the kinds subj and subjname: from chapter 28, the present subjunctive's own questions; and no older
        kind takes a cell of the subjunctive */
     if (kind === "subj" || kind === "subjname") { return subjQuestion(v, kind, cell, C); }
@@ -3136,12 +3174,12 @@
       if (v.id === "ch21-relinquo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + ", with a long " + la("ī") + " and no " + la("n") + "."; }
       /* (2.28) chapter 25: crēdidī beside dedī, in the words of quaesīvī's note; patefēcī is fēcī with pate- in front
          and suscēpī is cēpī with sus- in front, in the words of accēpī's note */
-      if (v.id === "ch25-credo" || v.id === "ch33-trado" || v.id === "ch34-cresco" || v.id === "ch35-ignosco" || v.id === "ch35-nubo" || v.id === "ch35-sapio" || v.id === "ch36-carpo" || v.id === "ch36-contemno" || v.id === "ch36-requiro" || v.id === "ch37-requiesco") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; }
+      if (v.id === "ch25-credo" || v.id === "ch33-trado" || v.id === "ch34-cresco" || v.id === "ch35-ignosco" || v.id === "ch35-nubo" || v.id === "ch35-sapio" || v.id === "ch36-carpo" || v.id === "ch36-contemno" || v.id === "ch36-requiro" || v.id === "ch37-requiesco" || v.id === "ch38-vendo") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; }
       if (v.id === "ch25-patefacio" || v.id === "ch25-suscipio") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la(v.id === "ch25-patefacio" ? "pate-" : "sus-") + " in front."; }
       /* (2.27) chapter 24: accēpī, excēpī and recēpī are cēpī with ac-, ex-, re- in front, in the words of āvertī's note;
          expulī is pellō's third part with ex- in front and without its doubled sound (pepulī); quaesīvī as petīvī, in
          the words of petīvī's note */
-      if (v.id === "ch24-accipio" || v.id === "ch24-excipio" || v.id === "ch24-recipio") { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la(v.headword.slice(0, 2) + "-") + " in front."; }
+      if (v.id === "ch24-accipio" || v.id === "ch24-excipio" || v.id === "ch24-recipio" || v.id === "ch38-recognosco" /* (2.41) */) { return "It is " + la(kn.parts[2]) + " of " + la(kn.headword) + " with " + la(v.headword.slice(0, 2) + "-") + " in front."; }
       if (v.id === "ch24-expello") { return "It is " + la(kn.headword) + " with " + la("ex-") + " in front, but " + la(kn.parts[2]) + " loses its doubled sound: " + la(st + "-") + " to " + la(ps + "-") + "."; }
       if (v.id === "ch24-quaero") { return "Like " + la(kn.parts[2]) + " of " + la(kn.headword) + ": " + la(st + "-") + " becomes " + la(ps + "-") + "."; }
       /* (2.26) chapter 23: oppressī is pressī with op- in front (the present's i is premō's e); āvertī and revertī are
@@ -3556,6 +3594,55 @@
   function infShows(v, cell) {
     return INF_CELLS.concat(PTC_CELLS).map(function (c) { return v.id + ":" + c; }).concat([v.id + ":" + FOURTH_KEY, v.id + ":perf.1s", v.id + ":inf.pres", "*:" + cell]);
   }
+  /* ------------------------------------------------------------ (2.41) the two supines */
+  /* does the drill make the verb's supines by rule? A verb with the four participles (ptcMade) that takes an object
+     (PTC_OUT): both stand on the true fourth part, laudātum and laudātū. A verb of the kind sup is drilled too, and never
+     the lesson's example */
+  function supMade(v) { return ptcMade(v) && !has(PTC_OUT, v.id); }
+  function supOK(v) { return supMade(v) && drilled(v) && v.id !== SUP_EXAMPLE; }
+  /* the supines a file of chapter C may ask of the verb: both from chapter 38, or none */
+  function supCells(verb, chapter) {
+    var v = verbOf(verb), C = askChapter(chapter);
+    return v && C >= SUP_FROM && supOK(v) && has(drillable(C), v) ? SUP_CELLS.slice() : [];
+  }
+  function supBuild(v, cell) { var st = v.parts[3].slice(0, -2), e = cell === "sup.um" ? "um" : "ū"; return { f: st + e, stem: st, sign: "", end: e }; }
+  function supine(verb, cell) {
+    var v = verbOf(verb);
+    return v && supMade(v) && has(SUP_CELLS, cell) ? { f: supBuild(v, cell).f, en: "to " + v.en.v } : null;
+  }
+  /* the kind sup: "videō, vidēre, vīdī, vīsum: which form tells the aim after veniō?" and "...: which form stands beside
+     facile, “easy to …”?" Four Latin cards: the two supines, the perfect passive participle, which stands on the same
+     stem, and one form more: the present infinitive for the aim (English says "to see" with it), the present participle
+     beside facile (never the infinitive there: facile est vidēre is good Latin). A card's key is its cell. The why says
+     which supine stands where and how it is made; a why-not says what its card is and what the place wants; the two
+     clues rule out the other supine and the fourth card, and leave the participle in -us */
+  function supQuestion(v, kind, cell) {
+    var um = cell === "sup.um", other = um ? "sup.u" : "sup.um", last = um ? "inf.pres" : "ptc.ppa", keys = [cell, other, "ptc.ppp", last];
+    var F = { "sup.um": supBuild(v, "sup.um").f, "sup.u": supBuild(v, "sup.u").f, "ptc.ppp": ptcForm(v, "ptc.ppp"), "ptc.ppa": ptcForm(v, "ptc.ppa"), "inf.pres": v.parts[1] };
+    var said = q("to " + v.en.v), form = la(F[cell]), facile = la("facile");
+    var o = { id: idOf(v, kind, cell), type: "choice", shuffle: true };
+    o.prompt = la(v.parts.join(", ")) + ": which form " + (um ? "tells the aim after " + la("veniō") : "stands beside " + facile + ", " + q("easy to …")) + "?";
+    o.options = keys.map(function (c) { return { k: c, label: F[c], latin: true }; });
+    o.answer = cell;
+    o.why = um ? "After a verb of going the <b>supine</b> in " + end("um") + " tells the aim. It is spelled like the fourth part: " + form + ", " + said + "." :
+      "Beside an adjective stands the <b>supine</b> in " + end("ū") + ": the fourth part, " + la(F["sup.um"]) + ", with " + end("ū") + " for " + end("um") + ". " + la("Facile " + F[cell]) + " is “easy to " + v.en.v + "”.";
+    var wants = um ? " The aim has the supine in " + end("um") + "." : " Beside " + facile + " stands the supine in " + end("ū") + ".";
+    o.whyNot = {};
+    o.whyNot[other] = la(F[other]) + " is a supine too, but it " + (um ? "stands beside an adjective: " + la("facile " + F[other]) + "." : "tells the aim after a verb of going.") + wants;
+    o.whyNot["ptc.ppp"] = la(F["ptc.ppp"]) + " is the perfect passive participle, " + q(ptcEnglish(v, "ptc.ppp")) + "." + wants;
+    o.whyNot[last] = um ? la(F[last]) + " is " + said + " too, but Latin does not tell an aim with an infinitive." + wants :
+      la(F[last]) + " is the present active participle, " + q(ptcEnglish(v, "ptc.ppa")) + "." + wants;
+    o.clues = [
+      { say: "The supine in " + (um ? end("ū") + " stands beside an adjective." : end("um") + " tells the aim after a verb of going.") + thatRulesOut(la(F[other])), eliminates: other },
+      { say: (um ? "An infinitive tells no aim in Latin." : "A form in " + end("ns") + " is a participle: " + q(ptcEnglish(v, "ptc.ppa")) + ".") + thatRulesOut(la(F[last])), eliminates: last }
+    ];
+    return o;
+  }
+  /* what a question of the kind shows, for the draw: the verb's two supines, its participles and infinitives (two of its
+     cards are such forms), its entry, and a key of the supine alone, so that no round asks one supine twice */
+  function supShows(v, cell) {
+    return SUP_CELLS.concat(PTC_CELLS, INF_CELLS).map(function (c) { return v.id + ":" + c; }).concat([v.id + ":" + FOURTH_KEY, v.id + ":perf.1s", v.id + ":inf.pres", "*:" + cell]);
+  }
   /* (2.15) the kind entry: "cecidit: which verb is it from?" Entry cards (the first two parts): the right verb (key the
      cell), up to two look-alikes, then other verbs of the pool (key "<cell>/<verb>"), none of which has the form */
   /* (2.26) " (the present looks the same)" for a form that another cell of the verb has too in chapter C (twin), else "" */
@@ -3676,7 +3763,7 @@
   KINDS = KINDS.concat(DEP_KINDS);
   var DEP_EXAMPLE = "ch34-hortor", DEP_PART_ONLY = ["ch34-nascor"], DEP_LONG = ["ch34-rusticor", "ch37-peregrinor"];   /* (2.40) “travel abroad” is long too */
   /* the verbs with no object here: no participle in -ndus, no English passive */
-  var DEP_NO_OBJECT = ["ch34-egredior", "ch34-nascor", "ch34-proficiscor", "ch34-rusticor", "ch37-peregrinor"];
+  var DEP_NO_OBJECT = ["ch34-egredior", "ch34-nascor", "ch34-proficiscor", "ch34-rusticor", "ch37-peregrinor", "ch38-queror"];   /* (2.41) “complain” takes no object in this drill */
   /* the verbs whose English passive may stand on a card: 1, in every person ("we are followed"); 3, of a thing, so in the
      third persons alone ("it is built"). Not fateor and loquor ("we are confessed", "we are spoken") */
   var DEP_TRAP = { "ch34-arbitror": 1, "ch34-conor": 1, "ch34-molior": 3, "ch34-patior": 1, "ch34-sequor": 1, "ch34-utor": 1,
@@ -3693,7 +3780,8 @@
     "ch07-audeo": ["ch23-gaudeo", "ch34-patior", "ch34-utor"], "ch23-gaudeo": ["ch34-patior", "ch34-molior", "ch07-audeo"],
     "ch36-fio": ["ch34-proficiscor", "ch34-fateor", "ch34-patior"],   /* (2.39) factus sum beside profectus, fassus and passus sum */
     /* (2.40) peregrīnātus sum beside arbitrātus, cōnātus and mīrātus sum; solitus sum beside ausus, gāvīsus and mōlītus sum */
-    "ch37-peregrinor": ["ch34-arbitror", "ch34-conor", "ch35-miror"], "ch37-soleo": ["ch07-audeo", "ch23-gaudeo", "ch34-molior"] };
+    "ch37-peregrinor": ["ch34-arbitror", "ch34-conor", "ch35-miror"], "ch37-soleo": ["ch07-audeo", "ch23-gaudeo", "ch34-molior"],
+    "ch38-queror": ["ch34-sequor", "ch34-patior", "ch34-utor"] };   /* (2.41) questus sum beside secūtus, passus and ūsus sum */
   function isDep(v) { return !!v && v.voice === "deponent"; }
   function isHalf(v) { return !!v && v.voice === "semi-deponent"; }
   /* the deponents a file of chapter C asks, in the table's order: none before chapter 34 */
@@ -4022,6 +4110,8 @@
     if (C >= PTC_FROM) { drillable(C).forEach(function (v) { if (ptcOK(v)) { PTC_CELLS.forEach(function (c) { out.push({ v: v, kind: "ptc", cell: c }); out.push({ v: v, kind: "ptcen", cell: c }); }); } }); }
     /* (2.28.1) from chapter 25 the four infinitives of every verb the two kinds take, in each kind that asks the cell */
     if (C >= INF_FROM) { drillable(C).forEach(function (v) { if (infOK(v)) { INF_CELLS.forEach(function (c) { ["inf", "infen"].forEach(function (k) { if (infAsks(v, k, c, C)) { out.push({ v: v, kind: k, cell: c }); } }); }); } }); }
+    /* (2.41) from chapter 38 the two supines of every verb the kind sup takes */
+    if (C >= SUP_FROM) { drillable(C).forEach(function (v) { if (supOK(v)) { SUP_CELLS.forEach(function (c) { out.push({ v: v, kind: "sup", cell: c }); }); } }); }
     /* (2.31.1) from chapter 28 the present subjunctive of every verb that has one here but the five models, in its two
        kinds: subj from the present of each person and voice, subjname on each of the four cells of that person and
        voice (new on a verb of the chapter) */
@@ -4093,6 +4183,10 @@
          synopsis, one on the subjunctive, one of the two parts to learn and one of the participles or infinitives (a
          slot of two or of four kinds takes one of them, each as often) */
       if (C >= DEP_FROM) { b12 = ["subj|subjname", "chart", "synopsis", "third|fourth", "ptc|ptcen|inf|infen", "en", "entry", "name", "tense", "versions"]; }
+      /* (2.41) in chapter 38 every round has one on a supine, and one slot holds the parts, the participles and the
+         infinitives; from chapter 39 the supine is a fifth kind of the last slot */
+      if (C === SUP_FROM) { b12 = ["subj|subjname", "chart", "synopsis", "sup", "third|fourth|ptc|ptcen|inf|infen", "en", "entry", "name", "tense", "versions"]; }
+      if (C > SUP_FROM) { b12 = ["subj|subjname", "chart", "synopsis", "third|fourth", "ptc|ptcen|inf|infen|sup", "en", "entry", "name", "tense", "versions"]; }
       for (var j = 0; j < count; j++) { o12.push(b12[j % b12.length]); }
       return o12;
     }
@@ -4314,7 +4408,7 @@
      times as much as each other new verb, so that it comes up in about two rounds of three, each compound in about one of
      three. The chart of every round there is the present of one of the six (ownChart) */
   var GO_WEIGHT = 2.5;
-  function lateKind(k) { return k === "ptc" || k === "ptcen" || k === "inf" || k === "infen"; }
+  function lateKind(k) { return k === "ptc" || k === "ptcen" || k === "inf" || k === "infen" || k === "sup"; }   /* (2.41) */
   function weightsEven28(list, w) {
     var n = {};
     list.forEach(function (x) { n[x.v.id] = (n[x.v.id] || 0) + 1; });
@@ -4366,6 +4460,7 @@
     if (C >= PTC_FROM) { ORDER = ORDER.concat(["ptc", "ptcen"]); }
     /* (2.28.1) and the infinitives after them, by the same rule */
     if (C >= INF_FROM) { ORDER = ORDER.concat(["inf", "infen"]); }
+    if (C >= SUP_FROM) { ORDER = ORDER.concat(["sup"]); }   /* (2.41) and the supine, by the same rule */
     /* (2.31.1) the subjunctive's two kinds before the participles: open kinds, on a new verb or an older one */
     if (C >= SUBJ_FROM) { ORDER.splice(ORDER.indexOf("ptc"), 0, "subj", "subjname"); }
     /* (2.34) in the chapter of the no-vowel verbs (31: ferō and the four made from it) the round's chart is the present of
@@ -4392,6 +4487,7 @@
       if (x.kind === "ptc" || x.kind === "ptcen") { return ptcShows(x.v, x.cell); }
       /* (2.28.1) or on an infinitive (infShows) */
       if (x.kind === "inf" || x.kind === "infen") { return infShows(x.v, x.cell); }
+      if (x.kind === "sup") { return supShows(x.v, x.cell); }   /* (2.41) */
       return String(x.cell).split(">").map(function (c) { return x.v.id + ":" + c; });
     };
     var pick = function (kind, fresh, capped, keepLate) {
@@ -4401,7 +4497,7 @@
       var list = all.filter(function (x) {
         if (x.kind !== kind || x.fresh !== fresh || own(inPass, x.v.id) || own(usedId, x.id) || shows(x).some(function (k) { return own(seen, k); })) { return false; }
         /* (2.26.1) a question on a participle is on a verb the round has not asked yet */
-        if ((kind === "ptc" || kind === "ptcen" || kind === "inf" || kind === "infen") && perVerb[x.v.id]) { return false; }   /* (2.28.1) and so is one on an infinitive */
+        if (lateKind(kind) && perVerb[x.v.id]) { return false; }   /* (2.28.1) and so is one on an infinitive; (2.41) and one on a supine */
         /* (2.31.1) the round's two questions on the subjunctive are on two verbs */
         if ((kind === "subj" || kind === "subjname") && own(subjIn, x.v.id)) { return false; }
         /* (2.32) from chapter 29 one of them is on the imperfect, the other on the present (impfKind) */
@@ -4941,6 +5037,19 @@
         if (chart37) { chartP = "c37-eo-indicative"; }
         b3 = cap(numWord(size)) + " questions: " + numWord(FRESH_VERB_ONLY) + " on the new verbs, " + numWord(DEP_ROUND_LATER) + " on the deponents and " + la(byId("ch37-soleo").parts[2]) + ", " + numWord(PASS_ROUND_25) + " on the real passive. " + (chart37 ? "The charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
       }
+      /* (2.41) chapter 38: six regular verbs, one of them the deponent queror, and the two supines of the verbs before them. Beat 1 says so.
+         Beat 2, beside the recap's rows, names the verb each group goes like; the rows are the four new fourth parts, since the
+         supine stands on the fourth part (metuō has none). Beat 3 the two supines, each with its neighbor, on audiō. The last
+         beat what a round holds, and the charts; no chart lies on the desk, since the supine's has two rows only */
+      if (C === 38 && new13.length > 1) {
+        var n38 = new13.length + depVerbs(C).filter(function (x) { return x.chapter === C; }).length, au38 = byId("ch10-audio");
+        var four38 = new13.filter(function (x) { return x.conj === "3"; }).length, um38 = supine(au38.id, "sup.um").f, u38 = supine(au38.id, "sup.u").f, chart38 = hasChart("c38-supines");
+        blurb = "New: " + numWord(n38) + " verbs, and the supine. " + cap(String(every ? "all " + total : total)) + " verbs of " + span + ", " + numWord(size) + " at a time.";
+        b1 = "This is a lineup of the verbs so far: " + total + " of them, from chapter " + first + " to " + C + ". New: " + numWord(n38) + " verbs, and the supine.";
+        b2 = cap(la(byId("ch38-impedio").headword)) + " goes like " + la(MODEL13["4"]) + ", " + la(byId("ch38-queror").headword) + " like " + la(byId("ch34-sequor").headword) + ", the other " + numWord(four38) + " like " + la(MODEL13["3"]) + ". Learn these fourth parts.";
+        bP = "<b>The supine</b> stands on the fourth part and has two forms: " + la(um38 + " veniō") + ", “I come to " + au38.en.v + "”, and " + la("facile " + u38) + ", “easy to " + au38.en.v + "”.";
+        b3 = cap(numWord(size)) + " questions: " + numWord(FRESH_VERB_ONLY) + " on the new verbs, one on a supine, " + numWord(DEP_ROUND_LATER) + " on the deponents, " + numWord(PASS_ROUND_25) + " on the real passive. " + (chart38 ? "The charts are in your <b>Notebook</b>." : "Each verb’s forms are in your <b>Notebook</b>.");
+      }
       /* (2.21) chapter 18 opens the Notebook at the chart of the present passive (beat 3 above); (2.22) so does chapter 19;
          (2.24) chapter 21 at its own */
       /* (2.26.1) chapter 23 at the participles of laudō and moneō, which its round asks of every verb */
@@ -4966,6 +5075,8 @@
       if (C >= 36 && hasChart("c36-fio-indicative")) { chart3 = "c36-fio-indicative"; }
       /* (2.40) chapter 37 at the same three tenses of eō */
       if (C >= 37 && hasChart("c37-eo-indicative")) { chart3 = "c37-eo-indicative"; }
+      /* (2.41) chapter 38 at the supines of the five model verbs */
+      if (C === 38 && hasChart("c38-supines")) { chart3 = "c38-supines"; }
       var row13 = function (v) { return { ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 3).join(", "), meaning: en1(v, "perf.1s") }; };
       rows12 = new13.map(row13);
       if (C >= 14) {
@@ -5109,6 +5220,11 @@
         if (C === 37 && new13.length > 1) {
           rows12 = ["ch37-eo", "ch37-abeo", "ch37-exeo", "ch37-redeo", "ch37-requiesco"].map(byId)
             .map(function (v) { return { ending: v.parts[2], k: "verb", number: "third part", example: v.parts.slice(0, 2).join(", "), meaning: v.en.v }; });
+        }
+        /* (2.41) chapter 38: four rows, the fourth parts of impediō, recognōscō, suspendō and vēndō, on which the supines stand */
+        if (C === 38 && new13.length > 1) {
+          rows12 = ["ch38-impedio", "ch38-recognosco", "ch38-suspendo", "ch38-vendo"].map(byId)
+            .map(function (v) { return { ending: v.parts[3], k: "verb", number: "fourth part", example: v.parts.slice(0, 2).join(", "), meaning: v.en.v }; });
         }
         /* (2.35) chapter 32: four rows, volō, nōlō, mālō and pateō with their third parts (they have no fourth). Beat 2 gives
            the parts of praebeō and prōmittō */
@@ -5336,6 +5452,8 @@
     participle: participle,
     infCells: infCells,
     infinitive: infinitive,
+    supCells: supCells,   /* (2.41) */
+    supine: supine,
     subjCells: subjCells,
     isubjCells: isubjCells,
     pfsubjCells: pfsubjCells,

@@ -15,10 +15,10 @@ var FIX = {
 function arr(x) { return Array.isArray(x) ? x : []; }
 function low(s) { return String(s || "").toLowerCase(); }
 var FINITE = { subjunctive: 1, imperative: 1, passive: 1, present: 1, imperfect: 1, future: 1, perfect: 1, pluperfect: 1 };
-var PREPS = "ā ab abs in cum ad dē ē ex sine sub ultrā per post prō trāns prae ante inter propter contrā circum apud intrā extrā super suprā praeter".split(" ");
+var PREPS = "ā ab abs in cum ad dē ē ex sine sub ultrā per post prō trāns prae ante inter propter contrā circum apud intrā extrā super suprā praeter ergā".split(" ");
 var INTR = "veniō currō errō labōrō rīdeō vīvō cēnō stō gaudeō valeō fugiō nāvigō taceō surgō maneō (re)maneō remaneō discēdō cadō cēdō iaceō".split(" ");
-var DEP = /^(arbitror|cōnor|ēgredior|experior|fateor|fruor|fungor|hortor|loquor|mīror|mōlior|morior|nāscor|patior|peregrīnor|potior|proficīscor|rūsticor|sequor|ūtor|vēscor)$/;
-var OPEN = "utrum ut nē sī nisi dum quoniam quod quia postquam ubi quandō cūr quārē unde num utrum quot quamquam etsi cum quōmodo dummodo antequam priusquam dōnec".split(" ");
+var DEP = /^(arbitror|cōnor|ēgredior|experior|fateor|fruor|fungor|hortor|loquor|mīror|mōlior|morior|nāscor|patior|peregrīnor|potior|proficīscor|queror|rūsticor|sequor|ūtor|vēscor)$/;
+var OPEN = "utrum ut nē sī nisi dum quoniam quod quia postquam ubi quandō cūr quārē unde num utrum quot quamquam etsi etsī cum quōmodo dummodo antequam priusquam dōnec".split(" ");
 function key(words) { return arr(words).map(function (w) { return low(w.w); }).join(" ").replace(/[.,!?;:“”‘’"]/g, ""); }
 function links(words) {
   var W = arr(words), n = W.length, i, j, k, L = [], B = [], used = {}, pend = [];
@@ -42,11 +42,13 @@ function links(words) {
       return R(q) === "verb" && (/infinitive/.test(tag[q]) || /infinitive/.test(f[q]) ||
         (!f[q] && !tag[q] && /(āre|ēre|ere|īre|esse|posse|isse|ārī|ērī|īrī|ferre)$/.test(w[q]) && !FINITE[tag[q]]));
     });
+  /* the supines (audītum after a verb of going, dictū beside an adjective): no finite verb, their lines are drawn by themselves */
+  var sup = W.map(function (x, q) { return R(q) === "verb" && (/supine/.test(tag[q]) || /supine/.test(f[q])); });
   var part = W.map(function (x, q) { return R(q) === "verb" && Number.isInteger(x.pv) && x.of === undefined; });     /* the participle of a two-word verb */
   var help = W.map(function (x, q) { return R(q) === "verb" && Number.isInteger(x.of) && x.of >= 0 && x.of < n && R(x.of) === "verb"; });
   var head = function (q) { return help[q] ? W[q].of : q; };
   var verbs = [], fin = [];
-  for (i = 0; i < n; i++) { if (R(i) === "verb" && !help[i]) { verbs.push(i); if (!inf[i]) { fin.push(i); } } }
+  for (i = 0; i < n; i++) { if (R(i) === "verb" && !help[i] && !sup[i]) { verbs.push(i); if (!inf[i]) { fin.push(i); } } }
   /* a participle without pv, beside a form of sum (laudātus est, tagged as a verb both) */
   for (i = 0; i < n; i++) {
     if (R(i) === "verb" && lem[i] === "sum" && !help[i]) {
@@ -328,6 +330,8 @@ function links(words) {
     if (gq >= 0) { put(head(gq), i); continue; }
     /* vae mihi, woe to me: the dative belongs to the cry */
     if (r === "dat" && i > 0 && lem[i - 1] === "vae") { put(i - 1, i); continue; }
+    /* the object of a supine stands right before it, with its own describing words */
+    if (r === "acc" && pre < 0 && supOf(i) >= 0) { put(supOf(i), i); continue; }
     /* the person who may: the dative belongs to licet, not to the infinitive next to it (Vōbīs exīre licet) */
     if (r === "dat" && pre < 0 && v >= 0 && lem[v] === "licet") { put(v, i); continue; }
     /* a preposition's words between a noun and its active participle: dē stēllīs loquentem */
@@ -432,8 +436,17 @@ function links(words) {
       /^(plūs|plūrēs|magis|melior|maior|minor|peior|minus)$/.test(w[q]);
   }
   function accHome(q, v0, n0) { if (v0 >= 0 && !(v0 < n0 ? q > v0 : q < v0)) { bad("acc of two verbs " + W[q].w); } return n0; }
+  function supOf(q) {
+    for (var y = q + 1; y < n && (sup[y] || hd[y] === q); y++) { if (sup[y] && /um$/.test(w[y])) { return y; } }
+    return -1;
+  }
   /* ---- verbs that hang on verbs */
   for (i = 0; i < n; i++) {
+    if (sup[i]) {
+      var sh = /ū$/.test(w[i]) ? i - 1 : finOf(i);
+      if (sh >= 0) { put(sh, i, "cl"); } else { bad("supine alone"); }
+      continue;
+    }
     if (help[i]) { put(W[i].of, i, "adj"); }
     if (!inf[i] || help[i]) { continue; }
     var g = Number.isInteger(W[i].stmt) && R(W[i].stmt) === "verb" ? head(W[i].stmt) : finOf(i),
