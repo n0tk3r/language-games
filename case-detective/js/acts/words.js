@@ -176,6 +176,8 @@ function form(lem, f, more) {
 }
 A.form = form;
 
+/* verbs whose object stands in the ablative; towns and the like, which need no preposition */
+var ABL = /^(ūtor|fruor|fungor|potior|vēscor)$/, TOWN = /^(Rōma|Athēnae|Syrācūsae|Carthāgō|domus|rūs)$/;
 /* ---- reading the sentence */
 var PREP = "ā ab abs in cum ad dē ē ex sine sub ultrā per post prō trāns prae ante inter propter contrā apud".split(" "),
   CASE = { nom: "nom", acc: "acc", gen: "gen", dat: "dat", abl: "abl", voc: "voc", pred: "nom", agent: "abl", means: "abl", where: "abl", time: "abl", whole:
@@ -185,6 +187,7 @@ function no(why) { A.why = why; return null; }
 function plural(q, w, c, vp) {
   var th = THING[q.lemma] || "", e = low(w).replace(/[.,!?;:]/g, ""), n = / n\b/.test(th), v = / e\b/.test(th);
   if (q.pl != null) { return q.pl; }
+  if (/ 1\b/.test(th) || q.r === "loc" || TOWN.test(q.lemma)) { return false; }
   if (/^(litterae|dīvitiae|cōpiae|maiōrēs|hostēs|vīrēs|coniūrātī|līberī)$/.test(q.lemma)) { return q.lemma !== "litterae"; }
   if (e === "vīs") { return false; }
   if (c === "gen") { return /um$/.test(e); }
@@ -199,7 +202,7 @@ function plural(q, w, c, vp) {
 A.read = function (words, joins, en, half) {
   var W = words, n = W.length, L = joins && joins.l, kids = {}, used = {}, i, vi = -1, V, m = { more: [] }, f, bad = "";
   A.why = "";
-  if (!L || n > 9) { return no("no joins or too long"); }
+  if (!L || n > (half ? 14 : 9)) { return no("no joins or too long"); }
   if (half) {
     for (i in half.skip) { used[i] = 1; }
     L = L.filter(function (l) { return !used[l[0]] && !used[l[1]] && l[2] !== "cl"; });
@@ -215,24 +218,41 @@ A.read = function (words, joins, en, half) {
     f = half.f;
     half.w.forEach(function (j) { used[j] = 1; });
   } else if (!verbs.length) { return no("no verb"); }
-  else if (verbs.length === 1) { vi = verbs[0]; V = { w: [vi], text: W[vi].w, lem: lem(vi) }; f = form(V.lem, V.text); }
+  else if (verbs.length === 1) { vi = verbs[0]; V = { w: [vi], text: W[vi].w, lem: lem(vi) }; f = A.form(V.lem, V.text, null, W[vi].tag); }
   else if (verbs.length === 2) { /* a verb of two words */
     var a = verbs[0], b = verbs[1]; if (lem(a) === "sum") { a = verbs[1]; b = verbs[0]; }
     if (lem(b) !== "sum" || lem(a) === "sum") { return no("two verbs"); }
-    f = form(lem(a), W[a].w + " " + W[b].w); vi = a; V = { w: verbs, text: W[verbs[0]].w + " " + W[verbs[1]].w, lem: lem(a) }; used[b] = 1;
+    f = A.form(lem(a), W[a].w + " " + W[b].w); vi = a; V = { w: verbs, text: W[verbs[0]].w + " " + W[verbs[1]].w, lem: lem(a) }; used[b] = 1;
   } else { return no("verbs"); }
   if (!VERB[V.lem] && !(half && half.main)) { return no("verb " + V.lem); }
   if (!f) { return no("form " + V.lem + " " + V.text); }
-  if (!half && /subjunctive/.test(W[vi].tag || "")) { return no("subjunctive"); }
+  if (!half && /subjunctive/.test(W[vi].tag || "")) {
+    /* "eāmus": let us go */
+    if (!/^\W*(<b>)?(let|may)\b/i.test(en || "")) { return no("subjunctive"); }
+    f = { t: "fu", p: f.p, pass: f.pass };
+    V.let = true;
+  }
   V.t = f.t;
   V.p = f.p;
   V.pass = !!f.pass;
   V.imp = !!f.imp;
-  V.deed = half && half.main ? "nest" : V.lem === "tollō" && /\b(away|remov)/i.test(en || "") ? "take" :
+  V.deed = W[vi].deed ? W[vi].deed : half && half.main ? "nest" : V.lem === "tollō" && /\b(away|remov)/i.test(en || "") ? "take" :
     V.lem === "referō" && /report/i.test(en || "") ? "tell" : VERB[V.lem].deed;
+  if (V.deed === "nest" && !(half && half.main)) { return no("only a helper"); }
   m.verb = V;
   used[vi] = 1;
   L.forEach(function (l) { (kids[l[0]] = kids[l[0]] || []).push([l[1], l[2]]); });
+  /* what only says when, or how: the sign for its plate */
+  function apart(j) {
+    var p = (kids[j] || []).map(function (k) { return low(W[k[0]].w); }), l = lem(j);
+    if (l === "vōx" && W[j].r === "abl" && p.indexOf("ūnā") >= 0) { return "@vox"; }
+    if (l === "speculum" && p.indexOf("in") >= 0) { return "@speculum"; }
+    if (l === "aestās" && W[j].r === "abl") { return "@aestas"; }
+    if (/^(ante|post)$/.test(p[0] || "") && W[j].r === "acc") {
+      return /^(nox|vesper)$/.test(l) ? "moon" : TIME.test(l) || l === "cēna" ? "clock" : l === "iter" ? "clock" : /^(tū|ego|is|ille|hic)$/.test(l) ? "clock" : null;
+    }
+    return null;
+  }
   /* words that only stand on a plate: a time, a manner */
   function aside(j) {
     var a = [j];
@@ -262,6 +282,8 @@ A.read = function (words, joins, en, half) {
     y.forEach(function (k) {
       var x = k[0], y;
       if (used[x]) { return; }
+      /* "mātrī cāra est": for whom he is so */
+      if (W[x].r === "dat" && !/^for whom/.test(W[x].tag || "") && V.lem === "sum" && !o.than && r === "nom") { o.than = phrase(x, "dat"); o.like = ADJ[q.lemma] !== undefined ? q.lemma : ""; if (q.lemma === "amīcus") { o.lem = o.like = "fidēlis"; o.isAdj = true; } return; }
       if (prep(x)) { o.prep = low(W[x].w); used[x] = 1; o.all.push(x); return; }
       if (k[1] === "of") { y = phrase(x, "gen"); if (o.own) { bad = "two owners"; } o.own = y; return; }
       if (OWNADJ[lem(x)]) { o.poss = [x, lem(x)]; used[x] = 1; o.all.push(x); return; }
@@ -277,7 +299,7 @@ A.read = function (words, joins, en, half) {
         }
         if (o.than || r !== "nom" || V.lem !== "sum" || !W[z].r) { bad = "adj with more"; return; }
         /* "clārior quam ille", "patre maior", "patrī similis", "mihi cārus" */
-        if (!(degree(W[x]) === 1 ? /^(nom|compar|abl)$/ : /^(similis|dissimilis)$/.test(lem(x)) ? /^(dat|gen)$/ : lem(x) === "cārus" ? /^dat$/ :
+        if (!(degree(W[x]) === 1 ? /^(nom|compar|abl)$/ : /^(similis|dissimilis)$/.test(lem(x)) ? /^(dat|gen)$/ : lem(x) === "cārus" || W[z].r === "dat" && !/^for whom/.test(W[z].tag || "") ? /^dat$/ :
               /^$/).test(W[z].r)) {
           bad = "adj with more";
           return;
@@ -297,12 +319,15 @@ A.read = function (words, joins, en, half) {
   }
   (kids[vi] || []).forEach(function (k) {
     var j = k[0], r = W[j].r, o, key;
-    if (used[j]) { return; }
+    if (used[j] || W[j].mute || W[j].sign != null) { return; }
     if (!r) { if (ADV[lem(j)] !== undefined || lem(j) === "nōn") { return; } r = /^(mē|tē|nihil|quid|sē)$/.test(low(W[j].w)) ? "acc" : ""; }
     if (!r) { bad = "word " + lem(j); return; }
+    if (W[j].aside == null) { W[j].aside = apart(j); }
+    /* "ante noctem", "post iter": a time on a plate; "ūnā vōce"; "in speculō" belongs to the mirror that is there already */
+    if (W[j].aside != null) { m.more.push([aside(j), W[j].aside]); return; }
     if (r === "time" || (/^(studium|cūra)$/.test(lem(j)) && (kids[j] || []).some(function (k) { return low(W[k[0]].w) === "cum"; })) ||
               (/^(manner|abl|means)$/.test(r) && !(kids[j] || []).some(function (k) { return prep(k[0]); }) &&
-                  (TIME.test(lem(j)) || (MANNER.test(lem(j)) && !/^(free|lack)$/.test(V.deed))))) {
+                  (TIME.test(lem(j)) || (MANNER.test(lem(j)) && !/^(free|lack)$/.test(V.deed)))) && !(ABL.test(V.lem) && /^(abl|means)$/.test(r))) {
       o = aside(j);
       m.more.push([o, TIME.test(lem(j)) ? /^(diēs|prīmā lūce|lūx)$/.test(lem(j)) ? "sun" : lem(j) === "nox" ? "moon" : "clock" : lem(j) === "modus" ||
         lem(j) === "animus" ||
@@ -321,13 +346,18 @@ A.read = function (words, joins, en, half) {
       o = phrase(j, r);
       o.prep = "cum";
     } else { o = phrase(j, r); }
-    key = r === "nom" ? "S" : r === "acc" && !o.prep ? "O" : r === "dat" ? "D" : r === "pred" ? "P" : r === "agent" || (/^(ā|ab)$/.test(o.prep) && V.pass) ?
+    key = W[j].job ? W[j].job : r === "nom" ? "S" : r === "loc" ? "at" : !o.prep && VERB[V.lem] && VERB[V.lem].go && TOWN.test(o.lem) ?
+      (r === "acc" ? "to" : r === "abl" ? "from" : "at") : /^(abl|means)$/.test(r) && !o.prep && ABL.test(V.lem) ? "O" : r === "acc" && !o.prep ? "O" : r === "dat" ? "D" : r === "pred" ? "P" : r === "agent" || (/^(ā|ab)$/.test(o.prep) && V.pass) ?
       "A" : o.prep === "cum" || r === "accomp" ? "C" : r === "means" ? "T" : o.prep === "in" ? (o.cs === "acc" ? "to" : "at") : o.prep === "ad" ? "to" :
       o.prep === "dē" && /\babout\b/i.test(en || "") ? "about" : /^(ā|ab|ē|ex|dē)$/.test(o.prep) || r === "from" ? "from" : r === "voc" ? "voc" :
-      r === "where" ? "at" : o.prep === "sine" || (/^(sep|abl)$/.test(r) && V.deed === "lack") ? "N" :
+      r === "where" || o.prep === "ante" && PLACE[o.lem] ? "at" : o.prep === "sine" || (/^(sep|abl)$/.test(r) && V.deed === "lack") ? "N" :
       r === "abl" && !o.prep && /^(vīs|verbum|carmen|litterae|manus|gladius|hasta|dōnum)$/.test(o.lem) ? "T" : "";
     if (!key) { bad = bad || "job " + r + " " + o.prep; return; }
-    if (key === "S" && m.S && V.lem === "sum") { key = "P"; }
+    if (key === "S" && m.S && /^(sum|fīō)$/.test(V.lem)) {
+      key = "P";
+      /* "tam fīrma est arbor": the noun is the one spoken of */
+      if (ADJ[m.S.lem] !== undefined && !WHO[m.S.lem] && ADJ[o.lem] === undefined) { m.P = m.S; m.P.isAdj = true; m.S = o; return; }
+    }
     if (m[key]) {
       /* "poēta et nauta": two and two make one group */
       if (m.two || !/^[SO]$/.test(key) || !W.some(function (w, i) { return /^(et|et\/|et\.\.\. et|-que)$/.test(w.lemma) && !used[i]; }) && !/que$/.test(W[j].w)) {
@@ -341,7 +371,9 @@ A.read = function (words, joins, en, half) {
   });
   for (i = 0; i < n; i++) {
     if (used[i]) { continue; }
-    if (lem(i) === "nōn") {
+    if (W[i].mute) { used[i] = 1; continue; }
+    if (W[i].sign != null && !W[i].r) { m.more.push([[i], W[i].sign]); used[i] = 1; continue; }
+    if (lem(i) === "nōn" || lem(i) === "numquam") {
       m.no = i;
       used[i] = 1;
     } else if (lem(i) === "quam" && i + 1 < n && !used[i + 1] && !W[i + 1].r && (ADV[lem(i + 1)] || ADJ[lem(i + 1)]) !== undefined && degree(W[i + 1]) === 2) {
@@ -370,11 +402,12 @@ A.read = function (words, joins, en, half) {
         if (m[k] && m[k].all.indexOf(i + 1) >= 0) { m[k].all.push(i); m[k].all.sort(function (x, y) { return x - y; }); used[i] = 1; }
       });
       if (!used[i]) { bad = "quam"; }
-    } else if (W[i].r === "voc" && !L.some(function (l) { return l[1] === i; }) && (V.p === 2 || V.p === 5) && !m.S && !V.pass) {
+    } else if (W[i].r === "voc" && ADJ[lem(i)] === undefined && !OWNADJ[lem(i)] && !L.some(function (l) { return l[1] === i; }) && (V.p === 2 || V.p === 5) && !m.S && !V.pass) {
       /* whoever is called is the one who does it */
       m.S = phrase(i, "voc");
+      for (f = 0; f < n; f++) { if (W[f].r === "voc" && !used[f] && OWNADJ[lem(f)]) { used[f] = 1; m.S.all.push(f); m.S.all.sort(function (x, y) { return x - y; }); } }
       for (f = 0; f < n; f++) { if (/^ō$/i.test(lem(f))) { m.S.all.unshift(f); } }
-    } else if (W[i].r === "voc" && L.some(function (l) { return l[1] === i; })) {
+    } else if (W[i].r === "voc" && (L.some(function (l) { return l[1] === i; }) || OWNADJ[lem(i)])) {
       continue;
     } else if (lem(i) === "grātiās agere") {
       return no("gratias");
@@ -382,9 +415,10 @@ A.read = function (words, joins, en, half) {
       bad = bad || "left " + lem(i);
     }
   }
+  W.forEach(function (w, i) { if (!bad && w.r === "voc" && !used[i]) { bad = "left " + w.lemma; } });
   if (bad) { return no(bad); }
   /* the quality that somebody or something is said to have: "Via longa est" */
-  if (V.lem === "sum" && !m.P && m.S && !m.at) {
+  if (/^(sum|fīō)$/.test(V.lem) && !m.P && m.S && !m.at) {
     var qs = m.S.adj.filter(function (d) { return !/^(hic|ille|iste|ipse|is|īdem|multus|omnis)$/.test(d[1]); }), qd = qs[qs.length - 1];
     if (qd && !/\bthere (is|are|was|were|will)/i.test(en || "")) {
       m.S.adj = m.S.adj.filter(function (d) { return d !== qd; });
@@ -393,12 +427,26 @@ A.read = function (words, joins, en, half) {
       m.S.all = m.S.all.filter(function (x) { if (lem(x) === "quam") { m.P.all.unshift(x); return false; } return true; });
     }
   }
-  if (m.S && m.S.than) { if (!m.P || !m.P.isAdj) { return no("than"); } m.K = m.S.than; m.like = m.S.like; }
-  if (m.P && m.P.than) { m.K = m.P.than; m.like = m.P.like; }
   if (m.at && m.at.prep === "sub" && !(m.at.lem === "mōns" && V.lem === "sum")) { return no("under"); }
-  if (m.about) { if (m.O || !/^(think|say|tell|write|read|warn)$/.test(V.deed)) { return no("about"); } }
+  if (m.about) { if (m.O || !/^(think|say|tell|write|read|warn|complain)$/.test(V.deed)) { return no("about"); } }
+  /* "Sī fortēs erant": only the ending says who it was */
+  if (/^(sum|fīō)$/.test(V.lem) && m.S && !m.P && !m.at && !m.two && !(half && half.main) && (half || V.p === 1 || V.p === 2 || V.p === 4 || V.p === 5) && !/\bthere (is|are|was|were|will|has|had)/i.test(en || "") &&
+      !(V.lem === "fīō" && V.p % 3 === 0 && ADJ[m.S.lem] === undefined) && !PRO[m.S.lem] && !/^(is|hic|ille|iste|ipse|īdem|quī|quis|nēmō|nihil)$/.test(m.S.lem)) {
+    m.P = m.S;
+    m.S = null;
+    m.P.r = "pred";
+    if (ADJ[m.P.lem] !== undefined && !(WHO[m.P.lem] && !/^\+/.test(ADJ[m.P.lem]))) { m.P.isAdj = true; }
+  }
+  if (V.lem === "sum" && !m.P && !m.at && W.some(function (w, i) { return /^i?ubi$|^ibi$/.test(lem(i)); })) { m.at = { i: -1, lem: "ubi", r: "where", cs: "abl", adj: [], all: [], prep: "" }; }
+  if (V.lem === "sum" && m.D && (m.P || {}).isAdj !== false && W[m.D.i].r === "dat") {
+    /* "liber mihi ūtilis est": for whom he is so; "mihi sapiēns est", in my eyes, is another picture (pair.js) */
+    if (/^for whom/.test(W[m.D.i].tag || "")) { return no("for whom"); }
+    if (m.P && ADJ[m.P.lem] !== undefined && !m.K) { m.K = m.D; m.like = m.P.lem; m.D = null; m.P.isAdj = true; }
+  }
+  if (m.S && m.S.than) { if (!m.P || !m.P.isAdj) { return no("than"); } m.K = m.S.than; m.like = m.S.like || m.P.lem; }
+  if (m.P && m.P.than) { m.K = m.P.than; m.like = m.P.like || m.P.lem; }
   /* what each phrase is on the stage */
-  ["S", "O", "D", "P", "A", "C", "T", "at", "to", "from", "about", "N", "K"].forEach(function (k) { if (m[k]) { cast(m[k], k); } });
+  ["S", "O", "D", "P", "A", "C", "T", "at", "to", "from", "about", "N", "K"].forEach(function (k) { if (m[k] && m[k].i >= 0) { cast(m[k], k); } });
   if (m.two && !bad) {
     cast(m.two[1], m.two[0] + "2");
     f = m[m.two[0]];
@@ -416,14 +464,20 @@ A.read = function (words, joins, en, half) {
   }
   function cast(o, k) {
     var q = W[o.i], l = o.lem, c = o.cs, num = null, w = low(q.w).replace(/[.,!?;:]/g, ""), fem = /(a|ae|am|ā|ās|ārum)$/.test(w) && !/(ia)$/.test(w);
-    if (k === "P" && (o.isAdj || (ADJ[l] !== undefined && !(WHO[l] && !/^\+/.test(ADJ[l]))))) {
+    if (q.fig) {
+      /* whoever stands for it is known already (the "he" of the other clause) */
+      for (f in q.fig) { o[f] = q.fig[f]; }
+      if (o.pl == null) { o.pl = o.num > 1; }
+      num = o.num;
+      o.num = 0;
+    } else if (k === "P" && (o.isAdj || (ADJ[l] !== undefined && !(WHO[l] && !/^\+/.test(ADJ[l]))))) {
       o.kind = "adj";
       o.deg = degree(q);
       if (OWNADJ[l]) { bad = "pred own"; }
       return;
     }
     if (k === "P" && OWNADJ[l]) { bad = "pred own"; return; }
-    if (k === "K" && /^(ille|hic|iste|is)$/.test(l) && m.S.kind) {
+    if (q.fig) { c = o.cs; } else if (k === "K" && /^(ille|hic|iste|is)$/.test(l) && m.S.kind) {
       /* "quam illī": others of the same kind */
       ["kind", "art", "flag", "pl", "fem"].forEach(function (z) { o[z] = m.S[z]; });
       o.who = (m.S.who || []).slice(1).concat((m.S.who || []).slice(0, 1));
@@ -535,7 +589,8 @@ A.read = function (words, joins, en, half) {
     if (o.own && o.own.poss && o.own.poss[1] === "suus") { bad = "whose friend's friend"; return; }
     if (o.poss) { o.owner = o.poss[1]; }
     /* how many */
-    num = o.pl ? 2 : 1;
+    num = num || (o.pl ? 2 : 1);
+    if (q.fig) { o.num = num; return; }
     o.adj.forEach(function (d) {
       var s = ADJ[d[1]];
       if (/^n\d$/.test(s)) {
@@ -552,6 +607,10 @@ A.read = function (words, joins, en, half) {
     });
     if (o.crowd) { num = Math.max(3, num); }
     o.num = num;
+    if (o.art === "equus" && o.adj.some(function (d) { return d[1] === "candidus"; })) {
+      o.art = "equus2";
+      o.adj = o.adj.filter(function (d) { return d[1] !== "candidus"; });
+    }
   }
   if (bad) { return no(bad); }
   if ((m.at && !PLACE[m.at.lem]) || (m.to && !PLACE[m.to.lem] && m.to.kind !== "folk") || (m.from && !PLACE[m.from.lem] && m.from.kind !== "folk")) {
