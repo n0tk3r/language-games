@@ -6991,7 +6991,7 @@
   function onlyBars(a) {
     var w = window.innerWidth, h = window.innerHeight, same = !!a.at && a.at.w === w && Math.abs(h - a.at.h) <= BARS;
     if (!same) { a.at = { w: w, h: h }; }
-    return same && touchScreen && w < 600 && !wideLayout();
+    return same && touchScreen && w < 600 && w < h && !wideLayout();
   }
   /* keep: the player has asked for another ending, so the stage stays even where the page gets a little too long for it */
   function actShow(v, c, still, keep) {
@@ -7002,6 +7002,7 @@
     small = stay ? (a.words ? 1 : 2) : a && a.ctl && keep && a.ctl.small() ? 1 : 0;
     if (a && keep) { a.w = window.innerWidth; } else { keep = !!(a && a.words && a.w === window.innerWidth); }
     if (bars && a.note && why.on) { a.late = true; linesShow(v, wordsNow(c), still, null); return; }     /* (it plays in the open note: actLate) */
+    if (a) { a.late = false; }
     if (a && !a.ctl) {
       try {
         a.ctl = X.open(v, a, { over: pageOver, more: function () { return moreRoom(v, still); }, wide: wideLayout, phone: function () { return window.innerWidth < 600; }, right: c.ok && noteIsMark(v), quiet: reduced(), icon: icon,

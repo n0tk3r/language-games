@@ -46,7 +46,7 @@ A.open = function (v, act, o) {
   var S = act.s, now = act.i, calm = false, dead = false, first = true;
   var box = el("div", "act"), scene = el("div", "act-scene", ""), rail = el("div", "act-rail"), sw = null;
   var again = round("act-again", "Play again", o.icon("replay")), pause = round("act-pause", "Pause", '<span class="act-pp" aria-hidden="true"></span>');
-  var tap = el("button", "act-tap"), cl = el("div", "act-cur l"), cr = el("div", "act-cur r"), stage, me, at = 0, tight = 0, shutT = 0, held = null;
+  var tap = el("button", "act-tap"), cl = el("div", "act-cur l"), cr = el("div", "act-cur r"), stage, me, at = 0, tight = 0, shutT = 0, held = null, stood = null;
   tap.type = "button";
   tap.tabIndex = -1;
   tap.setAttribute("aria-label", "Play the scene again");
@@ -159,7 +159,7 @@ A.open = function (v, act, o) {
       v.insertBefore(rail, box.nextSibling);
       /* without its styles (css/acts.css) there is no stage */
       if (root.getComputedStyle(scene).position !== "absolute") { drop(); return false; }
-      if (held) { try { held.focus({ preventScroll: true }); } catch (e) { /* ignore */ } held = null; }
+      if (held) { try { held.focus({ preventScroll: true }); } catch (e) { /* ignore */ } stood = held; held = null; }
     }
     v.classList.add("has-act");
     do { L = plans(); for (i = 0; i < L.length; i++) { if (set(L[i][0], L[i][1])) { at = i; return true; } } } while (o.more());
@@ -183,6 +183,8 @@ A.open = function (v, act, o) {
     if (v.classList.contains("act-side")) { hi = Math.max(h, Math.min(230, side())); }
     while (hi - lo > 2) { m = (lo + hi) / 2; v.style.setProperty("--act-h", Math.floor(m) + "px"); if (o.over() <= 0) { lo = Math.floor(m); } else { hi = m; } }
     v.style.setProperty("--act-h", Math.floor(lo) + "px");
+    if (stood && !stood.offsetWidth) { onward(); }     /* (the switch has left: see posts) */
+    stood = null;
     if (!stage) { start(); } else { stage.fit(); }
   }
   function start() {
@@ -205,15 +207,15 @@ A.open = function (v, act, o) {
     MODES.concat("has-act").forEach(function (c) { v.classList.remove(c); });
     if (box.parentNode) { box.parentNode.removeChild(box); rail.parentNode.removeChild(rail); }
   }
+  /* whoever stood on one of its buttons stands on the way on now */
+  function onward() { var i = v.querySelector("[data-primary]"); if (i) { try { i.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } }
   function drop() {
-    var i;
     dead = true;
     clearTimeout(shutT);
     if (stage) { stage.stop(); }
     Array.prototype.forEach.call(v.querySelectorAll(".act-hot"), function (w) { w.classList.remove("act-hot"); });
     hold();
-    /* (whoever stood on one of its buttons stands on the way on now) */
-    if (held) { i = v.querySelector("[data-primary]"); held = null; if (i) { try { i.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } }
+    if (held || stood) { held = stood = null; onward(); }
   }
   me = { i: now, fit: fit, less: less, grow: grow, small: function () { return at >= plans().length; }, hold: hold, drop: drop, stage: null, gone: function () { return dead; },
     /* the seconds after which the lines to a word may run: with the word's moment in the scene */
