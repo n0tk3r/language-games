@@ -46,7 +46,7 @@ A.open = function (v, act, o) {
   var S = act.s, now = act.i, calm = false, dead = false, first = true;
   var box = el("div", "act"), scene = el("div", "act-scene", ""), rail = el("div", "act-rail"), sw = null;
   var again = round("act-again", "Play again", o.icon("replay")), pause = round("act-pause", "Pause", '<span class="act-pp" aria-hidden="true"></span>');
-  var tap = el("button", "act-tap"), cl = el("div", "act-cur l"), cr = el("div", "act-cur r"), stage, me, at = 0, shutT = 0, held = null;
+  var tap = el("button", "act-tap"), cl = el("div", "act-cur l"), cr = el("div", "act-cur r"), stage, me, at = 0, small = false, shutT = 0, held = null;
   tap.type = "button";
   tap.tabIndex = -1;
   tap.setAttribute("aria-label", "Play the scene again");
@@ -113,7 +113,7 @@ A.open = function (v, act, o) {
   /* ---- the room. The stage stands under the parchment, the switch under the stage. Where the page would be too long,
      the note and the way on share a row ("act-row"; a right answer's note is then only its mark and "Why?"), on a low
      laptop screen the stage stands beside the note ("act-side"), and the game closes up what it can (o.more). */
-  var MODES = ["act-row", "act-pill", "act-side", "act-low", "act-slim"];
+  var MODES = ["act-row", "act-pill", "act-side", "act-low", "act-slim", "act-post"];
   function set(list, h) {
     MODES.forEach(function (c) { v.classList.toggle(c, list.indexOf(c) >= 0); });
     v.style.setProperty("--act-h", Math.round(h) + "px");
@@ -137,9 +137,17 @@ A.open = function (v, act, o) {
     }
     return L;
   }
-  /* keep: the stage stays even where the page gets too long for it (in its smallest place) */
-  function fit(keep) {
-    var i, L;
+  /* smaller places, on a phone, for a stage that was seen before the page got lower (fit's stay): play again and pause
+     stand beside the stage in place of under it ("act-post"). A switch keeps its own row. */
+  function posts() {
+    var w = box.parentNode.clientWidth - 62, c = ["act-low"].concat(o.right ? ["act-row", "act-pill"] : ["act-slim"], sw ? [] : ["act-post"]);
+    return !small || o.wide() || !o.phone() ? [] : (sw ? [100, 88] : [w / LOW, 118, 100, 88]).map(function (h) { return [c, h]; });
+  }
+  /* keep: the stage stays even where the page gets too long for it (in its smallest place); stay: and it may take one of
+     the smaller places, where none of the others has the room */
+  function fit(keep, stay) {
+    var i, L, n;
+    small = !!stay;
     if (dead) { return false; }
     if (!box.parentNode) {
       var ev = v.querySelector(".scroll-wrap");
@@ -151,13 +159,19 @@ A.open = function (v, act, o) {
     }
     v.classList.add("has-act");
     do { L = plans(); for (i = 0; i < L.length; i++) { if (set(L[i][0], L[i][1])) { at = i; return true; } } } while (o.more());
-    if (keep && L.length) { at = L.length - 1; return true; }
+    if (keep && L.length) {
+      n = L.length;
+      L = L.concat(posts());
+      for (i = n; i < L.length; i++) { if (set(L[i][0], L[i][1])) { at = i; return true; } }
+      at = L.length - 1;
+      return true;
+    }
     drop();
     return false;
   }
   /* a smaller place for the stage, when the lines on the parchment need the room; false: there is none */
   function less() {
-    var L = plans();
+    var L = plans().concat(posts());
     for (at++; at < L.length; at++) { if (set(L[at][0], L[at][1])) { return true; } }
     return false;
   }
