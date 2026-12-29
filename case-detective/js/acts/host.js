@@ -46,7 +46,7 @@ A.open = function (v, act, o) {
   var S = act.s, now = act.i, calm = false, dead = false, first = true;
   var box = el("div", "act"), scene = el("div", "act-scene", ""), rail = el("div", "act-rail"), sw = null;
   var again = round("act-again", "Play again", o.icon("replay")), pause = round("act-pause", "Pause", '<span class="act-pp" aria-hidden="true"></span>');
-  var tap = el("button", "act-tap"), cl = el("div", "act-cur l"), cr = el("div", "act-cur r"), stage, me, at = 0, small = false, shutT = 0, held = null;
+  var tap = el("button", "act-tap"), cl = el("div", "act-cur l"), cr = el("div", "act-cur r"), stage, me, at = 0, tight = 0, shutT = 0, held = null;
   tap.type = "button";
   tap.tabIndex = -1;
   tap.setAttribute("aria-label", "Play the scene again");
@@ -137,17 +137,21 @@ A.open = function (v, act, o) {
     }
     return L;
   }
-  /* smaller places, on a phone, for a stage that was seen before the page got lower (fit's stay): play again and pause
-     stand beside the stage in place of under it ("act-post"). A switch keeps its own row. */
+  /* smaller places, on a phone, for a stage that was seen before the page got lower: play again and pause stand beside the
+     stage in place of under it ("act-post"). A switch has its own row under a smaller stage; where that is still too much
+     (tight: 2) it leaves until the page is higher again. */
   function posts() {
-    var w = box.parentNode.clientWidth - 62, c = ["act-low"].concat(o.right ? ["act-row", "act-pill"] : ["act-slim"], sw ? [] : ["act-post"]);
-    return !small || o.wide() || !o.phone() ? [] : (sw ? [100, 88] : [w / LOW, 118, 100, 88]).map(function (h) { return [c, h]; });
+    var w = box.parentNode.clientWidth - 62, c = ["act-low"].concat(o.right ? ["act-row", "act-pill"] : ["act-slim"]), p = c.concat("act-post"), L = [];
+    if (!tight || o.wide() || !o.phone()) { return L; }
+    if (sw) { L.push([c, 100], [c, 88]); }
+    if (!sw || tight > 1) { L.push([p, w / LOW], [p, 118], [p, 100], [p, 88]); }
+    return L;
   }
-  /* keep: the stage stays even where the page gets too long for it (in its smallest place); stay: and it may take one of
-     the smaller places, where none of the others has the room */
-  function fit(keep, stay) {
+  /* keep: the stage stays even where the page gets too long for it (in its smallest place); small: it may take one of the
+     smaller places too (see posts), where none of the others has the room */
+  function fit(keep, small) {
     var i, L, n;
-    small = !!stay;
+    tight = small || 0;
     if (dead) { return false; }
     if (!box.parentNode) {
       var ev = v.querySelector(".scroll-wrap");
@@ -159,13 +163,10 @@ A.open = function (v, act, o) {
     }
     v.classList.add("has-act");
     do { L = plans(); for (i = 0; i < L.length; i++) { if (set(L[i][0], L[i][1])) { at = i; return true; } } } while (o.more());
-    if (keep && L.length) {
-      n = L.length;
-      L = L.concat(posts());
-      for (i = n; i < L.length; i++) { if (set(L[i][0], L[i][1])) { at = i; return true; } }
-      at = L.length - 1;
-      return true;
-    }
+    n = L.length;
+    L = L.concat(posts());
+    for (i = n; i < L.length; i++) { if (set(L[i][0], L[i][1])) { at = i; return true; } }
+    if (keep && L.length) { at = L.length - 1; return true; }
     drop();
     return false;
   }
@@ -214,7 +215,7 @@ A.open = function (v, act, o) {
     /* (whoever stood on one of its buttons stands on the way on now) */
     if (held) { i = v.querySelector("[data-primary]"); held = null; if (i) { try { i.focus({ preventScroll: true }); } catch (e) { /* ignore */ } } }
   }
-  me = { i: now, fit: fit, less: less, grow: grow, hold: hold, drop: drop, stage: null, gone: function () { return dead; },
+  me = { i: now, fit: fit, less: less, grow: grow, small: function () { return at >= plans().length; }, hold: hold, drop: drop, stage: null, gone: function () { return dead; },
     /* the seconds after which the lines to a word may run: with the word's moment in the scene */
     when: function () { return calm || (stage && !first && stage.still) ? null : S.v[now].cue.map(function (c) { return Math.min(5.5, c + wait()); }); },
     idea: function () { var q = S.v[now]; return first && q.first ? q.first : q.idea; } };
