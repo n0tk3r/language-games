@@ -6372,6 +6372,7 @@
     why.el.classList.remove("pinned");
     if (b) { b.setAttribute("aria-expanded", "false"); }
     if (refocus && b && b.isConnected) { try { b.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    if (R && R.cur && R.cur.act && R.cur.act.late) { setTimeout(actLate, 0); }
   }
   function whyToggle() { if (why.on && why.pinned) { whyClose(false, true); } else { why.mute = false; whyOpen(true); } }
   function whyPlace() {
@@ -6983,11 +6984,25 @@
      the stage goes or comes back, or shows another ending, he says what is true then (a.said: what he said last) */
   function actIdea(c) { var x = c.act && c.act.ctl; return x && !x.gone() && x.idea() || ""; }
   function actSay(c, instant) { if (c.act && (c.act.said || "") !== actIdea(c)) { sayReaction(instant); } }
+  /* The bars of a phone's browser come and go under a finger that drags the page, and the page gets lower and higher by
+     them. That is no other screen: a scene stays where it is seen, on the desk or in the open "Why?" note. true: only
+     that has happened since the scene was laid out (a phone held upright, as wide as then, and about as high). */
+  var BARS = 140, touchScreen = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  function onlyBars(a) {
+    var w = window.innerWidth, h = window.innerHeight, same = !!a.at && a.at.w === w && Math.abs(h - a.at.h) <= BARS;
+    if (!same) { a.at = { w: w, h: h }; }
+    return same && touchScreen && w < 600 && w < h && !wideLayout();
+  }
   /* keep: the player has asked for another ending, so the stage stays even where the page gets a little too long for it */
   function actShow(v, c, still, keep) {
-    var a = c.act, X = window.Acts, Y = window.Lines, tap = function () { Sfx.play("tap"); }, ctl, ok = false, n = 0;
+    var a = c.act, X = window.Acts, Y = window.Lines, tap = function () { Sfx.play("tap"); }, ctl, ok = false, n = 0, bars = !!a && onlyBars(a), stay, small;
     if (a && a.ctl && a.ctl.gone()) { a.ctl = null; }
-    if (a && keep) { a.w = window.innerWidth; } else { keep = !!(a && a.words && a.w === window.innerWidth); }     /* (the bars of a phone's browser come and go) */
+    /* (small: the stage may take a smaller place than after an answer, and keeps it while the ending is changed there) */
+    stay = bars && still && !!a.ctl;
+    small = stay ? (a.words ? 1 : 2) : a && a.ctl && keep && a.ctl.small() ? 1 : 0;
+    if (a && keep) { a.w = window.innerWidth; } else { keep = !!(a && a.words && a.w === window.innerWidth); }
+    if (bars && a.note && why.on) { a.late = true; linesShow(v, wordsNow(c), still, null); return; }     /* (it plays in the open note: actLate) */
+    if (a) { a.late = false; }
     if (a && !a.ctl) {
       try {
         a.ctl = X.open(v, a, { over: pageOver, more: function () { return moreRoom(v, still); }, wide: wideLayout, phone: function () { return window.innerWidth < 600; }, right: c.ok && noteIsMark(v), quiet: reduced(), icon: icon,
@@ -6995,12 +7010,12 @@
       } catch (e) { a.ctl = null; }
     }
     ctl = a ? a.ctl : null;
-    try { ok = !!ctl && ctl.fit(keep); if (ok) { actSay(c, still); } } catch (e1) { ok = false; }
+    try { ok = !!ctl && ctl.fit(keep, small); if (ok) { actSay(c, still); } } catch (e1) { ok = false; }
     if (a && !ok && a.words) { actRows(v, c, a.i); }     /* no stage any more: the question's own words again */
     linesShow(v, wordsNow(c), still, ok ? ctl.when() : null);
     /* the lines come first: a stage that leaves them no room gets a smaller place, or goes */
     while (ok && Y && Y.now && !Y.now() && Y.links(wordsNow(c)).l.length && n++ < 8) {
-      if (!ctl.less()) { if (keep) { ctl.fit(keep); break; } ctl.drop(); ok = false; }
+      if (!ctl.less()) { if ((keep || stay) && ctl.fit(keep, small)) { break; } ctl.drop(); ok = false; }
       if (!ok && a.words) { actRows(v, c, a.i); }
       linesShow(v, wordsNow(c), still, ok ? ctl.when() : null);
     }
@@ -7012,6 +7027,11 @@
       if (ok && a.note) { a.note.stop(); if (a.note.box.parentNode) { why.body.removeChild(a.note.box.parentNode); } a.note = null; }
       if (!ok && !a.note) { try { a.note = X.note(why.body, a, { en: plain(c.q.translation || ""), quiet: reduced(), tap: tap }); } catch (e3) { a.note = null; } }
     }
+  }
+  /* the note is shut again: a scene that stayed in it takes the room that the desk has now */
+  function actLate() {
+    var c = view === "play" && R ? R.cur : null;
+    if (!why.on && c && c.answered && c.act && c.act.late) { c.act.late = false; refit(); }
   }
   /* the parchment shows sentence i: its words with their labels, and its English. The tag says that another ending is no
      evidence but a game with the ending. */
