@@ -128,7 +128,8 @@
   /* ------------------------------------------------------------ storage
      The players belong to the site: js/players.js (LatinPlayers) keeps them for every game, with the sound
      and music switches of the device, in localStorage under "latinGames.v1". This game keeps the rest under
-     its own key: caseDetective.v1 = { v: 2, progress: { <player id>: { stars, solo, seen } }, piece }.
+     its own key: caseDetective.v1 = { v: 2, progress: { <player id>: { stars, solo, seen } }, piece }; (2.44) and, for a
+     player who has taken a chapter's test, marks (the best mark of each) and papers (a test not handed in yet).
      A player's stars, ribbons and seen-flags are kept for every file id, also for files that are not on show
      (another chapter, or a unit that is not loaded); the progress of an id that is no longer on the list of
      players is dropped. A save of version 2.1 (the flat shape: stars, solo, seen, sound, music, piece) has
@@ -143,6 +144,18 @@
   /* the progress of the player on the case (that player's own objects), and the settings of the device */
   var save = { stars: {}, solo: {}, seen: {}, sound: true, music: true, piece: 1 };
   var ID_RE = /^[A-Za-z0-9_:.\-]{1,60}$/;
+  /* a chapter test that is not handed in yet: the number its paper is drawn from, the answers so far, where the player
+     was, and a sign that tells whether the paper still is the one they were given on (js/tests.js) */
+  function cleanPaper(o) {
+    if (!o || typeof o !== "object" || !(+o.seed >= 1 && +o.seed < 2147483647) || typeof o.sig !== "string" || !Array.isArray(o.given)) { return null; }
+    return { seed: Math.floor(+o.seed), sig: o.sig.slice(0, 24), at: +o.at > 0 && +o.at < 60 ? Math.floor(+o.at) : 0, t: +o.t > 0 ? +o.t : 0,
+      given: o.given.slice(0, 40).map(function (g) { return typeof g === "string" ? g.slice(0, 80) : Array.isArray(g) ? g.slice(0, 20).map(function (x) { return typeof x === "number" ? x : null; }) : null; }) };
+  }
+  /* the best mark of a chapter test, and the questions of the last paper (the next one asks others first) */
+  function cleanMark(m) {
+    var g = m ? +m.got : NaN, n = m ? +m.of : NaN;
+    return n >= 1 && n <= 100 && g >= 0 && g <= n && Math.floor(g) === g ? { got: g, of: n, last: arr(m.last).filter(function (x) { return typeof x === "string" && x.length < 80; }).slice(0, 40) } : null;
+  }
   function cleanProgress(o) {
     var p = { stars: {}, solo: {}, seen: {} }, k, s;
     if (!o || typeof o !== "object") { return p; }
@@ -156,6 +169,14 @@
     }
     if (o.seen && typeof o.seen === "object") {
       for (k in o.seen) { if (own(o.seen, k) && ID_RE.test(k) && o.seen[k] === true) { p.seen[k] = true; } }
+    }
+    if (o.marks && typeof o.marks === "object") {
+      p.marks = {};
+      for (k in o.marks) { if (own(o.marks, k) && ID_RE.test(k)) { var mk = cleanMark(o.marks[k]); if (mk) { p.marks[k] = mk; } } }
+    }
+    if (o.papers && typeof o.papers === "object") {
+      p.papers = {};
+      for (k in o.papers) { if (own(o.papers, k) && ID_RE.test(k)) { var pa = cleanPaper(o.papers[k]); if (pa) { p.papers[k] = pa; } } }
     }
     return p;
   }
@@ -186,6 +207,7 @@
   function newer(o) { return !!o && typeof o.v === "number" && o.v > 2; }
   var saveNewer = false;   /* the stored save is a later version's: this page shows none of its stars and saves none */
   var unsaved = false;     /* the last write of the save failed: the storage is full, or switched off */
+  var paperDone = {};      /* the chapter tests handed in on this page: file id and number of the paper -> true */
   var wiped = {};          /* player id -> true: a "Reset progress" that is not written yet */
   function loadSave() {
     var o = readSave(), pr = progressIn(o), ids = listedIds(), drop = false, k, was;
@@ -270,6 +292,8 @@
     for (k in o.stars) { if (own(o.stars, k) && (p.stars[k] || 0) < o.stars[k]) { p.stars[k] = o.stars[k]; } }
     for (k in o.solo) { if (own(o.solo, k) && p.stars[k] === 3) { p.solo[k] = true; } }
     for (k in o.seen) { if (own(o.seen, k)) { p.seen[k] = true; } }
+    if (o.marks) { p.marks = p.marks || {}; for (k in o.marks) { if (own(o.marks, k) && (!p.marks[k] || p.marks[k].got < o.marks[k].got)) { p.marks[k] = o.marks[k]; } } }
+    if (o.papers) { p.papers = p.papers || {}; for (k in o.papers) { if (own(o.papers, k) && !paperDone[k + " " + o.papers[k].seed] && (!p.papers[k] || p.papers[k].t < o.papers[k].t)) { p.papers[k] = o.papers[k]; } } }
   }
   /* Written whole, for every player on the list: the player on the case as this page has it, with what the
      stored save has more of (on the games site every tab follows the player chosen last, so another tab may
@@ -296,6 +320,8 @@
       if (!own(prog, id)) { return; }
       if (was && !own(wiped, id)) { for (x in was) { if (own(was, x) && x !== "__proto__") { rec[x] = was[x]; } } }
       rec.stars = prog[id].stars; rec.solo = prog[id].solo; rec.seen = prog[id].seen;
+      /* (chapter tests: written once there is something, so the save of a player who took none stays as it was) */
+      ["marks", "papers"].forEach(function (n) { if (prog[id][n] && Object.keys(prog[id][n]).length) { rec[n] = prog[id][n]; } else { delete rec[n]; } });
       out.progress[id] = rec;
     });
     if (progressIn(cur)) { for (k in cur) { if (own(cur, k) && !own(out, k) && k !== "sound" && k !== "old" && k !== "asked" && k !== "__proto__") { out[k] = cur[k]; } } }
@@ -321,6 +347,8 @@
     save.stars = pr ? pr.stars : {};
     save.solo = pr ? pr.solo : {};
     save.seen = pr ? pr.seen : {};
+    save.marks = pr ? pr.marks || (pr.marks = {}) : {};
+    save.papers = pr ? pr.papers || (pr.papers = {}) : {};
   }
   function starsWon(id) { var pr = own(prog, id) ? prog[id] : null, t = 0; if (pr) { for (var k in pr.stars) { if (own(pr.stars, k)) { t += pr.stars[k]; } } } return t; }
 
@@ -1090,6 +1118,14 @@
     units.sort(function (a, b) { return a.chapter - b.chapter; });
     return any ? last : 0;
   }
+  /* (chapter tests) the test of a chapter: one file under "Tests", before the mock papers; its paper is drawn when it
+     is opened (js/tests.js) */
+  function addTests(units) {
+    units.forEach(function (u) {
+      if (u.drill || u.partial || u.files.some(function (f) { return !!f.chapterTest; })) { return; }   /* (a chapter that did not load whole has no test: its paper would have gaps) */
+      u.files = [{ id: "c" + u.chapter + "-ctest", title: "Chapter " + u.chapter + " Test", blurb: "", group: "test", chapterTest: u.chapter, questions: [] }].concat(u.files);
+    });
+  }
   /* the casebook of the player on the case: its files, its jobs, its charts, its Notebook */
   function useCasebook(units, plan, failed, nouns, p) {
     var ids = {};
@@ -1145,6 +1181,7 @@
         plan = planOwn(plan, p);
         plan.open.forEach(function (e) { var u = unitOf(e); if (u) { units.push(u); } else { failed.push(+e.chapter); } });
         var nouns = addDrill(units, plan, failed, p);
+        addTests(units);
         useCasebook(units, plan, failed, nouns, p);
         BOOK.partial = units.filter(function (u) { return !!u.partial; }).map(function (u) { return u.chapter; });
         BOOK.lost = lostOf(DRILL_SRC.concat(caseArtSrc(grade)));
@@ -1735,7 +1772,7 @@
   if (audioScrim) { audioScrim.addEventListener("click", function (e) { lastTap = { t: now(), x: e.clientX, y: e.clientY, el: audioScrim }; audioClose(false); }); }
 
   /* ----------------------------------------------------------- views */
-  var CAM = { players: 0, setup: 0, home: 0, claim: 0, briefing: 1, training: 2, play: 2, results: 3, "case": 1, finale: 3 };
+  var CAM = { players: 0, setup: 0, home: 0, claim: 0, briefing: 1, training: 2, play: 2, ctest: 2, results: 3, "case": 1, finale: 3 };
   /* (the question about the stars of 2.1 comes before the casebook, and has its look: its top bar, his size) */
   var LOOK = { claim: "home" };
   function setView(name, node, opts) {
@@ -1745,6 +1782,8 @@
     stepClose(false);
     /* (from question to question he stays as he stands: fitPlay sees to him) */
     if (name !== "play") { app.classList.remove("i-whole"); }
+    app.classList.remove("ct-on");
+    testFlush();
     /* (2.3) leaving the arrest destroys it (its figures, timers and keys), and the case screen lets go */
     finStop();
     if (name !== "case") { CV = null; }
@@ -3619,7 +3658,7 @@
   var FOLD = null;
   var STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-star"></use></svg>';
   /* the group headings: a name and a few words on what the group holds */
-  var SECTIONS = { "case": ["Case files", "the chapter’s grammar"], say: ["Say It", "whole sentences"], drill: ["Drills", ""], test: ["Tests", "mock tests and reviews"] };
+  var SECTIONS = { "case": ["Case files", "the chapter’s grammar"], say: ["Say It", "whole sentences"], drill: ["Drills", ""], test: ["Tests", ""] };
   function sectionWords(g, list, more) {
     var name = more && g === "case" ? "More case files" : SECTIONS[g][0], sub = SECTIONS[g][1];
     /* (the drills of a chapter: "Every noun", "Every verb", or both) */
@@ -3682,10 +3721,11 @@
      its flag; a no-clue ribbon sits over the stars. What the folder of 2.2 printed besides (its tab, the stamp's
      words) is in the row's name for a screen reader, word for word. */
   function rowHtml(f, nf, first, done, left, kind) {
-    var m = fileMarks(f, nf, first, done, left, kind);
-    return '<li><button type="button" class="fl' + (m.isNext ? " next" : "") + (m.closed ? " closed" : "") + '" data-file="' + esc(f.id) + '" aria-label="' + esc(m.label) + '">' +
+    var m = fileMarks(f, nf, first, done, left, kind), mk = f.chapterTest && save.marks[f.id];
+    if (f.chapterTest && !m.flag && own(save.papers, f.id)) { m.flag = "In progress"; }
+    return '<li><button type="button" class="fl' + (f.chapterTest ? " is-test" : "") + (m.isNext ? " next" : "") + (m.closed ? " closed" : "") + '" data-file="' + esc(f.id) + '" aria-label="' + esc(m.label) + '">' +
       '<span class="fl-no"><b>' + numOf(f) + '</b></span><span class="fl-t">' + txt(f.title) + "</span>" +
-      '<span class="fl-r">' + (m.flag || m.solo ? '<span class="fl-top">' + (m.solo ? RIBBON_SVG : "") + (m.flag ? '<span class="fl-flag">' + m.flag + "</span>" : "") + "</span>" : "") + starsHtml(m.s) + "</span></button></li>";
+      '<span class="fl-r">' + (m.flag || m.solo || mk ? '<span class="fl-top">' + (m.solo ? RIBBON_SVG : "") + (m.flag ? '<span class="fl-flag">' + m.flag + "</span>" : (mk ? '<span class="fl-mark">' + mk.got + "/" + mk.of + "</span>" : "")) + "</span>" : "") + starsHtml(m.s) + "</span></button></li>";
   }
   /* the files of a chapter outside its cases, group by group, each group under its heading (more: the chapter
      has a case, so its other case files are "More case files") */
@@ -4270,7 +4310,9 @@
      last, so another tab may play the same player: a star won there counts here too (and stays: see persist),
      and a "Reset progress" made there holds here as well. A casebook on show counts them again. */
   function progKey(p) {
-    return ["stars", "solo", "seen"].map(function (n) { return Object.keys(p[n]).sort().map(function (k) { return k + "=" + p[n][k]; }).join(","); }).join("|");
+    return ["stars", "solo", "seen"].map(function (n) { return Object.keys(p[n]).sort().map(function (k) { return k + "=" + p[n][k]; }).join(","); })
+      /* (chapter tests: the best marks, and which tests are in progress: what the casebook shows of them) */
+      .concat(["marks", "papers"].map(function (n) { var o = p[n] || {}; return Object.keys(o).sort().map(function (k) { return k + (n === "marks" ? "=" + o[k].got : ""); }).join(","); })).join("|");
   }
   function onProgress() {
     var o = readSave(), pr = progressIn(o);
@@ -4711,6 +4753,7 @@
     applyReserve();
   }
   function briefing(file, opts) {
+    if (file.chapterTest) { openTest(file); return; }
     opts = opts || {};
     var seen = !!save.seen[file.id];
     T = null;
@@ -8518,6 +8561,85 @@
         showQuestion(false);
       }
       return true;
+    }
+  };
+
+  /* ------------------------------------------------------------ the chapter tests
+     The screens are js/tests.js, the drawing and the marks js/tests-draw.js, what each chapter draws from
+     js/tests-data.js: the three are asked for when a test is opened. This is what the game lends them. */
+  var TEST_SRC = ["js/tests-data.js", "js/tests-draw.js", "js/tests.js"], testRandom = Math.random, testBusy = false, testLate = 0;
+  function openTest(f) {
+    var waiting = 2, from = view;
+    function show() {
+      testBusy = false;
+      if (view !== from) { return; }   /* (the player went on while the files came) */
+      if (window.CD_TESTS) { window.CD_TESTS.open(f); } else { say([{ html: "The test paper did not arrive. Please try again." }]); }
+    }
+    function one() { waiting--; if (!waiting) { if (window.CD_TEST_PLAN && window.CD_TEST_DRAW) { loadScript(TEST_SRC[2], show); } else { show(); } } }
+    if (window.CD_TESTS) { show(); return; }
+    if (testBusy) { return; }
+    testBusy = true;
+    loadScript(TEST_SRC[0], one); loadScript(TEST_SRC[1], one);
+  }
+  /* the answers of a test in progress are written a moment after the last tap, and at once when the test or the page is left */
+  function testFlush() { if (testLate) { clearTimeout(testLate); testLate = 0; persist(); } }
+  window.addEventListener("pagehide", testFlush);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { testFlush(); } });
+  /* a chart of the Notebook as the tests read it: blocks of rows of forms (chapters 2, 3 and 7 keep theirs in the unit) */
+  function testChart(id) {
+    var A = window.CD_ROW_CHARTS ? window.CD_ROW_CHARTS.charts : null, found = null, ms = null;
+    (Array.isArray(A) ? A : Object.keys(A || {}).map(function (k) { return A[k]; })).forEach(function (c) { if (c && c.id === id) { found = c; } });
+    if (found) { return found; }
+    if (id === "d1") { ms = D.declension.models.map(function (m) { var o = { word: m.word, meaning: m.meaning, forms: {} }; D.declension.rows.forEach(function (r) { o.forms[r.k] = [m.stem + r.sg, m.stem + r.pl]; }); return o; }); }
+    else { Object.keys(window.CD_UNITS || {}).forEach(function (k) { arr(window.CD_UNITS[k].charts).forEach(function (c) { if (c.id === id) { ms = c.models; } }); }); }
+    return ms ? { id: id, title: "", blocks: [0, 1].map(function (n) {
+      return { label: n ? "Plural" : "Singular", cols: ms.map(function (m) { return { w: m.word, entry: m.word, gloss: m.meaning }; }),
+        rows: ["nom", "gen", "dat", "acc", "abl"].map(function (k) { return { label: D.cases[k].name.slice(0, 3) + ".", name: D.cases[k].name.toLowerCase(), cells: ms.map(function (m) { return { f: String(m.forms[k][n]).replace("|", "") }; }) }; }) };
+    }) } : null;
+  }
+  window.CD_TESTS_HOST = {
+    app: app, el: el, esc: esc, rich: rich, plain: function (s) { return plain(s); }, icon: icon, stars: function (n) { return starsHtml(n); }, chip: function (o, x) { return optionChip(o, x); },
+    sentence: function (w, m) { return sentenceText(w, m); }, miss: missButton, resetMiss: function () { missWhys = []; },
+    fileOf: function (id) { var u = null, f = fileById(id); if (f) { return f; } for (var k in UNITS) { arr(UNITS[k].files).forEach(function (x) { if (x.id === id) { u = x; } }); } return u; },
+    chartOf: testChart, tiles: trTiles, judge: trJudgeQ, random: function () { return testRandom(); }, seed: function (fn) { testRandom = fn; },
+    whose: function () { return whose(player.name).replace(/\u2019s$/, ""); }, chapterTitle: function (n) { return chapterInfo(n).short || ""; }, marks: function () { return save.marks; },
+    paper: function (id) { return own(save.papers, id) ? save.papers[id] : null; },
+    keepPaper: function (id, o) {
+      var all = save.papers, t = Date.now();
+      all[id] = { seed: o.seed, sig: o.sig, at: o.at, given: o.given, t: t };
+      /* (eight tests in progress are enough: the one left longest ago makes way) */
+      Object.keys(all).sort(function (a, b) { return all[b].t - all[a].t; }).slice(8).forEach(function (k) { delete all[k]; });
+      clearTimeout(testLate); testLate = setTimeout(testFlush, 400);
+    },
+    endPaper: function (id) { if (own(save.papers, id)) { paperDone[id + " " + save.papers[id].seed] = true; delete save.papers[id]; } },
+    over: pageOver, mid: setMid, notebook: function (on) { nbBtn.hidden = !on; }, mood: mood, sound: function (n) { try { Sfx.play(n); } catch (e) { /* ignore */ } },
+    say: function (html) { say([{ html: html }]); },
+    view: function (name, v) { setView(name, v); },
+    row: function (id) { var f = fileById(id); return f ? rowHtml(f, null, false, false, 0) : ""; },
+    /* the file to go over for a question that no case file asked: the chapter's words, its drill, its Say It */
+    backFile: function (ch, sheet, part) {
+      var fs = FILES.filter(function (f) { return fileChapter(f) === ch; }), hit = null;
+      if (part === "words") { hit = fs.filter(function (f) { return /-words$/.test(f.id); })[0]; }
+      else if (sheet) { hit = fs.filter(function (f) { return sheet.persons ? f.verbDrill : f.nounDrill; })[0]; }
+      return hit ? hit.id : "";
+    },
+    save: function (f, m) {
+      var id = f.id, was = save.marks[id], stars = starsFor(m.got / m.of), prev = save.stars[id] || 0;
+      if (stars > prev) { save.stars[id] = stars; }
+      if (stars === 3) { save.solo[id] = true; }   /* a test has no clues: three stars are the ribbon too */
+      save.seen["round:" + id] = true;
+      window.CD_TESTS_HOST.endPaper(id);
+      save.marks[id] = { got: Math.max(m.got, was ? was.got : 0), of: m.of, last: m.last };
+      persist();
+      return { stars: stars, best: !!was && m.got > was.got, keep: was && was.got > m.got ? was.got : 0 };
+    },
+    results: function (v, stars, ic, full) {
+      setView("results", v);
+      missHover(v);
+      setMid("");
+      var line = L.results[String(stars)] || "";
+      if (stars >= 2) { act("cheer", 2000); mood("proud"); later(function () { Sfx.play("fanfare"); if (v.querySelector(".ct-mark")) { burst(v.querySelector(".ct-mark"), full ? 22 : 12); } }, 260); } else { mood(stars ? "point" : "think"); }
+      say([{ html: line }]);
     }
   };
 

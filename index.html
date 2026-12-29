@@ -361,10 +361,10 @@
           <button type="button" class="i-x" aria-label="Close">×</button>
           <p class="i-lead">Follows <i>Wheelock’s Latin</i>, chapter by chapter.</p>
           <dl class="i-rows" id="cd-course">
-            <div><dt>6th grade<i aria-hidden="true"> · </i><span>Chapters 1 to 8</span></dt><dd>Case files, whole sentences and drills for every chapter</dd></div>
-            <div><dt>7th grade<i aria-hidden="true"> · </i><span>Chapters 9 to 17</span></dt><dd>Case files, whole sentences and drills for every chapter</dd></div>
-            <div><dt>8th grade<i aria-hidden="true"> · </i><span>Chapters 18 to 27</span></dt><dd>Case files, whole sentences and drills for every chapter</dd></div>
-            <div><dt>9th grade<i aria-hidden="true"> · </i><span>Chapters 28 to 40</span></dt><dd>Case files, whole sentences and drills for every chapter</dd></div>
+            <div><dt>6th grade<i aria-hidden="true"> · </i><span>Chapters 1 to 8</span></dt><dd>Case files, whole sentences, drills and a test for every chapter</dd></div>
+            <div><dt>7th grade<i aria-hidden="true"> · </i><span>Chapters 9 to 17</span></dt><dd>Case files, whole sentences, drills and a test for every chapter</dd></div>
+            <div><dt>8th grade<i aria-hidden="true"> · </i><span>Chapters 18 to 27</span></dt><dd>Case files, whole sentences, drills and a test for every chapter</dd></div>
+            <div><dt>9th grade<i aria-hidden="true"> · </i><span>Chapters 28 to 40</span></dt><dd>Case files, whole sentences, drills and a test for every chapter</dd></div>
           </dl>
           <p class="i-more"><a href="case-detective/sources.html">Sources for parents <span aria-hidden="true">›</span></a></p>
         </div>
@@ -677,7 +677,7 @@
   /* (2.14.2) Case Detective's note for parents, a row a grade, from its courses.js and the players' rule: the
      chapters of the grade that have case files (a run of three chapters or more as "9 to 11"), whether every
      chapter has its "Say It" files (whole sentences), and the drills ("Every noun" from chapter 2 on, "Every verb"
-     where the chapter has one). A grade that cannot play yet has no row. Without them, the rows as written in the
+     where the chapter has one); (2.44) a chapter with case files has its test. A grade that cannot play yet has no row. Without them, the rows as written in the
      page. */
   function andList(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
   function runs(a) {
@@ -699,7 +699,7 @@
           if (!cdDrills(c)) { drills = false; }
         }
         rows.push([g.grade + "th grade", "Chapters " + g.first + " to " + g.last,
-          all ? "Case files" + (sayAll ? (drills ? ", whole sentences" : " and whole sentences") : "") + (drills ? " and drills" : "") + " for every chapter"
+          all ? "Case files" + (sayAll ? ", whole sentences" : "") + (drills ? ", drills" : "") + " and a test for every chapter"
             : have.length ? "Case files for chapter" + (have.length > 1 ? "s " : " ") + runs(have) + " so far, noun drills for every chapter"
               : "Noun drills for every chapter, case files on the way"]);
       });
