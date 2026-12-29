@@ -55,17 +55,23 @@ FX.explain = { f: function (s) {
 /* chained to a bad thing, and the chain breaks */
 FX.unchain = { pos: [-120, 20], f: function (s) {
   var a = s.A, b = s.B, k = s.T, v = u(s.q, 0, 0.35, E.back), go = u(s.q, 0.5, 0.85), i, h = "", x, y, x1, z;
-  if (!b || !b.folk || !k) { FX.free.f(s); return; }
+  if (!b || !b.folk || !k) {
+    FX.free.f(s);
+    /* "urbem metū līberat": the bad thing keeps watch beside the cage, and goes away when it opens */
+    if (b && k) { s.loose = [b.x + (b.wide || b.w) / 2 + 48 + 22 * go, GY - 62 + 2.6 * Math.sin(s.L * 1.8) - 10 * go, Math.max(s.in(k), s.in(b)), 14 * go, 1 - 0.5 * go]; }
+    return;
+  }
   if (a.folk) { a.p.F = mix2([15.5, -23], [36, -50], v); if (s.q > 1) { a.p.eyes = "happy"; } } else { a.stand(s, a.x, s.in(a)); a.at(a.now[0] + 8 * v * (1 - go), a.now[1], a.now[2] * (1 + 0.08 * v)); s.air.burst("law", s.V + 0.1, a.x + 34, GY - 74, "spark"); }
   z = Math.min(170, b.x + (b.wide || b.w) / 2 + 62);
   k.x = z;
-  s.loose = [z + 14 * go, mix(GY - 66 + 2.6 * Math.sin(s.L * 1.8), GY - 24, go * go), s.in(k), 26 * go, 1 - 0.45 * go];
+  s.loose = [z + 14 * go, mix(GY - 66 + 2.6 * Math.sin(s.L * 1.8), GY - 24, go * go), Math.max(s.in(k), s.in(b)), 26 * go, 1 - 0.45 * go];
   k.now = s.loose.slice(0, 3);
   x = b.p.x == null ? b.x : b.p.x;
   y = GY - 34;
   x1 = k.now[0] - 26;
   for (i = 0; i < 6; i++) { h += '<ellipse cx="' + n(mix(x + 16, x1, (i + 0.5) / 6) + (i < 3 ? -7 : 7) * go) + '" cy="' + n(mix(y, k.now[1], (i + 0.5) / 6) + 5 * Math.sin(Math.PI * (i + 0.5) / 6) + 34 * go * go) + '" rx="7" ry="' + (i % 2 ? 2.6 : 4.6) + '" fill="none" stroke="#5b6470" stroke-width="3"/>'; }
-  s.air.pic("chain" + (go > 0 && go < 1 ? Math.round(go * 20) : go), h, 0, 0, 1, 1 - 0.75 * go, 0, s.c.front);
+  for (i = 0; i < 21; i++) { s.air.hide("chain" + i); }
+  s.air.pic("chain" + Math.round(go * 20), h, 0, 0, 1, 1 - 0.75 * go, 0, s.c.front);
   if (go < 0.4) { b.p.mouth = "frown"; b.p.brow = -13; b.p.F = [19, -36]; b.p.n = [-4, -36]; b.p.lean = 4; } else { b.p.mouth = "open"; b.p.eyes = "happy"; b.p.F = [23, -77]; b.p.n = [-23, -77]; b.p.nb = -1; b.p.sky = 14 * Math.max(0, Math.sin(Math.PI * u(s.t, s.V + 0.8, s.V + 1.3))) + 10 * Math.max(0, Math.sin(Math.PI * u(s.t, s.V + 1.4, s.V + 1.8))); }
   s.air.burst("open", s.V + 0.6, b.x + 30, GY - 60);
 } };

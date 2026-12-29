@@ -307,6 +307,16 @@ function phraseText(q, o) {
   if (o.own) { a = a.filter(function (i) { return o.own.all.indexOf(i) < 0; }); }
   return a.map(function (i) { return clean(q.words[i].w); }).join(" ");
 }
+/* the words of a phrase in one piece, or in several where some of them stand in a case of their own: [text, case] */
+function parts(q, o) {
+  var r = [], a = o.own ? o.own.all : [];
+  o.all.forEach(function (i) {
+    var c = o.whole && o.whole.indexOf(i) >= 0 ? "gen" : q.words[i].was || "", w = clean(q.words[i].w), z = r[r.length - 1];
+    if (a.indexOf(i) >= 0) { return; }
+    if (z && z[1] === c) { z[0] += " " + w; } else { r.push([w, c]); }
+  });
+  return r;
+}
 
 function setOf(q) {
   var m = q.m, a = q.act, l, w = a.kind === "folk" ? a.who[0] : "", d = q.d.set, o;
@@ -322,7 +332,7 @@ function setOf(q) {
     if (l === "mare" && !m.at) { l = "quay"; }
     return l;
   }
-  if (a.art === "navis" && /^(come|run|flee)$/.test(q.key)) { return "mare"; }
+  if (a.art === "navis" && (/^(come|run|flee)$/.test(q.key) || a.own && a.own.art === "navis" && q.key === "be")) { return "mare"; }
   if (d === "ludus" && !/^(poeta|scriptor|cicero|caesar|agricola|nauta|rex|regina|consul)/.test(w)) { return "ludus"; }
   if (d && d !== "ludus") { return d; }
   if (/^agricola/.test(w) || q.key === "work") { return "ager"; }
@@ -371,6 +381,8 @@ function build(c, q, tm) {
     var pl = PLACE[m.at.lem];
     if (pl && pl[1] && !(q.key === "sail") && m.at.lem !== "nāvis") {
       s.at = new T.Item(g.back, { art: pl[1], flag: "g", num: Math.min(3, m.at.num || 1), adj: m.at.adj }, 1.5);
+      /* (2.47) a place that lies under those who are in it */
+      if (/^(locushere|libellusopen)$/.test(pl[1])) { s.at.ground = true; }
       if (pl[1] === "urbs" && a.kind === "folk" && !b && !r && m.no == null && !d.pos && !d.walk && !m.P) {
         /* in the city: the houses behind them, the wall with its gate in front */
         s.at.root.parentNode.removeChild(s.at.root);
@@ -442,17 +454,20 @@ function build(c, q, tm) {
     if (r) { A0.x = -80; }
   }
   if (q.key === "give" && !r) { A0.x = -34; }
+  /* (what they lift up is not hidden by the plates of the verb and its small word) */
+  if (q.key === "lift" && !r && A0.folk && A0.m > 1 && B0 && !B0.folk && m.more.length) { A0.x -= 36; }
   if (r && B0 && !B0.folk && B0.fl !== "g") { B0.z = Math.min(B0.z, 1.12); }
   if (q.key === "read") { if (r) { A0.x = -84; D0.x = 104; } }
   if (q.key === "write" && r) { D0.x = 146; A0.x = -112; B0 && (B0.x = -8); }
   if (/^(long|await|know|think)$/.test(q.key)) { A0.x = -40; }
   if (/^(say|tell|recite)$/.test(q.key) && !r && (!B0 || !B0.folk || m.about)) { A0.x = !B0 && s.at && s.at.a && !s.wall ? 40 : -44; }
-  if (q.key === "be") { A0.x = m.K ? -112 : m.P ? -92 : (s.at && s.at.a ? 44 : 0); }
+  if (q.key === "be") { A0.x = m.K ? (q.near ? -86 : -112) : m.P ? -92 : (s.at && s.at.a ? (m.at.prep === "ultrā" ? 92 : 44) : 0); }
   if (s.at && s.at.a) {
     s.at.x = (B0 || D0) ? 0 : -72;
     /* "pars nautārum in Italiā manet": the others stand at the left, so the map stands at the right */
     if (q.key === "stay" && a.own && !B0 && !D0) { s.at.x = 142; }
-    if (/^(see|find)$/.test(q.key) && m.at.lem === "mōns" && B0 && !B0.folk) { s.at.x = B0.x = 104; B0.lift = B0.fl === "a" ? 34 : 44; }
+    if (m.at.prep === "ultrā" && B0 && B0.a === X.ignis) { B0.lift = -34; }
+    if (m.at.prep === "ultrā" && q.key === "find" && B0) { s.at.x = 8; s.at.z *= 0.74; B0.x = 140; } else if (/^(see|find)$/.test(q.key) && m.at.lem === "mōns" && B0 && !B0.folk) { s.at.x = B0.x = 104; B0.lift = B0.fl === "a" ? 34 : 44; }
     if (/^(teach|hear|read|write|say)$/.test(q.key) && (B0 || D0)) { s.at.far = 26; s.at.z *= 0.72; }
   }
   if (s.wall) { A0.x = s.at.x = 0; }
@@ -476,7 +491,7 @@ function build(c, q, tm) {
   if (tm.neg && q.key !== "be" && !d.cloud && !d.nest) {
     A0.x = Math.min(A0.x, B0 || r ? -104 - (A0.folk ? A0.wide / 2 : 0) : A0.x);
     A0.x = Math.max(A0.x, -198 + (A0.wide || A0.w) / 2);
-    [B0, D0].forEach(function (e) { if (e && (e.x > 40 || q.key === "have" && e === B0)) { e.x = Math.min(206 - (e.wide || e.w) / 2, 104 + (e.folk ? e.wide / 2 : 20)); } });
+    [B0, D0].forEach(function (e) { if (e && (e.x > 40 || e === B0 && (q.key === "have" || q.key === "weigh" || q.hid && q.key === "throw"))) { e.x = Math.min(206 - (e.wide || e.w) / 2, 104 + (e.folk ? e.wide / 2 : 20)); } });
   }
   s.cloud = !!(d.cloud && B0 && !V.pass);
   if (s.cloud) {
@@ -527,7 +542,7 @@ function build(c, q, tm) {
   /* the second of a comparison */
   if (m.K) {
     s.K = T.make(m.K.kind === "folk" ? g.fig : g.front, m.K, m.K.kind === "folk" ? 1 : 1.12);
-    s.K.x = 112;
+    s.K.x = q.near ? 86 : 112;
     s.K.f = -1;
     s.K.t0 = tm.AT.K;
     s.like = m.like;
@@ -590,6 +605,8 @@ function build(c, q, tm) {
     o.bow = grp(h, '<path d="M0,0C-6,-11 -19,-12 -18,-1C-17,8 -6,7 0,0C6,-11 19,-12 18,-1C17,8 6,7 0,0ZM-2,2L-9,17L-4,15L-1,19ZM2,2L9,17L4,15L1,19Z" fill="#f59a2e" stroke="#7a3f00" stroke-width="1.800" stroke-linejoin="round"/><circle r="4" fill="#ffc06a" stroke="#7a3f00" stroke-width="1.600"/>');
   });
   placeOwners(s, q.key);
+  /* (the wreath of glory hangs beside the poet, not over his face) */
+  s.own.forEach(function (o) { if (q.key === "be" && o.o && o.w.folk && o.e === A0 && a.art === "gloria" && o.w.x < A0.x) { o.w.x = o.x = o.w.x - 13; } });
   /* what is wide pushes the equals sign and the quality to the right */
   if (q.key === "be" && s.R && s.R.sign) {
     x = A0.x + (A0.wide || A0.w) / 2 * (/^(big|huge|long)$/.test(s.R.size) && !A0.folk ? 1.28 : 1) + 24;
@@ -632,7 +649,7 @@ function build(c, q, tm) {
     var z = c.z = { c: h, L: 0, t: 0, tt: 0, V: 0.2, go: 0, AT: {}, q: 0, denied: 1 };
     z.air = new T.Air(z);
     z.pop = function () { return 1; };
-    z.in = function () { return 1; };
+    z.in = function () { return q.key === "stay" && !A0.folk ? 1.4 : 1; };
     if (D0) { z.D = T.make(h.fig, r); z.D.x = D0.x; z.D.f = D0.f; }
     if (B0) {
       z.B = B0.folk ? T.make(h.fig, b.kind === "self" ? a : b) : new T.Item(h.front, b, 1.12);
@@ -644,9 +661,11 @@ function build(c, q, tm) {
     z.A.x = r ? -100 : pos[0];
     z.A.f = A0.f;
     if (/^(have|hold)$/.test(q.key)) { z.A.x = A0.x; if (z.B) { z.B.x = B0.x; } }
+    /* (enough of it in the hands: in the middle of the cloud) */
+    if (q.key === "have" && b && b.flag === "h") { z.A.x = -12; }
     z.at = s.at ? {} : null;
     /* (a single reader shows between the arms of the cross) */
-    cl = q.key === "read" ? "M-54,-34L-22,-15M22,15L54,34M54,-34L22,-15M-22,15L-54,34" : "M-46,-30L46,30M46,-30L-46,30";
+    cl = q.key === "read" || q.key === "stay" && !A0.folk ? "M-54,-34L-22,-15M22,15L54,34M54,-34L22,-15M-22,15L-54,34" : "M-46,-30L46,30M46,-30L-46,30";
     c.cross = grp(c.cl, Sv(cl, LINE, 12) + Sv(cl, "#c1272d", 7.5));
   }
   if (tm.fix) {
@@ -695,6 +714,8 @@ function tidy(c, tm) {
   if (Object.keys(fix.own).length) { frame(c, T0, 0, T0); }
   s.signs.forEach(function (g, k) {
     var e = g.e, r, x, h;
+    /* ("small" said of a thing stands at its right: another sign goes to the left) */
+    if (!g.hand && !e.folk && e === s.A && e.fl && s.R && s.R.size === "small") { fix.sign[k] = "side"; return; }
     if (g.hand || !e.folk && (e.fl === "h" || !e.now)) { return; }
     r = heads(s, e);
     if (!e.folk) {
@@ -767,6 +788,8 @@ function placeOwners(s, q) {
         if (x + me > a.x - half + 20) { a.x += Math.min(26, x + me - (a.x - half + 20)); if (s.A.folk) { s.A.x = a.x; } }
       } else {
         x = a.x - half - me - 10;
+        /* (several of them beside a bubble: not cut off at the edge) */
+        if (x - me < -214 && s.neg && a.folk && o.w.folk && !s.at) { x = -214 + me; a.x = x + me + half - 8; }
         /* (between the place and several people he needs more room) */
         if (s.at && s.at.a && a.m > 1) { a.x += 20; x -= 2; }
       }
@@ -811,7 +834,8 @@ function plates(c, q, tm) {
   var m = q.m, V = q.V, s = c.s, row = [], z = Math.max(1, 0.62 / (c.stg.h / 250 || 1)), px = Math.min(25, 17.5 * z), big = Math.min(1.32, z);
   function put(o, name, e, cs, t0) {
     if (!o || !o.all || !o.all.length) { return; }
-    row.push({ text: phraseText(q, o), cs: cs || o.cs, e: e, t0: t0 == null ? tm.AT[name] : t0, name: name });
+    /* "magnum numerum virōrum": a genitive in it keeps its own color (w.was) */
+    parts(q, o).forEach(function (z, i) { row.push({ text: z[0], cs: z[1] || cs || o.cs, e: e, t0: (t0 == null ? tm.AT[name] : t0) + 0.3 * i, name: name + (i ? "+" : "") }); });
     if (o.of) { row.push({ text: phraseText(q, o.of), cs: o.of.pc || "gen", e: e, t0: row[row.length - 1].t0 + 0.4, name: name + "+" }); }
     /* "Nēmō est quem timeam": two words for one and the same */
     /* (in the order of the sentence: "Nēmō" before "quī") */
@@ -1033,6 +1057,12 @@ function frame(c, t, L, tt) {
       s.C.p.f = h.p.f;
       if (h.p.each) { s.C.p.each = h.p.each; }
       s.C.p.F = [29, -37];
+      if (s.C.o.prep === "inter" && s.C.m === 2 && h.m === 1) {
+        /* "inter amīcōs": one friend on each side */
+        s.C.p.x = s.C.x = ax - 47;
+        s.C.off = function (i) { return i * 94; };
+        delete s.C.p.F;
+      }
       if (!h.p.n || q.d.walk) { h.p.n = [-27, -38]; h.p.nb = -1; }
       if (q.key === "run" || q.key === "flee") { delete s.C.p.F; }
       s.C.show(s.t > s.C.t0 - 0.02 || s.C.t0 < 0.5 ? 1 : 0.0);
@@ -1048,9 +1078,10 @@ function frame(c, t, L, tt) {
   if (s.T && a.folk) {
     if (!a.p.F || q.key !== "help") { if (!a.done) { a.p.F = a.p.F || [28, -52]; a.commit(L); a.done = true; } }
     var hp = q.key === "help" && b && b.folk ? [(a.p.x == null ? a.x : a.p.x) / 2 + b.x / 2, GY - 92] : a.handF();
-    s.T.at(hp[0], hp[1] - (s.T.fl === "a" ? 16 : s.T.fl === "g" ? 0 : 4), 0.9 * s.in(s.T), 0);
+    /* (a deed may say itself where it is: then it is not in his hand, and its name and its sign go with it) */
+    if (s.loose) { s.T.at.apply(s.T, s.loose); } else { s.T.at(hp[0], hp[1] - (s.T.fl === "a" ? 16 : s.T.fl === "g" ? 0 : 4), 0.9 * s.in(s.T), 0); }
   } else if (s.T) {
-    s.T.stand(s, 0, s.in(s.T));
+    if (s.loose) { s.T.at.apply(s.T, s.loose); } else { s.T.stand(s, 0, s.in(s.T)); }
   }
   [s.to, s.from, s.C, b, s.D, s.K, a].forEach(function (e) { finish(s, e); });
   if (s.R && s.R.ent) { finish(s, s.R.ent); }

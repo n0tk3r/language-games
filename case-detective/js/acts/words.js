@@ -112,7 +112,7 @@ var ADV = { saepe: "often", semper: "always", crās: "sun", heri: "back", "hodi�
       "tamen": null, "quoque": null, "etiam": null, "diū": "long", "mox": "sun", "ōlim": "back", "iterum": "often", "nūper": "back", "hīc": "here", nam: null,
         enim:
       null, autem: null, "sīc": null, "posteā": "", "deinde": "", "cito": "fast", "interim": "", "prōtinus": "fast", "male": "poor", "sed": null, "igitur":
-        null,
+        "then",
       "itaque": null, "statim": "fast", "dēnique": "", "quondam": "back", "umquam": null, "celeriter": "fast", "libenter": "good", "vērō":
       null, "certē": null, semel: "once", "usque": "until", "et": null };
 
@@ -218,7 +218,7 @@ A.read = function (words, joins, en, half) {
     f = half.f;
     half.w.forEach(function (j) { used[j] = 1; });
   } else if (!verbs.length) { return no("no verb"); }
-  else if (verbs.length === 1) { vi = verbs[0]; V = { w: [vi], text: W[vi].w, lem: lem(vi) }; f = A.form(V.lem, V.text, null, W[vi].tag); }
+  else if (verbs.length === 1) { vi = verbs[0]; V = { w: [vi], text: W[vi].w, lem: lem(vi) }; f = W[vi].form || A.form(V.lem, V.text, null, W[vi].tag); }
   else if (verbs.length === 2) { /* a verb of two words */
     var a = verbs[0], b = verbs[1]; if (lem(a) === "sum") { a = verbs[1]; b = verbs[0]; }
     if (lem(b) !== "sum" || lem(a) === "sum") { return no("two verbs"); }
@@ -276,6 +276,8 @@ A.read = function (words, joins, en, half) {
       y = phrase(y[0][0], "gen");
       y.r = r;
       y.cs = o.cs;
+      /* (what there is more of keeps the color of its genitive) */
+      y.whole = y.all;
       y.all = y.all.concat(j).sort(function (a, b) { return a - b; });
       y.adj.unshift([j, "multus", 1]);
       return y;
@@ -328,7 +330,7 @@ A.read = function (words, joins, en, half) {
     if (W[j].aside != null) { m.more.push([aside(j), W[j].aside]); return; }
     if (r === "time" || (/^(studium|cūra)$/.test(lem(j)) && (kids[j] || []).some(function (k) { return low(W[k[0]].w) === "cum"; })) ||
               (/^(manner|abl|means)$/.test(r) && !(kids[j] || []).some(function (k) { return prep(k[0]); }) &&
-                  (TIME.test(lem(j)) || (MANNER.test(lem(j)) && !/^(free|lack)$/.test(V.deed)))) && !(ABL.test(V.lem) && /^(abl|means)$/.test(r))) {
+                  (TIME.test(lem(j)) || (MANNER.test(lem(j)) && !/^(free|lack|weigh)$/.test(V.deed)))) && !(ABL.test(V.lem) && /^(abl|means)$/.test(r))) {
       o = aside(j);
       m.more.push([o, TIME.test(lem(j)) ? /^(diēs|prīmā lūce|lūx)$/.test(lem(j)) ? "sun" : lem(j) === "nox" ? "moon" : "clock" : lem(j) === "modus" ||
         lem(j) === "animus" ||
@@ -354,7 +356,7 @@ A.read = function (words, joins, en, half) {
       r === "where" || o.prep === "ante" && PLACE[o.lem] ? "at" : o.prep === "sine" || (/^(sep|abl)$/.test(r) && V.deed === "lack") ? "N" :
       r === "abl" && !o.prep && /^(vīs|verbum|carmen|litterae|manus|gladius|hasta|dōnum)$/.test(o.lem) ? "T" : "";
     if (!key) { bad = bad || "job " + r + " " + o.prep; return; }
-    if (key === "S" && m.S && /^(sum|fīō)$/.test(V.lem)) {
+    if (key === "S" && m.S && (/^(sum|fīō)$/.test(V.lem) || V.lem === "videor" && V.deed === "be")) {
       key = "P";
       /* "tam fīrma est arbor": the noun is the one spoken of */
       if (ADJ[m.S.lem] !== undefined && !WHO[m.S.lem] && ADJ[o.lem] === undefined) { m.P = m.S; m.P.isAdj = true; m.S = o; return; }
@@ -428,7 +430,7 @@ A.read = function (words, joins, en, half) {
       m.S.all = m.S.all.filter(function (x) { if (lem(x) === "quam") { m.P.all.unshift(x); return false; } return true; });
     }
   }
-  if (m.at && m.at.prep === "sub" && !(m.at.lem === "mōns" && V.lem === "sum")) { return no("under"); }
+  if (m.at && m.at.prep === "sub" && !(m.at.lem === "mōns" && V.lem === "sum") && !(m.at.i >= 0 && W[m.at.i].job)) { return no("under"); }
   if (m.about) { if (m.O || !/^(think|say|tell|write|read|warn|complain)$/.test(V.deed)) { return no("about"); } }
   /* "ubi liber sit", "cum amīcī hīc sint", "cum nox est": it is there; nobody "is a book" */
   function there() {
@@ -602,7 +604,7 @@ A.read = function (words, joins, en, half) {
       return;
     }
     /* the verb says how many its subject is */
-    if ((c === "nom" || c === "voc") && k === "S" && !o.crowd && o.kind === "folk" && !o.none) { o.pl = V.p > 3; }
+    if ((c === "nom" || c === "voc") && k === "S" && !o.crowd && o.kind === "folk" && !o.none && q.pl == null) { o.pl = V.p > 3; }
     if (o.own && !o.part) { if (PRO[o.own.lem] || o.own.lem === "suī") { bad = "love of me"; return; } cast(o.own, "own"); }
     if (o.own && o.own.poss && o.own.poss[1] === "suus") { bad = "whose friend's friend"; return; }
     if (o.poss) { o.owner = o.poss[1]; }
@@ -613,7 +615,9 @@ A.read = function (words, joins, en, half) {
       var s = ADJ[d[1]];
       if (/^n\d$/.test(s)) {
         num = +s.charAt(1);
-      } else if (s === "+mille" || (s === "many" && o.pl)) {
+      } else if (s === "+n5") {
+        num = 5;
+      } else if (s === "+mille" || /^\+n(6|7|8|17|\d\d\d+)$/.test(s) || (s === "many" && o.pl)) {
         num = 4;
       } else if (s === "few") {
         num = 2;
@@ -638,7 +642,7 @@ A.read = function (words, joins, en, half) {
   if (m.N && (V.pass || m.C || m.K || (m.no != null && V.lem !== "sum"))) { return no("without and more"); }
   /* what lives in the water are fishes */
   ["S", "O", "P", "D"].forEach(function (z) {
-    var o = m[z], f = o && ((o.own && o.own.lem) || (z !== "D" && m.at && m.at.lem));
+    var o = m[z], f = o && ((o.own && o.own.lem) || (z !== "D" && m.at && !/^(ultrā|trāns)$/.test(m.at.prep || "") && m.at.lem));
     if (o && o.art === "animal" && /^(mare|aqua|flūmen)$/.test(f || "")) { o.art = "piscis"; o.flag = "a"; }
   });
   /* the sky without its clouds, the earth beside the sun */
@@ -651,7 +655,7 @@ A.read = function (words, joins, en, half) {
 function degree(q) {
   var w = low(q.w);
   return /(issim(?!il)|errim|illim|maxim|minim|optim|pessim|plūrim|summ|prīm)/.test(w) && !/^prīmus$/.test(q.lemma) ? 2 :
-    /(ior|ius|iōr|maior|minor|minōr|minus|peior|plūs|plūr)/.test(w) && !/^(ior|medius|alius)/.test(w) && low(q.lemma) !== w && !/ius$/.test(q.lemma) &&
+    /(ior|ius|iōr|maior|minor|minōr|minus|peior|plūs|plūr)/.test(w) && !/^(ior|medius|alius|cuius)/.test(w) && low(q.lemma) !== w && !/ius$/.test(q.lemma) &&
     !/^(quīdam|īdem|is|hic|ille|iste|ipse)$/.test(q.lemma) ? 1 : 0;
 }
 A.Lex = { SUB: SUB, WHO: WHO, CROWD: CROWD, THING: THING, PLACE: PLACE, ADJ: ADJ, VERB: VERB, ADV: ADV };

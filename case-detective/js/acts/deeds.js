@@ -287,6 +287,8 @@ function inHands(s, e, thing, x, y, sc) {
   var a = e.p, f = e.f, m = e.figs[0], fl = thing.fl, r = (sc || 1); x = x == null ? 24 : x; y = y == null ? -42 : y;
   /* what floats keeps clear of the face */
   if (fl === "a") { x = Math.max(x, 10 + thing.w * 0.4 * r / m.sz); }
+  /* (a row of five or more is broad: it is held lower and further out, clear of the face) */
+  if (fl === "h" && thing.o && thing.o.num > 4) { x = 14 + thing.w * 0.34; y += 22; r *= 0.86; }
   a.F = [Math.min(x, 30) + 7, y + 2]; a.n = [Math.min(x, 30) - 9, y + 3]; e.commit(s.L); e.done = true;
   var h = e.pt(x, y), k0 = fl === "h" ? 1 : fl === "g" ? 0.55 : 0.8; if (fl === "g") { h[1] += 8; } if (fl === "a") { h[1] -= 13; }
   thing.unblock && thing.unblock(); thing.at(h[0], h[1], k0 * r * s.in(thing), f * 3 * Math.sin(s.L * 1.6)); return m;
@@ -957,7 +959,19 @@ FX.have = { pos: [-34, 36], f: function (s) {
   if (b.o.art === "gloria") { inHands(s, a, b, 36, -26 - 3 * v); } else { inHands(s, a, b, 23, -40 - 4 * v); }
   s.air.burst("own", s.V + 0.2, b.now[0], b.top()[1]);
 } };
-FX.hold = FX.have;
+/* a horse is held by the rein, and looks at the one who holds it */
+FX.hold = { pos: FX.have.pos, f: function (s) {
+  var a = s.A, b = s.B, h, m, d;
+  FX.have.f(s);
+  if (!b || b.folk || !a.folk || b.m > 1 || b.o.art !== "equus") { return; }
+  b.root.setAttribute("transform", b.root.getAttribute("transform") + " scale(-1 1)");
+  a.commit(s.L);
+  a.done = true;
+  h = a.handF();
+  m = [b.now[0] - 37 * b.z * b.now[2], b.now[1] - 49 * b.z * b.now[2]];
+  d = "M" + n(h[0]) + "," + n(h[1]) + "Q" + n((h[0] + m[0]) / 2) + "," + n(Math.max(h[1], m[1]) + 12) + " " + n(m[0]) + "," + n(m[1]);
+  s.air.pic("rein", "", 0, 0, 1, w(s, 0, 0.3), 0, s.c.front).innerHTML = Sv(d, LINE, 5) + Sv(d, "#d9a25f", 2.6);
+} };
 FX.take = { f: function (s) {
   var a = s.A, b = s.B, go = w(s, -0.1, 0.55), v = w(s, 0.55, 0.85), d, x, p, q;
   if (!b) { return; }
@@ -1159,6 +1173,12 @@ FX.read = { pos: [-10, 60], f: function (s) {
     h = a.pt(24, -46 + h);
     s.air.pic("scroll", X.liber[0], h[0], h[1], 1.1, 1, 0, s.c.front);
   }
+  /* a poem read aloud to somebody goes over to them as music */
+  if (t && b.o.art === "carmen" && s.D && s.D.folk && !s.nest && !s.denied) {
+    s.air.stream("notes", "M-2.600,3.500A3.300,2.500 0 1 0 1,2V-9L7,-11V-6L2.500,-4.500V3.500Z", C.REDD, "none", 4, w(s, 0.1, 0.5), [t.now[0] + a.f * 30, GY - 74], [s.D.x - a.f * 40, GY - 82], 12);
+    s.D.p.eyes = s.q > 0.8 ? "happy" : "open";
+    return;
+  }
   /* (a cloud inside a cloud or beside a large one would hide the face) */
   if (s.nest || s.denied || s.inner && (t || !b)) { return; }
   h = a.top();
@@ -1214,8 +1234,8 @@ FX.say = { f: function (s) {
     b.unblock && b.unblock();
     if (!b.folk) { b.at(0, 0, 0.001, 0, 0); } else { b.show(0); }
     h = s.air.say("talk", w(s, 0.1, 0.5, E.back), h[0], h[1] + 4, a.f, "", pic(b));
-    /* (the hand of "haec" stands beside the bubble) */
-    b.now = [h[0], h[1], b.folk ? 1 : Math.min(1, 40 / b.w)];
+    /* (the hand of "haec" stands beside the bubble, and a sign comes with it) */
+    b.now = [h[0], h[1], b.folk ? 1 : w(s, 0.1, 0.5) > 0.15 ? Math.min(1, 40 / b.w) : 0];
   } else {
     s.air.waves("snd", v, h[0] + 16, h[1] + 16, a.f);
   }
@@ -1529,6 +1549,7 @@ FX.stray = { set: "via", f: function (s) {
     0.75 * v, 0, s.c.marks);
 } };
 FX.sail = { set: "mare", f: function (s) {
+  if (!s.A.folk && s.A.o.art === "navis") { sails(s, s.A); return; }
   var a = s.A, g = u(s.t, s.go, s.V + 2, E.sine), x = mix(s.from ? 0 : -60, s.to ? 4 : 44, g), y = GY + 6 + 3 * Math.sin(s.L * 1.7),
     r = 2 * Math.sin(s.L * 1.7 + 1);
   s.air.pic("mast", X.navis[0], x, y, 1.85, 1, r, s.c.back);
@@ -1536,9 +1557,19 @@ FX.sail = { set: "mare", f: function (s) {
   s.air.pic("hull", P("#a8713c",
     "M-44,-20C-46,-30 -41,-36 -35,-37C-37,-29 -34,-24 -30,-20H34C40,-22 42,-26 46,-31C48,-14 38,2 26,4H-26C-36,3 -42,-8 -44,-20Z") +
     Sv("M-39,-12H41", "#6f4524", 1.8, 0.8) + Sv("M-22,-4L-28,8M-8,-4L-13,9M8,-4L4,9M22,-4L19,9", "#6f4524", 2.6), x, y, 1.85, 1, r, s.c.front);
+  /* (the others, who do not sail, stand on the shore) */
+  s.own.forEach(function (o) { if (o.k === "A" && !o.back && o.w.folk) { s.air.pic("shore", P("#e8d3a0", "M-400,-14C-300,-20 -60,-22 0,-16C22,-13 34,-4 26,6C10,18 -60,22 -400,24Z", 2) + Sv("M-90,6H-74M-46,-4H-34M-20,8H-8", "#c9ad72", 2), o.w.x + (o.w.wide || 60) / 2, GY - 10, 1, 1, 0, s.c.marks); } });
   if (s.ship) { s.ship.x = x + 12; s.ship.now = [x - 74, y - 84, 1]; }
   s.air.pic("foam", Sv("M-90,0Q-70,-9 -50,0T-10,0T30,0T70,0T100,0", "#fff", 4), x + 6 * Math.sin(s.L * 2), y + 4, 1, 0.9, 0, s.c.front);
 } };
+/* the ship itself sails: one ship on the water */
+function sails(s, a) {
+  var g = u(s.t, s.go, s.V + 2, E.sine), x = mix(-40, s.to ? 4 : 30, g), y = GY - 6 + 3 * Math.sin(s.L * 1.7);
+  a.stand(s, x, s.in(a));
+  a.at(x, y, 1.5 * s.in(a), 2 * Math.sin(s.L * 1.7 + 1));
+  a.x = x;
+  s.air.pic("foam", Sv("M-90,0Q-70,-9 -50,0T-10,0T30,0T70,0T100,0", "#fff", 4), x + 6 * Math.sin(s.L * 2), y + 4, 0.8, 0.9 * s.in(a), 0, s.c.front);
+}
 function sweep(s, a, v) {
   var k = Math.sin(s.tt * 3.4), h;
   a.p.lean = 5 * v + 3 * k * v;

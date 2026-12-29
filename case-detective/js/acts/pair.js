@@ -169,6 +169,8 @@ A.pair = function (words, joins, en) {
     if (cl.length > x.length) { return no("more clauses"); }
     F.forEach(function (j) {
       (kid[j] || []).concat(kid[mod[j]] || []).forEach(function (z) { if (W[z].lemma === "quī" && W[z].r) { rel = z; sub = j; } });
+      /* (2.47) "cuius agrōs vidēmus": the relative word belongs to a noun of its clause */
+      if (rel < 0) { (kid[j] || []).forEach(function (z) { L.forEach(function (l) { if (l[0] === z && l[2] === "of" && W[l[1]].lemma === "quī") { rel = l[1]; sub = j; } }); }); }
     });
     if (x.length) { main = x[0][0]; sub = x[0][1]; } else if (rel >= 0) { main = F[0] === sub ? F[1] : F[0]; } else { main = F[0]; sub = F[1]; if (!conj) { conj = ["and"]; joint(); } }
     if (rel >= 0 && !conj) { conj = ["rel"]; L.forEach(function (l) { if (l[1] === rel && l[2] === "adj") { ante = l[0]; } }); }
@@ -247,8 +249,12 @@ A.pair = function (words, joins, en) {
     m1 = read(1, f1);
     if (!m1) { return no("main: " + A.why); }
     o = ["S", "O", "D", "P", "A", "C", "T", "about"].map(function (z) { return m1[z]; }).filter(function (z) { return z && z.i === ante; })[0];
-    if (!o) { return no("whose clause"); }
-    W[rel].fig = fig(o);
+    x = W[ante].lemma;
+    /* (2.47) "urbs in quā vīvimus": the place itself once more; "in agrō quem amat": the field */
+    if (A.Lex.PLACE[x] && (kid[rel] || []).some(function (z) { return !W[z].r; })) { W[rel].lemma = x; } else if (!o) {
+      if (!A.Lex.THING[x] || !["at", "to", "from"].some(function (z) { return m1[z] && m1[z].i === ante; })) { return no("whose clause"); }
+      W[rel].lemma = x;
+    } else { W[rel].fig = fig(o); }
   } else if (rel >= 0) {
     x = /s$/.test(W[rel].w) && 0 || /^(quae|quam)$/.test(low(W[rel].w)) ? "illa" : "ille";
     W[rel].fig = { kind: "folk", who: [x, x + "2"], num: f2.f.p > 3 && W[rel].r === "nom" ? 2 : 1 };
@@ -731,6 +737,7 @@ function build(c, ps, link, words) {
   c.big = Math.min(1.25, z);
 }
 function frame(c, ps, t, L, tt) {
+  var z;
   c.ps.forEach(function (b) {
     var p = b.p, on = u(t, p.t0 - 0.2, p.t0 + 0.25, E.back), q = t - p.t0 - p.h.V, tw, z, l, r, sum;
     b.p0.style.display = on > 0.01 ? "" : "none";
@@ -752,7 +759,12 @@ function frame(c, ps, t, L, tt) {
   });
   c.link.setAttribute("transform", "translate(0 " + BY + ") scale(" + n(Math.max(0.001, 1.5 * G.pop(t, c.ps[1].p.t0 - 0.5))) + ")");
   c.row.forEach(function (r) { r.x = r.b.p.x + r.b.x + r.inn.x * r.b.z; });
-  Y.settle(c.row, c.stg.W / 2 - 14);
+  /* (2.47) "cuius": a plate that has not come yet takes no room from the others, and each page keeps to its own half */
+  if (c.row.some(function (r) { return r.cs === "gen" && /^(cuius|quōrum|quārum)$/.test(r.text); })) {
+    z = c.row.map(function (r) { return { x: r.b.p.x < 0 ? Math.min(r.x, -12) : Math.max(r.x, 12), g: { w: r.g.w * u(t, r.t0 - 0.45, r.t0 - 0.05) } }; });
+    Y.settle(z, c.stg.W / 2 - 14);
+    c.row.forEach(function (r, i) { r.x = z[i].x; });
+  } else { Y.settle(c.row, c.stg.W / 2 - 14); }
   c.row.forEach(function (r) { r.g.at(r.x, PY + 6, G.pop(t, r.t0)); });
 }
 A.Cards = cards;

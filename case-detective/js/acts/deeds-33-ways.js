@@ -860,6 +860,8 @@ FX.expel = { set: "via", pos: [-92, -22], walk: true, f: function (s) {
   a.x = Math.min(a.x, -58 - half(a) * 0.6);
   a.x = Math.max(a.x, (small ? -166 : -204) + half(a));
   xb = (a.folk ? a.x + half(a) + 34 : a.x + a.w / 2 + 20) + half(b) - 8;
+  /* (the small sign of a thing hangs at its corner and must not touch what it drives away) */
+  if (!a.folk && s.signs.some(function (o) { return o.e === a; })) { xb += 26; }
   x1 = s.to ? s.to.x - 50 : Math.min(142, (small ? 158 : 206) - half(b));
   x = mix(xb, x1, g);
   if (a.folk) {

@@ -99,12 +99,13 @@ function room(h) {
       s.own.forEach(function (o) { if (o.k === "at" && o.w && o.w.folk) { o.x = o.w.x = Math.max((o.w.wide || 40) / 2 - 204, s.at.x - s.at.w / 2 - (o.w.wide || 40) / 2 - 2); o.w.f = 1; } });
     };
   }
-  if (m.T && m.T.lem === "manus" && /^(hold|have|carry)$/.test(q.key)) {
+  if (m.T && m.T.lem === "manus" && /^(hold|have|carry|take)$/.test(q.key)) {
     f = h.frame;
     h.frame = function (c, tm, L, tt) {
       var s = c.s;
+      /* (set before the frame is drawn: "dextrā" and the name go with the hand) */
+      if (s.T && s.A.folk) { s.loose = [(s.A.p.x == null ? s.A.x : s.A.p.x) - (s.A.wide || 50) / 2 - 24, GY - 74 + 2 * Math.sin(L * 1.8), 0.8 * s.in(s.T), 0]; s.signs.forEach(function (g) { if (g.e === s.T) { g.side = true; } }); }
       f(c, tm, L, tt);
-      if (s.T && s.A.folk) { s.T.at(s.A.x - (s.A.wide || 50) / 2 - 24, GY - 74 + 2 * Math.sin(L * 1.8), 0.8 * s.in(s.T), 0); }
     };
   }
   return h;

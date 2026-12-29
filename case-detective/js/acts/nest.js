@@ -398,7 +398,7 @@ function room(c, q, h, F, up1, z0, round) {
     x = e.folk ? (e.p.x == null ? e.x : e.p.x) + (e.p.ddx || 0) : e.now[0];
     if (z0 && e.folk && (q.key === "lie" || q.key === "fall")) {
       /* (a panel shows them whole, head and feet) */
-      l = Math.min(l, e.x - (q.key === "fall" ? 44 : 84));
+      l = Math.min(l, e.x - (q.key === "fall" ? 44 : e.m === 1 && e.o.adj && e.o.adj.length ? 108 : 84));
       r = Math.max(r, e.x + (q.key === "fall" ? 100 + 40 * (e.m - 1) : e.m > 1 ? 124 : 64));
       up = Math.max(up, q.key === "fall" ? 90 : 122 + 26 * (e.m - 1));
       return;
@@ -432,6 +432,8 @@ function room(c, q, h, F, up1, z0, round) {
     d = e.w * e.now[2] / 2 + (g.hand === "near" ? 38 : 57);
     if (e.now[0] < -20) { l = Math.min(l, e.now[0] - d); } else { r = Math.max(r, e.now[0] + d); }
   });
+  /* (what somebody is like, in a round beside them) */
+  if (q.badges && s.A && s.A.folk && s.signs.some(function (g) { return !g.hand && g.e === s.A; })) { l -= 24; }
   if (z0 && q.key === "stray") { l = s.A.x - 78 - s.A.wide / 2; r = s.A.x + 78 + s.A.wide / 2; }
   if (q.key === "be" && s.R && s.R.sign) { l = Math.min(l, s.rx - 38); r = Math.max(r, s.rx + 38); }
   if (s.Ng) { l = Math.min(l, s.nx - 50); r = Math.max(r, s.nx + 50); }
