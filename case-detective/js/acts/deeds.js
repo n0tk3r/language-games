@@ -299,7 +299,7 @@ function pic(e) {
   if (!e.pic) {
     sp = e.folk ? 36 : e.a[1] * 0.78;
     for (i = e.m - 1; i >= 0; i--) {
-      q = e.folk ? face(e.o.who[i % e.o.who.length])[0] : e.a[0];
+      q = e.folk ? face(e.o.who[i % e.o.who.length])[0] : (i && X[e.o.art + (i + 1)] || e.a)[0];
       h += '<g transform="translate(' + n((i - (e.m - 1) / 2) * sp) + " " + (i % 2 ? -4 : 0) + ')">' + q + "</g>";
     }
     q = e.folk ? [0, 62, 62, 45] : e.a;
@@ -320,6 +320,37 @@ function face(who) {
   return FACE[who];
 }
 A.face = face;
+
+/* somebody more, whom no word names: a gray shadow, or the boy in white. He stands behind the others */
+function guest(s, who, x, f) {
+  var e = s.guest, g;
+  if (!e) {
+    g = grp(s.c.fig);
+    s.c.fig.insertBefore(g, s.c.fig.firstChild);
+    e = s.guest = new Folk(g, { who: [who], num: 1, adj: [] });
+  }
+  e.x = x;
+  e.f = f;
+  e.p = { mouth: "smile", look: [0.8, 0] };
+  return e;
+}
+/* the victors: a wreath on every head (whoever has a hat or a crown keeps it) */
+function laurels(e, v) {
+  e.figs.forEach(function (f) {
+    if (f.C.h.hat) { return; }
+    f.wreath = f.wreath || grp(f.top, K.WREATH);
+    f.wreath.style.display = v > 0.02 ? "" : "none";
+    f.wreath.setAttribute("transform", "translate(0 " + n(-24 * (1 - v)) + ")");
+    f.wreath.setAttribute("opacity", n(clamp(v * 1.5, 0, 1)));
+  });
+}
+/* what the beaten have dropped: a round shield and a sword */
+function dropped(s, x, d, t0) {
+  var v = w(s, t0, t0 + 0.35, E.in), on = v > 0.02 ? 1 : 0, Ci = A.Pic.Ci;
+  s.air.pic("sword", X.gladius[0], x + d * 4, mix(GY - 62, GY - 6, v), 1, on, d * (20 + 60 * v), s.c.front);
+  s.air.pic("round", Ci(0, 0, 18, "#c98a3c", 2.2) + Ci(0, 0, 12.5, "#8e4a2a", 1.7) + Ci(0, 0, 4.5, "#f3c659", 1.7), x + d * 6,
+    mix(GY - 80, GY - 18, v), 1, on, 0, s.c.front);
+}
 
 FX.praise = { f: function (s) {
   var a = s.A, b = s.B, v = w(s, 0, 0.35), h;
@@ -405,9 +436,35 @@ FX.hate = { f: function (s) {
   }
   if (b) { sad(s, b, 0.6); }
 } };
+/* "ē nāve": they stand in the ship, on the water, and the land lies across from them */
+function aboard(s) {
+  var a = s.A, b = s.B, y = GY + 10 + 3 * Math.sin(s.L * 1.7), r = 2 * Math.sin(s.L * 1.7 + 1), x = a.x = -104, i, d = "M-430,2";
+  if (!s.inner) { s.air.pic("sea", B.SET.mare(), 0, 0, 1, 1, 0, s.c.marks); }
+  s.from.at(x, y, 1, 0, 0);
+  s.air.pic("mast", X.navis[0], x - 6, y, 2, 1, r, s.c.back);
+  a.p.y = y - 26;
+  a.p.sh = 0;
+  s.air.pic("hull", P("#a8713c",
+    "M-44,-20C-46,-30 -41,-36 -35,-37C-37,-29 -34,-24 -30,-20H34C40,-22 42,-26 46,-31C48,-14 38,2 26,4H-26C-36,3 -42,-8 -44,-20Z") +
+    Sv("M-39,-12H41", "#6f4524", 1.8, 0.8) + Sv("M-22,-4L-28,8M-8,-4L-13,9M8,-4L4,9M22,-4L19,9", "#6f4524", 2.6), x - 6, y, 2, 1, r, s.c.front);
+  for (i = 0; i < 21; i++) { d += "q10,-8 20,0t20,0"; }
+  s.air.pic("foam", Sv(d, "#5c9fb1", 7) + Sv(d, "#eaf6f4", 3.2), 4 * Math.sin(s.L * 1.2), y + 5, 1, 1, 0, s.c.front);
+  if (b && !b.folk && b.fl === "g") {
+    /* (hills behind the beach) */
+    if (!s.inner) {
+      s.air.pic("coast", P("#8fac7c", "M8,176C22,146 52,148 72,136C96,118 128,118 146,134C168,126 196,132 214,148L240,152V180H8Z", 2) +
+        Sv("M58,160C72,150 88,150 98,156M142,150C154,144 170,146 180,154", "#b9cd9d", 3) + Sv("M118,132V118M166,140V124", "#6f4524", 4) +
+        P("#7fa650", "M118,96C132,98 132,122 118,122C104,122 104,98 118,96ZM166,104C179,106 179,129 166,129C153,129 153,106 166,104Z", 2), 0, 0, 1, s.in(b), 0,
+        s.c.marks);
+    }
+    b.x = 112;
+    b.at(112, GY - 10, s.in(b));
+  }
+}
 FX.see = { f: function (s) {
   var a = s.A, b = s.B, v = w(s, 0, 0.3), p, q;
   other(s);
+  if (a.folk && s.from && !s.from.folk && s.from.o.art === "navis") { aboard(s); }
   if (!a.folk) { force(s); return; }
   a.p.F = mix2([15.5, -23], [20, -76], v);
   a.p.fb = 1;
@@ -480,6 +537,8 @@ FX.fear = { f: function (s) {
   var a = s.A, b = s.B;
   other(s);
   if (!a.folk) { force(s); return; }
+  if (!b && s.D && !s.pass) { afraidFor(s, a, s.D); return; }
+  if (b && (b.folk ? b.o.who[0] === "nemo" : b.o.none)) { fearless(s, a); return; }
   dread(s, a, 0, b && b.x < a.x ? 1 : -1);
   if (b) {
     if (b.folk) {
@@ -495,6 +554,53 @@ FX.fear = { f: function (s) {
       "#6b4a7a".replace("6b4a7a", "7b181d"));
   }
 } };
+/* there is nothing and nobody that he fears: he stands there bravely, and the fear is crossed out */
+function fearless(s, a) {
+  var v = w(s, 0, 0.35), h;
+  a.p.F = mix2([15.5, -23], [20, -36], v);
+  a.p.n = mix2([-16, -23], [-20, -36], v);
+  a.p.nb = v > 0.3 ? -1 : 1;
+  a.p.lean = -3 * v;
+  a.p.sq = -0.03 * v;
+  a.p.brow = 7 * v;
+  a.p.mouth = s.q > 0.9 ? "open" : "smile";
+  h = a.top();
+  if (!s.inner) {
+    s.air.think("brave", w(s, 0.15, 0.55, E.back), h[0] + (a.m > 1 ? 8 : 14), h[1] + 2, a.f, X.metus,
+      Sv("M-23,-19L23,19M23,-19L-23,19", "#fffaf0", 7.5) + Sv("M-23,-19L23,19M23,-19L-23,19", C.RED, 5));
+  }
+}
+/* "tibi metuō": a storm comes up behind the other one, who knows nothing of it; he sees it and is worried about him */
+function afraidFor(s, a, b) {
+  var v = w(s, 0, 0.3), g = w(s, 0.7, 1.05), c = w(s, -0.35, 0.5, E.io), d = b.x < a.x ? -1 : 1, x, y, p;
+  if (b.folk) {
+    b.p.mouth = "smile";
+    b.p.eyes = "happy";
+    b.p.head = 4 * Math.sin(s.L * 2.4);
+  } else {
+    b.stand(s, b.x, s.in(b));
+  }
+  x = b.x + d * mix(130, 54, c);
+  y = Math.max(70, b.top()[1] - 24) + 2 * Math.sin(s.L * 2);
+  x = clamp(x, s.inner ? -150 : -190, s.inner ? 150 : 190);
+  s.air.pic("danger", X.periculum[0], x, y, 1.3 * w(s, -0.35, 0.05) * (1 + 0.04 * Math.sin(s.L * 6)), 1, 3 * Math.sin(s.L * 5), s.c.back);
+  a.p.eyes = v > 0.3 ? "wide" : "open";
+  a.p.brow = -17 * v;
+  a.p.browY = 3 * v;
+  a.p.mouth = v > 0.4 ? s.q < 0.8 ? "o" : "wobble" : "smile";
+  a.p.look = [1, mix(-0.5 * v, 0, g)];
+  a.p.lean = 7 * v;
+  a.p.n = mix2([-16, -23], [9, -58], v);
+  a.p.F = mix2([15.5, -23], [37, -57], g);
+  a.p.sky = hop(s.t, s.V, 10, 0.4);
+  a.p.blush = 0.42 - 0.3 * v;
+  a.commit(s.L);
+  a.done = true;
+  p = a.pt(30, -70);
+  s.air.sight(w(s, 0.1, 0.55), p, [x - d * 42, y + 6], C.REDD);
+  p = a.top();
+  s.air.sweat(w(s, 0.5, 0.8), p[0], p[1] + 14);
+}
 FX.call = { f: function (s) {
   var a = s.A, b = s.B, v = w(s, 0, 0.3), g;
   other(s);
@@ -503,7 +609,15 @@ FX.call = { f: function (s) {
   a.p.n = mix2([-16, -23], [2, -56], v);
   a.p.mouth = v > 0.3 ? "shout" : "smile";
   a.p.lean = 6 * v;
-  s.air.waves("snd", v * (s.q < 2.4 ? 1 : 0.6), a.x + a.f * 36, GY - 66, a.f);
+  if (s.inner === 2 && a.m > 1) {
+    /* two on a page: the sound starts before the first of them, and dark, so that a sketch shows it too */
+    g = a.x + a.f * (a.wide / 2 + 14);
+    s.span = [a.x - a.wide / 2 - 30, g + 44, 0];
+    s.air.waves("snd", v, g, GY - 66, a.f, LINE);
+    a.p.eyes = "happy";
+  } else {
+    s.air.waves("snd", v * (s.q < 2.4 ? 1 : 0.6), a.x + a.f * 36, GY - 66, a.f);
+  }
   if (b && b.folk) {
     g = w(s, 0.55, 0.7);
     b.p.f = g < 0.5 ? -b.f : b.f;
@@ -558,21 +672,36 @@ FX.teach = { set: "ludus", f: function (s) {
   }
 } };
 FX.help = { f: function (s) {
-  var a = s.A, b = s.B, v = w(s, 0.1, 0.6), load, y, go;
+  var a = s.A, b = s.B, v = w(s, 0.1, 0.6), load, y, go, alone = !b && a.folk;
   other(s);
+  if (alone) {
+    /* nobody is named who is helped: a shadow, and for "help!" the one who calls for it */
+    b = guest(s, /^(tu|quis)/.test(a.o.who[0]) ? "ego" : "umbra", 66, -1);
+    a.x = -48 - 22 * (a.m - 1);
+    /* (a "who?" is mostly crossed out: a little smaller, so that the cross can be seen) */
+    y = a.o.who[0] === "quis" ? 26 : 0;
+    s.span = [a.x - a.wide / 2 - 4 - y, 102 + y, 0];
+  }
   if (!a.folk) {
     /* an idea or a thing brings help: it comes over and he brightens */
     a.stand(s, a.x, s.in(a));
     go = w(s, 0, 0.7);
-    if (b) {
+    if (b && !b.folk) {
+      /* what droops and is dull gets up and shines as soon as the help is there */
+      y = w(s, 0.6, 1.1, E.back);
+      v = u(s.q, 0.6, 1);
+      a.at(mix(a.now[0], b.x - 92, go), mix(a.now[1], GY - 62, go) - 26 * 4 * go * (1 - go), a.now[2], 0);
+      s.air.pic("rays", Sv("M0,-41V-53M29,-29L37.500,-37.500M41,0H53M29,29L37.500,37.500M0,41V53M-29,29L-37.500,37.500" +
+        "M-41,0H-53M-29,-29L-37.500,-37.500", "#e2a93c", 5), b.x - 14,
+        GY - 84, 0.6 + 0.6 * v, v, 8 * Math.sin(s.L * 0.9), s.c.back);
+      b.at(b.x - 14 * v, mix(b.now[1] + 14, GY - 84, y), b.now[2] * mix(0.84, 1.18, y), 20 * (1 - y), mix(0.5, 1, v));
+      s.air.hearts(v, [a.now[0] + 12, a.now[1] - 26], [b.now[0] - 20, b.now[1] - 22], 14);
+      s.air.burst("glad", s.V + 0.8, b.now[0], b.top()[1]);
+    } else if (b) {
       y = a.now;
       a.at(mix(y[0], b.x - (b.x > a.x ? 1 : -1) * ((b.folk ? 44 : b.w / 2 + 14) + a.w * 0.36), go), mix(y[1], GY - 76, go) - 26 * 4 * go * (1 - go), y[2], 0);
       if (a.block && go > 0) { a.block.style.display = "none"; }
-      if (b.folk) {
-        if (s.q < 0.75) { b.p.mouth = "frown"; b.p.brow = -14; b.p.head = -6; b.p.look = [0.2, 0.6]; } else { glad(s, b, 0.75, 1); }
-      } else {
-        glad(s, b, 0.75, 1);
-      }
+      if (s.q < 0.75) { b.p.mouth = "frown"; b.p.brow = -14; b.p.head = -6; b.p.look = [0.2, 0.6]; } else { glad(s, b, 0.75, 1); }
     }
     return;
   }
@@ -585,10 +714,12 @@ FX.help = { f: function (s) {
   }
   /* somebody carries too much; the helper takes hold on the other side */
   go = w(s, 0, 0.6);
-  var d = b.x > a.x ? 1 : -1, bx = b.x, ax = mix(a.x, bx - d * 96, go), lift = w(s, 0.65, 1);
+  /* (two pairs: the ones in front of them stand nearer to each other) */
+  var d = b.x > a.x ? 1 : -1, bx = b.x, nb = !alone && b.m > 1 ? Math.abs(b.off(0)) : 0, na = alone ? 22 * (a.m - 1) : a.m > 1 ? Math.abs(a.off(0)) : 0,
+    ax = mix(a.x, bx - d * (96 + na + nb), go), lift = w(s, 0.65, 1);
   a.p.x = ax;
   if (go > 0 && go < 1) { a.walk(ax - a.x, Math.sin(Math.PI * go)); }
-  load = [bx - d * 46, GY - 40 - 17 * lift + (lift < 0.1 ? 1.2 * Math.sin(s.L * 24) : 0)];
+  load = [bx - d * (46 + nb), GY - 40 - 17 * lift + (lift < 0.1 ? 1.2 * Math.sin(s.L * 24) : 0)];
   b.p.f = b.f;
   b.p.F = [30, -34 - 13 * lift];
   b.p.n = [20, -28 - 13 * lift];
@@ -599,6 +730,7 @@ FX.help = { f: function (s) {
   s.air.pic("load", P("#c79a5e", "M-24,18C-30,2 -22,-14 -8,-15L-4,-21H6L9,-15C22,-13 30,2 24,18C10,22 -10,22 -24,18Z") + Sv("M-9,-14H10", "#7a4a22", 3) +
     Sv("M-15,-3C-17,4 -16,9 -14,13M12,-4C15,3 15,8 13,13", "#8a5a30", 1.6), load[0], load[1], 1, 1);
   s.air.burst("glad", s.V + 1.05, load[0], load[1] - 26);
+  if (alone) { b.commit(s.L); }
 } };
 FX.save = { f: function (s) {
   var a = s.A, b = s.B, v = w(s, -0.05, 0.35), d = b && b.x < a.x ? -1 : 1, bx, by, cx, hit, m;
@@ -656,6 +788,34 @@ FX.give = { pos: [-112, 104], f: function (s) {
     }
     return;
   }
+  if (b.folk && !d) {
+    /* somebody is handed over: pushed away from the one, and the other takes hold of him */
+    d = guest(s, a.o.end && /^ill/.test(a.o.who[0]) ? "ego" : "umbra", 96, -1);
+    a.x = -76 - 22 * (a.m - 1);
+    s.span = [a.x - a.wide / 2 - 4, 130, 0];
+    v = w(s, 0, 0.35);
+    g = w(s, 0.1, 1);
+    p = -30;
+    b.p.f = 1;
+    b.p.x = mix(p, 40, g);
+    if (g > 0 && g < 1) { b.walk(b.p.x - p, Math.sin(Math.PI * g)); }
+    b.p.F = [15, -36];
+    b.p.n = [5, -34];
+    b.p.mouth = "frown";
+    b.p.brow = -14;
+    b.p.head = 7;
+    b.p.look = [0.3, 0.8];
+    a.p.F = mix2([15.5, -23], [38, -50], v);
+    a.p.n = mix2([-16, -23], [31, -44], v);
+    a.p.lean = 8 * v;
+    a.p.mouth = "open";
+    d.p.F = mix2([15.5, -23], [36, -48], w(s, 0.5, 0.9));
+    d.p.n = mix2([-16, -23], [-22, -76], w(s, 0.9, 1.2));
+    d.p.nb = -1;
+    if (s.q > 0.9) { happy(d.p, 1); }
+    d.commit(s.L);
+    return;
+  }
   if (b.folk) {
     /* somebody is given: led over */
     b.p.x = mix(a.x + 50, d ? (a.x + d.x) / 2 : 40, w(s, 0, 0.9));
@@ -665,6 +825,12 @@ FX.give = { pos: [-112, 104], f: function (s) {
   }
   g = w(s, 0.55, 0.95);
   v = w(s, 0, 0.5);
+  if (!d && s.inner === 2 && a.o.end && (a.m > 1 || /^(ego|tu)/.test(a.o.who[0]))) {
+    /* on a page: somebody takes it. What "they" hand over comes to the boy in white */
+    d = guest(s, /^ill/.test(a.o.who[0]) ? "ego" : "umbra", 64, -1);
+    a.x = -64 - 22 * (a.m - 1);
+    s.span = [a.x - a.wide / 2 - 4, 100, 0];
+  }
   if (d && d.folk) {
     var mx = (a.x + d.x) / 2, gap = Math.abs(d.x - a.x), step = Math.max(0, gap / 2 - 52), ax = a.x + (d.x > a.x ? 1 : -1) * step * v,
       dx = d.x - (d.x > a.x ? 1 : -1) * step * w(s, 0.1, 0.6);
@@ -687,6 +853,7 @@ FX.give = { pos: [-112, 104], f: function (s) {
     b.at(mix(p[0], q[0], g), mix(p[1], q[1] - (b.fl === "a" ? 22 : 0), g) - 8 * Math.sin(Math.PI * g), p[2], 0);
     if (s.q > 1) { happy(d.p, 1); d.done = false; s.air.burst("glad", s.V + 1, d.p.x, GY - 128); }
     if (s.q > 1.2) { a.p.eyes = "happy"; }
+    if (d === s.guest) { d.commit(s.L); }
     return;
   }
   if (d) {
@@ -771,7 +938,16 @@ FX.have = { pos: [-34, 36], f: function (s) {
   }
   a.p.mouth = v > 0.5 ? "open" : "smile";
   a.p.blush = mix(0.42, 0.9, v);
-  inHands(s, a, b, 23, -40 - 4 * v);
+  if (s.at && s.at.a && b.fl === "h") {
+    /* at home: the house stands free at the left, and what they have lies low in their arms */
+    s.at.x = -132;
+    s.at.at(s.at.x, GY - 8, s.in(s.at));
+    a.x = 6;
+    inHands(s, a, b, 14 + b.w * 0.34, -22 - 3 * v, 0.92);
+    s.air.burst("own", s.V + 0.2, b.now[0], b.top()[1]);
+    return;
+  }
+  if (b.o.art === "gloria") { inHands(s, a, b, 36, -26 - 3 * v); } else { inHands(s, a, b, 23, -40 - 4 * v); }
   s.air.burst("own", s.V + 0.2, b.now[0], b.top()[1]);
 } };
 FX.hold = FX.have;
@@ -779,6 +955,12 @@ FX.take = { f: function (s) {
   var a = s.A, b = s.B, go = w(s, -0.1, 0.55), v = w(s, 0.55, 0.85), d, x, p, q;
   if (!b) { return; }
   if (!a.folk) { force(s); if (b.folk) { dread(s, b, 0.3, 1); } else { other(s); } return; }
+  if (s.inner === 2 && b.folk) {
+    /* on a page both end up in the middle, the wide cloak too */
+    b.x = 40;
+    a.x = -84;
+    s.span = [-116, 52 + b.wide / 2 + 14, 0];
+  }
   d = b.x > a.x ? 1 : -1;
   x = b.x - d * ((b.folk ? b.wide / 2 : b.fl === "g" ? b.w / 2 : 20) + 40);
   a.p.x = mix(a.x, x, go);
@@ -829,7 +1011,9 @@ FX.find = { f: function (s) {
   s.air.burst("found", s.V + 0.15, b.x, b.folk ? GY - 118 : b.top()[1]);
 } };
 FX.seek = { cloud: true, f: function (s) {
-  var a = s.A, b = s.B, v = w(s, -0.2, 0.2), x = 44 * Math.sin((s.tt - s.V) * 1.1) * v, dir = Math.cos((s.tt - s.V) * 1.1) >= 0 ? 1 : -1, h;
+  /* (he walks to and fro, and the cloud hangs where his face never comes; an owner at the right needs room too) */
+  var a = s.A, b = s.B, v = w(s, -0.2, 0.2), far = s.inner ? 16 : s.own && s.own.some(function (o) { return o.e === s.Bv && !o.back; }) ? 20 : 32,
+    x = far * Math.sin((s.tt - s.V) * 1.1) * v, dir = Math.cos((s.tt - s.V) * 1.1) >= 0 ? 1 : -1, h;
   if (!a.folk) { return; }
   a.p.x = a.x + x;
   a.p.f = v > 0.1 ? dir : a.f;
@@ -839,11 +1023,35 @@ FX.seek = { cloud: true, f: function (s) {
   a.p.mouth = "flat";
   a.walk(x, v * 0.9);
   h = [a.p.x, GY - 104 * a.figs[0].sz];
-  if (b) { s.air.think("wish", w(s, 0, 0.35, E.back), a.x + x * 0.4, h[1], 1, pic(b)); }
+  if (b) { s.air.think("wish", w(s, 0, 0.35, E.back), a.x + Math.abs(a.off(0)) + 29 * a.figs[0].sz + far - 10, h[1], 1, pic(b)); }
 } };
+/* "litterīs studet": not a letter but literature. A box of scrolls stands there, and everybody bends over a scroll of his own */
+function bookish(s, d) {
+  var a = s.A, v = w(s, -0.15, 0.25, E.back), x = d === s.D ? d.x : a.x + a.wide / 2 + 92;
+  if (d.unblock) { d.unblock(); }
+  /* (what is wished for hangs in a cloud otherwise: its place and its name plate are at the box) */
+  if (s.cloud) { s.cloudAt = [x, GY - 40, 1]; } else { d.at(x, GY - 24, 1, 0, 0); }
+  s.span = [x - 54, x + 54, 80];
+  s.air.pic("libri", X.libri[0], x, GY + 3, 1.08 * s.in(d), 1, 0, s.c.back);
+  a.p.n = mix2([-16, -23], [13, -31], v);
+  a.p.F = mix2([15.5, -23], [31, -32], v);
+  a.p.nr = 0;
+  a.p.lean = 7 * v;
+  a.p.head = 9 * v;
+  a.p.look = v > 0.3 ? [0.35 + 0.5 * Math.sin(s.L * 3.2), 0.85] : [0.8, 0];
+  a.p.browY = 2 * v;
+  a.p.blush = mix(0.42, 0.9, v);
+  a.p.mouth = s.q > 1 ? "open" : "smile";
+  a.book = a.book || a.figs.map(function (f) { return new K.Thing("", f.armN.hold0, X.liber[0]); });
+  a.book.forEach(function (g) { g.at(10, 2, 3 * Math.sin(s.L * 1.6), Math.max(0.01, 0.9 * v), v > 0.02 ? 1 : 0); });
+  a.commit(s.L);
+  a.done = true;
+}
 FX.long = { cloud: true, f: function (s) {
   var a = s.A, b = s.B, v = w(s, 0, 0.4), h;
   if (!a.folk) { return; }
+  h = b || s.D;
+  if (h && !h.folk && h.o.cs === "dat" && /^litterae?$/.test(h.o.lem)) { bookish(s, h); return; }
   a.p.n = mix2([-16, -23], [8, -50], v);
   a.p.F = mix2([15.5, -23], [14, -52], v);
   a.p.look = [0.5, -0.9 * v];
@@ -914,13 +1122,14 @@ FX.write = { set: "ludus", pos: [-58, 44], f: function (s) {
   a.p.mouth = "smile";
   a.commit(s.L);
   a.done = true;
+  if (s.inner) { s.span = [a.x - a.wide / 2 - 8, sx + 42, 140]; }
   h = a.handF();
   s.air.pic("quill", P("#fffaf0", "M0,0C4,-10 12,-22 24,-28C24,-16 14,-6 3,-1Z", 1.7) + Sv("M0,0L18,-22", "#b9a987", 1.4), h[0], h[1], 1.1, v, 0, s.c.front);
   if (g >= 1) { a.p.eyes = "happy"; }
   if (d && d.folk) { d.p.look = [0.8, -0.1]; if (s.q > 1.9) { happy(d.p, 1); } }
 } };
 FX.read = { pos: [-10, 60], f: function (s) {
-  var a = s.A, b = s.B, v = w(s, -0.1, 0.3), h, L = s.L;
+  var a = s.A, b = s.B, v = w(s, -0.1, 0.3), h, k, L = s.L;
   if (!a.folk) { force(s); other(s); return; }
   a.p.look = [Math.sin(L * 3.4) * v, 0.75 * v];
   a.p.head = 4 * v;
@@ -929,9 +1138,11 @@ FX.read = { pos: [-10, 60], f: function (s) {
   var t = b && b.o.art !== "fabula" && (b.fl === "h" || b.o.art === "verbum") ? b : null;
   if (b && !t) { if (b.folk) { b.show(0); } else { b.at(0, 0, 0.001, 0, 0); } }
   if (t) {
-    inHands(s, a, t, 24, (s.inner ? -38 : -46) - 2 * v, 1.1);
+    /* (two books on a page: lower and farther out, below the face) */
+    inHands(s, a, t, s.inner && t.m > 1 ? 32 : 24, (s.inner ? t.m > 1 ? -26 : -38 : -46) - 2 * v, s.inner && t.m > 1 ? 0.95 : 1.1);
   } else {
-    h = s.inner ? 9 : 0;
+    /* (in a group lower, so that no chin is behind it) */
+    h = s.inner ? 9 : a.m > 1 ? 15 : 0;
     a.p.F = [31, -44 + h];
     a.p.n = [15, -43 + h];
     a.commit(L);
@@ -939,10 +1150,12 @@ FX.read = { pos: [-10, 60], f: function (s) {
     h = a.pt(24, -46 + h);
     s.air.pic("scroll", X.liber[0], h[0], h[1], 1.1, 1, 0, s.c.front);
   }
-  /* (a cloud inside a cloud would hide the face) */
-  if (s.inner && (t || !b)) { return; }
+  /* (a cloud inside a cloud or beside a large one would hide the face) */
+  if (s.nest || s.denied || s.inner && (t || !b)) { return; }
   h = a.top();
-  s.air.think("read", w(s, 0.5, 0.9, E.back), h[0], h[1], a.f, !t && b ? pic(b) : X.fabula, "");
+  /* (not over the face of the one who owns the book) */
+  k = a.f > 0 && !(s.own || []).some(function (o) { return o.w && o.w.folk; });
+  s.air.think("read", w(s, 0.5, 0.9, E.back), k ? Math.max(h[0], a.pt(0, -72)[0] + 31 * a.figs[0].sz - 4) : h[0], h[1], a.f, !t && b ? pic(b) : X.fabula, "");
   if (s.D && s.D.folk) { s.D.p.eyes = s.q > 0.8 ? "happy" : "open"; }
 } };
 FX.recite = { f: function (s) {
@@ -974,6 +1187,14 @@ FX.say = { f: function (s) {
   a.p.F = mix2([15.5, -23], [30, -54 + 4 * Math.sin(s.L * 4)], v);
   a.p.mouth = v > 0.3 ? (Math.sin(s.L * 9) > -0.2 ? "open" : "o") : "smile";
   a.p.lean = 3 * v;
+  if (b && !b.folk && b.o.art === "culpa") {
+    /* her own fault: she is sorry */
+    a.p.brow = -16 * v;
+    a.p.mouth = v > 0.4 ? Math.sin(s.L * 9) > 0.2 ? "o" : "wobble" : "flat";
+    a.p.look = [0.3, 0.7 * v];
+    a.p.head = 7 * v;
+    a.p.F = mix2([15.5, -23], [13, -45], v);
+  }
   a.commit(s.L);
   a.done = true;
   h = a.pt(16, -72);
@@ -981,7 +1202,8 @@ FX.say = { f: function (s) {
     b.unblock && b.unblock();
     if (!b.folk) { b.at(0, 0, 0.001, 0, 0); } else { b.show(0); }
     h = s.air.say("talk", w(s, 0.1, 0.5, E.back), h[0], h[1] + 4, a.f, "", pic(b));
-    b.now = [h[0], h[1], 1];
+    /* (the hand of "haec" stands beside the bubble) */
+    b.now = [h[0], h[1], b.folk ? 1 : Math.min(1, 40 / b.w)];
   } else {
     s.air.waves("snd", v, h[0] + 16, h[1] + 16, a.f);
   }
@@ -1063,10 +1285,31 @@ FX.think = { cloud: true, f: function (s) {
   if (!b) { dots = [-16, 0, 16].map(function (x) { return '<circle cx="' + x + '" cy="0" r="5" fill="#8a5a34"/>'; }).join(""); }
   s.air.think("think", w(s, 0, 0.35, E.back), h[0] + 6, h[1], a.f, b ? pic(b) : null, dots);
 } };
+/* "trēs annōs", "duōs diēs": one after the other passes, and the line under them grows with it */
+function lasting(s, b) {
+  var m = b.m, i, k = b.root.childNodes, x, r, g = w(s, 0.3, 0.6 + 0.5 * m, E.io), d;
+  if (s.at && s.at.a) { b.x = Math.max(b.x, 200 - b.w / 2); b.lift = 16; }
+  b.stand(s, b.x, s.in(b));
+  b.at(b.now[0], b.now[1], b.now[2]);
+  for (i = 0; i < k.length && m > 1; i++) {
+    /* (the last child is the first of the row) */
+    d = k[i].at0 = k[i].at0 || /translate\((\S+)/.exec(k[i].getAttribute("transform"))[1];
+    r = m - 1 - i;
+    k[i].setAttribute("transform", "translate(" + d + " " + n(-hop(s.q, 0.3 + 0.5 * r, 13, 0.5) / b.z) + ")");
+  }
+  x = b.w / 2 - 4;
+  r = b.now[1] + b.dn + 9;
+  d = "M" + n(-x) + ",0H" + n(-x + 2 * x * g);
+  s.air.pic("lasts", '<path fill="none" stroke="' + LINE + '" stroke-width="7" stroke-linecap="round"/><path fill="none" stroke="' + C.REDD +
+    '" stroke-width="3.600" stroke-linecap="round"/><path fill="none" stroke="' + LINE + '" stroke-width="3.400" stroke-linecap="round"/>', b.x, r, 1,
+    g > 0.01 ? 1 : 0);
+  h3(s.air.it.lasts.childNodes, d, "M" + n(-x) + ",-6V6" + (g > 0.98 ? "M" + n(x) + ",-6V6" : ""));
+}
+function h3(k, d, e) { k[0].setAttribute("d", d); k[1].setAttribute("d", d); k[2].setAttribute("d", e); }
 /* staying: the sun goes over, and they are still there */
 FX.stay = { f: function (s) {
-  var a = s.A, v = w(s, 0, 0.3), g = ((s.tt - s.V) / 3.2), h;
-  other(s);
+  var a = s.A, v = w(s, 0, 0.3), g = ((s.tt - s.V) / 3.2), h, time = s.B && !s.B.folk && /^(annus|dies)$/.test(s.B.o.art);
+  if (time) { lasting(s, s.B); } else { other(s); }
   if (!a.folk) {
     a.stand(s, a.x, s.in(a));
   } else {
@@ -1077,13 +1320,22 @@ FX.stay = { f: function (s) {
   }
   g = clamp(g, 0, 1);
   h = Math.PI * (1 - g);
-  s.air.pic("sunway", X.dies[0], a.x + 98 * Math.cos(h), GY - 66 - 64 * Math.sin(h), 0.72 * v, 1, s.L * 14, s.c.back);
+  /* (where days and years are told, one more sun would be one day too many) */
+  if (!time) { s.air.pic("sunway", X.dies[0], a.x + (s.inner === 2 ? 72 : 98) * Math.cos(h), GY - 66 - 64 * Math.sin(h), 0.72 * v, 1, s.L * 14, s.c.back); }
   if (s.wall) { return; }
   s.air.pic("pegs", Sv("M-34,2L-40,12M34,2L40,12M-20,4L-22,15M20,4L22,15", "#7b181d", 3.4), a.x, GY + 1, w(s, 0.1, 0.4, E.back), 0.9, 0, s.c.marks);
 } };
 FX.stand = { f: function (s) {
-  var a = s.A, v = w(s, 0, 0.3);
+  var a = s.A, v = w(s, 0, 0.3), gate = s.at && s.at.a && s.at.o.art === "porta" && a.folk;
   other(s);
+  if (gate) {
+    /* before the gate: the gate is behind them, and they stand nearer to us */
+    s.at.at(0, GY - 14, 1.24 * s.in(s.at));
+    a.x = a.m > 1 ? 0 : 12;
+    a.p.y = GY + 5;
+    /* (two or more: the door is seen between them) */
+    if (a.m > 1) { a.p.each = function (q, i) { q.ddx = a.off(i) * (a.m === 2 ? 1.1 : 0.7); }; }
+  }
   if (!a.folk) { a.stand(s, a.x, s.in(a)); return; }
   a.p.sky = hop(s.t, s.V, 6, 0.35);
   a.p.n = mix2([-16, -23], [-17, -21], v);
@@ -1110,10 +1362,25 @@ FX.live = { f: function (s) {
     A.Pic.Ci(9, -60, 4, "#c1272d", 1.4) + A.Pic.Ci(8, -40, 4, "#c1272d", 1.4) : "", a.x + 66, GY + 2, 0.3 + 0.7 * v, 1, 1.6 * Math.sin(s.L * 1.4), s.c.back);
 } };
 /* coming and going. Whoever comes with them walks beside them */
+/* "eō" is no coming: into the gate, out of the gate, or away and no more is said. (s.play: the whole sentence, see build in stage.js) */
+function goes(s) {
+  var q = s.play, m;
+  if (!q || !s.A.folk || s.nest || !/^(eō|peregrīnor)$/.test(q.V.lem)) { return ""; }
+  m = q.m;
+  return s.to ? (m.to && m.to.prep === "in" ? "goin" : "to") : s.from ? (m.from && /^(ē|ex)$/.test(m.from.prep) ? "goout" : "") : "go";
+}
 FX.come = { set: "via", pos: [0, 100], walk: true, f: function (s) {
+  var way = goes(s);
+  if (FX[way]) { FX[way].f(s); return; }
   /* (inside a bubble towards the one who speaks) */
-  var a = s.A, back = s.inner === true && !s.from && !s.to && a.folk, x0 = back ? 262 : s.from ? s.from.x + 20 : -262, x1 = s.to ? s.to.x - (s.to.folk ? 66 : 62) : a.x,
-    g = u(s.t, s.go, s.V + 0.9, E.sine), x = mix(x0, x1, g);
+  var a = s.A, back = s.inner === true && !s.from && !s.to && a.folk, x0 = back ? 262 : s.from ? s.from.x + 20 : -262, x1 = a.x,
+    g = u(s.t, s.go, s.V + 0.9, E.sine), foe = a.folk && /^(hostis|fur)/.exec(a.o.who[0]), x, h;
+  if (s.to) {
+    /* (whoever comes to somebody stops before he covers him, a group too) */
+    x1 = s.to.x - (!s.to.folk ? 62 : a.folk ? Math.max(66, (s.to.wide + a.wide) / 2 + (s.to.m + a.m > 2 ? 12 : 5)) : 66) - (foe && s.to.folk ? 26 : 0);
+    if (way === "to" && !s.to.folk) { x1 -= (a.m - 1) * a.dx / 2; }
+  }
+  x = mix(x0, x1, g);
   if (!a.folk) { a.stand(s, a.x, 1); a.at(x, a.now[1], 1); return; }
   if (back) { a.p.f = a.f = -1; }
   a.p.x = x;
@@ -1122,10 +1389,33 @@ FX.come = { set: "via", pos: [0, 100], walk: true, f: function (s) {
   if (g >= 1) { a.p.F = [21, -76 + 5 * Math.sin(s.L * 9)]; a.p.eyes = "happy"; }
   s.air.dust(g > 0.02 && g < 0.98 ? 0.7 : 0, x + (back ? 14 : -14), GY + 2, back ? 1 : -1);
   if (s.to && s.to.folk && g > 0.6) { s.to.p.F = [21, -74 + 4 * Math.sin(s.L * 8)]; s.to.p.eyes = "happy"; }
+  if (!foe) { return; }
+  /* an enemy does not greet, he comes with his sword; a thief comes on tiptoe */
+  a.p.eyes = "open";
+  a.p.brow = 14;
+  if (s.to && s.to.folk) { delete s.to.p.F; s.to.p.eyes = "wide"; s.to.p.mouth = "o"; }
+  if (foe[0] === "fur") {
+    a.p.mouth = "flat";
+    a.p.F = [12, -58];
+    a.p.look = [Math.sin(s.L * 2.2) > 0 ? 0.95 : -0.95, 0];
+    a.p.lean = 6;
+    return;
+  }
+  a.p.mouth = "shout";
+  a.p.F = [27, -68 + 3 * Math.sin(s.L * 6)];
+  a.commit(s.L);
+  a.done = true;
+  h = a.handF();
+  s.air.pic("blade", X.gladius[0], h[0] + a.f * 4, h[1] - 14, 0.95, 1, a.f * (14 + 5 * Math.sin(s.L * 6)), s.c.front);
 } };
 FX.leave = { set: "via", pos: [-60, -150], walk: true, f: function (s) {
-  var a = s.A, x0 = a.x, g = w(s, 0.1, 1.7), x = mix(x0 - (s.nest ? 24 : 0), s.nest ? x0 + 8 : s.to ? s.to.x - 58 : 150, g);
+  var a = s.A, q = s.play, page = s.inner === 2 && !s.to && !s.from, x0 = page ? -74 : a.x, g = w(s, 0.1, 1.7),
+    x = mix(x0 - (s.nest ? 24 : 0), s.nest ? x0 + 8 : s.to ? s.to.x - 58 : page ? 74 : 150, g);
+  /* "ex urbe proficīscitur": out of the open gate */
+  if (q && q.V.lem === "proficīscor" && a.folk && s.from && !s.to && !s.nest && q.m.from && /^(ē|ex)$/.test(q.m.from.prep)) { FX.goout.f(s); return; }
   other(s);
+  /* (the whole way fits on a page of the book, so that he stands at its edge in the end) */
+  if (page) { q = (a.wide || a.w) / 2 + 4; s.span = [x0 - q, 74 + q, 0]; }
   if (!a.folk) { a.stand(s, a.x, 1); a.at(x, a.now[1], 1 - 0.3 * g); return; }
   a.p.x = x;
   if (g > 0 && g < 1) { a.walk(x - x0, 1); }
@@ -1151,9 +1441,34 @@ FX.leave2 = { pos: [30, -112], f: function (s) {
   s.air.pic("tear", '<path d="M0,-6C4,0 4,4 0,4C-4,4 -4,0 0,-6Z" fill="#8fd0e6" stroke="' + LINE + '" stroke-width="1.400"/>', b ? b.x + 14 : 0, GY - 70 +
     20 * ((s.L * 0.8) % 1), 1, b && b.folk && s.q > 0.8 ? 1 - (s.L * 0.8) % 1 : 0);
 } };
+/* a horse at full speed: the front legs reach out while the hind legs push off, then all four come together. The first two lines
+   of its drawing are the legs, the third is the tail */
+function gallop(e, ph, v) {
+  var d = "", o, x, t = Math.sin(ph * 0.5);
+  [[-20, -1, 0], [-11, -1, 0.7], [12, 1, 0.5], [20, 1, 0]].forEach(function (q) {
+    o = 0.5 + 0.5 * Math.sin(ph - q[2]);
+    x = q[0];
+    d += "M" + n(x) + ",-26L" + n(x + v * q[1] * mix(q[1] > 0 ? 9 : 2, 12, o)) + "," + n(mix(-14, mix(-15, -19, o), v)) + "L" +
+      n(x + v * q[1] * mix(q[1] > 0 ? -1 : -7, 25, o)) + "," + n(mix(-2, mix(-5, -8, o), v));
+  });
+  [].forEach.call(e.root.childNodes, function (g) {
+    var p = g.querySelectorAll("path");
+    p[0].setAttribute("d", d);
+    p[1].setAttribute("d", d);
+    p[2].setAttribute("d", v > 0.5 ? "M-26,-38C-36,-46 -46," + n(-42 + 5 * t) + " -56," + n(-40 - 6 * t) : "M-26,-38C-36,-36 -36,-22 -33,-16");
+  });
+}
 FX.run = { set: "via", walk: true, f: function (s) {
   var a = s.A, v = u(s.t, s.go, s.go + 0.2), x = mix(s.nest ? -262 : -150, s.nest ? a.x : s.to ? s.to.x - 70 : 60, u(s.t, s.go, s.V + 1.5, E.sine)), on = 1;
-  if (!a.folk) { a.stand(s, x, 1); a.at(x, a.now[1] - 4 * Math.abs(Math.sin(s.L * 9)), 1); s.air.dust(1, x - a.w / 2, GY + 4, -1);
+  if (!a.folk) {
+    a.stand(s, x, 1);
+    if (/^equus/.test(a.o.art)) {
+      gallop(a, s.tt * 11, v);
+      a.at(x, a.now[1] - (5 + 4 * Math.sin(s.tt * 11)) * v, 1, 4 * Math.cos(s.tt * 11) * v);
+    } else {
+      a.at(x, a.now[1] - 4 * Math.abs(Math.sin(s.L * 9)), 1);
+    }
+    s.air.dust(1, x - a.w / 2, GY + 4, -1);
     s.air.pic("speed", Sv("M0,0H-30M-6,-18H-40M-2,-36H-28", "#fffaf0", 3), x - a.w / 2 - 6, GY - 24, 1, 0.9 * v); return; }
   a.p.x = x;
   a.p.each = function (q, i) { q.n = q.F = undefined; delete q.n; delete q.F; G.run(q, s.tt * 12 + i * 1.6, v * on); };
@@ -1221,6 +1536,8 @@ FX.work = { f: function (s) {
   a.p.brow = 6;
   if (!a.hoes) { a.hoes = a.figs.map(function (f) { return new K.Thing("hoe", f.armF.hold1); }); }
   a.hoes.forEach(function (h) { h.at(0, 0, 0, 1, 1); });
+  /* (the hoe reaches far to the front, and high up) */
+  if (s.inner) { s.span = [a.x - a.wide / 2 - 14, a.x + Math.max(108, Math.abs(a.off(0)) + 101), 146]; }
   s.air.sweat(w(s, 0, 0.3), a.x, GY - 108);
   s.air.pic("soil", P("#8a5a34", "M-44,4C-40,-8 -20,-14 0,-13C22,-14 40,-8 44,4Z") + Sv("M-22,-4H-14M8,-6H16", "#5f3b20", 2.2), a.x + 62, GY + 3, 0.95, 1, 0,
     s.c.back);
@@ -1260,7 +1577,8 @@ FX.laugh = { f: function (s) {
   a.commit(s.L);
   a.done = true;
   h = a.top();
-  [-1, 1].forEach(function (d) {
+  /* (with several: not across the face of the one behind) */
+  (a.m > 1 ? [1] : [-1, 1]).forEach(function (d) {
     s.air.pic("ha" + d, Sv("M0,0L" + d * 11 + ",-9M" + d * 3 + ",12L" + d * 16 + ",9M" + d * -5 + ",-9L" + d * 1 + ",-21", "#b3202a", 3.4), h[0] + d * 34,
       h[1] + 16, v * (1 + 0.12 * Math.sin(s.L * 22)), v);
   });
@@ -1270,7 +1588,7 @@ FX.rejoice = { f: function (s) {
   other(s);
   if (!a.folk) { force(s); return; }
   happy(a.p, v);
-  a.p.each = function (q, i) { q.sky = v * 15 * Math.abs(Math.sin(s.L * 4.6 + i * 0.8)); };
+  a.p.each = function (q, i) { q.sky = v * (a.m > 2 ? 5 : 15) * Math.abs(Math.sin(s.L * 4.6 + i * 0.8)); };
   a.p.F = mix2([15.5, -23], [23, -77], v);
   a.p.n = mix2([-16, -23], [-23, -77], v);
   a.p.nb = -1;
@@ -1278,19 +1596,44 @@ FX.rejoice = { f: function (s) {
   s.air.burst("joy2", s.V + 1.1, a.x, GY - 128);
 } };
 FX.delight = { f: function (s) {
-  var a = s.A, b = s.B, v = w(s, 0, 0.3), p, q;
+  /* (with "placet" the one who is pleased is a dative) */
+  var a = s.A, b = s.B || s.D, v = w(s, 0, 0.3), g = w(s, 0.4, 0.7), p, q, t;
   if (a.folk) { a.p.F = mix2([15.5, -23], [30, -58], v); a.p.mouth = v > 0.4 ? "open" : "smile"; } else { force(s, "#e2584f"); }
+  /* (his face, whose words they are, stays free) */
+  if (!a.folk && !s.inner && a.x < 0 && (s.own || []).some(function (z) { return z.e === a && z.w && z.w.folk; })) { a.at(a.now[0] + 18 * (1 - v), a.now[1], a.now[2]); }
   if (!b) { return; }
   if (b.folk) {
     p = a.folk ? [a.x + a.f * 30, GY - 70] : [a.now[0], a.mid()[1]];
-    q = [b.x - (b.x > a.x ? 26 : -26), GY - 80];
-    s.air.hearts(v, p, q, 18);
-    happy(b.p, w(s, 0.4, 0.7));
+    /* (the hearts end beside a group, not on the face of the first) */
+    q = [b.x - (b.x > a.x ? 1 : -1) * (b.m > 1 ? b.wide / 2 + 5 : 26), GY - 80];
+    happy(b.p, g);
     b.p.each = function (z, i) { z.sky = w(s, 0.4, 0.6) * 8 * Math.abs(Math.sin(s.L * 4.4 + i)); };
-    b.p.n = mix2([-16, -23], [4, -44], w(s, 0.4, 0.7));
-    b.p.F = mix2([15.5, -23], HEART, w(s, 0.4, 0.7));
+    if (b.o.who[0] === "nemo") {
+      /* nobody: the joy is dotted too, there is no real heart */
+      b.p.n = mix2([-16, -23], [-31, -69], g);
+      b.p.F = mix2([15.5, -23], [31, -69], g);
+      b.p.nb = g > 0.3 ? -1 : 1;
+      s.air.pic("noheart", '<path d="' + G.HEART + '" fill="#fffaf0" fill-opacity=".6" stroke="' + C.REDD +
+        '" stroke-width="1.100" stroke-dasharray="1.800 1.500"/>', b.x, b.top()[1] - 16, 2.5 * g * (1 + 0.06 * Math.sin(s.L * 5)), 1);
+      return;
+    }
+    s.air.hearts(v, p, q, 18);
+    b.p.n = mix2([-16, -23], [4, -44], g);
+    b.p.F = mix2([15.5, -23], HEART, g);
   } else {
     b.stand(s, b.x, s.in(b));
+    if (!a.folk && b.fl === "a") {
+      /* a heart or a mind is moved: it leaps up and beats */
+      g = w(s, 0.1, 0.4);
+      t = Math.pow(Math.abs(Math.sin(s.L * 3)), 6);
+      p = b.now;
+      b.at(p[0], p[1] - g * (9 + 13 * Math.abs(Math.sin(s.L * 3 + 0.9))), p[2] * (1 + g * (0.1 + 0.16 * t)), 7 * Math.sin(s.L * 3) * g);
+      q = b.w / 2 + 9;
+      s.air.pic("beat", Sv("M-" + n(q) + ",-17Q-" + n(q + 9) + ",0 -" + n(q) + ",17M" + n(q) + ",-17Q" + n(q + 9) + ",0 " + n(q) + ",17M-" + n(q + 11) +
+        ",-25Q-" + n(q + 25) + ",0 -" + n(q + 11) + ",25M" + n(q + 11) + ",-25Q" + n(q + 25) + ",0 " + n(q + 11) + ",25", "#b3202a", 3.2), b.now[0], b.mid()[1],
+        g * (1 + 0.1 * t), 0.9);
+      s.air.pic("leapt", Sv("M-17,-9V5M0,-6V12M17,-9V5", "#b3202a", 3), b.now[0], GY - 28, g, 0.8);
+    }
   }
 } };
 FX.move = FX.delight;
@@ -1410,9 +1753,20 @@ FX.rule = { set: "forum", f: function (s) {
   }
 } };
 FX.beat = { f: function (s) {
-  var a = s.A, b = s.B, v = w(s, -0.1, 0.2, E.back), d, g = w(s, 0.2, 0.65, E.in);
+  var a = s.A, b = s.B, v = w(s, -0.1, 0.2, E.back), d, g = w(s, 0.2, 0.65, E.in), h,
+    lead = a.folk && (!b || b.folk || s.inner === 2), many = b && b.folk ? b.m - 1 : 0, st;
+  if (b && b.folk) {
+    /* (whoever falls needs room for his whole length) */
+    d = b.x > a.x ? 1 : -1;
+    b.x = d * Math.min(Math.abs(b.x), 46 - 20 * many);
+    a.x = d * (s.inner ? -58 : Math.min(-Math.abs(a.x), -112));
+    st = many > 1 ? 50 : 76;
+    s.span = d > 0 ? [-98, 184 + st * many, 0] : [-184 - st * many, 98, 0];
+  }
+  if (b && b.fl === "a" && s.inner === 2) { a.x = -56; b.x = 58; s.span = [-88 - 22 * ((a.m || 1) - 1), 112, 0]; }
+  if (lead) { laurels(a, w(s, 0.7, 1.1, E.back)); s.span = s.span || [a.x - a.wide / 2 - 8, a.x + a.wide / 2 + 8, 0]; s.span[2] = 132; }
   if (a.folk) {
-    a.p.x = mix(a.x, b ? b.x - (b.x > a.x ? 1 : -1) * 104 : a.x, w(s, -0.4, 0.1));
+    a.p.x = mix(a.x, b ? b.x - (b.x > a.x ? 1 : -1) * (b.folk ? s.inner ? 74 : 86 : 104) : a.x, w(s, -0.4, 0.1));
     a.p.F = mix2([15.5, -23], s.q < 0.35 ? [37, -52] : [21, -78], v);
     a.p.lean = 9 * v * (1 - w(s, 0.4, 0.7));
     a.p.brow = 13 * v * (1 - g);
@@ -1421,18 +1775,33 @@ FX.beat = { f: function (s) {
   } else {
     force(s, "#e2a93c");
   }
-  if (!b) { return; }
+  if (!b) {
+    /* nobody is named who is beaten: he has run away, his shield and his sword lie there */
+    if (a.folk) {
+      d = a.x + a.wide / 2 + 26;
+      dropped(s, d, 1, 0.15);
+      s.span[1] = d + 48;
+      s.air.burst("hit", s.V + 0.1, d - 6, GY - 70, "spark", 0);
+    }
+    return;
+  }
   d = b.x > a.x ? 1 : -1;
   if (b.folk) {
+    /* (a page ends just below the ground: there they lie a little higher) */
+    h = s.inner ? 22 : 4;
+    if (many) { b.p.each = function (q, i) { q.y = GY - (h + 28 * i) * g; q.ddx = (d * (20 + st * i) + b.off(0) - b.off(i)) * g; }; }
     b.p.rot = -78 * g;
-    b.p.y = GY - 4 * g;
+    b.p.y = GY - h * g;
     b.p.ddx = d * 20 * g;
     b.p.eyes = g > 0.6 ? "shut" : "wide";
     b.p.mouth = g > 0.3 ? "wobble" : "o";
     b.p.sh = g > 0.4 ? 0 : 1;
   } else {
     b.stand(s, b.x, s.in(b));
-    if (b.fl === "a") {
+    if (b.fl === "a" && s.inner === 2) {
+      /* on a page it stays large and whole */
+      b.at(b.x, mix(b.now[1], GY - 8 - b.dn * 1.3, g), b.now[2] * (1 + 0.3 * g), d * 16 * g, 1);
+    } else if (b.fl === "a") {
       b.at(b.now[0], mix(b.now[1], GY + 6 - b.dn * 0.74, g), b.now[2] * (1 - 0.26 * g), d * 24 * g, 1 - 0.35 * w(s, 0.7, 1.2));
     } else {
       b.at(b.now[0], b.now[1] + (b.fl === "g" ? 2 : 10) * g, b.now[2] * (1 - 0.12 * g), d * (b.fl === "g" ? (b.m > 1 ? 4 : 9) : 24) * g);
@@ -1440,7 +1809,7 @@ FX.beat = { f: function (s) {
     if (b.fl === "g") { s.air.pic("flag", A.Pic.FLAG, b.x, b.top()[1] + 6, 1.2 * w(s, 0.7, 1, E.back), 1); }
   }
   s.air.burst("hit", s.V + 0.15, b.x - d * 26, GY - 74, "spark", 0);
-  s.air.pic("won", X.gloria[0], a.x + (a.folk ? (b.x - d * 104 - a.x) - d * (a.wide / 2 + 20) : 0), GY - 122 - 16 * (1 - w(s, 0.7, 1.1)), a.folk ?
+  s.air.pic("won", X.gloria[0], a.x + (a.folk ? (b.x - d * 104 - a.x) - d * (a.wide / 2 + 20) : 0), GY - 122 - 16 * (1 - w(s, 0.7, 1.1)), a.folk && !lead ?
     0.9 * w(s, 0.7, 1.1, E.back) : 0, 1);
 } };
 FX.fall = { f: function (s) {
@@ -1466,19 +1835,27 @@ FX.rise = { f: function (s) {
   if (s.q > 0.8) { a.p.F = [23, -77]; a.p.n = [-23, -77]; a.p.nb = -1; }
 } };
 FX.lie = { f: function (s) {
-  var a = s.A, i, v;
+  var a = s.A, i, v, st;
   if (!a.folk) { a.stand(s, a.x, 1); if (a.fl !== "g") { a.unblock(); a.at(a.x, GY + 6 - a.dn * 0.8, 1, -16 + 3 * Math.sin(s.L * 1.5)); } return; }
   a.p.rot = -82;
   a.p.y = GY - 6;
   a.p.ddx = 44;
-  a.p.each = function (q, i) { q.sky = 27 * i; q.ddx = 44 + 30 * i; };
+  /* two or more: each lies free beside the one before him, with head and body */
+  st = a.m > 2 ? 72 : 84;
+  a.p.each = function (q, i) { q.sky = 32 * i; q.ddx = 44 + (a.m > 1 ? st * ((a.m - 1) / 2 - i) - a.off(i) + (s.inner ? 0 : s.at && s.at.x < a.x ? st * 0.7 : 0) : 0); };
+  /* (on a page: the whole of him above the lower edge) */
+  if (s.inner === 2) { a.p.y -= 11; }
+  if (s.inner && a.m > 1) {
+    s.span = [a.x - st / 2 * (a.m - 1) - 74, a.x + st / 2 * (a.m - 1) + 52, 70 + 34 * (a.m - 1)];
+  }
   a.p.eyes = "shut";
   a.p.mouth = "smile";
   a.p.sh = 0;
   for (i = 0; i < 3; i++) {
     v = (s.L * 0.35 + i / 3) % 1;
     s.air.pic("z" + i, '<path d="M-5,-6H5L-5,6H5" fill="none" stroke="#5b3a1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
-      a.x - 46 + 20 * v, GY - 60 - 50 * v, 0.6 + v, Math.sin(Math.PI * v));
+      a.m > 1 ? a.x + st * ((a.m - 1) / 2 - i % a.m) + (s.inner ? 0 : s.at && s.at.x < a.x ? st * 0.7 : 0) - 20 + 14 * v : a.x - 46 + 20 * v,
+      a.m > 1 ? GY - 58 - 32 * (i % a.m) - 26 * v : GY - 60 - 50 * v, 0.6 + v, Math.sin(Math.PI * v));
   }
 } };
 FX.lose = { f: function (s) {
@@ -1511,6 +1888,7 @@ FX.spurn = { f: function (s) {
   var a = s.A, b = s.B, v = w(s, 0, 0.35);
   other(s);
   if (!a.folk) { return; }
+  if (b && !b.folk && !s.pass && /^(hic|ille|iste|is|quis|quī)$/.test(b.o.lem)) { deny(s, a, b, v); return; }
   a.p.f = v > 0.5 ? -a.f : a.f;
   a.p.n = mix2([-16, -23], [9, -40], v);
   a.p.F = mix2([15.5, -23], [-7, -37], v);
@@ -1519,6 +1897,24 @@ FX.spurn = { f: function (s) {
   a.p.mouth = "flat";
   if (b) { sad(s, b, 0.5); }
 } };
+/* "this" is something that was said: he says no to it, and it stands crossed out in his bubble */
+function deny(s, a, b, v) {
+  var g = w(s, 0.1, 0.45, E.back), z = w(s, 0.2, 0.35) * (1 - w(s, 2.2, 2.6)), q = pic(b), m = (q[3] - q[2]) / 2, r = (q[2] + q[3]) * 0.44, h,
+    /* (without the disc round it, so that it is large enough to be seen) */
+    t = b.m > 1 ? q[0] : q[0].replace(/^(<circle [^>]*>){2}/, ""), z1 = t === q[0] ? 1 : 1.6, d = "M" + n(-r) + "," + n(m - r) + "L" + n(r) + "," + n(m + r) + "M" + n(r) + "," + n(m - r) + "L" + n(-r) + "," + n(m + r);
+  /* a hand held against it, and the head shaken */
+  a.p.F = mix2([15.5, -23], [34, -50], v);
+  a.p.n = mix2([-16, -23], [-17, -34], v);
+  a.p.head = 11 * Math.sin((s.q - 0.2) * 9) * z - 3 * v;
+  a.p.lean = -4 * v;
+  a.p.brow = 13 * v;
+  a.p.mouth = v < 0.4 ? "flat" : Math.sin(s.L * 9) > -0.2 && s.q < 2 ? "open" : "frown";
+  a.commit(s.L);
+  a.done = true;
+  h = a.pt(25, -82);
+  s.air.say("no", g, h[0], h[1], a.f, "", ['<g transform="scale(' + z1 + ')">' + t + "</g>" + Sv(d, "#fffaf0", 9) + Sv(d, C.RED, 5.5),
+    q[1], q[2], q[3]]);
+}
 FX.dodge = { pos: [-20, 132], f: function (s) {
   var a = s.A, b = s.B, g = w(s, -0.25, 0.75, E.sine), v = w(s, 0, 0.3), x, y;
   if (!a.folk || !b) { return; }
@@ -1542,10 +1938,48 @@ FX.dodge = { pos: [-20, 132], f: function (s) {
   a.p.nb = -1;
   a.p.F = mix2([15.5, -23], [22, -60], v * (1 - w(s, 1, 1.3)));
 } };
+/* a dinner is cooked: the ladle goes round in the pot over the fire, then the table is laid */
+var POT = '<ellipse cy="3" rx="27" ry="5" fill="' + C.SHD + '" opacity=".17"/><g transform="translate(0 -1) scale(.62)">' + X.ignis[0] + "</g>" +
+  Sv("M-21,2L-13,-26M21,2L13,-26", LINE, 5.6) + Sv("M-21,1L-13,-26M21,1L13,-26", "#8d97a6", 2.4) +
+  P("#6d6a70", "M-23,-46C-30,-24 -17,-13 0,-13C17,-13 30,-24 23,-46Z", 2.2) + Sv("M-19,-36C-20,-29 -17,-24 -13,-21", "#a9a7ad", 2.4) +
+  '<ellipse cy="-46" rx="24" ry="6.500" fill="#6d6a70" stroke="' + LINE + '" stroke-width="2.200"/><ellipse cy="-46" rx="19" ry="4" fill="#d98a3c"/>',
+  LADLE = K.stem("M0,2V-31", "#93603a", 3.4) + P("#c79a5e", "M-7,0C-7,9 7,9 7,0Z", 1.9);
+function cook(s, v, g) {
+  var a = s.A, b = s.B, z = a.figs[0].sz, x, h, ph = s.L * 5, on = w(s, 0.62, 0.85), i, k;
+  a.f = b.x > a.x ? 1 : -1;
+  x = b.x - a.f * (b.w / 2 + 28);
+  a.p.x = x - a.f * (44 + a.wide / 2 - 26);
+  a.p.F = mix2([15.5, -23], mix2([34 + 5 * Math.cos(ph), -56 + 2.5 * Math.sin(ph)], [25, -72], on), v);
+  a.p.n = mix2([-16, -23], mix2([-17, -33], [-22, -66], on), v);
+  a.p.nb = -1;
+  a.p.lean = 6 * v * (1 - on);
+  a.p.look = on > 0.5 ? [0.8, -0.1] : [0.8, 0.6];
+  a.p.mouth = "smile";
+  if (on > 0.5) { happy(a.p, 1); }
+  a.commit(s.L);
+  a.done = true;
+  s.air.pic("pot", POT, x, GY + 5, G.pop(s.t, s.V - 0.75), 1, 0, s.c.back);
+  h = a.handF();
+  /* (in the pot it hangs down from the hand, in the end he holds it up) */
+  s.air.pic("ladle", LADLE, h[0] + a.f * mix(0, 7, on), h[1] + mix(28, -28, on), z, v, a.f * mix(6 * Math.cos(ph), 196, on), s.c.front);
+  grip2(s, a, h);
+  for (i = 0; i < 3; i++) {
+    k = (s.L * 0.4 + i / 3) % 1;
+    s.air.pic("steam" + i, Sv("M0,0C-6,-6 6,-10 0,-16", "#fffaf0", 6) + Sv("M0,0C-6,-6 6,-10 0,-16", "#b9a987", 2.6), x + (i - 1) * 13, GY - 50 - 22 * k,
+      0.7 + 0.4 * k, v * Math.min(1, k * 5, (1 - k) * 3));
+  }
+  b.stand(s, b.x, g);
+  s.air.burst("made", s.V + 0.85, b.x, b.top()[1]);
+}
+/* the hand lies over what it holds */
+function grip2(s, a, h) {
+  s.air.pic("grip", '<circle r="5.300" fill="' + a.figs[0].C.sk + '" stroke="' + LINE + '" stroke-width="2.200"/>', h[0], h[1], a.figs[0].sz, 1, 0, s.c.front);
+}
 FX.make = { f: function (s) {
   var a = s.A, b = s.B, v = u(s.t, s.V - 0.5, s.V - 0.2), g = w(s, 0.7, 1.05, E.back), ph = Math.abs(Math.sin(s.L * 7)), h;
   if (!b) { return; }
   if (!a.folk) { force(s); if (b.folk) { return; } b.stand(s, b.x, g); return; }
+  if (b.o.art === "cena") { cook(s, v, g); return; }
   a.p.x = mix(a.x, b.x - (b.x > a.x ? 1 : -1) * ((b.wide || b.w) / 2 + 56), 0.7);
   if (s.q < 0.9) {
     a.p.F = mix2([15.5, -23], [31, mix(-34, -66, ph)], v);

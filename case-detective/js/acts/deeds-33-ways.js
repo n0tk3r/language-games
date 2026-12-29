@@ -258,6 +258,8 @@ FX.sink = { set: "mare", f: function (s) {
   dip(s, a, yw + 1);
   z *= s.in(a);
   a.at(a.x, yw + 10, z);
+  /* (the sign of "many" goes down with them) */
+  a.sunk = w(s, 0.9, 1.5);
   k = a.z * z;
   a.kids.forEach(function (c, j) {
     var g = w(s, 0.2 + 0.18 * j, 1.8 + 0.18 * j, E.io), r = 3.5 * Math.sin(s.L * 1.7 + j * 1.4) * (1 - 0.6 * g) - [21, 15, 26, 18][j] * w(s, 0.05 + 0.18 * j,
@@ -350,6 +352,8 @@ FX.sit = { f: function (s) {
   a.p.n = mix2(REST_N, [13, -34], v);
   a.p.F = mix2(REST_F, [29, -35], v);
   a.p.nb = 1;
+  /* (first they stand in front of the bench, not on it) */
+  if (!s.low) { a.p.y = GY + 14 * (1 - v); }
   a.p.mouth = "smile";
   a.p.head = 3 * Math.sin(s.L * 1.1) * v;
   if (s.q > 0.7) { a.p.eyes = "happy"; a.p.blush = 0.8; }
@@ -393,10 +397,41 @@ FX.rest = { set: "hortus", f: function (s) {
 
 /* ---------- a new child: a cradle under a star */
 var CRADLE = '<ellipse cy="5" rx="56" ry="6" fill="' + C.SHD + '" opacity=".17"/>';
+/* a river: no cradle, it springs from the mountain and runs down to us */
+var BROOK = P(SEA, "M-4,0C-2,8 2,10 -2,20C-6,30 -2,40 14,46C34,54 50,54 60,66H134C122,51 86,47 60,42C34,38 15,34 13,26C11,18 12,8 5,0C3,-3 -2,-3 -4,0Z", 1.9) +
+  S("M2,6C5,14 3,20 3,26M14,38C26,44 40,46 52,50M78,60C84,54 96,58 104,54", FOAM, 2.2);
+function spring(s, a) {
+  var m = s.at && s.at.a && s.at.o.art === "mons" ? s.at : null, v = w(s, 0, 1.3, E.io), up = w(s, -0.6, 0), z, x, y, k, c, b;
+  if (!m) { s.air.pic("mons", X.mons[0], a.x - 50, GY - 8, 1.5, 1, 0, s.c.back); }
+  z = m ? m.z : 1.5;
+  /* right under the snow of the mountain that stands nearest to the free side */
+  x = (m ? m.x + (m.m - 1) / 2 * 106 * (m.m > 2 ? 0.636 : 0.74) * z : a.x - 50) + 2 * z;
+  y = GY - 8 - 34 * z;
+  k = (GY + 3 - y) / 66;
+  a.at(x + 66 * k, GY + 3, 0.8, 0, 0);
+  c = s.air.get("brookclip", function () {
+    var e = el("clipPath", { id: "brook" + (++UID) }, s.c.back);
+    e.r = el("rect", { x: -20, y: -8, width: 170, height: 1 }, e);
+    e.ref = "url(#" + e.id + ")";
+    return e;
+  });
+  c.r.setAttribute("height", n(Math.max(0.1, 76 * v)));
+  b = s.air.pic("brook", '<g data-b="1">' + BROOK + "</g>", x, y, k, v > 0.01 ? 1 : 0, 0, s.c.back);
+  b.firstChild.setAttribute("clip-path", c.ref);
+  /* the star of the newborn stands over the spring, the water leaps out of it */
+  s.air.pic("star", X.stella[0] + S("M0,-36V-44M34,-12L42,-15M-34,-12L-42,-15M22,28L27,35M-22,28L-27,35", BRASS, 4), x, y - 62 - (1 - up) * 24,
+    0.5 * (1 + 0.05 * Math.sin(s.L * 3.4)), up, 5 * Math.sin(s.L * 1.3));
+  z = "M-3,0C-5,-8 -11,-11 -16,-6M0,-2V-13M3,0C5,-8 11,-11 16,-6";
+  s.air.pic("leap", S(z, LINE, 6) + S(z, "#8fd0e6", 3.2), x, y + 1, (0.95 + 0.12 * Math.sin(s.L * 6)) * w(s, 0, 0.3, E.back), 1);
+  s.air.burst("glad", s.V + 0.3, x, y - 10);
+}
 FX.born = { f: function (s) {
   var a = s.A, m = a.m || 1, z = m > 2 ? 0.74 : m > 1 ? 0.9 : 1.12, sp = m > 2 ? 92 : 112, v, i, x, hair, k, p, c, up;
+  if (!a.folk && a.o.art === "flumen") { spring(s, a); return; }
   up = w(s, -0.6, 0);
   if (a.folk) { a.show(0); a.p.sh = 0; } else { a.unblock(); }
+  /* (the ribbon of the mother is tied to the cradle, not to the face of the child) */
+  if (a.folk && (s.own || []).some(function (o) { return o.e === a; })) { a.p.y = GY + 27; a.p.each = function (q) { q.ddx = -31; }; }
   for (i = 0; i < m; i++) {
     x = a.x + (i - (m - 1) / 2) * sp * (a.folk ? 1 : 0);
     if (!a.folk && i) { break; }
@@ -467,6 +502,11 @@ function rose(v) {
 FX.wilt = { f: function (s) {
   var a = s.A, m, z, v = w(s, 0.05, 2), i, j, x, b, key, d, q, p;
   if (a.folk) { return; }
+  if (s.from === undefined && a.fl === "a") {
+    /* in the cloud of what never happens: so large that it is seen beside the red cross */
+    a.at(a.x, 92, (2.7 - 0.25 * v) * Math.min(1, 74 / a.w), 14 * v, 1 - 0.3 * v);
+    return;
+  }
   if (!/^rosa|^flos/.test(a.o.art)) { a.stand(s, a.x, s.in(a)); a.at(a.now[0], a.now[1], a.now[2] * (1 - 0.3 * v), 24 * v, 1 - 0.4 * v); return; }
   m = a.m;
   z = m > 2 ? 0.86 : m > 1 ? 1 : 1.12;
@@ -493,6 +533,34 @@ FX.wilt = { f: function (s) {
 } };
 
 /* ---------- growing in three steps */
+/* the water of a river: between its banks it rises from mark to mark, and the stones in it go under */
+function flood(s, a, k) {
+  var x = clamp(a.x, -14, 14), W = tight(s) ? 118 : 150, y = GY - 4 - 44 * k, d, i, o, e, h = 4 + 1.5 * k;
+  (s.own || []).forEach(function (q) {
+    /* (the river is here already: its small picture and the ribbon are not needed) */
+    if (q.e === a && !q.back && !q.w.folk) { q.w.root.setAttribute("visibility", "hidden"); q.x = x - 40; o = q; }
+  });
+  a.unblock();
+  a.at(x, GY, 0.001, 0, 0);
+  a.x = x + (o ? 30 : 0);
+  function bank(m) {
+    return '<g transform="scale(' + m + ' 1)">' + P("#c9a56a", "M" + W + ",-58H72C66,-46 70,-34 58,-24C48,-16 50,-4 36,4C24,11 10,12 0,12H" + W + "Z", 2.1) +
+      P("#8fac7c", "M" + (W + 4) + ",-56C" + (W - 8) + ",-68 84,-68 66,-57C70,-49 82,-52 90,-50C104,-46 120,-52 " + (W + 4) + ",-48Z", 2) +
+      S("M84,-34h9M72,-14h10M104,-22h8M96,-4h9", "#8a6a44", 2.4) + "</g>";
+  }
+  s.air.pic("bed", P("#c9a56a", "M-76,-40H76V12H-76Z", 0.1), x, GY + 4, 1, s.in(a), 0, s.c.back);
+  s.air.pic("bank", bank(1) + bank(-1), x, GY + 4, 1, s.in(a), 0, s.c.front);
+  d = "M-76,8V0";
+  for (i = -76; i < 76; i += 19) { d += "q4.750," + n(-h - 1.6 * Math.sin(s.L * 2.4 + i)) + " 9.500,0t9.500,0"; }
+  e = s.air.pic("water", '<path fill="' + SEA + '" opacity=".93"/><path fill="none" stroke="' + FOAM + '" stroke-width="3" stroke-linecap="round"/>' +
+    '<g data-l="1">' + S("M-40,16h16M8,12h20M-12,26h15M-30,36h12M22,30h10", "#8fc3d2", 2.4) + "</g>", x + 2 * Math.sin(s.L * 1.3), y, 1, s.in(a), 0, s.c.fig);
+  e.childNodes[0].setAttribute("d", d + "V" + n(GY + 10 - y) + "H-76Z");
+  e.childNodes[1].setAttribute("d", d.replace("M-76,8V0", "M-76,0"));
+  e.lastChild.setAttribute("transform", "scale(1 " + n(0.35 + 0.65 * k) + ")");
+  /* the post with its marks */
+  s.air.pic("post", P(WOOD, "M-5,8V-86H5V8Z") + S("M-5,-14H5M-5,-28H5M-5,-42H5M-5,-56H5M-5,-70H5", "#4f3018", 1.6), x - 2, GY, 1, s.in(a), 0, s.c.back);
+  return [x, y];
+}
 FX.grow = { f: function (s) {
   var a = s.A, k = (w(s, 0, 0.32, E.back) + w(s, 0.55, 0.87, E.back) + w(s, 1.1, 1.42, E.back)) / 3, z, i, x, h, y, v;
   function up(key, x, y, h, on) {
@@ -515,6 +583,12 @@ FX.grow = { f: function (s) {
       s.air.pic("mark" + i, S("M-13,0H8", LINE, 6) + S("M-13,0H8", RED, 3.2), x, GY - h, v, 1, 0, s.c.fx);
     }
     up("up", x + 25, GY - 34, 66, w(s, 0.1, 0.4, E.back) * mix(0.35, 1, k));
+    return;
+  }
+  if (a.o.art === "aqua") {
+    h = flood(s, a, k);
+    /* one arrow, longer with every step */
+    [24, 38, 52].forEach(function (z, i) { up("up" + i, h[0] + 25, h[1] - 8, z, i === (k < 0.34 ? 0 : k < 0.67 ? 1 : 2) ? w(s, 0, 0.3, E.back) : 0); });
     return;
   }
   a.stand(s, a.x, s.in(a));
@@ -597,6 +671,8 @@ function numeral(k) { return S(k > 1 ? "M-5,-7V7M5,-7V7M-10,-7H10M-10,7H10" : "M
 FX.prefer = { pos: [-112, 14], f: function (s) {
   var a = s.A, b = s.B, d = s.D, v = w(s, 0, 0.45, E.back), g = w(s, 0.5, 0.8), x, hb = b && b.folk ? 15 : 40, hd = b && b.folk ? 0 : 8;
   if (!b) { return; }
+  /* (what floats is tall with its wreath: a lower step, so that the wreath stays clear of the verb) */
+  if (b.fl === "a") { hb = 27; hd = 4; }
   b.x = d ? (tight(s) ? 2 : 10) : 60;
   if (d) {
     d.x = clamp(b.x + 100, 0, (tight(s) ? 168 : 206) - half(d));
@@ -604,8 +680,9 @@ FX.prefer = { pos: [-112, 14], f: function (s) {
     onStep(s, d, hd, v, 0.86);
     if (d.folk) { d.f = -1; d.p.look = [0.8, -0.5]; d.p.mouth = g > 0.5 ? "flat" : "smile"; d.p.brow = -9 * g; }
   }
-  step(s, "stepB", b.x, clamp((b.wide || b.w) + 4, 62, 150), hb, v, hb < 30 ? "<g transform=\"scale(.7)\">" + numeral(1) + "</g>" : numeral(1));
-  onStep(s, b, hb, v, 1.12);
+  step(s, "stepB", b.x, clamp((b.wide || b.w) + 4, 62, 150), hb, v, hb < 30 ? "<g transform=\"scale(" + (hb < 20 ? 0.7 : 0.95) + ")\">" + numeral(1) +
+    "</g>" : numeral(1));
+  onStep(s, b, hb, v, b.fl === "a" ? 1 : 1.12);
   if (b.folk) { T.happy(b.p, g); b.p.F = mix2(REST_F, [22, -76], g); b.f = -1; }
   laurel(s, b, w(s, 0.7, 1.05, E.back));
   s.air.burst("glad", s.V + 0.75, b.x, tight(s) ? 84 : b.folk ? GY - 128 - hb * 0.5 : b.top()[1]);
@@ -744,9 +821,41 @@ FX.shine = { set: "via", pos: [-14, 128], f: function (s) {
 } };
 
 /* ---------- driven out */
+/* "librum exigere": to bring a work to its end. The last line is written, then it is done */
+var PAGE = S("M-22,34L-30,82M22,34L30,82M0,34V80", WD, 4.6) + P(C.CREAM, "M-32,-42Q0,-49 32,-42V42Q0,35 -32,42Z", 2) +
+  S("M-23,-31Q0,-36 23,-31M-23,-19Q0,-24 23,-19M-23,-7Q0,-12 23,-7M-23,5Q0,0 23,5", "#8a6a44", 2.8) +
+  '<path data-l="1" fill="none" stroke="' + RED + '" stroke-width="3.400" stroke-linecap="round"/>' +
+  P("#e2a93c", "M-40,-50H-30V50H-40Z", 2) + P("#e2a93c", "M30,-50H40V50H30Z", 2);
+function finish(s, a, b) {
+  var v = w(s, -0.2, 0.1), g = w(s, 0.1, 1.05, E.lin), up = w(s, 1.2, 1.5, E.back), x = 42, y = GY - 78, z = a.figs[0].sz, i, d = "M-23,18", e, p, h;
+  a.x = -20 - (a.wide - 52 * z) / 2;
+  a.f = 1;
+  if (b.unblock) { b.unblock(); }
+  b.at(x, y, 1.7, 0, 0);
+  e = s.air.pic("page", PAGE, x, y, s.in(b), 1, 0, s.c.back).querySelector("[data-l]");
+  for (i = 0; i < 8 * g; i++) { d += "q2.300," + (i % 2 ? 4.5 : -4.5) + " " + n(4.6 * Math.min(1, 8 * g - i)) + ",0"; }
+  e.setAttribute("d", d);
+  e.style.display = g > 0.01 ? "" : "none";
+  /* the hand goes along the line */
+  p = [x - 23 + 30 * g, y + 20];
+  a.p.F = mix2(REST_F, mix2([(p[0] - a.x) / z, (p[1] - GY) / z], [25, -80], up), v);
+  a.p.n = mix2(REST_N, mix2([-15, -34], [-26, -76], up), v);
+  a.p.lean = 7 * v * (1 - up);
+  a.p.look = up > 0.5 ? [0.7, -0.2] : [0.9, 0.5];
+  a.p.mouth = "smile";
+  if (up > 0.5) { T.happy(a.p, 1); a.p.sky = hop(s.t, s.V + 1.3, 9); }
+  a.commit(s.L);
+  a.done = true;
+  h = a.handF();
+  s.air.pic("quill", P("#fffaf0", "M0,0C4,-10 12,-22 24,-28C24,-16 14,-6 3,-1Z", 1.7) + S("M0,0L18,-22", "#b9a987", 1.4), h[0] + 1, h[1] + 1, 1.15, v, 0,
+    s.c.front);
+  s.air.pic("done", '<g transform="scale(1.750)">' + Pic.SIGN.salvus + "</g>", x + 34, y + 36, up, 1, 0, s.c.front);
+  s.air.burst("glad", s.V + 1.3, x + 6, y - 44);
+}
 FX.expel = { set: "via", pos: [-92, -22], walk: true, f: function (s) {
   var a = s.A, b = s.B, small = tight(s), v = w(s, -0.35, 0), g = w(s, 0.02, 1.35, E.out), xb, x1, x, h, r;
   if (!b) { return; }
+  if (a.folk && !b.folk && /^(liber|carmen|fabula|opus|monumentum)$/.test(b.o.art)) { finish(s, a, b); return; }
   a.x = s.from ? -84 : -92;
   a.x = Math.min(a.x, -58 - half(a) * 0.6);
   a.x = Math.max(a.x, (small ? -166 : -204) + half(a));
@@ -850,12 +959,25 @@ FX.hurt = { f: function (s) {
 } };
 
 /* ---------- to stay for the night */
+function dark(s, v) { s.air.pic("dark", '<rect x="-420" y="-20" width="840" height="290" fill="#1d2f4d"/>', 0, 0, 1, 0.62 * v, 0, s.c.marks); }
+/* "nocte dormīmus": it is dark, with the moon and the stars */
+var lies = FX.lie.f;
+FX.lie.f = function (s) {
+  var v = u(s.t, s.V - 0.9, s.V + 0.1);
+  lies(s);
+  if (tight(s) || !s.play || s.play.key !== "lie" || !s.play.words.some(function (w) { return w.lemma === "nox" && w.r === "abl"; })) { return; }
+  dark(s, v);
+  s.air.pic("moon", P("#fff3c4", "M9,-24C-14,-23 -25,4 -10,20C1,30 18,27 25,15C7,18 -8,0 9,-24Z", 1.9), 150, 78, 1.1, v, 0, s.c.back);
+  [[-150, 60, 0.24], [-108, 88, 0.16], [-62, 58, 0.2], [58, 92, 0.17], [104, 62, 0.24], [188, 62, 0.18], [-190, 98, 0.17], [250, 60, 0.22], [-250, 56, 0.2]].forEach(function (q, i) {
+    s.air.pic("star" + i, '<path d="' + K.star(0, 1, 27, 11.5) + '" fill="' + GOLD + '"/>', q[0], q[1], q[2] * (1 + 0.16 * Math.sin(s.L * 2.4 + i * 1.9)), v, 0, s.c.back);
+  });
+};
 FX.stopover = { set: "via", f: function (s) {
   var a = s.A, small = tight(s), v = u(s.t, s.V - 0.9, s.V + 0.1), i, x, y, st;
   FX.lie.f(s);
   if (a.folk) { a.p.ddx = undefined; }
   x = a.x;
-  if (!small) { s.air.pic("dark", '<rect x="-420" y="-20" width="840" height="290" fill="#1d2f4d"/>', 0, 0, 1, 0.62 * v, 0, s.c.marks); }
+  if (!small) { dark(s, v); }
   /* a piece of the night, with the moon and the stars in it */
   s.air.pic("sky", (small ? '<path d="' + G.puff(74, 30, 13) + '" fill="#2c4263" stroke="' + LINE + '" stroke-width="2"/>' : "") +
     P("#fff3c4", "M9,-24C-14,-23 -25,4 -10,20C1,30 18,27 25,15C7,18 -8,0 9,-24Z", 1.9), x + (small ? 46 : 74), small ? 74 : 70, small ? 0.82 : 1.05, v, 0,
@@ -881,6 +1003,62 @@ FX.stopover = { set: "via", f: function (s) {
     s.air.pic("zz" + i, S("M-5,-6H5L-5,6H5", LINE, 6) + S("M-5,-6H5L-5,6H5", "#fffaf0", 3), x - 34 + (small ? 8 : 22) * st,
         y - 60 - (small ? 32 : 46) * st - (a.m - 1) * 20, (small ? 0.6 : 0.7) + (small ? 0.6 : 1) * st, Math.sin(Math.PI * st) * w(s, 0, 0.3));
   }
+} };
+
+/* ---------- to go, and no more is said: away to the right, from the one who speaks or thinks, whole from the first moment. "peregrīnor": with a bundle,
+   to a land of palms and elephants */
+var PALM = K.stem("M0,2C5,-24 3,-46 10,-66", WD, 6) + [[-3, -68, 14], [24, -66, -14], [2, -77, 58], [18, -77, 122], [10, -80, 90]].map(function (q) {
+  return K.leaf(q[0], q[1], q[2], 1.9); }).join("");
+/* "ante tē": who goes after them */
+function after(s) {
+  var q = s.play, r = null;
+  (q ? q.m.more : []).forEach(function (x) {
+    var t = x[0].map(function (i) { return String(q.words[i].w).toLowerCase(); }).join(" ");
+    if (/^ante (tē|vōs)$/.test(t)) { r = /vōs/.test(t) ? 2 : 1; }
+  });
+  return r;
+}
+FX.go = { set: "via", walk: true, f: function (s) {
+  var a = s.A, small = tight(s), abroad = s.play && s.play.V.lem === "peregrīnor", t = after(s), hw = half(a), mt = mate(s), lim = small ? 168 : 206,
+    x1 = small ? (abroad ? -4 : 62) : (abroad ? 10 : 122), x0 = Math.max(small ? (abroad ? -72 : -60) : -126, -lim + hw + mt), g = w(s, -0.1, 1.6, E.sine),
+    x = mix(x0, x1, g), v = w(s, 1.1, 1.6), i = a.m - 1, b, p, k;
+  if (!a.folk) { a.stand(s, a.x, s.in(a)); return; }
+  s.span = [x0 - hw - mt - (abroad ? 36 : 4), abroad ? 160 : x1 + hw + 6, 0];
+  function stride(q, k, fig, on, way) {
+    if (on > 0 && on < 1) { G.walk(q, Math.abs(way) + k * 7, Math.min(1, on * 9, (1 - on) * 9), fig.sz); }
+    if (on >= 1) { q.ln = [-11, 1.5, 15]; q.lf = [10, 0, 0]; q.lean = (q.lean || 0) + 3; }
+  }
+  a.f = 1;
+  a.p.x = x;
+  a.p.mouth = "open";
+  a.p.look = [0.95, -0.1];
+  if (g >= 1) { a.p.eyes = "happy"; }
+  if (v > 0) { a.p.F = mix2(REST_F, [33, -52], v); }
+  a.p.each = function (q, k, fig) { stride(q, k, fig, g, x - x0); };
+  s.air.dust(g > 0.02 && g < 0.98 ? 0.7 : 0, x - hw - mt, GY + 2, -1);
+  if (abroad) {
+    a.p.n = [-3, -43];
+    a.commit(s.L);
+    a.done = true;
+    bundle(s, a.pt(-3, -43, i), 1, 1, i);
+    p = small ? 106 : 140;
+    s.air.pic("palm", PALM, p + 14, GY - 8, 1.3, 1, 1.2 * Math.sin(s.L * 1.3), s.c.back);
+    s.air.pic("far", X.elephantus[0], p, GY + 3, 0.8, 1, 0, s.c.back).setAttribute("transform", "translate(" + p + " " + (GY + 3) + ") scale(-.8 .8)");
+  }
+  k = x1 - hw - mt - 4;
+  if (!small && k - x0 > 60) { trail(s, "gone", "M" + n(x0 - 20) + "," + (GY + 12) + "H" + n(k - 10), w(s, 0.7, 1.2), [k, GY + 12, 0]); }
+  if (!t) { return; }
+  /* the other one is still on his way behind them; over their heads who is the first and who the second */
+  b = s.air.get("after", function () { return new T.Folk(s.c.fig, { kind: "folk", who: ["tu", "tu2"], num: t, adj: [], all: [] }); });
+  g = w(s, 0.5, 2.1, E.sine);
+  b.p = { x: mix(-206 + half(b), -48 - half(b), g), mouth: "smile", look: [0.95, -0.1], f: 1 };
+  p = b.p.x + 206 - half(b);
+  b.p.each = function (q, k, fig) { stride(q, k, fig, g, p); };
+  b.commit(s.L);
+  [[a, "o1", 0.9], [b, "o2", 1.7]].forEach(function (q) {
+    p = q[0].top();
+    s.air.pic(q[1], A.Pic.SIGN[q[1]], p[0], p[1] - 15, w(s, q[2], q[2] + 0.35, E.back), 1);
+  });
 } };
 
 /* ---------- doors: one goes out, one goes in. side: where the wall stands before whoever is inside (-1 left, 1 right) */
@@ -940,12 +1118,14 @@ function place(s, e, x, side, open) {
   return kind;
 }
 FX.goout = { set: "via", pos: [-136, 100], walk: true, f: function (s) {
-  var a = s.A, small = tight(s), src = s.from || (s.B && !s.B.folk ? s.B : null), xd = small ? -98 : -136, kind, x1, g, v = w(s, 1.2, 1.6);
+  var a = s.A, small = tight(s), src = s.from || (s.B && !s.B.folk ? s.B : null), kind, x1, g,
+    xd = small ? -98 : s.doorX || (s.nest ? -158 : -136), v = w(s, 1.2, 1.6);
   if (!s.from && s.B && s.B.folk) { s.B.x = small ? 120 : 150; }
   if (src && src !== s.from) { src.stand(s, xd, s.in(src)); src.unblock(); }
   kind = place(s, src && src.folk ? null : src, xd, -1, u(s.t, s.V - 1.1, s.V - 0.5));
   s.span = [xd - 74, xd + 60, kind === "open" ? 0 : 150];
-  x1 = s.to ? s.to.x - 44 - half(a) * 0.6 : Math.min(66 + mate(s) / 2, (small ? 166 : 200) - half(a));
+  /* (beside a cloud he stops in front of the door) */
+  x1 = s.nest ? -106 - (a.wide - 60) / 2 : s.to ? s.to.x - 44 - half(a) * 0.6 : Math.min(66 + mate(s) / 2, (small ? 166 : 200) - half(a));
   if (!a.folk) {
     g = w(s, -0.1, 1.4);
     a.stand(s, a.x, 1);
@@ -967,7 +1147,7 @@ FX.goout = { set: "via", pos: [-136, 100], walk: true, f: function (s) {
     s.air.dust(a.p.x - half(a) > xd + 70 && g < 0.98 ? 0.6 : 0, a.p.x - half(a), GY + 2, -1);
   }
   g = x1 - half(a) - mate(s) - 2;
-  if (g - 9 > xd + 58) { trail(s, "out", "M" + (xd + 12) + "," + (GY + 12) + "H" + n(g - 9), w(s, 0.9, 1.4), [g, GY + 12, 0]); }
+  if (g - 9 > xd + 58 && !s.nest && !small) { trail(s, "out", "M" + (xd + 12) + "," + (GY + 12) + "H" + n(g - 9), w(s, 0.9, 1.4), [g, GY + 12, 0]); }
 } };
 FX.goin = { set: "via", pos: [-130, 120], walk: true, f: function (s) {
   var a = s.A, small = tight(s), aim = s.to || (s.B && !s.B.folk ? s.B : null), xd = small ? 97 : 128, m = a.m || 1, kind, x0 = (small ? -166 : -196) +
@@ -977,7 +1157,9 @@ FX.goin = { set: "via", pos: [-130, 120], walk: true, f: function (s) {
   s.span = [xd - 60, xd + 74, kind === "open" ? 0 : 150];
   if (s.to && s.to.folk) { s.to.show(0); }
   if (s.from) { x0 = s.from.x + 40; }
-  xe = kind === "open" ? xd - 6 : xd + 22;
+  xe = kind === "open" ? xd - 6 : xd + (m > 1 ? 22 : 14);
+  /* (the name of the place stays behind the one who goes in) */
+  if (aim && aim.now && kind !== "open") { aim.now = [Math.max(aim.now[0], xe + 16), aim.now[1], aim.now[2]]; }
   if (!a.folk) {
     g = w(s, -0.1, 1.4);
     a.stand(s, a.x, 1);

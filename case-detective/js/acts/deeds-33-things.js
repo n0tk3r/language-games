@@ -75,9 +75,36 @@ function wipe(p, v, L) { p.n = mix2(p.n || NEAR, [-14 + 3.5 * Math.sin(L * 5), -
 
 /* ---------- ūtor: he works with it, and it helps him */
 var THUMB = function (f) { return P(f.C.sk, "M-3.400,-2.500C-3.600,-8 -3,-13.500 .2,-13.500C3.400,-13.500 3.600,-8 3.400,-2.500", 1.9); };
+/* a ship: whoever uses it is on board, and it sails */
+var HULL2 = P(WOOD, "M-44,-20C-46,-30 -41,-36 -35,-37C-37,-29 -34,-24 -30,-20H34C40,-22 42,-26 46,-31C48,-14 38,2 26,4H-26C-36,3 -42,-8 -44,-20Z") +
+    Sv("M-39,-12H41", DARK, 1.8, 0.8) + Sv("M-22,-4L-28,8M-8,-4L-13,9M8,-4L4,9M22,-4L19,9", DARK, 2.6),
+  SWELL = '<path d="M-60,3Q-52,-5 -44,3T-28,3T-12,3T4,3T20,3T36,3T52,3T64,1V12H-60Z" fill="#74b3c4"/>' +
+    Sv("M-60,3Q-52,-5 -44,3T-28,3T-12,3T4,3T20,3T36,3T52,3T64,1", "#eaf6f4", 2);
+function aboard(s, a, b) {
+  var g = w(s, -0.45, 0.15), v = w(s, 0.1, 0.5), x = 4 + 14 * w(s, 0.3, 2.4), y = GY + 2 + 2.2 * Math.sin(s.L * 1.7) * v,
+    r = 1.8 * Math.sin(s.L * 1.7 + 1) * v, on = s.in(b), x0 = -80 - a.wide / 4;
+  b.unblock();
+  s.span = [x0 - a.wide / 2 - 6, 108, 134];
+  b.at(x, GY + 4, 1.5, 0, 0);
+  s.air.pic("mast", X.navis[0], x, y, 1.8 * on, 1, r, s.c.back);
+  s.air.pic("hull", HULL2, x, y, 1.8 * on, 1, r, s.c.front);
+  s.air.pic("swell", SWELL, x + 3 * Math.sin(s.L * 1.3), GY + 5, 1.5, 0.95 * v, 0, s.c.front);
+  s.air.pic("wake", Sv("M-90,-26H-106M-92,-14H-114M-88,-2H-104", "#7b181d", 3), x, y, 1, v);
+  /* (at the stern, so that the sail is seen) */
+  a.p.x = mix(x0, x - 24, g);
+  a.p.y = mix(GY, y - 24, g);
+  a.p.s = mix(1, 0.8, g);
+  a.p.sky = 34 * 4 * g * (1 - g) * 0.6;
+  a.p.sh = g > 0.05 ? 0 : 1;
+  a.p.F = mix2(FAR, [37, -58], v);
+  a.p.n = mix2(NEAR, [-27, -66 + 4 * Math.sin(s.L * 6)], v);
+  a.p.mouth = v > 0.4 ? "open" : "smile";
+  set(s, a);
+}
 FX.use = { pos: [-70, 70], f: function (s) {
-  var a = s.A, b = s.B, v = w(s, 0, 0.3), g, ph, h, q, y;
+  var a = s.A, b = s.B, v = w(s, 0, 0.3), g, ph, h, q, y, o;
   if (!a.folk) { force(s); other(s); return; }
+  if (b && b.o.art === "navis" && b.m === 1) { aboard(s, a, b); return; }
   if (b && (b.folk || b.fl === "g")) {
     /* what stands on the ground: he stands beside it, a hand on it, the thumb up */
     other(s);
@@ -121,15 +148,24 @@ FX.use = { pos: [-70, 70], f: function (s) {
       h[0], h[1],
     v * (1 + 0.06 * ph), 1);
   g = w(s, 0.9, 1.3, E.back);
-  s.air.stream("good", G.SPARK, C.GOLD, C.BRASSD, 4, w(s, 0.4, 0.7), [h[0] + q, h[1] - 10], [h[0] + q + 58, h[1] - 34], 16);
-  s.air.pic("done", '<g transform="scale(1.900)">' + SIGN.salvus + "</g>", h[0] + q + 78, h[1] - 40 + 2 * Math.sin(s.L * 2), g, 1);
-  shine(s, "use", g, [[h[0] + q + 48, h[1] - 66, 1], [h[0] + q + 82, h[1] - 78, 1.4], [h[0] + q + 112, h[1] - 60, 1]]);
+  h = [h[0], h[1], h[0] + q + 78, h[1] - 40];
+  /* (whose it is may stand at the right: the check mark stays clear of him, between the two or, where there is no room, above) */
+  o = (s.own || []).filter(function (o) { return !o.back && o.e === b && o.x > h[0]; })[0];
+  if (o) {
+    o = o.x - (o.w.wide || o.w.w) / 2 - 30;
+    if (o < h[2]) { h[2] = Math.max(h[0] + q - 8, o); if (h[2] > o + 4) { h[3] = 84; } o = 1; } else { o = 0; }
+  }
+  s.air.stream("good", G.SPARK, C.GOLD, C.BRASSD, 4, w(s, 0.4, 0.7) * (o ? 0 : 1), [h[0] + q, h[1] - 10], [h[2] - 20, h[3] + 6], 16);
+  s.air.pic("done", '<g transform="scale(1.900)">' + SIGN.salvus + "</g>", h[2], h[3] + 2 * Math.sin(s.L * 2), g, 1);
+  shine(s, "use", g, [[h[2] - (o ? 22 : 30), h[3] - 26, 1], [h[2] + 4, h[3] - 38, 1.4], [h[2] + (o ? 24 : 34), h[3] - (o ? 30 : 20), 1]]);
 } };
 
 /* ---------- fruor: he leans back and basks in it */
 FX.enjoy = { pos: [-52, 58], f: function (s) {
   var a = s.A, b = s.B, v = w(s, 0, 0.45), i, h, q, r, d = "";
   if (!a.folk) { force(s, C.GOLD); other(s); return; }
+  /* (what the dove of peace is like stands behind it, not on its head) */
+  if (b && b.o.art === "pax") { (s.signs || []).forEach(function (g) { if (g.e === b && !g.hand) { g.side = true; } }); }
   if (b && (b.folk || b.fl === "g")) { other(s); q = [b.folk ? b.p.x == null ? b.x : b.p.x : b.x, b.folk ? GY - 60 : b.mid()[1]]; r = (b.wide || b.w) / 2;
       } else {
     q = [clamp(a.x + a.wide / 2 + 62, -20, 100), 98 + 3 * Math.sin(s.L * 1.6)];
@@ -369,9 +405,27 @@ FX.build = { pos: [-104, 64], f: function (s) {
 /* ---------- patior: it lies on his back, but he stands */
 var RAIN = P("#8d97a3", "M-30,12C-46,12 -46,-9 -29,-9C-27,-28 -4,-31 4,-18C13,-29 34,-21 31,-6C46,-4 45,12 30,12Z", 2.2) + Sv("M-20,-8C-18,-17 -8,-20 -2,-15",
     "#c7ced6", 2.6);
+/* "multa": a heap of two rows, not one long row */
+function heap(b) {
+  var k = b.root.childNodes, m = b.m, sp = b.a[1] * 0.72, dy = (b.a[2] + b.a[3]) * 0.7, low = Math.ceil(m / 2), i, r;
+  if (b.heaped) { return; }
+  b.heaped = true;
+  for (i = 0; i < m; i++) {
+    r = i < low ? i - (low - 1) / 2 : i - low - (m - low - 1) / 2;
+    k[m - 1 - i].setAttribute("transform", "translate(" + n(r * sp) + " " + n((i < low ? 0.5 : -0.5) * dy) + ")");
+  }
+  b.w = (b.a[1] + (low - 1) * sp) * b.z;
+  b.up += dy / 2 * b.z;
+  b.dn += dy / 2 * b.z;
+}
 FX.bear = { pos: [-34, 44], f: function (s) {
   var a = s.A, b = s.B, v = w(s, 0, 0.35, E.back), i, h, q, k, tr = Math.sin(s.L * 26) * v, d, many = a.m > 1, z;
   if (!a.folk) { force(s); other(s); return; }
+  if (b && !b.folk && b.m > 2) {
+    heap(b);
+    /* (in a panel it comes from behind his back: all of it has room there) */
+    if (s.inner) { b.x = -92; s.span = [-34 - 33 * a.figs[0].sz - b.w / 2 - 22, 14, 170]; }
+  }
   a.x = b ? many ? -76 : -34 : -52 - a.wide / 8;
   a.p.lean = (many ? 9 : 25) * v + 0.6 * tr;
   a.p.head = (many ? -2 : -15) * v;
@@ -500,11 +554,13 @@ FX.try = { pos: [-12, 44], f: function (s) {
 var COIN = "M-5.500,0a5.500,5.500 0 1 0 11,0a5.500,5.500 0 1 0 -11,0M-1.500,-2.500V2.500";
 FX.sell = { pos: [-86, 44], f: function (s) {
   var a = s.A, b = s.B, d = s.D && s.D.folk ? s.D : null, v = w(s, 0, 0.3), W = Math.max(118, a.wide + (s.B && !s.B.folk && s.B.fl !== "g" ? 78 : 54)),
-      x = a.x, i, h, q, big = b && !b.folk && b.fl === "g", str = "", y;
+      x = a.x, i, h, q, big = b && !b.folk && b.fl === "g", str = "", y,
+      /* (small: in a panel or in a crossed out cloud) */
+      small = !!s.inner || s.from === undefined;
   if (!a.folk) { force(s); other(s); return; }
   if (s.D && !d) { s.D.stand(s, s.D.x, s.in(s.D)); }
   x = Math.max(-212 + W / 2, Math.min(a.x, -28 - W / 2));
-  if (s.inner) { x = Math.max(-168 + W / 2, x); }
+  if (small) { x = Math.max(-168 + W / 2, x); }
   /* the stand: posts and awning behind him, the counter before him */
   for (i = 0; i < 7; i++) {
     h = -W / 2 + i * W / 7;
@@ -519,11 +575,12 @@ FX.sell = { pos: [-86, 44], f: function (s) {
     P("#d2a468", "M" + n(-W / 2 - 3) + ",3V-6H" + n(W / 2 + 3) + "V3Z"), x, GY - 38, 1, 1, 0, s.c.front);
   if (b && b.folk) { other(s); }
   if (big) {
-    b.stand(s, Math.max(b.x, x + W / 2 + b.w / 2 - 4), s.in(b));
+    b.x0 = Math.max(b.x, x + W / 2 + b.w / 2 - 4);
+    b.stand(s, b.x0, s.in(b));
   } else if (b && !b.folk) {
     b.unblock();
     if (b.root.parentNode !== s.c.fx) { s.c.fx.appendChild(b.root); }
-    q = Math.min(1, 52 / b.w);
+    q = Math.min(1, (small ? 45 : 52) / b.w);
     b.at(x + W / 2 - 7 - b.w * q / 2, GY - 44 - b.dn * q - (b.fl === "a" ? 4 : 0), q * s.in(b));
     b.x = x + W / 2 + 6;
   }
@@ -544,10 +601,11 @@ FX.sell = { pos: [-86, 44], f: function (s) {
     set(s, d);
     q = d.handF();
   } else {
-    q = [s.inner ? 142 : 158, 92 + 1.5 * Math.sin(s.L * 2)];
+    q = [!small ? 158 : big ? Math.min(142, b.x0 + b.w / 2 + 20) : x + W / 2 + 92, 92 + 1.5 * Math.sin(s.L * 2)];
   }
   y = w(s, d ? 0.1 : -0.1, d ? 0.3 : 0.25, E.back);
-  if (!d && !s.inner) {
+  if (s.inner) { s.span = [x - W / 2 - 6, d ? 0 : q[0] + 26, 149, 1]; }
+  if (!d && !small) {
     s.air.pic("sleeve", Sv("M0,0L80,16", LINE, 15) + Sv("M0,0L80,16", "#edbd92", 10.500) + P("#2f7a86", "M30,-6L34,16L90,28V4Z", 2.2) + Sv("M31,-5L35,15", LG,
     3) +
       '<circle r="8" fill="#edbd92" stroke="' + LINE + '" stroke-width="2.200"/>', q[0] + 9 + 60 * (1 - y), q[1] + 4, 1, 1, 0, s.c.front);
@@ -626,11 +684,48 @@ FX.crush = { pos: [-92, 92], f: function (s) {
   bits(s, "chip", w(s, 0.2, 0.3), x, y - 18, chain ? "#aeb6c0" : "#d9c9a4", 6, 96, 44);
 } };
 
+/* nothing hinders him: he walks on, right through the empty ring */
+function free(s, a, b) {
+  var g = u(s.t, s.V - 0.7, s.V + 1.5, G.E.sine), on = w(s, -0.8, -0.5), wd = b.folk ? b.wide : b.w, x0 = -118, x1 = Math.min(120, 200 - wd / 2), x, i, ph = 2.6 * g;
+  b.x = x0;
+  x = mix(x0, x1, g);
+  a.x = -14;
+  if (a.folk) {
+    a.p.n = NEAR;
+  } else {
+    a.stand(s, a.x, s.in(a));
+    a.unblock();
+    a.at(a.x, GY - 62, 1.95 * s.in(a), 0, 1);
+    /* (they walk in front of it) */
+    if (a.root.parentNode !== s.c.back) { s.c.back.appendChild(a.root); }
+  }
+  if (b.folk) {
+    b.f = 1;
+    b.p.x = x;
+    b.p.each = function (q, i, fig) { G.walk(q, (ph + i * 0.08 * (1 - g)) * 36 * fig.sz, on, fig.sz); };
+    b.p.look = [0.9, 0];
+    b.p.mouth = s.q > -0.2 ? "open" : "smile";
+    if (s.q > 1.2) { b.p.eyes = "happy"; }
+    b.p.blush = mix(0.42, 0.9, g);
+  } else {
+    b.stand(s, b.x, s.in(b));
+    b.unblock();
+    b.at(x, b.now[1] - 5 * Math.abs(Math.sin(ph * 6.3)) * on, b.now[2], 3 * Math.sin(ph * 6.3) * on);
+  }
+  /* the way he came */
+  for (i = 0; i < 12; i++) {
+    a = x0 + i * 19;
+    s.air.pic("step" + i, STEP, a, GY + (i % 2 ? 9 : 3), 1, a < x - wd / 2 + 8 ? 0.75 : 0, 0, s.c.marks);
+  }
+}
+var STEP = '<path d="M-6,0C-6,-2.600 -2,-2.400 1,-2.800C5,-3.200 7,-1.500 7,0C7,1.600 5,3 1,2.600C-2,2.200 -6,2.600 -6,0Z" fill="#6f4a28"/>';
+
 /* ---------- impediō: he wants to go on and cannot */
 FX.hinder = { pos: [96, 44], f: function (s) {
   var a = s.A, b = s.B, chain = !a.folk && a.o.art === "vinculum", v = w(s, -0.6, -0.1), g = w(s, 0, 0.25), tug = Math.max(0, Math.sin(s.L * 4.6)) * g, h, q,
       x, y, d, i;
   if (!b) { if (!a.folk) { force(s); } else { hands(a.p, [35, -56], [-31, -56], g); } return; }
+  if (a.folk ? a.o.who[0] === "nemo" : a.o.none) { free(s, a, b); return; }
   b.x = -20;
   if (b.folk) {
     b.f = 1;
@@ -859,7 +954,10 @@ FX.hang = { pos: [-76, 44], f: function (s) {
       Y0 = GY - 88, up, X1, on;
   if (!a.folk) { force(s); other(s); return; }
   if (b && b.folk) { other(s); }
-  s.air.pic("tree", tree(), X0, Y0, 1, 1, 0, s.c.back);
+  /* "in arbore": this is the tree, no second one stands there */
+  t = s.at && s.at.a && s.at.o.art === "arbor" ? s.at : null;
+  if (t) { t.at(X0 + 62, GY, 1, 0, 0); }
+  s.air.pic("tree", tree(), X0, Y0, t ? s.in(t) : 1, 1, 0, s.c.back);
   /* the places on the branch: the last one is nearest to him */
   k = Math.min(1, 38 / art[1], 40 / (art[2] + art[3]));
   on = item ? s.in(b) : 1;
@@ -1120,7 +1218,8 @@ FX.recognize = { f: function (s) {
   a.p.sky = hop(s.t, s.V + 0.55, 12, 0.4);
   a.p.blush = mix(0.42, 1, g);
   set(s, a);
-  h = a.pt(-26, -92, a.m - 1);
+  /* (in a cloud its sign is at that corner: then in front of him) */
+  h = s.inner ? a.pt(38, -92) : a.pt(-26, -92, a.m - 1);
   s.air.pic("bang", BANG, Math.max(h[0] - 9, s.inner ? -158 : -204), Math.max(72, h[1] + 4), 1.25 * g * (1 + 0.07 * Math.sin(s.L * 6)), 1, -14);
   h = a.pt(14, -80);
   s.air.pic("hm", '<text y="8" text-anchor="middle" font-size="30" font-weight="800" font-style="italic" fill="#b3202a" stroke="#fffaf0" ' +
@@ -1177,6 +1276,7 @@ FX.complain = { pos: [-72, 54], f: function (s) {
   e.setAttribute("transform", "translate(" + n(cx) + " " + n(cy) + ") scale(" + n(Math.max(0.001, g)) + ")");
   e.querySelector('[data-k="1"]').setAttribute("transform", "translate(" + (b ? -29 : 0) + " 1) rotate(" + n(5 * sh) + ") scale(" + n(1.05 + 0.05 * sh) + ")");
   if (b) { b.now = [cx + 18, cy, 1]; b.x = cx + 18; }
+  if (s.inner) { s.span = [a.x - a.wide / 2 - 18, Math.min(170, cx + W + 22), 154]; }
   /* small thunder round the bubble */
   [[W + 11, -6, 1.2], [W * 0.62, -H - 12, 1.2], [W * 0.5, H + 14, 1.1]].forEach(function (p, i) {
     if (cx + p[0] > 166) { p = [0, H + 13, 1.1]; }
@@ -1213,12 +1313,15 @@ FX.decide = { pos: [0, 44], set: "forum", f: function (s) {
     q.ddx = to - a.x - a.off(i);
     q.f = left ? 1 : -1;
     q.sky = 3 * Math.abs(Math.sin(s.L * 3 + i)) * w(s, 1.5, 1.7);
+    if (m === 3 ? i === 1 : m > 3 && !(i % 2)) { q.n = mix2(NEAR, [-13, -31], v); q.nr = null; }
   };
   /* (the outer hand, so that everybody sees it) */
   a.p.n = mix2(NEAR, [-37, -67 + 2 * Math.sin(s.L * 4)], v);
   a.p.nb = v > 0.4 ? -1 : 1;
   a.p.nr = -10 + 4 * Math.sin(s.L * 4);
   hold(a, "palm", PALM, false, 0, 0, 0, 1, v > 0.6 ? 1 : 0);
+  /* (somebody stands behind this one: his raised hand would lie on that face) */
+  gear(a, "palm", PALM, false).forEach(function (g, i) { if (m === 3 ? i === 1 : m > 3 && !(i % 2)) { g.root.style.display = "none"; } });
   a.p.F = mix2(FAR, [14, -40], v);
   a.p.mouth = s.q > 1.4 ? "open" : v > 0.5 ? "flat" : "smile";
   a.p.brow = 5 * v * (1 - w(s, 1.4, 1.6));
@@ -1247,6 +1350,12 @@ FX.decide = { pos: [0, 44], set: "forum", f: function (s) {
   e.querySelector('[data-s="2"]').setAttribute("opacity", n(w(s, 0.6, 0.85)));
   e.querySelector('[data-s="4"]').setAttribute("transform", "translate(0 " + n(H) + ")");
   if (b) { b.now = [x, y + 40, 1]; b.x = x; }
+  /* "hoc": the hand points at the decree from below, as soon as something stands on it (beside it are the faces) */
+  p = b ? (s.signs || []).filter(function (g) { return g.e === b && g.hand; })[0] : null;
+  if (p) {
+    b.now[2] = 0.04;
+    s.air.pic("hoc", p.g.innerHTML, x, y + H + 25 + 3 * Math.abs(Math.sin(s.L * 3)), 0.82 * w(s, 0.55, 0.85, E.back), 1, -90, s.c.front);
+  }
   /* the stamp, and the red seal it leaves */
   p = [x + 17, y + 80];
   s.air.pic("stamp", STAMP, p[0] + 26 * away, p[1] - 44 * (1 - down) - 46 * away, 1.05 * w(s, 0.85, 1.05, E.back), 1 - away, 14 * away);

@@ -48,6 +48,9 @@ function brow(e, v) {
     }
   });
 }
+/* in a cloud or a bubble the plate of the verb lies over the upper edge: a small bubble stays below it */
+function under(s) { return s.inner === true ? 46 : 0; }
+function nobody(e) { return e.folk ? e.o.who[0] === "nemo" : !!e.o.none; }
 /* the pose is ready: now its points can be read */
 function set(s, e) { e.commit(s.L); e.done = true; }
 /* he looks unhappy (x = 1) */
@@ -153,11 +156,19 @@ FX.cheer = { f: function (s) {
 var FOOT = '<path d="M-6,0C-6,-2.600 -2,-2.400 1,-2.800C5,-3.200 7,-1.500 7,0C7,1.600 5,3 1,2.600C-2,2.200 -6,2.600 -6,0Z" fill="#6f4a28"/>';
 FX.follow = { set: "via", pos: [-60, 60], f: function (s) {
   var a = s.A, b = s.B, g = u(s.t, s.V - 0.3, s.V + 1.9, E.sine), on = u(s.t, s.V - 0.4, s.V - 0.1), aw = wide(a), bw = b ? wide(b) : 0, half, gap, slide, ax,
-      bx, i, x, y,
+      bx, i, x, y, lead = false,
     sky = b && !b.folk && /^(stella|luna|sol|dies)/.test(b.o.art), ph = 1.75 * g;
   fit(s);
   function step(q, i, fig) { G.walk(q, (ph + i * 0.08 * (1 - g)) * 36 * fig.sz, on, fig.sz); }
-  if (!b) { if (a.folk) { a.p.x = a.x + 60 * g; also(a, step); } return; }
+  if (!b) {
+    /* nobody is named: somebody walks ahead of them all the same (a.o.lead: who that is, otherwise a gray shadow) */
+    if (!a.folk) { force(s); return; }
+    b = s.led || (s.led = T.make(s.c.fig, a.o.lead || { kind: "folk", who: ["umbra"], num: 1, adj: [], all: [] }));
+    b.x = a.x + 1;
+    b.p = { mouth: "smile", look: [0.8, 0] };
+    bw = wide(b);
+    lead = true;
+  }
   gap = clamp((sky ? 325 : 290) - aw - bw, 22, sky ? 96 : 62);
   half = (aw + bw + gap) / 2;
   slide = clamp(168 - half, 0, 40);
@@ -196,6 +207,11 @@ FX.follow = { set: "via", pos: [-60, 60], f: function (s) {
           i * 30); }
     }
   }
+  if (lead) {
+    set(s, b);
+    b.done = false;
+    s.span = [ax - aw / 2 - 8, bx + bw / 2 + 8, 0];
+  }
   if (s.sea || s.deck || !sky && !b.folk && b.fl !== "g") { return; }
   /* the prints of those who go in front; whoever comes after them steps into them */
   for (i = 0; i < 16; i++) {
@@ -226,8 +242,17 @@ FX.order = { f: function (s) {
     h = a.pt(27, -84);
     s.air.say("bang", w(s, 0.1, 0.4, E.back), h[0], h[1], a.f, "", BANG);
   }
-  if (b && b.folk) { attention(s, b, g, 0.55); }
+  if (!b || !b.folk || b.glass) { return; }
+  if (nobody(a)) { calm(b, w(s, 0.45, 0.75)); } else { attention(s, b, g, 0.55); }
 } };
+/* "nobody can force us": they fold their arms and do not move */
+function calm(b, g) {
+  hand(b.p, "n", [10, -41], g);
+  hand(b.p, "F", [-5, -37], g);
+  b.p.lean = -3 * g;
+  b.p.sq = -0.02 * g;
+  if (g > 0.5) { b.p.eyes = "happy"; b.p.mouth = "smile"; }
+}
 /* heels together, back straight, hand to the brow */
 function attention(s, b, g, t0) {
   if (g > 0.2) {
@@ -257,8 +282,13 @@ FX.obey = { f: function (s) {
   other(s);
   if (!a.folk) { force(s); return; }
   if (b && !b.folk) {
+    /* (the thing gives the order) */
+    h = b.top();
+    s.air.say("bang", w(s, -0.35, 0, E.back), h[0] - 8, h[1] + (b.fl === "a" ? 16 + under(s) * 0.6 : 2), dirOf(b, a), "", BANG);
+  }
+  if (b && !b.folk && b.fl !== "a") {
     /* a law: he stands before it, his hand lifted to the oath, and nods */
-    go(a, beside(a, b, b.x, 42), w(s, -0.5, 0.05));
+    go(a, beside(a, b, b.x, 78), w(s, -0.5, 0.05));
     b.at(b.now[0], b.now[1], b.now[2] * (b.fl === "g" && b.m < 2 && b.w < 80 ? 1.3 : 1));
     hand(a.p, "F", UPF, v);
     hand(a.p, "n", [5, -44], v);
@@ -270,7 +300,7 @@ FX.obey = { f: function (s) {
     return;
   }
   d = dirOf(a, b);
-  if (b) {
+  if (b && b.folk) {
     hand(b.p, "F", [36, -38], c);
     hand(b.p, "n", [-19, -35], c);
     b.p.nb = c > 0.3 ? -1 : 1;
@@ -278,10 +308,10 @@ FX.obey = { f: function (s) {
     b.p.mouth = c > 0.4 && s.q < 1.1 ? "open" : "smile";
     set(s, b);
     h = b.pt(26, -84);
-    s.air.say("bang", w(s, -0.35, 0, E.back), h[0], h[1], b.f, "", BANG);
+    s.air.say("bang", w(s, -0.35, 0, E.back), h[0], h[1] + under(s), b.f, "", BANG);
     b.done = true;
   }
-  if (!b) { s.air.pic("bang", BANG[0], a.x + 74, GY - 96 + 2 * Math.sin(s.L * 2), 1.15 * w(s, -0.35, 0, E.back), 1, 6); }
+  if (!b) { s.air.pic("bang", BANG[0], a.x + wide(a) / 2 + 48, GY - 108 + 2 * Math.sin(s.L * 2), 1.15 * w(s, -0.35, 0, E.back), 1, 6); }
   /* the sack that is to be carried */
   h = [a.x + d * (wide(a) / 2 + 20), GY - 27];
   a.p.lean = 17 * v - 3 * up + 1.5 * nod * up;
@@ -317,11 +347,11 @@ FX.serve = { f: function (s) {
   fit(s);
   other(s);
   if (!a.folk) { force(s); if (b && b.folk) { glad(s, b, 0.6, 0.9); } return; }
-  go(a, b ? beside(a, b, b.x, b.folk ? 56 : 34) : a.x, c);
+  go(a, b ? beside(a, b, b.x, b.folk ? 56 : b.fl === "a" ? 50 : 34) : a.x, c);
   kneel(a, v);
   a.p.lean = 7 * v;
   a.p.head = 3 * v;
-  if (b && !b.folk) {
+  if (b && !b.folk && b.fl === "g") {
     /* for his country: with the standard in his hand */
     hand(a.p, "n", [6, -45], v);
     hand(a.p, "F", [36, -42], v);
@@ -341,6 +371,12 @@ FX.serve = { f: function (s) {
   q = a.handF();
   s.air.pic("tray", TRAY, q[0] + a.f * 9, q[1] - 9, 1, 1, 0, s.c.front);
   if (!b) { return; }
+  if (!b.folk) {
+    /* an idea is his master */
+    b.unblock();
+    b.at(b.now[0], b.now[1] - 6 * g, b.now[2] * (1 + 0.35 * g + 0.04 * Math.sin(s.L * 5) * g), 3 * Math.sin(s.L * 3) * g);
+    return;
+  }
   happy(b.p, g);
   if (g > 0.3) { b.p.mouth = "open"; }
   hand(b.p, "F", [29, -58], g);
@@ -350,10 +386,20 @@ FX.serve = { f: function (s) {
 
 /* ---------- trusting: his hand on his heart, and a bond goes over to the other */
 FX.trust = { f: function (s) {
-  var a = s.A, b = s.B, v = w(s, 0, 0.35), g = w(s, 0.3, 1.05), o = w(s, 0.95, 1.25), p, q, m, e, d, i, t;
+  var a = s.A, b = s.B, v = w(s, 0, 0.35), g = w(s, 0.3, 1.05), o = w(s, 0.95, 1.25), p, q, m, e, d, i, t, shared;
   fit(s);
   other(s);
   if (!a.folk) { force(s); return; }
+  if (b && nobody(b)) {
+    /* there is nobody whom he trusts: he keeps his arms folded, and no bond goes over */
+    hand(a.p, "n", [9, -40], v);
+    hand(a.p, "F", [-7, -37], v);
+    a.p.brow = 12 * v;
+    a.p.mouth = v > 0.4 ? "frown" : "flat";
+    a.p.lean = -5 * v;
+    a.p.head = 9 * Math.sin((s.q - 0.4) * 8) * w(s, 0.4, 0.55) * (1 - w(s, 1.7, 2.1));
+    return;
+  }
   hand(a.p, "n", [6, -45], v);
   a.p.blush = mix(0.42, 0.8, v);
   a.p.head = 3 * v;
@@ -365,7 +411,9 @@ FX.trust = { f: function (s) {
     if (s.q > 1.3) { b.p.eyes = "happy"; }
     set(s, b);
   } else if (b.fl === "a") {
-    b.at(b.now[0], b.now[1], b.now[2] * (1 + 0.08 * o), 3 * Math.sin(s.L * 2) * o);
+    /* (his face, whose word it is, stays free) */
+    shared = (s.own || []).some(function (z) { return z.e === b && z.w && z.w.folk; });
+    b.at(b.now[0] - (shared ? 16 * a.f : 0), b.now[1], b.now[2] * (1 + 0.08 * o), 3 * Math.sin(s.L * 2) * o);
     b.unblock();
   }
   set(s, a);
@@ -388,13 +436,23 @@ FX.trust = { f: function (s) {
   s.air.pic("faith", X.fides[0], mix(p[0], q[0], m), mix(p[1], q[1], m) + 14 * 4 * m * (1 - m) - 4, (0.6 + 0.52 * o) * w(s, 0.3, 0.55), 1,
       3 * Math.sin(s.L * 1.8) * o);
   if (b.folk) { return; }
-  glints(s, "sure", b.now[0], b.mid()[1], [[-b.w / 2 - 3, -b.up * 0.8, 1], [b.w / 2 + 5, -b.up * 0.7, 1.2], [0, -b.up - 12, 1]], o);
+  p = [[-b.w / 2 - 3, -b.up * 0.8, 1], [0, -b.up - 12, 1]];
+  if (!shared) { p.push([b.w / 2 + 5, -b.up * 0.7, 1.2]); }
+  glints(s, "sure", b.now[0], b.mid()[1], p, o);
 } };
 
 /* ---------- forgiving: the jug is broken, the cloud of guilt hangs over him; the other wipes it away */
 var SHARDS = P("#c8653f", "M-20,4C-26,-4 -24,-12 -16,-15L-12,-9L-7,-13L-4,-4L1,4Z", 1.9) + Sv("M-21,-6L-6,-6", "#f6ecd2", 2) + P("#c8653f",
     "M4,4L8,-6L15,-3L18,4Z", 1.8) +
       P("#d97a52", "M22,4L25,-3L31,4Z", 1.7) + P("#c8653f", "M-31,4L-29,-2L-25,4Z", 1.6);
+/* he who has done it: his head hangs, and then (r = 1) he is relieved */
+function sorry(s, b, r) {
+  gloom(b.p, 1 - r);
+  if (r > 0.5) { b.p.mouth = "smile"; b.p.eyes = s.q > 1.3 ? "happy" : "open"; b.p.blush = 0.9; b.p.look = [0.9, 0]; }
+  b.p.sq = -0.05 * Math.sin(Math.PI * w(s, 0.8, 1.5));
+  hand(b.p, "n", [-6, -33], 1 - r);
+  hand(b.p, "F", [8, -32], 1 - r);
+}
 FX.forgive = { f: function (s) {
   var a = s.A, b = s.B, v = w(s, 0, 0.35), c = w(s, 0.35, 0.95), r = w(s, 0.7, 1), t = w(s, 0.95, 1.3), bx, d, h, q, x;
   fit(s);
@@ -414,6 +472,7 @@ FX.forgive = { f: function (s) {
     hand(a.p, "F", [mix(34, 31, c), mix(-50, -69, c)], v);
     hand(a.p, "n", [-26, -56], v);
     if (r > 0.5) { happy(a.p, 1); a.p.mouth = "smile"; }
+    if (s.D && s.D.folk) { sorry(s, s.D, r); }
     b.unblock();
     b.at(b.now[0] + d * 26 * c, b.now[1] - 24 * c, b.now[2] * (1 - 0.3 * c), 12 * c, 1 - 0.55 * c);
     s.air.pic("wisp", Sv("M0,-16C-14,-12 -14,4 -2,8M-14,-20C-34,-12 -34,10 -16,16", "#8d97a6", 3.2), b.now[0] - d * 34, b.mid()[1], c, 0.9);
@@ -421,13 +480,9 @@ FX.forgive = { f: function (s) {
   }
   bx = b.x - d * 40;
   b.p.x = bx;
+  if (s.inner) { s.span = [bx - 58 - wide(b) / 2 - wide(a), bx + 60 + wide(b) / 2, s.inner === true ? 152 : 144]; }
   go(a, beside(a, b, bx, 24), w(s, -0.1, 0.45));
-  /* him who has done it */
-  gloom(b.p, 1 - r);
-  if (r > 0.5) { b.p.mouth = "smile"; b.p.eyes = s.q > 1.3 ? "happy" : "open"; b.p.blush = 0.9; b.p.look = [0.9, 0]; }
-  b.p.sq = -0.05 * Math.sin(Math.PI * w(s, 0.8, 1.5));
-  hand(b.p, "n", [-6, -33], 1 - r);
-  hand(b.p, "F", [8, -32], 1 - r);
+  sorry(s, b, r);
   set(s, b);
   a.p.lean = 5 * v;
   hand(a.p, "n", [-24, -58], v * (1 - t));
@@ -438,18 +493,18 @@ FX.forgive = { f: function (s) {
   h = b.top();
   q = 1 - 0.24 * c;
   x = [mix(h[0], bx + d * (wide(b) / 2 + 40), c), mix(h[1] - 24, h[1] - 16, c) - 8 * Math.sin(Math.PI * c)];
-  s.air.pic("guilt", P("#a8adb3", CLOUD, 2.1) + '<g transform="translate(1 -1) scale(.520)">' + X.culpa[0] + "</g>", clamp(x[0], -146, 146), Math.max(58,
+  s.air.pic("guilt", P("#a8adb3", CLOUD, 2.1) + '<g transform="translate(1 -1) scale(.520)">' + X.culpa[0] + "</g>", clamp(x[0], -146, 146), Math.max(63,
       x[1]) +
     1.5 * Math.sin(s.L * 1.8), q * u(s.t, 0.2, 0.5), 1 - 0.3 * c, 10 * d * c, s.c.fx);
   s.air.pic("wisp", Sv("M0,-9H-16M4,0H-20M0,9H-14", "#8d97a6", 2.4), clamp(x[0], -146, 146) - d * 27 * q,
-    Math.max(58, x[1]), d * c || 0.001, c > 0.05 ? 0.9 : 0);
-  s.air.pic("jug", SHARDS, clamp(bx + d * (wide(b) / 2 + 24), -136, 136), GY + 4, 1.05, 1, 0, s.c.front);
+    Math.max(63, x[1]), d * c || 0.001, c > 0.05 ? 0.9 : 0);
+  s.air.pic("jug", SHARDS, clamp(bx + d * (wide(b) / 2 + 24), -136, 136), GY + (s.inner ? -3 : 4), 1.05, 1, 0, s.c.front);
   glints(s, "light", bx, h[1], [[-d * 16, -8, 1], [d * 4, -14, 1.2]], r);
 } };
 
 /* ---------- sparing: he had already lifted the stick, and he lets it drop */
 FX.spare = { f: function (s) {
-  var a = s.A, b = s.B, up = u(s.t, 0.3, 0.7), v = w(s, 0.1, 0.45), r = w(s, 0.5, 0.8), d, tool, h, z, k0, rest;
+  var a = s.A, b = s.B, up = u(s.t, 0.3, 0.7), v = w(s, 0.1, 0.45), r = w(s, 0.5, 0.8), d, tool, h, z, sign;
   fit(s);
   if (!b) {
     if (!a.folk) { force(s); return; }
@@ -462,42 +517,35 @@ FX.spare = { f: function (s) {
   other(s);
   if (!a.folk) { force(s); return; }
   d = dirOf(a, b);
-  if (!b.folk && b.fl !== "g") { careful(s, a, b, d); return; }
+  /* (on a small page they stand nearer to each other) */
+  if (s.inner === 2 && b.folk && d > 0) { b.x = Math.min(b.x, a.x + 132 + wide(b) / 2); }
   tool = soldier(a) ? X.gladius[0] : STICK;
-  k0 = b.folk ? 1 : -1;
   a.p.brow = 13 * up * (1 - v);
   a.p.mouth = v < 0.4 ? "flat" : "smile";
   /* he shakes his head: no, he will not do it */
   a.p.head = 11 * Math.sin((s.q - 0.4) * 9) * w(s, 0.4, 0.55) * (1 - w(s, 1.6, 2));
-  if (b.folk) {
-    go(a, a.x + d * 20, u(s.t, 0.3, 0.9));
-    a.p.F = mix2(mix2(mix2(F0, UPF, up), [35, -45], v), [36, -39], r);
-    hand(a.p, "n", [-28, -40], r);
-    if (s.q > 1.9) { a.p.eyes = "happy"; }
-  } else {
-    /* the stick falls behind him, and his hands are over the roofs of the town */
-    go(a, beside(a, b, b.x, 14), u(s.t, 0.3, 1));
-    z = w(s, 0.9, 1.4);
-    a.p.n = mix2(mix2(mix2(N0, UPN, up), [-33, -44], v), [-27, -36], r);
-    a.p.nb = up > 0.3 && z < 0.5 ? -1 : 1;
-    a.p.lean = 13 * z;
-    a.p.F = mix2(F0, [35, -66], z);
-    a.p.n = mix2(a.p.n, [18, -49], z);
-    a.p.look = [0.8, 0.5 * z];
-    if (z > 0.6) { a.p.eyes = "happy"; }
-  }
+  go(a, a.x + d * 20, u(s.t, 0.3, 0.9));
+  a.p.F = mix2(mix2(mix2(F0, UPF, up), [35, -45], v), [36, -39], r);
+  hand(a.p, "n", [-28, -40], r);
+  if (s.q > 1.9) { a.p.eyes = "happy"; }
   set(s, a);
-  h = b.folk ? a.handF() : a.handN();
-  rest = (a.p.x == null ? a.x : a.p.x) + a.off(0) + d * k0 * (b.folk ? 60 : 52);
-  drop(s, tool, h, rest, d * k0, up, v);
+  drop(s, tool, a.handF(), (a.p.x == null ? a.x : a.p.x) + a.off(0) + d * 60, d, up, v);
+  h = a.pt(25, -80);
+  s.air.say("no", w(s, 0.6, 0.95, E.back), h[0], h[1] + under(s), a.f, "", ['<g transform="translate(-4 7) rotate(38) scale(.8)">' + tool + "</g>" +
+    Sv("M-20,-18L20,18", "#fffaf0", 9) + Sv("M-20,-18L20,18", C.RED, 5), 50, 24, 24]);
+  if (s.inner && b.folk) {
+    /* (a sign beside the head needs room too) */
+    sign = s.signs && s.signs.some(function (g) { return g.e === b && !g.hand; });
+    s.span = [a.x - wide(a) / 2 - 6, b.x + wide(b) / 2 + (sign ? 34 : 6), 0];
+  }
   if (!b.folk) {
-    glints(s, "safe", b.now[0], b.top()[1], [[-b.w * 0.16, -26, 1], [b.w * 0.14, -16, 1.2], [b.w * 0.4, -4, 1]], w(s, 1.3, 1.6));
+    /* a town, a book: it trembles while the stick is over it, and then a light is on it */
+    z = up * (1 - w(s, 0.4, 0.7));
+    b.at(b.now[0] + 1.6 * Math.sin(s.L * 36) * z, b.now[1], b.now[2], 1.2 * Math.sin(s.L * 29) * z);
+    h = b.top();
+    glints(s, "safe", b.now[0], h[1], [[-b.w * 0.3 - 6, -8, 1], [b.w * 0.04, -18, 1.2], [b.w * 0.36 + 6, -6, 1]], w(s, 1, 1.3));
     return;
   }
-  h = a.pt(25, -80);
-  s.air.say("no", w(s, 0.6, 0.95, E.back), h[0], h[1], a.f, "", ['<g transform="translate(-4 7) rotate(38) scale(.8)">' + tool + "</g>" + Sv("M-20,-18L20,18",
-      "#fffaf0", 9) +
-    Sv("M-20,-18L20,18", C.RED, 5), 50, 24, 24]);
   if (r < 0.5) {
     b.p.eyes = up > 0.3 ? "wide" : "open";
     b.p.mouth = up > 0.4 ? "wobble" : "smile";
@@ -536,41 +584,11 @@ function drop(s, tool, h, x, d, up, v) {
   }
   s.air.pic("clank", Sv("M-37,-6L-44,-11M-20,-10L-23,-17M20,-10L23,-17M37,-6L44,-11", C.REDD, 2.8), x, GY + 3, w(s, 0.62, 0.78), 1 - 0.4 * w(s, 1.4, 2));
 }
-/* on tiptoe round what lies on the ground, and a hand held over it */
-function careful(s, a, b, d) {
-  var g = w(s, -0.2, 1, E.sine), v = w(s, 0.9, 1.3), x = beside(a, b, b.x, 0), x0 = a.x, i, t, h, ph = g * 15, m = 9;
-  b.unblock();
-  b.at(b.now[0], b.fl === "h" ? GY + 5 - b.dn : GY - 8 - b.dn + 2 * Math.sin(s.L * 2), b.now[2]);
-  a.p.x = mix(x0, x, g);
-  a.p.y = GY - 9 * Math.sin(Math.PI * g);
-  also(a, function (q, i) {
-    var on = g > 0 && g < 1 ? 1 : 0, c = ph + i * 1.6;
-    q.ln = [mix(-5, -5 + 6 * Math.sin(c), on), 5 + 8 * Math.max(0, Math.cos(c)) * on, 38];
-    q.lf = [mix(5, 5 - 6 * Math.sin(c), on), 5 + 8 * Math.max(0, -Math.cos(c)) * on, 38];
-    q.bob = 5;
-  });
-  a.p.bob = 5;
-  a.p.look = [0.9, 0.8];
-  a.p.mouth = v > 0.4 ? "smile" : "o";
-  a.p.lean = 4 + 8 * v;
-  a.p.browY = 3;
-  /* the arms are spread to keep the balance; then the one hand is over it */
-  a.p.n = mix2([-29, -52 + 4 * Math.sin(ph)], [-29, -44], v);
-  if (v > 0.6) { a.p.eyes = "happy"; }
-  h = b.top();
-  a.p.F = mix2([33, -58 - 4 * Math.sin(ph)], reach(a, b.now[0] - d * Math.min(14, b.w * 0.2), h[1] - 11), v);
-  for (i = 0; i < m; i++) {
-    t = i / (m - 1);
-    s.air.pic("toe" + i, '<ellipse rx="3.600" ry="2.300" fill="#6f4a28"/>', mix(x0 - d * 6, x - d * 14, t), GY + (i % 2 ? 8 : 2) - 9 * Math.sin(Math.PI * t),
-        1, g > t + 0.05 ? 0.75 : 0, 0,
-      s.c.marks);
-  }
-  glints(s, "safe", b.now[0], h[1], [[b.w * 0.05 + 4, -32, 0.9], [b.w * 0.3 + 6, -12, 1.2], [b.w * 0.5 + 12, 8, 1]], v);
-}
-
 /* ---------- persuading: no, no; but the plan goes over into his head, and then: yes */
 FX.persuade = { f: function (s) {
-  var a = s.A, b = s.B, v = w(s, -0.2, 0.15), g = w(s, 0.35, 1.1), y = w(s, 1.1, 1.35), talk = Math.sin(s.L * 9), d = dirOf(a, b), p, q, x;
+  /* (he who is persuaded is a dative; a thing beside him is what he is persuaded of) */
+  var a = s.A, b = s.D && !(s.B && s.B.folk) ? s.D : s.B, it = b === s.B ? null : s.B, v = w(s, -0.2, 0.15), g = w(s, 0.35, 1.1),
+    y = w(s, 1.1, 1.35), talk = Math.sin(s.L * 9), d = dirOf(a, b), p, q, x;
   fit(s);
   other(s);
   if (!a.folk) {
@@ -584,7 +602,7 @@ FX.persuade = { f: function (s) {
     set(s, a);
   }
   if (!b) { return; }
-  if (!b.folk) { glad(s, b, 1.1, 1.4); return; }
+  if (!b.folk) { b.stand(s, b.x, s.in(b)); glad(s, b, 1.1, 1.4); return; }
   if (y < 0.5) {
     b.p.n = [9, -40];
     b.p.F = [-7, -37];
@@ -601,9 +619,16 @@ FX.persuade = { f: function (s) {
   }
   set(s, b);
   p = a.folk ? a.pt(30, -66) : a.mid();
-  q = [b.x, Math.max(s.inner ? 62 : 50, b.top()[1] - 9)];
+  q = it ? [b.x - d * (wide(b) / 2 + 20), GY - 84] : [b.x, Math.max(s.inner ? 62 : 50, b.top()[1] - 9)];
   way(s, "road", [p[0] + d * 8, p[1] - 6], [q[0] - d * 28, q[1] + 2], 12, w(s, 0.35, 1.1), "#a8721e");
   x = mix(0.8, 0.66, g) * w(s, 0.1, 0.4, E.back);
+  if (it) {
+    /* the thing itself goes over to him */
+    it.unblock();
+    it.at(mix(it.now[0], q[0], g), mix(it.now[1], q[1], g), mix(it.now[2], 0.72, g), 0);
+    rays(s, "light", q[0], q[1], it.w * 0.36 + 5, it.w * 0.36 + 13, 14, y, s.c.back);
+    return;
+  }
   rays(s, "light", q[0], q[1], 22, 28, 14, y);
   s.air.pic("plan", X.consilium[0], mix(p[0], q[0], g), mix(p[1], q[1], g) - 12 * 4 * g * (1 - g), x, 1, -14 * Math.sin(Math.PI * g) * d);
 } };
@@ -630,11 +655,39 @@ function dizzy(s, x, y, rx, on) {
       y + 6 * Math.sin(t), (1 + 0.2 * Math.sin(t)) * on, 1, 20 * Math.sin(t));
   }
 }
+/* what falls down first: the flag of the state, a tower of the city */
+var LOOSE = { civitas: ["translate(-46 0)", -74], urbs: ["translate(-52 0)", -17] };
+/* a building is damaged: something of it falls, and smoke goes up */
+function ruin(s, b, g) {
+  var z = LOOSE[b.o.art], f = w(s, 0.3, 0.8, E.bounce), i, t;
+  if (z && b.m < 2) {
+    if (b.loose == null) { b.loose = b.root.querySelector('[transform^="' + z[0] + '"]') || 0; if (b.loose) { b.loose0 = b.loose.getAttribute("transform"); } }
+    if (b.loose) { b.loose.setAttribute("transform", b.loose0.replace(z[0], z[0] + " rotate(" + n(z[1] * f) + ")")); }
+  }
+  for (i = 0; i < 4; i++) {
+    t = (s.L * 0.3 + i / 4) % 1;
+    s.air.pic("smoke" + i, P("#a9a298", CLOUD, 2.6), b.now[0] + b.w * (i % 2 ? 0.24 : 0.08) + 12 * t, b.top()[1] + 14 - 42 * t, (0.28 + 0.42 * t) * g,
+      0.85 * Math.min(1, t * 6) * Math.min(1, (1 - t) * 2.5));
+  }
+}
+/* the storm pours down on them: they stand in a puddle */
+function rain(s, b, d, on) {
+  var i, t, h = wide(b) / 2 + 14, top = s.inner ? 62 : 54;
+  s.air.pic("puddle", '<ellipse rx="' + n(h) + '" ry="8" fill="#8cc3d6" stroke="' + LINE + '" stroke-width="1.700"/>' + Sv("M" + n(-h * 0.6) + ",1Q" +
+    n(-h * 0.4) + ",-3 " + n(-h * 0.15) + ",0M" + n(h * 0.2) + ",3Q" + n(h * 0.4) + ",0 " + n(h * 0.6) + ",2", "#fffaf0", 1.8),
+    b.x + d * 6, GY + 4, on, 1, 0, s.c.marks);
+  for (i = 0; i < 14; i++) {
+    t = (s.L * 1.3 + i * 0.37) % 1;
+    s.air.pic("rain" + i, Sv("M0,-7L" + d * 3 + ",7", "#3f8fae", 3), b.x + (((i * 5) % 14) / 13 - 0.5) * 2 * h + d * 14 * (t - 0.5), mix(top, GY - 2, t), 1,
+      on * 0.9 * Math.min(1, t * 8, (1 - t) * 8));
+  }
+}
 FX.harm = { f: function (s) {
-  var a = s.A, b = s.B, hit = w(s, -0.1, 0.25, E.in), g = w(s, 0.25, 0.5, E.back), j = Math.sin(s.L * 34) * w(s, 0.2, 0.3) * (1 - 0.8 * w(s, 1, 1.6)),
+  /* (he who is harmed is a dative) */
+  var a = s.A, b = s.B || s.D, hit = w(s, -0.1, 0.25, E.in), g = w(s, 0.25, 0.5, E.back), j = Math.sin(s.L * 34) * w(s, 0.2, 0.3) * (1 - 0.8 * w(s, 1, 1.6)),
       d = dirOf(a, b), x, y, i, kick, q;
   fit(s);
-  other(s);
+  if (b && !b.folk) { b.stand(s, b.x, s.in(b)); }
   if (!b) {
     if (!a.folk) { force(s, "#b3202a"); return; }
     kick = w(s, -0.12, 0.08);
@@ -654,7 +707,10 @@ FX.harm = { f: function (s) {
     y = b.folk ? GY - 84 : clamp(b.top()[1] - a.dn - 8, 74, 120);
     x = b.x - d * (b.folk ? wide(b) / 2 + a.w * 0.44 + 10 : b.w * 0.2);
     i = hit - 0.16 * Math.abs(Math.sin(s.L * 3)) * w(s, 0.3, 0.6);
-    a.at(mix(a.now[0], x, i), mix(a.now[1], a.fl === "g" ? a.now[1] : y, hit), a.now[2] * (1 + 0.14 * hit), 5 * Math.sin(s.L * 9) * hit);
+    q = b.folk ? 1.14 : 0.94;
+    /* (over a building it keeps clear of the plate of the verb) */
+    if (!b.folk && a.fl !== "g") { y = Math.max(y, 56 + a.up * q); }
+    a.at(mix(a.now[0], x, i), mix(a.now[1], a.fl === "g" ? a.now[1] : y, hit), a.now[2] * mix(1, q, hit), 5 * Math.sin(s.L * 9) * hit);
     s.air.pic("rush", Sv("M0,-14H-26M-6,0H-40M0,14H-26", C.REDD, 3.2), a.now[0] - d * (a.w / 2 * a.now[2] + 7), a.mid()[1], d * hit || 0.001, 0.8 * hit);
   } else {
     x = b.folk ? b.x - d * (wide(b) / 2 + wide(a) / 2 + 58) : beside(a, b, b.x, 12);
@@ -669,6 +725,7 @@ FX.harm = { f: function (s) {
   }
   if (!b.folk) {
     b.at(b.now[0] + j * 2.2, b.now[1], b.now[2], j * 1.1);
+    if (b.fl === "g") { ruin(s, b, g); }
     q = b.fl === "g" ? [b.now[0], GY + 5] : [b.now[0], b.mid()[1] + b.w * 0.3];
     if (b.fl === "g") {
       s.air.pic("crack1", CRACK, q[0] - b.w * 0.24, q[1], 0.72 * g * Math.min(1, b.up / 62), 1, 0, s.c.fx);
@@ -687,7 +744,7 @@ FX.harm = { f: function (s) {
   if (!a.folk) {
     hand(b.p, "F", [17, -56], g);
     hand(b.p, "n", [-15, -36], g);
-    worn(s, "plaster", b, "top", PLASTER, g);
+    if (a.o.art === "tempestas") { rain(s, b, d, g); } else { worn(s, "plaster", b, "top", PLASTER, g); }
     dizzy(s, b.x + d * 9, b.top()[1] - 2, wide(b) / 2 + 2, g);
     s.air.burst("hit", s.V + 0.2, b.x - d * wide(b) / 2, GY - 84, "spark", 0);
     return;
@@ -865,11 +922,20 @@ FX.hug = { pos: [-60, 60], f: function (s) {
   if (!a.folk) {
     /* hope or friendship keeps him warm: it nestles against him */
     other(s);
-    if (!b || !b.folk) { force(s); return; }
+    if (!b) { force(s); return; }
     a.stand(s, a.x, s.in(a));
     a.unblock();
     h = w(s, -0.2, 0.5);
     y = dirOf(a, b);
+    if (!b.folk) {
+      /* a heart or a mind: it droops, then it feels the warmth, rises and glows */
+      b.at(b.now[0], b.now[1] + 9 * (1 - g), b.now[2] * (1 + 0.08 * g), 13 * y * (1 - g) + 3 * rock);
+      a.at(mix(a.now[0], b.now[0] - y * (b.w / 2 + a.w * 0.34), h), mix(a.now[1], b.now[1], h) - 14 * Math.sin(Math.PI * h), a.now[2], 5 * rock);
+      x = (a.now[0] - y * a.w / 2 + b.now[0] + y * b.w / 2) / 2;
+      rays(s, "warm", b.now[0], b.mid()[1], b.w / 2 + 6, b.w / 2 + 19, 18, g, s.c.back);
+      hearts2(s, x, b.top()[1] + 2, (wide(a) + wide(b)) / 2 - 4, g);
+      return;
+    }
     a.at(mix(a.now[0], b.x - y * (wide(b) / 2 + a.w * 0.3), h), mix(a.now[1], GY - 50, h) - 14 * Math.sin(Math.PI * h), a.now[2], 5 * rock);
     gloom(b.p, 1 - g);
     if (g > 0.5) { b.p.eyes = "happy"; b.p.mouth = "smile"; b.p.blush = 1; b.p.head = 5; }

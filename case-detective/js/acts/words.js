@@ -607,6 +607,10 @@ A.read = function (words, joins, en, half) {
     });
     if (o.crowd) { num = Math.max(3, num); }
     o.num = num;
+    if (o.art === "equus" && o.adj.some(function (d) { return d[1] === "candidus"; })) {
+      o.art = "equus2";
+      o.adj = o.adj.filter(function (d) { return d[1] !== "candidus"; });
+    }
   }
   if (bad) { return no(bad); }
   if ((m.at && !PLACE[m.at.lem]) || (m.to && !PLACE[m.to.lem] && m.to.kind !== "folk") || (m.from && !PLACE[m.from.lem] && m.from.kind !== "folk")) {

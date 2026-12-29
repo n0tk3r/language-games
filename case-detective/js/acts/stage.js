@@ -41,9 +41,16 @@ A.stage = function (words, joins, en) {
   sc = model(m, words, en);
   return sc ? scene(sc, en) : null;
 };
+/* "To whom did she promise it?": the English says that it is a woman */
+function she(V, en) {
+  en = String(en || "").replace(/<[^>]*>/g, "");
+  return V.p === 3 && (/^\W*she\b/i.test(en) || /\bshe\b/i.test(en) && !/\bhe\b/i.test(en));
+}
 /* who acts, who is acted on, and which deed it is */
 function model(m, words, en) {
   var V = m.verb, d, key, sc;
+  /* "ducī pārent", "mihi placet": he whom it is done to stands in the dative */
+  if ((A.Lex.VERB[V.lem] || {}).dat && m.D && !m.O && !m.about && !V.pass) { m.O = m.D; m.D = null; }
   key = V.deed;
   if (key === "become") { key = m.P ? "be" : "happen"; }
   if (!/^(be|lack|nest)$/.test(key) && !FX[key]) { A.why = "deed " + key; return null; }
@@ -77,11 +84,11 @@ function model(m, words, en) {
   if (!act) {
     /* the ending alone says who */
     act = { kind: "folk", num: V.p > 3 ? 2 : 1, adj: [], all: [], end: true, who: V.p === 1 || V.p === 4 ? ["ego", "ego2"] : V.p === 2 || V.p === 5 ?
-      ["tu", "tu2"] : /^\W*(<b>)?she\b/i.test(en || "") ? ["illa", "illa2"] : ["ille", "ille2"] };
+      ["tu", "tu2"] : she(V, en) ? ["illa", "illa2"] : ["ille", "ille2"] };
   }
   if (V.pass && !pat) {
     pat = { kind: "folk", num: V.p > 3 ? 2 : 1, adj: [], all: [], end: true, who: V.p === 1 || V.p === 4 ? ["ego", "ego2"] : V.p === 2 || V.p === 5 ?
-      ["tu", "tu2"] : ["ille", "ille2"] };
+      ["tu", "tu2"] : she(V, en) ? ["illa", "illa2"] : ["ille", "ille2"] };
   }
   if (tool && (tool.kind !== "thing")) { A.why = "tool"; return null; }
   if (act.kind === "self" || (pat && pat.kind === "self" && act.kind !== "folk")) { A.why = "self"; return null; }
@@ -93,7 +100,7 @@ function model(m, words, en) {
 function be(s) {
   var a = s.A, r = s.R, v = w0(s, 0, 0.35, E.back), g = w0(s, 0.7, 1.35), x, y, q, t;
   if (!a.folk) { a.stand(s, a.x, s.in(a)); }
-  if (!r) { if (a.folk) { a.p.F = T.mix2([15.5, -23], [22, -76 + 4 * Math.sin(s.L * 8)], w0(s, 0, 0.3)); a.p.mouth = "open"; } return; }
+  if (!r) { if (a.folk) { a.p.F = T.mix2([15.5, -23], [22, -76 + 4 * Math.sin(s.L * 8)], w0(s, 0, 0.3)); a.p.mouth = "open"; } where(s); return; }
   s.air.pic("eq", '<circle r="17" fill="#f3c659" stroke="' + LINE + '" stroke-width="2.200"/>' +
     /* "rēx fit": he turns into one */
     (s.turn ? Sv("M-9,0H7M0,-7.500L8.500,0L0,7.500", LINE, 3.8) : s.neg ? Sv("M-7.500,-4.500H7.500M-7.500,4.500H7.500M5,-11L-5,11", s.neg ? "#b3202a" : LINE, 3.6) :
@@ -153,6 +160,18 @@ function be(s) {
     s.air.burst("glad", s.V + 0.5, s.rx, r.ent.folk ? GY - 122 : r.ent.top()[1]);
     s.air.burst("glad2", s.V + 0.5, a.x, a.folk ? GY - 122 : a.top()[1]);
   }
+}
+/* "ubi sint": where? A pin with a question mark stands beside them */
+function where(s) {
+  var m = s.play && s.play.m, a = s.A, x;
+  if (!m || !m.at || m.at.lem !== "ubi") { return; }
+  x = a.x + (a.wide || a.w) / 2 + 30;
+  s.span = [a.x - (a.wide || a.w) / 2 - 6, x + 26, 0];
+  s.air.pic("ring", '<ellipse rx="22" ry="6" fill="none" stroke="' + C.REDD + '" stroke-width="2.600" stroke-dasharray="5 5"/>', x, GY + 2, 1, w0(s, 0, 0.3), 0,
+    s.c.marks);
+  s.air.pic("pin", P("#c1272d", "M0,0C-4,-15 -21,-27 -21,-46A21,21 0 0 1 21,-46C21,-27 4,-15 0,0Z", 2.2) + '<circle cy="-46" r="14.500" fill="#fffaf0" stroke="' +
+    LINE + '" stroke-width="1.800"/>' + Sv("M-5.500,-50C-6,-57.500 6.500,-57.500 6,-50C5.500,-46 0,-46 0,-41.500M0,-36.500V-36.400", C.REDD, 3.6), x,
+    GY + 1 - 24 * (1 - w0(s, 0, 0.35, E.back)) - 3 * Math.abs(Math.sin(s.L * 2.4)), 1.12, w0(s, 0, 0.15), 0, s.c.front);
 }
 /* how many signs somebody or something has already */
 function signs(s, e) { return s.signs.filter(function (g) { return g.e === e && !g.hand; }).length; }
@@ -291,6 +310,7 @@ function phraseText(q, o) {
 function setOf(q) {
   var m = q.m, a = q.act, l, w = a.kind === "folk" ? a.who[0] : "", d = q.d.set, o;
   if (q.key === "sail") { return "mare"; }
+  if (q.words.some(function (z) { return z.lemma === "forīs"; })) { return "hortus"; }
   o = m.at || m.to || m.from;
   if (o && PLACE[o.lem]) {
     l = PLACE[o.lem][0];
@@ -332,7 +352,7 @@ function build(c, q, tm) {
   g.sg = grp(c.w);
   g.sg.setAttribute("class", "grid");
   if (look === 0 && !q.inner) { c.fr = grp(c.marks); }
-  s = c.s = { c: g, L: 0, t: 0, tt: 0, V: tm.V, go: tm.go, AT: tm.AT, q: 0, neg: tm.neg, inner: q.inner, pass: V.pass, air: null, cP: tm.AT.P };
+  s = c.s = { c: g, L: 0, t: 0, tt: 0, V: tm.V, go: tm.go, AT: tm.AT, q: 0, neg: tm.neg, inner: q.inner, pass: V.pass, air: null, cP: tm.AT.P, play: q };
   s.air = new T.Air(s);
   s.pop = function (t0) { return G.pop(s.t, t0); };
   /* a thing jumps in when its word comes */
@@ -419,7 +439,7 @@ function build(c, q, tm) {
   if (q.key === "read") { if (r) { A0.x = -84; D0.x = 104; } }
   if (q.key === "write" && r) { D0.x = 146; A0.x = -112; B0 && (B0.x = -8); }
   if (/^(long|await|know|think)$/.test(q.key)) { A0.x = -40; }
-  if (/^(say|tell|recite)$/.test(q.key) && !r && (!B0 || !B0.folk || m.about)) { A0.x = -44; }
+  if (/^(say|tell|recite)$/.test(q.key) && !r && (!B0 || !B0.folk || m.about)) { A0.x = !B0 && s.at && s.at.a && !s.wall ? 40 : -44; }
   if (q.key === "be") { A0.x = m.K ? -112 : m.P ? -92 : (s.at && s.at.a ? 44 : 0); }
   if (s.at && s.at.a) {
     s.at.x = (B0 || D0) ? 0 : -72;
@@ -473,7 +493,9 @@ function build(c, q, tm) {
     var ng = grp(s.Ng);
     ng.setAttribute("opacity", 0.9);
     s.N = T.make(ng, m.N, m.N.kind === "folk" ? 0.56 : 0.8);
-    grp(s.Ng, Sv("M-28,-22L28,22M28,-22L-28,22", LINE, 7, 0.85) + Sv("M-28,-22L28,22M28,-22L-28,22", "#c1272d", 4, 0.9));
+    /* (a round picture shows behind the cross) */
+    var nz = m.N.kind !== "folk" && m.N.flag === "a" ? "M-36,-27L-15,-11M15,11L36,27M36,-27L15,-11M-15,11L-36,27" : "M-28,-22L28,22M28,-22L-28,22";
+    grp(s.Ng, Sv("M-28,-22L28,22M28,-22L-28,22", "#c1272d", 2.6, 0.85) + Sv(nz, LINE, 7, 0.85) + Sv(nz, "#c1272d", 4, 0.9));
     if (B0 && B0.folk || D0) {
       s.nx = 0;
       s.ny = /^(warn|say|tell|praise|recite|call|blame|greet|teach)$/.test(q.key) ? 152 : 82;
@@ -560,6 +582,11 @@ function build(c, q, tm) {
     if (x > s.eqx) { s.eqx = x; s.rx = Math.min(174, Math.max(s.rx, x + 60)); }
   }
   if (V.pass) { s.beam = grp(g.marks); }
+  /* who is away: only the shadow of him is there, and he hears nothing of it */
+  [[A0, a], [B0, b], [D0, r], [s.C, m.C]].forEach(function (z) {
+    if (z[0] && z[0].folk && z[1] && z[1].adj && z[1].adj.some(function (d) { return d[1] === "absēns"; })) { z[0].away = 1; }
+  });
+  if (s.R && s.R.sign === "absens" && A0.folk && !s.neg) { A0.away = 2; }
   /* signs of the adjectives */
   s.signs = [];
   [[A0, a, "A"], [s.Bv || B0, b, "B"], [D0, r, "D"], [s.C, m.C, "C"], [s.R && (s.R.ent || s.R.both), m.P, "P"], [s.T, q.tool, "T"], [s.ship, m.ship, "T"],
@@ -588,7 +615,7 @@ function build(c, q, tm) {
     var inn = c.inn = grp(cl), h = {};
     ["marks", "back", "fig", "front", "fx"].forEach(function (z) { h[z] = grp(inn); });
     inn.setAttribute("opacity", 0.92);
-    var z = c.z = { c: h, L: 0, t: 0, tt: 0, V: 0.2, go: 0, AT: {}, q: 0 };
+    var z = c.z = { c: h, L: 0, t: 0, tt: 0, V: 0.2, go: 0, AT: {}, q: 0, denied: 1 };
     z.air = new T.Air(z);
     z.pop = function () { return 1; };
     z.in = function () { return 1; };
@@ -604,7 +631,9 @@ function build(c, q, tm) {
     z.A.f = A0.f;
     if (/^(have|hold)$/.test(q.key)) { z.A.x = A0.x; if (z.B) { z.B.x = B0.x; } }
     z.at = s.at ? {} : null;
-    c.cross = grp(cl, Sv("M-46,-30L46,30M46,-30L-46,30", LINE, 12) + Sv("M-46,-30L46,30M46,-30L-46,30", "#c1272d", 7.5));
+    /* (a single reader shows between the arms of the cross) */
+    cl = q.key === "read" ? "M-54,-34L-22,-15M22,15L54,34M54,-34L22,-15M-22,15L-54,34" : "M-46,-30L46,30M46,-30L-46,30";
+    c.cross = grp(c.cl, Sv(cl, LINE, 12) + Sv(cl, "#c1272d", 7.5));
   }
   if (tm.fix) {
     s.own.forEach(function (o, k) { var x = tm.fix.own[k]; if (x != null) { o.w.x = o.x = x; o.w.f = o.e.x >= x ? 1 : -1; } });
@@ -724,6 +753,8 @@ function placeOwners(s, q) {
         if (x + me > a.x - half + 20) { a.x += Math.min(26, x + me - (a.x - half + 20)); if (s.A.folk) { s.A.x = a.x; } }
       } else {
         x = a.x - half - me - 10;
+        /* (between the place and several people he needs more room) */
+        if (s.at && s.at.a && a.m > 1) { a.x += 20; x -= 2; }
       }
       o.w.f = 1;
     } else if (o.k === "D") {
@@ -859,6 +890,8 @@ function wordPlate(par, words, x, side, t0) {
 function how(q) { var t = trait(q[0], +q[1]); return t.sign ? '<g transform="scale(.780)">' + badge(t.sign, t.deg) + "</g>" : ""; }
 function ending(V) {
   var f = clean(V.stem || V.text).toLowerCase(), m;
+  /* "sequeris", "ūtēre" */
+  if (V.p === 2 && !/ /.test(f) && (V.pass || (A.Lex.VERB[V.lem] || {}).dep) && (m = /(ris|re)$/.exec(f))) { return m[1]; }
   if (/ /.test(f)) {
     m = f.split(" ");
     /* "dormīre poterimus", "vocātus essem": the person stands at the end of the finite one */
@@ -872,6 +905,11 @@ function ending(V) {
   return m ? m[1] : f;
 }
 
+function away(s, e) {
+  var o = e.away === 2 ? 1 - 0.62 * u(s.q, 0.9, 1.5) : 0.38;
+  if (e.away === 1) { e.p = { mouth: "smile", look: [0.8, 0], x: e.p.x }; e.done = false; }
+  e.figs.forEach(function (f) { f.root.style.opacity = n(o); });
+}
 function idle(s, e, first) {
   if (!e || !e.folk) { return; }
   e.p = { mouth: "smile", look: [0.8, 0] };
@@ -879,6 +917,7 @@ function idle(s, e, first) {
   if (e.t0 != null && e.t0 >= 0.35) { e.p.sky = T.hop(s.t, e.t0, 8, 0.4); }
 }
 function finish(s, e) {
+  if (e && e.away) { away(s, e); }
   if (!e || !e.folk || e.done) { if (e) { e.done = false; } return; }
   if (e.mood) { faceOf(e.p, e.mood, 1); }
   if (e.grow && e.p.s && e.p.s !== e.grow) { e.p.s *= e.grow; }
@@ -1004,6 +1043,7 @@ function frame(c, t, L, tt) {
         w.x = o.x;
         if (w.t0 < 0.35 || t >= w.t0 - 0.02) { w.show(1); } else { w.show(0); }
         w.p.look = [0.8, 0];
+        if (/^(dolor|lacrima|vulnus)$/.test((e.o || {}).art)) { w.p.mouth = "frown"; w.p.brow = -14; w.p.look = [0.5, 0.7]; }
         finish(s, w);
         p = w.pt(8, -47);
       } else {
@@ -1038,7 +1078,7 @@ function frame(c, t, L, tt) {
       return;
     }
     h = e.folk ? r.pt(0, -96) : e.top();
-    pp = g.t0 < 0.35 ? 1 : G.pop(t, g.t0 + 0.12);
+    pp = (g.t0 < 0.35 ? 1 : G.pop(t, g.t0 + 0.12)) * (1 - (e.sunk || 0));
     if (g.hand && e === b && !e.folk && s.D && s.D.folk) {
       /* somebody stands close beside it: the hand comes from above */
       g.g.setAttribute("transform", "translate(" + n(h[0]) + " " + n(Math.max(66, h[1] - 14 - 4 * Math.abs(Math.sin(L * 3)))) + ") rotate(90) scale(" + n(Math.max(0.001, vis ? pp * 0.8 : 0)) + ")");
@@ -1067,7 +1107,7 @@ function frame(c, t, L, tt) {
     i = c.stg.W / 2 - (c.look === 0 ? 27 : 16);
     hw = clamp(hd, -i, i);
     /* no room beside the head: above it */
-    if (Math.abs(hw - hd) > 6) { h[1] = Math.max(44, h[1] - 26); }
+    if (s.nest && e === a && e.m > 1) { hw = h[0] + 8; h[1] = Math.max(16, h[1] - 30); } else if (Math.abs(hw - hd) > 6) { h[1] = Math.max(44, h[1] - 26); }
     g.g.setAttribute("transform", "translate(" + n(hw) + " " +
       n(h[1] + 16 + g.j * 27) + ") scale(" + n(Math.max(0.001, vis ? pp * 1.05 : 0)) + ")");
   });

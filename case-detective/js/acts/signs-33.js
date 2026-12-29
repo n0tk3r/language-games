@@ -78,6 +78,10 @@ var NEW = {
   /* away: only the outline is left */
   absens: B(dash("M-3.9,-4.5A3.9,3.9 0 1 1 3.9,-4.5A3.9,3.9 0 1 1 -3.9,-4.5", "#574e42", 1.9, "2.6 1.5") +
     dash("M-7,8.2C-7,2 -4,.8 0,.8C4,.8 7,2 7,8.2Z", "#574e42", 1.9, "2.6 1.6"), "#efeade"),
+  /* poor: no money */
+  pauper: B('<circle r="6.8" fill="#f3c659" stroke="' + LINE + '" stroke-width="1.7"/>' + S("M-2.3,-3.2V3.2M2.3,-3.2V3.2", BD, 1.8) + slash(7.4)),
+  /* the only one: nobody beside him */
+  solus: B(P(RED, "M-7,8.4C-7,2.6 -4,1.4 0,1.4C4,1.4 7,2.6 7,8.4Z", 1.4) + Ci(0, -3.8, 4.4, RED, 1.4)),
   /* unmoved: an anchor */
   immotus: B(S("M0,-5V8M-4.3,-2.7H4.3M-8,2.5C-7,7 -3.5,8.5 0,8.5C3.5,8.5 7,7 8,2.5", "#33475c", 2.7) +
     P("#33475c", "M-10,4.5L-8.3,.3L-5.3,3.6ZM10,4.5L8.3,.3L5.3,3.6Z", 0.1) +

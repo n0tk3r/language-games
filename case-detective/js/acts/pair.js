@@ -41,11 +41,34 @@ FX.wise = { f: function (s) {
   s.air.pic("wise", SIGN.sapiens, a.x + (a.folk ? a.wide / 2 + 14 : 40), GY - 112 + 2 * Math.sin(s.L * 1.8), 2.1 * s.pop(s.V + 0.15), 1);
   s.air.burst("glad", s.V + 0.9, a.x, GY - 122);
 } };
+/* "in urbe": it all comes up inside the walls, one after the other */
+function within(s, e) {
+  var c = s.at, X = A.Pic.X, i, k = e.root.childNodes, m = e.m, x = 0, on = s.in(c), v, d, h = "", y = GY - 72, z = Math.min(1.12, 158 / e.w), W;
+  c.at(x, GY, 1, 0, 0);
+  s.air.pic("in", X.urbsin[0], x, GY - 4, 1.9 * on, 1, 0, s.c.back);
+  s.air.pic("walls", X.urbsfront[0], x, GY + 6, 1.9 * on, 1, 0, s.c.front);
+  e.at(x, y, z, 0, 1);
+  e.x = x;
+  for (i = 0; i < k.length; i++) {
+    d = k[i].at0 = k[i].at0 || /translate\((\S+)/.exec(k[i].getAttribute("transform"))[1];
+    v = u(s.q, -0.15 + 0.22 * (m - 1 - i), 0.3 + 0.22 * (m - 1 - i), E.back);
+    k[i].setAttribute("transform", "translate(" + d + " " + n(48 * (1 - v) - 2.5 * Math.sin(s.L * 2.2 + i * 1.3)) + ")");
+    k[i].setAttribute("opacity", n(Math.min(1, v * 4)));
+  }
+  W = e.w * z / 2 + 8;
+  for (i = 0; i < 7; i++) {
+    d = (205 + i * 21.7) * Math.PI / 180;
+    h += "M" + n(W * Math.cos(d)) + "," + n(38 * Math.sin(d)) + "L" + n((W + 11) * Math.cos(d)) + "," + n(50 * Math.sin(d));
+  }
+  s.air.pic("rays", Sv(h, "#e2a93c", 4), x, y, 1 + 0.03 * Math.sin(s.L * 3), u(s.q, 0.8, 1.2), 0, s.c.marks);
+  s.air.burst("glad", s.V + 0.8, x, y - 26);
+}
 /* it happens, it is done: from an outline to the thing itself */
 FX.happen = { f: function (s) {
   var a = s.A, b = s.B, e = b || a, v = u(s.q, 0, 0.8, E.back), i, h = "";
   if (a !== e && a.folk) { a.p.F = T.mix2([15.5, -23], [28, -56], v); }
   if (e.folk) { e.p.s = 0.7 + 0.3 * v; return; }
+  if (!b && s.at && s.at.a && s.at.o.art === "urbs") { within(s, e); return; }
   e.stand(s, e.x, 1);
   e.at(e.now[0], e.now[1], e.now[2] * (0.55 + 0.45 * v), 0, 0.35 + 0.65 * Math.min(1, v));
   for (i = 0; i < 10; i++) { h += "M" + n(44 * Math.cos(i * Math.PI / 5)) + "," + n(44 * Math.sin(i * Math.PI / 5)) + "L" + n(54 * Math.cos(i * Math.PI / 5)) + "," + n(54 * Math.sin(i * Math.PI / 5)); }
@@ -58,6 +81,7 @@ FX.happen = { f: function (s) {
 FX.heal = { pos: [-52, 58], f: function (s) {
   var a = s.A, b = s.B, v = u(s.q, 0, 0.4), g = u(s.q, 0.7, 1.1), x;
   if (!b || !b.folk || !a.folk) { FX.help.f(s); return; }
+  if (a.m > 1 && b.m > 1 && b.x > 0) { b.x = Math.max(b.x, 80); }
   a.p.F = T.mix2([15.5, -23], [37, -52], v);
   a.p.n = T.mix2([-16, -23], [24, -46], v);
   a.p.lean = 5 * v;
@@ -75,6 +99,8 @@ FX.heal = { pos: [-52, 58], f: function (s) {
   s.air.pic("ill", A.Pic.X.morbus[0], b.x + (b.m > 1 ? 34 : 30), GY - 128 - 22 * g, 0.42 * (1 - g), 1 - g);
   s.air.burst("glad", s.V + 1, b.x, GY - 122);
 } };
+/* "as the poet writes": what comes after it is what he says */
+SIGN.as = '<circle r="12" fill="#f3c659" stroke="' + LINE + '" stroke-width="1.800"/><path d="M0,-4.200V-4.100M0,4.200V4.300" stroke="#8e2a25" stroke-width="5.600" stroke-linecap="round"/>';
 SIGN.but = '<circle r="12" fill="#f3c659" stroke="' + LINE + '" stroke-width="1.800"/><path d="M0,-8.500V-3M0,3V8.500" stroke="#8e2a25" stroke-width="3.600" stroke-linecap="round"/><path d="M-8.500,0H7M3.500,-3.800L7.800,0L3.500,3.800" fill="none" stroke="' + LINE +
   '" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>';
 
@@ -136,7 +162,7 @@ A.pair = function (words, joins, en) {
     tree(mod[sub] != null ? mod[sub] : sub, set2);
     set2[sub] = 1;
     if (rel >= 0) { for (i = rel; i <= sub; i++) { set2[i] = 1; } }
-    if (conj[0] === "goal") { delete set2[main]; }
+    if (conj && conj[0] === "goal") { delete set2[main]; }
   }
   if (!conj) {
     for (i = 0; i < M; i++) { if (set2[i] && /^(quis|quid)$/.test(W[i].lemma)) { conj = ["ask"]; } }
@@ -156,6 +182,7 @@ A.pair = function (words, joins, en) {
   f2 = verb(sub);
   if (conj[0] === "goal" && !f2.f) { f2.f = { t: "fu", p: 0 }; }
   if (!f1.f || !f2.f) { return no("form " + (f1.f ? f2.text : f1.text)); }
+  if (conj && conj[0] === "ut" && !f2.f.sub) { conj = ["as", "as"]; }
   if (/ū$/.test(low(W[sub].w)) && /supine/.test(W[sub].tag || "")) { return no("supine in -ū"); }
   /* ---- who asks, commands, wonders, fears: he stands outside, the rest is in his bubble */
   k = conj[0];
@@ -181,7 +208,7 @@ A.pair = function (words, joins, en) {
     if (m2.no != null) { if (k === "ne") { return no("denied twice"); } deny2 = m2.no; m2.no = null; }
     q2 = Y.model(m2, words, e);
     if (!q2) { return no(A.why); }
-    if (/^(ut|ne)$/.test(k)) { if (!same(q2, x ? x : null)) { herd(q2, e, q1); } } else { herd(q2, e, null, x); }
+    if (/^(ut|ne)$/.test(k)) { if (!same(q2, x ? x : null)) { herd(q2, e, q1); } } else { herd(q2, e, null, x); others(q2, q1); }
     tie(m2, q2, m1, q1);
     q2.inner = true;
     q1.act.num = Math.min(2, q1.act.num);
@@ -189,7 +216,7 @@ A.pair = function (words, joins, en) {
     q2.V.t = k === "ask" ? (/^(pr|im)$/.test(f2.f.sub || f2.f.t) ? "pr" : "pf") : "fu";
     if (cw >= 0) { pre.push([[cw], k === "ne" && !FEARS.test(W[main].lemma) ? "no" : k === "ask" ? "ask2" : "", 0.1]); }
     if (deny2 !== false) { pre.push([[deny2], "no", 0.1]); }
-    return N.build(q1, q2, o, FEARS.test(W[main].lemma) ? k === "ut" : k === "ne" || deny2 !== false, en, words, { pre: pre, kind: o[2], hear: !!x, x: x ? 0 : null, w: x ? 108 : null });
+    return N.build(q1, q2, o, FEARS.test(W[main].lemma) ? k === "ut" : k === "ne" || deny2 !== false, en, words, { pre: pre, kind: o[2], hear: !!x, x: x ? (q1.act.num > 1 ? 10 : 0) - (x.num > 1 ? 10 : 0) : null, w: x ? q1.act.num > 1 || x.num > 1 ? 98 : 108 : null });
   }
   /* ---- "nēmō est quī": one picture */
   if (k === "rel" || k === "ask") { x = W[main].lemma === "sum" && one(); if (x) { return x; } }
@@ -271,6 +298,8 @@ A.pair = function (words, joins, en) {
       s = tree(j, {});
       s[v] = 1;
       W[j].r = "nom";
+      f = copy(f);
+      f.p = PRON(j);
       m = A.read(W, { l: links, box: [] }, e, { skip: but(s), w: [v], lem: lm, text: w ? W[v].w : "", f: f, main: true });
       W[j].r = "dat";
       if (!m || !m.S) { return null; }
@@ -339,7 +368,7 @@ A.pair = function (words, joins, en) {
         tree(p, z);
         W[p].r = "verb";
         W[h].r = "acc";
-        W[h].pl = q1.V.p > 3;
+        W[h].pl = A.form("sum", W[v].w).p > 3;
         links = links.filter(function (l) { return !(l[0] === h && l[1] === p) && !(l[0] === v && l[1] === h); });
         links.push([p, h, ""]);
         m = rd(z, [p], W[p].w, W[p].lemma, { t: "pr", p: PRON(d) }, false);
@@ -400,6 +429,7 @@ A.pair = function (words, joins, en) {
       if (!q2) { return null; }
       herd(q1, e);
       tie(z, q2, m, q1);
+      if (q2.act.lem === "is" && q1.act.end && q2.act.who && q2.act.who[0] === q1.act.who[0]) { q2.act.who = q2.act.who.map(plain); }
       if (f.t === "fu") { return cards([{ q: q1 }, { q: q2 }], "so", words, en); }
       if (f.t === "pr") { q2.V.t = q1.V.t; } else if (q1.V.t === "pr") { q2.V.t = "pf"; }
       return cards([{ q: q2 }, { q: q1 }], W[h].r === "nom" ? f.t === "pr" ? "when" : "so" : "same2", words, en);
@@ -416,15 +446,24 @@ A.pair = function (words, joins, en) {
       if (!m) { return no("eyes: " + A.why); }
       z = m.no;
       if (z != null) { m.no = null; }
-      if (W[d].lemma === "suī") { m.S = N.same(q1.act, []); }
+      if (W[d].lemma === "suī") { m.S = N.same(q1.act, []); m.S.end = true; }
       q2 = Y.model(m, words, e);
       if (!q2) { return null; }
-      herd(q2, e);
+      if (W[d].lemma !== "suī") { herd(q2, e); }
       q2.inner = true;
       return N.build(q1, q2, ["think", "eye", 1], z != null, en, words, { pre: z != null ? [[[z], "no", 0.1]] : [] });
     }
     return null;
     function PRON(d) { return { "mihi": 1, "tibi": 2, "nōbīs": 4, "vōbīs": 5 }[low(W[d].w)] || (/(īs|ibus|ābus)$/.test(low(W[d].w)) ? 6 : 3); }
+  }
+  /* "Mātrem amat, eī pāret": his mother is "eī", so she is not the one who obeys */
+  function meant(q, o) {
+    return [q.m.O, q.m.D, q.m.C].some(function (z) {
+      var w;
+      if (!z || z.kind !== "folk" || !/^(is|īdem)$/.test(z.lem) || z.num > 1 !== o.num > 1) { return false; }
+      w = low(words[z.i].w);
+      return /^(eī|eīs|eōrum)$/.test(w) || /^(eam|eās|eā)$/.test(w) === isF(o.who[0]);
+    });
   }
   /* somebody whom the other half names is the same one here: the subject that only the ending tells */
   function herd(q, e, from, not, ask) {
@@ -436,7 +475,7 @@ A.pair = function (words, joins, en) {
     if (from) {
       for (z = 0; z < 3; z++) {
         o = [from.V.pass ? from.pat : from.act, from.V.pass ? from.act : from.pat, from.rec][z];
-        if (o && o.kind === "folk" && !o.end && !o.hid && !o.none && !/^(ego|tu)/.test(o.who[0]) && o.num > 1 === (p === 6) && !(q.pat && q.pat !== act && q.pat.who && q.pat.who[0] === o.who[0])) {
+        if (o && o.kind === "folk" && !o.end && !o.hid && !o.none && !/^(ego|tu)/.test(o.who[0]) && o.num > 1 === (p === 6) && !(q.pat && q.pat !== act && q.pat.who && q.pat.who[0] === o.who[0]) && !meant(q, o)) {
           act.who = o.who;
           act.num = o.num;
           act.fem = o.fem;
@@ -453,6 +492,15 @@ A.pair = function (words, joins, en) {
     if (p === 3 && /\bshe\b/.test(e) && !/\bhe\b/.test(e) || p === 6 && not && not.who && isF(not.who[0])) { act.who = ["illa", "illa2"]; }
     return false;
   }
+  /* "She asks whom he serves", "he tells us why they are coming": other people than the one who asks */
+  function others(q, q0) {
+    var act = q.act.end ? q.act : q.V.pass && q.pat && q.pat.end ? q.pat : null;
+    if (!act || act.kind !== "folk" || q.V.p !== 3 && q.V.p !== 6) { return; }
+    if (q.V.p === 3 && /\bshe\b.*\bhe\b/.test(e)) { act.who = ["ille"]; }
+    if (q.V.p === 3 && /\bhe\b.*\bshe\b/.test(e)) { act.who = ["illa"]; }
+    if (q0.act.who && q0.act.who[0] === act.who[0]) { act.who = act.who.map(plain); }
+  }
+  function plain(z) { return { ille: "vir2", ille2: "civis2", illa: "femina2", illa2: "femina" }[z] || z; }
   /* the one who is asked does it */
   function same(q, o) {
     var act = q.act.end ? q.act : q.V.pass && q.pat && q.pat.end ? q.pat : null;
@@ -490,7 +538,7 @@ A.pair = function (words, joins, en) {
       l ? { kind: "folk", who: /a$/.test(low(W[s].w)) ? ["illa"] : ["ille"], num: 1 } :
       /^(quae|quās|quōrum)$/.test(w) && /\bthings\b/.test(e) ? { kind: "thing", art: "res", flag: "a", num: 2, pl: true } :
       f1.f.p === 6 ? { kind: "folk", who: /^(quae|quās)$/.test(w) ? ["femina", "femina2"] : ["civis2", "vir2"], num: 2, pl: true } : { kind: "folk", who: ["civis2"], num: 1 };
-    if (s >= 0 && s === ante) {
+    if (s >= 0 && s === ante && A.Lex.THING[l]) {
       /* "sunt urbēs quās vīderit": the noun itself */
       W[rel].lemma = W[s].lemma;
       W[rel].w = W[s].w;
@@ -522,6 +570,8 @@ function cards(ps, link, words, en) {
     p.x = i ? CX : -CX;
     p.t0 = t0;
     p.style = p.style || "card";
+    /* "so that all follow": him who spoke before */
+    if (p.q.key === "follow" && !p.q.pat && p.q.act.kind === "folk") { p.q.act.lead = ps[1 - i].q.act; }
     p.look = p.q.V.t === "pr" ? 1 : /^(fu|fp)$/.test(p.q.V.t) || p.q.V.imp ? 2 : 0;
     parts(p.q).forEach(function (z) { z.forEach(function (i) { cue[i] = t0 + p.h.cue[i]; }); });
     (p.pre || []).forEach(function (x) { x[0].forEach(function (i) { cue[i] = t0 + x[2]; }); });
@@ -576,9 +626,10 @@ function build(c, ps, link, words) {
       tm.fix = p.fix = Y.tidy(y, tm);
     }
     Y.build(cc, p.q, tm);
-    if (!p.room) { p.room = N.room(cc, p.q, p.h, IW - 2, 108, 0.42); }
+    /* (the sign between the pages lies over their inner edges) */
+    if (!p.room) { p.room = N.room(cc, p.q, p.h, IW - 9, 108, 0.42); }
     b.z = p.room[0];
-    b.x = p.room[1];
+    b.x = p.room[1] + (p.x < 0 ? -7 : 7);
     z = p.help || p.sign;
     if (z && (MARK[z] || SIGN[z])) { b.mark = grp(b.p0, MARK[z] || SIGN[z]); }
     [b.mark, b.cross].forEach(function (g) {

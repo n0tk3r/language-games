@@ -88,7 +88,7 @@ A.nest = function (words, joins, en) {
   b = cl[0][1];
   o = OUT[words[a].lemma];
   if (!o || !words[b] || words[b].r !== "verb") { return no("main verb " + words[a].lemma); }
-  f1 = words[a].f || main(words[a].lemma, words[a].w);
+  f1 = words[a].known || main(words[a].lemma, words[a].w);
   if (!f1 || f1.pass || /subjunctive/.test(words[a].tag || "")) { return no("main form " + words[a].w); }
   /* the words of the two halves */
   L.forEach(function (l) { if (l !== cl[0]) { (kid[l[0]] = kid[l[0]] || []).push(l[1]); } });
@@ -100,6 +100,8 @@ A.nest = function (words, joins, en) {
   for (i = N - 1; i >= 0; i--) {
     if (skip1[i] || skip2[i]) { continue; }
     w = words[i];
+    /* "nautās heri profectōs esse": it stands in the midst of them */
+    if (!w.r && TIMES.test(w.lemma) && skip1[i - 1] && skip1[i + 1]) { take(i, skip1); continue; }
     if (w.lemma === "quam" && i + 1 < N) {
       take(i, skip2[i + 1] || TIMES.test(words[i + 1].lemma) || !skip1[i + 1] && !skip1[i + 2] ? skip2 : skip1);
       continue;
@@ -260,7 +262,13 @@ var POSE = {
 /* ex: where the panel stands and how wide it is (x, w: half of it), hear: somebody at the right listens,
    pre: small words before the second verb ("ut", "nē", "cūr"): [[places], sign, seconds] */
 function build(q1, q2, o, deny, en, words, ex) {
-  var h1 = Y.times(q1), h2 = Y.times(q2), V, t0, cue, i, S, m = q1.m;
+  var h1, h2, V, t0, cue, i, S, m = q1.m;
+  /* "vīsum veniunt": nobody says what they want to see, so there is a fine building before their eyes */
+  if (o[0] === "goal" && q2.key === "see" && !q2.pat) {
+    q2.pat = { i: -1, lem: "", r: "acc", cs: "acc", kind: "thing", art: "forum", flag: "g", num: 1, adj: [], all: [], prep: "" };
+  }
+  h1 = Y.times(q1);
+  h2 = Y.times(q2);
   if (!h1 || !h2) { return null; }
   ex = ex || {};
   V = (m.S ? h1.AT.A : 0) + 0.75;
@@ -299,12 +307,12 @@ function inner(c, q, tm, q2, h2, t0, o, deny, ex) {
       "view" : "think",
     z, i, d, tm2, a = s.A;
   a.x = -206 + a.wide / 2;
-  if (a.m === 1) { a.x = -160; }
+  if (a.m === 1) { a.x = -160; } else if (/^tu/.test(a.o.who[0])) { a.x += 10; }
   a.x0 = a.x;
   a.f = 1;
   if (ex.hear) {
     d = s.D || s.B;
-    d.x = 206 - d.wide / 2;
+    d.x = 206 - d.wide / 2 - (d.m > 1 && /^tu/.test(d.o.who[0]) ? 12 : 0);
     d.f = -1;
     b.hear = d;
   }
@@ -343,9 +351,15 @@ function inner(c, q, tm, q2, h2, t0, o, deny, ex) {
   }
   Y.build(cc, q2, tm2);
   /* as large as it fits, in the middle */
-  i = q2.room || (q2.room = room(cc, q2, h2, HW - 18));
+  i = q2.room || (q2.room = room(cc, q2, h2, HW - 18, look === 1 ? 112 : 107, 0, kind === "think" && look === 1));
   b.z = i[0];
   b.x = i[1];
+  b.up = i[2];
+  /* the plate of somebody who walks in comes with him, not before */
+  if (WALK.test(q2.key)) {
+    q2.enter = q2.enter || enter(cc, h2, b);
+    cc.row.forEach(function (r, i) { r.t0 = Math.max(r.t0, q2.enter[i]); });
+  }
   if (MARK[o[1]] || SIGN[o[1]]) { b.mark = grp(b.p, MARK[o[1]] || SIGN[o[1]]); }
   if (b.mark && deny && o[1] === "arm") { grp(b.mark, Sv("M-9,-9L9,9", LINE, 5.4) + Sv("M-9,-9L9,9", "#c1272d", 3.2)); }
   /* they keep their colors in a sketch */
@@ -355,15 +369,27 @@ function inner(c, q, tm, q2, h2, t0, o, deny, ex) {
     });
   });
   b.c = cc;
-  c.sub = s.sub = { q: q2, pre: ex.pre, x: b.X + b.x, z: b.z, t0: t0, V: h2.V, row: cc.row, top: 45, vb: new G.Verb(c.top, G.esc(Y.clean(q2.V.text)))};
+  c.sub = s.sub = { q: q2, pre: ex.pre, x: b.X + b.x, z: b.z, t0: t0, V: h2.V, row: cc.row,
+    top: 41 - 14 * (Math.min(1.32, Math.max(1, 0.62 / (c.stg.h / 250 || 1))) - 1), vb: new G.Verb(c.top, G.esc(Y.clean(q2.V.text)))};
   s.nest = b;
 }
-/* how much room the second play takes: [its size, how far it is moved] */
-function room(c, q, h, F, up1, z0) {
-  var s = c.s, l = 0, r = 0, up = 0, z, T0, k;
+/* when each of the plates has its figure inside the window */
+function enter(c, h, b) {
+  var t, r = c.row.map(function () { return -1; });
+  for (t = 0; t < h.V + 2; t += 0.1) {
+    Y.frame(c, t, t, t);
+    c.row.forEach(function (o, i) { if (r[i] < 0 && Math.abs(b.x + o.x * b.z) < b.w - 14) { r[i] = t; } });
+  }
+  return r;
+}
+/* how much room the second play takes: [its size, how far it is moved, how far it is lifted]
+   (round: in a cloud, which is narrow at the bottom) */
+function room(c, q, h, F, up1, z0, round) {
+  var s = c.s, l = 0, r = 0, up = 0, z, T0, k, broad;
   function see(e) {
     var x, w;
     if (!e || (e.folk ? e.figs[0].root.style.display === "none" : !e.now || e.now[2] < 0.1)) { return; }
+    if (q.key === "lie" && e.m > 1 && s.span) { return; }
     x = e.folk ? (e.p.x == null ? e.x : e.p.x) + (e.p.ddx || 0) : e.now[0];
     if (z0 && e.folk && (q.key === "lie" || q.key === "fall")) {
       /* (a panel shows them whole, head and feet) */
@@ -388,15 +414,26 @@ function room(c, q, h, F, up1, z0) {
       s.own.map(function (o) { return o.back ? null : o.w; })).forEach(see);
   }
   /* (a door, a way that is drawn, a bubble) */
-  if (s.span) { l = Math.min(l, s.span[0]); r = Math.max(r, s.span[1]); up = Math.max(up, s.span[2]); }
+  [s.span, s.puff].forEach(function (e) { if (e) { l = Math.min(l, e[0]); r = Math.max(r, e[1]); up = Math.max(up, e[2]); } });
+  /* (the hand of "hoc" that points to a thing) */
+  s.signs.forEach(function (g) {
+    var e = g.e, d;
+    if (!g.hand || !e || e.folk || !e.now || e.now[2] < 0.1 || (e === s.B && s.D && s.D.folk)) { return; }
+    d = e.w * e.now[2] / 2 + (g.hand === "near" ? 38 : 57);
+    if (e.now[0] < -20) { l = Math.min(l, e.now[0] - d); } else { r = Math.max(r, e.now[0] + d); }
+  });
   if (z0 && q.key === "stray") { l = s.A.x - 78 - s.A.wide / 2; r = s.A.x + 78 + s.A.wide / 2; }
   if (q.key === "be" && s.R && s.R.sign) { l = Math.min(l, s.rx - 38); r = Math.max(r, s.rx + 38); }
   if (s.Ng) { l = Math.min(l, s.nx - 50); r = Math.max(r, s.nx + 50); }
   if (/^(say|tell|call|warn|greet|praise|blame|recite|think|know|long|seek|await|ask|love|rejoice|be|hush|can|wish)$/.test(q.key)) { up = Math.max(up, 142); }
   l = Math.max(-212, l);
   r = Math.min(212, r);
-  z = clamp(Math.min(2 * F / (r - l), (low0(q) ? (up1 || 112) - 8 : up1 || 112) / up), z0 || (F < 124 ? 0.44 : 0.52), 0.86);
-  return [z, clamp(-(l + r) / 2 * z, -F - l * z, F - r * z)];
+  up1 = low0(q) ? (up1 || 112) - 8 : up1 || 112;
+  /* (what stands broad on the ground would lose its corners in a cloud) */
+  broad = round && s.span && s.span[3];
+  if (broad) { F -= 26; up1 -= 10; }
+  z = clamp(Math.min(2 * F / (r - l), up1 / up), z0 || (F < 124 ? 0.44 : 0.52), 0.86);
+  return [z, clamp(-(l + r) / 2 * z, -F - l * z, F - r * z), broad ? 10 : 0];
 }
 var WALK = /^(come|run|flee|leave|leave2|goout|goin|return|cross|stroll|send|sail|lead|drag|follow)$/;
 /* with a crown, a helmet, a hat or hair put up */
@@ -481,7 +518,7 @@ function play(s, o, deny, acts) {
   if (b.mark) {
     b.mark.setAttribute("transform", "translate(" + (8 - b.w) + " -50) scale(" + n(Math.max(0.001, 1.35 * G.pop(s.t, c.t0 + 0.15) * (1 + 0.05 * Math.sin(s.L * 3)))) + ")");
   }
-  b.in0.setAttribute("transform", "translate(" + n(b.x) + " " + n(FL - (/^(lie|fall)$/.test(s.sub.q.key) && b.look !== 1 ? 17 : low0(s.sub.q) ? 9 : b.look === 1 ? 0 : 6) - BY - GY * b.z) + ") scale(" + n(b.z) + ")");
+  b.in0.setAttribute("transform", "translate(" + n(b.x) + " " + n(FL - (b.up || 0) - (/^(lie|fall)$/.test(s.sub.q.key) && b.look !== 1 ? s.sub.q.key === "lie" ? 22 : 17 : low0(s.sub.q) ? 9 : b.look === 1 ? 0 : 6) - BY - GY * b.z) + ") scale(" + n(b.z) + ")");
   Y.frame(b.c, Math.max(0, s.t - c.t0), s.L, Math.max(0, s.tt - c.t0));
   if (b.cross) {
     x0 = u(q, 0.8, 1.05, E.back);
@@ -489,5 +526,52 @@ function play(s, o, deny, acts) {
     b.cross.setAttribute("opacity", 0.75);
   }
 }
+/* ---------- every deed that is played small: what hangs in the air stands clear of the faces */
+/* a cloud of thought begins where the head ends; s.puff: the room it takes */
+function clear(s) {
+  if (s.air.small) { return; }
+  s.air.small = 1;
+  s.air.think = function (key, on, x, y, dir, pic, more) {
+    var a = s.A, z = s.cloud ? 1.42 : 1, q;
+    if (a.folk && dir > 0) { x = Math.max(x, a.pt(0, -72)[0] + 31 * a.figs[0].sz + 54 * z - (z > 1 ? 88 : 58)); }
+    q = T.Air.prototype.think.call(this, key, on, x, y, dir, pic, more);
+    if (this.it[key]) { s.puff = [q[0] - 56 * z, q[0] + 56 * z, GY - q[1] + 41 * z]; }
+    return q;
+  };
+}
+/* an idea in his hands: he holds it lower and farther out, so that his face stays free */
+function lower(s, k) {
+  var a = s.A, b = s.B, d, v = k === "take" ? u(s.q, 0.55, 0.85) : 1, go, x;
+  if (!a.folk || !b || b.folk || b.fl !== "a" || b.now[2] < 0.1) { return; }
+  d = b.x >= a.x ? 1 : -1;
+  if (k === "take") {
+    go = (a.off(0) * a.f + 12) * u(s.q, -0.1, 0.55);
+    a.p.x -= d * go;
+    if (a.done) { a.commit(s.L); b.at(b.now[0] - d * go * v, b.now[1], b.now[2]); }
+  } else { d = a.f; }
+  if (!a.done || v <= 0) { return; }
+  x = 29 * a.figs[0].sz + 0.46 * b.w * b.now[2] - d * (b.now[0] - a.pt(0, -72)[0]);
+  if (x > 0) { b.at(b.now[0] + d * Math.min(24, x) * v, b.now[1] + 8 * v, b.now[2], 3 * Math.sin(s.L * 1.6)); }
+}
+/* the scroll he reads from: below the chin */
+function scroll(s) {
+  var a = s.A, g = s.air.it.scroll, h;
+  if (!a.folk || !g || g.style.display === "none") { return; }
+  a.p.F = [33, -29];
+  a.p.n = [15, -29];
+  a.commit(s.L);
+  h = a.pt(26, -31);
+  s.air.pic("scroll", "", h[0], h[1], 1.05, 1, 0, s.c.front);
+}
+["read", "think", "know", "long", "await", "seek", "have", "take"].forEach(function (k) {
+  var d = A.FX[k], f = d && d.f;
+  if (!f) { return; }
+  d.f = function (s) {
+    if (s.inner) { clear(s); }
+    f(s);
+    if (s.inner && k === "read") { scroll(s); }
+    if (s.inner && /^(have|take)$/.test(k)) { lower(s, k); }
+  };
+});
 A.Nest = { build: build, same: same, main: main, infin: infin, twoWords: twoWords, OUT: OUT, MARK: MARK, POSE: POSE, room: room, photo: photo, paper: paper, wave: wave, low0: low0 };
 })(window);
