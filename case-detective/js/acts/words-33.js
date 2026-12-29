@@ -58,13 +58,13 @@ add(Q.THING, { "opēs": "divitiae g 1", ops: "remedium h", "sāl": "sal h", spec
   "clēmentia": "clementia a", "aestās": "aestas a", "remissiō": "requies a", scientia: "litterae a", littera: "epistula h 1", "fīnis": "finis g", "mōs": "mos a", modus: "modus a",
   pars: "pars h", "tālis": "res2 a n", "cupīdō": "amor a", deus: "statua g", initium: "initium a", "rūs": "rus g", "Athēnae": "Athenae g 1", "Syrācūsae": "Syracusae g 1", "Carthāgō": "Carthago g",
   "sōl": "dies a", ventus: "ventus a", "nūbēs": "nubes a e" });
-add(Q.PLACE, { "Athēnae": ["forum", "Athenae"], "Syrācūsae": ["portus", "Syracusae"], "Carthāgō": ["portus", "Carthago"], "rūs": ["ager", "rus"], humus: ["hortus", ""], locus: ["ager", "locus"],
-  aedificium: ["vicus", "aedificium"], arbor: ["hortus", "arbor"], "iānua": ["vicus", "porta"], ubi: ["via", ""] });
+add(Q.PLACE, { "Athēnae": ["forum", "Athenae"], "Syrācūsae": ["portus", "Syracusae"], "Carthāgō": ["portus", "Carthago"], "rūs": ["ager", "rus"], humus: ["hortus", ""], locus: ["ager", "spot"],
+  aedificium: ["vicus", "aedificium"], arbor: ["hortus", "arbor"], "iānua": ["vicus", "porta"], ubi: ["via", ""], ibi: ["via", ""] });
 add(Q.ADJ, { candidus: "+candidus", merus: "+merus", adversus: "+adversus", "pār": "+par", "iūstus": "+iustus firm", vetus: "+vetus", "īrātus": "+iratus bad", "fīrmus": "+firmus",
   levis: "+levis", cupidus: "+cupidus happy", "grātus": "+dulcis", "immōtus": "+immotus", "mīrābilis": "+mirabilis", "sublīmis": "+sublimis", "prīstinus": "+antiquus",
   "absēns": "+absens", "idōneus": "+idoneus", "līberālis": "+liberalis happy", "plēnus": "+plenus", superus: "big", pauper: "+pauper", "sōlus": "+solus", "tālis": "that", "nūllus": "" });
 /* verb forms that stand as an adjective beside its noun: the deed itself is on the plate only */
 add(Q.SUB, { alius: "civis2 vir2" });
-add(Q.ADV, { "cūr": "ask2", ubi: "ask2", unde: "ask2", "quō": "ask2", "quōmodo": "ask2", vae: "", "cōtīdiē": "often", tam: "", ita: "", "subitō": "fast", fortasse: "", "forīs": "", heu: "", "totiēns": "often", "omnīnō": "", "postrēmum": "", "quīn": "", libenter: "good",
+add(Q.ADV, { "cūr": "ask2", ubi: "ask2", unde: "ask2", "quō": "ask2", "quōmodo": "ask2", vae: "", "cōtīdiē": "often", tam: "", ita: "", "sīc": "", "subitō": "fast", fortasse: "", "forīs": "", heu: "", "totiēns": "often", "omnīnō": "", "postrēmum": "", "quīn": "", libenter: "good",
   "quandō": "clock" });
 })(typeof window === "undefined" ? {} : window);

@@ -362,8 +362,13 @@ function inner(c, q, tm, q2, h2, t0, o, deny, ex) {
   }
   if (MARK[o[1]] || SIGN[o[1]]) { b.mark = grp(b.p, MARK[o[1]] || SIGN[o[1]]); }
   if (b.mark && deny && o[1] === "arm") { grp(b.mark, Sv("M-9,-9L9,9", LINE, 5.4) + Sv("M-9,-9L9,9", "#c1272d", 3.2)); }
+  /* "cūr iuvāre nōllet": the sign of the verb that helps */
+  if (ex.help && (MARK[ex.help] || SIGN[ex.help])) {
+    b.aid = grp(b.p, MARK[ex.help] || SIGN[ex.help]);
+    b.aid.setAttribute("transform", "translate(" + (HW - (kind === "think" ? 34 : 20)) + " -44)");
+  }
   /* they keep their colors in a sketch */
-  [b.mark, b.cross].forEach(function (g) {
+  [b.mark, b.cross, b.aid].forEach(function (g) {
     [].forEach.call(g ? g.querySelectorAll("*") : [], function (e) {
       ["fill", "stroke"].forEach(function (k) { if (e.getAttribute(k)) { e.style[k] = e.getAttribute(k); } });
     });
@@ -418,6 +423,11 @@ function room(c, q, h, F, up1, z0, round) {
   /* (the hand of "hoc" that points to a thing) */
   s.signs.forEach(function (g) {
     var e = g.e, d;
+    if (g.hand && z0 && e && e.folk) {
+      d = (e.p.x == null ? e.x : e.p.x) - (e.f > 0 || e.m > 1 && e === s.A ? 1 : -1) * (e.wide / 2 + (g.hand === "near" ? 15 : 34) + 4);
+      l = Math.min(l, d - 20);
+      r = Math.max(r, d + 20);
+    }
     if (!g.hand || !e || e.folk || !e.now || e.now[2] < 0.1 || (e === s.B && s.D && s.D.folk)) { return; }
     d = e.w * e.now[2] / 2 + (g.hand === "near" ? 38 : 57);
     if (e.now[0] < -20) { l = Math.min(l, e.now[0] - d); } else { r = Math.max(r, e.now[0] + d); }

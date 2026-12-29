@@ -204,7 +204,8 @@ function both(W, J, en) {
   w = W.map(function (y) { var c = {}, z; for (z in y) { c[z] = y[z]; } return c; });
   f1 = A.form(W[v[0]].lemma, W[v[0]].w, null, W[v[0]].tag);
   f2 = A.form(W[v[1]].lemma, W[v[1]].w, null, W[v[1]].tag);
-  if (!f1 || !f2) { return undefined; }
+  /* ("you will warn me and I will think" is about two people) */
+  if (!f1 || !f2 || f1.p !== f2.p) { return undefined; }
   a[v[1]] = a[c] = 1;
   for (i = 0; i < W.length; i++) { if (i !== v[1]) { b[i] = 1; } }
   m1 = A.read(w, { l: L, box: [] }, en, { skip: a, w: [v[0]], lem: W[v[0]].lemma, text: W[v[0]].w, f: f1 });

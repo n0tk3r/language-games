@@ -2,7 +2,7 @@
    when, because, who), at the right what comes of it; the sign between them says how they hang together. What is a fact stands
    on a card (the past as an old photograph, the future as a sketch), what is only thought of stands in a cloud, and "nisi" crosses
    its panel out. A goal (ut, nē, a supine) hangs in a cloud over the one who acts; what somebody asks for or commands stands in
-   his bubble, between him and the one who shall do it; an indirect question has a question mark at its corner.
+   his bubble, between him and the one who is to do it; an indirect question has a question mark at its corner.
      Acts.pair(words, joins, english)   a scene for js/acts/host.js, or null (see stage.js) */
 (function (root) {
 "use strict";
@@ -104,10 +104,15 @@ SIGN.as = '<circle r="12" fill="#f3c659" stroke="' + LINE + '" stroke-width="1.8
 SIGN.but = '<circle r="12" fill="#f3c659" stroke="' + LINE + '" stroke-width="1.800"/><path d="M0,-8.500V-3M0,3V8.500" stroke="#8e2a25" stroke-width="3.600" stroke-linecap="round"/><path d="M-8.500,0H7M3.500,-3.800L7.800,0L3.500,3.800" fill="none" stroke="' + LINE +
   '" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/>';
 
+SIGN.and = '<circle r="12" fill="#f3c659" stroke="' + LINE + '" stroke-width="1.800"/><path d="M0,-6.500V6.500M-6.500,0H6.500" stroke="' + LINE + '" stroke-width="4" stroke-linecap="round"/>';
+
 /* ---------- what the small words mean: [kind, the sign between the panels] */
 var CONJ = { "sī": ["if", "so"], nisi: ["unless", "so"], "etsī": ["even", "but"], quamquam: ["even", "but"], cum: ["when", "when"], quoniam: ["why", "because"], quod: ["why", "because"],
   quia: ["why", "because"], dum: ["when", "when"], postquam: ["when", "when"], dummodo: ["if", "so"], ut: ["ut"], "nē": ["ne"], ubi: ["ask"], unde: ["ask"], "quō": ["ask"], "cūr": ["ask"], "quandō": ["ask"],
   "quōmodo": ["ask"], num: ["ask"], an: ["ask"] };
+/* the small words between two sentences that stand side by side (2.46) */
+var JOINT = { et: ["and", "and"], atque: ["and", "and"], ac: ["and", "and"], neque: ["and", "and"], sed: ["and", "but"], at: ["and", "but"], autem: ["and", "but"], tamen: ["and", "but"], "vērum": ["and", "but"],
+  nam: ["why", "because"], enim: ["why", "because"], igitur: ["and", "so"], itaque: ["and", "so"], "ergō": ["and", "so"] };
 /* a verb that only helps another one: its sign stands at the corner of the panel */
 var HELP = { possum: "arm", "volō": "heart", "nōlō": "unloved", "mālō": "prefer", "cupiō": "heart", "dēbeō": "must", "audeō": "fortis", "soleō": "habit", "incipiō": "start", "coepī": "start", "cōnor": "try" };
 /* who asks, commands, warns: [the pose, the sign on the bubble] */
@@ -123,9 +128,23 @@ function isF(who) { return /^(puella|filia|mater|femina|soror|regina|illa|amica|
 
 A.pair = function (words, joins, en) {
   var L = joins.l, M = words.length, W = words.map(copy), cl = [], links = [], kid = {}, par = {}, F = [], mod = {}, i, k, a, b, sub, main, cw = -1, conj = null, was = A.why, set2 = {}, box, f1, f2, m1, m2, q1, q2,
-    e = low(String(en || "").replace(/<[^>]*>/g, "")), rel = -1, ante = -1, x, o, deny1 = false, deny2 = false, ask = false, pre = [], so;
+    e = low(String(en || "").replace(/<[^>]*>/g, "")), rel = -1, ante = -1, x, o, deny1 = false, deny2 = false, ask = false, pre = [], so, rest = null;
   if (joins.doubt && joins.doubt.length) { return no("doubt"); }
   L.forEach(function (l) { (l[2] === "cl" ? cl : links).push(l.slice()); });
+  /* "... sed puer illās nōn amat": what stands after the last word of the first sentence belongs to the second one */
+  function joint() {
+    var a = tree(mod[main] != null ? mod[main] : main, {}), b = tree(mod[sub] != null ? mod[sub] : sub, {}), i, last = -1, first = M, c;
+    a[main] = b[sub] = 1;
+    for (i = 0; i < M; i++) { if (a[i]) { last = i; } if (b[i] && i < first) { first = i; } }
+    if (last > first) { return; }
+    rest = [];
+    for (i = last + 1; i < M; i++) {
+      if (b[i]) { continue; }
+      c = !W[i].r && par[i] == null && JOINT[W[i].lemma];
+      if (c && cw < 0) { cw = i; conj = c; }
+      rest.push(i);
+    }
+  }
   function finite(j) { return W[j] && W[j].r === "verb" && !/infinitive|supine|gerund|participle/.test(W[j].tag || ""); }
   for (i = 0; i < M; i++) { if (finite(i)) { F.push(i); } }
   /* "dormīre poterimus": one deed with a helper */
@@ -151,7 +170,7 @@ A.pair = function (words, joins, en) {
     F.forEach(function (j) {
       (kid[j] || []).concat(kid[mod[j]] || []).forEach(function (z) { if (W[z].lemma === "quī" && W[z].r) { rel = z; sub = j; } });
     });
-    if (x.length) { main = x[0][0]; sub = x[0][1]; } else if (rel >= 0) { main = F[0] === sub ? F[1] : F[0]; } else { main = F[0]; sub = F[1]; conj = conj || ["and"]; }
+    if (x.length) { main = x[0][0]; sub = x[0][1]; } else if (rel >= 0) { main = F[0] === sub ? F[1] : F[0]; } else { main = F[0]; sub = F[1]; if (!conj) { conj = ["and"]; joint(); } }
     if (rel >= 0 && !conj) { conj = ["rel"]; L.forEach(function (l) { if (l[1] === rel && l[2] === "adj") { ante = l[0]; } }); }
   }
   if (A.why && /^pair: (licet|ought|seen|participle|eyes)/.test(A.why) && F.length === 1) { return null; }
@@ -163,6 +182,7 @@ A.pair = function (words, joins, en) {
     set2[sub] = 1;
     if (rel >= 0) { for (i = rel; i <= sub; i++) { set2[i] = 1; } }
     if (conj && conj[0] === "goal") { delete set2[main]; }
+    if (rest) { rest.forEach(function (j) { set2[j] = 1; }); }
   }
   if (!conj) {
     for (i = 0; i < M; i++) { if (set2[i] && /^(quis|quid)$/.test(W[i].lemma)) { conj = ["ask"]; } }
@@ -182,7 +202,9 @@ A.pair = function (words, joins, en) {
   f2 = verb(sub);
   if (conj[0] === "goal" && !f2.f) { f2.f = { t: "fu", p: 0 }; }
   if (!f1.f || !f2.f) { return no("form " + (f1.f ? f2.text : f1.text)); }
-  if (conj && conj[0] === "ut" && !f2.f.sub) { conj = ["as", "as"]; }
+  if (conj && conj[0] === "ut" && !f2.f.sub && f2.f.t === "fu" && f2.f.p === 1 && cw > main && !/\bas\b/.test(e)) { f2.f.sub = "pr"; }
+  if (f1.f.sub === "pr" && !/^(sī|nisi)$/.test(cw < 0 ? "" : W[cw].lemma) && /^\W*(let|may)\b/.test(e)) { f1.f = { t: "fu", p: f1.f.p, pass: f1.f.pass }; W[main].let = true; }
+  if (conj && conj[0] === "ut" && !f2.f.sub) { conj = /\b(when|as soon as)\b/.test(e) ? ["when", "when"] : ["as", "as"]; }
   if (/ū$/.test(low(W[sub].w)) && /supine/.test(W[sub].tag || "")) { return no("supine in -ū"); }
   /* ---- who asks, commands, wonders, fears: he stands outside, the rest is in his bubble */
   k = conj[0];
@@ -216,7 +238,7 @@ A.pair = function (words, joins, en) {
     q2.V.t = k === "ask" ? (/^(pr|im)$/.test(f2.f.sub || f2.f.t) ? "pr" : "pf") : "fu";
     if (cw >= 0) { pre.push([[cw], k === "ne" && !FEARS.test(W[main].lemma) ? "no" : k === "ask" ? "ask2" : "", 0.1]); }
     if (deny2 !== false) { pre.push([[deny2], "no", 0.1]); }
-    return N.build(q1, q2, o, FEARS.test(W[main].lemma) ? k === "ut" : k === "ne" || deny2 !== false, en, words, { pre: pre, kind: o[2], hear: !!x, x: x ? (q1.act.num > 1 ? 10 : 0) - (x.num > 1 ? 10 : 0) : null, w: x ? q1.act.num > 1 || x.num > 1 ? 98 : 108 : null });
+    return N.build(q1, q2, o, FEARS.test(W[main].lemma) ? k === "ut" : k === "ne" || deny2 !== false, en, words, { pre: pre, help: f2.help, kind: o[2], hear: !!x, x: x ? (q1.act.num > 1 ? 10 : 0) - (x.num > 1 ? 10 : 0) : null, w: x ? q1.act.num > 1 || x.num > 1 ? 98 : 108 : null });
   }
   /* ---- "nēmō est quī": one picture */
   if (k === "rel" || k === "ask") { x = W[main].lemma === "sum" && one(); if (x) { return x; } }
@@ -253,7 +275,7 @@ A.pair = function (words, joins, en) {
     if (deny2 !== false) { pre.push([[deny2], "no", 0.1]); }
     if (!q1.pat && !q1.rec && !q1.tool && !m1.at && !m1.from && !m1.C && !q1.act.own && q1.act.num < 3 && q1.key !== "be") {
       q2.inner = true;
-      return N.build(q1, q2, ["goal", "goal", 0], k === "ne" || deny2 !== false, en, words, { pre: pre, kind: "think", deed: q1.d });
+      return N.build(q1, q2, ["goal", "goal", 0], k === "ne" || deny2 !== false, en, words, { pre: pre, help: f2.help, kind: "think", deed: q1.d });
     }
     return cards([{ q: q1 }, { q: q2, style: "cloud", pre: pre, deny: k === "ne" || deny2 !== false }], "goal", words, en);
   }
@@ -261,6 +283,7 @@ A.pair = function (words, joins, en) {
   if (m1.verb.deed === "give" && !m1.O && !m1.verb.pass && m2.O && m2.O.kind === "thing") { m1.O = copy(m2.O); m1.O.all = []; m1.O.own = null; }
   if (m1.no != null) { deny1 = m1.no; m1.no = null; }
   if (m2.no != null) { if (k === "unless") { return no("denied twice"); } deny2 = m2.no; m2.no = null; }
+  if (rest) { refer(m2, m1); }
   q1 = Y.model(m1, words, e);
   if (!q1) { return no(A.why); }
   q2 = Y.model(m2, words, e);
@@ -280,11 +303,14 @@ A.pair = function (words, joins, en) {
     var p = o[o[0].q === z[0] ? 0 : 1], s = z[1].sub;
     if (s && /^(if|unless)$/.test(k)) {
       p.style = "cloud";
-      z[0].V.t = s === "pr" || s === "pf" ? "fu" : s === "im" ? "pr" : "pf";
-      if ((s === "im" || s === "pp") && p === o[0]) { p.sign = "unreal"; }
+      x = W[cw].lemma === "dummodo" && /^(im|pp)$/.test(s) && /^(im|pf|pp)$/.test(f1.f.t);
+      z[0].V.t = s === "pr" || s === "pf" ? "fu" : s === "im" && !x ? "pr" : "pf";
+      if ((s === "im" || s === "pp") && p === o[0] && !x) { p.sign = "unreal"; }
     } else if (s) { z[0].V.t = s === "pr" ? "pr" : "pf"; }
   });
-  x = k === "when" && /\b(since|because)\b/.test(e) ? "because" : conj[1] || (k === "ut" ? "so" : k === "rel" ? "same2" : "and");
+  /* "... tamen manet": and yet */
+  if (!/^(ut|and)$/.test(k)) { W.forEach(function (y, i) { if (y.lemma === "tamen" && !set2[i]) { o[1].pre.push([[i], "", 0.2]); } }); }
+  x = k === "when" && /\b(since|because)\b/.test(e) ? "because" : k === "when" && /\b(although|though)\b/.test(e) ? "but" : conj[1] || (k === "ut" ? "so" : k === "rel" ? "same2" : "and");
   return cards(o, x, words, en);
 
   /* ---------- one verb and more than one deed: participles, gerundives, "licet", "in my eyes" */
@@ -341,6 +367,9 @@ A.pair = function (words, joins, en) {
         /* "somnus senem recreāre potest": what cannot stand there and think of it does it */
         f = A.form(lm, W[v].w, null, W[v].tag);
         if (!f) { return null; }
+        /* "vēritās scīrī dēbet": it is known, it does not know */
+        c = A.form(W[j].lemma, W[j].w, null, "infinitive");
+        if (c && c.inf && c.pass) { f = copy(f); f.pass = true; }
         links.forEach(function (l) { if (l[0] === v) { l[0] = j; } });
         W[j].r = "verb";
         z = [j, v].sort(function (a, b) { return a - b; }).map(function (i) { return W[i].w; }).join(" ");
@@ -381,7 +410,7 @@ A.pair = function (words, joins, en) {
         q2.inner = true;
         return N.build(q1, q2, ["ought", "must", 0], false, en, words);
       }
-      f = /n(s|tem|tis|tī|tēs|tium|tibus|te)$/.test(l1) ? { t: "pr", p: 3 } : /ūr(us|a|um|ī|ae|ōs|ās|am|ō|īs)$/.test(l1) ? { t: "fu", p: 3 } : { t: "pf", p: 3, pass: !VERB[W[p].lemma].dep && !VERB[W[p].lemma].semi };
+      f = /n(s|tem|tis|tī|tēs|tia|tium|tibus|te)$/.test(l1) ? { t: "pr", p: 3 } : /ūr(us|a|um|ī|ae|ōs|ās|am|ō|īs)$/.test(l1) ? { t: "fu", p: 3 } : { t: "pf", p: 3, pass: !VERB[W[p].lemma].dep && !VERB[W[p].lemma].semi };
       W[p].r = "verb";
       if (/^(videō|audiō|spectō|cernō)$/.test(lm) && W[h].r === "acc" && f.t === "pr") {
         /* "nāvēs proficīscentēs videō": what he sees or hears */
@@ -395,7 +424,7 @@ A.pair = function (words, joins, en) {
         if (!q1) { return null; }
         W[h].r = "nom";
         x = low(W[h].w);
-        W[h].pl = /^(mē|tē|sē)$/.test(x) ? false : /(ās|ōs|ēs|ūs|īs)$/.test(x);
+        W[h].pl = /^(mē|tē|sē)$/.test(x) ? false : /(ās|ōs|ēs|ūs|īs|a)$/.test(x);
         f.p = W[h].pl ? 6 : 3;
         links = links.filter(function (l) { return !(l[0] === h && l[1] === p) && !(l[1] === h); });
         links.push([p, h, ""]);
@@ -432,7 +461,8 @@ A.pair = function (words, joins, en) {
       if (q2.act.lem === "is" && q1.act.end && q2.act.who && q2.act.who[0] === q1.act.who[0]) { q2.act.who = q2.act.who.map(plain); }
       if (f.t === "fu") { return cards([{ q: q1 }, { q: q2 }], "so", words, en); }
       if (f.t === "pr") { q2.V.t = q1.V.t; } else if (q1.V.t === "pr") { q2.V.t = "pf"; }
-      return cards([{ q: q2 }, { q: q1 }], W[h].r === "nom" ? f.t === "pr" ? "when" : "so" : "same2", words, en);
+      /* "monitus tamen cucurrit": and yet */
+      return cards([{ q: q2 }, { q: q1, pre: W.map(function (y, i) { return y.lemma === "tamen" ? [[i], "", 0.1] : null; }).filter(Boolean) }], W[h].r === "nom" ? tied(f.t === "pr" ? "when" : "so") : "same2", words, en);
     }
     /* "pater mihi rēx est": in my eyes */
     if (lm === "sum" && d >= 0 && /^for whom/.test(W[d].tag || "")) {
@@ -481,7 +511,7 @@ A.pair = function (words, joins, en) {
           act.fem = o.fem;
           return true;
         }
-        if (z === 0 && o && o.kind === "thing" && !o.none && o.num > 1 === (p === 6)) {
+        if (z === 0 && o && o.kind === "thing" && !o.none && o.num > 1 === (p === 6) && !(q.pat && q.pat !== act && q.pat.art === o.art)) {
           act.kind = "thing";
           ["art", "flag", "num", "pl", "lem"].forEach(function (k) { act[k] = o[k]; });
           return true;
@@ -510,6 +540,39 @@ A.pair = function (words, joins, en) {
     return true;
   }
   /* "eum", "eī": the one whom the other half names */
+  /* how a participle hangs together with its sentence: the English says it */
+  function tied(s) { return /\b(although|though)\b/.test(e) ? "but" : /\b(since|because)\b/.test(e) ? "because" : /^if\b/.test(e) ? "so" : s; }
+  /* "Rēx poētam laudat: hic carmina scrībit": the latter is the poet; "puer illās nōn amat": the roses; "fīliam eius videō": the king's */
+  function refer(m, m0) {
+    var all = ["S", "O", "D", "A", "C", "T"].map(function (k) { return m0[k]; }).filter(function (o) { return o && o.i >= 0 && !o.none && !/^(ego|tu)/.test((o.who || [""])[0]) && !/^(hic|ille|is|īdem)$/.test(o.lem); });
+    all.sort(function (a, b) { return a.i - b.i; });
+    function kind(o) {
+      var w = low(W[o.i].w), l = o.lem;
+      return o.kind === "folk" ? isF(o.who[0]) ? "f" : "m" : /(ae|ās|ārum|am|ā)$/.test(w) || /a$/.test(l) ? "f" : /um$/.test(l) || /men$|us$/.test(l) && /(a|men|us)$/.test(w) ? "n" : /us$/.test(l) ? "m" : "";
+    }
+    function meantBy(o) {
+      var w = low(W[o.i].w), g = /^(illam|eam|hanc|illās|eās|hās|illae|eae|hae|illārum|eārum|hārum|eandem)$/.test(w) ? "f" : /^(ille|is|hic|īdem|illum|eum|hunc|illōs|eōs|hōs|illī|eī|hī|illōrum|eōrum)$/.test(w) && !(o.cs === "dat") ? "m" :
+          /^(illud|id|hoc)$/.test(w) ? "n" : /^(illa|ea|haec)$/.test(w) ? o.num > 1 ? "n" : "f" : "", c = all.filter(function (z) { return (z.num > 1) === (o.num > 1) && (!g || !kind(z) || kind(z) === g); });
+      return /\blatter\b/.test(e) && /^(hic|haec|hoc)/.test(W[o.i].lemma) ? c[c.length - 1] : c[0];
+    }
+    ["S", "O", "D", "about", "C", "A"].forEach(function (k) {
+      var o = m[k], c;
+      if (!o) { return; }
+      [o, o.own].forEach(function (z) {
+        if (!z || !(z.i >= 0) || !/^(hic|ille|is|īdem)$/.test(z.lem)) { return; }
+        c = meantBy(z);
+        if (!c) { return; }
+        ["kind", "who", "art", "flag", "num", "pl", "fem"].forEach(function (y) { z[y] = c[y]; });
+        z.known = true;
+      });
+    });
+    /* "aliī culpant": (him) */
+    if (/\((him|her|it|them)\)/.test(e) && !m.O && m0.O) { m.O = copy(m0.O); m.O.i = -1; m.O.all = []; m.O.own = null; }
+    /* "Ille scrībit, hic discit": two people, not one and the same */
+    if (m.S && m0.S && !m.S.known && m.S.kind === "folk" && m0.S.kind === "folk" && m.S.i >= 0 && m0.S.i >= 0 && m.S.who[0] === m0.S.who[0] && (/^(hic|ille|alius|alter)$/.test(m.S.lem) || (m.S.adj || []).some(function (d) { return /^(hic|ille|alius|alter)$/.test(d[1]); }))) {
+      m.S.who = m.S.who.map(function (z) { return { vir: "civis2", vir2: "civis3", civis: "vir2", puer: "puer3", puella: "puella3", nauta: "nauta2", femina: "femina2" }[z] || plain(z); });
+    }
+  }
   function tie(m, q, m0, q0) {
     [["O", "pat"], ["D", "rec"], ["about", "pat"], ["S", "act"], ["C", ""], ["A", "act"]].forEach(function (z) {
       var o = m[z[0]], w, f, c;
@@ -577,7 +640,7 @@ function cards(ps, link, words, en) {
     (p.pre || []).forEach(function (x) { x[0].forEach(function (i) { cue[i] = t0 + x[2]; }); });
     t0 += p.h.V + 1.7;
   });
-  S = { id: "s" + Y.hash(LA), rule: true, T: ps[1].t0 + ps[1].h.T, neg: false, model: ps[0].q, pair: ps, v: [{ la: LA, en: en, cue: cue, act: ps[1].t0 + ps[1].h.V }] };
+  S = { id: "s" + Y.hash(LA), rule: true, T: ps[1].t0 + ps[1].h.T, neg: false, model: ps[0].q, pair: ps, link: link, v: [{ la: LA, en: en, cue: cue, act: ps[1].t0 + ps[1].h.V }] };
   S.build = function (c) { build(c, ps, link, words); };
   S.frame = function (c, t, L, tt) { frame(c, ps, t, L, tt); };
   return S;
@@ -638,7 +701,7 @@ function build(c, ps, link, words) {
     b.c = cc;
     cc.row.forEach(function (r) { row.push({ text: r.text, cs: r.cs, dash: r.dash, t0: r.t0 + p.t0, inn: r, b: b }); });
     /* the verb at the head of the page, with its small words */
-    b.vb = new G.Verb(c.top, G.esc(Y.clean(p.q.V.text)) + (p.q.V.imp ? "!" : ""));
+    b.vb = new G.Verb(c.top, G.esc(Y.clean(p.q.V.text)) + (p.q.V.imp || p.q.V.let ? "!" : ""));
     b.ex = (p.pre || []).map(function (x) {
       return x[1] === "no" ? Y.noPlate(c.top, Y.clean(words[x[0][0]].w), p.t0 + x[2], -1) : Y.wordPlate(c.top, words, x, -1, p.t0 + x[2]);
     }).concat(p.q.m.more.map(function (x) { return Y.wordPlate(c.top, words, x, 1, p.t0 + p.h.V + 0.25); }));

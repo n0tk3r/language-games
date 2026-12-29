@@ -108,6 +108,8 @@ A.forms = function (lem, text) {
 };
 A.form = function (lem, text, more, tag) {
   var r, want = String(tag || ""), sub = /subjunctive/.test(want), q;
+  /* "bibimus": we drink, we drank */
+  if (/@now/.test(want)) { r = A.forms(lem, text).filter(function (x) { return !x.part && !x.sub && !x.imp && !x.inf && x.t === "pr"; })[0]; if (r) { return { t: "pr", p: r.p, pass: !!r.pass }; } }
   if (!sub && !(VERB[lem] && (VERB[lem].dep || VERB[lem].semi)) && !/imperative|infinitive/.test(want)) { r = plain(lem, text, more); if (r) { return r; } }
   r = A.forms(lem, text).filter(function (x) { return !x.part && !!x.sub === sub; });
   q = r.filter(function (x) { return !!x.imp === /imperative/.test(want) && !!x.inf === /infinitive/.test(want); });

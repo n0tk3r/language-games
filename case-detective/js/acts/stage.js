@@ -161,16 +161,17 @@ function be(s) {
     s.air.burst("glad2", s.V + 0.5, a.x, a.folk ? GY - 122 : a.top()[1]);
   }
 }
-/* "ubi sint": where? A pin with a question mark stands beside them */
+/* "ubi sint": where? A pin with a question mark stands beside them; "ibi": there, a pin with a dot */
 function where(s) {
   var m = s.play && s.play.m, a = s.A, x;
-  if (!m || !m.at || m.at.lem !== "ubi") { return; }
+  if (!m || !m.at || !/^[ui]bi$/.test(m.at.lem)) { return; }
   x = a.x + (a.wide || a.w) / 2 + 30;
   s.span = [a.x - (a.wide || a.w) / 2 - 6, x + 26, 0];
   s.air.pic("ring", '<ellipse rx="22" ry="6" fill="none" stroke="' + C.REDD + '" stroke-width="2.600" stroke-dasharray="5 5"/>', x, GY + 2, 1, w0(s, 0, 0.3), 0,
     s.c.marks);
   s.air.pic("pin", P("#c1272d", "M0,0C-4,-15 -21,-27 -21,-46A21,21 0 0 1 21,-46C21,-27 4,-15 0,0Z", 2.2) + '<circle cy="-46" r="14.500" fill="#fffaf0" stroke="' +
-    LINE + '" stroke-width="1.800"/>' + Sv("M-5.500,-50C-6,-57.500 6.500,-57.500 6,-50C5.500,-46 0,-46 0,-41.500M0,-36.500V-36.400", C.REDD, 3.6), x,
+    LINE + '" stroke-width="1.800"/>' + (m.at.lem === "ibi" ? '<circle cy="-46" r="6.500" fill="' + C.REDD + '"/>' :
+      Sv("M-5.500,-50C-6,-57.500 6.500,-57.500 6,-50C5.500,-46 0,-46 0,-41.500M0,-36.500V-36.400", C.REDD, 3.6)), x,
     GY + 1 - 24 * (1 - w0(s, 0, 0.35, E.back)) - 3 * Math.abs(Math.sin(s.L * 2.4)), 1.12, w0(s, 0, 0.15), 0, s.c.front);
 }
 /* how many signs somebody or something has already */
@@ -376,6 +377,10 @@ function build(c, q, tm) {
         s.at = new T.Item(g.back, { art: "urbsin", flag: "g", num: 1, adj: m.at.adj }, 1.75);
         s.wall = new T.Item(g.front, { art: "urbsfront", flag: "g", num: 1, adj: m.at.adj }, 1.75);
       }
+    } else if (q.inner && !(q.key === "sail") && /^(ager|via)$/.test(m.at.lem)) {
+      /* on a page and in a panel there is no ground: the field or the road lies under their feet */
+      s.at = new T.Item(g.back, { art: m.at.lem, flag: "g", num: 1, adj: m.at.adj }, 1.7);
+      s.at.ground = true;
     } else {
       s.at = {};
     }
@@ -388,8 +393,10 @@ function build(c, q, tm) {
       s.to = site(m.to, 118);
     } else {
       var pt = PLACE[m.to.lem] || ["", ""];
-      s.to = new T.Item(g.back, { art: spot(m.to, pt), flag: "g", num: 1, adj: m.to.adj }, 1.35);
-      s.to.x = 128;
+      /* "in urbēs": two cities */
+      var towns = m.to.lem === "urbs" && m.to.i >= 0 && /^urbēs/i.test(q.words[m.to.i].w) && spot(m.to, pt) === "urbs" ? 2 : 1;
+      s.to = new T.Item(g.back, { art: spot(m.to, pt), flag: "g", num: towns, adj: m.to.adj }, towns > 1 ? 0.86 : 1.35);
+      s.to.x = towns > 1 ? 116 : 128;
     }
   }
   if (m.from) {
@@ -443,10 +450,17 @@ function build(c, q, tm) {
   if (q.key === "be") { A0.x = m.K ? -112 : m.P ? -92 : (s.at && s.at.a ? 44 : 0); }
   if (s.at && s.at.a) {
     s.at.x = (B0 || D0) ? 0 : -72;
+    /* "pars nautārum in Italiā manet": the others stand at the left, so the map stands at the right */
+    if (q.key === "stay" && a.own && !B0 && !D0) { s.at.x = 142; }
     if (/^(see|find)$/.test(q.key) && m.at.lem === "mōns" && B0 && !B0.folk) { s.at.x = B0.x = 104; B0.lift = B0.fl === "a" ? 34 : 44; }
     if (/^(teach|hear|read|write|say)$/.test(q.key) && (B0 || D0)) { s.at.far = 26; s.at.z *= 0.72; }
   }
   if (s.wall) { A0.x = s.at.x = 0; }
+  if (s.at && s.at.ground) {
+    if (!B0 && !D0 && q.key !== "be") { A0.x = 0; }
+    s.at.x = B0 || D0 ? 0 : A0.x;
+    s.at.far = -7;
+  }
   if (/^(lead|drag)$/.test(q.key) && s.to && s.to.folk) { A0.x -= 34; if (B0) { B0.x -= 34; } s.to.x = 168; }
   if (A0.folk) { A0.f = B0 ? (B0.x >= A0.x ? 1 : -1) : 1; }
   if (B0 && B0.folk) { B0.f = B0.x >= A0.x ? -1 : 1; }
@@ -462,7 +476,7 @@ function build(c, q, tm) {
   if (tm.neg && q.key !== "be" && !d.cloud && !d.nest) {
     A0.x = Math.min(A0.x, B0 || r ? -104 - (A0.folk ? A0.wide / 2 : 0) : A0.x);
     A0.x = Math.max(A0.x, -198 + (A0.wide || A0.w) / 2);
-    [B0, D0].forEach(function (e) { if (e && e.x > 40) { e.x = Math.min(206 - (e.wide || e.w) / 2, 104 + (e.folk ? e.wide / 2 : 20)); } });
+    [B0, D0].forEach(function (e) { if (e && (e.x > 40 || q.key === "have" && e === B0)) { e.x = Math.min(206 - (e.wide || e.w) / 2, 104 + (e.folk ? e.wide / 2 : 20)); } });
   }
   s.cloud = !!(d.cloud && B0 && !V.pass);
   if (s.cloud) {
@@ -814,7 +828,11 @@ function plates(c, q, tm) {
   put(m.C, "C", s.C);
   if (q.tool) { put(q.tool, "T", s.T); }
   if (m.ship) { put(m.ship, "T", s.ship); }
-  if (m.N) { put(m.N, "N", { x: s.nx }); }
+  if (m.N) {
+    put(m.N, "N", { x: s.nx });
+    /* "metū maris caret": whose fear it is stands beside it */
+    if (m.N.own && m.N.own.all) { row.push({ text: phraseText(q, m.N.own), cs: m.N.own.pc || "gen", e: { x: s.nx + 58 }, t0: tm.AT.N + 0.4, name: "N+" }); }
+  }
   if (q.key === "be" && m.P) { put(m.P, "P", { x: m.K ? 0 : s.rx }, m.P.pc || (m.P.cs === "acc" ? "acc" : "nom")); }
   put(m.K, "K", s.K);
   put(m.at, "at", s.at && s.at.a ? s.at : { x: 0, at: 1 });
@@ -902,6 +920,8 @@ function ending(V) {
   m = /(istis|imus|istī|ērunt|minī|mus|tis|nt|ntur|tur|mur|s|t|m|ō|ī|or|r)$/.exec(f);
   if (V.t === "pf") { m = /(istis|imus|istī|ērunt|it|ī)$/.exec(f) || m; } else if (m && m[1] === "imus") { m = [0, "mus"]; }
   if (V.pass) { m = /(ntur|tur|mur|minī|ris|or|r)$/.exec(f) || m; }
+  /* ("mittis" is said to one: mitt-is) */
+  if (V.p === 2 && m && m[1] === "tis") { return "s"; }
   return m ? m[1] : f;
 }
 

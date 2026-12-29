@@ -482,7 +482,7 @@ function hints(W, J, en) {
     if (x.lemma === "quis" && i && /^(sī|nisi|nē|num)$/.test(low(W[i - 1].w)) && low(x.w) === "quid" && /\banything\b/i.test(en || "")) { set(i, "lemma", "what thing"); }
     if (x.lemma === "quis" && x.r === "dat" && v.length === 1 && W[v[0]].lemma === "sum") { set(i, "lemma", "aliquis"); }
     /* "dolor est": there is pain, beside another verb */
-    if (v.length > 1 && x.r === "verb" && x.lemma === "sum" && !x.deed && /\bthere (is|are|was|were|will|would|has|have|had)\b/i.test(en || "") && !L.some(function (l) { return l[2] === "cl" && W[l[0]].r !== "verb"; }) && !L.some(function (l) { return l[0] === i && l[2] !== "cl" && (/^(pred|dat|loc|abl|gen)$/.test(W[l[1]].r || "") || l[1] !== i && W[l[1]].r === "nom" && Lex.ADJ[W[l[1]].lemma] !== undefined); }) &&
+    if (v.length > 1 && x.r === "verb" && x.lemma === "sum" && !x.deed && (/\bthere (is|are|was|were|will|would|has|have|had)\b/i.test(en || "") || /\bit (is|was|will be) night\b/i.test(String(en || "").replace(/<[^>]*>/g, "")) || W.some(function (y) { return y.lemma === "quandō"; })) && !L.some(function (l) { return l[2] === "cl" && W[l[0]].r !== "verb"; }) && !L.some(function (l) { return l[0] === i && l[2] !== "cl" && (/^(pred|dat|loc|abl|gen)$/.test(W[l[1]].r || "") || l[1] !== i && W[l[1]].r === "nom" && Lex.ADJ[W[l[1]].lemma] !== undefined); }) &&
         L.filter(function (l) { return l[0] === i && W[l[1]].r === "nom"; }).length === 1) { set(i, "deed", "exist"); }
     /* "sator urbis nōbīs pater est" */
     if (x.lemma === "pater" && x.r === "nom" && v.length === 1 && W[v[0]].lemma === "sum" && L.some(function (l) { return l[0] === v[0] && l[1] < i && W[l[1]].r === "nom" && Lex.WHO[W[l[1]].lemma] && L.some(function (k) { return k[0] === l[1] && k[2] === "of"; }); })) { set(i, "r", "pred"); }
@@ -499,7 +499,8 @@ function hints(W, J, en) {
     if (x.r === "dat" && /^for whom/.test(x.tag || "") && v.length > 1) { set(i, "aside", "care"); }
     /* "Rōmam lūdōs vīsum eō": the city on a plate, beside the cloud with what one goes for */
     if (/^to where/.test(x.tag || "") && x.lemma === "Rōma" && W.some(function (y) { return /supine/.test(y.tag || ""); })) { set(i, "aside", "@roma"); }
-    if (x.lemma === "lūdus" && /\bgames\b/i.test(en || "")) { set(i, "fig", { kind: "thing", art: "ludi_publici", flag: "g", num: 1 }); }
+    /* (the games of the girls are played with dice and a ball) */
+    if (x.lemma === "lūdus" && /\bgames\b/i.test(en || "")) { set(i, "fig", L.some(function (l) { return l[0] === i && l[2] === "of"; }) ? { kind: "thing", art: "lusus", flag: "a", num: 1 } : { kind: "thing", art: "ludi_publici", flag: "g", num: 1 }); }
     /* "clārā vōce" with a verb of speaking */
     if (x.lemma === "vōx" && x.r === "abl" && v.length === 1 && /^(loquor|dīcō|for|clāmō|canō)$/.test(W[v[0]].lemma) && !L.some(function (l) { return l[0] === i && !W[l[1]].r; })) { set(i, "aside", "@vox"); }
   });

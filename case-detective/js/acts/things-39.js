@@ -17,7 +17,7 @@ X.pars = X.pars || [Pic.idea(Pic.Ci(0, 0, 16, "#e9dcc0", 1.8) + P("#e2a93c", "M0
 X.animus = X.animus || [Pic.idea(P("#f5cda8", "M-9,17V9C-17,4 -17,-15 -1,-16C11,-17 14,-7 13,-3L17,4L12,6V11C12,13 8,13 5,12V17Z", 1.9) +
   '<path d="M0,8C-12,0 -10,-8.500 -4.700,-8.500C-2,-8.500 -.6,-6.500 0,-5C.6,-6.500 2,-8.500 4.700,-8.500C10,-8.500 12,0 0,8Z" transform="translate(-1 -3) scale(.850)" fill="#e2584f" stroke="' + LINE + '" stroke-width="1.700"/>'), 60, 30, 30];
 /* a marked place, new things, the end of the road, a way of doing something */
-X.locus = X.locus || [P("#a9bf83", "M-40,0C-36,-12 36,-12 40,0Z", 2) + '<ellipse cx="0" cy="-5" rx="22" ry="4.500" fill="none" stroke="#c1272d" stroke-width="3"/>' + S("M0,-5V-46", WD, 4.6) + S("M0,-5V-46", WOOD, 2.4) + P("#c1272d", "M1,-46L25,-38L1,-29Z", 1.8), 82, 48, 3];
+X.spot = [P("#a9bf83", "M-40,0C-36,-12 36,-12 40,0Z", 2) + '<ellipse cx="0" cy="-5" rx="22" ry="4.500" fill="none" stroke="#c1272d" stroke-width="3"/>' + S("M0,-5V-46", WD, 4.6) + S("M0,-5V-46", WOOD, 2.4) + P("#c1272d", "M1,-46L25,-38L1,-29Z", 1.8), 82, 48, 3];
 X.nova = X.nova || [X.res[0] + '<g transform="translate(20 -20) scale(1.050)">' + Pic.SIGN.novus + "</g>", X.res[1] + 8, X.res[2] + 4, X.res[3]];
 X.finis = X.finis || [Pic.idea(S("M-17,13C-10,4 -4,6 4,-1", "#8a6a44", 8) + S("M-17,13C-10,4 -4,6 4,-1", "#ecd9b0", 5) + S("M3,-13L15,5", LINE, 7) + S("M3,-13L15,5", "#c1272d", 4)), 60, 30, 30];
 X.end_of_doing = [Pic.idea(S("M-17,13C-10,4 -4,6 4,-1", "#8a6a44", 8) + S("M-17,13C-10,4 -4,6 4,-1", "#ecd9b0", 5) + S("M3,-13L15,5", LINE, 7) + S("M3,-13L15,5", "#c1272d", 4)), 60, 30, 30];

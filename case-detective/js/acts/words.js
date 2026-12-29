@@ -189,7 +189,7 @@ function plural(q, w, c, vp) {
   if (q.pl != null) { return q.pl; }
   if (/ 1\b/.test(th) || q.r === "loc" || TOWN.test(q.lemma)) { return false; }
   if (/^(litterae|dīvitiae|cōpiae|maiōrēs|hostēs|vīrēs|coniūrātī|līberī)$/.test(q.lemma)) { return q.lemma !== "litterae"; }
-  if (e === "vīs") { return false; }
+  if (e === "vīs" || e === "dea") { return false; }
   if (c === "gen") { return /um$/.test(e); }
   if (c === "dat" || c === "abl") { return /(īs|bus|vōbīs|nōbīs)$/.test(e); }
   if (n) { return /a$/.test(e); }
@@ -236,6 +236,7 @@ A.read = function (words, joins, en, half) {
   V.p = f.p;
   V.pass = !!f.pass;
   V.imp = !!f.imp;
+  if (W[vi].let) { V.let = true; }
   V.deed = W[vi].deed ? W[vi].deed : half && half.main ? "nest" : V.lem === "tollō" && /\b(away|remov)/i.test(en || "") ? "take" :
     V.lem === "referō" && /report/i.test(en || "") ? "tell" : VERB[V.lem].deed;
   if (V.deed === "nest" && !(half && half.main)) { return no("only a helper"); }
@@ -429,15 +430,19 @@ A.read = function (words, joins, en, half) {
   }
   if (m.at && m.at.prep === "sub" && !(m.at.lem === "mōns" && V.lem === "sum")) { return no("under"); }
   if (m.about) { if (m.O || !/^(think|say|tell|write|read|warn|complain)$/.test(V.deed)) { return no("about"); } }
+  /* "ubi liber sit", "cum amīcī hīc sint", "cum nox est": it is there; nobody "is a book" */
+  function there() {
+    return V.lem === "sum" && V.p % 3 === 0 && (W[vi].deed === "exist" || ADJ[m.S.lem] === undefined && W.some(function (w, i) { return lem(i) === "ubi" || /^(hīc|ibi)$/.test(lem(i)) && !(half && half.skip && half.skip[i]); }));
+  }
   /* "Sī fortēs erant": only the ending says who it was */
-  if (/^(sum|fīō)$/.test(V.lem) && m.S && !m.P && !m.at && !m.two && !(half && half.main) && (half || V.p === 1 || V.p === 2 || V.p === 4 || V.p === 5) && !/\bthere (is|are|was|were|will|has|had)/i.test(en || "") &&
+  if (/^(sum|fīō)$/.test(V.lem) && m.S && !m.P && !m.at && !m.two && !(half && half.main) && !there() && (half || V.p === 1 || V.p === 2 || V.p === 4 || V.p === 5) && !/\bthere (is|are|was|were|will|has|had)/i.test(en || "") &&
       !(V.lem === "fīō" && V.p % 3 === 0 && ADJ[m.S.lem] === undefined) && !PRO[m.S.lem] && !/^(is|hic|ille|iste|ipse|īdem|quī|quis|nēmō|nihil)$/.test(m.S.lem)) {
     m.P = m.S;
     m.S = null;
     m.P.r = "pred";
     if (ADJ[m.P.lem] !== undefined && !(WHO[m.P.lem] && !/^\+/.test(ADJ[m.P.lem]))) { m.P.isAdj = true; }
   }
-  if (V.lem === "sum" && !m.P && !m.at && W.some(function (w, i) { return /^i?ubi$|^ibi$/.test(lem(i)); })) { m.at = { i: -1, lem: "ubi", r: "where", cs: "abl", adj: [], all: [], prep: "" }; }
+  if (V.lem === "sum" && !m.P && !m.at && W.some(function (w, i) { return /^i?ubi$|^ibi$/.test(lem(i)) || half && lem(i) === "hīc" && !(half.skip && half.skip[i]); })) { m.at = { i: -1, lem: W.some(function (w, i) { return lem(i) === "ibi" || half && lem(i) === "hīc"; }) ? "ibi" : "ubi", r: "where", cs: "abl", adj: [], all: [], prep: "" }; }
   if (V.lem === "sum" && m.D && (m.P || {}).isAdj !== false && W[m.D.i].r === "dat") {
     /* "liber mihi ūtilis est": for whom he is so; "mihi sapiēns est", in my eyes, is another picture (pair.js) */
     if (/^for whom/.test(W[m.D.i].tag || "")) { return no("for whom"); }
@@ -515,6 +520,19 @@ A.read = function (words, joins, en, half) {
       o.kind = "thing";
       o.art = "quid";
       o.flag = "a";
+    } else if (l === "pars" && o.own && !PRO[o.own.lem] && (cast(o.own, "own"), o.own.kind === "folk") && (o.own.num > 1 || /^(populus|turba|multitūdō)$/.test(o.own.lem))) {
+      /* "pars cīvium", "pars populī": two of them stand in front of the others */
+      o.own.cs = CASE[W[o.own.i].r] || o.own.cs;
+      f = o.own;
+      o.kind = "folk";
+      o.fem = f.fem;
+      o.part = true;
+      o.pl = false;
+      num = 2;
+      o.who = f.who.slice();
+      while (f.who.length < 5) { f.who = f.who.concat(f.who); }
+      f.who = f.who.slice(num).concat(f.who.slice(0, num));
+      f.num = 3;
     } else if (/^(ūnus|duo|trēs)$/.test(l) && o.own && !PRO[o.own.lem]) {
       /* "trēs ex puerīs": the others stand behind them */
       cast(o.own, "own");
