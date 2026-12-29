@@ -4,7 +4,7 @@
 "use strict";
 if (!root.Acts || !root.Acts.Cast) { return; }
 var K = root.Acts.Cast, el = K.el, grp = K.grp, n = K.n, H = 250, GY = 192;
-var CC = { nom: "#2563c9", gen: "#a85300", dat: "#12795a", acc: "#7b3fc4", abl: "#0b7488", voc: "#b0399a", conj: "#6b4a2c" }, INK = "#2b1d14";
+var CC = { nom: "#2563c9", gen: "#a85300", dat: "#12795a", acc: "#7b3fc4", abl: "#0b7488", voc: "#b0399a", loc: "#6e1414", conj: "#6b4a2c" }, INK = "#2b1d14";
 var SERIF = '"Alegreya Variable",Alegreya,Georgia,serif';
 var E = {
   lin: function (x) { return x; },

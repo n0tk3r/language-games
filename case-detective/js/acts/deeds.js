@@ -1112,7 +1112,7 @@ FX.live = { f: function (s) {
 /* coming and going. Whoever comes with them walks beside them */
 FX.come = { set: "via", pos: [0, 100], walk: true, f: function (s) {
   /* (inside a bubble towards the one who speaks) */
-  var a = s.A, back = s.inner && !s.from && !s.to && a.folk, x0 = back ? 262 : s.from ? s.from.x + 20 : -262, x1 = s.to ? s.to.x - (s.to.folk ? 66 : 62) : a.x,
+  var a = s.A, back = s.inner === true && !s.from && !s.to && a.folk, x0 = back ? 262 : s.from ? s.from.x + 20 : -262, x1 = s.to ? s.to.x - (s.to.folk ? 66 : 62) : a.x,
     g = u(s.t, s.go, s.V + 0.9, E.sine), x = mix(x0, x1, g);
   if (!a.folk) { a.stand(s, a.x, 1); a.at(x, a.now[1], 1); return; }
   if (back) { a.p.f = a.f = -1; }
@@ -1124,7 +1124,7 @@ FX.come = { set: "via", pos: [0, 100], walk: true, f: function (s) {
   if (s.to && s.to.folk && g > 0.6) { s.to.p.F = [21, -74 + 4 * Math.sin(s.L * 8)]; s.to.p.eyes = "happy"; }
 } };
 FX.leave = { set: "via", pos: [-60, -150], walk: true, f: function (s) {
-  var a = s.A, x0 = a.x, g = w(s, 0.1, 1.7), x = mix(x0, s.to ? s.to.x - 58 : 150, g);
+  var a = s.A, x0 = a.x, g = w(s, 0.1, 1.7), x = mix(x0 - (s.nest ? 24 : 0), s.nest ? x0 + 8 : s.to ? s.to.x - 58 : 150, g);
   other(s);
   if (!a.folk) { a.stand(s, a.x, 1); a.at(x, a.now[1], 1 - 0.3 * g); return; }
   a.p.x = x;
@@ -1152,7 +1152,7 @@ FX.leave2 = { pos: [30, -112], f: function (s) {
     20 * ((s.L * 0.8) % 1), 1, b && b.folk && s.q > 0.8 ? 1 - (s.L * 0.8) % 1 : 0);
 } };
 FX.run = { set: "via", walk: true, f: function (s) {
-  var a = s.A, v = u(s.t, s.go, s.go + 0.2), x = mix(-150, s.to ? s.to.x - 70 : 60, u(s.t, s.go, s.V + 1.5, E.sine)), on = 1;
+  var a = s.A, v = u(s.t, s.go, s.go + 0.2), x = mix(s.nest ? -262 : -150, s.nest ? a.x : s.to ? s.to.x - 70 : 60, u(s.t, s.go, s.V + 1.5, E.sine)), on = 1;
   if (!a.folk) { a.stand(s, x, 1); a.at(x, a.now[1] - 4 * Math.abs(Math.sin(s.L * 9)), 1); s.air.dust(1, x - a.w / 2, GY + 4, -1);
     s.air.pic("speed", Sv("M0,0H-30M-6,-18H-40M-2,-36H-28", "#fffaf0", 3), x - a.w / 2 - 6, GY - 24, 1, 0.9 * v); return; }
   a.p.x = x;
@@ -1162,7 +1162,7 @@ FX.run = { set: "via", walk: true, f: function (s) {
   s.air.pic("speed", Sv("M0,0H-30M-6,-18H-40M-2,-36H-28", "#fffaf0", 3), x - 40, GY - 28, 1, 0.8 * v);
 } };
 FX.flee = { set: "via", pos: [-28, -142], f: function (s) {
-  var a = s.A, b = s.B || s.from, v = w(s, -0.1, 0.15), x = mix(a.x, 118, w(s, -0.1, 1.5));
+  var a = s.A, b = s.B || s.from, v = w(s, -0.1, 0.15), x = mix(s.nest ? -262 : a.x, s.nest ? a.x : 118, w(s, -0.1, 1.5));
   if (b && !b.folk && !b.set) {
     b.stand(s, b.x, s.in(b));
     b.at(b.now[0] + 14 * w(s, 0, 0.4), b.now[1], b.now[2] * (1 + 0.06 * Math.sin(s.L * 7)));
@@ -1647,5 +1647,6 @@ FX.open = { f: function (s) {
   s.air.burst("glad", s.V + 0.9, a.now[0], a.top()[1]);
 } };
 A.FX = FX;
-A.Bits = { Folk: Folk, Item: Item, make: make, inHands: inHands, Air: Air, face: face, hop: hop, mix2: mix2, clamp: clamp, happy: happy, w: w, GY: GY, PY: PY };
+A.Bits = { Folk: Folk, Item: Item, make: make, inHands: inHands, Air: Air, face: face, hop: hop, mix2: mix2, clamp: clamp, happy: happy, w: w, GY: GY, PY: PY,
+  force: force, other: other, glad: glad, dance: dance, dread: dread, pic: pic, POINT: POINT, UP: UP, HEART: HEART, SHOUT: SHOUT };
 })(window);

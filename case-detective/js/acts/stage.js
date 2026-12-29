@@ -34,7 +34,9 @@ A.stage = function (words, joins, en) {
   var m = A.read(words, joins, en), sc;
   if (!m) {
     /* two clauses: the second one is a play inside the first (nest.js) */
-    return A.nest && joins && (joins.l || []).some(function (l) { return l[2] === "cl"; }) ? A.nest(words, joins, en) : null;
+    sc = A.nest && joins && (joins.l || []).some(function (l) { return l[2] === "cl"; }) ? A.nest(words, joins, en) : null;
+    /* and what neither of them can show has two panels side by side (pair.js) */
+    return sc || (A.pair && joins && joins.l ? A.pair(words, joins, en) : null);
   }
   sc = model(m, words, en);
   return sc ? scene(sc, en) : null;
@@ -43,6 +45,7 @@ A.stage = function (words, joins, en) {
 function model(m, words, en) {
   var V = m.verb, d, key, sc;
   key = V.deed;
+  if (key === "become") { key = m.P ? "be" : "happen"; }
   if (!/^(be|lack|nest)$/.test(key) && !FX[key]) { A.why = "deed " + key; return null; }
   if (key === "wage" && !(m.O && m.O.art === "bellum") && !(V.pass && m.S && m.S.art === "bellum")) {
     if (V.pass || !m.O || m.O.kind !== "thing" || m.O.flag !== "h") { A.why = "wage"; return null; }
@@ -92,7 +95,8 @@ function be(s) {
   if (!a.folk) { a.stand(s, a.x, s.in(a)); }
   if (!r) { if (a.folk) { a.p.F = T.mix2([15.5, -23], [22, -76 + 4 * Math.sin(s.L * 8)], w0(s, 0, 0.3)); a.p.mouth = "open"; } return; }
   s.air.pic("eq", '<circle r="17" fill="#f3c659" stroke="' + LINE + '" stroke-width="2.200"/>' +
-    (s.neg ? Sv("M-7.500,-4.500H7.500M-7.500,4.500H7.500M5,-11L-5,11", s.neg ? "#b3202a" : LINE, 3.6) :
+    /* "rēx fit": he turns into one */
+    (s.turn ? Sv("M-9,0H7M0,-7.500L8.500,0L0,7.500", LINE, 3.8) : s.neg ? Sv("M-7.500,-4.500H7.500M-7.500,4.500H7.500M5,-11L-5,11", s.neg ? "#b3202a" : LINE, 3.6) :
     Sv("M-7.500,-4.500H7.500M-7.500,4.500H7.500", LINE, 3.8)), s.eqx, GY - 66, v * (1 + 0.05 * Math.sin(s.L * 3)), 1);
   if (r.sign) {
     /* a quality */
@@ -158,7 +162,7 @@ function w0(s, a, b, e) { return u(s.q, a, b, e); }
    stands one step higher; what is like has the same sign on both sides */
 function than(s) {
   var a = s.A, k = s.K, r = s.R, v = w0(s, 0, 0.35, E.back), g = w0(s, 0.45, 1.05, E.back), z, x = 0, y = GY - 74, same = /^(similis|dissimilis)$/.test(s.like),
-    dear = s.like === "cārus", up = same || dear || r.size ? 0 : 1;
+    dear = s.like === "cārus", tow = !same && !dear && k.o.r === "dat", up = same || dear || r.size ? 0 : 1;
   function put(e, lift, sz) {
     if (e.folk) {
       if (lift) { e.p.y = GY - lift; }
@@ -167,6 +171,20 @@ function than(s) {
     }
     e.stand(s, e.x, s.in(e));
     e.at(e.now[0], e.now[1] - lift, e.now[2] * sz);
+  }
+  if (tow) {
+    /* "useful to all", "angry at her sons": it goes from the one to the other */
+    put(a, 0, 1);
+    put(k, 0, 1);
+    x = r.face === "bad";
+    s.air.pic("qual", '<g transform="scale(1.900)">' + badge(r.sign, r.deg) + "</g>", mix(a.x, 0, w0(s, 0, 0.5)), y - 30 * Math.sin(Math.PI * w0(s, 0, 0.5)), s.pop(s.V - 0.1), 1);
+    z = w0(s, 0.5, 1.1);
+    s.air.pic("la", Sv("M-28,0H" + n(-Math.max(29, a.x < -60 ? -a.x - (a.wide || a.w) / 2 - 8 : 29)) + "M28,0H" + n(28 + Math.max(1, (k.x - (k.wide || k.w) / 2 - 38) * z)), x ? C.REDD : LINE, 3.4) +
+      P(x ? C.REDD : LINE, "M" + n(28 + Math.max(1, (k.x - (k.wide || k.w) / 2 - 38) * z)) + ",-6l9,6l-9,6Z", 1), 0, y, 1, z > 0.02 ? 1 : 0);
+    if (a.folk) { faceOf(a.p, r.face, w0(s, 0, 0.3)); if (!x) { a.p.mouth = "open"; a.p.F = T.mix2([15.5, -23], [24, -56], w0(s, 0, 0.3)); } }
+    if (k.folk && z > 0.9) { k.p.mouth = x ? "o" : "open"; if (x) { k.p.brow = -14; k.p.eyes = "wide"; } else { k.p.eyes = "happy"; k.p.F = [22, -76 + 4 * Math.sin(s.L * 8)]; } }
+    if (!x) { s.air.burst("glad", s.V + 1.1, k.x, k.folk ? GY - 122 : k.top()[1]); }
+    return;
   }
   z = r.size === "big" || r.size === "huge" ? 1 : r.size === "small" || r.size === "short" ? -1 : r.size === "long" || r.size === "tall" ? 1 : 0;
   s.air.pic("qual", '<g transform="scale(1.900)">' + badge(r.sign, r.deg === 2 ? 2 : 0) + "</g>", x, y + 2 * Math.sin(s.L * 1.8),
@@ -215,6 +233,7 @@ function times(q) {
     if (!o || !o.all || !o.all.length || AT[name] != null) { return; }
     AT[name] = t;
     o.all.forEach(function (i) { cue[i] = t; });
+    if (o.also) { o.also.all.forEach(function (i) { cue[i] = Math.max(0.15, t - 0.2); }); }
     t += step;
     if (o.of) { o.of.all.forEach(function (i) { cue[i] = t - 0.2; }); }
     if (o.own) { AT[name + "+"] = t - 0.2; o.own.all.forEach(function (i) { cue[i] = t - 0.2; }); t += step - 0.2; }
@@ -319,6 +338,8 @@ function build(c, q, tm) {
   /* a thing jumps in when its word comes */
   s.in = function (e) { return e.t0 == null ? 1 : e.t0 < 0.35 ? 1 : G.pop(s.t, e.t0); };
   s.more = V.lem === "mālō";
+  s.low = m.at && /^(humus|terra)$/.test(m.at.lem);
+  s.turn = V.lem === "fīō";
   s.fear = m.more.some(function (x) { return x[1] === "@metus"; });
   s.to = null;
   s.from = null;
@@ -376,7 +397,7 @@ function build(c, q, tm) {
   if (B0) { B0.t0 = tm.AT.B; }
   if (D0) { D0.t0 = tm.AT.D; }
   /* where they stand */
-  var pos = d.pos || (b || r ? [-112, 110] : [0, 0]);
+  var pos = d.pos || (b || r ? (q.tight ? [-88, 86] : [-112, 110]) : [0, 0]);
   A0.x = pos[0];
   if (B0) { B0.x = pos[1]; }
   if (r) { A0.x = Math.min(A0.x, -100); D0.x = B0 && B0.folk ? 128 : 108; if (B0 && !/^(give|send|write|have)$/.test(q.key)) { B0.x = 10; } }
@@ -746,7 +767,10 @@ function plates(c, q, tm) {
   function put(o, name, e, cs, t0) {
     if (!o || !o.all || !o.all.length) { return; }
     row.push({ text: phraseText(q, o), cs: cs || o.cs, e: e, t0: t0 == null ? tm.AT[name] : t0, name: name });
-    if (o.of) { row.push({ text: phraseText(q, o.of), cs: "gen", e: e, t0: row[row.length - 1].t0 + 0.4, name: name + "+" }); }
+    if (o.of) { row.push({ text: phraseText(q, o.of), cs: o.of.pc || "gen", e: e, t0: row[row.length - 1].t0 + 0.4, name: name + "+" }); }
+    /* "Nēmō est quem timeam": two words for one and the same */
+    /* (in the order of the sentence: "Nēmō" before "quī") */
+    if (o.also) { row.splice(o.also.all[0] < o.all[0] ? row.length - 1 : row.length, 0, { text: phraseText(q, o.also), cs: o.also.cs, e: e, t0: Math.max(0, row[row.length - 1].t0 - 0.2), name: name + "+" }); }
   }
   if (V.pass) {
     put(q.pat, "B", s.B);
@@ -760,12 +784,14 @@ function plates(c, q, tm) {
   if (q.tool) { put(q.tool, "T", s.T); }
   if (m.ship) { put(m.ship, "T", s.ship); }
   if (m.N) { put(m.N, "N", { x: s.nx }); }
-  if (q.key === "be" && m.P) { put(m.P, "P", { x: m.K ? 0 : s.rx }, m.P.cs === "acc" ? "acc" : "nom"); }
+  if (q.key === "be" && m.P) { put(m.P, "P", { x: m.K ? 0 : s.rx }, m.P.pc || (m.P.cs === "acc" ? "acc" : "nom")); }
   put(m.K, "K", s.K);
   put(m.at, "at", s.at && s.at.a ? s.at : { x: 0, at: 1 });
   put(m.to, "to", s.to);
   put(m.from, "from", s.from);
   s.own.forEach(function (o) { if (o.o) { put(o.o, o.k + "+", o.w); } });
+  /* (gerund.js: what somebody aims at) */
+  if (q.put) { q.put(put, s); }
   /* somebody whom only the ending names */
   var en = q.act.end ? q.act : V.pass && q.pat && q.pat.end ? q.pat : null, end;
   if (en) {
@@ -793,36 +819,53 @@ function plates(c, q, tm) {
   row.forEach(function (r) { tot += r.g.w + 6; });
   if (tot > W) { c.tags.textContent = ""; px = Math.max(12.5, px * W / tot); lay(px); }
   var vt = V.text.split(" ").length > 1 ? V.text : clean(V.text);
-  c.vb = new G.Verb(c.top, G.esc(clean(vt)) + (V.imp ? "!" : ""));
+  c.vb = new G.Verb(c.top, G.esc(clean(vt)) + (V.imp || V.let ? "!" : ""));
   c.big = big;
   c.extra = [];
-  if (tm.neg) {
-    var no = grp(c.top), nw = G.tw(clean(q.words[m.no].w), 21, "italic 800 PXpx \"Alegreya Variable\",Alegreya,Georgia,serif") + 22;
-    no.innerHTML = '<rect x="' + n(-nw / 2) + '" y="-15" width="' + n(nw) + '" height="30" rx="8" fill="#c1272d" stroke="' + LINE +
-      '" stroke-width="2"/><text y="6.500" text-anchor="middle" font-size="21" font-weight="800" font-style="italic" fill="#fff" font-family="\'Alegreya Variable\',Alegreya,Georgia,serif">' +
-      G.esc(clean(q.words[m.no].w)) + "</text>";
-    c.extra.push({ g: no, w: nw, side: -1, t0: tm.V - 0.35 });
+  if (vt === "") { c.vb.none = true; }
+  if (tm.neg) { c.extra.push(noPlate(c.top, clean(q.words[m.no].w), tm.V - 0.35)); }
+  m.more.forEach(function (x) { c.extra.push(wordPlate(c.top, q.words, x, 1, tm.V + 0.25)); });
+  if (c.sub) {
+    c.sub.q.m.more.forEach(function (x) { c.extra.push(wordPlate(c.top, q.words, x, 2, c.sub.t0 + c.sub.V + 0.25)); });
+    /* "ut", "nē", "cūr": before the verb of the second play */
+    (c.sub.pre || []).forEach(function (x) { c.extra.push(x[1] === "no" ? noPlate(c.top, clean(q.words[x[0][0]].w), c.sub.t0 + x[2], -2) : wordPlate(c.top, q.words, x, -2, c.sub.t0 + x[2])); });
   }
-  m.more.concat(c.sub ? c.sub.q.m.more.map(function (x) { return x.concat(1); }) : []).forEach(function (x) {
-    var g = grp(c.top), tx = x[0].map(function (i) { return clean(q.words[i].w); }).join(" "),
-      sg = x[1].charAt(0) === "@" ?
-        '<g transform="scale(.360)">' + X[x[1].slice(1)][0] + "</g>" : x[1].charAt(0) === "=" ? how(x[1].slice(1).split(":")) :
-        (SIGN[x[1].replace("^", "")] || "") +
-          (/\^/.test(x[1]) ? '<path d="M8,-2L12,-7L16,-2M12,-7V5" fill="none" stroke="#ff9d8f" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>' :
-          ""),
-      w = G.tw(tx, 16, "700 PXpx \"Alegreya Variable\",Alegreya,Georgia,serif") + 18 + (sg ? 22 : 0) + (/\^/.test(x[1]) ? 9 : 0);
-    g.innerHTML = '<rect x="' + n(-w / 2) + '" y="-12.500" width="' + n(w) + '" height="25" rx="8" fill="#6b4a2c" stroke="#fffaf0" stroke-width="1.800"/>' +
-      (sg ? '<g transform="translate(' + n(-w / 2 + 17) + ' 0)">' + sg + "</g>" : "") + '<text x="' + (sg ? /\^/.test(x[1]) ? 15.5 : 11 : 0) +
-      '" y="5" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="\'Alegreya Variable\',Alegreya,Georgia,serif">' + G.esc(tx) +
-      "</text>";
-    c.extra.push({ g: g, w: w, side: x[2] ? 2 : 1, t0: x[2] ? c.sub.t0 + c.sub.V + 0.25 : tm.V + 0.25 });
-  });
+}
+/* "nōn" on red */
+function noPlate(par, w, t0, side) {
+  var g = grp(par), nw = G.tw(w, 21, "italic 800 PXpx \"Alegreya Variable\",Alegreya,Georgia,serif") + 22;
+  g.innerHTML = '<rect x="' + n(-nw / 2) + '" y="-15" width="' + n(nw) + '" height="30" rx="8" fill="#c1272d" stroke="' + LINE +
+    '" stroke-width="2"/><text y="6.500" text-anchor="middle" font-size="21" font-weight="800" font-style="italic" fill="#fff" font-family="\'Alegreya Variable\',Alegreya,Georgia,serif">' +
+    G.esc(w) + "</text>";
+  return { g: g, w: nw, side: side || -1, t0: t0 };
+}
+/* a time, a manner, a small word on brown: x = [the words, their sign] */
+function wordPlate(par, words, x, side, t0) {
+  var g = grp(par), tx = x[0].map(function (i) { return clean(words[i].w); }).join(" "),
+    sg = x[1].charAt(0) === "@" ?
+      '<g transform="scale(' + n(Math.min(0.36, 27 / X[x[1].slice(1)][1])) + ')">' + X[x[1].slice(1)][0] + "</g>" : x[1].charAt(0) === "=" ? how(x[1].slice(1).split(":")) :
+      (SIGN[x[1].replace("^", "")] || (A.Nest ? A.Nest.MARK[x[1]] : "") || "") +
+        (/\^/.test(x[1]) ? '<path d="M8,-2L12,-7L16,-2M12,-7V5" fill="none" stroke="#ff9d8f" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>' :
+        ""),
+    w = G.tw(tx, 16, "700 PXpx \"Alegreya Variable\",Alegreya,Georgia,serif") + 18 + (sg ? 22 : 0) + (/\^/.test(x[1]) ? 9 : 0);
+  if (!tx) { g.innerHTML = '<g transform="scale(1.250)">' + sg + "</g>"; return { g: g, w: 30, side: side, t0: t0 }; }
+  g.innerHTML = '<rect x="' + n(-w / 2) + '" y="-12.500" width="' + n(w) + '" height="25" rx="8" fill="#6b4a2c" stroke="#fffaf0" stroke-width="1.800"/>' +
+    (sg ? '<g transform="translate(' + n(-w / 2 + 17) + ' 0)">' + sg + "</g>" : "") + '<text x="' + (sg ? /\^/.test(x[1]) ? 15.5 : 11 : 0) +
+    '" y="5" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="\'Alegreya Variable\',Alegreya,Georgia,serif">' + G.esc(tx) +
+    "</text>";
+  return { g: g, w: w, side: side, t0: t0 };
 }
 /* the sign of "fortiter", "celerius", "maximē" */
 function how(q) { var t = trait(q[0], +q[1]); return t.sign ? '<g transform="scale(.780)">' + badge(t.sign, t.deg) + "</g>" : ""; }
 function ending(V) {
-  var f = clean(V.text).toLowerCase(), m;
-  if (/ /.test(f)) { return f.split(" ")[1]; }
+  var f = clean(V.stem || V.text).toLowerCase(), m;
+  if (/ /.test(f)) {
+    m = f.split(" ");
+    /* "dormīre poterimus", "vocātus essem": the person stands at the end of the finite one */
+    m = [m[1], m[0]].filter(function (x) { return !/(re|rī|us|a|um|ī|ae)$/.test(x) || /^sum/.test(x); })[0] || m[1];
+    if (/^(sum|es|est|sumus|estis|sunt|er.*)$/.test(m)) { return m; }
+    f = m;
+  }
   m = /(istis|imus|istī|ērunt|minī|mus|tis|nt|ntur|tur|mur|s|t|m|ō|ī|or|r)$/.exec(f);
   if (V.t === "pf") { m = /(istis|imus|istī|ērunt|it|ī)$/.exec(f) || m; } else if (m && m[1] === "imus") { m = [0, "mus"]; }
   if (V.pass) { m = /(ntur|tur|mur|minī|ris|or|r)$/.exec(f) || m; }
@@ -996,6 +1039,11 @@ function frame(c, t, L, tt) {
     }
     h = e.folk ? r.pt(0, -96) : e.top();
     pp = g.t0 < 0.35 ? 1 : G.pop(t, g.t0 + 0.12);
+    if (g.hand && e === b && !e.folk && s.D && s.D.folk) {
+      /* somebody stands close beside it: the hand comes from above */
+      g.g.setAttribute("transform", "translate(" + n(h[0]) + " " + n(Math.max(66, h[1] - 14 - 4 * Math.abs(Math.sin(L * 3)))) + ") rotate(90) scale(" + n(Math.max(0.001, vis ? pp * 0.8 : 0)) + ")");
+      return;
+    }
     if (g.hand) {
       var hd = (e.folk ? e.f > 0 || e.m > 1 && e === a : e.now[0] < -20) ? 1 : -1,
         hw = (e.wide || e.w * e.now[2]) / 2 + (g.hand === "near" ? 15 : 34) + 4 * Math.abs(Math.sin(L * 3));
@@ -1044,13 +1092,14 @@ function frame(c, t, L, tt) {
   settle(row, W - 14);
   row.forEach(function (r) { r.g.at(r.x, PY + 2, r.t0 < 0.35 && r.dash ? 1 : G.pop(t, r.t0)); });
   /* the verb, "nōn" before it, a time or a manner after it. The verb of what is said or thought has a row of its own */
-  top(c, c.vb, c.extra.filter(function (o) { return o.side < 2; }), t, s.V, c.sub ? a.x : null, 29, c.big, c.sub ? W : 0);
+  top(c, c.vb, c.extra.filter(function (o) { return o.side < 2 && o.side > -2; }), t, s.V, c.sub ? a.x : null, 29, c.big, c.sub ? W : 0);
   if (c.sub) {
-    top(c, c.sub.vb, c.extra.filter(function (o) { return o.side > 1; }), t, c.sub.t0 + c.sub.V, c.sub.x, c.sub.top, 0.86 * c.big, W);
+    top(c, c.sub.vb, c.extra.filter(function (o) { return o.side > 1 || o.side < -1; }), t, c.sub.t0 + c.sub.V, c.sub.x, c.sub.top, 0.86 * c.big, W);
   }
 }
 function top(c, vb, ex, t, V, cx, y, big, W) {
   var L0 = 0, R0 = 0, bg = 0, x, tw, l, r;
+  if (vb.none) { vb.at(0, y, 0); if (c.sub && vb === c.vb) { c.sub.free = -999; } return; }
   ex.forEach(function (o) { bg += o.w + 7; });
   bg = Math.min(big, (c.stg.W - 20) / (vb.w + bg));
   if (bg < 1 && !W) { bg = 1; }
@@ -1093,5 +1142,6 @@ function deck(s) {
     "M-44,-20C-46,-30 -41,-36 -35,-37C-37,-29 -34,-24 -30,-20H34C40,-22 42,-26 46,-31C48,-14 38,2 26,4H-26C-36,3 -42,-8 -44,-20Z") +
     Sv("M-39,-12H41", "#6f4524", 1.8, 0.8) + Sv("M-22,-4L-28,8M-8,-4L-13,9M8,-4L4,9M22,-4L19,9", "#6f4524", 2.6), x - 8, y, 1.9, 1, r, s.c.front);
 }
-A.Play = { model: model, times: times, scene: scene, build: build, frame: frame, tidy: tidy, badge: badge, clean: clean };
+A.Play = { model: model, times: times, scene: scene, build: build, frame: frame, tidy: tidy, badge: badge, clean: clean, top: top, settle: settle, noPlate: noPlate, wordPlate: wordPlate,
+  setOf: setOf, hash: hash };
 })(window);
