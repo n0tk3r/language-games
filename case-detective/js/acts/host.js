@@ -183,7 +183,7 @@ A.open = function (v, act, o) {
     if (v.classList.contains("act-side")) { hi = Math.max(h, Math.min(230, side())); }
     while (hi - lo > 2) { m = (lo + hi) / 2; v.style.setProperty("--act-h", Math.floor(m) + "px"); if (o.over() <= 0) { lo = Math.floor(m); } else { hi = m; } }
     v.style.setProperty("--act-h", Math.floor(lo) + "px");
-    if (stood && !stood.offsetWidth) { onward(); }     /* (the switch has left: see posts) */
+    if (stood && !stood.offsetWidth && sw && sw.contains(stood)) { onward(); }     /* (the switch has left: see posts) */
     stood = null;
     if (!stage) { start(); } else { stage.fit(); }
   }
