@@ -6278,6 +6278,22 @@
   function whyButton() {
     return '<button type="button" class="why-btn" data-action="why" aria-expanded="false" aria-controls="whyNote" aria-haspopup="dialog" aria-keyshortcuts="W"><span class="why-i" aria-hidden="true">i</span><span class="why-t">Why?</span></button>';
   }
+  /* The Close of a note answers the finger itself, when it is lifted: it does not wait for the click that the browser
+     makes of a tap afterwards (on an iPhone the X of some notes was pressed and nothing came of it). The press is
+     remembered like every other (strayTap), and no click follows it. A finger that has moved is scrolling. The mouse,
+     the keys and a screen reader still press it with a click. */
+  function closeByTouch(btn, close) {
+    var x = 0, y = 0;
+    btn.addEventListener("touchstart", function (e) { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+    btn.addEventListener("touchend", function (e) {
+      var p = e.changedTouches[0], g = { detail: 1, clientX: p.clientX, clientY: p.clientY };
+      if (!e.cancelable || e.touches.length || Math.abs(p.clientX - x) > 14 || Math.abs(p.clientY - y) > 14) { return; }
+      e.preventDefault();
+      if (strayTap(g, btn)) { return; }
+      Sfx.play("tap");
+      close();
+    });
+  }
   function whyMake() {
     if (why.el) { return; }
     var p = el("div", "why-pop");
@@ -6289,6 +6305,13 @@
       '<p class="wp-h" aria-hidden="true"><span class="why-i">i</span>Why?</p><button type="button" class="wp-x" data-action="why-close" aria-label="Close">' + icon("x") + '</button><div class="wp-body"></div></div>';
     app.appendChild(p);
     why.el = p; why.card = p.querySelector(".wp-card"); why.body = p.querySelector(".wp-body");
+    closeByTouch(p.querySelector(".wp-x"), ACT["why-close"]);
+    /* (the sheet's top edge, above its title row and out of the X's reach, closes it like the veil beside it) */
+    why.card.addEventListener("click", function (e) {
+      if (e.target !== why.card || why.wide || e.clientY > why.card.getBoundingClientRect().top + 8) { return; }
+      lastTap = { t: now(), x: e.clientX, y: e.clientY, el: why.card };
+      whyClose(false, true);
+    });
     /* (a tap beside the sheet only closes it; it is remembered like a tap on a button: strayTap) */
     p.querySelector(".wp-scrim").addEventListener("click", function (e) { lastTap = { t: now(), x: e.clientX, y: e.clientY, el: p }; whyClose(false, true); });
   }
@@ -6518,6 +6541,7 @@
     p.innerHTML = '<div class="wp-card" tabindex="-1"><span class="wp-arrow" aria-hidden="true"></span><button type="button" class="wp-x" data-action="step-close" aria-label="Close">' + icon("x") + '</button><div class="wp-body"></div></div>';
     app.appendChild(p);
     step.el = p; step.card = p.querySelector(".wp-card"); step.body = p.querySelector(".wp-body");
+    closeByTouch(p.querySelector(".wp-x"), ACT["step-close"]);
   }
   /* the note's texts, and what the chips and the (i) say about it */
   function stepFill(m) {
@@ -8165,8 +8189,9 @@
     if (lastTap.el && lastTap.el !== t && Math.abs(e.clientX - lastTap.x) < 24 && Math.abs(e.clientY - lastTap.y) < 24) {
       var finger = byPointer && ptrKind !== "" && ptrKind !== "mouse";
       /* the All games link leaves the game, so a slow second tap of a double tap on "Case files" (the link
-         appears under the finger) is held back a little longer there */
-      if (finger ? ptrDown - lastTap.t < (t === gamesLink ? 600 : 250) : (e.detail >= 2 && tm - lastTap.t < 800)) { return true; }
+         appears under the finger) is held back a little longer there; so is one on the X of the "Why?" note where
+         the X lies over the "Why?" button: it would open the note again */
+      if (finger ? ptrDown - lastTap.t < (t === gamesLink || (t === why.btn && why.el && why.el.contains(lastTap.el)) ? 600 : 250) : (e.detail >= 2 && tm - lastTap.t < 800)) { return true; }
     }
     lastTap = { t: tm, x: e.clientX, y: e.clientY, el: t };
     return false;
