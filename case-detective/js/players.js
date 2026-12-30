@@ -178,6 +178,9 @@
     if (typeof raw === "string" && raw) { try { o = JSON.parse(raw); } catch (e) { o = null; } }
     return o && typeof o === "object" && !Array.isArray(o) ? o : {};
   }
+  /* the stored text when there is a list in it (an object with a list of players), else null: nothing stored, a
+     text that cannot be read, or something else under the key */
+  function listIn(raw) { var o = parseObj(raw); return Array.isArray(o.players) ? o : null; }
   function colorFor(s, skip) {
     var list = arr(C.playerColors).filter(function (c) { return HEX_RE.test(c); }), used = {};
     if (!list.length) { list = ["#b4441c"]; }
@@ -234,9 +237,24 @@
   function find(s, id) { for (var i = 0; i < s.players.length; i++) { if (s.players[i].id === id) { return s.players[i]; } } return null; }
   function ordered(s) { var last = find(s, s.last); return (last ? [last] : []).concat(s.players.filter(function (p) { return p !== last; })); }
   function pub(p) { return p ? { id: p.id, name: p.name, color: p.color, grade: p.grade, chapter: p.chapter } : null; }
+  /* The latest list. A reading with no list in it (nothing there, or a text that cannot be read) is not taken
+     for an empty list while this page holds a list that has given ids out: the page reads once more, and then
+     keeps the list it has. So one failed reading never empties the page, and a change made after it writes the
+     page's list back whole, where it would have written an empty one. */
+  function latest() {
+    var raw = readRaw(), s;
+    if (S.next > 1 && !listIn(raw)) {
+      raw = readRaw();
+      if (!listIn(raw)) { s = copyOf(S); if (s) { return s; } }
+    }
+    s = parse(raw);
+    /* (the number of the next id never goes back on this page, whatever another page stored) */
+    if (S.next > s.next) { s.next = S.next; }
+    return s;
+  }
   /* every change: read the latest list, change it, write it, tell everyone who listens */
   function change(fn) {
-    var s = parse(readRaw()), stale = !same(s, S), before = JSON.stringify(s), r = fn(s);
+    var s = latest(), stale = !same(s, S), before = JSON.stringify(s), r = fn(s);
     S = s;
     if (JSON.stringify(s) !== before) { save(s); fire(false); }
     else if (stale) { fire(true); }
@@ -255,7 +273,7 @@
     });
   }
   function sync() {
-    var s = parse(readRaw());
+    var s = latest();
     if (same(s, S)) { return; }
     S = s;
     fire(true);
@@ -316,13 +334,34 @@
     });
   }
   /* True when a player with this id was on the list and has been removed from it: the id was given out (its
-     number is below "next") and it is not on the list now. Ids are given in order and never twice, and
+     number is below "next") and the stored list does not hold it. Ids are given in order and never twice, and
      "Remove" is the only way off the list, so this tells a removed player from a list that could not be read:
-     a missing, empty or unreadable list has given no id out and says "removed" of nobody. A game drops the
-     progress it keeps for an id only when this says so; any other id it does not find on the list keeps its
-     progress in the store (see SHARED.md, Storage). */
+     a missing, empty or unreadable list has given no id out and says "removed" of nobody. The answer is read
+     from the stored list as it stands (every entry of it, also beyond the 500 this file shows), and a list with
+     an entry that has no id of its own is damaged and says "removed" of nobody either. A game drops the progress
+     it keeps for an id only when this says so; any other id it does not find on the list keeps its progress in
+     the store (see SHARED.md, Storage). */
+  var idsRaw = null, idsOf = null;
+  function storedIds() {
+    var raw = readRaw();
+    if (raw === idsRaw) { return idsOf; }
+    var o = listIn(raw), held = Object.create(null), top = 0, whole = !!o, n = o ? +prim(o.next) : 0;
+    if (o) {
+      o.players.forEach(function (x) {
+        var id = x && typeof x === "object" && typeof x.id === "string" && ID_RE.test(x.id) && !(x.id in held) ? x.id : "";
+        if (!id) { whole = false; return; }
+        held[id] = true;
+        top = Math.max(top, +id.slice(1));
+      });
+    }
+    idsRaw = raw;
+    idsOf = whole ? { held: held, next: Math.max(top + 1, n >= 1 && n <= 999999 ? Math.floor(n) : 1) } : null;
+    return idsOf;
+  }
   function removed(id) {
-    return typeof id === "string" && ID_RE.test(id) && +id.slice(1) < S.next && !find(S, id);
+    if (typeof id !== "string" || !ID_RE.test(id)) { return false; }
+    var n = +id.slice(1), l = storedIds();
+    return !!l && n >= 1 && n < l.next && !(id in l.held);
   }
   function settings() { return { sound: S.sound, music: S.music }; }
   function set(what, on) {

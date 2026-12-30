@@ -355,9 +355,22 @@
     storeSeen = seen;   /* (a look only: what another tab wrote since is still to be taken, onProgress) */
     for (k in prog) { if (own(prog, k) && !own(ids, k)) { delete prog[k]; } }
     for (k in stored) { if (own(stored, k) && !own(ids, k) && !keptId(k)) { gone = true; } }
-    if (gone) { persist(); }
+    /* (what another tab wrote since this page last looked is taken first: the save that follows writes this page's
+       copy of the player on the case, and must not put it over a "Reset progress" made elsewhere) */
+    if (gone) { if (storeChanged()) { onProgress(); } persist(); }
     if (unsaved) { return; }   /* (what this page has is ahead of the store: onProgress) */
     for (k in ids) { if (own(ids, k) && !own(prog, k) && own(stored, k) && stored[k] && typeof stored[k] === "object" && !own(wiped, k)) { prog[k] = cleanProgress(stored[k]); } }
+  }
+  /* The stars on a player's card. The cards are drawn again before this page hears that the list changed
+     (players.js draws its screens first), so a player who is back on the list, and whose progress this page has
+     not taken from the store yet, is counted from the store. */
+  function cardStars(id) {
+    if (!own(prog, id) && !unsaved && !own(wiped, id)) {
+      var seen = storeSeen, stored = progressIn(readSave()) || {};
+      storeSeen = seen;
+      if (own(stored, id) && stored[id] && typeof stored[id] === "object") { return starsIn(cleanProgress(stored[id])); }
+    }
+    return starsWon(id);
   }
   function usePlayer(p) {
     player = p || null;
@@ -4267,7 +4280,7 @@
       if (how === "added" && metNow(p)) { lead = "met"; }
       startPlayer(p, how === "chapter");
     },
-    starsOf: function (p) { return starsWon(p.id); },
+    starsOf: function (p) { return cardStars(p.id); },
     /* (every chapter a player of the grade may choose that has case files: since 2.4 those of every course, the
        grade's own, the earlier ones and the later ones) */
     filesIn: function (g) { var o = {}; arr(C.units).forEach(function (u) { if (u && inGrade(+g, +u.chapter)) { o[+u.chapter] = true; } }); return o; },
