@@ -1,0 +1,35 @@
+# Temporary, on this branch only: the game in Safari on an iPhone simulator (never merged)
+name: ios-try
+on:
+  push:
+    branches: [claude/project-thread-5o48jd]
+permissions:
+  contents: read
+concurrency:
+  group: ios-try
+  cancel-in-progress: true
+jobs:
+  safari:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: tools
+        run: |
+          xcodebuild -version
+          xcrun simctl list runtimes | grep -i ios
+          npm install -g appium 2>&1 | tail -1
+          appium driver install xcuitest 2>&1 | tail -2
+      - name: phone
+        run: |
+          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;r=[x for x in json.load(sys.stdin)['runtimes'] if x['isAvailable'] and x['platform']=='iOS'];print(r[-1]['identifier'],r[-1]['version'])")
+          ID=$(xcrun simctl create try "iPhone 16" ${RT% *})
+          echo "UDID=$ID" >> $GITHUB_ENV; echo "IOS=${RT#* }" >> $GITHUB_ENV
+          xcrun simctl boot $ID; xcrun simctl bootstatus $ID | tail -1
+      - name: try
+        run: |
+          python3 -m http.server 8000 > /dev/null 2>&1 &
+          appium --log-level error --base-path / > appium.log 2>&1 &
+          sleep 8
+          node .github/ios-try.js || (tail -60 appium.log; exit 1)
