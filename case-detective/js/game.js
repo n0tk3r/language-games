@@ -1238,7 +1238,7 @@
   var seq = null;      /* a run of bubble lines the player pages through (home greeting) */
   var kb = false;      /* true while the player is driving with the keyboard */
   var greeted = false; /* he says hello once per visit to the page */
-  var moving = 0, pulled = false;   /* the window's height is changing (a timer), and only a finger's pull makes it lower: see the listener of "resize" */
+  var moving = 0;      /* the window's height is changing (a timer: see the listener of "resize") */
   var viewTimers = [];
   function later(fn, ms) {
     var t = setTimeout(function () { try { fn(); } catch (e) { /* a late timer must never break the game */ } }, ms);
@@ -1262,18 +1262,10 @@
   function pageOver() {
     return Math.max(0, Math.ceil(app.getBoundingClientRect().height - pageHigh() - 0.05));
   }
-  /* The window's height. A finger that pulls the page down from its top makes Safari on a phone report a window that is
-     lower by as much, for as long as the page is pulled, while 100dvh (the least height of the page) stays: the screen is
-     as high as before, so that height counts until the page is back. */
-  function pageHigh() { return pulled ? Math.max(window.innerHeight, pageLeast()) : window.innerHeight; }
-  function pageLeast() { return parseFloat(getComputedStyle(app).minHeight) || 0; }
-  /* Where 100dvh is more than the window's height for good, the page would run past the screen whatever is on it, and
-     everything that is fitted would find no room: there the page takes the window's height. */
-  function pageMin() {
-    if (!touchScreen || pulled) { return; }
-    app.style.minHeight = "";
-    if (pageLeast() > window.innerHeight + 0.5) { app.style.minHeight = window.innerHeight + "px"; }
-  }
+  /* The height of the screen that the page is laid out for. A finger that pulls the page down from its top makes Safari on
+     a phone report a window that is lower by as much, for as long as the page is pulled, while 100dvh (the least height of
+     the page in the stylesheet) stays. The screen is as high as before, and nothing may be fitted for less. */
+  function pageHigh() { return touchScreen ? Math.max(window.innerHeight, parseFloat(getComputedStyle(app).minHeight) || 0) : window.innerHeight; }
   /* true while the Inspector stands in his own column beside the desk (laptops, phones on their side) */
   function wideLayout() {
     try { return getComputedStyle(inspFig.parentNode).position === "fixed"; } catch (e) { return false; }
@@ -1305,12 +1297,12 @@
     var bar = desk.querySelector(".dock.stick:not([hidden]), .v-home .dock, .v-players .dock, .res-actions > .btn.primary, .play-dock .clue-btn");
     /* (layout heights, not drawn ones: the clue is still growing into place when this runs) */
     var nh = note ? note.offsetHeight : 0, sh = 0, side = false;
-    if (bar && bar.getClientRects().length && getComputedStyle(bar).position === "fixed") { sh = Math.ceil(window.innerHeight - bar.getBoundingClientRect().top) + (bar.tagName === "BUTTON" ? 7 : 0); }
+    if (bar && bar.getClientRects().length && getComputedStyle(bar).position === "fixed") { sh = Math.ceil(pageHigh() - bar.getBoundingClientRect().top) + (bar.tagName === "BUTTON" ? 7 : 0); }
     /* From the foot of the screen up: the bar, the clue if there is one, then him, then his bubble, right
        over his hat. Where a clue leaves him no room to stand there, he sits down on the sill beside the
        button, under his clue. (While a clue is out only the question is in the bubble: what he says
        after the answer needs no room yet.) */
-    var col = window.innerHeight - tbMid.parentNode.getBoundingClientRect().bottom - 18 - 6;
+    var col = pageHigh() - tbMid.parentNode.getBoundingClientRect().bottom - 18 - 6;
     /* the whole figure (small laptop windows) stands on the sill; the bust (phones) rises from behind it */
     var full = String(getComputedStyle(app).getPropertyValue("--insp-variant")).replace(/\s/g, "") === "full", min = full ? LOW_MIN_FULL : LOW_MIN;
     var b = (sh ? sh - (full ? 1 : 5) : 0) + (nh ? nh + 4 : 0), h = Math.min(base, col - Math.max(nh ? 0 : lowMax, br.height) - b);
@@ -1857,7 +1849,7 @@
     var pinned = !!page || last.classList.contains("stick");
     for (var n = 0; n < 8; n++) {
       /* a bar that is pinned to the bottom of the screen is always "on screen": there the page itself must fit */
-      var over = pinned ? pageOver() : Math.ceil(last.getBoundingClientRect().bottom + (window.pageYOffset || 0) - window.innerHeight);
+      var over = pinned ? pageOver() : Math.ceil(last.getBoundingClientRect().bottom + (window.pageYOffset || 0) - pageHigh());
       var h = Math.round(inspFig.clientHeight);
       if (over <= 0 || h <= INSP_MIN) { return; }
       app.style.setProperty("--insp", Math.max(INSP_MIN, h - Math.max(over, 8)) + "px");
@@ -1873,7 +1865,7 @@
      them: stopAt is the screen line where the last piece is gone. */
   function confetti(count, stopAt) {
     if (reduced()) { return; }
-    var w = window.innerWidth, fall = Math.max(160, Math.min(window.innerHeight, stopAt || window.innerHeight));
+    var w = window.innerWidth, fall = Math.max(160, Math.min(pageHigh(), stopAt || pageHigh()));
     for (var i = 0; i < count; i++) {
       var c = el("i", "cf");
       c.style.left = (Math.random() * 100) + "%";
@@ -2153,7 +2145,7 @@
          top bar. */
       var ans = desk.querySelector(".answers:not(.ghost)"), ar = ans && ans.getClientRects().length ? ans.getBoundingClientRect() : null;
       if (ar && ar.top - r.bottom - 3 < gh && ar.top >= r.bottom - 1) {
-        if (ar.bottom + 4 + gh <= window.innerHeight - 2) { top = ar.bottom - wr.top + 4; }
+        if (ar.bottom + 4 + gh <= pageHigh() - 2) { top = ar.bottom - wr.top + 4; }
         else if (r.top - gh - 2 >= tbMid.parentNode.getBoundingClientRect().bottom + 2) { top = r.top - wr.top - gh - 2; }
       }
     }
@@ -5006,7 +4998,7 @@
       return;
     }
     /* a short phone keeps the tighter spacing for the whole case, so nothing changes size half way */
-    if (anchored && window.innerHeight < 700) { v.classList.add("tight"); }
+    if (anchored && pageHigh() < 700) { v.classList.add("tight"); }
     if (pageOver() > 0) { v.classList.add("tight"); }
     var from = inspFig.getBoundingClientRect();
     squeezeInspector(v.lastElementChild);
@@ -6933,7 +6925,7 @@
       return;
     }
     if (compact || wide) { return; }
-    var low = v.classList.contains("is-sentence") && window.innerHeight < 700;
+    var low = v.classList.contains("is-sentence") && pageHigh() < 700;
     /* on a tablet he first gives back some of his own height: the scene does not fold away for a few
        pixels, to leave half a desk bare */
     if (!low && pageOver() > 0) { spareInspector(false); }
@@ -7135,7 +7127,7 @@
   function onlyBars(a) {
     var w = window.innerWidth, same = a.w0 === w;
     a.w0 = w;
-    return same && touchScreen && w < 600 && w < window.innerHeight && !wideLayout();
+    return same && touchScreen && w < 600 && w < pageHigh() && !wideLayout();
   }
   /* keep: the player has asked for another ending, so the stage stays even where the page gets a little too long for it */
   function actShow(v, c, still, keep) {
@@ -7355,7 +7347,7 @@
   function mainOver(actions) {
     var b = actions ? actions.querySelector(".btn.primary") : null;
     if (!b || !b.getClientRects().length) { return 0; }
-    return Math.max(0, Math.ceil(b.getBoundingClientRect().bottom + (window.pageYOffset || 0) - window.innerHeight));
+    return Math.max(0, Math.ceil(b.getBoundingClientRect().bottom + (window.pageYOffset || 0) - pageHigh()));
   }
   /* ... and if it does, it is pinned to the foot of the screen (stylesheet: .res-actions.pin) */
   function resPin(actions) {
@@ -7938,7 +7930,7 @@
     function cap(h) { box.style.maxWidth = Math.max(0, Math.floor(h * k)) + "px"; }
     if (over <= 0) { return; }
     if ((r.height - over) * k >= min) { cap(r.height - over); return; }
-    if (window.innerHeight < 700 && !lowLayout() && !wideLayout()) {
+    if (pageHigh() < 700 && !lowLayout() && !wideLayout()) {
       app.classList.add("fn-small"); app.style.removeProperty("--insp"); fitInspector(); applyReserve(true);
       over = pageOver();
       r = pic.getBoundingClientRect();
@@ -8543,7 +8535,6 @@
 
   /* when the window changes size (or the fonts arrive) every screen fits itself again */
   function refit() {
-    pageMin();
     fitW = window.innerWidth;
     fitH = pageHigh();
     hideGloss();
@@ -8608,29 +8599,27 @@
     else if (view === "finale") { tagFit(); finFit(); }
     else if (view === "home") { homeDock(); }
   }
-  var resizeRaf = 0, fitW = window.innerWidth, fitH = window.innerHeight, looks = 0, fingers = 0;
+  var resizeRaf = 0, fitW = window.innerWidth, fitH = pageHigh(), low = false, look = 0, looks = 0;
   function onResize() { resizeRaf = 0; refit(); whyAgain(); whyWatch(1500); stepAgain(); }
-  /* On a phone the height goes through several values while the browser's bars move. The screen follows at once; when the
-     height has been still for a moment it is fitted for good, where it was fitted for another height or a scene has waited
-     for that (actShow). While a finger pulls the page down (pageHigh) nothing on it moves; if the window is still lower
-     than the page some seconds after the finger has gone, it really is, and the page is fitted for it. */
+  /* On a phone the height goes through several values while the browser's bars move. The screen follows at once, and when
+     the height has been still for a moment it is fitted for good, where it was fitted for another height or a scene has
+     waited for that (actShow). While a finger pulls the page down (low: the window is lower than the page, see pageHigh)
+     nothing on it moves; until the two agree again they are compared twice a second, for some seconds. */
   function settled() {
     var a = view === "play" && R && R.cur ? R.cur.act : null;
-    if (pulled && pageLeast() > window.innerHeight + 0.5 && (fingers || looks++ < 4)) { moving = setTimeout(settled, 500); return; }
     moving = 0;
-    pulled = false;
-    if (fitW !== window.innerWidth || fitH !== window.innerHeight || (a && a.unsure)) { onResize(); }
+    if (fitW !== window.innerWidth || fitH !== pageHigh() || (a && a.unsure)) { onResize(); }
+    if (pageHigh() > window.innerHeight + 0.5 && looks++ < 20) { look = setTimeout(settled, 500); }
   }
-  function fingersOn(e) { fingers = e.touches.length; }
-  if (touchScreen) { ["touchmove", "touchend", "touchcancel"].forEach(function (t) { window.addEventListener(t, fingersOn, { capture: true, passive: true }); }); }
   window.addEventListener("resize", function () {
-    var was = pulled;
+    var was = low;
     if (touchScreen) {
       clearTimeout(moving);
+      clearTimeout(look);
       moving = setTimeout(settled, 500);
       looks = 0;
-      pulled = window.innerWidth === fitW && pageLeast() > window.innerHeight + 0.5;
-      if (pulled || (was && window.innerWidth === fitW && window.innerHeight === fitH)) { return; }
+      low = pageHigh() > window.innerHeight + 0.5;
+      if ((low || was) && window.innerWidth === fitW && pageHigh() === fitH) { return; }
     }
     if (resizeRaf) { return; }
     resizeRaf = window.requestAnimationFrame ? requestAnimationFrame(onResize) : setTimeout(onResize, 60);
