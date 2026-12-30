@@ -11,7 +11,7 @@
  *
  * API (see ../README.md for the details):
  *   KEY, NAME_MAX, list(), get(id), current(), choose(id), add({name, grade, chapter}), update(id, fields),
- *   remove(id), settings(), set("sound"|"music", bool), onchange(fn) -> unsubscribe, cleanName(s),
+ *   remove(id), removed(id), settings(), set("sound"|"music", bool), onchange(fn) -> unsubscribe, cleanName(s),
  *   grades(), gradeInfo(g), canPlay(g), inGrade(g, ch), ownChapter(g, ch), courseOf(ch), monthChapter(g, date?),
  *   chapter(n), gradeLine(p, withCourse?), nextGrade(p),
  *   screens(host) -> { players(), add(), manage(), changeChapter(id) }
@@ -329,6 +329,23 @@
     if (s.last === String(id)) { s.last = null; }
     write(s);
     return true;
+  }
+  /* True when a player with this id was on the list and has been removed from it (as in players.js): the id was
+     given out (its number is below "next") and the stored list does not hold it. A missing, empty or unreadable
+     list has given no id out and says "removed" of nobody, and an entry this file cannot read (a grade it does
+     not know) still counts as on the list. A game drops the progress of an id only when this says so. */
+  function removed(id) {
+    if (typeof id !== "string" || !/^p\d{1,6}$/.test(id)) { return false; }
+    var raw = lsGet(), o = null, top = 0, held = false;
+    try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
+    if (!o || typeof o !== "object" || Array.isArray(o)) { return false; }
+    (Array.isArray(o.players) ? o.players : []).forEach(function (q) {
+      if (!q || typeof q !== "object" || typeof q.id !== "string" || !/^p\d{1,6}$/.test(q.id)) { return; }
+      top = Math.max(top, +q.id.slice(1));
+      if (q.id === id) { held = true; }
+    });
+    var next = Math.max(top + 1, (typeof o.next === "number" || typeof o.next === "string" ? +o.next : 0) || 1);
+    return !held && +id.slice(1) < next;
   }
   function settings() { var s = read(); return { sound: s.sound !== false, music: s.music !== false }; }
   function set(k, v) {
@@ -691,7 +708,7 @@
 
   root.LatinPlayers = {
     KEY: KEY, NAME_MAX: NAME_MAX, fallback: true,
-    list: list, get: get, current: current, choose: choose, add: add, update: update, remove: remove,
+    list: list, get: get, current: current, choose: choose, add: add, update: update, remove: remove, removed: removed,
     settings: settings, set: set, onchange: onchange, cleanName: cleanName,
     grades: grades, gradeInfo: gradeInfo, canPlay: canPlay, inGrade: inGrade, ownChapter: ownChapter, courseOf: courseOf, monthChapter: monthChapter, chapter: chapter, gradeLine: gradeLine,
     nextGrade: nextGrade,

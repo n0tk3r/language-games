@@ -180,14 +180,19 @@
         write(o);
         return true;
       },
-      /* drops the progress of every id that is no longer in the player list; returns the ids dropped */
+      /* Drops the progress of every player who was removed from the list; returns the ids dropped. Progress goes
+         only when the list itself says that the player was removed (LatinPlayers.removed): an id that is merely
+         missing from a list that could not be read, or that read empty for a moment, keeps its progress in the
+         store. With a list that cannot say (an older copy of the players file), nothing is dropped. */
       prune: function () {
         var p = P();
-        if (!p) { return []; }
-        var ids = {}, gone = [], o;
-        try { p.list().forEach(function (q) { ids[q.id] = true; }); } catch (e) { return []; }
-        o = read();
-        Object.keys(o.progress).forEach(function (id) { if (!ids[id]) { gone.push(id); delete o.progress[id]; } });
+        if (!p || typeof p.removed !== "function") { return []; }
+        var gone = [], o = read();
+        Object.keys(o.progress).forEach(function (id) {
+          var out = false;
+          try { out = p.removed(id) === true; } catch (e) { out = false; }
+          if (out) { gone.push(id); delete o.progress[id]; }
+        });
         if (gone.length) { write(o); }
         return gone;
       }

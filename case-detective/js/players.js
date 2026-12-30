@@ -315,6 +315,15 @@
       return true;
     });
   }
+  /* True when a player with this id was on the list and has been removed from it: the id was given out (its
+     number is below "next") and it is not on the list now. Ids are given in order and never twice, and
+     "Remove" is the only way off the list, so this tells a removed player from a list that could not be read:
+     a missing, empty or unreadable list has given no id out and says "removed" of nobody. A game drops the
+     progress it keeps for an id only when this says so; any other id it does not find on the list keeps its
+     progress in the store (see SHARED.md, Storage). */
+  function removed(id) {
+    return typeof id === "string" && ID_RE.test(id) && +id.slice(1) < S.next && !find(S, id);
+  }
   function settings() { return { sound: S.sound, music: S.music }; }
   function set(what, on) {
     if (what !== "sound" && what !== "music") { return false; }
@@ -814,6 +823,7 @@
     add: add,
     update: update,
     remove: remove,
+    removed: removed,
     settings: settings,
     set: set,
     onchange: onchange,

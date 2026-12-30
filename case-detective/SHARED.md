@@ -24,6 +24,7 @@ The names of the draft of November 25 all work as written. What is different or 
 16. New on `LatinPlayers`: `met(id)`. The Inspector introduces himself once to a device’s first player: when `screens(host)` opened with `playersFirst` (his introduction, for a list with nobody in it) and that player was then added there, `met(id)` is `true` for that player once, in this page or the next one this tab opens (the mark is kept in `sessionStorage`, `latinGames.met`, and read only once). Case Detective uses it so that its welcome of a new player does not introduce him again (`CD_COURSES.lines.arrive.met`: “Welcome to the office, Sam! I am glad to have you on the case.”). A page that never calls it loses nothing.
 17. Since 2.3 the files of a chapter can make a case, with a comic rogue to catch at its end. The shared files are as they were in 2.2: nothing changed in `courses.js`, `players.js`, `players.css`, `detective.js` or `music.js`. The cases are Case Detective’s own (`js/cases.js`, `js/courses-cases.js`, `js/villains/`, `js/rogues.js` and the files of the rogues, `js/finale.js`, `js/sfx-cases.js`): another game loads none of them. What they keep is in Case Detective’s own key (see Storage).
 18. Since 2.4 every grade can be played, and any player may be on any chapter of the book. `CD_COURSES.grades` has no grade marked `soon`: `canPlay(7)` and `canPlay(9)` are true, the grade step shows four cards, and a stored 7th or 9th grader stays in that grade (until 2.4 such a player was read as a 6th grader). `inGrade(g, ch)` is true for every whole chapter from 1 to 40 for a grade that can be played (it was 1 to the grade’s `last`, see 15); `add()`, `update()` and the stored list keep any such chapter, and 0, 41, 2.5 or `"x"` are still refused. New: `ownChapter(g, ch)`, true for the grade’s own chapters (`first` to `last`), and `nextGrade(player)`, the entry of `grades()` for the next grade up (a copy), or `null` in 9th grade, for an offer to move up. `update(id, { grade })` without a chapter starts the player on the new grade’s first chapter when the new grade is the next one up (6th to 7th: chapter 9, also in June and July, when this month’s chapter would be 17); otherwise the chapter stays if it is one of the new grade’s own, else it becomes this month’s chapter, as before; with a chapter that `inGrade` allows, that chapter. The grade step of `players.js` does the same. `monthChapter(9)` is 28 (9th grade has no month plan). `monthChapter`, `courseOf` and `gradeLine` keep their form (“6th grade · Latin II · Chapter 20”). The chapter step has a second dashed button under “Earlier chapters”: “Later chapters”, with the line “For a class that is further on, or to try a harder chapter.” (`<div class="ch-more ch-later"><button class="ch-open" data-action="ch-later" aria-controls="stChLater">`; its list is `.ch-late`, with the same rules of `css/players.css` as the earlier one). It is there for 6th, 7th and 8th grade, as “Earlier chapters” is for 7th, 8th and 9th; it is open when the player’s chapter is one of its chapters, and closed it names a later chapter that is chosen (“Chapter 20 chosen”, heard as “Later chapters, chapter 20 chosen”). The mark of `filesIn(grade)` shows on all three lists. What it means for a game: give a player on any chapter the content of that chapter’s course, `courseOf(p.chapter)`, whatever the grade (a 6th grader on chapter 20 has Case Detective’s Latin II files up to chapter 20), and where a course has nothing yet, say that it is on its way; never take `p.chapter <= gradeInfo(p.grade).last` for granted; and expect `filesIn(grade)` to be asked for every chapter from 1 to 40. The offer to move up a grade on Case Detective’s casebook is the game’s own: another game needs nothing for it.
+19. New on `LatinPlayers`: `removed(id)`. A game used to drop the progress of every id it did not find on the list. One reading of the list that failed, or came back empty, then took every player’s stars with it for good. Now a game drops progress only for a player who was removed with Remove, and `removed(id)` is how it knows: `true` when the id was given out (its number is below `next`) and is not on the list. A missing, empty or unreadable list says `false` of every id, so the progress of an id that is merely not on the list stays in the store, untouched (see Storage).
 
 ## Files
 
@@ -74,7 +75,7 @@ A game in `my-game/`, next to `case-detective/`:
 - Change the list only through `LatinPlayers`. Before every change it reads the key again and then writes it whole (fields it does not know are kept), so two tabs never undo each other.
 - The list holds 500 players at most: `add` returns `null` past that number, and a stored list that is longer is read up to its 500th entry.
 - Names stay in the browser: nothing is sent anywhere. Keep your own progress free of names too.
-- Each game keeps its progress under its own key, by player id (for example `climbToConsul.v1`). When an id is no longer on the shared list, the game drops its progress: at start and in `onchange`.
+- Each game keeps its progress under its own key, by player id (for example `climbToConsul.v1`). When a player was removed from the shared list (`LatinPlayers.removed(id)` says `true`), the game drops that player’s progress: at start and in `onchange`. The progress of any other id that is not on the list stays as it is stored: the list may have been unreadable for a moment, or another tab may have just added the player. Never take an empty list as “everybody was removed”.
 - Case Detective’s own key, `caseDetective.v1`: `{ v: 2, progress: { "p1": { stars, solo, seen } }, piece }` (`stars`: 0 to 3 for each case file, `solo`: the files solved without a clue, `seen`: the briefings already read, `piece`: the number of the calm piece the music was at). Since 2.3 `seen` also holds three marks a case: `case:2a` (the case’s opening seen), `caught:2a` (all of its files solved: its rogue is caught) and `finale:2a` (the arrest watched, or skipped); a page of 2.2 keeps them when it saves, as it keeps every `seen` mark. Since 2.44 a player’s progress can also hold `marks` (the best mark of each chapter’s test, with the questions of its last paper: `{ "c5-ctest": { got, of, last } }`) and `papers` (a test that is not handed in yet: `{ "c5-ctest": { seed, sig, at, given, t } }`, the number its paper is drawn from and the answers so far); a player who has taken no test has neither. “Reset progress” in Case Detective clears them with the stars. While the stars of a 2.1 save wait for their player (below) the key also has `old: { stars, solo, seen }` (those stars) and `asked: ["p2", ...]` (the players who said they are not theirs).
 - A save of Case Detective 2.1 is one player without a name: `{ stars, solo, seen, sound, music, piece }` under `caseDetective.v1`. Its stars are never dropped before someone takes them.
   - Where the players are chosen on the home page (below), its stars wait in `old`. The Inspector asks each player once, before the casebook, with the number of stars: were these yours? “Yes, it was me”: they join that player’s progress (the better stars of each file, its ribbon, the briefings seen), and `old` and `asked` go. “No, it wasn’t me”: they stay for another player, and the player’s id goes into `asked`, so that player is not asked again. A player removed from the list leaves `asked` too.
@@ -100,6 +101,10 @@ update(id, { name?, grade?, chapter? })
                            chapter stays if it is one of the new grade’s own, first to last; else this
                            month’s chapter)
 remove(id)                 takes the player off the list (each game then drops its progress): true or false
+removed(id)                true when a player with this id was on the list and was removed from it: the id was
+                           given out (its number is below next) and is not on the list now; false of every
+                           id when the list is missing, empty or unreadable. A game drops the progress of an
+                           id only when this says true
 settings()                 { sound, music }
 set("sound" | "music", on) saves the switch for every game: true; false for any other name
 onchange(fn)               fn({ remote }) after every change, in this page or in another tab or window (also
@@ -315,8 +320,10 @@ A child may have the game open in two tabs at once, so it keeps its key the way 
   function starsOf(p) { return (mine[p.id] && mine[p.id].stars) || 0; }
   /* Every change reads the key again first, as another tab may have won stars since: each player on the list
      keeps the more stars of the two, and every other field of theirs as stored (one this page does not know, or
-     one another tab wrote since); the progress of a player who is no longer on it goes. Then the change is made,
-     and the key is written whole. */
+     one another tab wrote since). The progress of a player who was removed from the list goes
+     (LatinPlayers.removed); that of any other id that is not on the list stays as it is stored, since a list
+     that could not be read for a moment must take nobody's stars with it. Then the change is made, and the key
+     is written whole. */
   function change(fn) {
     var now = stored(), out = {};
     LP.list().forEach(function (p) {
@@ -326,13 +333,16 @@ A child may have the game open in two tabs at once, so it keeps its key the way 
       o.stars = Math.max(a.stars || 0, b.stars || 0);
       if (o.stars > 0 || Object.keys(o).length > 1) { out[p.id] = o; }
     });
+    [now, mine].forEach(function (from) {
+      Object.keys(from).forEach(function (id) { if (!(id in out) && !LP.get(id) && !LP.removed(id)) { out[id] = from[id]; } });
+    });
     mine = out;
     if (fn) { fn(); }
     try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) { /* kept for the visit */ }
   }
-  /* the progress of a player who is no longer on the list goes */
+  /* the progress of a player who was removed from the list goes */
   function prune() {
-    if (Object.keys(mine).some(function (id) { return !LP.get(id); })) { change(); }
+    if (Object.keys(mine).some(function (id) { return LP.removed(id); })) { change(); }
   }
 
   var ui = LP.screens({

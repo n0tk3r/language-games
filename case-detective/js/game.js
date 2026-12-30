@@ -183,6 +183,14 @@
   var inGrade = LP.inGrade, canPlay = LP.canPlay, monthChapter = LP.monthChapter;
   function progressOf(id) { if (!own(prog, id)) { prog[id] = { stars: {}, solo: {}, seen: {} }; } return prog[id]; }
   function listedIds() { var ids = {}; LP.list().forEach(function (p) { ids[p.id] = true; }); return ids; }
+  /* A player's progress goes with the player: only when the list says that this id was removed from it
+     (LatinPlayers.removed, js/players.js). An id that is merely not on the list keeps its progress in the store:
+     a list that could not be read, or that read empty for a moment, takes nobody's stars with it, and a player
+     another tab has just added is not on this page's list yet. (A key that is no player's id at all goes, as
+     before; with a players file that cannot say who was removed, nothing does.) */
+  var PID_RE = /^p[0-9]{1,6}$/;
+  function removedId(id) { try { return typeof LP.removed === "function" && LP.removed(id) === true; } catch (e) { return false; } }
+  function keptId(id) { return PID_RE.test(id) && (typeof LP.removed !== "function" || !removedId(id)); }
   var storeSeen = null;   /* the text of the save as this page last read or wrote it (storeChanged) */
   function readSave() {
     var o = null;
@@ -213,7 +221,8 @@
     var o = readSave(), pr = progressIn(o), ids = listedIds(), drop = false, k, was;
     saveNewer = newer(o);
     if (pr) {
-      for (k in pr) { if (own(pr, k)) { if (own(ids, k)) { prog[k] = cleanProgress(pr[k]); } else { drop = true; } } }
+      /* (the progress of an id that is not on the list stays in the store, unless its player was removed: keptId) */
+      for (k in pr) { if (own(pr, k)) { if (own(ids, k)) { prog[k] = cleanProgress(pr[k]); } else if (!keptId(k)) { drop = true; } } }
       usePiece(o.piece);
       was = oldIn(o);
       /* (stars of 2.1 that nobody took: asked about on the games site, a player "Player 1" elsewhere) */
@@ -324,21 +333,31 @@
       ["marks", "papers"].forEach(function (n) { if (prog[id][n] && Object.keys(prog[id][n]).length) { rec[n] = prog[id][n]; } else { delete rec[n]; } });
       out.progress[id] = rec;
     });
+    /* an id that is not on this page's list: its progress stays exactly as it is stored, unless the list says
+       that its player was removed (keptId) */
+    for (k in stored) { if (own(stored, k) && k !== "__proto__" && !own(ids, k) && !own(out.progress, k) && keptId(k)) { out.progress[k] = stored[k]; } }
     if (progressIn(cur)) { for (k in cur) { if (own(cur, k) && !own(out, k) && k !== "sound" && k !== "old" && k !== "asked" && k !== "__proto__") { out[k] = cur[k]; } } }
     if (pending === undefined) {
       var was = progressIn(cur) ? oldIn(cur) : old;
       pending = was ? { old: was, asked: progressIn(cur) ? askedIn(cur) : asked } : null;
     }
     old = pending && pending.old ? pending.old : null;
-    asked = old ? pending.asked.filter(function (id) { return own(ids, id); }) : [];
+    asked = old ? pending.asked.filter(function (id) { return own(ids, id) || keptId(id); }) : [];
     if (old) { out.old = old; out.asked = asked; }
     try { writeSave(JSON.stringify(out)); unsaved = false; wiped = {}; } catch (e) { unsaved = true; }
   }
-  /* the progress of the players who are no longer on the list goes */
+  /* The progress of a player who was removed from the list goes, here and in the store. A player who is merely
+     not on the list (a list that could not be read, or read empty for a moment) leaves this page's copy only:
+     the store keeps the progress (persist), and when the player is on the list again this page takes it from
+     there, so the casebook shows the stars as they were. */
   function prune() {
-    var ids = listedIds(), gone = false, k;
-    for (k in prog) { if (own(prog, k) && !own(ids, k)) { delete prog[k]; gone = true; } }
+    var ids = listedIds(), seen = storeSeen, stored = progressIn(readSave()) || {}, gone = false, k;
+    storeSeen = seen;   /* (a look only: what another tab wrote since is still to be taken, onProgress) */
+    for (k in prog) { if (own(prog, k) && !own(ids, k)) { delete prog[k]; } }
+    for (k in stored) { if (own(stored, k) && !own(ids, k) && !keptId(k)) { gone = true; } }
     if (gone) { persist(); }
+    if (unsaved) { return; }   /* (what this page has is ahead of the store: onProgress) */
+    for (k in ids) { if (own(ids, k) && !own(prog, k) && own(stored, k) && stored[k] && typeof stored[k] === "object" && !own(wiped, k)) { prog[k] = cleanProgress(stored[k]); } }
   }
   function usePlayer(p) {
     player = p || null;

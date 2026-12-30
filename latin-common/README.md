@@ -133,7 +133,7 @@ is hidden when `music.js` or Web Audio is missing.
 
 | Function | What it does |
 |---|---|
-| `store(key)` → `{ key, load(pid), save(pid, data), remove(pid), prune() }` | Your game's own key, `{ v: 1, progress: { "p1": {...} } }`. `load` returns a copy or `null`. `prune()` drops ids no longer in the player list; it runs when the store is made and whenever a player is removed. Kept in memory for the visit when localStorage throws |
+| `store(key)` → `{ key, load(pid), save(pid, data), remove(pid), prune() }` | Your game's own key, `{ v: 1, progress: { "p1": {...} } }`. `load` returns a copy or `null`. `prune()` drops the progress of players who were removed from the list (`LatinPlayers.removed(id)`), and of nobody else: an id that is merely missing from a list that could not be read keeps its progress. It runs when the store is made and whenever the list changes. Kept in memory for the visit when localStorage throws |
 | `today(date?)` | `"2026-11-25"` (local time) |
 | `days(a, b?)` | Whole days from `a` to `b` (default today); `days("2026-11-25", "2026-12-02") === 7`. Safe over clock changes |
 | `strip(s)` | Macrons (and breves) off: `strip("fāma") === "fama"` |
@@ -173,6 +173,7 @@ Storage, shared by every game on the site: localStorage `latinGames.v1` =
 | `add({ name, grade, chapter })` | The new player (`id` "p" + next number, the first free colour); `null` if the name is empty after cleaning. Does not choose them. A grade that cannot play becomes the first that can; a chapter the grade may not be on (see `inGrade`) becomes the month's chapter |
 | `update(id, { name?, grade?, chapter? })` | The updated copy. A chapter is kept if `inGrade` allows it. A new grade with no chapter: the new grade's first chapter when it is the next one up (6th to 7th: chapter 9, also in June); else the chapter, if it is one of the new grade's own (`first` to `last`); else the new grade's month chapter. The same grade keeps any chapter it may be on. The player's id stays, so every game's progress (stars, offices, charts) stays with them |
 | `remove(id)` | `true` if removed. Each game's `store().prune()` then drops its progress |
+| `removed(id)` | `true` when a player with this id was on the list and was removed from it: the id was given out (its number is below `next`) and is not on the list now. A missing, empty or unreadable list says `false` of every id. A game drops the progress it keeps for an id only when this says `true` |
 | `settings()`, `set("sound" \| "music", bool)` | |
 | `onchange(fn)` → unsubscribe | `fn()` after any change here or in another tab |
 | `cleanName(s)` | No `<`, `>` or control characters, spaces collapsed, at most 20 characters |
