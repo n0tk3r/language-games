@@ -1,6 +1,6 @@
 // the game in Safari on an iPhone simulator: what a finger that drags the page down does to it (temporary)
 "use strict";
-const fs = require("fs"), { execFileSync } = require("child_process"), http = require("http"), A = "http://127.0.0.1:4723";
+const fs = require("fs"), { execFileSync } = require("child_process"), http = require("http"), path = require("path"), A = "http://127.0.0.1:4723";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), only = process.argv[2];
 let S = "";
 function wd(method, path, body) {
@@ -16,11 +16,29 @@ function wd(method, path, body) {
   });
 }
 async function ready() { for (let i = 0; i < 90; i++) { try { await wd("GET", "/status"); return; } catch (e) { await sleep(1000); } } throw new Error("appium does not answer"); }
-const run = (script, ...args) => wd("POST", S + "/execute/sync", { script, args });
-const drag = (x1, y1, x2, y2, s) => run("mobile: dragFromToForDuration", { duration: s || .1, fromX: x1, fromY: y1, toX: x2, toY: y2 });
+/* the page is driven by a script that the server puts into it (it asks for commands and sends what they return) */
+const ROOT = process.cwd(), TYPE = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".json": "application/json", ".woff2": "font/woff2", ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".png": "image/png" };
+let cmd = null, wait = null, n = 0;
+const RC = "(function poll(){fetch('/__cmd?'+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){if(!c)return;var v;try{v=new Function(c.script).apply(null,c.args)}catch(e){v={__err:String(e&&e.message)}}return fetch('/__res',{method:'POST',body:JSON.stringify({id:c.id,v:v===undefined?null:v})})}).catch(function(){}).then(function(){setTimeout(poll,40)})})();";
+http.createServer((q, r) => {
+  const u = decodeURIComponent(q.url.split("?")[0]);
+  if (u === "/__cmd") { r.setHeader("content-type", "application/json"); r.end(JSON.stringify(cmd)); return; }
+  if (u === "/__res") { let t = ""; q.on("data", (d) => { t += d; }); q.on("end", () => { r.end("ok"); const j = JSON.parse(t); if (cmd && j.id === cmd.id) { cmd = null; wait(j.v); } }); return; }
+  if (u === "/__rc.js") { r.setHeader("content-type", TYPE[".js"]); r.end(RC); return; }
+  const f = path.join(ROOT, u.endsWith("/") ? u + "index.html" : u);
+  fs.readFile(f, (e, d) => { if (e) { r.statusCode = 404; r.end(); return; } r.setHeader("content-type", TYPE[path.extname(f)] || "application/octet-stream");
+    if (f.endsWith(".html")) d = String(d).replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/i, "").replace(/<head>/i, '<head><script src="/__rc.js"></script>'); r.end(d); });
+}).listen(8000);
+function run(script, ...args) {
+  return new Promise((ok, no) => { const id = ++n, t = setTimeout(() => { cmd = null; no(new Error("the page does not answer: " + script.slice(0, 80))); }, 60000);
+    wait = (v) => { clearTimeout(t); if (v && v.__err) no(new Error(v.__err + " in " + script.slice(0, 80))); else ok(v); }; cmd = { id, script, args }; });
+}
+const sh = (c, ...a) => execFileSync(c, a, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }), go = (url) => sh("xcrun", "simctl", "openurl", process.env.UDID, url);
+/* a finger: down, along the way in s seconds, a moment still, up */
+const drag = (x1, y1, x2, y2, s) => wd("POST", S + "/actions", { actions: [{ type: "pointer", id: "f", parameters: { pointerType: "touch" }, actions: [{ type: "pointerMove", duration: 0, x: x1, y: y1 }, { type: "pointerDown", button: 0 }, { type: "pause", duration: 60 }, { type: "pointerMove", duration: (s || .5) * 1000, x: x2, y: y2 }, { type: "pause", duration: 60 }, { type: "pointerUp", button: 0 }] }] });
 async function shot(name) {
   try {
-    fs.writeFileSync("s.png", Buffer.from(await wd("GET", S + "/screenshot"), "base64")); execFileSync("sips", ["-Z", "640", "-s", "format", "jpeg", "-s", "formatOptions", "60", "s.png", "--out", "s.jpg"], { stdio: "ignore" });
+    sh("xcrun", "simctl", "io", process.env.UDID, "screenshot", "s.png"); execFileSync("sips", ["-Z", "640", "-s", "format", "jpeg", "-s", "formatOptions", "60", "s.png", "--out", "s.jpg"], { stdio: "ignore" });
     const b = fs.readFileSync("s.jpg").toString("base64"); for (let i = 0; i * 4000 < b.length; i++) console.log("IMG " + name + " " + i + " " + b.slice(i * 4000, i * 4000 + 4000));
   } catch (e) { console.log("no picture " + name + ": " + e.message); }
 }
@@ -37,34 +55,34 @@ const line = (o) => o ? `${o.ev || ""} t${o.t} pic${o.scene} ih${o.ih} iw${o.iw}
 async function now(tag) { const o = await run("return window.__now ? __now() : null"); console.log("  [" + tag + "] " + (o ? line(o) : "the page is NEW: " + JSON.stringify(await run("return { ih: innerHeight, y: scrollY, view: window.CD_TEST ? CD_TEST.state().view : document.readyState, answered: window.CD_TEST ? CD_TEST.state().answered : null, q: window.CD_TEST && CD_TEST.question() ? CD_TEST.question().q.id : null, scene: !!document.querySelector('.v-play > .act'), nav: performance.getEntriesByType('navigation')[0].type }")))); return o; }
 async function log(tag) { const l = await run("var l = window.__log || []; window.__log && (window.__log.length = 0); return l;"); console.log("  -- " + tag + ": " + l.length + " changes"); l.slice(0, 60).forEach((o) => console.log("     " + line(o))); }
 
-async function one(tag, dir, q, how, css) {
+const home = async () => { for (let i = 0; i < 80 && !await run("return !!(window.CD_TEST && CD_TEST.state().view === 'home' && document.readyState === 'complete')"); i++) await sleep(500); };
+async function one(tag, dir, q, how) {
   const ch = +/^c(\d+)/.exec(q)[1], url = "http://localhost:8000/" + dir + "index.html?grade=9&chapter=" + ch;
   console.log("=== " + tag + " " + q + " " + how);
-  await wd("POST", S + "/url", { url });
-  await run("localStorage.setItem('latinGames.v1', arguments[0])", JSON.stringify({ v: 1, players: [{ id: "p1", name: "Tester", color: "#b4441c", grade: 9, chapter: ch, seen: { gloss: true } }], last: "p1", sound: false, music: false }));
-  await wd("POST", S + "/url", { url: url + "&n=" + Date.now() });
-  for (let i = 0; i < 60 && !await run("return !!(window.CD_TEST && CD_TEST.state().view === 'home' && document.readyState === 'complete')"); i++) await sleep(500);
-  if (css) await run("var s = document.createElement('style'); s.textContent = arguments[0]; document.head.appendChild(s);", css);
+  await run("localStorage.setItem('latinGames.v1', arguments[0]); sessionStorage.clear(); location.href = arguments[1]", JSON.stringify({ v: 1, players: [{ id: "p1", name: "Tester", color: "#b4441c", grade: 9, chapter: ch, seen: { gloss: true } }], last: "p1", sound: false, music: false }), url + "&n=" + Date.now());
+  await sleep(1500); await home();
   await run(WATCH); await now("casebook");
-  for (let i = 0; i < 3; i++) await drag(200, 620, 200, 260); await sleep(1200); await now("casebook scrolled"); await shot(tag + "-0-scrolled"); await log("scrolling down");
+  for (let i = 0; i < 3; i++) await drag(200, 620, 200, 260, .25); await sleep(1200); await now("casebook scrolled"); await shot(tag + "-0-scrolled"); await log("scrolling down");
   await run("var q = arguments[0]; Object.values(CD_UNITS).concat(Object.values(window.CD_MORE || {})).some(function (x) { return (x.files || []).some(function (f) { return (f.questions || []).some(function (k) { return k.id === q; }) && (CD_TEST.play(f.id, q), true); }); });", q);
   await sleep(900); await now("question");
   if (how === "wrong") await run("document.querySelector(CD_TEST.wrong()).click()");
   for (let i = 0; i < 60 && !await run("return CD_TEST.state().answered"); i++) { await run("var s = CD_TEST.hint(), e = s && document.querySelector(s); if (e) e.click();"); await sleep(60); }
   await sleep(2500); await now("answered"); await log("question and answer"); await shot(tag + "-1-answered");
-  await drag(200, 330, 200, 620); await sleep(1600); await now("first drag down"); await log("first drag"); await shot(tag + "-2-first-drag");
-  await drag(200, 330, 200, 700); await sleep(4000); await now("second drag down"); await log("second drag"); await shot(tag + "-3-second-drag");
+  await drag(200, 330, 200, 470, .4); await sleep(1600); await now("a short drag down"); await log("a short drag"); await shot(tag + "-2-short-drag");
+  await drag(200, 300, 200, 740, .5); await sleep(5000); await now("a long drag down"); await log("a long drag"); await shot(tag + "-3-long-drag");
+  await drag(200, 300, 200, 740, .5); await sleep(5000); await now("another long drag down"); await log("another long drag"); await shot(tag + "-4-long-drag");
 }
-const CAPS = { platformName: "iOS", browserName: "Safari", "appium:automationName": "XCUITest", "appium:udid": process.env.UDID, "appium:platformVersion": process.env.IOS, "appium:noReset": true,
-  "appium:wdaLaunchTimeout": 900000, "appium:wdaConnectionTimeout": 900000, "appium:newCommandTimeout": 600 };
-async function session() { const s = await wd("POST", "/session", { capabilities: { alwaysMatch: CAPS } }); S = "/session/" + s.sessionId; }
+const WDA = fs.existsSync("wda/WebDriverAgentRunner-Runner.app") ? { "appium:usePreinstalledWDA": true, "appium:prebuiltWDAPath": path.resolve("wda/WebDriverAgentRunner-Runner.app") } : null;
+const CAPS = { platformName: "iOS", "appium:bundleId": "com.apple.mobilesafari", "appium:automationName": "XCUITest", "appium:udid": process.env.UDID, "appium:platformVersion": process.env.IOS, "appium:noReset": true, "appium:wdaLaunchTimeout": 900000, "appium:wdaConnectionTimeout": 900000, "appium:newCommandTimeout": 900 };
+async function session() {
+  for (const more of [WDA, WDA, {}, {}].filter(Boolean)) { try { const s = await wd("POST", "/session", { capabilities: { alwaysMatch: { ...CAPS, ...more } } }); S = "/session/" + s.sessionId; return; } catch (e) { console.log("no session: " + e.message.slice(0, 300)); await sleep(3000); } }
+  throw new Error("no session");
+}
 (async () => {
-  await ready(); console.log("appium is up");
-  await session(); console.log("iOS " + process.env.IOS + " " + JSON.stringify(await wd("GET", S + "/window/rect").catch((e) => e.message)));
-  await one("live", "live/case-detective/", "c22-jobs-4", "wrong");
-  await one("fix", "case-detective/", "c22-jobs-4", "wrong");
-  await one("live2", "live/case-detective/", "c17-ante-13", "wrong");
-  await one("fix2", "case-detective/", "c17-ante-13", "wrong");
-  await run("localStorage.setItem('kept', 'yes')"); await wd("DELETE", S); S = "";
-  await session(); await wd("POST", S + "/url", { url: "http://localhost:8000/index.html" }); console.log("a second session: localStorage " + await run("return localStorage.getItem('kept') + ' ' + Object.keys(localStorage)")); await wd("DELETE", S);
-})().catch(async (e) => { console.log("FAIL " + e.stack); if (S) await shot("fail"); process.exit(1); });
+  await ready(); console.log("appium is up"); const t0 = Date.now();
+  await session(); console.log("iOS " + process.env.IOS + " session after " + Math.round((Date.now() - t0) / 1000) + " s " + JSON.stringify(await wd("GET", S + "/window/rect").catch((e) => e.message)));
+  go("http://localhost:8000/README.html"); await sleep(3000); fs.writeFileSync("blank.html", "<!DOCTYPE html><html><head><title>b</title></head><body>ready</body></html>"); go("http://localhost:8000/blank.html");
+  await run("return navigator.userAgent").then((v) => console.log(v)); await shot("start");
+  for (const [t, d, q, how] of [["live", "live/case-detective/", "c22-jobs-4", "wrong"], ["fix", "case-detective/", "c22-jobs-4", "wrong"], ["live2", "live/case-detective/", "c17-ante-13", "wrong"], ["fix2", "case-detective/", "c17-ante-13", "wrong"]]) { try { await one(t, d, q, how); } catch (e) { console.log("FAIL in " + t + ": " + e.stack); await shot(t + "-fail"); } }
+  await wd("DELETE", S); process.exit(0);
+})().catch(async (e) => { console.log("FAIL " + e.stack); await shot("fail"); process.exit(1); });

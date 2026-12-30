@@ -5230,6 +5230,10 @@
   window.addEventListener("pagehide", holdOn);
   document.addEventListener("visibilitychange", function () { if (document.hidden) { holdOn(); } });
   function reopen(o) {
+    try { return heldOpen(o); }
+    catch (e) { throwLater(e); paused = R = null; heldDrop(); home(); return true; }     /* (never the same fault at every load) */
+  }
+  function heldOpen(o) {
     var f = o && player && o.p === player.id ? fileById(o.f) : null, r = f ? o.r : null, k;
     if (!f) { return false; }
     if (!r) { if (o.v === "training" && f.training) { training(f); } else { briefing(f); } return true; }
@@ -5245,12 +5249,11 @@
     return true;
   }
   function heldRound(f, r) {
-    var byId = {}, qs = f.questions, x, c, n, all;
+    var byId = {}, all = f.questions, os, qs, n, x, c;
     if (f.nounDrill || f.verbDrill) {
-      qs = arr(r.qs).filter(cleanQuestion);
-      if (!qs.length || !cleanFile({ id: f.id, questions: qs, briefing: f.briefing })) { return null; }
+      all = arr(r.qs).filter(cleanQuestion);
+      if (!all.length || !cleanFile({ id: f.id, questions: all, briefing: f.briefing })) { return null; }
     }
-    all = qs;
     all.forEach(function (q) { byId[q.id] = q; });
     qs = arr(r.order).map(function (id) { return own(byId, id) ? byId[id] : null; });
     n = qs.length;
@@ -5270,7 +5273,7 @@
     c = newCur(x.queue[x.pos]);
     if (c.tr) { c.tr = heldTiles(c.q, r.tr || {}); }
     else {
-      var os = arr(r.opts).map(function (k) { return optByKey(c.q.options, k); });
+      os = arr(r.opts).map(function (k) { return optByKey(c.q.options, k); });
       if (os.length === c.opts.length && os.every(function (y, i) { return y && os.indexOf(y) === i; })) { c.opts = os; }
     }
     arr(c.q.clues).slice(0, +r.out || 0).forEach(function (clue) { c.clues++; outKeys(clue).forEach(function (key) { c.out[key] = true; }); });
@@ -7122,15 +7125,13 @@
   function actIdea(c) { var x = c.act && c.act.ctl; return x && !x.gone() && x.idea() || ""; }
   function actSay(c, instant) { if (c.act && (c.act.said || "") !== actIdea(c)) { sayReaction(instant); } }
   /* The bars of a phone's browser come and go under a finger that drags the page, and the page gets lower and higher by
-     them. That is no other screen: a scene stays where it is seen, on the desk or in the open "Why?" note. true: only
-     that has happened since the scene was laid out (a phone held upright, as wide as then, and about as high). While the
-     height is still changing (moving: see the listener of "resize") every height counts as one of those: what is measured
-     then can be anything, and it is only for a moment. */
-  var BARS = 140, touchScreen = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+     them. That is no other screen: a scene stays where it is seen, on the desk or in the open "Why?" note. true: only the
+     height has changed since the scene was laid out, on a phone held upright. */
+  var touchScreen = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
   function onlyBars(a) {
-    var w = window.innerWidth, h = window.innerHeight, same = !!a.at && a.at.w === w && (moving > 0 || Math.abs(h - a.at.h) <= BARS);
-    if (!same) { a.at = { w: w, h: h }; }
-    return same && touchScreen && w < 600 && w < h && !wideLayout();
+    var w = window.innerWidth, same = a.at === w;
+    if (!same) { a.at = w; a.seen = false; }
+    return same && touchScreen && w < 600 && w < window.innerHeight && !wideLayout();
   }
   /* keep: the player has asked for another ending, so the stage stays even where the page gets a little too long for it */
   function actShow(v, c, still, keep) {
