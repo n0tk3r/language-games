@@ -4361,7 +4361,10 @@
       /* (chapter tests: the best marks, and which tests are in progress: what the casebook shows of them) */
       .concat(["marks", "papers"].map(function (n) { var o = p[n] || {}; return Object.keys(o).sort().map(function (k) { return k + (n === "marks" ? "=" + o[k].got : ""); }).join(","); })).join("|");
   }
-  function onProgress() {
+  function onProgress(heard) {
+    /* (an answer of a chapter test waits to be written: for that moment this page is ahead of the store, and only
+       what another tab is heard to write is taken) */
+    if (testLate && !heard) { return; }
     var o = readSave(), pr = progressIn(o);
     /* (while this page cannot write, what it has is ahead of the store: the store does not replace it) */
     if (!pr || unsaved) { return; }
@@ -8754,7 +8757,7 @@
   } catch (e) { /* the game works without music */ }
   syncMusic();
   LP.onchange(onPlayers);
-  window.addEventListener("storage", function (e) { if (e.key === D.storageKey || e.key === null) { onProgress(); } });
+  window.addEventListener("storage", function (e) { if (e.key === D.storageKey || e.key === null) { onProgress(true); } });
   /* The address may name a grade (?grade=6&chapter=2): that player's case files. Otherwise, on the games site,
      the player chosen on the home page (with nobody chosen, the home page, at once: the page stays blank
      meanwhile); elsewhere every visit starts on "Who's on the case?". */

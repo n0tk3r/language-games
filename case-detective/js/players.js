@@ -266,9 +266,20 @@
   /* The list back in the store when it is gone from there while this page holds one. A game calls this before it
      stores progress: where the storage was cleared under an open game, the progress then never comes back
      without the players it belongs to (the next player added would get an id of theirs, and their stars).
-     Nothing is written while the store holds a list. */
+     Nothing is written while the store holds a list, nor while the key is still listed among the storage's keys
+     and only its readings answer nothing: that is a reading that failed, not a store that was cleared. */
+  function keyThere() {
+    try {
+      var ls = window.localStorage, i = ls.length;
+      while (i--) { if (ls.key(i) === KEY) { return true; } }
+    } catch (e) { return true; }
+    return false;
+  }
   function keepList() {
-    if (had === null || listIn(readRaw()) || listIn(readRaw())) { return; }
+    var raw;
+    if (had === null || listIn(readRaw())) { return; }
+    raw = readRaw();
+    if (listIn(raw) || (raw === null && keyThere())) { return; }
     save(S, true);
   }
   /* every change: read the latest list, change it, write it, tell everyone who listens */

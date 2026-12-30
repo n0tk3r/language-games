@@ -287,9 +287,21 @@
     fire();
   }
   /* The list back in the store when it is gone from there while this page had one (as in players.js): a game
-     calls this before it stores progress, so that progress never comes back without the players it belongs to. */
+     calls this before it stores progress, so that progress never comes back without the players it belongs to.
+     Nothing is written while the key is still listed among the storage's keys and only its readings answer
+     nothing: that is a reading that failed, not a store that was cleared. */
+  function keyThere() {
+    try {
+      var ls = root.localStorage, i = ls.length;
+      while (i--) { if (ls.key(i) === KEY) { return true; } }
+    } catch (e) { return true; }
+    return false;
+  }
   function keep() {
-    if (!had || listIn(lsGet()) || listIn(lsGet())) { return; }
+    var raw;
+    if (!had || listIn(lsGet())) { return; }
+    raw = lsGet();
+    if (listIn(raw) || (raw === null && keyThere())) { return; }
     lsSet(had);
   }
   function copy(p) { return p ? JSON.parse(JSON.stringify(p)) : null; }
