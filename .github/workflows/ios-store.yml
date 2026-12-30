@@ -12,18 +12,13 @@ concurrency:
 jobs:
   safari:
     runs-on: macos-26
-    timeout-minutes: 50
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - name: tools
-        run: |
-          xcodebuild -version
-          xcrun simctl list runtimes | grep -i ios
-          npm install -g appium 2>&1 | tail -1
-          appium driver install xcuitest 2>&1 | tail -2
       - name: phone
         run: |
+          xcodebuild -version
           RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;r=[x for x in json.load(sys.stdin)['runtimes'] if x['isAvailable'] and x['platform']=='iOS'];print(r[-1]['identifier'],r[-1]['version'])")
           ID=$(xcrun simctl create try "iPhone 16" ${RT% *})
           echo "UDID=$ID" >> $GITHUB_ENV; echo "IOS=${RT#* }" >> $GITHUB_ENV
@@ -34,36 +29,4 @@ jobs:
           git archive 0a860cc | tar -x -C /tmp/sites/A
           git archive origin/main | tar -x -C /tmp/sites/B
       - name: try
-        run: |
-          node .github/ios-store/serve.js /tmp/sites/A /tmp/sites/B 8100 8101 8102 8103 8104 8105 8106 8107 > serve.log 2>&1 &
-          appium --log-level info --base-path / > appium.log 2>&1 &
-          node .github/ios-store/try.js || (grep -v "Matched\|^$" appium.log | tail -80 | cut -c1-300; exit 1)
-  itp:
-    runs-on: macos-26
-    timeout-minutes: 50
-    steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
-      - name: tools
-        run: |
-          xcodebuild -version
-          xcrun simctl list runtimes | grep -i ios
-          npm install -g appium 2>&1 | tail -1
-          appium driver install xcuitest 2>&1 | tail -2
-      - name: phone
-        run: |
-          RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;r=[x for x in json.load(sys.stdin)['runtimes'] if x['isAvailable'] and x['platform']=='iOS'];print(r[-1]['identifier'],r[-1]['version'])")
-          ID=$(xcrun simctl create try "iPhone 16" ${RT% *})
-          echo "UDID=$ID" >> $GITHUB_ENV; echo "IOS=${RT#* }" >> $GITHUB_ENV
-          xcrun simctl boot $ID; xcrun simctl bootstatus $ID | tail -1
-      - name: sites
-        run: |
-          mkdir -p /tmp/sites/B
-          git archive origin/main | tar -x -C /tmp/sites/B
-          cp .github/ios-store/tap.html /tmp/sites/B/__tap.html; cp .github/ios-store/tap.js /tmp/sites/B/__tap.js
-          printf '<!doctype html><meta charset="utf-8"><title>peek</title><p>peek</p>' > /tmp/sites/B/__peek.html
-      - name: try
-        run: |
-          node .github/ios-store/serve.js /tmp/sites/B /tmp/sites/B 8201 8202 > serve.log 2>&1 &
-          appium --log-level info --base-path / > appium.log 2>&1 &
-          node .github/ios-store/itp.js 10 || (grep -v "Matched\|^$" appium.log | tail -60 | cut -c1-300; exit 1)
+        run: node .github/ios-store/run.js /tmp/sites/A /tmp/sites/B
