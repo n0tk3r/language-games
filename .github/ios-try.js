@@ -34,7 +34,7 @@ function run(script, ...args) {
     wait = (v) => { clearTimeout(t); if (v && v.__err) no(new Error(v.__err + " in " + script.slice(0, 80))); else ok(v); }; cmd = { id, script, args }; });
 }
 const run2 = (script, args) => wd("POST", S + "/execute/sync", { script, args: [args] });
-const sh = (c, ...a) => execFileSync(c, a, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }), go = (url) => sh("xcrun", "simctl", "openurl", process.env.UDID, url);
+const sh = (c, ...a) => execFileSync(c, a, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 45000 }), go = (url) => sh("xcrun", "simctl", "openurl", process.env.UDID, url);
 /* a finger: down, along the way in s seconds, a moment still, up */
 const drag = (x1, y1, x2, y2, s) => wd("POST", S + "/actions", { actions: [{ type: "pointer", id: "f", parameters: { pointerType: "touch" }, actions: [{ type: "pointerMove", duration: 0, x: x1, y: y1 }, { type: "pointerDown", button: 0 }, { type: "pause", duration: 60 }, { type: "pointerMove", duration: (s || .5) * 1000, x: x2, y: y2 }, { type: "pause", duration: 60 }, { type: "pointerUp", button: 0 }] }] });
 async function shot(name) {
@@ -77,7 +77,7 @@ async function one(tag, dir, q, how) {
   await drag(200, 300, 200, 740, .5); await sleep(3500); await now("a long drag down"); await log("a long drag"); await shot(tag + "-5-long");
 }
 const WDA = fs.existsSync("wda/WebDriverAgentRunner-Runner.app") ? { "appium:usePreinstalledWDA": true, "appium:prebuiltWDAPath": path.resolve("wda/WebDriverAgentRunner-Runner.app") } : null;
-const CAPS = { platformName: "iOS", "appium:bundleId": "com.apple.mobilesafari", "appium:automationName": "XCUITest", "appium:udid": process.env.UDID, "appium:platformVersion": process.env.IOS, "appium:noReset": true, "appium:wdaLaunchTimeout": 900000, "appium:wdaConnectionTimeout": 900000, "appium:newCommandTimeout": 900 };
+const CAPS = { platformName: "iOS", "appium:bundleId": "com.apple.mobilesafari", "appium:automationName": "XCUITest", "appium:udid": process.env.UDID, "appium:platformVersion": process.env.IOS, "appium:noReset": true, "appium:wdaLaunchTimeout": 900000, "appium:wdaConnectionTimeout": 900000, "appium:newCommandTimeout": 3000 };
 async function session() {
   for (const more of [WDA, WDA, {}, {}].filter(Boolean)) { try { const s = await wd("POST", "/session", { capabilities: { alwaysMatch: { ...CAPS, ...more } } }); S = "/session/" + s.sessionId; return; } catch (e) { console.log("no session: " + e.message.slice(0, 300)); await sleep(3000); } }
   throw new Error("no session");
@@ -88,7 +88,7 @@ async function session() {
   await wd("POST", S + "/appium/settings", { settings: { waitForIdleTimeout: 0, animationCoolOffTimeout: 0 } }).catch((e) => console.log(e.message));
   go("http://localhost:8000/README.html"); await sleep(3000); fs.writeFileSync("blank.html", "<!DOCTYPE html><html><head><title>b</title></head><body>ready</body></html>"); go("http://localhost:8000/blank.html");
   await run("return navigator.userAgent").then((v) => console.log(v)); await shot("start");
-  const all = async (pre) => { for (const [t, d, q, how] of [["live", "live/case-detective/", "c22-jobs-4", "wrong"], ["fix", "case-detective/", "c22-jobs-4", "wrong"], ["live2", "live/case-detective/", "c3-lat-8", "right"], ["fix2", "case-detective/", "c3-lat-8", "right"]]) { try { await one(pre + t, d, q, how); } catch (e) { console.log("FAIL in " + t + ": " + e.stack); await shot(pre + t + "-fail"); } } };
+  const all = async (pre) => { for (const [t, d, q, how] of [["fix", "case-detective/", "c22-jobs-4", "wrong"], ["fix2", "case-detective/", "c3-lat-8", "right"], ["live", "live/case-detective/", "c22-jobs-4", "wrong"]].slice(pre === "compact-" ? 0 : 0, pre === "compact-" ? 2 : 3)) { try { await one(pre + t, d, q, how); } catch (e) { console.log("FAIL in " + t + ": " + e.stack); await shot(pre + t + "-fail"); } } };
   await all("compact-");
   for (const bar of ["Bottom", "Top"]) {      // Safari's other two layouts (Settings, Apps, Safari, Tabs)
     try {
