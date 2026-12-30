@@ -33,8 +33,8 @@ const WATCH = `
     Object.keys(P).forEach(function (k) { o[k] = P[k].offsetHeight; }); o.app = Math.round(document.getElementById("app").getBoundingClientRect().height); o.doc = document.documentElement.scrollHeight; o.y = Math.round(scrollY); o.scene = a ? "page" + a.offsetHeight : document.querySelector("#whyNote .act-in") ? "note" : "none"; o.view = window.CD_TEST ? CD_TEST.state().view : ""; return o; };
   addEventListener("resize", function () { var o = __now(); o.ev = "RESIZE"; L.push(o); }, true);
   (function f() { var o = __now(), k = JSON.stringify(Object.assign({}, o, { t: 0 })); if (k !== last && L.length < 900) { last = k; L.push(o); } requestAnimationFrame(f); })(); return "new";`;
-const line = (o) => o ? `${o.ev || ""} t${o.t} ih${o.ih} iw${o.iw} vv${o.vv} dvh${o.dvh} svh${o.svh} lvh${o.lvh} vh${o.vh} env${o.env} app${o.app} doc${o.doc} y${o.y} ${o.scene} ${o.view}` : "nothing";
-async function now(tag) { const o = await run("return window.__now ? __now() : null"); console.log("  [" + tag + "] " + (o ? line(o) : "the page is NEW: " + JSON.stringify(await run("return { ih: innerHeight, view: window.CD_TEST ? CD_TEST.state().view : document.readyState, nav: performance.getEntriesByType('navigation')[0].type }")))); return o; }
+const line = (o) => o ? `${o.ev || ""} t${o.t} pic${o.scene} ih${o.ih} iw${o.iw} vv${o.vv} dvh${o.dvh} svh${o.svh} lvh${o.lvh} vh${o.vh} env${o.env} app${o.app} doc${o.doc} y${o.y} ${o.view}` : "nothing";
+async function now(tag) { const o = await run("return window.__now ? __now() : null"); console.log("  [" + tag + "] " + (o ? line(o) : "the page is NEW: " + JSON.stringify(await run("return { ih: innerHeight, y: scrollY, view: window.CD_TEST ? CD_TEST.state().view : document.readyState, answered: window.CD_TEST ? CD_TEST.state().answered : null, q: window.CD_TEST && CD_TEST.question() ? CD_TEST.question().q.id : null, scene: !!document.querySelector('.v-play > .act'), nav: performance.getEntriesByType('navigation')[0].type }")))); return o; }
 async function log(tag) { const l = await run("var l = window.__log || []; window.__log && (window.__log.length = 0); return l;"); console.log("  -- " + tag + ": " + l.length + " changes"); l.slice(0, 60).forEach((o) => console.log("     " + line(o))); }
 
 async function one(tag, dir, q, how, css) {
@@ -62,7 +62,9 @@ async function session() { const s = await wd("POST", "/session", { capabilities
   await ready(); console.log("appium is up");
   await session(); console.log("iOS " + process.env.IOS + " " + JSON.stringify(await wd("GET", S + "/window/rect").catch((e) => e.message)));
   await one("live", "live/case-detective/", "c22-jobs-4", "wrong");
-  await one("none", "live/case-detective/", "c22-jobs-4", "wrong", "html{overscroll-behavior-y:none}");
+  await one("fix", "case-detective/", "c22-jobs-4", "wrong");
+  await one("live2", "live/case-detective/", "c17-ante-13", "wrong");
+  await one("fix2", "case-detective/", "c17-ante-13", "wrong");
   await run("localStorage.setItem('kept', 'yes')"); await wd("DELETE", S); S = "";
   await session(); await wd("POST", S + "/url", { url: "http://localhost:8000/index.html" }); console.log("a second session: localStorage " + await run("return localStorage.getItem('kept') + ' ' + Object.keys(localStorage)")); await wd("DELETE", S);
 })().catch(async (e) => { console.log("FAIL " + e.stack); if (S) await shot("fail"); process.exit(1); });
