@@ -5219,7 +5219,7 @@
       o.r = { only: R.practice, order: R.order.map(function (q) { return q.id; }), pos: R.pos, res: R.results, clues: R.clues, fixed: Object.keys(R.fixed), picks: {},
         opts: c.opts.map(function (x) { return x.k; }), out: c.clues, k: k === undefined ? null : k };
       Object.keys(R.picks).forEach(function (id) { var x = R.picks[id]; o.r.picks[id] = typeof x === "string" ? x : x.at; });
-      if (tr) { o.r.tr = { line: tr.line, order: tr.order, rows: tr.rows, checks: tr.checks, first: tr.first ? tr.first.line : null }; }
+      if (tr) { o.r.tr = { line: tr.line, order: tr.order, rows: tr.rows, checks: tr.checks, first: tr.first ? tr.first.line : null, marked: tr.marked }; }
       /* (the questions of a drill were drawn for this round) */
       if (file.nounDrill || file.verbDrill) { o.r.qs = file.questions; }
     }
@@ -5246,6 +5246,8 @@
       if (R.cur.tr) { answer(k === "shown" ? k : R.cur.tr.firstOk ? "right" : "fixed"); }
       else if (optByKey(R.cur.opts, k)) { answer(k); }
     }
+    /* (what was wrong with the line of tiles, as he said it after the first check) */
+    else if (R.cur.tr && r.tr && r.tr.marked && R.cur.tr.checks === 1 && !R.cur.clues && !R.cur.tr.firstOk) { trSlip(R.cur, R.cur.tr.first.res); }
     return true;
   }
   function heldRound(f, r) {
@@ -7129,8 +7131,8 @@
      height has changed since the scene was laid out, on a phone held upright. */
   var touchScreen = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
   function onlyBars(a) {
-    var w = window.innerWidth, same = a.at === w;
-    if (!same) { a.at = w; a.seen = false; }
+    var w = window.innerWidth, same = a.w0 === w;
+    a.w0 = w;
     return same && touchScreen && w < 600 && w < window.innerHeight && !wideLayout();
   }
   /* keep: the player has asked for another ending, so the stage stays even where the page gets a little too long for it */
@@ -7139,7 +7141,7 @@
     if (a && a.ctl && a.ctl.gone()) { a.ctl = null; }
     /* (small: the stage may take a smaller place than after an answer, and keeps it while the ending is changed there; wait:
        no place while the height is still changing is no reason to go: it stays in its smallest and is fitted again) */
-    stay = bars && still && (!!a.ctl || !!a.seen);
+    stay = bars && still && !!a.ctl;
     wait = stay && moving > 0;
     small = stay ? (a.words ? 1 : 2) : a && a.ctl && keep && a.ctl.small() ? 1 : 0;
     if (a && keep) { a.w = window.innerWidth; } else { keep = !!(a && a.words && a.w === window.innerWidth); }
@@ -7163,7 +7165,7 @@
     }
     if (ok) { try { ctl.grow(); } catch (e2) { ctl.drop(); ok = false; } }
     if (a && !ok) { if (ctl && !ctl.gone()) { ctl.drop(); } }
-    if (ok) { a.seen = true; a.unsure = wait && pageOver() > 0; }
+    if (ok) { a.unsure = wait && pageOver() > 0; }
     actSay(c, true);
     /* no room at all: then the scene waits in the "Why?" note */
     if (a && why.body && why.btn) {
@@ -8767,18 +8769,20 @@
   /* ------------------------------------------------------------ the chapter tests
      The screens are js/tests.js, the drawing and the marks js/tests-draw.js, what each chapter draws from
      js/tests-data.js: the three are asked for when a test is opened. This is what the game lends them. */
-  var TEST_SRC = ["js/tests-data.js", "js/tests-draw.js", "js/tests.js"], testRandom = Math.random, testBusy = false, testLate = 0;
+  var TEST_SRC = ["js/tests-data.js", "js/tests-draw.js", "js/tests.js"], testRandom = Math.random, testBusy = false, testLate = 0, testFile = null;
   function openTest(f) {
     var waiting = 2, from = view;
     function show() {
       testBusy = false;
       if (view !== from) { return; }   /* (the player went on while the files came) */
-      if (window.CD_TESTS) { window.CD_TESTS.open(f); hold(f); } else { say([{ html: "The test paper did not arrive. Please try again." }]); }
+      testFile = f;
+      if (window.CD_TESTS) { window.CD_TESTS.open(f); } else { say([{ html: "The test paper did not arrive. Please try again." }]); }
     }
     function one() { waiting--; if (!waiting) { if (window.CD_TEST_PLAN && window.CD_TEST_DRAW) { loadScript(TEST_SRC[2], show); } else { show(); } } }
     if (window.CD_TESTS) { show(); return; }
     if (testBusy) { return; }
     testBusy = true;
+    hold(f);
     loadScript(TEST_SRC[0], one); loadScript(TEST_SRC[1], one);
   }
   /* the answers of a test in progress are written a moment after the last tap, and at once when the test or the page is left */
@@ -8814,7 +8818,7 @@
     endPaper: function (id) { if (own(save.papers, id)) { paperDone[id + " " + save.papers[id].seed] = true; delete save.papers[id]; } },
     over: pageOver, mid: setMid, notebook: function (on) { nbBtn.hidden = !on; }, mood: mood, sound: function (n) { try { Sfx.play(n); } catch (e) { /* ignore */ } },
     say: function (html) { say([{ html: html }]); },
-    view: function (name, v) { setView(name, v); },
+    view: function (name, v) { setView(name, v); if (name === "ctest") { hold(testFile); } },
     row: function (id) { var f = fileById(id); return f ? rowHtml(f, null, false, false, 0) : ""; },
     /* the file to go over for a question that no case file asked: the chapter's words, its drill, its Say It */
     backFile: function (ch, sheet, part) {
