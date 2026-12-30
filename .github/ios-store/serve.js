@@ -50,5 +50,5 @@ PORTS.forEach((port) => {
     head["content-length"] = e.body.length;
     res.writeHead(200, head);
     res.end(req.method === "HEAD" ? undefined : e.body);
-  }).listen(port, "127.0.0.1", () => console.log("serving on " + port));
+  }).listen(port, () => console.log("serving on " + port));
 });
