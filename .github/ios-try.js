@@ -1,13 +1,21 @@
 // the game in Safari on an iPhone simulator: what a finger that drags the page down does to it (temporary)
 "use strict";
-const fs = require("fs"), { execFileSync } = require("child_process"), A = "http://127.0.0.1:4723";
+const fs = require("fs"), { execFileSync } = require("child_process"), http = require("http"), A = "http://127.0.0.1:4723";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), only = process.argv[2];
 let S = "";
-async function wd(method, path, body) {
-  const r = await fetch(A + path, { method, headers: { "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(900000) }), j = await r.json();
-  if (j.value && j.value.error) throw new Error(path + " " + j.value.error + ": " + String(j.value.message).slice(0, 400));
-  return j.value;
+function wd(method, path, body) {
+  return new Promise((ok, no) => {
+    const q = http.request(A + path, { method, headers: { "content-type": "application/json" }, agent: false }, (r) => {
+      let t = ""; r.on("data", (d) => { t += d; }); r.on("end", () => {
+        let j; try { j = JSON.parse(t); } catch (e) { return no(new Error(path + " no JSON: " + t.slice(0, 200))); }
+        if (j.value && j.value.error) return no(new Error(path + " " + j.value.error + ": " + String(j.value.message).slice(0, 600)));
+        ok(j.value);
+      });
+    });
+    q.on("error", (e) => no(new Error(path + " " + e.code + " " + e.message))); if (body) q.write(JSON.stringify(body)); q.end();
+  });
 }
+async function ready() { for (let i = 0; i < 90; i++) { try { await wd("GET", "/status"); return; } catch (e) { await sleep(1000); } } throw new Error("appium does not answer"); }
 const run = (script, ...args) => wd("POST", S + "/execute/sync", { script, args });
 const drag = (x1, y1, x2, y2, s) => run("mobile: dragFromToForDuration", { duration: s || .1, fromX: x1, fromY: y1, toX: x2, toY: y2 });
 async function shot(name) {
@@ -47,10 +55,14 @@ async function one(tag, dir, q, how, css) {
   await drag(200, 330, 200, 620); await sleep(1600); await now("first drag down"); await log("first drag"); await shot(tag + "-2-first-drag");
   await drag(200, 330, 200, 700); await sleep(4000); await now("second drag down"); await log("second drag"); await shot(tag + "-3-second-drag");
 }
+const CAPS = { platformName: "iOS", browserName: "Safari", "appium:automationName": "XCUITest", "appium:udid": process.env.UDID, "appium:platformVersion": process.env.IOS, "appium:noReset": true,
+  "appium:wdaLaunchTimeout": 900000, "appium:wdaConnectionTimeout": 900000, "appium:newCommandTimeout": 600 };
+async function session() { const s = await wd("POST", "/session", { capabilities: { alwaysMatch: CAPS } }); S = "/session/" + s.sessionId; }
 (async () => {
-  const s = await wd("POST", "/session", { capabilities: { alwaysMatch: { platformName: "iOS", browserName: "Safari", "appium:automationName": "XCUITest", "appium:udid": process.env.UDID, "appium:platformVersion": process.env.IOS, "appium:wdaLaunchTimeout": 600000, "appium:wdaConnectionTimeout": 600000, "appium:newCommandTimeout": 600, "appium:safariAllowPopups": true } } });
-  S = "/session/" + s.sessionId; console.log("iOS " + process.env.IOS + " " + JSON.stringify(await wd("GET", S + "/window/rect").catch((e) => e.message)));
-  await one("main", "case-detective/", "c22-jobs-4", "wrong");
-  await one("none", "case-detective/", "c22-jobs-4", "wrong", "html{overscroll-behavior-y:none}");
-  await wd("DELETE", S);
+  await ready(); console.log("appium is up");
+  await session(); console.log("iOS " + process.env.IOS + " " + JSON.stringify(await wd("GET", S + "/window/rect").catch((e) => e.message)));
+  await one("live", "live/case-detective/", "c22-jobs-4", "wrong");
+  await one("none", "live/case-detective/", "c22-jobs-4", "wrong", "html{overscroll-behavior-y:none}");
+  await run("localStorage.setItem('kept', 'yes')"); await wd("DELETE", S); S = "";
+  await session(); await wd("POST", S + "/url", { url: "http://localhost:8000/index.html" }); console.log("a second session: localStorage " + await run("return localStorage.getItem('kept') + ' ' + Object.keys(localStorage)")); await wd("DELETE", S);
 })().catch(async (e) => { console.log("FAIL " + e.stack); if (S) await shot("fail"); process.exit(1); });

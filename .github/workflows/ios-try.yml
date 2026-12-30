@@ -30,6 +30,6 @@ jobs:
       - name: try
         run: |
           python3 -m http.server 8000 > /dev/null 2>&1 &
-          appium --log-level error --base-path / > appium.log 2>&1 &
-          sleep 8
-          node .github/ios-try.js || (tail -60 appium.log; exit 1)
+          git worktree add live origin/main > /dev/null 2>&1; ls live | head -3
+          appium --log-level info --base-path / > appium.log 2>&1 &
+          node .github/ios-try.js || (grep -v "Matched\|^$" appium.log | tail -80 | cut -c1-300; exit 1)
