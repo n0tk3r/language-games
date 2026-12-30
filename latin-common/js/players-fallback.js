@@ -286,6 +286,12 @@
     lsSet(had);
     fire();
   }
+  /* The list back in the store when it is gone from there while this page had one (as in players.js): a game
+     calls this before it stores progress, so that progress never comes back without the players it belongs to. */
+  function keep() {
+    if (!had || listIn(lsGet()) || listIn(lsGet())) { return; }
+    lsSet(had);
+  }
   function copy(p) { return p ? JSON.parse(JSON.stringify(p)) : null; }
   function find(s, id) { for (var i = 0; i < s.players.length; i++) { if (s.players[i].id === String(id)) { return s.players[i]; } } return null; }
 
@@ -734,7 +740,7 @@
 
   root.LatinPlayers = {
     KEY: KEY, NAME_MAX: NAME_MAX, fallback: true,
-    list: list, get: get, current: current, choose: choose, add: add, update: update, remove: remove, removed: removed,
+    list: list, get: get, current: current, choose: choose, add: add, update: update, remove: remove, removed: removed, keep: keep,
     settings: settings, set: set, onchange: onchange, cleanName: cleanName,
     grades: grades, gradeInfo: gradeInfo, canPlay: canPlay, inGrade: inGrade, ownChapter: ownChapter, courseOf: courseOf, monthChapter: monthChapter, chapter: chapter, gradeLine: gradeLine,
     nextGrade: nextGrade,

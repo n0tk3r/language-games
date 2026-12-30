@@ -197,8 +197,13 @@
     try { var raw = window.localStorage.getItem(D.storageKey); storeSeen = raw; if (raw) { o = JSON.parse(raw); } } catch (e) { o = null; }
     return o && typeof o === "object" && !Array.isArray(o) ? o : null;
   }
-  /* (throws when the browser cannot write: a full storage) */
-  function writeSave(text) { window.localStorage.setItem(D.storageKey, text); storeSeen = text; }
+  /* (throws when the browser cannot write: a full storage. Before the progress is stored, the list of players
+     goes back into the store if it is gone from there while the page holds one: where the storage was cleared
+     under the open game, progress never comes back without the players it belongs to; see players.js, keep) */
+  function writeSave(text) {
+    try { if (typeof LP.keep === "function") { LP.keep(); } } catch (e) { /* ignore */ }
+    window.localStorage.setItem(D.storageKey, text); storeSeen = text;
+  }
   /* true when the stored save is no longer what this page last read or wrote: another page changed it while
      this one was frozen or hidden and heard of nothing */
   function storeChanged() { try { return window.localStorage.getItem(D.storageKey) !== storeSeen; } catch (e) { return false; } }
@@ -287,8 +292,8 @@
      earlier Sfx left there is taken out, so that the key holds only { v: 2, progress, piece }, and a key
      holding nothing but the switch never looks like a save of 2.1 at the next visit. */
   function tidySave() {
-    var o = readSave();
-    if (!o || !own(o, "sound")) { return; }
+    var seen = storeSeen, o = readSave();
+    if (!o || !own(o, "sound")) { storeSeen = seen; return; }   /* (a look only: what another tab wrote since is still to be taken, onProgress) */
     try {
       if (o.v === 2) { delete o.sound; writeSave(JSON.stringify(o)); }
       else if (Object.keys(o).length === 1) { window.localStorage.removeItem(D.storageKey); storeSeen = null; }
@@ -364,11 +369,17 @@
   /* The stars on a player's card. The cards are drawn again before this page hears that the list changed
      (players.js draws its screens first), so a player who is back on the list, and whose progress this page has
      not taken from the store yet, is counted from the store. */
+  var cardRaw, cardProg = {};   /* the save as the cards last read it and the progress in it: parsed once for all the cards */
   function cardStars(id) {
     if (!own(prog, id) && !unsaved && !own(wiped, id)) {
-      var seen = storeSeen, stored = progressIn(readSave()) || {};
-      storeSeen = seen;
-      if (own(stored, id) && stored[id] && typeof stored[id] === "object") { return starsIn(cleanProgress(stored[id])); }
+      var raw = null, o = null;
+      try { raw = window.localStorage.getItem(D.storageKey); } catch (e) { raw = null; }
+      if (raw !== cardRaw) {
+        try { o = raw ? JSON.parse(raw) : null; } catch (e2) { o = null; }
+        cardRaw = raw;
+        cardProg = progressIn(o && typeof o === "object" && !Array.isArray(o) ? o : null) || {};
+      }
+      if (own(cardProg, id) && cardProg[id] && typeof cardProg[id] === "object") { return starsIn(cleanProgress(cardProg[id])); }
     }
     return starsWon(id);
   }
@@ -4296,6 +4307,10 @@
      Where the players are chosen on the home page, this page follows the choice made in another tab: with
      nobody chosen any more it goes to the home page; with someone else chosen it opens their casebook. */
   function onPlayers(ev) {
+    /* (what another tab wrote of the progress since this page last looked is taken first: a page that was frozen
+       heard of nothing, and whatever follows here may save this page's copy, which must not go over a "Reset
+       progress" made elsewhere) */
+    if (storeChanged()) { onProgress(); }
     var st = LP.settings();
     if (st.sound !== save.sound) { save.sound = st.sound; try { Sfx.setMuted(!save.sound); } catch (e) { /* ignore */ } tidySave(); syncSound(); }
     if (st.music !== save.music) { save.music = st.music; if (MUSIC) { try { MUSIC.setEnabled(save.music); } catch (e2) { /* ignore */ } } syncMusic(); }
