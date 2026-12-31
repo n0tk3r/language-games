@@ -1277,9 +1277,11 @@
   var B = null;        /* the briefing on screen */
   var T = null;        /* the training case on screen */
   var paused = null;   /* a round the player stepped away from */
+  var HELD = "caseDetective.open", held = heldRead();   /* what was open when the page was loaded again (see hold) */
   var seq = null;      /* a run of bubble lines the player pages through (home greeting) */
   var kb = false;      /* true while the player is driving with the keyboard */
   var greeted = false; /* he says hello once per visit to the page */
+  var moving = 0;      /* the window's height is changing (a timer: see the listener of "resize") */
   var viewTimers = [];
   function later(fn, ms) {
     var t = setTimeout(function () { try { fn(); } catch (e) { /* a late timer must never break the game */ } }, ms);
@@ -1301,8 +1303,12 @@
   /* How far the page runs past the bottom of the screen. Measured on the layout box of the page, not on
      the scrolling height: a piece that is still sliding into place must not count as overflow. */
   function pageOver() {
-    return Math.max(0, Math.ceil(app.getBoundingClientRect().height - window.innerHeight - 0.05));
+    return Math.max(0, Math.ceil(app.getBoundingClientRect().height - pageHigh() - 0.05));
   }
+  /* The height of the screen that the page is laid out for. A finger that pulls the page down from its top makes Safari on
+     a phone report a window that is lower by as much, for as long as the page is pulled, while 100dvh (the least height of
+     the page in the stylesheet) stays. The screen is as high as before, and nothing may be fitted for less. */
+  function pageHigh() { return touchScreen ? Math.max(window.innerHeight, parseFloat(getComputedStyle(app).minHeight) || 0) : window.innerHeight; }
   /* true while the Inspector stands in his own column beside the desk (laptops, phones on their side) */
   function wideLayout() {
     try { return getComputedStyle(inspFig.parentNode).position === "fixed"; } catch (e) { return false; }
@@ -1334,12 +1340,12 @@
     var bar = desk.querySelector(".dock.stick:not([hidden]), .v-home .dock, .v-players .dock, .res-actions > .btn.primary, .play-dock .clue-btn");
     /* (layout heights, not drawn ones: the clue is still growing into place when this runs) */
     var nh = note ? note.offsetHeight : 0, sh = 0, side = false;
-    if (bar && bar.getClientRects().length && getComputedStyle(bar).position === "fixed") { sh = Math.ceil(window.innerHeight - bar.getBoundingClientRect().top) + (bar.tagName === "BUTTON" ? 7 : 0); }
+    if (bar && bar.getClientRects().length && getComputedStyle(bar).position === "fixed") { sh = Math.ceil(pageHigh() - bar.getBoundingClientRect().top) + (bar.tagName === "BUTTON" ? 7 : 0); }
     /* From the foot of the screen up: the bar, the clue if there is one, then him, then his bubble, right
        over his hat. Where a clue leaves him no room to stand there, he sits down on the sill beside the
        button, under his clue. (While a clue is out only the question is in the bubble: what he says
        after the answer needs no room yet.) */
-    var col = window.innerHeight - tbMid.parentNode.getBoundingClientRect().bottom - 18 - 6;
+    var col = pageHigh() - tbMid.parentNode.getBoundingClientRect().bottom - 18 - 6;
     /* the whole figure (small laptop windows) stands on the sill; the bust (phones) rises from behind it */
     var full = String(getComputedStyle(app).getPropertyValue("--insp-variant")).replace(/\s/g, "") === "full", min = full ? LOW_MIN_FULL : LOW_MIN;
     var b = (sh ? sh - (full ? 1 : 5) : 0) + (nh ? nh + 4 : 0), h = Math.min(base, col - Math.max(nh ? 0 : lowMax, br.height) - b);
@@ -1830,6 +1836,7 @@
     /* (2.3) leaving the arrest destroys it (its figures, timers and keys), and the case screen lets go */
     finStop();
     if (name !== "case") { CV = null; }
+    if (name !== "play" && name !== "ctest") { heldDrop(); }
     clearViewTimers();
     stopTyping();
     hideGloss();
@@ -1885,7 +1892,7 @@
     var pinned = !!page || last.classList.contains("stick");
     for (var n = 0; n < 8; n++) {
       /* a bar that is pinned to the bottom of the screen is always "on screen": there the page itself must fit */
-      var over = pinned ? pageOver() : Math.ceil(last.getBoundingClientRect().bottom + (window.pageYOffset || 0) - window.innerHeight);
+      var over = pinned ? pageOver() : Math.ceil(last.getBoundingClientRect().bottom + (window.pageYOffset || 0) - pageHigh());
       var h = Math.round(inspFig.clientHeight);
       if (over <= 0 || h <= INSP_MIN) { return; }
       app.style.setProperty("--insp", Math.max(INSP_MIN, h - Math.max(over, 8)) + "px");
@@ -1901,7 +1908,7 @@
      them: stopAt is the screen line where the last piece is gone. */
   function confetti(count, stopAt) {
     if (reduced()) { return; }
-    var w = window.innerWidth, fall = Math.max(160, Math.min(window.innerHeight, stopAt || window.innerHeight));
+    var w = window.innerWidth, fall = Math.max(160, Math.min(pageHigh(), stopAt || pageHigh()));
     for (var i = 0; i < count; i++) {
       var c = el("i", "cf");
       c.style.left = (Math.random() * 100) + "%";
@@ -2181,7 +2188,7 @@
          top bar. */
       var ans = desk.querySelector(".answers:not(.ghost)"), ar = ans && ans.getClientRects().length ? ans.getBoundingClientRect() : null;
       if (ar && ar.top - r.bottom - 3 < gh && ar.top >= r.bottom - 1) {
-        if (ar.bottom + 4 + gh <= window.innerHeight - 2) { top = ar.bottom - wr.top + 4; }
+        if (ar.bottom + 4 + gh <= pageHigh() - 2) { top = ar.bottom - wr.top + 4; }
         else if (r.top - gh - 2 >= tbMid.parentNode.getBoundingClientRect().bottom + 2) { top = r.top - wr.top - gh - 2; }
       }
     }
@@ -4244,7 +4251,9 @@
       var cur = atHome ? LP.current() : null;
       if (atHome && cur && cur.id !== p.id) { startPlayer(cur); return; }
       /* (an error on the way to the casebook is thrown again for the console, and the desk says what to do) */
-      try { if (claimFor(p)) { claim(); } else { home(); urlCase(); } }
+      var back = held;
+      held = null;
+      try { if (claimFor(p)) { heldDrop(); claim(); } else { home(); if (reopen(back)) { urlOnce = false; } else { urlCase(); } } }
       catch (e2) { throwLater(e2); noCasebook(); }
       /* (the Notebook's button is back: the sound menu's "About this piece" goes by it) */
       syncMusic();
@@ -4835,6 +4844,7 @@
     B.skip = v.querySelector('[data-action="skip"]');
     B.plab = v.querySelector(".p-lab");
     setView("briefing", v);
+    hold(file);
     midFile(file);
     if (B.talk) {
       briefLine(false);
@@ -4944,6 +4954,7 @@
       if (s.wrong) { T.lines.push([{ html: s.wrong }]); }
     });
     setView("training", v);
+    hold(file);
     layoutScroll();
     fitAnswers();
     trainStep(0);
@@ -5037,7 +5048,7 @@
       return;
     }
     /* a short phone keeps the tighter spacing for the whole case, so nothing changes size half way */
-    if (anchored && window.innerHeight < 700) { v.classList.add("tight"); }
+    if (anchored && pageHigh() < 700) { v.classList.add("tight"); }
     if (pageOver() > 0) { v.classList.add("tight"); }
     var from = inspFig.getBoundingClientRect();
     squeezeInspector(v.lastElementChild);
@@ -5182,6 +5193,16 @@
 
   /* --------------------------------------------------------------- play */
   function optByKey(opts, k) { for (var i = 0; i < opts.length; i++) { if (opts[i].k === k) { return opts[i]; } } return null; }
+  /* a first answer counts: for the stars, the streak and the results; a miss comes back at the end of the round */
+  function scored(r, q, ok, pick) {
+    if (ok) { r.right++; r.streak++; r.best = Math.max(r.best, r.streak); }
+    else { r.streak = 0; r.missed.push(q); r.picks[q.id] = pick; r.queue.push({ q: q, retry: true }); }
+  }
+  /* the first line of a tile question, as the results show it (at: its tiles) */
+  function trPick(q, tr) {
+    var f = tr.first;
+    return { line: f ? trWrite(tr, f.line, f.res.slip === "decoy" ? f.res.marks : null) : "", say: f ? trSlipText(q, tr, f.res) : "", la: tr.la, at: f ? f.line : [] };
+  }
   /* the longest thing he can say about an answer */
   var LEAD_MAX = (L.correct || []).concat(L.wrong || []).reduce(function (a, s) { return plain(s).length > plain(a).length ? s : a; }, "");
   function startRound(file, only) {
@@ -5193,13 +5214,21 @@
     var qs = only ? shuffle(only) : (played ? shuffle(file.questions) : file.questions.slice());
     B = null; T = null; paused = null;
     if (!only) { prefetchFinale(file); }
-    R = {
-      file: file, practice: !!only, order: qs, n: qs.length, pos: 0,
+    R = newRound(file, !!only, qs);
+    setStreak(0);
+    showQuestion(false);
+  }
+  function newRound(file, practice, qs) {
+    return {
+      file: file, practice: practice, order: qs, n: qs.length, pos: 0,
       queue: qs.map(function (q) { return { q: q, retry: false }; }),
       results: [], missed: [], fixed: {}, picks: {}, right: 0, streak: 0, best: 0, clues: 0, cur: null, done: false
     };
-    setStreak(0);
-    showQuestion(false);
+  }
+  /* the question of a place in the round, as it comes to the desk */
+  function newCur(item) {
+    var q = item.q, isTr = q.kind === "translate";
+    return { q: q, retry: item.retry, opts: isTr ? [] : (q.shuffle ? shuffle(q.options) : q.options.slice()), answered: false, ok: false, picked: null, clues: 0, clueAt: 0, out: {}, line: "", extra: "", tr: isTr ? trState(q) : null };
   }
   function resumeRound() {
     R = paused; paused = null; B = null; T = null;
@@ -5207,6 +5236,113 @@
     if (R.pos >= R.queue.length) { finishRound(); return; }
     showQuestion(true);
     setStreak(R.streak);
+  }
+  /* ------------------------------------------- the page is loaded again in the middle of a file
+     A finger that drags the page down from its top loads it again (Safari and Chrome on a phone), and a phone may do so
+     by itself while the tab is away. A round lives in the page alone, so for this tab (sessionStorage, never the players'
+     save) it is noted which file is open and, in a round, which questions it has, how they went, and the question on the
+     desk as it was just before its answer, with the answer once there is one. A page that was loaded again goes back
+     there and gives that answer again: the case note and its scene are there as before. Every other way into the game
+     begins in the casebook, and so does another player, or a file whose questions are not those of the note any more. */
+  function heldRead() {
+    var t = "", o = null;
+    try { t = performance.getEntriesByType("navigation")[0].type; }
+    catch (e) { t = window.performance && performance.navigation ? ["", "reload", "back_forward"][performance.navigation.type] : ""; }
+    if (t !== "reload" && t !== "back_forward") { return null; }
+    try { o = JSON.parse(window.sessionStorage.getItem(HELD)); } catch (e2) { o = null; }
+    return o && typeof o === "object" && typeof o.f === "string" ? o : null;
+  }
+  /* (not before the note of the last load has been used: a page can be loaded twice in a row) */
+  function heldDrop() { if (!held) { try { window.sessionStorage.removeItem(HELD); } catch (e) { /* ignore */ } } }
+  /* k: the answer that is being given to the question on the desk */
+  function hold(file, k) {
+    var c = view === "play" && R ? R.cur : null, tr = c && c.tr, o;
+    if (!player || !file) { return; }
+    o = { p: player.id, f: file.id, v: view };
+    if (c) {
+      o.r = { only: R.practice, order: R.order.map(function (q) { return q.id; }), pos: R.pos, res: R.results, clues: R.clues, fixed: Object.keys(R.fixed), picks: {},
+        opts: c.opts.map(function (x) { return x.k; }), out: c.clues, k: k === undefined ? null : k };
+      Object.keys(R.picks).forEach(function (id) { var x = R.picks[id]; o.r.picks[id] = typeof x === "string" ? x : x.at; });
+      if (tr) { o.r.tr = { line: tr.line, order: tr.order, rows: tr.rows, checks: tr.checks, first: tr.first ? tr.first.line : null, marked: tr.marked }; }
+      /* (the questions of a drill were drawn for this round) */
+      if (file.nounDrill || file.verbDrill) { o.r.qs = file.questions; }
+    }
+    try { window.sessionStorage.setItem(HELD, JSON.stringify(o)); } catch (e) { /* the page alone */ }
+  }
+  /* (tiles and clues since the question came) */
+  function holdOn() { var c = view === "play" && R ? R.cur : null; if (c && !c.answered) { hold(R.file); } }
+  window.addEventListener("pagehide", holdOn);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) { holdOn(); } });
+  function reopen(o) {
+    try { return heldOpen(o); }
+    catch (e) { throwLater(e); paused = R = null; heldDrop(); home(); return true; }     /* (never the same fault at every load) */
+  }
+  function heldOpen(o) {
+    var f = o && player && o.p === player.id ? fileById(o.f) : null, r = f ? o.r : null, k;
+    if (!f) { return false; }
+    if (!r) { if (o.v === "training" && f.training) { training(f); } else { briefing(f); } return true; }
+    try { paused = heldRound(f, r); } catch (e) { paused = null; }
+    if (!paused) { return false; }
+    if (!paused.practice) { prefetchFinale(f); }
+    k = r.k;
+    resumeRound();
+    if (typeof k === "string") {
+      if (R.cur.tr) { answer(k === "shown" ? k : R.cur.tr.firstOk ? "right" : "fixed"); }
+      else if (optByKey(R.cur.opts, k)) { answer(k); }
+    }
+    /* (what was wrong with the line of tiles, as he said it after the first check) */
+    else if (R.cur.tr && r.tr && r.tr.marked && R.cur.tr.checks === 1 && !R.cur.clues && !R.cur.tr.firstOk) { trSlip(R.cur, R.cur.tr.first.res); }
+    return true;
+  }
+  function heldRound(f, r) {
+    var byId = {}, all = f.questions, os, qs, n, x, c;
+    if (f.nounDrill || f.verbDrill) {
+      all = arr(r.qs).filter(cleanQuestion);
+      if (!all.length || !cleanFile({ id: f.id, questions: all, briefing: f.briefing })) { return null; }
+    }
+    all.forEach(function (q) { byId[q.id] = q; });
+    qs = arr(r.order).map(function (id) { return own(byId, id) ? byId[id] : null; });
+    n = qs.length;
+    if (!n || qs.indexOf(null) >= 0) { return null; }
+    x = newRound(f, r.only === true, qs);
+    arr(r.res).slice(0, n).forEach(function (ok, i) {
+      var q = qs[i], p = own(r.picks, q.id) ? r.picks[q.id] : "";
+      x.results.push(ok === true);
+      scored(x, q, ok === true, q.kind === "translate" ? trPick(q, heldTiles(q, { first: p })) : String(p));
+    });
+    arr(r.fixed).forEach(function (id) { if (own(byId, id)) { x.fixed[id] = true; } });
+    x.clues = +r.clues || 0;
+    x.pos = +r.pos;
+    /* (the first look at every question, and then the misses again) */
+    if (!x.queue[x.pos] || x.results.length !== Math.min(x.pos, n)) { return null; }
+    f.questions = all;
+    c = newCur(x.queue[x.pos]);
+    if (c.tr) { c.tr = heldTiles(c.q, r.tr || {}); }
+    else {
+      os = arr(r.opts).map(function (k) { return optByKey(c.q.options, k); });
+      if (os.length === c.opts.length && os.every(function (y, i) { return y && os.indexOf(y) === i; })) { c.opts = os; }
+    }
+    arr(c.q.clues).slice(0, +r.out || 0).forEach(function (clue) { c.clues++; outKeys(clue).forEach(function (key) { c.out[key] = true; }); });
+    x.cur = c;
+    return x;
+  }
+  /* a tile question as the child left it: what was noted is places and numbers, the words are the question's own */
+  function heldTiles(q, o) {
+    var tr = trState(q), n = tr.tiles.length, res;
+    function ids(a) { a = arr(a); return a.every(function (id, i) { return own(tr.tiles, id) && a.indexOf(id) === i; }) ? a.slice() : []; }
+    function judged(line) { return trJudgeQ(q, line.map(function (id) { return tr.tiles[id].t; })); }
+    var first = ids(o.first), flat = [].concat.apply([], arr(o.rows));
+    tr.line = ids(o.line);
+    if (ids(o.order).length === n) { tr.order = ids(o.order); }
+    if (tr.order && flat.join() === tr.order.join()) { tr.rows = o.rows; }
+    if (first.length) {
+      res = judged(first);
+      tr.checks = Math.max(1, +o.checks || 0);
+      tr.first = { line: first, res: res };
+      tr.firstOk = !!res.ok;
+      if (tr.line.length) { tr.usual = judged(tr.line).usual !== false; }
+    }
+    return tr;
   }
   function midPips() {
     var c = R.cur, done = R.results.length, fix = c.retry ? R.order.indexOf(c.q) : -1, h = "";
@@ -5859,8 +5995,7 @@
     if (keep && R.cur && R.cur.q === q && !R.cur.answered) {
       c = R.cur;
     } else {
-      var isTr = q.kind === "translate";
-      c = R.cur = { q: q, retry: item.retry, opts: isTr ? [] : (q.shuffle ? shuffle(q.options) : q.options.slice()), answered: false, ok: false, picked: null, clues: 0, clueAt: 0, out: {}, line: "", extra: "", tr: isTr ? trState(q) : null };
+      c = R.cur = newCur(item);
     }
     /* (2.8) a tile question: the line and the tray in place of the answer cards (trBox); in Say It in Latin the
        strip shows the English to translate (trAsk), and the Latin words only after the answer */
@@ -5926,6 +6061,7 @@
     if (c.clues) { showClue(c.clues, false); } else { fitPlay(); }
     sceneAsk();
     later(nudge, 14000);
+    hold(R.file);
   }
   /* Before the answer everything has to be on the screen at once: the Inspector, the question, the whole
      sentence, every answer and the clue button. Where a phone is too short for that, things make room
@@ -6428,7 +6564,7 @@
   function whyPlace() {
     var s = why.sheet, b = why.btn, p = why.el, card = why.card;
     if (!why.on || !s || !b || !s.isConnected) { return; }
-    var cs = card.style, ih = window.innerHeight, iw = document.documentElement.clientWidth;
+    var cs = card.style, ih = pageHigh(), iw = document.documentElement.clientWidth;
     cs.left = cs.right = cs.top = cs.width = cs.minHeight = cs.maxHeight = "";
     p.style.bottom = p.style.left = "";
     p.classList.remove("wide"); p.classList.remove("up");
@@ -6499,7 +6635,7 @@
       why.watch = 0;
       if (!why.on) { return; }
       var s = why.sheet, n = primaryBtn(), a = s && s.isConnected ? s.getBoundingClientRect() : null, b = n ? n.getBoundingClientRect() : null;
-      var k = a ? [Math.round(a.left), Math.round(a.top), Math.round(a.width), Math.round(a.height), b ? Math.round(b.left) : 0, b ? Math.round(b.top) : 0, window.innerWidth, window.innerHeight].join() : "";
+      var k = a ? [Math.round(a.left), Math.round(a.top), Math.round(a.width), Math.round(a.height), b ? Math.round(b.left) : 0, b ? Math.round(b.top) : 0, window.innerWidth, pageHigh()].join() : "";
       if (last && k !== last) { whyAgain(); }
       last = k;
       if (why.on && now() < end) { why.watch = requestAnimationFrame(tick); }
@@ -6618,7 +6754,7 @@
   function stepPlace() {
     var m = stepStrip();
     if (!step.on || !m) { return false; }
-    var card = step.card, cs = card.style, ih = window.innerHeight;
+    var card = step.card, cs = card.style, ih = pageHigh();
     var box = desk.querySelector(".v-play .scroll") || m, br = box.getBoundingClientRect(), mr = m.getBoundingClientRect(), ib = m.querySelector('[data-step="i"]'), ir = (ib || m).getBoundingClientRect();
     var bar = $("topbar"), floor = bar ? bar.getBoundingClientRect().bottom + 8 : 8;
     cs.maxHeight = "";
@@ -6839,7 +6975,7 @@
       return;
     }
     if (compact || wide) { return; }
-    var low = v.classList.contains("is-sentence") && window.innerHeight < 700;
+    var low = v.classList.contains("is-sentence") && pageHigh() < 700;
     /* on a tablet he first gives back some of his own height: the scene does not fold away for a few
        pixels, to leave half a desk bare */
     if (!low && pageOver() > 0) { spareInspector(false); }
@@ -7035,24 +7171,26 @@
   function actIdea(c) { var x = c.act && c.act.ctl; return x && !x.gone() && x.idea() || ""; }
   function actSay(c, instant) { if (c.act && (c.act.said || "") !== actIdea(c)) { sayReaction(instant); } }
   /* The bars of a phone's browser come and go under a finger that drags the page, and the page gets lower and higher by
-     them. That is no other screen: a scene stays where it is seen, on the desk or in the open "Why?" note. true: only
-     that has happened since the scene was laid out (a phone held upright, as wide as then, and about as high). */
-  var BARS = 140, touchScreen = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+     them. That is no other screen: a scene stays where it is seen, on the desk or in the open "Why?" note. true: only the
+     height has changed since the scene was laid out, on a phone held upright. */
+  var touchScreen = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
   function onlyBars(a) {
-    var w = window.innerWidth, h = window.innerHeight, same = !!a.at && a.at.w === w && Math.abs(h - a.at.h) <= BARS;
-    if (!same) { a.at = { w: w, h: h }; }
-    return same && touchScreen && w < 600 && w < h && !wideLayout();
+    var w = window.innerWidth, same = a.w0 === w;
+    a.w0 = w;
+    return same && touchScreen && w < 600 && w < pageHigh() && !wideLayout();
   }
   /* keep: the player has asked for another ending, so the stage stays even where the page gets a little too long for it */
   function actShow(v, c, still, keep) {
-    var a = c.act, X = window.Acts, Y = window.Lines, tap = function () { Sfx.play("tap"); }, ctl, ok = false, n = 0, bars = !!a && onlyBars(a), stay, small;
+    var a = c.act, X = window.Acts, Y = window.Lines, tap = function () { Sfx.play("tap"); }, ctl, ok = false, n = 0, bars = !!a && onlyBars(a), stay, small, wait;
     if (a && a.ctl && a.ctl.gone()) { a.ctl = null; }
-    /* (small: the stage may take a smaller place than after an answer, and keeps it while the ending is changed there) */
+    /* (small: the stage may take a smaller place than after an answer, and keeps it while the ending is changed there; wait:
+       no place while the height is still changing is no reason to go: it stays in its smallest and is fitted again) */
     stay = bars && still && !!a.ctl;
+    wait = stay && moving > 0;
     small = stay ? (a.words ? 1 : 2) : a && a.ctl && keep && a.ctl.small() ? 1 : 0;
     if (a && keep) { a.w = window.innerWidth; } else { keep = !!(a && a.words && a.w === window.innerWidth); }
     if (bars && a.note && why.on) { a.late = true; linesShow(v, wordsNow(c), still, null); return; }     /* (it plays in the open note: actLate) */
-    if (a) { a.late = false; }
+    if (a) { a.late = a.unsure = false; }
     if (a && !a.ctl) {
       try {
         a.ctl = X.open(v, a, { over: pageOver, more: function () { return moreRoom(v, still); }, wide: wideLayout, phone: function () { return window.innerWidth < 600; }, right: c.ok && noteIsMark(v), quiet: reduced(), icon: icon,
@@ -7060,17 +7198,18 @@
       } catch (e) { a.ctl = null; }
     }
     ctl = a ? a.ctl : null;
-    try { ok = !!ctl && ctl.fit(keep, small); if (ok) { actSay(c, still); } } catch (e1) { ok = false; }
+    try { ok = !!ctl && ctl.fit(keep || wait, small); if (ok) { actSay(c, still); } } catch (e1) { ok = false; }
     if (a && !ok && a.words) { actRows(v, c, a.i); }     /* no stage any more: the question's own words again */
     linesShow(v, wordsNow(c), still, ok ? ctl.when() : null);
     /* the lines come first: a stage that leaves them no room gets a smaller place, or goes */
     while (ok && Y && Y.now && !Y.now() && Y.links(wordsNow(c)).l.length && n++ < 8) {
-      if (!ctl.less()) { if ((keep || stay) && ctl.fit(keep, small)) { break; } ctl.drop(); ok = false; }
+      if (!ctl.less()) { if ((keep || stay) && ctl.fit(keep || wait, small)) { break; } ctl.drop(); ok = false; }
       if (!ok && a.words) { actRows(v, c, a.i); }
       linesShow(v, wordsNow(c), still, ok ? ctl.when() : null);
     }
     if (ok) { try { ctl.grow(); } catch (e2) { ctl.drop(); ok = false; } }
     if (a && !ok) { if (ctl && !ctl.gone()) { ctl.drop(); } }
+    if (ok) { a.unsure = wait && pageOver() > 0; }
     actSay(c, true);
     /* no room at all: then the scene waits in the "Why?" note */
     if (a && why.body && why.btn) {
@@ -7118,14 +7257,14 @@
     var tr = c.tr;
     if (!tr && c.out[k]) { stampOut(k, false); return; }
     var q = c.q, ok = tr ? !!tr.firstOk : k === q.answer, i;
+    hold(R.file, k);
     c.answered = true;
     c.ok = ok;
     c.picked = tr ? null : k;
     if (tr) { tr.how = k; }
     if (!c.retry) {
       R.results.push(ok);
-      if (ok) { R.right++; R.streak++; R.best = Math.max(R.best, R.streak); }
-      else { R.streak = 0; R.missed.push(q); R.picks[q.id] = tr ? { line: tr.first ? trWrite(tr, tr.first.line, tr.first.res.slip === "decoy" ? tr.first.res.marks : null) : "", say: tr.first ? trSlipText(q, tr, tr.first.res) : "", la: tr.la } : k; R.queue.push({ q: q, retry: true }); }
+      scored(R, q, ok, tr ? trPick(q, tr) : k);
       setStreak(R.streak);
     } else if (ok) { R.fixed[q.id] = true; }
     clearViewTimers();
@@ -7258,7 +7397,7 @@
   function mainOver(actions) {
     var b = actions ? actions.querySelector(".btn.primary") : null;
     if (!b || !b.getClientRects().length) { return 0; }
-    return Math.max(0, Math.ceil(b.getBoundingClientRect().bottom + (window.pageYOffset || 0) - window.innerHeight));
+    return Math.max(0, Math.ceil(b.getBoundingClientRect().bottom + (window.pageYOffset || 0) - pageHigh()));
   }
   /* ... and if it does, it is pinned to the foot of the screen (stylesheet: .res-actions.pin) */
   function resPin(actions) {
@@ -7841,7 +7980,7 @@
     function cap(h) { box.style.maxWidth = Math.max(0, Math.floor(h * k)) + "px"; }
     if (over <= 0) { return; }
     if ((r.height - over) * k >= min) { cap(r.height - over); return; }
-    if (window.innerHeight < 700 && !lowLayout() && !wideLayout()) {
+    if (pageHigh() < 700 && !lowLayout() && !wideLayout()) {
       app.classList.add("fn-small"); app.style.removeProperty("--insp"); fitInspector(); applyReserve(true);
       over = pageOver();
       r = pic.getBoundingClientRect();
@@ -8446,6 +8585,8 @@
 
   /* when the window changes size (or the fonts arrive) every screen fits itself again */
   function refit() {
+    fitW = window.innerWidth;
+    fitH = pageHigh();
     hideGloss();
     tagFit();
     declFit();
@@ -8508,9 +8649,28 @@
     else if (view === "finale") { tagFit(); finFit(); }
     else if (view === "home") { homeDock(); }
   }
-  var resizeRaf = 0;
+  var resizeRaf = 0, fitW = window.innerWidth, fitH = pageHigh(), low = false, look = 0, looks = 0;
   function onResize() { resizeRaf = 0; refit(); whyAgain(); whyWatch(1500); stepAgain(); }
+  /* On a phone the height goes through several values while the browser's bars move. The screen follows at once, and when
+     the height has been still for a moment it is fitted for good, where it was fitted for another height or a scene has
+     waited for that (actShow). While a finger pulls the page down (low: the window is lower than the page, see pageHigh)
+     nothing on it moves; until the two agree again they are compared twice a second, for some seconds. */
+  function settled() {
+    var a = view === "play" && R && R.cur ? R.cur.act : null;
+    moving = 0;
+    if (fitW !== window.innerWidth || fitH !== pageHigh() || (a && a.unsure)) { onResize(); }
+    if (pageHigh() > window.innerHeight + 0.5 && looks++ < 20) { look = setTimeout(settled, 500); }
+  }
   window.addEventListener("resize", function () {
+    var was = low;
+    if (touchScreen) {
+      clearTimeout(moving);
+      clearTimeout(look);
+      moving = setTimeout(settled, 500);
+      looks = 0;
+      low = pageHigh() > window.innerHeight + 0.5;
+      if ((low || was) && window.innerWidth === fitW && pageHigh() === fitH) { return; }
+    }
     if (resizeRaf) { return; }
     resizeRaf = window.requestAnimationFrame ? requestAnimationFrame(onResize) : setTimeout(onResize, 60);
   });
@@ -8662,18 +8822,20 @@
   /* ------------------------------------------------------------ the chapter tests
      The screens are js/tests.js, the drawing and the marks js/tests-draw.js, what each chapter draws from
      js/tests-data.js: the three are asked for when a test is opened. This is what the game lends them. */
-  var TEST_SRC = ["js/tests-data.js", "js/tests-draw.js", "js/tests.js"], testRandom = Math.random, testBusy = false, testLate = 0;
+  var TEST_SRC = ["js/tests-data.js", "js/tests-draw.js", "js/tests.js"], testRandom = Math.random, testBusy = false, testLate = 0, testFile = null;
   function openTest(f) {
     var waiting = 2, from = view;
     function show() {
       testBusy = false;
       if (view !== from) { return; }   /* (the player went on while the files came) */
+      testFile = f;
       if (window.CD_TESTS) { window.CD_TESTS.open(f); } else { say([{ html: "The test paper did not arrive. Please try again." }]); }
     }
     function one() { waiting--; if (!waiting) { if (window.CD_TEST_PLAN && window.CD_TEST_DRAW) { loadScript(TEST_SRC[2], show); } else { show(); } } }
     if (window.CD_TESTS) { show(); return; }
     if (testBusy) { return; }
     testBusy = true;
+    hold(f);
     loadScript(TEST_SRC[0], one); loadScript(TEST_SRC[1], one);
   }
   /* the answers of a test in progress are written a moment after the last tap, and at once when the test or the page is left */
@@ -8709,7 +8871,7 @@
     endPaper: function (id) { if (own(save.papers, id)) { paperDone[id + " " + save.papers[id].seed] = true; delete save.papers[id]; } },
     over: pageOver, mid: setMid, notebook: function (on) { nbBtn.hidden = !on; }, mood: mood, sound: function (n) { try { Sfx.play(n); } catch (e) { /* ignore */ } },
     say: function (html) { say([{ html: html }]); },
-    view: function (name, v) { setView(name, v); },
+    view: function (name, v) { setView(name, v); if (name === "ctest") { hold(testFile); } },
     row: function (id) { var f = fileById(id); return f ? rowHtml(f, null, false, false, 0) : ""; },
     /* the file to go over for a question that no case file asked: the chapter's words, its drill, its Say It */
     backFile: function (ch, sheet, part) {
