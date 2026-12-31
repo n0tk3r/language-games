@@ -143,24 +143,42 @@
   var stores = [];
   function store(key) {
     key = String(key);
-    var mem = null, useMem = false;
-    function read() {
-      var raw = null, o = null;
+    var mem = null, useMem = false, had = null, fell = false;
+    function text() {
+      var raw = null;
       if (!useMem) { try { raw = root.localStorage.getItem(key); } catch (e) { useMem = true; } }
-      if (useMem) { raw = mem; }
-      /* (a stored "toString" is left out: an object that holds one cannot be made a number or a text, and a game
-         that tries to stops with an empty page; nothing the games write has that name) */
-      try { o = raw ? JSON.parse(raw, function (k, v) { return k === "toString" ? undefined : v; }) : null; } catch (e2) { o = null; }
-      if (!o || typeof o !== "object" || Array.isArray(o)) { o = { v: 1, progress: {} }; }
+      return useMem ? mem : raw;
+    }
+    /* (a stored "toString" is left out: an object that holds one cannot be made a number or a text, and a game
+       that tries to stops with an empty page; nothing the games write has that name) */
+    function objIn(raw) {
+      var o = null;
+      try { o = raw ? JSON.parse(raw, function (k, v) { return k === "toString" ? undefined : v; }) : null; } catch (e) { o = null; }
+      return o && typeof o === "object" && !Array.isArray(o) ? o : null;
+    }
+    /* A reading with nothing in it (or a text that cannot be read) is not taken for an empty store once this
+       page has read or written the store: it reads once more, and then works from the store as it last had it.
+       So one failed reading at the moment a player's record is saved does not write the store with that record
+       alone, without everybody else's. (fell: the last reading was such a one.) */
+    function read() {
+      var raw = text(), o = objIn(raw);
+      fell = false;
+      if (!o && had) { raw = text(); o = objIn(raw); if (!o) { raw = had; o = objIn(raw); fell = true; } }
+      if (o) { had = raw; }
+      if (!o) { o = { v: 1, progress: {} }; }
       if (!o.progress || typeof o.progress !== "object" || Array.isArray(o.progress)) { o.progress = {}; }
       if (o.v == null) { o.v = 1; }
       return o;
     }
+    /* (before progress is stored, the list of players goes back into the store if it is gone from there while
+       the page holds one: progress never comes back without the players it belongs to; see players.js, keep) */
     function write(o) {
-      var text = JSON.stringify(o);
-      mem = text;
+      var out = JSON.stringify(o), p = P();
+      if (p && typeof p.keep === "function") { try { p.keep(); } catch (e) { /* ignore */ } }
+      mem = out;
+      had = out;
       if (useMem) { return false; }
-      try { root.localStorage.setItem(key, text); return true; } catch (e) { useMem = true; return false; }
+      try { root.localStorage.setItem(key, out); return true; } catch (e) { useMem = true; return false; }
     }
     var s = {
       key: key,
@@ -180,14 +198,22 @@
         write(o);
         return true;
       },
-      /* drops the progress of every id that is no longer in the player list; returns the ids dropped */
+      /* Drops the progress of every player who was removed from the list; returns the ids dropped. Progress goes
+         only when the list itself says that the player was removed (LatinPlayers.removed): an id that is merely
+         missing from a list that could not be read, or that read empty for a moment, keeps its progress in the
+         store. With a list that cannot say (an older copy of the players file), nothing is dropped. And when the
+         store itself could not be read just now, nothing is written: the page's older copy would go over what
+         another tab saved since, and the removed player's progress goes with the next change instead. */
       prune: function () {
         var p = P();
-        if (!p) { return []; }
-        var ids = {}, gone = [], o;
-        try { p.list().forEach(function (q) { ids[q.id] = true; }); } catch (e) { return []; }
-        o = read();
-        Object.keys(o.progress).forEach(function (id) { if (!ids[id]) { gone.push(id); delete o.progress[id]; } });
+        if (!p || typeof p.removed !== "function") { return []; }
+        var gone = [], o = read();
+        if (fell) { return []; }
+        Object.keys(o.progress).forEach(function (id) {
+          var out = false;
+          try { out = p.removed(id) === true; } catch (e) { out = false; }
+          if (out) { gone.push(id); delete o.progress[id]; }
+        });
         if (gone.length) { write(o); }
         return gone;
       }

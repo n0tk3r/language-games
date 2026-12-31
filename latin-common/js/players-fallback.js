@@ -11,7 +11,7 @@
  *
  * API (see ../README.md for the details):
  *   KEY, NAME_MAX, list(), get(id), current(), choose(id), add({name, grade, chapter}), update(id, fields),
- *   remove(id), settings(), set("sound"|"music", bool), onchange(fn) -> unsubscribe, cleanName(s),
+ *   remove(id), removed(id), settings(), set("sound"|"music", bool), onchange(fn) -> unsubscribe, cleanName(s),
  *   grades(), gradeInfo(g), canPlay(g), inGrade(g, ch), ownChapter(g, ch), courseOf(ch), monthChapter(g, date?),
  *   chapter(n), gradeLine(p, withCourse?), nextGrade(p),
  *   screens(host) -> { players(), add(), manage(), changeChapter(id) }
@@ -243,24 +243,66 @@
     Object.keys(o).forEach(function (k) { if (!(k in p)) { p[k] = o[k]; } });
     return p;
   }
+  /* the stored text when there is a list in it (an object with a list of players), else null */
+  function listIn(raw) {
+    var o = null;
+    try { o = typeof raw === "string" && raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
+    return o && typeof o === "object" && !Array.isArray(o) && Array.isArray(o.players) ? o : null;
+  }
+  /* A reading with no list in it (nothing there, or a text that cannot be read) is not taken for an empty list
+     once this page has read or written one (as in players.js): the page reads once more, and then keeps the list
+     it had, so one failed reading empties nothing and the next change writes that list back whole. */
+  var had = null;
   function read() {
-    var raw = lsGet(), o = null;
-    try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; }
+    var raw = lsGet(), o = listIn(raw);
+    if (!o && had) { raw = lsGet(); o = listIn(raw); if (!o) { raw = had; o = listIn(raw); } }
+    if (o) { had = raw; }
+    else { try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; } }
+    rest = [];
     if (!o || typeof o !== "object" || Array.isArray(o)) { return blank(); }
-    var s = { v: 1, players: [], last: null, sound: o.sound !== false, music: o.music !== false }, seen = {};
+    var s = { v: 1, players: [], last: null, sound: o.sound !== false, music: o.music !== false }, seen = {}, kept = {}, top = 0;
     (Array.isArray(o.players) ? o.players : []).forEach(function (q) {
-      var p = tidyPlayer(q);
+      var p = tidyPlayer(q), qid = q && typeof q === "object" && typeof q.id === "string" && /^p\d{1,6}$/.test(q.id) ? q.id : "";
+      if (qid) { top = Math.max(top, +qid.slice(1)); }
       if (p && !seen[p.id]) { seen[p.id] = true; s.players.push(p); }
+      else if (!p && qid && !seen[qid] && !kept[qid]) { kept[qid] = true; rest.push(q); }
     });
     s.last = typeof o.last === "string" && seen[o.last] ? o.last : null;
     Object.keys(o).forEach(function (k) { if (!(k in s)) { s[k] = o[k]; } });
+    /* the number of the next id, as players.js reads it: above every id the stored list holds, so that a list
+       stored without it gets it with the next write, and a removed player's id is never the next one given */
+    var nx = typeof o.next === "number" || typeof o.next === "string" ? +o.next : 0;
+    s.next = Math.max(top + 1, nx >= 1 && nx <= 999999 ? Math.floor(nx) : 1);
     return s;
   }
+  /* the stored players this file cannot show (a grade it does not know, a name it cannot read), as the last
+     reading found them: every write puts them back as they are, so this file never takes a player off the list
+     whom it merely cannot show */
+  var rest = [];
   function write(s) {
-    var out = { v: 1, players: s.players, last: s.last && s.players.some(function (p) { return p.id === s.last; }) ? s.last : null, sound: s.sound !== false, music: s.music !== false };
+    var out = { v: 1, players: s.players.concat(rest), last: s.last && s.players.some(function (p) { return p.id === s.last; }) ? s.last : null, sound: s.sound !== false, music: s.music !== false };
     Object.keys(s).forEach(function (k) { if (!(k in out)) { out[k] = s[k]; } });
-    lsSet(JSON.stringify(out));
+    had = JSON.stringify(out);
+    lsSet(had);
     fire();
+  }
+  /* The list back in the store when it is gone from there while this page had one (as in players.js): a game
+     calls this before it stores progress, so that progress never comes back without the players it belongs to.
+     Nothing is written while the key is still listed among the storage's keys and only its readings answer
+     nothing: that is a reading that failed, not a store that was cleared. */
+  function keyThere() {
+    try {
+      var ls = root.localStorage, i = ls.length;
+      while (i--) { if (ls.key(i) === KEY) { return true; } }
+    } catch (e) { return true; }
+    return false;
+  }
+  function keep() {
+    var raw;
+    if (!had || listIn(lsGet())) { return; }
+    raw = lsGet();
+    if (listIn(raw) || (raw === null && keyThere())) { return; }
+    lsSet(had);
   }
   function copy(p) { return p ? JSON.parse(JSON.stringify(p)) : null; }
   function find(s, id) { for (var i = 0; i < s.players.length; i++) { if (s.players[i].id === String(id)) { return s.players[i]; } } return null; }
@@ -329,6 +371,25 @@
     if (s.last === String(id)) { s.last = null; }
     write(s);
     return true;
+  }
+  /* True when a player with this id was on the list and has been removed from it (as in players.js): the id was
+     given out (its number is below "next") and the stored list does not hold it. A missing, empty or unreadable
+     list has given no id out and says "removed" of nobody, and so does a damaged one (an entry without an id of
+     its own). An entry this file cannot show (a grade it does not know) still counts as on the list. A game drops
+     the progress of an id only when this says so. */
+  function removed(id) {
+    if (typeof id !== "string" || !/^p\d{1,6}$/.test(id) || !(+id.slice(1) >= 1)) { return false; }
+    var o = listIn(lsGet()), top = 0, held = {}, whole = !!o;
+    if (!o) { return false; }
+    o.players.forEach(function (q) {
+      var qid = q && typeof q === "object" && typeof q.id === "string" && /^p\d{1,6}$/.test(q.id) && !Object.prototype.hasOwnProperty.call(held, q.id) ? q.id : "";
+      if (!qid) { whole = false; return; }
+      held[qid] = true;
+      top = Math.max(top, +qid.slice(1));
+    });
+    var nx = typeof o.next === "number" || typeof o.next === "string" ? +o.next : 0;
+    var next = Math.max(top + 1, nx >= 1 && nx <= 999999 ? Math.floor(nx) : 1);
+    return whole && !Object.prototype.hasOwnProperty.call(held, id) && +id.slice(1) < next;
   }
   function settings() { var s = read(); return { sound: s.sound !== false, music: s.music !== false }; }
   function set(k, v) {
@@ -691,7 +752,7 @@
 
   root.LatinPlayers = {
     KEY: KEY, NAME_MAX: NAME_MAX, fallback: true,
-    list: list, get: get, current: current, choose: choose, add: add, update: update, remove: remove,
+    list: list, get: get, current: current, choose: choose, add: add, update: update, remove: remove, removed: removed, keep: keep,
     settings: settings, set: set, onchange: onchange, cleanName: cleanName,
     grades: grades, gradeInfo: gradeInfo, canPlay: canPlay, inGrade: inGrade, ownChapter: ownChapter, courseOf: courseOf, monthChapter: monthChapter, chapter: chapter, gradeLine: gradeLine,
     nextGrade: nextGrade,
