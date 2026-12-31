@@ -133,7 +133,7 @@ is hidden when `music.js` or Web Audio is missing.
 
 | Function | What it does |
 |---|---|
-| `store(key)` → `{ key, load(pid), save(pid, data), remove(pid), prune() }` | Your game's own key, `{ v: 1, progress: { "p1": {...} } }`. `load` returns a copy or `null`. `prune()` drops ids no longer in the player list; it runs when the store is made and whenever a player is removed. Kept in memory for the visit when localStorage throws |
+| `store(key)` → `{ key, load(pid), save(pid, data), remove(pid), prune() }` | Your game's own key, `{ v: 1, progress: { "p1": {...} } }`. `load` returns a copy or `null`. `prune()` drops the progress of players who were removed from the list (`LatinPlayers.removed(id)`), and of nobody else: an id that is merely missing from a list that could not be read keeps its progress. It runs when the store is made and whenever the list changes. A reading that comes back empty once the page has read the store is read again, and then replaced by the store as the page last had it, so a save never writes one player's record without everybody else's (`prune()` writes nothing after such a reading). Before every write the list of players goes back into the store if it is gone from there (`LatinPlayers.keep()`). Kept in memory for the visit when localStorage throws |
 | `today(date?)` | `"2026-11-25"` (local time) |
 | `days(a, b?)` | Whole days from `a` to `b` (default today); `days("2026-11-25", "2026-12-02") === 7`. Safe over clock changes |
 | `strip(s)` | Macrons (and breves) off: `strip("fāma") === "fama"` |
@@ -159,10 +159,11 @@ Storage, shared by every game on the site: localStorage `latinGames.v1` =
 
 ```
 { "v": 1, "players": [ { "id": "p1", "name": "Player 1", "color": "#b4441c", "grade": 6, "chapter": 2 } ],
-  "last": "p1", "sound": true, "music": true }
+  "last": "p1", "sound": true, "music": true, "next": 2 }
 ```
 
-(`last` is `null` when nobody has played yet. Fields a later version adds are kept.)
+(`last` is `null` or `""` when nobody has played yet. `next` is the number of the next new id: an id is never
+given twice while the list is there. Fields a later version adds are kept.)
 
 | Member | |
 |---|---|
@@ -173,6 +174,8 @@ Storage, shared by every game on the site: localStorage `latinGames.v1` =
 | `add({ name, grade, chapter })` | The new player (`id` "p" + next number, the first free colour); `null` if the name is empty after cleaning. Does not choose them. A grade that cannot play becomes the first that can; a chapter the grade may not be on (see `inGrade`) becomes the month's chapter |
 | `update(id, { name?, grade?, chapter? })` | The updated copy. A chapter is kept if `inGrade` allows it. A new grade with no chapter: the new grade's first chapter when it is the next one up (6th to 7th: chapter 9, also in June); else the chapter, if it is one of the new grade's own (`first` to `last`); else the new grade's month chapter. The same grade keeps any chapter it may be on. The player's id stays, so every game's progress (stars, offices, charts) stays with them |
 | `remove(id)` | `true` if removed. Each game's `store().prune()` then drops its progress |
+| `removed(id)` | `true` when a player with this id was on the list and was removed from it: the id was given out (its number is below `next`) and the stored list does not hold it. A list that is missing, unreadable or damaged, and a list that has given no id out, say `false` of every id. A game drops the progress it keeps for an id only when this says `true` |
+| `keep()` | Writes the page's list back when the store holds none while the page holds one (the storage was cleared under the open page); nothing otherwise, and nothing while the key is still listed in the storage and only its readings answer nothing (a reading that failed). `store()` calls it before every write, so progress does not come back without the players it belongs to (except after a storage access that threw, when the list is kept in memory for the visit) |
 | `settings()`, `set("sound" \| "music", bool)` | |
 | `onchange(fn)` → unsubscribe | `fn()` after any change here or in another tab |
 | `cleanName(s)` | No `<`, `>` or control characters, spaces collapsed, at most 20 characters |

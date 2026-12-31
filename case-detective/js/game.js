@@ -183,14 +183,27 @@
   var inGrade = LP.inGrade, canPlay = LP.canPlay, monthChapter = LP.monthChapter;
   function progressOf(id) { if (!own(prog, id)) { prog[id] = { stars: {}, solo: {}, seen: {} }; } return prog[id]; }
   function listedIds() { var ids = {}; LP.list().forEach(function (p) { ids[p.id] = true; }); return ids; }
+  /* A player's progress goes with the player: only when the list says that this id was removed from it
+     (LatinPlayers.removed, js/players.js). An id that is merely not on the list keeps its progress in the store:
+     a list that could not be read, or that read empty for a moment, takes nobody's stars with it, and a player
+     another tab has just added is not on this page's list yet. (A key that is no player's id at all goes, as
+     before; with a players file that cannot say who was removed, nothing does.) */
+  var PID_RE = /^p[0-9]{1,6}$/;
+  function removedId(id) { try { return typeof LP.removed === "function" && LP.removed(id) === true; } catch (e) { return false; } }
+  function keptId(id) { return PID_RE.test(id) && (typeof LP.removed !== "function" || !removedId(id)); }
   var storeSeen = null;   /* the text of the save as this page last read or wrote it (storeChanged) */
   function readSave() {
     var o = null;
     try { var raw = window.localStorage.getItem(D.storageKey); storeSeen = raw; if (raw) { o = JSON.parse(raw); } } catch (e) { o = null; }
     return o && typeof o === "object" && !Array.isArray(o) ? o : null;
   }
-  /* (throws when the browser cannot write: a full storage) */
-  function writeSave(text) { window.localStorage.setItem(D.storageKey, text); storeSeen = text; }
+  /* (throws when the browser cannot write: a full storage. Before the progress is stored, the list of players
+     goes back into the store if it is gone from there while the page holds one: where the storage was cleared
+     under the open game, progress never comes back without the players it belongs to; see players.js, keep) */
+  function writeSave(text) {
+    try { if (typeof LP.keep === "function") { LP.keep(); } } catch (e) { /* ignore */ }
+    window.localStorage.setItem(D.storageKey, text); storeSeen = text;
+  }
   /* true when the stored save is no longer what this page last read or wrote: another page changed it while
      this one was frozen or hidden and heard of nothing */
   function storeChanged() { try { return window.localStorage.getItem(D.storageKey) !== storeSeen; } catch (e) { return false; } }
@@ -213,7 +226,8 @@
     var o = readSave(), pr = progressIn(o), ids = listedIds(), drop = false, k, was;
     saveNewer = newer(o);
     if (pr) {
-      for (k in pr) { if (own(pr, k)) { if (own(ids, k)) { prog[k] = cleanProgress(pr[k]); } else { drop = true; } } }
+      /* (the progress of an id that is not on the list stays in the store, unless its player was removed: keptId) */
+      for (k in pr) { if (own(pr, k)) { if (own(ids, k)) { prog[k] = cleanProgress(pr[k]); } else if (!keptId(k)) { drop = true; } } }
       usePiece(o.piece);
       was = oldIn(o);
       /* (stars of 2.1 that nobody took: asked about on the games site, a player "Player 1" elsewhere) */
@@ -278,8 +292,8 @@
      earlier Sfx left there is taken out, so that the key holds only { v: 2, progress, piece }, and a key
      holding nothing but the switch never looks like a save of 2.1 at the next visit. */
   function tidySave() {
-    var o = readSave();
-    if (!o || !own(o, "sound")) { return; }
+    var seen = storeSeen, o = readSave();
+    if (!o || !own(o, "sound")) { storeSeen = seen; return; }   /* (a look only: what another tab wrote since is still to be taken, onProgress) */
     try {
       if (o.v === 2) { delete o.sound; writeSave(JSON.stringify(o)); }
       else if (Object.keys(o).length === 1) { window.localStorage.removeItem(D.storageKey); storeSeen = null; }
@@ -324,21 +338,50 @@
       ["marks", "papers"].forEach(function (n) { if (prog[id][n] && Object.keys(prog[id][n]).length) { rec[n] = prog[id][n]; } else { delete rec[n]; } });
       out.progress[id] = rec;
     });
+    /* an id that is not on this page's list: its progress stays exactly as it is stored, unless the list says
+       that its player was removed (keptId) */
+    for (k in stored) { if (own(stored, k) && k !== "__proto__" && !own(ids, k) && !own(out.progress, k) && keptId(k)) { out.progress[k] = stored[k]; } }
     if (progressIn(cur)) { for (k in cur) { if (own(cur, k) && !own(out, k) && k !== "sound" && k !== "old" && k !== "asked" && k !== "__proto__") { out[k] = cur[k]; } } }
     if (pending === undefined) {
       var was = progressIn(cur) ? oldIn(cur) : old;
       pending = was ? { old: was, asked: progressIn(cur) ? askedIn(cur) : asked } : null;
     }
     old = pending && pending.old ? pending.old : null;
-    asked = old ? pending.asked.filter(function (id) { return own(ids, id); }) : [];
+    asked = old ? pending.asked.filter(function (id) { return own(ids, id) || keptId(id); }) : [];
     if (old) { out.old = old; out.asked = asked; }
     try { writeSave(JSON.stringify(out)); unsaved = false; wiped = {}; } catch (e) { unsaved = true; }
   }
-  /* the progress of the players who are no longer on the list goes */
+  /* The progress of a player who was removed from the list goes, here and in the store. A player who is merely
+     not on the list (a list that could not be read, or read empty for a moment) leaves this page's copy only:
+     the store keeps the progress (persist), and when the player is on the list again this page takes it from
+     there, so the casebook shows the stars as they were. */
   function prune() {
-    var ids = listedIds(), gone = false, k;
-    for (k in prog) { if (own(prog, k) && !own(ids, k)) { delete prog[k]; gone = true; } }
-    if (gone) { persist(); }
+    var ids = listedIds(), seen = storeSeen, stored = progressIn(readSave()) || {}, gone = false, k;
+    storeSeen = seen;   /* (a look only: what another tab wrote since is still to be taken, onProgress) */
+    for (k in prog) { if (own(prog, k) && !own(ids, k)) { delete prog[k]; } }
+    for (k in stored) { if (own(stored, k) && !own(ids, k) && !keptId(k)) { gone = true; } }
+    /* (what another tab wrote since this page last looked is taken first: the save that follows writes this page's
+       copy of the player on the case, and must not put it over a "Reset progress" made elsewhere) */
+    if (gone) { if (storeChanged()) { onProgress(); } persist(); }
+    if (unsaved) { return; }   /* (what this page has is ahead of the store: onProgress) */
+    for (k in ids) { if (own(ids, k) && !own(prog, k) && own(stored, k) && stored[k] && typeof stored[k] === "object" && !own(wiped, k)) { prog[k] = cleanProgress(stored[k]); } }
+  }
+  /* The stars on a player's card. The cards are drawn again before this page hears that the list changed
+     (players.js draws its screens first), so a player who is back on the list, and whose progress this page has
+     not taken from the store yet, is counted from the store. */
+  var cardRaw, cardProg = {};   /* the save as the cards last read it and the progress in it: parsed once for all the cards */
+  function cardStars(id) {
+    if (!own(prog, id) && !unsaved && !own(wiped, id)) {
+      var raw = null, o = null;
+      try { raw = window.localStorage.getItem(D.storageKey); } catch (e) { raw = null; }
+      if (raw !== cardRaw) {
+        try { o = raw ? JSON.parse(raw) : null; } catch (e2) { o = null; }
+        cardRaw = raw;
+        cardProg = progressIn(o && typeof o === "object" && !Array.isArray(o) ? o : null) || {};
+      }
+      if (own(cardProg, id) && cardProg[id] && typeof cardProg[id] === "object") { return starsIn(cleanProgress(cardProg[id])); }
+    }
+    return starsWon(id);
   }
   function usePlayer(p) {
     player = p || null;
@@ -4248,7 +4291,7 @@
       if (how === "added" && metNow(p)) { lead = "met"; }
       startPlayer(p, how === "chapter");
     },
-    starsOf: function (p) { return starsWon(p.id); },
+    starsOf: function (p) { return cardStars(p.id); },
     /* (every chapter a player of the grade may choose that has case files: since 2.4 those of every course, the
        grade's own, the earlier ones and the later ones) */
     filesIn: function (g) { var o = {}; arr(C.units).forEach(function (u) { if (u && inGrade(+g, +u.chapter)) { o[+u.chapter] = true; } }); return o; },
@@ -4264,6 +4307,10 @@
      Where the players are chosen on the home page, this page follows the choice made in another tab: with
      nobody chosen any more it goes to the home page; with someone else chosen it opens their casebook. */
   function onPlayers(ev) {
+    /* (what another tab wrote of the progress since this page last looked is taken first: a page that was frozen
+       heard of nothing, and whatever follows here may save this page's copy, which must not go over a "Reset
+       progress" made elsewhere) */
+    if (storeChanged()) { onProgress(); }
     var st = LP.settings();
     if (st.sound !== save.sound) { save.sound = st.sound; try { Sfx.setMuted(!save.sound); } catch (e) { /* ignore */ } tidySave(); syncSound(); }
     if (st.music !== save.music) { save.music = st.music; if (MUSIC) { try { MUSIC.setEnabled(save.music); } catch (e2) { /* ignore */ } } syncMusic(); }
@@ -4314,7 +4361,10 @@
       /* (chapter tests: the best marks, and which tests are in progress: what the casebook shows of them) */
       .concat(["marks", "papers"].map(function (n) { var o = p[n] || {}; return Object.keys(o).sort().map(function (k) { return k + (n === "marks" ? "=" + o[k].got : ""); }).join(","); })).join("|");
   }
-  function onProgress() {
+  function onProgress(heard) {
+    /* (an answer of a chapter test waits to be written: for that moment this page is ahead of the store, and only
+       what another tab is heard to write is taken) */
+    if (testLate && !heard) { return; }
     var o = readSave(), pr = progressIn(o);
     /* (while this page cannot write, what it has is ahead of the store: the store does not replace it) */
     if (!pr || unsaved) { return; }
@@ -8707,7 +8757,7 @@
   } catch (e) { /* the game works without music */ }
   syncMusic();
   LP.onchange(onPlayers);
-  window.addEventListener("storage", function (e) { if (e.key === D.storageKey || e.key === null) { onProgress(); } });
+  window.addEventListener("storage", function (e) { if (e.key === D.storageKey || e.key === null) { onProgress(true); } });
   /* The address may name a grade (?grade=6&chapter=2): that player's case files. Otherwise, on the games site,
      the player chosen on the home page (with nobody chosen, the home page, at once: the page stays blank
      meanwhile); elsewhere every visit starts on "Who's on the case?". */
